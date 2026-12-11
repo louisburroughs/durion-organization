@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50)
 ---
 
 # Observability pattern design: capability contract
@@ -63,7 +64,7 @@ Promises Reliability & observability practices, and Reference architecture publi
 5. No pattern is approved before the Observability tooling engineer has been consulted, and the Reference architect is the one who approves (same scenario; Architecture & Standards 11). An approved pattern is what Reference architecture publication requires before publishing (same decision).
 6. When the reference architecture is withdrawn as retired, its pattern is revised or withdrawn, and Reliability & observability practices is told ("The pattern is revised or withdrawn when its reference architecture is retired"; Architecture & Standards 12).
 
-Not promised, because nothing recorded supports it: what a pattern contains (entry, open question 1); which data it tells a team to capture (entry, open question 5); what else starts a revision, and who decides between revising and withdrawing (entry, open question 6).
+Not promised, because nothing recorded supports it: what a pattern contains (entry, open question 1); which data it tells a team to capture (entry, open question 5); what else starts a revision (entry, open question 6). Who decides between revising and withdrawing is settled: the Reference architect, with the Observability tooling engineer and the Component maintainer contributing (The Board, R-50, third open register).
 
 ## Error behaviour
 
@@ -117,4 +118,4 @@ No edge to Sandbox provisioning, Portability pattern capture, Pattern catalog cu
 3. Decided: the Observability tooling engineer is consulted and the Reference architect approves (Architecture & Standards 11; precondition 5, guarantee 5). The graph has no edge from the role yet.
 4. Whether a confirmed demonstration is needed first (entry, open question 4): the second input.
 5. Personal data in telemetry, and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law allow product telemetry to capture has no source in the RAG.
-6. At retirement the pattern is revised or withdrawn (Architecture & Standards 12; guarantee 6). Open: what else starts a revision, who decides between revising and withdrawing, and whether the row "observability patterns" carries the notice (entry, open question 6).
+6. At retirement the pattern is revised or withdrawn (Architecture & Standards 12; guarantee 6). Settled (R-50, third open register, 10 December 2026): the Reference architect decides between revising and withdrawing, with the Observability tooling engineer and the Component maintainer contributing. Open: what else starts a revision, and whether the row "observability patterns" carries the notice (entry, open question 6).

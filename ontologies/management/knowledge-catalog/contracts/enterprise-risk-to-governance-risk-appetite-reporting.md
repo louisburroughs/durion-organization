@@ -52,7 +52,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The risk appetite | What Governance has set in `mgmt:capability/risk-appetite-setting` and the board has approved, and each revision. It does not travel on this row: it reaches Enterprise risk over its own row, Governance to Enterprise risk (second open register, mgmt2-037). Open: its form (policy content, mgmt2-036) | no | Before a position can be measured against it |
+| The risk appetite | What Governance has set in `mgmt:capability/risk-appetite-setting` and the board has approved, and each revision. It does not travel on this row: it reaches Enterprise risk over its own row, Governance to Enterprise risk (second open register, mgmt2-037). Its form: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22); which six categories is open | no | Before a position can be measured against it |
 
 ## Permitted interactions
 
@@ -92,7 +92,7 @@ Codes are raised by the capability contract; all are new in this run.
 
 ## Open questions
 
-1. *Decided (open register mgmt-066; second open register mgmt2-037):* the appetite is set in Governance by `risk-appetite-setting`, approved by the board, and reaches Enterprise risk over the row Governance to Enterprise risk. Still open: the form in which it is stated (policy content, mgmt2-036).
+1. *Decided (open register mgmt-066; second open register mgmt2-037):* the appetite is set in Governance by `risk-appetite-setting`, approved by the board, and reaches Enterprise risk over the row Governance to Enterprise risk. *Decided (third open register, P-22, mgmt3-066):* its form, per category (six categories, each with one plain sentence, a level of averse, cautious or open, and up to two measurable tolerances). Still open: which six categories.
 2. What the reported position contains; the enterprise risk taxonomy is not defined.
 3. The reporting period; whether Governance may ask for a report outside it or send one back.
 4. What follows a position above the appetite.

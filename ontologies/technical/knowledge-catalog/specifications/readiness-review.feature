@@ -8,12 +8,12 @@
 #          transfer pathways, "readiness"),
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Growing a member's skills through mentoring and experiments),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 3 and 5)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 3 and 5),
+#          open-register-3/FINAL-SET.md (P-80: a finding lapses after 12 months; tech3-045)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
 # Not covered, because undecided: what the published criteria are and whether transfer has criteria of its
-# own; who may ask for a review and when; a finding the member disputes; the length of the period after
-# which a finding lapses (the lapse itself is decided); how a finding for an advancement reaches the team's
-# consensus.
+# own; who may ask for a review and when; a finding the member disputes; how a finding for an advancement
+# reaches the team's consensus.
 # See Open questions in capabilities/readiness-review.md.
 Feature: Readiness review
 
@@ -47,7 +47,7 @@ Feature: Readiness review
 
   Scenario: A finding of ready lapses after the set period
     Given the Capability assessor found a member ready
-    And the set period for a readiness finding has passed
+    And 12 months have passed since the finding
     When the member's readiness is asked for
     Then the member is not a ready member on that finding
     And a new readiness review is needed before the member is made available for selection again

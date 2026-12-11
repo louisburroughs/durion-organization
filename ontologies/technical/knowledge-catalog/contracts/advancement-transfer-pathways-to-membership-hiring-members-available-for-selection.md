@@ -81,6 +81,6 @@ This is a **service the Product Team uses as it sees fit**. It is never a routin
 ## Open questions
 
 1. The Business Support side of the same row is on the Technical context map only; the Business Support context map does not show it and names no subdomain.
-2. No row carries members available for selection to Product portfolio management (Management Team), which forms the first members of a new Product Team; a team that does not exist yet has no Membership & hiring to be this contract's customer.
+2. *Closed (C-29; third open register, tech3-014):* a team that does not exist yet has no Membership & hiring to be this contract's customer, so the view for forming or rebuilding a team goes to Product portfolio management on its own row and contract, [`advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding.md`](advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding.md) (draft).
 3. How a Product Team selects a member from the Technical Team is not yet defined (Product Team journey map, gap), nor how its selection is told to the Technical Team.
 4. What a profile holds, and what a team may keep about a member it does not select. No law is stated; no source in the RAG.

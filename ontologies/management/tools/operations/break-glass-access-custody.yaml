@@ -7,6 +7,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17).
+# Changed by ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-041, mgmt3-110).
 
 capability: "mgmt:capability/break-glass-access-custody"
 contract: "mgmt:catalog/contract/break-glass-access-custody"
@@ -79,7 +80,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "From the team that depends on the account, through its holder of the membership or responsibilities role; for a corporate system, the owning function (Shared Operations 12). Which roles may ask is a role question (Q-070, Management open question 13)."
+        note: "From the team that depends on the account, through its responsibilities role, on the two-way row from its Responsibilities & TMLUs to Workplace technology & support (mgmt3-041; the Management Team's own accounts need no row); for a corporate system, the owning function's role (The Board, R-32, third open register)."
       - fact: "That the holder is unavailable"
         from: "open"
         personal_data: true
@@ -99,23 +100,22 @@ operations:
     permission: "mgmt:permission/break-glass-access-custody/request-emergency-access-use"
     callers:
       roles:
-        - "pt:role/membership-coordinator"
         - "pt:role/tmlu-steward"
-        - "bss:role/bss-membership-coordinator"
+        - "bss:role/bss-tmlu-record-keeper"
         - "tech:role/tmlu-steward"
         - "mgmt:role/management-responsibilities-steward"
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. The callers are candidate roles only: which roles may ask is Q-070, parked in Management open question 13. The request crosses a team boundary with no context-map row."
+    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who asks is decided (The Board, R-32, mgmt3-110): the team's responsibilities role, or for a corporate system the owning function's role (named in words: no role id is recorded for each corporate system's owning function). The request travels on one two-way row per team, from its Responsibilities & TMLUs (mgmt3-041; rows for the cartographer). No cross-domain contract or event is written for those rows yet."
 
   - id: "mgmt:operation/break-glass-access-custody/approve-emergency-access-use"
     purpose: "Authorise a requested use of emergency access, by a holder of a role different from the requester's, before anything is recovered."
     kind: command
     when_to_use: >-
       Use it when a person holding a role different from the requester's authorises the requested use: for a
-      team's account, by the team's consensus or a role it names; for a corporate system, the owning
-      function's role holder (two-person rule, The Board, C-17).
+      team's account, the team's consensus, recorded by its consensus facilitator; for a corporate system, the
+      owning function's role holder (two-person rule, The Board, C-17; R-32).
     when_not_to_use: >-
       Never called by an AI agent. Never by the requester, and never by the Workplace technology administrator
       for their own request. It recovers nothing itself; the use is recorded by record-emergency-access-use.
@@ -137,15 +137,14 @@ operations:
     permission: "mgmt:permission/break-glass-access-custody/approve-emergency-access-use"
     callers:
       roles:
-        - "pt:role/membership-coordinator"
-        - "pt:role/tmlu-steward"
-        - "bss:role/bss-membership-coordinator"
-        - "tech:role/tmlu-steward"
-        - "mgmt:role/management-responsibilities-steward"
+        - "pt:role/consensus-facilitator"
+        - "bss:role/bss-consensus-steward"
+        - "tech:role/consensus-facilitator"
+        - "mgmt:role/management-consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Any listed role may authorise only a request it did not make. Which roles authorise (and the owning function's role for each corporate system) is Q-070, parked in Management open question 13. bss-data-management-security said it will give its agreement (Identity & access management, privileged access) when asked; it is not yet recorded."
+    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who authorises is decided (The Board, R-32, mgmt3-110): the team's consensus, recorded by its consensus facilitator (Business Support: its consensus steward), or for a corporate system the owning function (named in words; no role id per system). Any listed role may authorise only a request it did not make. bss-data-management-security's agreement to C-17 is recorded (mgmt3-038)."
 
   - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-use"
     purpose: "Record that a person used emergency access to recover a critical account, and that the account was handed to an authorised holder."
@@ -196,7 +195,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The use needs a recorded authorisation by a holder of a role different from the requester's (two-person rule, The Board, C-17, 10 December 2026; emergency-access-request-and-authorisation no longer raised here, replaced by emergency-access-not-authorised). Which roles ask and authorise is a role question (Q-070). Whether it is used for a departing holder who is still available, and who the authorised holder is, are open (contract open questions 2 and 4)."
+    open_note: "The use needs a recorded authorisation by a holder of a role different from the requester's (two-person rule, The Board, C-17, 10 December 2026). A Workplace technology & support role, the Workplace technology administrator, carries out and records the use, not Business Support's Access administrator (The Board, K-13, 10 December 2026, replacing R-32 on this point; it matches the capability's place and its accountable role in the graph). Whether it is used for a departing holder who is still available, and who the authorised holder is, are open (contract open questions 2 and 4)."
 
   - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-reset"
     purpose: "Record that the emergency access to a critical account was reset after a use."
@@ -264,7 +263,7 @@ operations:
 events: []
 
 open_questions:
-  - "Two-person rule (The Board, C-17, 10 December 2026): request-emergency-access-use and approve-emergency-access-use come before record-emergency-access-use; the approver holds a role different from the requester's, and the administrator who carries out the use never authorises their own request. Which roles ask and authorise is Q-070 (Management open question 13); the callers listed are candidates."
-  - "No event is defined: the registration from a team, the hand-over with Identity & access management and the access policy cross a team boundary with no context-map row and no cross-domain contract."
+  - "Two-person rule (The Board, C-17, 10 December 2026): request-emergency-access-use and approve-emergency-access-use come before record-emergency-access-use; the approver holds a role different from the requester's, and the administrator who carries out the use never authorises their own request. Roles (The Board, R-32, third open register): the team's responsibilities role or the owning function requests; the team's consensus (recorded by its facilitator) or the owning function authorises; the Workplace technology administrator carries out and records the use (K-13: not Business Support's Access administrator)."
+  - "No event is defined: mgmt3-041 decides one two-way row per team (Product Team, Business Support and Technical Team Responsibilities & TMLUs to Workplace technology & support: the request, with authorisation by a holder of a different role; the record of the use back), but no cross-domain contract is written for them yet. The hand-over with Identity & access management and the access policy have no row."
   - "The graph's secondary mode (deterministic) covers storage and logging only; no separate operation is designed for it."
   - "The mode is human-only, so no AI agent may call any operation, the query included."

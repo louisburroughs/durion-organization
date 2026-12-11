@@ -8,7 +8,8 @@
 #          graph mode, secondary mode, mode reason and role edges of tech:capability/learning-effectiveness-review (candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-72, R-48)
 # rules: bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall,
 #        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what counts as showing the planned growth and
@@ -57,6 +58,14 @@ Feature: Learning effectiveness review
     And it names no member and carries no assessment, development-plan or coaching content
     And feedback on a member's own development stays in the Technical Team
     And the hand-over asks Business Support for no approval
+
+  Scenario: Raw member feedback is read only by two roles and deleted within 12 months
+    Given members' feedback on the team's talent practices has been collected
+    When the feedback is read or kept
+    Then only the Talent pathway steward and the Capability assessor may read the raw feedback
+    And it is kept apart from members' progress records
+    And after the review it is summarised without names
+    And the raw feedback is deleted within 12 months
 
   Scenario: What a member says in Business Support coaching is not used in the review
     Given a member has had coaching from Business Support

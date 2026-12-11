@@ -44,7 +44,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Comparing mentor numbers with people in development is a count against a set threshold, with shortfalls raised automatically."
 
-No threshold is set in any source (Open questions 1). The team sets the measure (Talent Development 6); until it has, the comparison cannot say "enough", "shortfall" or "persists".
+The team sets the measure (Talent Development 6). Its value is set by P-81 (The Board, third open register, 10 December 2026; draft policy content): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Who counts as an experienced mentor and as a person in development is still open (Open questions 1).
 
 ## Starts when
 
@@ -70,7 +70,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- What counts as enough experienced mentors, and when a shortfall counts as persistent: the team sets both (Talent Development 6), and neither value is recorded.
+- Who counts as an experienced mentor and as a person in development (the measure itself is set: P-81).
 - Mentor load and availability are not noted, or are out of date.
 - The shortfall could be closed without a hire (`tech:journey/mentor-capacity`, stage 3, "Team decision on how to close the shortfall"; `tech:journey/mentor-development`). The choice is the team's, not this capability's.
 
@@ -110,9 +110,9 @@ The retention schedule and legal holds reach the records each team keeps itself 
 
 ## Open questions
 
-1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; decided that the team sets the measure, including when a shortfall persists (Talent Development 6), but no value is set (policy content, parked), and no source says who counts as an experienced mentor and who counts as a person in development (new hires and developing employees are named in the domain map; a placed graduate, a member between levels and a member awaiting transfer are not addressed). The specification assumes a measure exists and says nothing about its value.
+1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; decided that the team sets the measure, including when a shortfall persists (Talent Development 6), and its value is set by P-81 (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row; third open register, draft). No source says who counts as an experienced mentor and who counts as a person in development (new hires and developing employees are named in the domain map; a placed graduate, a member between levels and a member awaiting transfer are not addressed). The specification assumes a measure exists and says nothing about its value.
 2. **Whether the safeguard becomes a catalog rule.** The operating model calls it proposed; the domain map repeats it as the purpose of Talent Development. No policy was written.
-3. **When the comparison is made:** on each change in mentors or people in development, on a schedule, or only when asked. Not recorded.
+3. **When the comparison is made:** persistence is judged at quarterly checks (P-81); whether the comparison is also made on each change in mentors or people in development, or only when asked, is not recorded.
 4. **No context-map row carries a raised shortfall** from Mentoring & skill growth (Talent Development) to Membership & hiring (Team Management). The graph and the journey maps show it; the link is not on the map, so no cross-domain contract was written.
 5. *Closed (Management steward survey, Team Management 7):* a mentor shortfall is raised in one act, without a separate approval, before it reaches Membership & hiring; nobody confirms it first.
 6. **What happens to a raised shortfall that is closed** by a hire, a member prepared to mentor, or fewer people in development: whether it is withdrawn, and by which role, is not recorded.

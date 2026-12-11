@@ -201,6 +201,48 @@ operations:
     open: false
     open_note: ""
 
+  - id: "tech:operation/agent-action-observability/hand-over-security-relevant-finding"
+    purpose: "Send a security-relevant finding about agent observability tooling offered here, once, to Security operations & incident response for vulnerability tracking (third open register, tech3-035)."
+    kind: command
+    when_to_use: >-
+      Use it when a fault found in offered agent observability tooling is security-relevant under Business
+      Support's tests (P-14, bss3-061: exposes or could expose data or secrets, lets a person or agent act
+      beyond permissions, bypasses a login, permission or logging control, or matches a published
+      vulnerability), or when in doubt. An AI agent may prepare the finding; the Observability tooling
+      engineer approves it before it is sent.
+    when_not_to_use: >-
+      Never for run-time agent activity, which reaches Security monitoring through each holder's own
+      observability. Do not send it also on the Automation & agent tooling row. It repairs nothing in any
+      product and carries no personal data.
+    inputs:
+      - fact: "Offered agent observability tooling"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+        note: "The offered tooling the fault was found in."
+    outputs:
+      - fact: "A security-relevant finding about recommended observability or monitoring tooling"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        note: "Once, on the finding row of open register 2, Q-085 only (contract guarantee 9). No cross-domain contract or event realizes the row yet."
+    preconditions: [3]
+    guarantees: [9]
+    errors:
+      - "tech.not-found.agent-observability-tooling-not-found"
+    permission: "tech:permission/agent-action-observability/hand-over-security-relevant-finding"
+    callers:
+      roles:
+        - "tech:role/observability-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/observability-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the finding is sent once to Security operations & incident response (third open register, tech3-035)."
+    open: true
+    open_note: "Added by the third open register (tech3-035); draft name. No cross-domain contract or event realizes the Q-085 finding row, so the finding is an output fact. Whether the graph shows a relates_to edge to Security operations & incident response, as tech3-028 does for Monitoring tooling provision, is not decided."
+
 events:
   - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
     direction: emits

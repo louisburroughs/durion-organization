@@ -66,7 +66,7 @@ Promises a Product Team that cannot run its product that the Management Team arr
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undecided.emergency-access-request-and-authorisation` exists; the others are new with this contract. Strategy & Governance 11 settled who chooses cover as a response, who may be given it, and how a Technical Team member covers, so `mgmt.undecided.cover-as-response-to-failing-team` and `mgmt.undecided.technical-team-member-as-cover` are no longer used here.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.emergency-access-not-authorised` exists and replaces `mgmt.undecided.emergency-access-request-and-authorisation` here (open register 3, mgmt3-045); the others are new with this contract. Strategy & Governance 11 settled who chooses cover as a response, who may be given it, and how a Technical Team member covers, so `mgmt.undecided.cover-as-response-to-failing-team` and `mgmt.undecided.technical-team-member-as-cover` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undec
 | An arrangement is to be recorded and a person has not agreed, or the terms have not been agreed by a person | `mgmt.not-ready.cover-not-agreed` | Nothing is recorded as cover (guarantee 4) | The holder of the role asks the person and agrees the terms |
 | A person asked declines, or withdraws while covering | `mgmt.withdrawn.cover-person-declined` | The person does not cover. Open: what follows | Looks for other people available; open |
 | The terms of cover are to be agreed and nothing records what they hold | `mgmt.undecided.cover-terms-not-defined` | Open | Stops and raises the open question (entry, open question 7) |
-| The product's critical accounts must be recovered and nothing says who may ask for emergency access | `mgmt.undecided.emergency-access-request-and-authorisation` | No emergency access is used through this capability | Stops and raises the open question (entry, open question 8) |
+| The product's critical accounts must be recovered and no authorisation of emergency access by a holder of a role different from the requester's is recorded | `mgmt.not-ready.emergency-access-not-authorised` | No emergency access is used through this capability; nothing is recovered | Obtain the authorisation (C-17): by case, the team's responsibilities role or the owning function requests, the team's consensus or the owning function authorises, and the Workplace technology administrator carries it out (The Board, R-32 and K-13) |
 | The cover is to end and nothing defines what shows that a team can take the product back | `mgmt.undecided.product-return-readiness-not-defined` | The cover stays in place | Stops and raises the open question (entry, open question 6) |
 | Cover is asked about for a product with none recorded | `mgmt.not-found.cover-arrangement-not-found` | Nothing is returned as cover; the absence is not a finding that the product is running | Asks whether cover is being arranged |
 | A succession, transfer, retirement or rebuild is asked of the arrangement | `mgmt.not-permitted.cover-decides-no-product-future` | Nothing is decided (guarantee 6) | Takes it to Product succession and retirement or Product Team rebuilding |

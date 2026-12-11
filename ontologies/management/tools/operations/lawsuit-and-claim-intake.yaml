@@ -30,7 +30,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "For a claim that is served. Open: no context-map row carries it."
+        note: "For a claim that is served: served legal papers received through the registered agent, passed on the day received, on the row Governance to Disputes & claims (third open register, mgmt3-043)."
       - fact: "A claim referred or raised inside Durion"
         from: "open"
         personal_data: true
@@ -70,7 +70,7 @@ operations:
     errors:
       - "mgmt.declined.chargeback-not-handed-back"
       - "mgmt.declined.matter-is-a-government-inquiry"
-      - "mgmt.undecided.served-papers-handover-not-agreed"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.jurisdictions-not-listed"
     permission: "mgmt:permission/lawsuit-and-claim-intake/propose-claim-record"
     callers:
@@ -84,7 +84,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared claim record, before anything is recorded as a claim."
     open: true
-    open_note: "How served papers pass from Governance is not recorded (contract open question 1)."
+    open_note: "Served papers come on the row Governance to Disputes & claims, passed on the day received (third open register, mgmt3-043); the old code retires. When a vendor issue or a supplier's debt becomes a claim is not defined, so vendor-issue-to-claim-handover is raised here, narrowed (mgmt3-044; contract open question 8)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/approve-claim-record"
     purpose: "Confirm a prepared claim record, which records the claim, tells Enterprise risk and starts its handling."
@@ -251,10 +251,24 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
     operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+  - id: "mgmt:event/corporate-vendor-management/contract-facts-handed-over"
+    direction: consumes
+    fact: "Contract facts for a vendor claim"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+  - id: "mgmt:event/shared-vendor-contract-ownership/contract-facts-handed-over"
+    direction: consumes
+    fact: "Contract facts for a vendor claim"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
 
 open_questions:
   - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."
   - "No operation asks for a legal hold to be released: who asks and who decides is open (contract open question 4)."
   - "No event is defined: no cross-domain contract exists for the legal hold request row, and which side writes it is open."
-  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19); if Shared Operations gives that command an event, propose-claim-record consumes it (mgmt.undecided.vendor-issue-to-claim-handover is no longer raised here)."
+  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19); if Shared Operations gives that command an event, propose-claim-record consumes it. mgmt.undecided.vendor-issue-to-claim-handover is raised again, narrowed to when a vendor issue becomes a claim (third open register, mgmt3-044)."
   - "The hand-overs to Enterprise risk stay inside Risk & Compliance; the one to Accounting & financial reporting has no context-map row."

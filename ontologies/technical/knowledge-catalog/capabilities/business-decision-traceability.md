@@ -27,6 +27,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-46, R-49)
 ---
 
 # Business decision traceability
@@ -48,7 +49,8 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Reference architect (`tech:role/reference-architect`).
 - **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`): "Links from ADRs to the DDR records of the business decisions".
-- In `tech:journey/architecture-decision-recording`, stage 3, "Linking to the business decision implemented": the same two roles.
+- In `tech:journey/architecture-decision-recording`, stage 3, "Linking to the business decision implemented": the same two roles. The Board's answer R-46 (third open register) makes the role that owns a stage's capability accountable; for stage 3 that is the Reference architect, as the graph already has.
+- The reason for a "no business decision" mark is always written by the Reference architect, from what the team tells it (The Board, R-49).
 
 ## How it is done
 
@@ -77,7 +79,7 @@ Settled by the guidelines, a domain map, a context map, the graph or a catalog r
 - **No person waits before a link is made.** Review is afterwards and by sample (graph mode and mode reason; candidate).
 - **Only the Technical Team's own decisions are linked here.** A Product Team's architecture decision is not linked by this capability (steward survey, Architecture & Standards 2).
 - **What a link may point to.** Any recorded decision with a stable id: a domain map's Decisions from review row, a team decision record or a DDR (steward survey, Architecture & Standards 1). A reference with no stable id is not a link.
-- **An architecture decision with no business decision is recorded, not returned.** It is marked "no business decision" with a reason, and may still go to standards marked as unlinked (steward survey, Architecture & Standards 3).
+- **An architecture decision with no business decision is recorded, not returned.** It is marked "no business decision" with a reason, and may still go to standards marked as unlinked (steward survey, Architecture & Standards 3). The Reference architect always writes the reason, from what the team tells it (The Board, R-49, third open register).
 
 ## Rules it depends on
 
@@ -111,7 +113,7 @@ No legal point arises: linking is internal practice. Whether decision records an
 
 1. **Whose architecture decisions are linked.** Decided (steward survey, Architecture & Standards 2): only the Technical Team's own; a Product Team may share its records, which feed *Decision input to standards* over a new context-map row (needs agreement from `pt-product-development`; the row is not yet in the context maps). Stage 3 of `tech:journey/architecture-decision-recording` for a Product Team's own decision is that team's: the journey's stage 2 and 3 roles may need revising (survey knock-on notes).
 2. **What counts as the record of a business decision.** Decided (steward survey, Architecture & Standards 1): any recorded decision with a stable id, a domain map's Decisions from review row, a team decision record or a DDR. DDRs stay *Proposed* (rule 12) and are not required.
-3. **An architecture decision with no business decision.** Decided (steward survey, Architecture & Standards 3): it is recorded, marked "no business decision" with a reason, and may still go to standards marked as unlinked. Who writes the reason (the recording team or the agent making links) is not recorded.
+3. **An architecture decision with no business decision.** Decided (steward survey, Architecture & Standards 3): it is recorded, marked "no business decision" with a reason, and may still go to standards marked as unlinked. Who writes the reason: decided by The Board (R-49, third open register, 10 December 2026; The Board's own choice, not the recommended option): the Reference architect always writes it, from what the team tells it. An AI agent making links never writes it.
 4. **ADR practice overlap.** Settled: ADR practice sits in Architecture decision practice (ADRs), DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10). The ADR-DDR link carries identifiers only, in both directions, and no text; the ADR's link to its business decision stays in this capability (decided 9 December 2026, tech-057). A Product Team's architecture decision links to the team's consensus record as its business decision (Product Team steward-survey decisions, Product Development 16); that link is kept in the team's own records, not here (Architecture & Standards 2).
 5. **Size of the sampled review.** The mode reason says "sampled review"; how many links, and how often, is not recorded.
 6. **What follows a review that finds a link wrong.** Whether the link is withdrawn, corrected, or the recording team told is not recorded (`tech.undecided.decision-link-found-wrong-at-review`).

@@ -15,8 +15,10 @@
 #          team authorizes reuse inside Durion, with Intellectual property support advising (Product Ontology 15); a
 #          decision not to adopt reaches the registry only if the team chooses to share it, with its reason
 #          (Knowledge Engineering 6).
-# Not specified because undecided: how reusing teams are consulted before a change; what makes a model registrable;
-#          whether generalization changes the model; the versioning convention.
+# Decided 10 December 2026 (third open register, pt3-043.9): adopters are notified through the registry before a new
+#          version; their comments are advice.
+# Not specified because undecided: what makes a model registrable; whether generalization changes the model; the
+#          versioning convention.
 Feature: Shared model registration
   Registering and governing the models this team originates in the shared semantic model registry, and reusing models
   registered by others.
@@ -70,3 +72,11 @@ Feature: Shared model registration
     When the team has not chosen to share that decision
     Then nothing about it is sent to the Shared semantic model registry
     And when the team chooses to share it, it goes to the registry with its reason
+
+  # Basis: third open register, pt3-043.9 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 16
+  Scenario: Adopters are notified before a new version, and their comments are advice
+    Given a model this team governs has been recorded as adopted by other teams
+    When the team is to publish a new version of it
+    Then every team that recorded the model as adopted is notified through the registry first
+    And their comments are advice
+    And the new version does not wait for their approval

@@ -50,10 +50,10 @@ operations:
         required: conditional
         note: "When the item came from an experiment."
       - fact: "The honesty confirmation"
-        from: "tech:subdomain/packaging-dissemination"
+        from: "tech:role/innovation-generalizer"
         personal_data: false
         required: always
-        note: "Packaging & dissemination confirms that the demonstration honestly shows the value (steward survey decision, Experimentation & Innovation 6); the confirming role is not named."
+        note: "Packaging & dissemination confirms that the demonstration honestly shows the value (steward survey decision, Experimentation & Innovation 6). The Innovation generalizer confirms, checked against the validation evidence; the Innovation disseminator, who gives the demonstration, contributes (The Board, R-51, tech3-074, 10 December 2026)."
     outputs:
       - fact: "The demonstration"
         to: "pt:subdomain/product-engineering"
@@ -74,7 +74,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether recommended items not packaged here are covered, and teams other than Product Teams, are open (contract open questions 1 and 4); the role that confirms a demonstration is honest is not named (contract open question 6; a role question). Its two error codes are defined and listed here (open register 2, tech2-035)."
+    open_note: "Whether recommended items not packaged here are covered, and teams other than Product Teams, are open (contract open questions 1 and 4). The Innovation generalizer confirms a demonstration is honest (The Board, R-51; contract open question 6). Its two error codes are defined and listed here (open register 2, tech2-035)."
 
   - id: "tech:operation/adoption-support/record-adoption-help"
     purpose: "Record the help given to a team while it adopts an item it has decided to adopt."

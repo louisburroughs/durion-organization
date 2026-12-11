@@ -95,11 +95,10 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 
 ## Related capabilities
 
-Edges inside `mgmt:journey/capital-raise`, and only what the sources show. They are thin, because this capability prepares nothing for the offering filing in stage 6 (open question 1).
+The typed edges the graph holds around `mgmt:journey/capital-raise`, and only those. The graph has no `uses` edge from the capital raise to this capability, and none is added: this capability prepares and submits nothing for the offering filing in stage 6 (open question 1), and no edge to Offering filings is claimed (third open register, mgmt3-052 (b); conflict A12). The two order edges below stay as the graph has them.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Regulatory filings and inspections | parallel_with | Offering filings (`mgmt:capability/offering-filings`) | Both are in stage 6; no source makes one wait for the other, and none says what passes between them |
 | Term sheet negotiation (`mgmt:capability/term-sheet-negotiation`) | precedes | Regulatory filings and inspections | Order only: stage 5 before stage 6 |
 | Regulatory filings and inspections | precedes | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | Order only: stage 6 before stage 7 |
 
@@ -115,7 +114,7 @@ No edge is reported to Outbound disclosure compliance check or Disclosure policy
 
 ## Open questions
 
-1. *Decided (second confirmation cycle, Q-047, 10 December 2026; Finance & Investor Relations 14):* beside Offering filings in the capital raise this capability prepares and submits nothing; Compliance's part in an offering is the securities and offering rules on the row "Compliance to New investor relations" and the compliance gate, and a regulator inquiry on a financing is taken over by the government inquiry response. `mgmt.undecided.compliance-part-in-offering-filing` is retired. Whether the stage 6 use of this capability in `mgmt:journey/capital-raise` should stay is a journey question for the steward.
+1. *Decided (second confirmation cycle, Q-047, 10 December 2026; Finance & Investor Relations 14):* beside Offering filings in the capital raise this capability prepares and submits nothing; Compliance's part in an offering is the securities and offering rules on the row "Compliance to New investor relations" and the compliance gate, and a regulator inquiry on a financing is taken over by the government inquiry response. `mgmt.undecided.compliance-part-in-offering-filing` is retired. *Decided (third open register, mgmt3-052 (b)):* the graph does not change; it has no stage 6 `uses` of this capability, and the `parallel_with` row to Offering filings is removed here. The separate Proposal to add `outbound-disclosure-compliance-check` at stage 6 is not decided (parked).
 2. The line between routine and inquiry (entry, open question 2): guarantee 3 holds only once a notice is known to open an inquiry or audit. Decided for tax (steward survey Risk & Compliance 10): a routine question on a filed return stays in Tax & statutory filings, and an assessment, enquiry or audit runs the inquiry journey (guarantee 9). The line for other authorities stays open.
 8. *Decided (steward survey Risk & Compliance 10):* health and safety reports are submitted here with one approval of the whole filing (guarantee 8). No context-map row is needed inside Compliance.
 3. "On time" is in the journey's outcome and in no rule; no deadline is stated and nothing is promised for a late or rejected filing.

@@ -49,7 +49,7 @@ Source capability: `mgmt:capability/tmlu-procedure-stewardship` (operation `appr
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow; content not recorded | no | When procedures are in force: the interim procedures until the full ones are published (stewardship contract, guarantees 1 and 7) |
+| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow, with the identifier of the version in force (confirmed by Governance for open register 3, mgmt3-060 and R2-4.15); content not recorded | no | When procedures are in force: the interim procedures until the full ones are published (stewardship contract, guarantees 1 and 7) |
 | That the procedures have changed | A fact about the procedures, with the version now in force | no | When a change is agreed and published (Strategy & Governance 3) |
 
 A drafted change is never exposed as the procedures (stewardship contract, guarantee 2).
@@ -92,5 +92,5 @@ Kind of interface: published language. Responsibilities & TMLUs takes the proced
 ## Open questions
 
 1. The content of the TMLU procedures is not recorded, so the consumer's input stays `required: open` until it is.
-2. Whether `record-tmlu-agreed` reads which version of the procedures was in force when the negotiation opened is `mgmt-team-management`'s Proposal (Q-050), not part of this contract.
+2. *Settled* (open register 3, mgmt3-060): `record-tmlu-agreed` records which version of the procedures was in force when the negotiation opened, read from this event; Governance confirms the event carries the version identifier (Exposed, first row). The guarantee is `mgmt-team-management`'s, in `member-tmlu-agreement`.
 3. The tool-design format names one cross-domain contract per event entry; the one event is listed once per consumer in `tmlu-procedure-stewardship.yaml` (Q-051 option B, the form Governance chose). Whether the format should allow one entry naming several contracts is the format point of Q-054.

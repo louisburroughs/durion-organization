@@ -100,8 +100,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 
 ## Open questions
 
-1. Registry statuses for faulty, superseded or withdrawn models are not defined; the decision (Product Ontology 16) asks only that such models stay findable with a warning. The statuses are the Technical Team's (Shared semantic model registry).
-2. No versioning convention is defined for shared models, generators or validation tooling.
+1. Registry statuses for faulty, superseded or withdrawn models are not defined; the decision (Product Ontology 16) asks only that such models stay findable with a warning. The statuses are the Technical Team's (Shared semantic model registry). Kept open by the third open register (pt3-043.10, 10 December 2026): `pt.undecided.shared-asset-status-not-defined` stays until the registry statuses are defined; when they are, they are mapped here and the code retires. A Technical Team proposal (`current`, `superseded`, `faulty`, `withdrawn`) is not decided.
+2. No versioning convention is defined for shared models, generators or validation tooling. Kept open by the third open register (pt3-043.11): `pt.undecided.shared-model-versioning-convention` stays until Standards approves a convention the Technical Team proposes (a three-part version is only a proposal).
 3. *Decided* (Product Ontology 16): every new version is notified (guarantee 7); which Technical capability sends an ordinary version notice is the Technical Team's.
 4. *Decided* (Product Ontology 16): the team decides when to act and records the risk (guarantee 8).
 5. How code-side effects reach Product engineering: no context-map row from Domain modeling & context mapping.

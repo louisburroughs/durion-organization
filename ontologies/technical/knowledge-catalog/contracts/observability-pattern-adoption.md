@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-035, P-14)
 ---
 
 # Observability pattern adoption: capability contract
@@ -46,6 +47,7 @@ Promises every Product Team's SRE that an observability practice offered by the 
 | That a practice is offered to no team | That the draft was declined or is not approved | Whoever drafted or asked for it | no |
 | Tooling for an offered practice | Open: whether provided here or in Monitoring tooling provision (open question 2) | Open | no |
 | The Observability tooling engineer's view on a pattern | The view given when consulted on an observability pattern before a reference architecture is published; the Reference architect role approves the pattern (decision, Architecture & Standards 11) | Reference architectures & patterns; Reference architect (`tech:role/reference-architect`). The existing row "observability patterns" between the two subdomains is made two-way (open register, tech-077, 9 December 2026): the return flow is "consultation on a pattern by the Observability tooling engineer role, before it is approved", added to the existing direction (observability patterns and notice of withdrawal); decided jointly with `tech-architecture-standards`. The cartographer redraws the row | no |
+| A security-relevant finding about tooling it recommends | That a fault in tooling this capability recommends has a security effect, what it is and which version it affects. While `tech.undecided.observability-tooling-split` is open this capability recommends no tooling, so nothing is sent; once the split is settled, it sends its findings (third open register, tech3-035) | Security operations & incident response (Business Support Team), once, for vulnerability tracking, on the finding row Reliability & observability practices to Security operations & incident response (open register 2, Q-085). Any finding takes the shape of tech3-039 (sent once, no personal data) under Business Support's test P-14 (bss3-061, draft) | no |
 
 ## Preconditions
 

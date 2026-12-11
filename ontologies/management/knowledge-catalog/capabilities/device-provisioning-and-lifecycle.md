@@ -60,7 +60,8 @@ Settled by a recorded decision:
 
 - A device is usual for the first day, not a condition of it: the team receives the hire on the first day after eligibility is verified, whether or not the device has arrived (decisions-steward-survey.md, Human Resources 6). The joiner signal goes on signing.
 - Device recovery for a leaver is triggered by Offboarding's leaver signal, for every leaver (Human Resources 2).
-- A leaver's device is not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026; Shared Operations 14). When a device counts as not returned is policy content, not set.
+- A leaver's device is not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026; Shared Operations 14). It counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and at least two reminders went unanswered, and it is locked remotely at once (The Board, P-45, third open register, 10 December 2026). Employment & separation's decision comes back as the device id and its asset status only: written off, recovered or still pending (mgmt3-042). Every remote wipe step names Business Support's `check-legal-hold` (mgmt3-019, mgmt3-038).
+- Every new device carries the standard software bundle, by kind with no product names (The Board, P-25, mgmt3-069; contract guarantee 9).
 
 ## Rules it depends on
 
@@ -84,7 +85,7 @@ Settled by a recorded decision:
 1. How a device reaches a remote worker: which work-location fact crosses from Employment & separation (Human Resources) to Workplace technology & support, and under which agreed message. No context-map row carries it, and "personal data stays inside this domain" (Human Resources) applies.
 2. What happens when the device is not with the new employee by the first day. Decided (Human Resources 6): the hand-over to the team does not wait for it.
 3. What happens to an issued device when the hire does not go ahead (the selected person withdraws, or employment eligibility is not verified). Recovery is the leaver side of this capability and is not covered here.
-4. Whether what is issued depends on the published role, and whether a person may work on a device the corporation does not own. No source says.
+4. Whether what is issued depends on the published role, and whether a person may work on a device the corporation does not own. No source says. The software on every new device is set (P-25).
 5. The content of Business Support's security and access policies for workplace devices is not in the repository.
 6. Recording the device and its holder in the asset register (`mgmt:capability/workplace-asset-register`) is a stage of *Equipping a new joiner* but is not listed in stage 8 of this journey.
 7. Outside evidence is missing: no RAG source covers what an employer must provide or reimburse for remote work equipment (US federal and the states involved, which are not listed; then Canada), so no rule on it is stated.

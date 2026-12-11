@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-047)
 ---
 
 # Standards publication and guidance: capability contract
@@ -32,7 +33,7 @@ Promises the Product Teams help to meet every approved standard, and promises ev
 | --- | --- | --- | --- | --- |
 | The approved standard | The standard and version in force, as Standards published it | Standards (`mgmt:capability/standards-publication-and-versioning`; row "proposed ⇄ approved standards (Standards)") | no | always, for guidance |
 | The testable checks for the standard | The checks teams can run against the approved standard | Technical standards, same subdomain (`tech:capability/standards-check-definition`) | no | always, for guidance (steward survey, Architecture & Standards 5) |
-| A proposed standard | The Technical Team's proposal, not yet decided in Standards | Technical standards, same subdomain (`tech:capability/standards-proposal-drafting`) | no | when a proposal is shown to teams. Open: when (entry, open question 3) |
+| A proposed standard | The Technical Team's proposal, not yet decided in Standards | Technical standards, same subdomain (`tech:capability/standards-proposal-drafting`) | no | when a proposal is shown to teams, from its submission to Standards until Standards decides (precondition 2; tech3-047) |
 | Standards' return of a proposal | That Standards returned a proposal, with its reasons | Standards (`mgmt:role/standards-steward`), on the row "proposed ⇄ approved standards (Standards)" | no | when a proposal shown as advice is returned |
 | Reference architectures and patterns as help | Proven patterns that help meet the standard | Reference architectures & patterns, same domain; Reference architect | no | when they help |
 | Guidance on approved accessibility and design standards | Help to meet an approved design or accessibility standard | Design systems & UX practices, same domain; Design system steward | no | when the standard is one |
@@ -53,7 +54,7 @@ The approved text itself is not an output here: Standards publishes it (steward 
 ## Preconditions
 
 1. For guidance: Standards has approved the standard and it is published, and its testable checks are defined (scenarios "An approved standard is given guidance to meet it" and "Nothing unapproved is given guidance as a standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1 and guarantee 1; steward survey, Architecture & Standards 5).
-2. For showing a proposal to teams: it is a proposed standard Standards has not decided; when it may be shown is Open (entry, open question 3).
+2. For showing a proposal to teams: it is a proposed standard that has been submitted to Standards and that Standards has not yet decided; it may be shown, marked as advice ("proposed, not approved"), from its submission until Standards decides (third open register, tech3-047, 10 December 2026).
 3. For an answer: the question has reached Technical standards by an agreed route. Open (entry, open question 2).
 4. For guidance or an answer to be read or reviewed: it has been given (guarantee 1).
 5. For advice to be marked "returned": the proposal was shown as advice and Standards has returned it with reasons (scenario "Advice for a returned proposal is marked \"returned\" with the reason").
@@ -119,7 +120,7 @@ Not reported: an edge with Architecture and framework selection (stage 8), becau
 
 1. The boundary with Standards' publication: decided (Architecture & Standards 5); stage 6 of the journey and the graph description to follow (entry, open question 1).
 2. How a team's question reaches Technical standards (entry, open question 2): precondition 3.
-3. When a proposal is shown to teams (entry, open question 3): precondition 2. Narrowed (Q-004, second confirmation cycle, 10 December 2026): whether the teams a standard would bind are heard before submission is settled, in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034), and a proposal shown here is already marked as advice (guarantee 3); `tech.undecided.standards-consultation-before-submission` is removed from this contract with no replacement. No recorded rule sets the moment at which a proposal is shown.
+3. When a proposal is shown to teams (entry, open question 3): precondition 2. Narrowed (Q-004, second confirmation cycle, 10 December 2026): whether the teams a standard would bind are heard before submission is settled, in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034), and a proposal shown here is already marked as advice (guarantee 3); `tech.undecided.standards-consultation-before-submission` is removed from this contract with no replacement. Closed (third open register, tech3-047, 10 December 2026): a proposal may be shown, marked "proposed, not approved", from its submission to Standards until Standards decides (precondition 2).
 4. What follows a review that finds guidance wrong (entry, open question 4).
 5. Guidance on a new version (entry, open question 5).
 6. What the row "technical standards" carries (entry, open question 6).

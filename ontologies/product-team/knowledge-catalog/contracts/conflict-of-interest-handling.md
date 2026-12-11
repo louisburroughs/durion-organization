@@ -59,7 +59,7 @@ Promises a Product Team that a member's personal stake in a matter is known to t
 5. No AI agent declares an interest for a member or judges whether a decision stands (graph mode reason, a candidate). No scenario.
 6. A member with a personal stake in a matter declares it and stands aside from the decision; the team decides by consensus without that member (scenario "A member with a personal stake stands aside"; steward survey, Management other 18).
 7. A decision every decider shares in, such as a bonus allocation, goes ahead once every decider has declared the stake; nobody stands aside for a shared stake (scenario "A decision every decider shares in goes ahead with every stake declared"; steward survey, Management other 18).
-8. A candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first; a member's own TMLU is not a stake to stand aside from, because the member takes part as a party to it, and no member is barred from a TMLU they are party to (open register, pt-099; the TMLU part stays a *Proposal*).
+8. A candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first (open register, pt-099). A member's own TMLU is a stake: the member declares it, may give facts and views, does not count when the team consents on its side, but still agrees or declines as a party to it, so no member is barred from a TMLU they are party to (P-27, The Board, third open register, 10 December 2026, Governance's conflict-of-interest rule, draft; it replaces the *Proposal* of pt-099 (c) that a member's own TMLU is not a stake). P-40 governs the meeting (a member with a personal stake gives facts when asked, then leaves) and P-27 governs what is recorded; both apply in every team (The Board, K-24, 10 December 2026). No scenario yet.
 
 ## Error behaviour
 
@@ -107,7 +107,7 @@ No edge to `pt:capability/tmlu-negotiation`: the graph names a TMLU review as a 
 
 1. Settled in part: a member with a personal stake declares it and stands aside (guarantee 6; steward survey, Management other 18). The rest of the rule's content (for example the code of conduct, open question 7) is not recorded; Governance's policy entry is `mgmt-strategy-governance`'s to update.
 2. Settled: a decision every decider shares in goes ahead with every stake declared (guarantee 7; steward survey, Management other 18).
-3. Settled (pt-099): see guarantee 8. Governance's conflict-of-interest rule is recorded; the earlier statement that it is "not recorded anywhere" is out of date.
+3. Settled (pt-099; P-27 for a member's own TMLU): see guarantee 8. P-40 governs the meeting (a member with a personal stake gives facts when asked, then leaves) and P-27 governs what is recorded; both apply in every team (The Board, K-24, 10 December 2026). Governance's conflict-of-interest rule is recorded; the earlier statement that it is "not recorded anywhere" is out of date. P-27 is to be written into Governance's policy entry by `mgmt-strategy-governance`; the specification has no scenario for it yet.
 4. What "known stakes" are, where they are held and for how long.
 5. No context-map row brings bonus allocations to be decided from Profit participation allocation to Consensus decisions & escalation.
 6. An undeclared stake, a stake found after the decision, and too few members remaining.

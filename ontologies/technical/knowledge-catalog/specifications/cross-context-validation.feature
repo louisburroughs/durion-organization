@@ -12,10 +12,12 @@
 #          guidelines/product-ontology/README.md (rule 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11 and 12;
 #          Delivery Practices & Tooling 4; Experimentation & Innovation 14),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-70, P-77, P-78)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: how many teams count as beyond the origin (parked as policy content); what happens to an item other than agent tooling that does not hold up;
-# what Business Support's policy allows into a run; how the tooling reaches Generalization & validation.
+# Not covered, because undecided: what happens to an item other than agent tooling that does not hold up;
+# whether public data and Durion's own non-personal artifacts may enter a Technical Team sandbox (point to
+# confirm); how the tooling reaches Generalization & validation.
 # See Open questions in capabilities/cross-context-validation.md.
 Feature: Cross-context validation
 
@@ -59,7 +61,7 @@ Feature: Cross-context validation
 
   Scenario: Agent tooling counts as working beyond its origin only in use beyond its origin team
     Given agent tooling was built from a domain agent method or from another team's process
-    And it is not in use beyond its origin team in at least one product
+    And it is not in use by at least one Product Team other than its origin team
     When a validation result is to show it working beyond its origin
     Then the result does not show it working beyond its origin
 
@@ -74,7 +76,15 @@ Feature: Cross-context validation
     When the result shows the tooling working beyond its origin
     Then the tooling goes on to Reuse readiness assessment
 
-  Scenario: No customer or personal data is used in a validation run unless Business Support's policy allows it
-    Given a validation run would use customer or personal data
-    When Business Support's policy does not allow that data in a sandbox, or it is not known whether it does
+  Scenario: No customer or personal data is used in a validation run in a Technical Team sandbox
+    Given a validation run in a Technical Team sandbox would use customer or personal data
+    When the run is set up
     Then the data is not used in the run
+    And the run uses only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts
+
+  Scenario: An item counts as working beyond its origin only in two other products
+    Given an item was found in one team's product
+    And it has passed in only one product other than the origin team's
+    When a validation result is to show it working beyond its origin
+    Then the result does not show it working beyond its origin
+    And it shows that only once the item has passed in at least two products other than the origin team's, each with its own ontology, at least one of them a real Product Team's product

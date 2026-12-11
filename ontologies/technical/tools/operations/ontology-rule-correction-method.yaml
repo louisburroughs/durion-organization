@@ -117,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the revision becomes the approved correction method version."
     open: true
-    open_note: "Contract open questions 1 and 5: receiving subdomain and agents' pick-up. Open question 6 settled (Q-126, second confirmation cycle): teams learn of a new version from the method events on the existing row; tech.undecided.ontology-method-change-notice-not-defined removed; no event is emitted here until a row carries it (open question 1)."
+    open_note: "Contract open question 5: agents' pick-up. Open question 1 settled 10 December 2026 (third open register, tech3-036): the method reaches Catalog stewardship & change control on its own row and cross-domain contract, and approval emits tech:event/ontology-rule-correction-method/method-version-approved (open question 6, Q-126)."
 
   - id: "tech:operation/ontology-rule-correction-method/decline-method-revision"
     purpose: "Decline a drafted revision, so that the last approved version stays the correction method."
@@ -194,7 +194,15 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/ontology-rule-correction-method/method-version-approved"
+    direction: emits
+    fact: "The approved correction method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "tech:operation/ontology-rule-correction-method/approve-method-revision"
+
 open_questions:
-  - "No context-map row carries the method to Catalog stewardship & change control, and the 'ontology methods, coaching' contract does not expose it; no event is emitted (contract open question 1)."
-  - "Notice of a new approved version is settled (Q-126): it is a method event on the row 'ontology methods, coaching', binding no team. No event is emitted here yet, because no row or cross-domain contract carries this method to a Product Team subdomain (contract open questions 1 and 6)."
+  - "Receiving subdomain settled 10 December 2026 (third open register, tech3-036): a new row and cross-domain contract carry the method to Catalog stewardship & change control; the rows are still to be drawn and the Product Team side does not yet consume the event (pt-product-ontology)."
   - "No operation takes in a team's shared case: no route is defined (contract open question 4)."

@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
   - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-089, confirmed by The Board on 10 December 2026)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-31, P-63, P-64, R-31, E-0 to E-2)
 ---
 
 # Price setting
@@ -71,10 +72,13 @@ Settled by a recorded rule ([policy](../policies/prices-and-plans-within-the-tea
 - The request travels on the existing two-way row Pricing & subscriptions to the Management Team, "Requests for a price outside the team pricing limit; the answer back", sent by this capability and received by `mgmt:capability/above-limit-price-decision`; no new row (open register 2 pt2-028). In the graph this capability `precedes` that decision, only for a price, credit or refund outside the team pricing limit, not `requires`: most prices never leave the team (open register 2 mgmt2-010).
 - Pricing & subscriptions records no count of exceptions to the team pricing limit and owes no report of them; each above-limit price decision is already a recorded exception, and Governance reads their number from those records when it reviews the limit (open register 2 mgmt2-058).
 
+- In Governance, the chief executive officer (`mgmt:role/chief-executive-officer`) decides a price, credit or refund above the team pricing limit, and the Corporate secretary (`mgmt:role/corporate-secretary`) records the exception and returns it to the team (third open register R-31, mgmt3-108 and mgmt3-109, The Board, 10 December 2026). These are Management Team roles; this capability only sends the request and receives the answer.
+- What the limit measures (third open register P-31, P-63 and P-64; policy content set by The Board, 10 December 2026, draft): a discount counts as price, and the team pricing limit allows a discount up to 20% off the published price; a credit or refund up to one month's fees, measured as the amount plus every other discretionary credit or refund to the same customer in the last 12 months (credits promised in the signed contract do not count). The Management Team sets the upper dollar cap at the first operating budget (K-18). Until Governance sets the limit and Business Support publishes it, prices still stand and are re-checked once it is published (Go-to-Market 7).
+- The team cannot reach consensus on a price: the general route applies ([Consensus decision-making](consensus-decision-making.md)). By The Board's escalation answers (third open register E-0 to E-2, `open-register-3/REVISIT.md`), Business Support facilitates, then the Management Team decides, and its decision binds the team once the team and facilitation have both failed (K-03); nothing specific to prices is added.
+
 Not settled; each is an open question:
 
-- What the limit measures is not defined.
-- The team cannot reach consensus on a price: the general route applies ([Consensus decision-making](consensus-decision-making.md)); nothing specific to prices is recorded.
+- The limit is not yet set by Governance or published in the service catalog, and no context-map row lands it in Pricing & subscriptions (open question 4).
 
 ## Rules it depends on
 
@@ -100,7 +104,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The team pricing limit has no value and nothing says what it measures (Product Team domain map, open question 1). By decision, until it has a value prices stand and are re-checked once one is published (steward survey, Go-to-Market 7).
+1. Settled in content (third open register P-31, P-63 and P-64, The Board, 10 December 2026, draft): what the team pricing limit measures and its form (Exceptions). Still open: Governance has not set it and Business Support has not published it, and the Management Team's dollar cap waits for the first operating budget (Product Team domain map, open question 1). By decision, until it is published prices stand and are re-checked once it is (steward survey, Go-to-Market 7).
 2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request; the answer approves that one price as a recorded exception and leaves the limit unchanged. Settled (open register 2 pt2-028): the existing two-way row Pricing & subscriptions to the Management Team carries the request; no new row.
 3. Settled (steward survey, Go-to-Market 6): every new price and every price change is agreed by the team's consensus.
 4. Settled for the advice (second open register, Q-089 b and Q-053, confirmed by The Board on 10 December 2026): pricing advice has its own two-way row between Pricing, budgeting & expense advisory and Pricing & subscriptions (the request out from Price setting, the advice back), and the existing Team budget & P&L row narrows to expense, budget and funding advice. Still open: no context-map row lands the published limit in Pricing & subscriptions (the service catalog row lands in Purchasing & outside services, and the Management row on limits in Consensus decisions & escalation).

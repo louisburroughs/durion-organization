@@ -127,7 +127,7 @@ Not reported: an edge from Pattern catalog curation (stage 1), since whether the
 
 1. What counts as proven, and whether a sandbox demonstration is enough (entry, open question 1): precondition 4.
 2. Decided: an approved observability pattern and a confirmed demonstration are required before publication (steward survey, Architecture & Standards 11): preconditions 2 and 3, guarantee 3.
-3. Retirement is decided (Architecture & Standards 12; guarantee 6). Decided for what makes an architecture retired and who decides (guarantee 6; tech-049). Open: which role decides between revising and withdrawing the pattern (parked, tech-095), and whether the context-map row "observability patterns" also carries the notice to Reliability & observability practices (entry, open question 3).
+3. Retirement is decided (Architecture & Standards 12; guarantee 6). Decided for what makes an architecture retired and who decides (guarantee 6; tech-049). Settled (The Board, R-50, third open register): the Reference architect decides between revising and withdrawing the pattern, with the Observability tooling engineer and the Component maintainer contributing. Open: whether the context-map row "observability patterns" also carries the notice to Reliability & observability practices (entry, open question 3).
 4. What a published architecture contains (entry, open question 4).
 5. Whether it is a recommendation the register holds (entry, open question 5).
 6. Whether it must draw on catalogued patterns (entry, open question 6).

@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-07)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-018; R-26)
 ---
 
 # Standards exception and non-conformance handling: capability contract
@@ -101,12 +102,12 @@ None in `mgmt:journey/certification-and-external-audit` now: certification findi
 - Specification: [`../specifications/standards-exception-and-non-conformance-handling.feature`](../specifications/standards-exception-and-non-conformance-handling.feature)
 - Rules: none in the catalog yet.
 - Decisions: Management domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?"
-- Cross-domain contracts: [`standards-to-product-engineering-exception-requests-and-decisions`](standards-to-product-engineering-exception-requests-and-decisions.md). The Technical Team's advice travels on a row the Technical Team owns ("advice on a team's request for an exception"); no contract for it yet.
+- Cross-domain contracts: [`standards-to-product-engineering-exception-requests-and-decisions`](standards-to-product-engineering-exception-requests-and-decisions.md); [`standards-to-enterprise-risk-exception-and-shortfall-risk`](standards-to-enterprise-risk-exception-and-shortfall-risk.md) (third open register, mgmt3-018). The Technical Team's advice travels on a row the Technical Team owns ("advice on a team's request for an exception"); no contract for it yet.
 
 ## Open questions
 
 1. Decided (Shared Operations 3): an exception request, the risk registered, the standard applying meanwhile.
 2. Decided (Shared Operations 3): a security policy goes to Security policy & risk, a legal obligation cannot be excepted; no row yet carries such a request to Security policy & risk.
 3. Decided (mgmt-068): the register of exceptions is this capability's record. Decided (mgmt2-054): conditions, an end date and a review at lapse for every exception; at lapse it ends unless renewed or turned into a change to the standard; the risk entry is closed or reassessed with it (guarantees 12 and 13). Still open: the maximum length and the review interval (policy content; entry, open question 3).
-4. Decided: the link to Enterprise risk is the row Standards to Enterprise risk (Shared Operations 3); `mgmt.undecided.exception-risk-link-not-agreed` is retired (The Board, C-07, 10 December 2026). Still open: the links from checks and control testing, and from teams other than Product Teams (entry, open questions 5 and 6).
+4. Decided: the link to Enterprise risk is the row Standards to Enterprise risk (Shared Operations 3); `mgmt.undecided.exception-risk-link-not-agreed` is retired (The Board, C-07, 10 December 2026); the cross-domain contract and its two events are written (third open register, mgmt3-018). Decided (The Board, R-26): in a Product Team the Governance liaison sends an exception request and the Product engineer prepares it. Still open: the links from checks and control testing, and from teams other than Product Teams (entry, open questions 5 and 6).
 5. Decided (Shared Operations 3): certification findings go to Compliance.

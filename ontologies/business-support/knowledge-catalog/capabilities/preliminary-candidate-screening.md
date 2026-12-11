@@ -98,4 +98,4 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 8. What the "reasons" must contain, and whether they are kept in the applicant record. They are personal data about each candidate.
 9. A screening in which no candidate passed the filter: no source says what is handed over.
 10. A challenge to the shortlist or its reasons (`bss:journey/screening-challenge-review`, stage 1 gap: no capability receives one).
-11. For the Business Support Team's own hiring, no context-map row carries "screened candidates" to its own Membership & hiring; the row and the cross-domain contract are with Product Teams only.
+11. *Settled in part 10 December 2026 (third open register, bss3-028):* the Business Support, Technical and Management Teams' own hiring asks for screening as a Product Team does (Q-112): from each team's own selection capability with its own events, on new rows from its Membership & hiring to Candidate screening support. Business Support approves nothing about the request. The rows, their cross-domain contracts and the teams' event ids are still to be written.

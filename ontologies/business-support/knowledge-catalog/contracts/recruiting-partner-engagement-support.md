@@ -22,9 +22,9 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 | The chosen partner | Which recruiting partner the team chose (a business, not a person) | The requesting team | no | always |
 | The partner's terms | What the partner offers and asks | Recruiting partners & agencies (external party, through an anti-corruption layer) | no | always |
 | Partner contract draft | The drafted contract | Contract support (Legal), provided by a third-party expert service | no | always |
-| Delegated signature and outside-buying limits | The limits a contract and an order must fit; values not yet defined | Governance (Management Team), published in Service catalog & service levels | no | always |
+| Delegated signature and outside-buying limits | The limits a contract and an order must fit; set relative to the team's approved yearly budget (P-31; no separate Business Support limit, P-05), the upper dollar cap not yet set | Governance (Management Team), published in Service catalog & service levels | no | always |
 | Privacy impact check result | Whether the partner's handling of personal data passed | Privacy & data protection (`bss:capability/data-protection-impact-checks`; People Enablement 10) | no | when the partner will handle personal data |
-| Vendor security check result | Whether the partner meets the vendor security requirements | Security policy & risk (`bss:capability/vendor-security-requirements`; People Enablement 10; open register bss-041) | no | when the partner will handle personal data |
+| Vendor security check result | Whether the partner meets the vendor security requirements | Security policy & risk (`bss:capability/vendor-security-requirements`; People Enablement 10; open register bss-041); read from `bss:event/vendor-security-requirements/vendor-assessment-result-approved` (third open register, bss3-024) | no | when the partner will handle personal data |
 | Risk acceptance or exception | The owning team's written, time-limited acceptance of the risk within appetite where the policy allows it, or an exception recorded in Security policy & risk | The owning team; Security policy & risk | no | only when a check has failed |
 
 ## Outputs
@@ -91,7 +91,7 @@ The specification of `bss:capability/preliminary-candidate-screening` has "a rec
 ## Open questions
 
 1. **No context-map row links Recruiting partner sourcing to the Product Teams** (see [`recruiting-partner-search.md`](recruiting-partner-search.md), open question 1). No cross-domain contract is written for this service.
-2. The values of the outside-buying and delegated-signature limits (known gap in `CLAUDE.md`).
+2. The values of the outside-buying and delegated-signature limits. Engaging a recruiting partner has no separate Business Support limit: the Management Team's outside-buying limit applies, and above it the above-limit route (third open register, P-05; the same limit Procurement Advisory applies, R2-4.19). P-31 sets them relative to the team's approved yearly budget (one purchase up to 10%; signature within that, 12 months or less, on standard terms) with an upper dollar cap The Board sets at the first operating budget; the cap has no value yet, and an above-limit purchase is decided by the CEO (R-31).
 3. Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (entry, open question 3).
 4. What a partner contract must say about candidates' personal data: privacy requirements not written; outside law not in the RAG (entry, open question 4). That the checks are conditions of engagement is decided (precondition 3).
 5. What happens when the partner withdraws, or Contract support's outside provider cannot deliver: no source.

@@ -14,8 +14,9 @@
 # Decided 7 December 2026: a version is recorded at approval and is in force from release (Product Evolution 16); the
 #          whole history passes on a transfer, with its holds (Product Evolution 15).
 # Not specified because undecided: who holds the history after a transfer (pt:journey/product-transfer, stage 2); how long the history is kept and whether it is ever disposed of; whether
-#          the approver recorded is a role, the team or a person; whether the evidence behind a version is part of the
-#          history.
+#          the evidence behind a version is part of the history.
+# Decided 10 December 2026 (third open register, R-39): the approver recorded is "the team" with the team decision
+#          record id where consensus is needed, or the role id for an ordinary entry; never a person's name.
 Feature: Catalog version history
   Keeping the history of approved meaning so that the team can establish which version of a term or rule was in force
   at a given time and who approved it.
@@ -65,6 +66,19 @@ Feature: Catalog version history
     Then the history holds a note on the evidence's provenance: source withdrawn on the date
     And the Catalog steward is told
     And no recorded version of meaning is changed by the note
+
+  # Basis: third open register, R-39 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 1
+  Scenario Outline: The approver is recorded as the source of authority, never as a person
+    Given the meaning of <item> has been approved
+    When the Catalog steward records its version
+    Then the history records as approver <approver>
+    And no person's name is recorded as approver
+
+    Examples:
+      | item                                | approver                                                 |
+      | the first model                     | "the team" with the id of the team decision record       |
+      | an agent tool exposure              | "the team" with the id of the team decision record       |
+      | an ordinary entry                   | the role id the team's decision rights name for approving it |
 
   # Basis: steward survey, Product Evolution 15
   Scenario: The whole history passes on a transfer, with its holds

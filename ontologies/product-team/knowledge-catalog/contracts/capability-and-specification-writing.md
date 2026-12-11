@@ -26,7 +26,7 @@ Promises the team, and Catalog stewardship & change control, that the product's 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The product's user stories | The existing stories, and for an existing product the inventory's record of their authority and currency | Product engineer (graph contributing role). Open: no context-map row carries them from Product engineering (open question 1) | no | always |
+| The product's user stories | The existing stories, and for an existing product the inventory's record of their authority and currency | Product engineer (graph contributing role), from Product engineering on the two-way row Catalog stewardship & change control and Product engineering ("stories back as evidence"; third open register, pt3-043.12, 10 December 2026), reaching this subdomain inside the Product Ontology domain | no | always |
 | Candidate capabilities | Capabilities proposed per subdomain where stories are thin (guide 8, step 15, *Proposed*) | Domain modeling & context mapping | no | when stories are thin |
 | The placement | The subdomain each capability belongs to | Domain modeler (graph contributing role) | no | always |
 | Actors, roles and journeys | The actors, roles and journeys the traceability record links | Actor, role and journey modeling (journey stage 11) | no | always |
@@ -39,7 +39,7 @@ Promises the team, and Catalog stewardship & change control, that the product's 
 | The capability's traceability record | Actors, goal, preconditions, exceptions, and links to the specification, contract, journeys, owning domain and rules | Contracts & MCP tool catalog; Catalog stewardship & change control for approval as meaning | no |
 | The specification | Acceptance criteria in Gherkin, each scenario a business outcome, with the rules each depends on named | Catalog stewardship & change control (Catalog steward, "preparation of specifications for approval") | no |
 | Rules and terms found | The rules scenarios depend on and the new terms they use | Rule classification and state modeling; Glossary drafting | no |
-| Specifications for tests | The approved specification, from which tests are built | Product engineering. Open: no context-map row carries it (open question 1) | no |
+| Specifications for tests | The approved specification (Gherkin), from which stories are built and tests written | Product engineering, on the two-way row Catalog stewardship & change control and Product engineering (pt3-043.12), once approved as meaning | no |
 
 ## Preconditions
 
@@ -68,7 +68,6 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | The Contract and tool curator declines a specification's acceptance criteria | `pt.declined.acceptance-criteria-not-accepted` | It stays a draft and does not go forward | Change the scenarios and propose them again |
 | A specification is to be used as approved meaning and the catalog has not approved it | `pt.not-ready.specification-meaning-not-approved` | It is not treated as approved (guarantee 4) | Take it to Catalog stewardship & change control |
 | Writing a specification is asked to make or approve a rule | `pt.not-permitted.specification-writing-makes-no-rule` | No rule is made (guarantee 5) | Pass the rule to rule classification |
-| Stories are to be received from, or specifications passed to, Product engineering and no context-map row carries them | `pt.undecided.stories-and-specifications-link` | Nothing is assumed about what crosses | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -96,7 +95,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 
 ## Open questions
 
-1. No context-map row carries stories in from, or specifications out to, Product engineering (entry, open question 1).
+1. *Decided* (third open register, pt3-043.12, 10 December 2026): a two-way row Catalog stewardship & change control and Product engineering carries approved capability specifications (Gherkin) for building stories, and stories back as evidence of behaviour (Product Ontology 17 treats stories as evidence). `pt.undecided.stories-and-specifications-link` retires once the row is drawn. No cross-domain contract or event for the row is written yet.
 2. The Technical Team's "specification & contract templates" row lands in a different subdomain (entry, open question 2).
 3. Who approves meaning (entry, open question 3).
 4. Whether the curator's approval and the Catalog steward's preparation are one check or two (entry, open question 4).

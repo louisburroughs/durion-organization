@@ -56,6 +56,7 @@ Promises the team's members that a sandbox they ask for within the limits is cre
 4. The team's sandboxes are its own, provided in SRE, and not the Technical Team's tools-development sandboxes (scenario "The team's sandboxes are its own"; policy points 1 and 2).
 5. A sandbox is removed on request (scenario "A sandbox is removed on request").
 6. No customer or production personal data, and no usability session material, is placed in a sandbox without an exception from Security policy & risk (scenarios "A sandbox receives only synthetic or masked data" and "Other data enters a sandbox only with an exception"; Product Development 15).
+7. A Technical Team validation run (Generalization & validation) may use one of the team's sandboxes when the team chooses to host it: the item comes in and the outcome goes back, on the two-way row between Generalization & validation and SRE. It is the team's own choice, with no gate on either side; the sandbox stays the team's, and guarantees 3, 4 and 6 still apply to it (third open register, pt3-034 option B and tech3-034, 10 December 2026; Q-126). *Draft; no specification scenario yet.*
 
 It promises nothing about retiring sandboxes nobody asks to remove (open question 2).
 
@@ -69,7 +70,7 @@ It promises nothing about retiring sandboxes nobody asks to remove (open questio
 | A sandbox would be used to run the product for customers | `pt.not-permitted.sandbox-used-as-production` | It is not so used (guarantee 3) | Deploy through DevOps (Release deployment) |
 | Data that is not synthetic or masked is to enter a sandbox with no exception | `pt.not-permitted.production-data-in-development-store` | It is not placed there (guarantee 6) | Use synthetic or masked data, or ask Security policy & risk for an exception |
 | A sandbox nobody asks to remove is to be retired, or its cost is to be settled | `pt.undecided.sandbox-retirement-and-cost` | The sandbox stays; nothing is removed on an assumption | Stop and raise the open question (open question 2) |
-| Someone outside the team asks to use the team's sandbox | `pt.undecided.sandbox-use-outside-the-team` | No access is given on an assumption | Stop and raise the open question (open question 4) |
+| Someone outside the team, other than a Technical Team validation run the team chooses to host (guarantee 7), asks to use the team's sandbox | `pt.undecided.sandbox-use-outside-the-team` (narrowed, third open register pt3-034) | No access is given on an assumption | Stop and raise the open question (open question 4) |
 | The cloud or technology provider the sandbox runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No sandbox is created or removed | Try again |
 
 ## Rules enforced
@@ -100,6 +101,6 @@ Edges within `pt:journey/feature-delivery`.
 1. Settled on 7 December 2026 (Product Development 15): synthetic or masked data only; anything else needs an exception in Security policy & risk. Needs agreement from `bss-data-management-security`; no context-map row yet carries the exception from Security policy & risk to SRE. What counts as masked enough is not recorded.
 2. Retiring sandboxes nobody asks to remove, and their cost (journey-map gap, stage 4).
 3. What the sandbox template and limits hold, and how a change to them is agreed.
-4. Whether anyone outside the team may use its sandbox.
+4. Whether anyone outside the team may use its sandbox. Settled in part (third open register, pt3-034 option B, 10 December 2026): a Technical Team validation run may, at the team's own choice (guarantee 7). Still open for anyone else.
 5. The external-party row for cloud and technology providers lands in DevOps, not SRE.
 6. No Product Team capability keeps a sandbox apart from production.

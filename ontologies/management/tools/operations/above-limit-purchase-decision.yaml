@@ -28,11 +28,12 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: always
-        note: "On the existing two-way row 'Above-limit purchases for decision and signature; the signature result back' (Management context map row 293; Q-024). No cross-domain contract is written for it."
+        note: "On the existing two-way row, widened 'Above-limit purchases for decision and signature; the decision (a recorded exception, or declined with reasons) and the signature result back' (Management context map row 293; Q-024; pt3-031). No cross-domain contract is written for it."
       - fact: "The outside-buying limit in force"
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
+        note: "Draft value (The Board, P-31, 10 December 2026): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets at the first operating budget (K-18, not The Board). Not yet published in the service catalog."
     outputs:
       - fact: "The review of the request"
         to: "mgmt:subdomain/governance"
@@ -50,11 +51,11 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver: "The accountable role for above-limit purchases, not yet named (Management domain map, open question 13)"
+      approver_role: "mgmt:role/chief-executive-officer"
       moment: before_effect
       what_is_approved: "That the review is complete enough to decide on; never the exception itself."
     open: true
-    open_note: "The accountable role is not named and the limit has no value yet. Callers are candidates by analogy with above-limit-price-decision."
+    open_note: "The CEO decides (The Board, R-31). The limit has a draft value (P-31) but is not yet published in the service catalog."
 
   - id: "mgmt:operation/above-limit-purchase-decision/approve-purchase-exception"
     purpose: "Approve one purchase above the outside-buying limit as a recorded exception."
@@ -76,24 +77,25 @@ operations:
       - fact: "The answer to the request"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-        note: "The team carries the recorded decision with the purchase to Payables (team-purchase-payment)."
+        note: "The team carries the recorded decision with the purchase to Payables (team-purchase-payment, which requires it above the limit: mgmt3-029). The exception is read as a count and a reason at the limit's review (mgmt3-062)."
     preconditions: [1, 2]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 6]
     errors:
       - "mgmt.not-ready.above-limit-purchase-not-approved"
     permission: "mgmt:permission/above-limit-purchase-decision/approve-purchase-exception"
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver: "The accountable role for above-limit purchases, not yet named (Management domain map, open question 13)"
+      approver_role: "mgmt:role/chief-executive-officer"
       moment: before_effect
       what_is_approved: "That this one purchase is allowed as an exception."
-    open: true
-    open_note: "The accountable role is not named; the caller listed is a candidate only."
+    open: false
+    open_note: "The CEO decides; the Corporate secretary records the exception and returns it to the team (The Board, R-31)."
 
   - id: "mgmt:operation/above-limit-purchase-decision/decline-purchase-exception"
     purpose: "Return a request to buy above the limit unapproved to the team, with reasons."
@@ -119,19 +121,20 @@ operations:
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver: "The accountable role for above-limit purchases, not yet named (Management domain map, open question 13)"
+      approver_role: "mgmt:role/chief-executive-officer"
       moment: before_effect
       what_is_approved: "That the request is returned unapproved with reasons."
-    open: true
-    open_note: "The accountable role is not named; the caller listed is a candidate only."
+    open: false
+    open_note: "The CEO decides; the Corporate secretary records the decline and returns it to the team (The Board, R-31)."
 
 events: []
 
 open_questions:
-  - "The accountable role (Management domain map, open question 13); callers and approver are candidates only."
+  - "Roles (The Board, R-31, 10 December 2026): the CEO decides and approves; the Corporate secretary records and returns. The graph has no owned_by edge yet (listed for the steward)."
   - "No cross-domain contract carries the team's request to Governance; the row exists in both context maps (row 293) but no contract is written."
   - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."

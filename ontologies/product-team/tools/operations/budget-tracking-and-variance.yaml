@@ -51,12 +51,17 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: open
-        note: "Usage is never a basis for charging; what the report adds is open (contract open question 5)."
+        note: "Usage is never a basis for charging; what the report adds is open (contract open question 5). Read by the Team finance steward for its own team only (R-09); no group under 5 is reported (P-15)."
+      - fact: "The tracked capacity cost: what running the product cost in cloud and technology capacity, from the providers' own figures"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "On the existing row DevOps to Team budget & P&L, Capacity cost (third open register, pt3-047). Reconciled here against the spend the Management Team reports back; this capability never changes the books."
       - fact: "Revenue and cost actuals for the period, including the cost of issued service credits and refunds"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
-        note: "From the books (steward survey, Finance 8 and 10). An issued credit or refund is a cost that reduces net subscription profit. No context-map row or cross-domain contract carries the actuals yet (contract open question 3)."
+        note: "From the books (steward survey, Finance 8 and 10). An issued credit or refund is booked as a cost in the period the books record it (Finance 10; K-23); a closed period is never reopened (P-20). No context-map row or cross-domain contract carries the actuals yet (contract open question 3)."
     outputs:
       - fact: "The comparison: actuals against the agreed budget for the period, with the variances"
         to: "pt:subdomain/team-budget-pl"

@@ -45,7 +45,7 @@ operations:
         from: "mgmt:subdomain/team-budget"
         personal_data: false
         required: always
-        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending; for larger items the board through Board reporting. The amount that separates them is parked (#659); no context-map row carries either."
+        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending (an item in the board-approved annual budget); the board through Board reporting for anything outside that budget, any single commitment above 5% of the annual operating budget, or any commitment longer than 12 months (The Board, P-39, mgmt3-079). No context-map row carries either."
       - fact: "That a contract with the supplier is in force"
         from: "open"
         personal_data: false
@@ -55,7 +55,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "Open: not yet defined."
+        note: "Set for teams (The Board, P-31, mgmt3-075); whether it binds the corporation's own purchases is not recorded."
     outputs:
       - fact: "The proposed order"
         to: "mgmt:role/corporate-buyer"
@@ -67,7 +67,7 @@ operations:
       - "mgmt.not-ready.supplier-not-chosen"
       - "mgmt.not-permitted.product-team-own-purchase"
       - "mgmt.undecided.purchase-need-handover-not-agreed"
-      - "mgmt.undecided.purchase-without-confirmed-budget"
+      - "mgmt.not-ready.capital-decision-not-recorded"
       - "mgmt.undecided.purchase-contract-and-signature"
       - "mgmt.undecided.outside-buying-limit-not-defined"
     permission: "mgmt:permission/corporate-purchasing/propose-purchase-order"
@@ -82,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The order: what is bought for the corporation, and from which supplier."
     open: true
-    open_note: "A recorded capital decision is required (Shared Operations 9), but the line between routine and larger spending is parked (#659). Whether a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5). The new code `mgmt.not-ready.capital-decision-not-recorded` is to be defined in errors.md before it is listed here."
+    open_note: "A recorded capital decision is required (Shared Operations 9); the line between routine and board spending is set (The Board, P-39, third open register), so purchase-without-confirmed-budget is no longer raised here. Financing counsel: the Investor relations officer or the Treasurer instructs, by kind of financing (R-14); counsel holds the candidate role Outside financing counsel (R-19, a role not yet in the graph). Whether a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5)."
 
   - id: "mgmt:operation/corporate-purchasing/approve-purchase-order"
     purpose: "Approve a proposed order, so that it may be placed and the corporation's money committed."

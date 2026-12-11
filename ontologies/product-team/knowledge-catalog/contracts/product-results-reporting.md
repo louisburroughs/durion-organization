@@ -61,7 +61,9 @@ Which inputs must be present before a report is drafted, and whether the team mu
 4. Recording funding as received changes no budget: the team's operating budget is unchanged until the team agrees a revised budget by consensus (scenario "Funding received does not by itself revise the operating budget"; `pt:catalog/contract/operating-budget-planning`; `pt:catalog/invariant/consensus-not-voting`).
 5. It sends no request for funding beyond the team's budget, and a product results report is never treated as one: extra funding is a separate funding request to Product portfolio management, which decides with Capital planning (scenario "A request for extra funding does not travel as product results"; Finance 9).
 
-It promises nothing about which results a report holds or how often one is made, about what the Management Team decides or by when, or about whether a portfolio decision binds the roadmap (open questions 2, 3 and 5). It decides no funding, sets no funding envelope and agrees no budget.
+6. A product that is not yet profitable is reported against its own funding envelope, which the Management Team set at the investment decision from the costed business model and releases in phases, reviewing it at each one (third open register P-01, bss3-049, 10 December 2026; draft). A report that shows missed milestones, losses beyond the envelope over a set number of periods, or a team that cannot keep the product supported is input to a review by Product portfolio management, never an automatic decision (P-56, pt3-061; figures decided later). No scenario yet.
+
+It promises nothing about which results a report holds or how often one is made, about what the Management Team decides or by when, or about whether a portfolio decision binds the roadmap (open questions 2, 3 and 5). It decides no funding, sets no funding envelope and agrees no budget. `pt.undecided.funding-of-unprofitable-product` is no longer raised here (P-01).
 
 ## Error behaviour
 
@@ -77,7 +79,6 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A report is to be drafted and it cannot be said which results it must hold or which period it covers | `pt.undecided.product-results-content-undefined` | Open: nothing is fixed | Stop and raise the open question (open question 2) |
 | Funding or capacity received is to be supplied to Team budget & P&L | `pt.undecided.portfolio-decisions-handover-to-budget-not-agreed` | Open: no context-map row carries it; nothing is passed on an unrecorded link | Stop and raise the open question (open question 3) |
 | The team disagrees with a portfolio decision it has received | `pt.undecided.portfolio-decision-contested-by-team` | The decision is held as received (guarantee 3) | Stop and raise the open question (open question 5) |
-| The product is not yet profitable and its funding is in question | `pt.undecided.funding-of-unprofitable-product` (existing code) | Open | Stop and raise the open question (Product Team domain map, open question 4) |
 | The Management Team has no results to work from | `mgmt.not-ready.product-results-missing` (Management Team's code, investment case management) | No investment case is drafted on assumed results | Have a report drafted, approved and handed over |
 | A funding envelope is to change between planning rounds | `mgmt.undecided.funding-envelope-change-between-rounds` (Management Team's code, capital allocation) | Open, on the Management Team's side | Stop and raise the open question |
 

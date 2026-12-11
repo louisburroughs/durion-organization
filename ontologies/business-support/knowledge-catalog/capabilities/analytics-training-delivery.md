@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 ---
 
 # Analytics training delivery
@@ -71,6 +72,7 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **What is recorded about participants** (Marketing & Analytics Enablement 6): only a count of participants per team and session, held in Business analytics methods & training; no named participants.
 - **Who approves** (Marketing & Analytics Enablement 7): the Analytics methods steward approves a training's method content; the Marketing and analytics trainer approves delivery.
 - **Review** (Marketing & Analytics Enablement 5): the training offer is reviewed by this capability at the library's scheduled review.
+- **Review point, notice period and who marks** (third open register, P-02, P-03 and R-04; draft): the offer is reviewed once a year from its publication, and earlier if usage reports show no use for six months; a retired offer stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive; the Analytics methods steward proposes and approves the keep, revise or retire mark, and the Marketing and analytics trainer supplies the delivery evidence.
 
 Resting on the graph's mode (candidate):
 

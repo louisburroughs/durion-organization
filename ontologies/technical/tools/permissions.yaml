@@ -386,6 +386,16 @@ permissions:
   ai_agent: with_person
   description: See which agent observability tooling is offered to Product Teams; shows no agent's trail or log.
   described: true
+- id: tech:permission/agent-action-observability/hand-over-security-relevant-finding
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/hand-over-security-relevant-finding
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -2216,26 +2226,6 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the Management Team returned on an escalated issue, as direction for the team to take up; it never records a team decision.
   described: true
-- id: tech:permission/escalation-to-management/record-board-referral
-  capability: tech:capability/escalation-to-management
-  kind: command
-  operations:
-  - tech:operation/escalation-to-management/record-board-referral
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: TODO
-  described: false
-- id: tech:permission/escalation-to-management/record-board-answer
-  capability: tech:capability/escalation-to-management
-  kind: command
-  operations:
-  - tech:operation/escalation-to-management/record-board-answer
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: TODO
-  described: false
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
   kind: query
@@ -2934,8 +2924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Warn the adopters named in the one register, and Shared services management, that released tooling for a mandatory change is faulty, once a Pipeline tooling engineer approves the warning.
+  described: true
 - id: tech:permission/mandatory-change-tooling/read-tooling-check-result
   capability: tech:capability/mandatory-change-tooling
   kind: query
@@ -3294,8 +3284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record a decision not to adopt a registered model that a team chose to share, with its reason; never recorded as an adoption.
+  described: true
 - id: tech:permission/model-adoption-record/list-recorded-adopters
   capability: tech:capability/model-adoption-record
   kind: query
@@ -3714,8 +3704,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Warn the adopters of released ontology pipeline steps that the steps are faulty, after approval; runs and repairs nothing in a team's pipeline.
+  described: true
 - id: tech:permission/ontology-check-integration/read-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: query

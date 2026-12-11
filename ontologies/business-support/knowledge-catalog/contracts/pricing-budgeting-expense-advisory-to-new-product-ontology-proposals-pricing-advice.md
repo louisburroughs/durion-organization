@@ -1,0 +1,99 @@
+---
+id: bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/pricing-budgeting-expense-advisory
+  to: pt:subdomain/new-product-ontology-proposals
+  carries: "Pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back"
+  maps:
+    - ontologies/business-support/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - bss:subdomain/pricing-budgeting-expense-advisory
+  - pt:subdomain/new-product-ontology-proposals
+sources:
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+  - bss:catalog/capability/pricing-advice
+  - bss:catalog/contract/pricing-advice
+  - bss:catalog/specification/pricing-advice
+  - bss:catalog/policy/financial-advice-is-advisory
+  - mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
+  - pt:catalog/capability/product-business-model-outline
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-032, P-31)
+---
+
+# Pricing, budgeting & expense advisory to New product & ontology proposals, pricing advice for a proposed product: cross-domain contract
+
+Promises those proposing a new product, when they ask, pricing options and their effect for the proposed product, as advice, checked against the team pricing limit as it would apply. It never authorizes the product. Written because the third open register (bss3-032, 10 December 2026) decided one contract per row for pricing advice, with a new event for a proposed product.
+
+## Context-map link realized
+
+- Business Support context map, section 4, Product Teams: "Pricing, budgeting & expense advisory | Pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back (Q-089) | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
+- Product Team context map, Business Support Team: the mirror row in New product & ontology proposals (`ontologies/product-team/domain-models/context-map.md`; drawn by the cartographer under Q-089, wording not checked here).
+
+Not this link: advice on an existing product's prices travels to Pricing & subscriptions ([`pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice.md`](pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice.md)).
+
+## Owner
+
+Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory) owns the meaning of the advice. New product & ontology proposals (Product Team, Product Evolution), where the candidate role Venture proposer sits, is its customer and owns the proposal. Whether the proposal becomes a venture is the Management Team's decision. The id of the request event is the Product Team's to name (bss3-032).
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Pricing options and the effect of each, for a proposed product, as advice | Options grounded in cost estimates and comparable products, checked against the team pricing limit as it would apply, with no profit participation figure (capability contract, guarantee 8; Financial Advisory 10), on the event `bss:event/pricing-advice/proposed-product-pricing-options-given` | no | When the proposers ask and the accountable role has approved the options (capability contract, guarantee 7). Read by `pt:capability/product-business-model-outline` as a `conditional` input, never a precondition of the outline or of the venture proposal (Q-089 a) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Request for pricing advice | That those proposing the product ask; asking is their choice | no | To start. Event id: the Product Team's to name (bss3-032) |
+| The pricing question | What is to be priced in the proposed business model. Whether the business model outline is what is handed over is Open (capability entry, open question 6) | no | With the request |
+
+## Permitted interactions
+
+Kind of interface: a **service on request**. It is never an approval gate on the proposal (context-map design rules; policy `financial-advice-is-advisory`).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| New product & ontology proposals (Product Team) | Ask for advice, or not; use it in the business model outline, or not | Present the advice as the Management Team's decision on the proposal |
+| Pricing, budgeting & expense advisory (Business Support) | Set out options and their effect for the proposed product | Authorize the product or say whether it should be authorized; give a profit participation figure for a product with no profit (Financial Advisory 10); charge for the advice |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Team pricing limit | Business Support | Applied as it would apply to the proposed product (Financial Advisory 10). Values decided by The Board (P-31); not yet published |
+| Advice (as opposed to approval) | Business Support | Governs the whole link |
+| Pricing option | none | In no glossary; what it contains is Open (capability entry, open question 9) |
+
+## Error behaviour
+
+Codes are raised by the capability contract ([`pricing-advice.md`](pricing-advice.md)) and defined in [`errors.md`](errors.md).
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| No pricing question has been stated | `bss.not-ready.pricing-question-not-stated` | States what is to be priced, then asks again |
+| The team pricing limit is not yet published with its values | `bss.undecided.delegated-limit-values` | Waits for publication; its proposal is unaffected |
+| The accountable role does not accept the prepared options | `bss.declined.pricing-options-not-accepted` | Nothing is given yet; the options are prepared again |
+
+## Links
+
+- Capability contracts on each side: [`pricing-advice.md`](pricing-advice.md); Product Team side: `pt:capability/product-business-model-outline` (its tool design has no `consumes` entry yet; the consuming operation is `pt-product-evolution`'s to name).
+- Specification: [`../specifications/pricing-advice.feature`](../specifications/pricing-advice.feature)
+- Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`venture-authorization-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/venture-authorization-reserved-to-the-management-team.md)
+
+## Open questions
+
+1. The id of the request event, and the consuming operation on the Product Team side: the Product Team's to name (bss3-032).
+2. Where the cost estimates come from (capability entry, open question 3).
+3. Whether `bss.undecided.pricing-advice-for-proposed-product` retires now that the row and this contract exist (capability contract, open question 12).
+4. The Product Team mirror row's wording was not checked here (cartographer).

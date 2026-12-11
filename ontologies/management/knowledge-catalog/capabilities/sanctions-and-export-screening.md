@@ -53,8 +53,12 @@ The party is cleared or blocked, the decision is recorded, and the one who refer
 Settled by a recorded decision:
 
 - Someone other than Compliance is asked to decide a screening result. The screening sits in Compliance; Business Support's advice is advice and a Product Team's classification of its product is not a screening ([policy](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)).
+- A counterparty in a financing or a corporate transaction is screened here, not in the diligence findings of `mgmt:capability/due-diligence-support` (a note, not a condition on the diligence; third open register, mgmt3-055). The counterparty stays behind Strategy's anti-corruption layer.
+- Before a team signs its own vendor contract inside its limits, a Compliance screening result is always on record (third open register, P-11, Business Support's policy content; `bss-legal`).
 
 Not settled; each is an open question:
+
+- What may be disclosed to a blocked party after a match (US federal sanctions and trade first, Canada second). A research note "Dealing and communicating with sanctioned parties" is to be added once its sources' licence is known (third open register, E-07, mgmt3-114); none is in the RAG.
 
 - A true match: whether a report or a licence application must follow is not modelled (gap, `mgmt:journey/sanctions-screening`, stage 3).
 - A screening list changes: how existing customers are rescreened, and what happens to a live subscription on a match (gap, same journey, stage 5).

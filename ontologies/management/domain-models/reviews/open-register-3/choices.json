@@ -1,0 +1,3169 @@
+[
+ {
+  "ids": [
+   "bss3-049"
+  ],
+  "header": "Pre-profit",
+  "question": "This sets how much a team may spend before it earns, and how often that is checked. How should Durion fund a product that does not yet make a profit?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Own funding envelope (Recommended)",
+    "description": "Each approved product gets its own amount and period, from its costed business model. Recommended by bss-financial-advisory."
+   },
+   {
+    "label": "One company-wide cap",
+    "description": "One cap on the total for all such products, as a share of the capital available."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until Durion has raised capital and has its first product proposals."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-050"
+  ],
+  "header": "Retired",
+  "question": "Teams could still ask for it afterwards. How long should a retired method, template or training offer stay readable, marked retired, before it moves to the archive?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "90 days (Recommended)",
+    "description": "Stays readable and marked retired for 90 days after the retirement is approved, then goes to the archive. Recommended by bss-marketing-analytics-enablement."
+   },
+   {
+    "label": "30 days",
+    "description": "A quicker clean-up of the library."
+   },
+   {
+    "label": "Until next review",
+    "description": "Removal always comes at the next scheduled review (see the review question)."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-051"
+  ],
+  "header": "Review cycle",
+  "question": "This decides how quickly out-of-date material is found. How often should each method, template and training offer be reviewed?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Yearly, early if unused (Recommended)",
+    "description": "Review once a year from publication, and earlier if usage reports show no use for six months. Recommended by bss-marketing-analytics-enablement."
+   },
+   {
+    "label": "Every six months",
+    "description": "A review every six months, with no early trigger."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for a year of usage evidence to show how fast methods go stale."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-052"
+  ],
+  "header": "Feedback",
+  "question": "Feedback may be about named people, so keeping it has a cost. How often should feedback on people-practice materials be reviewed, and how long is each piece kept?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Quarterly, keep 2 years (Recommended)",
+    "description": "Reviewed every quarter and at each scheduled review. Each piece is kept 2 years, then deleted. Recommended by bss-people-enablement."
+   },
+   {
+    "label": "Twice a year, 1 year",
+    "description": "Reviewed twice a year; each piece kept 1 year; summaries as in the first option."
+   },
+   {
+    "label": "Every 10 pieces, 3 years",
+    "description": "Reviewed when 10 new pieces arrive, or at least yearly; each piece kept 3 years."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-053"
+  ],
+  "header": "Outside help",
+  "question": "This decides who must agree before money is spent. What limit applies when Business Support buys outside help or an outside training programme?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No separate limit (Recommended)",
+    "description": "Use the Management Team's outside-buying limit for every team (see the delegated limits question); above it... Recommended by bss-people-enablement and bss-service-management."
+   },
+   {
+    "label": "Own lower limit",
+    "description": "US$10,000 for one programme and US$30,000 a year, without further agreement (bss-people-enablement; the agent says these figures are invented, not benchmarked)."
+   },
+   {
+    "label": "Own limit set by Board",
+    "description": "A separate per-engagement limit for outside help bought to cover a shortfall, set by The Board with no figure proposed (bss-service-management)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first budget and the delegated limits; until then every purchase goes the above-limit route."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-054"
+  ],
+  "header": "Renewal",
+  "question": "This protects teams from missing a notice date. How early should a team be warned that renewal advice for a supplier contract will not be ready before its notice date?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "30 days, then 7 (Recommended)",
+    "description": "Warn 30 days before the notice date the team stated, and again 7 days before if the advice is still not ready. Recommended by bss-procurement-advisory."
+   },
+   {
+    "label": "One warning, 14 days",
+    "description": "A single warning 14 days before the notice date."
+   },
+   {
+    "label": "Team picks lead time",
+    "description": "The team chooses when it states the notice date; 30 days applies if it chooses none."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-054"
+  ],
+  "header": "AI accounts",
+  "question": "This decides when a team may sign up alone. What limit applies when a Product Team buys its own AI model provider account?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Outside-buying limit (Recommended)",
+    "description": "No separate figure: the team's outside-buying limit applies, as for any outside service. Recommended by bss-procurement-advisory."
+   },
+   {
+    "label": "Separate lower cap",
+    "description": "A cap for model provider accounts below the outside-buying limit."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the outside-buying limit is set."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-055"
+  ],
+  "header": "Quote items",
+  "question": "This keeps comparisons fair and shows gaps. Which short fixed set of items must every supplier quote be compared on?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Eight elements (Recommended)",
+    "description": "Total cost over term, pricing basis and currency, fit to each requirement, term and notice, start date, service level, payment terms, quote validity. Recommended by bss-procurement-advisory."
+   },
+   {
+    "label": "Five elements",
+    "description": "Total cost over the term, fit to requirements, term and notice, payment terms, quote validity."
+   },
+   {
+    "label": "Board sets rule only",
+    "description": "The Board approves only \"requirements plus a short fixed set\"; the Procurement guidance curator role lists the items in the template."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-056"
+  ],
+  "header": "Commitments",
+  "question": "Less recorded means less personal detail held. Which facts about a member's commitments may Business Support Team Management record beyond capacity and availability?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Add names of duties (Recommended)",
+    "description": "Capacity, availability and the names of team responsibilities the member holds or covers. Names only, never what was committed or how well. Recommended by bss-team-management."
+   },
+   {
+    "label": "Capacity, availability only",
+    "description": "Nothing more is added; the contract question closes with that."
+   },
+   {
+    "label": "Add due dates",
+    "description": "The first option plus the due date of each commitment, without its content."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-057"
+  ],
+  "header": "Promptly",
+  "question": "This sets how long a departed person can still get in. What does \"promptly\" mean for ending a leaver's access?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Depends on the case (Recommended)",
+    "description": "No later than the moment a departure takes effect; within one working day on a role change... Recommended by bss-data-management-security."
+   },
+   {
+    "label": "24 hours always",
+    "description": "A single limit of 24 hours from the signal in every case."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the access policy is written."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-058"
+  ],
+  "header": "Vendor deal",
+  "question": "This decides how much a team must gather first. Which checks must be on record before a team signs its own vendor contract inside its limits?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Four results (Recommended)",
+    "description": "Compliance screening always; vendor security check if the vendor gets personal or restricted data; privacy check if the contract involves personal data... Recommended by bss-legal."
+   },
+   {
+    "label": "All five kinds",
+    "description": "All five kinds Legal names are required on every vendor contract, whatever data is involved."
+   },
+   {
+    "label": "Screening, security, privacy",
+    "description": "Only those three are required; legal obligations and trade advice are advice the team may take."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-059"
+  ],
+  "header": "Research",
+  "question": "Recordings and notes can identify people. How long should raw material from product research sessions be kept?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "12 months (Recommended)",
+    "description": "Raw material deleted 12 months after the study ends. Consent records kept as long as the material plus 12 months. Recommended by bss-data-management-security."
+   },
+   {
+    "label": "24 months",
+    "description": "The same, with 24 months."
+   },
+   {
+    "label": "Each study decides",
+    "description": "Each study sets its own period, up to 24 months, and records it at consent."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-060"
+  ],
+  "header": "Vendor check",
+  "question": "Does a vendor that receives no personal or restricted data need a security check, and does a renewal need a re-check?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Light check, re-check on change (Recommended)",
+    "description": "Self-declaration only, recorded with the purchase. Re-check at renewal only if what the vendor receives or reaches changed, 24 months passed... Recommended by bss-data-management-security."
+   },
+   {
+    "label": "Scaled check always",
+    "description": "Every vendor gets a check scaled to its risk, and every renewal a re-check."
+   },
+   {
+    "label": "No check, no re-check",
+    "description": "No check without personal or restricted data, and no re-check on renewal."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-061"
+  ],
+  "header": "Security",
+  "question": "This decides which faults are sent to security. When does a fault in a tool count as security-relevant?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Defined tests (Recommended)",
+    "description": "Yes if it exposes or could expose data or secrets, lets a person or agent act beyond permissions, bypasses a login, permission or logging control... Recommended by bss-data-management-security."
+   },
+   {
+    "label": "Any fault in sensitive tools",
+    "description": "Any fault in a tool that handles credentials, permissions or personal data."
+   },
+   {
+    "label": "Kept list",
+    "description": "A list kept in the security policy and standards, updated as faults arise."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-062",
+   "mgmt3-084"
+  ],
+  "header": "Small groups",
+  "question": "This asks the same size question in a usage report and in people-risk reporting. Below what group size should counts or figures be hidden so no one person can be picked out?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Fewer than 5 (Recommended)",
+    "description": "No group under 5 is reported. A smaller group is merged or withheld, with the reason sent to Enterprise risk. Recommended by mgmt-human-resources and bss-data-management-security."
+   },
+   {
+    "label": "10 for people risk",
+    "description": "A threshold of 10 people for people-risk groups (mgmt-human-resources). For usage reports, any per-team count under 3 shows as \"fewer than 3\" (bss-data-management-security)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until headcount, team sizes and the data classification are known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-063"
+  ],
+  "header": "Pattern",
+  "question": "Patterns are meant to identify nobody. Is a privacy check needed before a coaching pattern is shared inside Business Support?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No separate check (Recommended)",
+    "description": "Coach judges it identifies nobody and follows the rule on what a pattern may hold. Recommended by bss-coaching-advice."
+   },
+   {
+    "label": "Short checklist",
+    "description": "De-identified pattern plus a short checklist recorded by the sharer; a full impact check only if personal data stays in (bss-data-management-security)."
+   },
+   {
+    "label": "Check if in doubt",
+    "description": "Privacy check only when the coach is in doubt or the pattern comes from very few engagements."
+   },
+   {
+    "label": "Check every pattern",
+    "description": "Privacy officer checks every pattern before it is shared."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-064"
+  ],
+  "header": "Deadlock",
+  "question": "Should there be a test for when a team is stuck before it may escalate from consensus facilitation to Governance?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No test (Recommended)",
+    "description": "Any member may escalate once facilitation was tried and brought no consensus, on the team's own statement. Recommended by bss-coaching-advice."
+   },
+   {
+    "label": "One session",
+    "description": "Escalation may follow one facilitated session where the team says it still cannot agree; Business Support records it."
+   },
+   {
+    "label": "Time or rounds later",
+    "description": "A number of sessions or weeks, decided once Durion has seen how long facilitation takes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-065"
+  ],
+  "header": "Applicants",
+  "question": "Needed so a team can answer a complaint, but the records hold personal details. How long should records of candidates not hired be kept, and from when?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "2 years (Recommended)",
+    "description": "Keep 2 years from the start (when the hiring ended, never before the decision not to hire), then dispose, unless a legal hold applies (bss-people-enablement). Recommended by bss-people-enablement."
+   },
+   {
+    "label": "1 year, law may add",
+    "description": "Keep 1 year (the US federal minimum), or longer where the law of the applicant's state requires, and until a hold or filed charge ends (bss-data-management-security)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the states and provinces are known; meanwhile use the 2-year rule."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-067"
+  ],
+  "header": "Budget rules",
+  "question": "This decides what a team must check before it opens a vacancy. What should the corporate personnel and budget procedures say?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Only what is decided (Recommended)",
+    "description": "A team checks a hire against its own agreed operating budget, counting full cost (published base pay... Recommended by bss-financial-advisory."
+   },
+   {
+    "label": "Add headcount ceiling",
+    "description": "The same, plus a yearly headcount ceiling per team set by the Management Team."
+   },
+   {
+    "label": "Decide later",
+    "description": "Decide with the hiring and transfer procedures; the code stays until then."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-068"
+  ],
+  "header": "Refunds",
+  "question": "This decides whose pay moves when a customer is refunded. How should a service credit or refund count in a team's profit participation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Through the P&L (Recommended)",
+    "description": "It lowers revenue in the period the books record it, so it lowers that period's profit and participation. A closed period is never reopened. Recommended by bss-financial-advisory."
+   },
+   {
+    "label": "Charge to original period",
+    "description": "Charged to the period it relates to; if closed, participation is recalculated and the difference is set against the next issue."
+   },
+   {
+    "label": "Corporation bears big ones",
+    "description": "Like the first, except a credit or refund Governance decided above the team pricing limit is borne by the corporation."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-065"
+  ],
+  "header": "Investigator",
+  "question": "This protects the investigation from conflicts. What makes an outside investigator acceptable for a suspected fraud in the books?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Three tests (Recommended)",
+    "description": "Independent (no work on Durion's accounting, books or audit in the last three years, no tie to Accounting staff)... Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "Through outside counsel",
+    "description": "Outside counsel engages the forensic investigator so the work may be under legal privilege; same independence test."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the outside auditor and outside counsel are appointed."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-066"
+  ],
+  "header": "Risk",
+  "question": "This is what risk reports are measured against. In what form should Durion state its risk appetite?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Per category (Recommended)",
+    "description": "For each of six categories: one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances. Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "One overall statement",
+    "description": "A single qualitative statement for the corporation, no tolerances."
+   },
+   {
+    "label": "Numeric table only",
+    "description": "A table of numeric tolerances with no wording."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-067"
+  ],
+  "header": "Emergency",
+  "question": "What may a binding emergency decision cover after the emergency closes?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Two things outlast (Recommended)",
+    "description": "Lapses at closure. Only (1) irreversible outside commitments (contract signed, payment made, notice sent) and (2) the emergency records outlast it. Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "Short hand-back period",
+    "description": "As the first, but a measure may run for a fixed hand-back period (the agent gives \"up to 30 days\" as an example) after closure, then lapses unless adopted."
+   },
+   {
+    "label": "Nothing outlasts",
+    "description": "Not even outside commitments (the agent calls this impractical: a signed contract cannot lapse by Durion's rule)."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-068"
+  ],
+  "header": "Claims",
+  "question": "How should limits for settling claims and penalties, and the line for a \"material\" matter, be set?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Structure now, figures later (Recommended)",
+    "description": "Disputes and claims role decides inside a delegated limit; a matter goes to the board if above the board's material figure, admits wrongdoing publicly... Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "All settlements to CEO",
+    "description": "Every settlement goes to the CEO until Durion has a claims history."
+   },
+   {
+    "label": "Decide all later",
+    "description": "Wait for revenue, cash and insurance retention to be known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-069"
+  ],
+  "header": "Software set",
+  "question": "What does the standard software bundle for every new device contain?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Kinds of software (Recommended)",
+    "description": "A short list by kind with no product names: operating system with updates and disk encryption, endpoint protection agent, password manager with second factor... Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Add developer tools",
+    "description": "The first option plus a common developer toolset for every member."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the first hires' roles are known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-070"
+  ],
+  "header": "Bonus review",
+  "question": "How often should the corporate bonus rules be reviewed?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Yearly (Recommended)",
+    "description": "Once a year with the operating budget and pay-rate adjustment, and in between if the business model or profit definitions change. Recommended by mgmt-strategy-governance."
+   },
+   {
+    "label": "Every two years",
+    "description": "And in between only if the profit definitions change."
+   },
+   {
+    "label": "At funding rounds",
+    "description": "At each funding round."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-071"
+  ],
+  "header": "Own TMLU",
+  "question": "This sets who may take part in that decision. Is a member's own agreement with the team (TMLU) a personal stake when the team decides on it?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Yes, a stake (Recommended)",
+    "description": "Member declares it, may give facts and views, does not count when the team consents on its side, but still agrees or declines as a party. Recommended by mgmt-strategy-governance."
+   },
+   {
+    "label": "No, not a stake",
+    "description": "A TMLU is a mutual agreement the member must accept anyway; only outside interests count."
+   },
+   {
+    "label": "Only in a termination review",
+    "description": "A stake only in a review that could lead to a termination case."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-072"
+  ],
+  "header": "Deadlock",
+  "question": "Which Management Team matters are weighty enough to refer onward when coaching has not resolved them?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "All of them (Recommended)",
+    "description": "No weight test: every matter coaching did not resolve may be referred. Weight only decides who answers; a reserved matter needs both the CEO and CTO. Recommended by mgmt-team-management."
+   },
+   {
+    "label": "Defined weighty matters",
+    "description": "Only matters committing money above the routine-spending threshold, changing a member's duties or TMLU, or binding Durion to an outside party; others go back to the team."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the team's own record of deadlocks."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-073"
+  ],
+  "header": "TMLU record",
+  "question": "How long should a Management TMLU record be kept after it closes or is replaced?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "3 years (Recommended)",
+    "description": "Kept 3 years after the member leaves or a new TMLU replaces it, then disposed of with a person's approval, unless a legal hold applies. Recommended by mgmt-team-management."
+   },
+   {
+    "label": "1 year",
+    "description": "The federal minimum for personnel records, if a TMLU counts as one."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the records schedule and the states where members work."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-074"
+  ],
+  "header": "First fee",
+  "question": "Should there be a dollar cap on a first fee that is charged without a person checking it?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Cap at approved price (Recommended)",
+    "description": "No fixed dollar figure: the cap is the highest first-period price in the approved offering; above that a person decides. Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Board sets a figure",
+    "description": "A fixed amount in US dollars (and Canadian dollars if Durion sells there), set by The Board. The agent proposes no figure: Durion has no prices yet."
+   },
+   {
+    "label": "No cap",
+    "description": "The rule that a start outside the approved offering goes to a person already covers it."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-075"
+  ],
+  "header": "Limits",
+  "question": "These decide what a team may do without Governance. What values should the delegated limits have (team pricing, outside buying, delegated signature)?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Relative to budget (Recommended)",
+    "description": "Outside buying: one purchase up to 10% of the team's approved yearly budget. Signature: within that limit, 12 months or less, on standard terms. Recommended by mgmt-strategy-governance."
+   },
+   {
+    "label": "Fixed dollar figures",
+    "description": "Same figures for every team, set now and reviewed yearly. The agent proposes no amounts."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first budget and capital raise; until then everything outside a team's budget goes to Governance."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-076"
+  ],
+  "header": "Risk report",
+  "question": "How often should each team send a risk report, what must it hold, and what happens if one does not come?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Quarterly (Recommended)",
+    "description": "Within 15 working days of quarter end: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes... Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "Monthly and half-yearly",
+    "description": "A short monthly update and the full report every half year."
+   },
+   {
+    "label": "Half-yearly only",
+    "description": "One report every six months."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-077"
+  ],
+  "header": "Not resumed",
+  "question": "How long after a customer has paid but a stopped service has not resumed should it count as an incident?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "4 hours (Recommended)",
+    "description": "4 hours after the payment is confirmed. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "1 business day",
+    "description": "One business day."
+   },
+   {
+    "label": "4 hours, product may shorten",
+    "description": "A default of 4 hours that each product may shorten in its billing configuration."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-077"
+  ],
+  "header": "Stopped plan",
+  "question": "How long may a subscription stay stopped before it ends?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "90 days (Recommended)",
+    "description": "Ends 90 days after the stop, with in-app and email reminders at 30 and 60 days; then Customer success off-boards the customer. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "60 days",
+    "description": "60 days with one reminder at 30 days."
+   },
+   {
+    "label": "Decide per product",
+    "description": "Decide later, per product, when the first customers and terms are known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-078"
+  ],
+  "header": "Wind-down 1",
+  "question": "How much notice should customers get before billing ends when a product is wound down?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "60 days (Recommended)",
+    "description": "Notice 60 days before the end date. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "30 days",
+    "description": "Notice 30 days before the end date."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-078"
+  ],
+  "header": "Wind-down 2",
+  "question": "When should unused prepayments be refunded at a product's wind-down?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Pro rata, 30 days (Recommended)",
+    "description": "Pro rata with no minimum amount, to the original payment method within 30 days after the end date. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "Pro rata, 14 days",
+    "description": "The same, within 14 days."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-078"
+  ],
+  "header": "Wind-down 3",
+  "question": "How long after a product ends should late supplier invoices or receipts still be booked to it?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "90 days (Recommended)",
+    "description": "Items received within 90 days go to the closing accounts; the team's participation is finalised after that window. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "60 days",
+    "description": "A 60-day window."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-078"
+  ],
+  "header": "Wind-down 4",
+  "question": "How long should unmatched money wait in the suspense account at a wind-down?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "12 months (Recommended)",
+    "description": "Waits 12 months; then returned to the payer if known, otherwise handled as unclaimed-property law requires. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "6 months",
+    "description": "Waits 6 months."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the unclaimed-property law is checked."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-079"
+  ],
+  "header": "Board line",
+  "question": "Where is the line between routine spending and spending that needs the board?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Budget, then 5% (Recommended)",
+    "description": "Items in the board-approved annual budget are routine. To the board: anything outside it... Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Fixed dollar figure",
+    "description": "A fixed dollar figure per item."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first budget; until then every item outside the startup expense estimate goes to the board."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-080"
+  ],
+  "header": "Standing",
+  "question": "What does a member do when standing aside from a decision they have a stake in?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Give facts, then leave (Recommended)",
+    "description": "May give facts when asked, then leaves the discussion and takes no part in consensus. The record notes, in one line, that and why they stood aside. Recommended by mgmt-team-management."
+   },
+   {
+    "label": "Leave entirely",
+    "description": "Leaves discussion and consensus; facts only in writing beforehand."
+   },
+   {
+    "label": "Stay in discussion",
+    "description": "Stays in the discussion and leaves only the consensus."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-081"
+  ],
+  "header": "Pay bands",
+  "question": "The published rate is now one rate per role, benchmarked to South Carolina. Should pay vary by high-wage area in the US?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Decide later (Recommended)",
+    "description": "Wait until Durion has products and knows its people's states; meanwhile one rate applies everywhere in the US. Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "Never",
+    "description": "No location bands: one published rate per role across the US."
+   },
+   {
+    "label": "A few bands",
+    "description": "A small number of published bands (for example \"standard\" and \"high-cost\") added to each role's rate."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-082"
+  ],
+  "header": "Mgmt profit",
+  "question": "How should the Management Team's share of corporate profits be set?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Percentage, board sets (Recommended)",
+    "description": "A percentage of distributable profit; the Management Team proposes yearly, the board sets it. No percentage is proposed until profit definitions are agreed. Recommended by mgmt-strategy-governance."
+   },
+   {
+    "label": "Follow Product Teams",
+    "description": "Follows the Product Teams' average profit-share rate, applied to the Management Team's size."
+   },
+   {
+    "label": "Keep tabled",
+    "description": "Until Durion has distributable profit."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-083"
+  ],
+  "header": "Check",
+  "question": "How long should hiring check and work-eligibility records be kept, and who may read them?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "US federal periods (Recommended)",
+    "description": "Each record for the longest US federal period for it: Form I-9 until three years after hire or one year after employment ends, whichever is later... Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "One uniform period",
+    "description": "The I-9 rule for hires and one year after the decision for people not hired."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the states and provinces where people work are known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-085",
+   "bss3-066",
+   "tech3-050",
+   "pt3-071"
+  ],
+  "header": "TMLU copy",
+  "question": "The same question was asked in all four teams. How long should a team keep its marked copy of a TMLU original?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Same as the record (Recommended)",
+    "description": "Kept exactly as long as the team's TMLU record it belongs to, under the same schedule and hold check; disposed of together. Recommended by mgmt-team-management."
+   },
+   {
+    "label": "Until case closed",
+    "description": "Disposed of once Governance confirms the termination case is closed and holds the original, unless a hold applies."
+   },
+   {
+    "label": "Decide later",
+    "description": "Decide with the TMLU record period."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-086"
+  ],
+  "header": "Device back",
+  "question": "When does a device count as \"not returned\" after someone leaves?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "10 business days (Recommended)",
+    "description": "After 10 business days from the last working day, if a prepaid return kit was sent and at least two reminders went unanswered. Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "30 calendar days",
+    "description": "30 days after the last working day."
+   },
+   {
+    "label": "5 business days",
+    "description": "5 business days after the last working day."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-087"
+  ],
+  "header": "Agreement",
+  "question": "How long should a service agreement's fixed term be?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "12 months (Recommended)",
+    "description": "Renews for another 12 months after the service performance review, in step with the annual budget. Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "6 then 12 months",
+    "description": "6 months for a new service's first agreement, then 12."
+   },
+   {
+    "label": "24 months",
+    "description": "A fixed term of 24 months."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-088"
+  ],
+  "header": "Paid bonus",
+  "question": "May a bonus already paid be recovered from a person?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Decide later (Recommended)",
+    "description": "Wait until state wage-deduction law (and Canadian provincial rules) is known. Until then a paid bonus is never recovered; a difference is only recorded. Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "With written consent",
+    "description": "Only with the employee's written agreement, where state law allows, and never so that pay falls below what the law requires. Not checked."
+   },
+   {
+    "label": "Never from the person",
+    "description": "An overpayment is set against the team's next allocation pool, not anyone's pay."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-053"
+  ],
+  "header": "Hiring steps",
+  "question": "What should the Product Team's hiring and transfer procedure be, including selecting a member from the Technical Team?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Short procedure + annex (Recommended)",
+    "description": "One short procedure following the decided hiring stages, with a transfer annex. Recommended by pt-management."
+   },
+   {
+    "label": "Lighter transfer path",
+    "description": "Same stages, but no interview for a transfer: the readiness finding stands in for it (pt-management)."
+   },
+   {
+    "label": "Internal candidate pool",
+    "description": "Ready Technical Team members are considered at selection beside outside applicants (tech-talent-development)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the corporate personnel and budget procedures; until then only the decided stages apply."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-054"
+  ],
+  "header": "Profit rules",
+  "question": "How should \"distributable profit\" be defined for profit participation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Net of costs and losses (Recommended)",
+    "description": "Net subscription revenue (after credits, refunds and sales taxes) minus direct costs, a share of shared costs... Recommended by pt-finance."
+   },
+   {
+    "label": "Each year alone",
+    "description": "The same without losses carried forward."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the first product has a full year of revenue."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-055"
+  ],
+  "header": "Constitution",
+  "question": "How should the team constitution (the document setting each team's authority) be made?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "One generic + annexes (Recommended)",
+    "description": "One constitution kept by Governance with a short annex per team type. It holds only what is already decided, by reference; limit values stay in the service catalog. Recommended by pt-management."
+   },
+   {
+    "label": "One per team",
+    "description": "Each team writes and agrees its own within a common frame set by Governance."
+   },
+   {
+    "label": "Decide later",
+    "description": "Until the limits, profit definitions and persistent-deadlock rule are set; the domain map tables stand in."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-056"
+  ],
+  "header": "Launch ready",
+  "question": "What does \"ready\" mean for a product launch?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Minimum lists (Recommended)",
+    "description": "Sales: billing hand-over accepted, standard terms available, sales roles briefed, trade-screening route in place for new markets abroad. Recommended by pt-go-to-market."
+   },
+   {
+    "label": "Only billing and material",
+    "description": "Fix only the billing hand-over and approved material; each area sets its own list."
+   },
+   {
+    "label": "Decide later",
+    "description": "After the first product launch."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-057"
+  ],
+  "header": "Session data",
+  "question": "How long should usability and research session material be kept, and what counts as \"masked\"?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Recordings 90 days (Recommended)",
+    "description": "Recordings deleted 90 days after findings are written; masked notes and transcripts kept 2 years; consent records as long as the material. Recommended by pt-customer-experience."
+   },
+   {
+    "label": "Same as research repository",
+    "description": "Retention as the research repository question (bss3-059); masking also removes indirect details that point to a person (bss-data-management-security)."
+   },
+   {
+    "label": "Delete early",
+    "description": "Recordings deleted as soon as findings are written; masked notes kept 1 year."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the records schedule."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-058"
+  ],
+  "header": "Disposal",
+  "question": "How should product records be disposed of, and how is that proved?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Method and evidence record (Recommended)",
+    "description": "Deletion from production with backups expiring normally (key destruction where allowed); vendors delete and confirm in writing... Recommended by pt-product-evolution."
+   },
+   {
+    "label": "Plus default after retirement",
+    "description": "The same plus a default period after a retirement, figure decided later (pt-product-evolution)."
+   },
+   {
+    "label": "30 days, log 7 yrs",
+    "description": "Dispose within 30 days after retention ends once holds clear; disposal log kept 7 years (bss-data-management-security)."
+   },
+   {
+    "label": "30 days, log 3 yrs",
+    "description": "The same with the log kept 3 years."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-059"
+  ],
+  "header": "Hand-over",
+  "question": "When does the on-call and access overlap end after a product hand-over?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "One rotation, max 30 days (Recommended)",
+    "description": "Ends when the receiving team has carried one full on-call rotation alone without calling the handing-over team... Recommended by pt-product-development."
+   },
+   {
+    "label": "Fixed 14 days",
+    "description": "14 days after confirmation; the two teams may extend once by agreement."
+   },
+   {
+    "label": "Plan decides, max 60 days",
+    "description": "Each transfer plan sets it, capped at 60 days."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-060"
+  ],
+  "header": "Intended",
+  "question": "What form must a roadmap item's \"intended result\" take?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Five parts (Recommended)",
+    "description": "One named measure and its source, baseline at hand-off, target, when it is checked, and no personal data (aggregates only). Recommended by pt-product-evolution."
+   },
+   {
+    "label": "Short statement",
+    "description": "What should change, with at least one measure and a review date; baseline and target optional."
+   },
+   {
+    "label": "Each team chooses",
+    "description": "Each team sets its form in its constitution."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-061"
+  ],
+  "header": "Incubation",
+  "question": "What are the incubation and failure criteria for a new product?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Time box and milestones (Recommended)",
+    "description": "Product portfolio management sets an envelope, time box and milestones. Recommended by pt-product-evolution and pt-finance."
+   },
+   {
+    "label": "Add a financial trigger",
+    "description": "Incubation ends when revenue has covered direct costs for a set number of months; failure review when funding is spent unmet or losses continue for a set number of quarters."
+   },
+   {
+    "label": "Milestones only",
+    "description": "No financial trigger; Finance only reports figures."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the first venture."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-062"
+  ],
+  "header": "Discovery",
+  "question": "What safeguards apply to customer discovery research?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Practitioner safeguards + 5 (Recommended)",
+    "description": "Follow the practitioner research safeguards, plus: taking part is voluntary and never affects service; used for discovery only; purpose, recording... Recommended by pt-customer-experience."
+   },
+   {
+    "label": "Practitioner safeguards only",
+    "description": "Adopt them unchanged."
+   },
+   {
+    "label": "Decide later",
+    "description": "After the participant-protection evidence (pt3-087) is gathered."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-063"
+  ],
+  "header": "Bonus rules",
+  "question": "What should the corporate bonus rules say?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Seven rules (Recommended)",
+    "description": "Paid only from the team's allocated bonus share; structure and per-member split by consensus; current members and leavers pro rata; paid through Payroll with withholding... Recommended by pt-finance."
+   },
+   {
+    "label": "Three rules only",
+    "description": "Only the first, second and fourth; the rest left to teams."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the first product has profit."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-063"
+  ],
+  "header": "Bonus pay",
+  "question": "Should payroll treat the corporate bonus as pay that counts toward overtime, or should the plan be built to stay outside it?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Count it in overtime (Recommended)",
+    "description": "Payroll treats every corporate bonus as nondiscretionary and includes it in overtime rates for hourly staff... Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "Design to stay outside",
+    "description": "Design the plan from the start to meet the profit-sharing exclusion. The regulation has not been read yet."
+   },
+   {
+    "label": "Decide later",
+    "description": "Decide together with pt-finance's content."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-065"
+  ],
+  "header": "Consent form",
+  "question": "What form should practitioner consent take for research sessions, and may incentives be given?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Written, with separate yes (Recommended)",
+    "description": "Written or electronic consent before any session, saying purpose, what is recorded, who sees it, how long kept, and that it can be withdrawn. Recommended by pt-product-ontology."
+   },
+   {
+    "label": "Spoken consent",
+    "description": "Spoken consent at the start, recorded in the session record, same content; incentives as above."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait until the law is established (evidence item pt3-092)."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-066"
+  ],
+  "header": "Rule review",
+  "question": "How are rules chosen for review?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Signals, risk or age (Recommended)",
+    "description": "A rule is reviewed when a signal points at it, when it carries high risk (money, legal duties, personal data, customer outcome), or when it is 12 months old. Recommended by pt-product-ontology."
+   },
+   {
+    "label": "Signals only",
+    "description": "Only when a signal points at it."
+   },
+   {
+    "label": "Decide later",
+    "description": "When the Technical Team writes the method's criteria."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-067"
+  ],
+  "header": "Contract",
+  "question": "How is a customer contract measured against the delegated signature limit?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Total value, odd terms up (Recommended)",
+    "description": "Total value over the committed term after discounts; any contract with terms outside the published standard terms (liability, indemnity, extra credits... Recommended by pt-go-to-market."
+   },
+   {
+    "label": "Yearly value only",
+    "description": "Measure the annual contract value only."
+   },
+   {
+    "label": "Decide later",
+    "description": "Together with the limit values."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-067"
+  ],
+  "header": "Negotiation",
+  "question": "How is a negotiated discount or term measured against the limits, and what may the Account executive agree alone?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Discount is price (Recommended)",
+    "description": "A discount counts as price against the pricing limit; a non-price term against the signature limit. Recommended by pt-go-to-market."
+   },
+   {
+    "label": "Team agrees every discount",
+    "description": "Every discount, of any size, needs the team's consensus."
+   },
+   {
+    "label": "Decide later",
+    "description": "Together with the limit values."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-068"
+  ],
+  "header": "Refund size",
+  "question": "How is a credit or refund measured against the team pricing limit?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "12-month total (Recommended)",
+    "description": "The amount plus every other discretionary credit or refund to the same customer in the last 12 months; credits promised in the signed contract do not count. Recommended by pt-customer-experience."
+   },
+   {
+    "label": "One decision",
+    "description": "The amount of one decision alone, in dollars."
+   },
+   {
+    "label": "Share of yearly value",
+    "description": "The amount as a share of the customer's yearly contract value."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the limit's value."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-069"
+  ],
+  "header": "IP first?",
+  "question": "Must a new idea be recorded as Durion IP before it is shared inside Durion?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Before outside sharing only (Recommended)",
+    "description": "Not inside Durion: recording runs alongside sharing, but must come before any outside disclosure (open source, partner, customer, publication). Recommended by pt-product-evolution."
+   },
+   {
+    "label": "Always first",
+    "description": "Recording comes before any sharing, inside Durion too."
+   },
+   {
+    "label": "Decide later",
+    "description": "With Legal, once the evidence is in."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-070"
+  ],
+  "header": "Small trial",
+  "question": "What bounds a \"small scale\" local innovation trial?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Five conditions (Recommended)",
+    "description": "Sandbox, or production behind a switch for consenting customers; only data the sandbox policy allows; paid from money already committed; changes no contract... Recommended by pt-product-evolution."
+   },
+   {
+    "label": "Add figures",
+    "description": "The same plus a cost cap and customer share, decided later."
+   },
+   {
+    "label": "Each team decides",
+    "description": "Each team sets its bound in its constitution."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-044",
+   "pt3-043.14"
+  ],
+  "header": "Rule",
+  "question": "This is Business Support privacy policy text. What privacy rule applies to personal data in evidence used to review a rule?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "De-identify first (Recommended)",
+    "description": "Remove names, contacts and account ids before review; where that is impossible... Recommended by bss-data-management-security."
+   },
+   {
+    "label": "Full check always",
+    "description": "A full impact check for every review that uses evidence from real cases."
+   },
+   {
+    "label": "Park it",
+    "description": "Keep the \"undecided\" code until the policy is set."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-046"
+  ],
+  "header": "Support",
+  "question": "No source states it. What should support measure, and how?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Park it (Recommended)",
+    "description": "Keep the code open (pt-customer-experience); no proposal exists. Recommended by pt-customer-experience."
+   },
+   {
+    "label": "I will state it",
+    "description": "The Board names what support measures."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-052"
+  ],
+  "header": "Draft data",
+  "question": "How is personal data kept out of ontology drafts made from product artifacts?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Clean first, no values (Recommended)",
+    "description": "Tooling reads only inside the Product Team's environment; drafts hold structure and wording, never values. Recommended by tech-knowledge-engineering."
+   },
+   {
+    "label": "De-identify before hand-over",
+    "description": "The Product Team removes or masks personal data using Data Management & Security's rules before handing over; where impossible, a privacy impact check first."
+   },
+   {
+    "label": "Structure only",
+    "description": "Drafts are made only from schemas and rule texts, never data content."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-053"
+  ],
+  "header": "Validation",
+  "question": "What counts as validating an innovation \"beyond its origin\"?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Two products (Recommended)",
+    "description": "Products other than the origin team's, with their own ontology; at least two, one of them a real Product Team's product. Recommended by tech-experimentation-innovation."
+   },
+   {
+    "label": "One is enough",
+    "description": "One context beyond the origin, possibly a Technical Team sandbox."
+   },
+   {
+    "label": "Decide later",
+    "description": "Meanwhile the Innovation generalizer sets and records the contexts per item."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-054"
+  ],
+  "header": "Sandbox",
+  "question": "How are retired sandbox records protected and how long are they kept?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Read-only, write-ups kept (Recommended)",
+    "description": "Read-only, readable only by the Sandbox steward and the role that made the record, every read logged. Recommended by tech-experimentation-innovation."
+   },
+   {
+    "label": "General schedule",
+    "description": "No sandbox periods of their own; follow the general records schedule."
+   },
+   {
+    "label": "Run records 3 years",
+    "description": "Run records 3 years after retirement, logs 1 year, personal data deleted at retirement (bss-data-management-security)."
+   },
+   {
+    "label": "All 1 year",
+    "description": "Everything kept 1 year after retirement."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-055"
+  ],
+  "header": "Member",
+  "question": "Who may read member feedback on talent practices, and for how long is it kept?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Two roles, 12 months (Recommended)",
+    "description": "Read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records... Recommended by tech-talent-development and bss-people-enablement."
+   },
+   {
+    "label": "Same, kept 1 year",
+    "description": "As above, kept 1 year; only a name-free summary kept longer (bss-people-enablement)."
+   },
+   {
+    "label": "Collected unnamed",
+    "description": "No named copy is ever held; summaries kept as long as the practices are in use."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for the retention schedule."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-056"
+  ],
+  "header": "Asking again",
+  "question": "Should there be a waiting period before asking again to place a person the Technical Team declined?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No wait (Recommended)",
+    "description": "Only the settled rule applies: a further ask must state what changed. A new readiness finding or assessment counts as a change. Recommended by tech-talent-development and tech-team-management."
+   },
+   {
+    "label": "6 or 90 days",
+    "description": "Wait 6 months (tech-talent-development) or 90 days (tech-team-management) from the decline, unless a new finding or assessment comes first."
+   },
+   {
+    "label": "Decide later",
+    "description": "After seeing how often asks are repeated."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-057"
+  ],
+  "header": "Decline",
+  "question": "How long should a record of a declined placement be kept?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "2 years (Recommended)",
+    "description": "2 years from the decline, or until 1 year after employment ends if later (tech-talent-development; bss-data-management-security also says 2 years). Recommended by tech-talent-development."
+   },
+   {
+    "label": "1 year",
+    "description": "1 year from the decline or the latest further ask; longer while a charge, claim or hold is open (tech-team-management)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Once the states where people work are known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-058"
+  ],
+  "header": "Reserved",
+  "question": "What share of research capacity should be reserved for scouted work?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "20% (Recommended)",
+    "description": "The research agenda reserves 20% for work the Technology researcher picks alone; reviewed each cycle. Recommended by tech-experimentation-innovation."
+   },
+   {
+    "label": "10%",
+    "description": "10%, reviewed the same way."
+   },
+   {
+    "label": "Decide later",
+    "description": "At the first research agenda."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-059"
+  ],
+  "header": "Sandbox care",
+  "question": "What may AI do on its own to maintain a sandbox?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Patches, rebuilds, idle retirement (Recommended)",
+    "description": "Without a person: apply security patches and minor updates, rebuild from the recorded definition, retire a sandbox idle 30 days with nothing linked. Recommended by tech-experimentation-innovation."
+   },
+   {
+    "label": "Patches and rebuilds only",
+    "description": "Every retirement needs the Sandbox steward."
+   },
+   {
+    "label": "Decide later",
+    "description": "After the first sandboxes have run one cycle."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-060"
+  ],
+  "header": "Enough use",
+  "question": "How many Product Teams must have used a tool before it counts as used beyond its origin?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "One (Recommended)",
+    "description": "At least one Product Team other than the origin team. Recommended by tech-ai-agent-engineering."
+   },
+   {
+    "label": "Two",
+    "description": "At least two Product Teams other than the origin team (the wording before an amendment)."
+   },
+   {
+    "label": "Decide later",
+    "description": "When Durion has at least three running Product Teams."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-061"
+  ],
+  "header": "Sandbox data",
+  "question": "What data may go into a tools-development sandbox?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Synthetic only (Recommended)",
+    "description": "Synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (tech-ai-agent-engineering... Recommended by tech-ai-agent-engineering."
+   },
+   {
+    "label": "Plus de-identified data",
+    "description": "Also de-identified customer data where Privacy & data protection approved the method (tech-ai-agent-engineering; bss-data-management-security proposes a similar rule)."
+   },
+   {
+    "label": "Decide later",
+    "description": "Wait for Business Support's data classification; until then no customer or personal data."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-062"
+  ],
+  "header": "Tool mapping",
+  "question": "Standards approves it; this is the content proposed. What rules should the permission-mapping standard for generated tools contain?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Six rules (Recommended)",
+    "description": "A tool exists only for an operation with a permission entry; carries exactly that permission; approval stays; no agent-callable tool if \"no agent\"... Recommended by tech-ai-agent-engineering."
+   },
+   {
+    "label": "Add least-privilege test",
+    "description": "The six rules plus a test calling each tool as a role without the permission."
+   },
+   {
+    "label": "Decide later",
+    "description": "After the first generator release."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-063"
+  ],
+  "header": "Finding",
+  "question": "After how long does a readiness finding lapse?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "12 months (Recommended)",
+    "description": "Lapses after 12 months; the same period makes a listed ready member \"unselected for long\". Recommended by tech-talent-development."
+   },
+   {
+    "label": "6 months",
+    "description": "6 months for both."
+   },
+   {
+    "label": "12 and 6",
+    "description": "12 months for the lapse and 6 months for \"unselected for long\"."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-064"
+  ],
+  "header": "Mentors",
+  "question": "What counts as \"enough mentors\", and when has a shortfall persisted?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "4 weeks, 3 each (Recommended)",
+    "description": "Every developing member has a mentor within 4 weeks; no mentor guides more than 3; persists if missed at two quarterly checks in a row. Recommended by tech-talent-development."
+   },
+   {
+    "label": "Stricter",
+    "description": "At most 2 each; persists after one missed check."
+   },
+   {
+    "label": "Team sets it",
+    "description": "The team sets the measure itself; The Board records only that it has."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-065"
+  ],
+  "header": "Training",
+  "question": "What limit applies to paid training in the Technical Team?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No separate limit (Recommended)",
+    "description": "Limited by the team's agreed training budget line; above it the team decides by consensus. Recommended by tech-talent-development."
+   },
+   {
+    "label": "Plus per-member cap",
+    "description": "The same plus a yearly cap per member that the team sets."
+   },
+   {
+    "label": "Decide later",
+    "description": "Once the first budget is known."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-066"
+  ],
+  "header": "Transfer",
+  "question": "What must a technology transfer preserve, and how is it checked?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Nothing lost (Recommended)",
+    "description": "Coverage shows nothing covered before is uncovered after, no new inconsistency, every passing scenario still passes. Recommended by tech-knowledge-engineering."
+   },
+   {
+    "label": "Team names the list",
+    "description": "The Product Team names what must be preserved before the transfer; the check reports against that list."
+   },
+   {
+    "label": "Decide later",
+    "description": "After the first real transfer."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-067"
+  ],
+  "header": "Ambiguity",
+  "question": "What counts as an ambiguity a domain agent must flag, and how is the missed-ambiguity test run?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Six kinds, 80% (Recommended)",
+    "description": "Six kinds (two-meaning term, undefined term, rule without actor/condition/limit, contradiction, \"where\" written as \"who\", unnamed jurisdiction). Recommended by tech-ai-agent-engineering."
+   },
+   {
+    "label": "No fixed rate",
+    "description": "Same criteria; the methodologist judges each miss and records why."
+   },
+   {
+    "label": "Rate after trial",
+    "description": "Same criteria; the pass rate is set after a first trial gives a baseline."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-069"
+  ],
+  "header": "Profit issue",
+  "question": "The approver must be a different holder from the one who calculated it. Which role approves issuing a team's profit participation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Profit calculator role (Recommended)",
+    "description": "bss:role/profit-participation-calculator, held by a different person from the one who ran the calculation for that team and period. Recommended by bss-financial-advisory."
+   },
+   {
+    "label": "Economics analyst role",
+    "description": "bss:role/product-economics-analyst, a second role in the domain."
+   },
+   {
+    "label": "New reviewer role",
+    "description": "A new candidate role, \"Profit participation reviewer\", held by someone who did not calculate it."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-070"
+  ],
+  "header": "Signer,",
+  "question": "Which Business Support role signs contracts within the delegated limit, and which role buys outside counsel?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Signatory; Regulatory advisor (Recommended)",
+    "description": "Signer: bss:role/delegated-contract-signatory. Buyer of outside counsel: bss:role/regulatory-advisor decides the need and places the purchase... Recommended by bss-legal."
+   },
+   {
+    "label": "Signatory; budget steward",
+    "description": "Same signer, but bss:role/bss-budget-steward is accountable for the purchase and the Regulatory advisor supplies the need and brief."
+   },
+   {
+    "label": "Contract counsel signs",
+    "description": "bss:role/contract-counsel is put on Governance's list as signer (with either buyer choice)."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-071"
+  ],
+  "header": "Financing",
+  "question": "No Business Support role fits; Legal does not draft or sign them. Which role signs financing documents?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "CEO signs (Recommended)",
+    "description": "mgmt:role/chief-executive-officer, as the board authorises and the signing-authority register records. Recommended by bss-legal."
+   },
+   {
+    "label": "Treasurer signs",
+    "description": "mgmt:role/treasurer signs on the same board authority."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-072"
+  ],
+  "header": "Retire mark",
+  "question": "Which role marks a method, template or training offer to be retired?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Two steward roles (Recommended)",
+    "description": "Marketing methods steward for marketing items; Analytics methods steward for analytics items. Recommended by bss-marketing-analytics-enablement."
+   },
+   {
+    "label": "Trainer marks, steward approves",
+    "description": "The trainer marks training offers and the methods steward approves; stewards keep methods and templates."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-073"
+  ],
+  "header": "Shortfall",
+  "question": "Which role is accountable at stage 4 of the capacity-shortfall journey (reallocation or outside help)?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Work coordinator (Recommended)",
+    "description": "bss:role/bss-work-coordinator carries the chosen remedy to the engagement owner and does not choose provider or terms. Recommended by bss-service-management."
+   },
+   {
+    "label": "Engagement owners only",
+    "description": "Name only the Self-management coach and Regulatory advisor; drop the work coordinator."
+   },
+   {
+    "label": "Coordinator with call rights",
+    "description": "Work coordinator alone, with call rights on the two hand-over operations."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-074"
+  ],
+  "header": "Service",
+  "question": "Which role is accountable for service level performance reporting?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Demand analyst (Recommended)",
+    "description": "bss:role/service-demand-analyst (the graph already shows it); Service catalog owner and Service request coordinator contribute. Recommended by bss-service-management."
+   },
+   {
+    "label": "Catalog owner",
+    "description": "bss:role/service-catalog-owner, because it owns the levels."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-075"
+  ],
+  "header": "Lawsuit",
+  "question": "Which Legal role is named at stage 6 of the lawsuit-defence journey (direction of the defence)?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Regulatory advisor (Recommended)",
+    "description": "bss:role/regulatory-advisor, which owns Dispute case support; Contract counsel added as contributor only if the claim concerns a contract. Recommended by bss-legal."
+   },
+   {
+    "label": "Contract counsel alone",
+    "description": "As the graph has it now."
+   },
+   {
+    "label": "Both equally",
+    "description": "Name both roles as equals."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-076"
+  ],
+  "header": "On-call",
+  "question": "Which roles hold the out-of-hours security on-call rotation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Incident responder (Recommended)",
+    "description": "bss:role/security-incident-responder is accountable and holds it in turn; Access administrator... Recommended by bss-data-management-security."
+   },
+   {
+    "label": "New on-call role",
+    "description": "A new candidate role \"Security on-call responder\", held in turn by any Data Management & Security member."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-077"
+  ],
+  "header": "Service",
+  "question": "Which role marks a provisional service level agreed, and which roles read each team's usage report?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Catalog owner; budget stewards (Recommended)",
+    "description": "Service catalog owner marks and removes the mark. Each team's budget steward role reads its own team's report. Recommended by bss-service-management."
+   },
+   {
+    "label": "Providing domain; every member",
+    "description": "A role of the providing domain marks it, and every member of the receiving team may read its own team's report."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-078"
+  ],
+  "header": "P&L readers",
+  "question": "Who may read a product's P&L view outside Financial Advisory?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Owner, controller, portfolio (Recommended)",
+    "description": "The owning Product Team; the Financial controller (for confirmation); the Portfolio steward, only for a portfolio decision on that product. No other team. Recommended by bss-financial-advisory."
+   },
+   {
+    "label": "Owner and controller only",
+    "description": "The owning team and the Financial controller."
+   },
+   {
+    "label": "Open book",
+    "description": "Every team may read every product's P&L view."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-079"
+  ],
+  "header": "Vendor",
+  "question": "Which role signs off a vendor security check?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Security risk architect (Recommended)",
+    "description": "bss:role/security-risk-architect signs; Privacy officer contributes where personal data is involved... Recommended by bss-data-management-security and bss-procurement-advisory."
+   },
+   {
+    "label": "Split by data",
+    "description": "Privacy officer signs for vendors that receive personal data; Security risk architect for all others."
+   },
+   {
+    "label": "New approver role",
+    "description": "A new candidate role \"Vendor assessment approver\" in Security policy & risk."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-080"
+  ],
+  "header": "TMLU keepers",
+  "question": "How are the Business Support TMLU record keeper and consensus steward roles held?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Chosen, rotating (Recommended)",
+    "description": "Each held by a member the team chooses by consensus, rotating at the quarterly TMLU review. Recommended by bss-team-management."
+   },
+   {
+    "label": "One member holds both",
+    "description": "As the first, but one member holds both roles at a time."
+   },
+   {
+    "label": "Per decision / yearly",
+    "description": "Steward rotates per decision; keeper held for a fixed year."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-090"
+  ],
+  "header": "Payment",
+  "question": "Which role releases an approved payment run?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "New release role (Recommended)",
+    "description": "New candidate role \"Payment release approver\": releases under the bank mandate, no scheduling, matching or paying duty, a mandate signatory... Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "Financial controller",
+    "description": "mgmt:role/financial-controller releases, if it holds no payables or scheduling duty."
+   },
+   {
+    "label": "Second signatory",
+    "description": "A second signatory from Governance's list (for example the CEO) releases every run."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-091"
+  ],
+  "header": "Counsel",
+  "question": "Which role instructs financing counsel?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "By kind of financing (Recommended)",
+    "description": "Investor relations officer for a raise from new investors or matters with shareholders; Treasurer for a credit facility or other planned capital. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "Investor relations always",
+    "description": "The Investor relations officer instructs every financing engagement."
+   },
+   {
+    "label": "Treasurer always",
+    "description": "The Treasurer instructs every financing engagement."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-092"
+  ],
+  "header": "Emergency",
+  "question": "Which role in Enterprise risk declares and closes an emergency?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Continuity coordinator (Recommended)",
+    "description": "mgmt:role/continuity-and-emergency-coordinator; the Enterprise risk officer contributes. Binding decisions stay with the CEO and CTO by domain. Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "Risk officer",
+    "description": "mgmt:role/enterprise-risk-officer declares and closes; the continuity role is folded into it."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-093"
+  ],
+  "header": "Access",
+  "question": "This is the point the outcome file sends to The Board (A3). Which role approves changes to payroll, finance or billing access?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Access administrator (Recommended)",
+    "description": "bss:role/access-administrator approves; the owning function's role contributes as the one who knows the data... Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Owning function approves",
+    "description": "The owning function's role approves and the Access administrator checks against policy."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-094"
+  ],
+  "header": "TMLU readers",
+  "question": "Who may read the content of a Management TMLU record?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Member and steward (Recommended)",
+    "description": "The member concerned and the Management responsibilities steward who keeps it; the team reads it when agreeing or reviewing. Recommended by mgmt-team-management."
+   },
+   {
+    "label": "Every member",
+    "description": "Every Management Team member may read every member's TMLU content."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-095"
+  ],
+  "header": "Claims lead",
+  "question": "How should the disputes and claims deciding role be named?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Relabel existing role (Recommended)",
+    "description": "Relabel the Disputes and claims coordinator as \"Disputes and claims lead\" (id kept) and add deciding within delegated limits. Recommended by mgmt-risk-compliance."
+   },
+   {
+    "label": "Add a second role",
+    "description": "Keep the coordinator and add a new \"Disputes and claims lead\" role that decides; the coordinator runs the case."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-096"
+  ],
+  "header": "Counsel role",
+  "question": "What role id should outside financing counsel have?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "New financing counsel role (Recommended)",
+    "description": "New candidate role \"Outside financing counsel\", held by an outside law firm engaged through Corporate purchasing, like the outside auditor. Recommended by mgmt-finance-investor-relations."
+   },
+   {
+    "label": "One shared outside counsel",
+    "description": "A single \"Outside counsel\" role for both Finance & Investor Relations and Risk & Compliance."
+   },
+   {
+    "label": "No role",
+    "description": "Treat counsel only as an external party behind the anti-corruption layer."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-097"
+  ],
+  "header": "Deadlock",
+  "question": "Who is accountable for the escalated deadlock resolution process?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "CEO (Recommended)",
+    "description": "The CEO answers for the process being run; the outcome stays the Management Team's. CTO, Corporate secretary and Governance rules steward contribute. Recommended by mgmt-strategy-governance."
+   },
+   {
+    "label": "Rules steward",
+    "description": "The Governance rules steward is accountable; the CEO contributes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-098"
+  ],
+  "header": "Corrective",
+  "question": "Which role decides corrective outcomes short of termination?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Employment officer (Recommended)",
+    "description": "The Employment and separation officer, never on a case they investigated or where they are named. For Management Team members the CEO and CTO or the board decide. Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "New decider role",
+    "description": "New candidate role \"Corrective outcome decider\", never on a case they investigated."
+   },
+   {
+    "label": "Team consensus",
+    "description": "Management Team consensus case by case."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-099"
+  ],
+  "header": "Standards",
+  "question": "Which role records a Standards consensus decision?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Standards steward (Recommended)",
+    "description": "Records it with the CTO's agreement in the standards record; the consensus facilitator contributes the team record. Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Consensus facilitator",
+    "description": "The facilitator records it and the Standards steward publishes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-100"
+  ],
+  "header": "Mgmt profit",
+  "question": "Who agrees the Management Team's share of corporate profits?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Board (Recommended)",
+    "description": "mgmt:role/board-member, acting as the board; budget steward prepares and Financial controller supplies figures. Recommended by mgmt-strategy-governance."
+   },
+   {
+    "label": "Team consensus",
+    "description": "The Management Team's consensus through its facilitator, under board oversight."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-101"
+  ],
+  "header": "Resignation",
+  "question": "Who in a team takes a member's resignation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Membership role (Recommended)",
+    "description": "Each team's membership role (already owns the resignation capability); on the employment side the Employment and separation officer receives it. Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "Any member",
+    "description": "Any member may receive it and must pass it to that role at once."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-102"
+  ],
+  "header": "Complaint",
+  "question": "Which role takes a complaint from intake to investigation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Investigator role (Recommended)",
+    "description": "The Employee relations investigator is accountable for intake and assigning the investigation (never someone named in the complaint)... Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "New intake role",
+    "description": "New candidate role \"Complaint intake officer\" receives and routes complaints and is never the investigator on the same case."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-103"
+  ],
+  "header": "Team contact",
+  "question": "Which Product Team role asks Standards for an exception, reports AI-agent risk and takes model-provider notices?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Split by task (Recommended)",
+    "description": "Governance liaison sends exception requests (Product engineer prepares); Work coordinator sends the team risk report (Site reliability engineer contributes)... Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Governance liaison for all",
+    "description": "The Team governance liaison handles all three as single point of contact."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-104"
+  ],
+  "header": "Legal hold",
+  "question": "Who carries out a legal hold on records, and who approves a record-preservation instruction in the finance system?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Records manager places (Recommended)",
+    "description": "Records manager places a hold; in a Product Team the Governance liaison confirms... Recommended by mgmt-shared-operations and mgmt-finance-investor-relations."
+   },
+   {
+    "label": "Financial controller",
+    "description": "The Financial controller approves and carries it out, unless Accounting may be implicated, then the first option applies."
+   },
+   {
+    "label": "Records manager carries out",
+    "description": "Records manager carries out and Compliance officer approves (mgmt-finance-investor-relations' alternative)."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-105"
+  ],
+  "header": "Adoption log",
+  "question": "Who records an adoption in the Technical Team's register?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Adopting team (Recommended)",
+    "description": "The adopting team: Product engineer in a Product Team; Workplace technology administrator for corporate adoptions. Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Component maintainer",
+    "description": "The Technical Team's component maintainer records each adoption when a team reports it."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-106"
+  ],
+  "header": "Leaver",
+  "question": "(The Technical certification stage is not Human Resources' and has no proposal.) Which roles hold the legal-hold check in the leaver recovery journey?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Records manager, Admin (Recommended)",
+    "description": "Records manager (owns legal hold handling) and Workplace technology administrator (waits on the result before any wipe). Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "Add Employment officer",
+    "description": "As the first, plus the Employment and separation officer to confirm departure facts."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-107"
+  ],
+  "header": "Risk report",
+  "question": "Which role owns the Management Team's team risk reporting?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Work coordinator (Recommended)",
+    "description": "mgmt:role/management-work-coordinator accountable; Responsibilities steward and Consensus facilitator contribute. Recommended by mgmt-team-management."
+   },
+   {
+    "label": "Responsibilities steward",
+    "description": "The Responsibilities steward accountable; work coordinator contributes."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-108",
+   "mgmt3-109"
+  ],
+  "header": "Above limit",
+  "question": "Asked as who owns the purchase decision and who is named at stage 4 of the purchase and price journeys. Which role decides a purchase or price above a team's limit?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "CEO (Recommended)",
+    "description": "The CEO is accountable for both, with the Corporate secretary contributing by recording the exception and returning it to... Recommended by mgmt-strategy-governance, pt-finance and pt-go-to-market."
+   },
+   {
+    "label": "Rules steward",
+    "description": "The Governance rules steward is accountable and the CEO contributes."
+   },
+   {
+    "label": "Secretary below threshold",
+    "description": "Corporate secretary decides purchases below a further threshold set by The Board; the CEO decides above it and all prices."
+   },
+   {
+    "label": "Secretary decides purchases",
+    "description": "The CEO decides prices; the Corporate secretary decides purchases."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-110"
+  ],
+  "header": "Two-person",
+  "question": "This is the second point for The Board (A3). Which roles request, authorise and carry out a use of the two-person rule for access?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "By case (Recommended)",
+    "description": "Requester: the team's responsibilities role or the owning function. Authoriser: the team's consensus recorded by its facilitator... Recommended by mgmt-shared-operations."
+   },
+   {
+    "label": "Access administrator always",
+    "description": "The Access administrator authorises every use, for team accounts and corporate systems alike."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-111"
+  ],
+  "header": "CEO pay",
+  "question": "Who sets the base pay of a successor CEO or CTO?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Board (Recommended)",
+    "description": "mgmt:role/board-member sets it at appointment on a proposal benchmarked to the South Carolina market; the Corporate secretary records it. Recommended by mgmt-human-resources."
+   },
+   {
+    "label": "Framework steward + board approves",
+    "description": "The People and pay framework steward sets it by Management Team consensus like every role, and the board approves."
+   },
+   {
+    "label": "Board alone",
+    "description": "The board sets it with no Human Resources proposal."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-074"
+  ],
+  "header": "Team roles",
+  "question": "Which Product Team roles record consensus, send the risk report, hold approval of a need, and stand for \"a team member as such\"?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Four roles incl. new (Recommended)",
+    "description": "Consensus facilitator records; Work coordinator sends the risk report; Membership coordinator holds approval of the need... Recommended by pt-management."
+   },
+   {
+    "label": "No new role",
+    "description": "The same, but \"any member\" is written in the operations' notes and callers stay the existing roles."
+   },
+   {
+    "label": "Liaison records",
+    "description": "The Team governance liaison records consensus instead of the facilitator."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-075"
+  ],
+  "header": "Go-live",
+  "question": "Who approves a go-live, and who besides the Site reliability engineer agrees an agent's return to full service after a halt?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Delivery; Product engineer (Recommended)",
+    "description": "Delivery engineer approves go-live (not the role that ran the check); Product engineer agrees the agent's return. Recommended by pt-product-development."
+   },
+   {
+    "label": "SRE approves go-live",
+    "description": "Site reliability engineer approves go-live with the Delivery engineer contributing."
+   },
+   {
+    "label": "Return: incident role",
+    "description": "Return agreed by the Incident coordinator where the halt arose in an incident, otherwise the Product engineer."
+   },
+   {
+    "label": "Return: no second role",
+    "description": "No second role; the precondition (rule corrected and tools released) is enough."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-076"
+  ],
+  "header": "Hand-over",
+  "question": "Which role confirms the receivers are ready in a product hand-over?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Continuity steward (Recommended)",
+    "description": "The handing-over team's Continuity steward confirms on the receivers' written acknowledgement (they acknowledge, not consent). Recommended by pt-product-evolution."
+   },
+   {
+    "label": "Portfolio steward",
+    "description": "The Portfolio steward confirms readiness."
+   },
+   {
+    "label": "No acknowledgement",
+    "description": "The Continuity steward confirms with no acknowledgement from receivers."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-077"
+  ],
+  "header": "Renewals",
+  "question": "Who decides vendor renewals and exits in the Product Team, and who approves the vendor exit plan?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Coordinator renews; team exits (Recommended)",
+    "description": "Team purchasing coordinator renews on unchanged terms within budget and limit; renegotiation, exit and the exit plan by team consensus. Recommended by pt-finance."
+   },
+   {
+    "label": "Team decides all",
+    "description": "Every renewal, renegotiation, exit and plan by team consensus; the coordinator only prepares."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-078"
+  ],
+  "header": "Chargeback",
+  "question": "Which role supplies contract evidence for a chargeback?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Account executive (Recommended)",
+    "description": "Already the caller in the register operation. Recommended by pt-go-to-market."
+   },
+   {
+    "label": "New register keeper",
+    "description": "New candidate role \"Contract register keeper\", for a team that wants the register apart from selling."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-079"
+  ],
+  "header": "Approver",
+  "question": "What does the catalog version history record as approver?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Team or role id (Recommended)",
+    "description": "For items needing consensus, \"the team\" with the decision record id; for ordinary entries, the role id. Never a person's name. Catalog steward records it. Recommended by pt-product-ontology."
+   },
+   {
+    "label": "Always \"the team\"",
+    "description": "The team with the decision record id, even for ordinary entries."
+   },
+   {
+    "label": "Role id, person restricted",
+    "description": "Record the role id and keep who held it in a restricted record."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-080"
+  ],
+  "header": "Board",
+  "question": "Which Product Team role sends an unresolved matter to the board and which records the board's answer?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Liaison sends; facilitator records (Recommended)",
+    "description": "Team governance liaison sends (after seeking consensus again); Consensus facilitator records the answer as the board's, not the team's decision. Recommended by pt-management."
+   },
+   {
+    "label": "Facilitator does both",
+    "description": "The Consensus facilitator sends and records."
+   },
+   {
+    "label": "Any member sends",
+    "description": "Any member sends; the facilitator records."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-081"
+  ],
+  "header": "Cover role",
+  "question": "Who covers the governance role keeping TMLU originals when its holder is the member concerned?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Corporate secretary (Recommended)",
+    "description": "The Corporate secretary collects and stores the original; if one person holds both roles, the team names another member by consensus. Recommended by mgmt-strategy-governance and pt-management."
+   },
+   {
+    "label": "Named each time",
+    "description": "No standing cover; the Management Team names another member each time. Product Teams hand the original to Employment & separation until a cover is named."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-082"
+  ],
+  "header": "Callers",
+  "question": "Which Product Team roles call the new hiring and escalation operations?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Liaison; Membership coordinator (Recommended)",
+    "description": "Governance liaison calls hand-over to the board; Membership coordinator calls screening, training... Recommended by pt-management."
+   },
+   {
+    "label": "Member requests training",
+    "description": "The same, but a Team member role requests training."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-083"
+  ],
+  "header": "Retirement",
+  "question": "Which role confirms a product retirement is complete?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Portfolio steward (Recommended)",
+    "description": "On the Retirement coordinator's report. Recommended by pt-product-evolution."
+   },
+   {
+    "label": "CEO",
+    "description": "The CEO confirms."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "pt3-084"
+  ],
+  "header": "Meaning",
+  "question": "Which role brings a rule's meaning to approval?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Catalog steward (Recommended)",
+    "description": "pt:role/catalog-steward brings it and records it; the approval is the team's by consensus or its set decision rights. Recommended by pt-product-ontology."
+   },
+   {
+    "label": "New approver role",
+    "description": "New candidate role \"Meaning approver\", used only if a team chooses to delegate."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-068"
+  ],
+  "header": "Tool warning",
+  "question": "Who warns adopters when a delivery tool is faulty (stage 3 of the fault response journey)?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Supplying engineer (Recommended)",
+    "description": "Remove the Innovation disseminator; whichever of the pipeline, observability or API contract tooling roles supplied the faulty tool warns its adopters. Recommended by tech-delivery-practices-tooling."
+   },
+   {
+    "label": "Observability only",
+    "description": "Replace the Innovation disseminator with the Observability tooling engineer; the pipeline engineer keeps contract tooling."
+   },
+   {
+    "label": "Keep disseminator helping",
+    "description": "Keep the Innovation disseminator as contributor beside the three engineering roles."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-069"
+  ],
+  "header": "Stage roles",
+  "question": "Which roles hold the stages inserted without roles (off-boarding automation release, the certification journey, architecture decision recording)?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Capability owner at each stage (Recommended)",
+    "description": "The role owning each stage's capability is accountable; the Off-boarding automation engineer contributes (tech-ai-agent-engineering). Recommended by tech-ai-agent-engineering."
+   },
+   {
+    "label": "Without engineer at 6, 8",
+    "description": "As the first, without the Off-boarding automation engineer at stages 6 and 8."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-070"
+  ],
+  "header": "Researcher",
+  "question": "Is the Technology researcher named at stage 5 of the innovation validation journey, and who approves a withdrawal of a packaged innovation?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Not named; second check (Recommended)",
+    "description": "Do not name the researcher at stage 5. Disseminator proposes a withdrawal and Generalizer approves it. Recommended by tech-experimentation-innovation."
+   },
+   {
+    "label": "Name as contributor",
+    "description": "Add the researcher as contributing; same withdrawal rule."
+   },
+   {
+    "label": "Disseminator alone",
+    "description": "The Disseminator withdraws alone."
+   },
+   {
+    "label": "Team consensus",
+    "description": "The Technical Team agrees each withdrawal by consensus."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-071"
+  ],
+  "header": "Feedback",
+  "question": "Is a role needed for a Technical Team member giving feedback, and who holds stage 2 of the talent-practice review?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "No role; steward accountable (Recommended)",
+    "description": "Talent pathway steward accountable; Capability assessor contributes; remove the Business Support trainer. Recommended by tech-talent-development."
+   },
+   {
+    "label": "Assessor accountable",
+    "description": "As the first, but the Capability assessor is accountable."
+   },
+   {
+    "label": "New feedback role",
+    "description": "New candidate role \"Feedback contributor\" (not recommended by the proposer)."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-072"
+  ],
+  "header": "No-decision",
+  "question": "Who writes the \"no business decision\" reason in architecture decision recording?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Recording role (Recommended)",
+    "description": "Product engineer for a Product Team decision; Reference architect for a Technical Team decision; Reference architect stays accountable for passing it on... Recommended by tech-architecture-standards."
+   },
+   {
+    "label": "Reference architect",
+    "description": "The Reference architect writes it from what the team tells it."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-073"
+  ],
+  "header": "Pattern fate",
+  "question": "Who decides between revising and withdrawing a reference pattern?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Reference architect (Recommended)",
+    "description": "Decides when its reference architecture is retired; Observability tooling engineer and Component maintainer contribute. Recommended by tech-architecture-standards."
+   },
+   {
+    "label": "Team consensus",
+    "description": "The Technical Team decides by consensus on the Reference architect's proposal."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-074"
+  ],
+  "header": "Demo check",
+  "question": "Which role confirms a demonstration honestly shows the value?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Generalizer (Recommended)",
+    "description": "Innovation generalizer confirms against the validation evidence; the Disseminator who gives it contributes. Recommended by tech-experimentation-innovation."
+   },
+   {
+    "label": "Disseminator",
+    "description": "The Disseminator confirms its own demonstrations."
+   },
+   {
+    "label": "New reviewer role",
+    "description": "New candidate role \"Demonstration reviewer\", held by someone who did not build it."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-075"
+  ],
+  "header": "Licence",
+  "question": "Who judges that a software licence allows evaluation use?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Sourcing analyst (Recommended)",
+    "description": "Accountable; the trial's role contributes; unclear terms go to Contract counsel and the trial waits. Recommended by tech-ai-agent-engineering."
+   },
+   {
+    "label": "Trial owner",
+    "description": "Agent tooling engineer for agent frameworks, the trial owner elsewhere; same referral to Legal."
+   },
+   {
+    "label": "Contract counsel",
+    "description": "Contract counsel accountable for every trial."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-076"
+  ],
+  "header": "Team",
+  "question": "Which roles record in the Technical Team's management tool designs, and who records a match?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Recording roles by capability (Recommended)",
+    "description": "Approval stays with the member, those affected or the team. Recording roles are the accountable ones in the role map... Recommended by tech-team-management."
+   },
+   {
+    "label": "Add Team member role",
+    "description": "As the first plus a new \"Team member\" role replacing \"the member concerned\"."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-077"
+  ],
+  "header": "Available",
+  "question": "Which Product portfolio management role asks for and reads the view of members available for selection?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Portfolio steward (Recommended)",
+    "description": "Accountable; the CTO contributes for first members' technical skills. Recommended by tech-talent-development and mgmt-strategy-governance."
+   },
+   {
+    "label": "CTO",
+    "description": "The CTO accountable with the Portfolio steward contributing."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-078"
+  ],
+  "header": "Board record",
+  "question": "Which Technical Team role records the board referral and the board's answer?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Consensus facilitator (Recommended)",
+    "description": "Records both. Recommended by tech-team-management."
+   },
+   {
+    "label": "Facilitator; Work coordinator",
+    "description": "Facilitator records the referral; Work coordinator records the answer because it carries it out."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-085",
+   "mgmt3-116",
+   "bss3-087",
+   "bss3-084",
+   "mgmt3-112"
+  ],
+  "header": "States list",
+  "question": "The research could not check any state or province law without this list, so every state-level answer is waiting on it. Which US states and Canadian provinces are Durion's people and customers in?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "I will list them (Recommended)",
+    "description": "The Board states the states and provinces. Research can then be done for each. Recommended by research-librarian."
+   },
+   {
+    "label": "Park it",
+    "description": "Keep federal-only answers and say plainly that state and provincial law is not checked."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-117"
+  ],
+  "header": "Positivity",
+  "question": "The research found nothing; the answer depends on decisions outside Durion. Who owns the Positivity IP: Durion outright, under a licence, or through a consortium?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Park it (Recommended)",
+    "description": "Keep it as an open question (Management domain map open question 10). No evidence exists to add. Recommended by research-librarian."
+   },
+   {
+    "label": "I will state it",
+    "description": "The Board records the current position, with its source."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-115",
+   "pt3-086",
+   "mgmt3-113",
+   "mgmt3-114",
+   "pt3-092"
+  ],
+  "header": "Law sites 1",
+  "question": "Today agents may not read them, so questions on Delaware company law, Canadian statutes and research ethics stay unanswered. Should these law websites be added to the research list?",
+  "multiSelect": true,
+  "options": [
+   {
+    "label": "delcode.delaware.gov",
+    "description": "Delaware company law text (votes on reserved matters, conflicts of interest)."
+   },
+   {
+    "label": "laws-lois.justice.gc.ca",
+    "description": "Canadian federal statutes (Criminal Code, Special Economic Measures Act, Copyright and Patent Acts, Canada Business Corporations Act)."
+   },
+   {
+    "label": "ethics.gc.ca",
+    "description": "Canadian research-ethics policy (TCPS2) for research with practitioners."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-112",
+   "bss3-088"
+  ],
+  "header": "Law sites 2",
+  "question": "They would let agents check an employment-eligibility rule and anti-spam consent rules in Canada. Should these further websites be added to the research list?",
+  "multiSelect": true,
+  "options": [
+   {
+    "label": "www.e-verify.gov",
+    "description": "The rule against acting on a pending E-Verify mismatch (offer already accepted)."
+   },
+   {
+    "label": "fightspam.gc.ca and crtc.gc.ca",
+    "description": "Canada's anti-spam law (CASL) rules on consent, sender identity and unsubscribing."
+   },
+   {
+    "label": "www.ecfr.gov",
+    "description": "Listed by the research librarian as a candidate; no item names what it would be used for."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-118",
+   "pt3-091",
+   "pt3-088",
+   "tech3-080",
+   "tech3-082",
+   "mgmt3-112",
+   "bss3-081",
+   "bss3-089"
+  ],
+  "header": "RAG pay, HR",
+  "question": "They support the bonus recovery, disposal, graduate-information and hiring-record questions. Should these research notes on pay, records and employee information be added to the evidence library?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Add after licence check (Recommended)",
+    "description": "Add each note once the licence of its sources is known. Recommended by research-librarian."
+   },
+   {
+    "label": "Add US federal only",
+    "description": "Add only notes resting on US federal government works; hold the rest."
+   },
+   {
+    "label": "Park them",
+    "description": "Add none for now."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "bss3-082",
+   "bss3-084",
+   "pt3-090",
+   "bss3-086",
+   "pt3-085",
+   "bss3-088",
+   "pt3-089"
+  ],
+  "header": "RAG privacy",
+  "question": "They support the privacy and analytics questions. Should these research notes on customer data, de-identification and marketing consent be added to the evidence library?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Add after licence check (Recommended)",
+    "description": "Add each note once the licence of its sources is known. Recommended by research-librarian."
+   },
+   {
+    "label": "Add US federal only",
+    "description": "Add only notes resting on US federal government works; hold the rest."
+   },
+   {
+    "label": "Park them",
+    "description": "Add none for now."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "mgmt3-113",
+   "mgmt3-114",
+   "mgmt3-115",
+   "bss3-083"
+  ],
+  "header": "RAG law",
+  "question": "They support the investigation, blocked-party, IP and fundraising questions. Should these research notes on reporting duties, sanctions, IP transfers and securities be added to the evidence library?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Add after licence check (Recommended)",
+    "description": "Add each note once the licence of its sources is known. Recommended by research-librarian."
+   },
+   {
+    "label": "Add US federal only",
+    "description": "Add only notes resting on US federal government works; hold the rest."
+   },
+   {
+    "label": "Park them",
+    "description": "Add none for now."
+   }
+  ]
+ },
+ {
+  "ids": [
+   "tech3-081",
+   "pt3-087",
+   "pt3-092"
+  ],
+  "header": "RAG product",
+  "question": "They support the licence, accessibility and research-consent questions. Should these research notes on licences, accessibility and research participants be added to the evidence library?",
+  "multiSelect": false,
+  "options": [
+   {
+    "label": "Add after licence check (Recommended)",
+    "description": "Add each note once the licence of its sources is known. Recommended by research-librarian."
+   },
+   {
+    "label": "Add US federal only",
+    "description": "Add only notes resting on US federal government works; hold the rest."
+   },
+   {
+    "label": "Park them",
+    "description": "Add none for now."
+   }
+  ]
+ }
+]

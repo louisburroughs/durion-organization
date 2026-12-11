@@ -85,7 +85,7 @@ Decided 7 December 2026 (steward survey):
 
 Not settled; each is an open question:
 
-- Which tool actions need human confirmation (gap on stage 4 of the same journey; open question 3).
+- Which tool actions need human confirmation (gap on stage 4 of the same journey; open question 3). *Decided* 10 December 2026 (third open register, pt3-043.13): a person's confirmation is needed where the capability's mode is AI-led and human-approved or human-only, where the action changes recorded data or touches personal data, and where it acts outside the product; checked against Business Support's security and privacy policies.
 
 ## Rules it depends on
 
@@ -117,7 +117,7 @@ This entry was written for the first journey and draws on the third, whose stage
 
 1. *Decided (Product Ontology 9):* exposure before AI standards exist is provisional, checked against Business Support's security and privacy policies and rechecked once a standard is approved.
 2. *Decided (Product Ontology 1):* the team decides by consensus.
-3. **Which tool actions need human confirmation** (journey gap, stage 4); the Technical Team's Agent confirmation and halt controls supplies the controls.
+3. **Which tool actions need human confirmation** (journey gap, stage 4); the Technical Team's Agent confirmation and halt controls supplies the controls. *Decided* (third open register, pt3-043.13, 10 December 2026): contract guarantee 9; `pt.undecided.tool-confirmation-not-decided` retires with no replacement.
 4. **Rows that land elsewhere.** The approved AI standards (Standards) and the agent methods (Domain agent methods) reach the Product Team on rows that end in Product engineering and Knowledge acquisition & practitioner research, not in Contracts & MCP tool catalog. A request for an exception to a standard runs on Product engineering's row. Reported in the run's notes.
 5. **What crosses to Product engineering.** The cross-domain contract lists the approved contracts and the MCP catalog; the exposure decision and the permissions each tool requires are not listed in its "Exposed" table.
 6. **Hand-over to agent oversight.** `pt:journey/agent-tool-exposure-request` ends with "Hand-over to agent oversight" in SRE; no context-map row runs from Contracts & MCP tool catalog to SRE.

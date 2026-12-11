@@ -66,7 +66,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "No context-map row carries it to this subdomain and its content is not defined (contract open question 2)."
+        note: "The product's own amount and period, set by the Management Team at the investment decision, released in phases and reviewed at each (open register 3, P-01; no figure). No context-map row carries it to this subdomain (contract open question 2)."
       - fact: "The business model outline"
         from: "open"
         personal_data: false
@@ -155,7 +155,7 @@ events:
 open_questions:
   - "No operation for the team to make the request: it arrives as an input fact over the cross-domain contract, so that it does not read as a gate."
   - "A newly authorized product (this journey): whether the capability applies to needs set against a funding envelope with no budget yet is undecided (contract open question 1); the propose operation stops."
-  - "The funding envelope has no context-map row to this subdomain and no defined content (contract open question 2): no read operation on it is designed."
+  - "The funding envelope has no context-map row to this subdomain (contract open question 2); its content is partly decided (P-01: own amount and period, released in phases, reviewed at each). No read operation on it is designed."
   - "An alternative that needs more funding: the route is the team's own separate funding request to Product portfolio management (Product Team decisions, Finance 9; open register 2, bss2-023). The advice names it; no hand-over operation or event is designed here, because the request is the team's, not Financial Advisory's."
   - "The team's choice is not reported back by any recorded message (cross-domain contract, open question 7): no record operation for it is designed."
   - "Record of the alternatives (contract open question 7): no read or list operation is designed, because nothing says they are kept."

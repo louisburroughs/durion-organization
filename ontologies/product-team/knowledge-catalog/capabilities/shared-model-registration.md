@@ -77,7 +77,7 @@ Settled by a recorded decision or by the sources:
 
 Not settled; each is an open question:
 
-- How the governing team consults the teams that reuse its model before a change (2).
+- How the governing team consults the teams that reuse its model before a change (2). *Decided* 10 December 2026 (third open register, pt3-043.9): it notifies every recorded adopter through the registry before publishing a new version; comments are advice and nothing waits for approval.
 - What makes a model registrable (3).
 - Whether the Technical Team's generalization of a model's terms changes the model (4).
 
@@ -119,7 +119,7 @@ Only the first journey has been taken through phases 5 to 8 for this capability.
 ## Open questions
 
 1. *Decided 7 December 2026 (Product Ontology 15):* the governing team authorizes reuse inside Durion, with Intellectual property support advising; the bundle is recorded as Durion IP by notice after the inventory. How the authorization is recorded is not stated.
-2. **Consulting reusers.** How the originating team consults teams that reuse its model before a change is not defined (gap on stage 5 of the same journey).
+2. **Consulting reusers.** *Decided* (third open register, pt3-043.9, 10 December 2026): before publishing a new version, the governing team notifies every team that recorded the model as adopted, through the registry's notification (Product Ontology 16); comments are advice and nothing waits for approval (contract guarantee 9). `pt.undecided.reusers-consultation-before-change` retires; the gap on stage 5 of the same journey can be removed.
 3. **Registrability.** Registration criteria are not defined (gap on stage 3 of `tech:journey/shared-model-registration`); they are the Technical Team's to set.
 4. **Generalization.** Whether the Technical Team's generalization of a model's terms changes the model, given that the building team governs it, is not decided (gap on stage 2 of the same journey).
 5. *Decided 7 December 2026 (Product Ontology 2):* a team may reuse at stage 9 but offers a model only after its meaning is approved (stage 16).

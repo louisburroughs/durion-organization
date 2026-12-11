@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78, tech3-061; A6)
 ---
 
 # Sandbox provisioning: capability contract
@@ -36,7 +37,7 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 | Sandbox requirements | What the sandbox must offer for the work | Agent tooling engineer (agent framework trials); Ontology quality toolsmith (validation tool development) | no | when the work has requirements of its own |
 | The sandbox definition | The definition from which the sandbox is set up. Open: what it holds (entry, open question 5) | Sandbox steward; Tools-development sandboxes | no | always |
 | That sandbox infrastructure is available | A fact about the infrastructure the sandbox is set up on | Open: the Technical Team's own budget or the Management Team's workplace technology and procurement (entry, open question 4) | no | always |
-| The rules for data in a sandbox | Which data may enter a sandbox: no customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12) | Security policy & risk (Business Support Team). Open: what that policy allows, and no context-map row carries it to this subdomain (entry, open question 3) | no | when data is to be placed in the sandbox |
+| The rules for data in a sandbox | Which data may enter a sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; sandbox policy, point 4). Point to confirm: public data and Durion's own non-personal artifacts | Business Support's Data Management & Security, whose answer governs (FINAL-SET A6); written in the sandbox policy. No context-map row carries it to this subdomain (entry, open question 3) | no | when data is to be placed in the sandbox |
 
 ## Outputs
 
@@ -63,7 +64,7 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 4. No sandbox is set up for a Product Team's product development ("No sandbox is set up here for a Product Team's product development").
 5. No new sandbox is set up for a person being onboarded, and this capability grants no access: it makes the lab-access request, and the access is granted in Identity & access management ("A person being onboarded joins an existing sandbox, with access granted in Identity & access management"; same decision; `bss:catalog/policy/access-follows-access-policy`).
 
-Not promised, because nothing recorded supports it: anything about the data a sandbox holds beyond its being non-production and holding no customer or personal data unless Business Support's policy allows it (entry, open question 3); how long provisioning takes (entry, open question 8); how long Identity & access management takes to grant the access.
+Not promised, because nothing recorded supports it: anything about the data a sandbox holds beyond its being non-production and holding only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (P-78; entry, open question 3); how long provisioning takes (entry, open question 8); how long Identity & access management takes to grant the access.
 
 ## Error behaviour
 
@@ -76,7 +77,8 @@ Codes marked new are reported in the run notes for `errors.md`.
 | No sandbox infrastructure is available | `tech.not-ready.sandbox-infrastructure-not-available` (new) | No sandbox is set up | Waits for the infrastructure, then tries again |
 | Infrastructure is missing and has to be obtained; no rule says through whom | `tech.undecided.sandbox-infrastructure-sourcing` (new) | Open | Stops and raises the open question (entry, open question 4) |
 | The environment is asked for production use, or for a Product Team's product development | `tech.declined.not-a-tools-development-sandbox` (new) | No sandbox is set up; guarantees 3 and 4 hold | A Product Team uses its own sandboxes; nothing of the Technical Team's runs in production |
-| Data is to be placed in the sandbox when it is set up, and it is not known whether Business Support's policy allows it | `tech.undecided.sandbox-data-rules-not-stated` (new) | No customer or personal data enters; the sandbox may be set up without the data | Stops and raises the open question (entry, open question 3) |
+| Customer data, personal data or any data other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is to be placed in the sandbox | `tech.declined.data-not-allowed-in-sandbox` (new, P-78) | That data does not enter; the sandbox may be set up without it | Uses synthetic data or the team's own test accounts |
+| Data other than synthetic data, the team's own test accounts, public data or Durion's own non-personal artifacts is to go into the sandbox (customer or personal data never does; K-21, The Board, 10 December 2026; replaces the earlier open question) | `tech.declined.data-not-allowed-in-sandbox` | That data does not enter; the rest of the work goes on without it | Declines that data and says which kinds are allowed |
 | This capability is asked to grant a person access to a sandbox, or to set up a new sandbox for a person being onboarded | `tech.declined.person-sandbox-access-not-granted-here` (new; **Proposal**, open register 2, FINAL-SET tech2-034) | No access is granted and no sandbox is set up for the person (guarantee 5) | Makes the lab-access request to Identity & access management for an existing sandbox |
 | A lab environment is to be shown as ready for a person and Identity & access management has not granted the access | `tech.not-ready.lab-access-not-granted` (new; **Proposal**, open register 2, FINAL-SET tech2-034) | The lab environment is not shown as ready (precondition 5) | Waits for the grant from Identity & access management |
 | A sandbox is asked about and none is known for that need | `tech.not-found.sandbox-not-found` (new) | Nothing changes | States the need, or asks about another sandbox |
@@ -113,7 +115,7 @@ Outside this journey, and so not reported as edges: Non-production isolation (`t
 
 1. How the need for a sandbox reaches the capability (entry, open question 1): precondition 1 names the fact, not the capability that produces it.
 2. Settled (Talent Development other 14): granting a newly placed person access sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. No context-map row yet carries the request and the grant between this subdomain and Identity & access management, and the two error codes the decision needs are defined in `errors.md` as draft names (open register 2, tech2-034; kept as draft names by The Board, 10 December 2026, point 17). `tech.undecided.sandbox-access-for-a-person` is no longer raised here and is retired (open register 2, confirmation point 16).
-3. Which data may enter a sandbox (entry, open question 3): no customer or personal data unless Business Support's policy allows it (AI & Agent Engineering 12); what that policy allows is not stated.
+3. Which data may enter a sandbox (entry, open question 3): *decided* (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data. Point to confirm: public data and Durion's own non-personal artifacts (FINAL-SET A6 allows them; P-78's wording does not name them).
 4. Where sandbox infrastructure comes from (entry, open question 4): precondition 3 cannot be traced to a capability.
 5. What a sandbox definition holds and where definitions are kept (entry, open question 5): precondition 2 cannot be traced to a capability.
 6. Hand-overs with no context-map row (entry, open question 6): to Onboarding & capability assessment, to Mentoring & skill growth, and to the other domains whose tools are developed in the sandboxes.

@@ -10,14 +10,15 @@
 #          ontologies/product-team/domain-models/journey-map.md (bonus-structure-and-payout, stage 4),
 #          ontologies/management/knowledge-graph/graph.yaml (mgmt:capability/bonus-payout, mode reason),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3, 4)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3, 4),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-049; P-47; P-59)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, mgmt:catalog/policy/tax-withholding-on-a-bonus
 # Scope: paying the bonus allocations a team passes on (written from pt:journey/bonus-structure-and-payout,
 # stage 4; every team's allocation takes the same route, steward survey Human Resources 13).
 # Not covered: the pay run, its approval and the posting to the books.
-# Not covered, because undecided: where the bonus portion comes from; a person who has left; an
-# allocation changed after it is taken into a pay run; the pay cycle; state and provincial tax and wage
-# rules.
+# Not covered, because undecided: where the bonus portion comes from; how a leaver's pro rata part is counted (a leaver is paid pro rata, K-15); the pay
+# cycle; whether a paid bonus may ever be recovered (P-47: decide later); state and provincial tax,
+# wage and overtime rules.
 # See Open questions in capabilities/bonus-payout.md.
 Feature: Bonus payout
 
@@ -70,7 +71,7 @@ Feature: Bonus payout
     Given a team has passed a bonus allocation to Payroll & benefits
     When the allocation is checked before money moves
     Then payroll checks that the team's decision is recorded
-    And payroll checks that each person named is a current employee on payroll and a member of the team
+    And payroll checks that each person named is on payroll, or is a leaver paid pro rata under the corporate bonus rules, and a member of the team
     And payroll checks that the total is within the team's bonus portion
     And nothing else in the team's decision is weighed
     And no role approves the team's choice
@@ -93,3 +94,25 @@ Feature: Bonus payout
     Given a team has not reached consensus on its bonus allocation
     When an allocation from the team reaches Payroll & benefits
     Then nothing is paid on it
+
+  Scenario: An allocation already in a pay run is revised by a new record, never edited
+    Given a team's bonus allocation has been taken into a pay run
+    And the team has agreed a revision by consensus in Profit participation allocation
+    When the revision reaches Payroll & benefits
+    Then the allocation in the pay run is not edited
+    And the revision is recorded as a new record that names the allocation it corrects
+    And an increase is paid in the next pay run
+
+  Scenario: A paid bonus is not recovered while the recovery rule is undecided
+    Given a team's bonus has been paid to a person
+    And the team has agreed a revision that lowers the bonus
+    When the revision reaches Payroll & benefits
+    Then the difference is recorded as "difference not recovered"
+    And nothing is recovered from the person
+
+  Scenario: A corporate bonus counts toward the overtime rate of an hourly employee
+    Given an hourly employee who is not exempt from overtime under US federal law is paid a corporate bonus
+    And the plan has not been shown to be a bona fide profit-sharing plan
+    When payroll works out the employee's overtime pay for the period the bonus covers
+    Then the bonus is treated as nondiscretionary pay
+    And it is included in the employee's regular rate for overtime

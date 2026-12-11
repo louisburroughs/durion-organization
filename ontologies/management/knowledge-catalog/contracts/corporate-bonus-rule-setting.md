@@ -25,7 +25,7 @@ Promises Payroll & benefits and the teams that the bonus rules in force are ones
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A ground for setting or revising the rules | That rules are first needed, due for review or no longer fit | Governance; a Product Team's bonus structure (stage 1 of its journey) | no | when rules are set |
+| A ground for setting or revising the rules | That rules are first needed, due for their yearly review (P-26) or no longer fit | Governance; a Product Team's bonus structure (stage 1 of its journey) | no | when rules are set |
 | The effect of candidate rules | A model of the rules on teams, in aggregate | Governance (AI-assisted) | no | when drafting |
 | The decision on the drafted rules | That the rules were decided | The Management Team, by consensus; the board's approval as well only where they are the profit rules the Management Team is paid under (open register 2, mgmt2-056; Strategy & Governance 1) | no | before the rules are in force |
 
@@ -68,4 +68,4 @@ Promises Payroll & benefits and the teams that the bonus rules in force are ones
 
 ## Open questions
 
-1. The content of the rules (pt-051, policy content) and how often they are reviewed (mgmt2-057, policy content). Who decides them is settled (guarantee 4; mgmt2-056).
+1. *Draft content set* (The Board, open register 3, P-58 with P-47 and P-59; see the entry) and the review cycle (P-26: yearly, with the operating budget and the pay-rate adjustment, and in between if the business model or profit definitions change). Who decides them is settled (guarantee 4; mgmt2-056). The content is a draft until the Management Team decides it by consensus; the guarantees state no content.

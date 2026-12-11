@@ -144,7 +144,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who judges is decided (Capability assessor with the Mentor's input) and a finding to advance goes to the team's consensus (Talent Development 1 and 3); still open: the member's part, a disputed finding and the period after which a finding lapses (contract open questions 3 and 4). No context-map row carries the finding to Consensus decisions & escalation yet."
+    open_note: "Who judges is decided (Capability assessor with the Mentor's input) and a finding to advance goes to the team's consensus (Talent Development 1 and 3); the period after which a finding lapses is 12 months (P-80); still open: who may ask for a review and when, the member's part and a disputed finding (contract open questions 3 and 4). No context-map row carries the finding to Consensus decisions & escalation yet."
 
   - id: "tech:operation/readiness-review/read-readiness-finding"
     purpose: "Read whether a member has been found ready, or not ready, to advance or to transfer."
@@ -178,7 +178,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A finding lapses after a set period (Talent Development 3); the period is not set, and the lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary (contract open question 4). Findings are kept in the Technical Team's own record and not read by the Management Team (Talent Development 5)."
+    open_note: "A finding lapses after a set period (Talent Development 3) of 12 months (P-80, third open register, draft); the lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary (contract open question 4). Findings are kept in the Technical Team's own record and not read by the Management Team (Talent Development 5)."
 
 events: []
 
@@ -187,5 +187,6 @@ open_questions:
   - "No operation can give a finding today: no advancement and transfer criteria are published (contract open question 1)."
   - "No role exists in a graph for the member concerned, so the member's part is an input fact with no caller, and no operation lets a member ask for a review or dispute a finding."
   - "Nothing passes to the Management Team: findings stay in the Technical Team's own record (Talent Development 5); the capability leaves stage 1 of mgmt:journey/pay-change-after-advancement (tech-063; the graph edge is the Management steward's to remove)."
-  - "A finding lapses after a set period (Talent Development 3); no operation records the lapse, because the period is not set and the code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary (contract open question 4)."
+  - "A finding lapses after a set period (Talent Development 3); the period is 12 months (P-80, third open register, 10 December 2026, draft). No operation records the lapse: it follows from the finding's date, and the code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary (contract open question 4)."
+  - "tech.undecided.readiness-review-conduct-not-defined now covers only who may ask for a review and when (narrowed, tech3-045); who judges is decided (Talent Development 3)."
   - "No review of the personal-data flags by Data Management & Security has been done."

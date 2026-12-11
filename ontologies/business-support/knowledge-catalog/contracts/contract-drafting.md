@@ -18,7 +18,7 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The contract request and the deal facts | What the contract is for, with whom, and the commercial terms the team wants | The team that asks: Sales & customer contracts (Product Team; row "contract drafts for deals"), Procurement (Management Team; row "Contract drafting for vendors every product depends on"). In `mgmt:journey/product-sale-or-spin-off`: Open (open questions 1 and 2) | Open: yes where the counterparty or a named signatory is a person (entry, open question 7) | always |
+| The contract request and the deal facts | What the contract is for, with whom, and the commercial terms the team wants | The team that asks: Sales & customer contracts (Product Team; row "contract drafts for deals"), Procurement (Management Team; row "Contract drafting for vendors every product depends on"), Technology research & experiments (Technical Team) for a research agreement, drafted as a partner contract and signed through Signature routing like any other (Q-084; third open register, bss3-038). In `mgmt:journey/product-sale-or-spin-off`: Open (open questions 1 and 2) | Open: yes where the counterparty or a named signatory is a person (entry, open question 7) | always |
 | The regulatory terms | The terms the contract must carry | Regulatory & compliance advisory (context map, section 1, "regulatory terms") | no | when the contract must carry them |
 | The purchase requirements | What the team requires of the purchase, as it brings them with its contract request; not redefined at drafting | The team that asks, with its contract request (Legal 5); not directly from Sourcing & purchasing advice | no | for a vendor contract |
 | The agreed terms | The terms agreed in negotiation, for the final draft | The team that asked, from negotiation (`bss:capability/contract-negotiation-support`; Legal 5) | Open, as above | for a final draft |
@@ -108,7 +108,7 @@ Edges the graph does not yet hold, after pass 2 of the survey knock-on: this cap
 ## Open questions
 
 1. Whether this capability covers the transaction contracts of a product's sale or spin-off (entry, open question 1). Until it is settled, the sale journey's use of it rests on the stage alone. Financing documents are closed by bss-119 (guarantee 12); the sale half has no error code now.
-2. Requests arrive from domains with no row for them: Product portfolio management or Governance for a sale, the Technical Team, the Product Team's Purchasing & outside services, and other Business Support domains (People Enablement's recruiting-partner engagement hands a drafting request over).
+2. Requests arrive from domains with no row for them: Product portfolio management or Governance for a sale, the Product Team's Purchasing & outside services, and other Business Support domains (People Enablement's recruiting-partner engagement hands a drafting request over).
 3. Whether the third-party expert service is the context map's "External law firms" party.
 4. *Closed by Legal 5:* drafting and negotiation alternate (guarantee 7).
 5. What the Contract counsel's approval covers (entry, open question 6); guarantee 2 says only that it comes first.

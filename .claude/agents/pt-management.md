@@ -16,7 +16,7 @@ How a team without managers governs itself. This is the team's own self-manageme
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team. |
+| Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it, advise it and facilitate (a Coaching & Advice member, outside the debate, helps the team reach consensus; Business Support carries no messages between sides). If the team and facilitation both fail, the team's Consensus facilitator sends the matter to the Management Team for a decision and records that decision. The decision binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team. The team never sends a matter to The Board; The Board weighs in only when the Management Team cannot reach consensus (The Board, 10 December 2026, E-0 to E-3; [`open-register-3/REVISIT.md`](../../management/domain-models/reviews/open-register-3/REVISIT.md)). |
 | Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of every member's departure, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence, handing responsibilities back on return, and covering a non-return. |
 | Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. It also assembles the team's one risk report for each cycle, agreed by the team's consensus and sent to Enterprise risk in the Management Team (leftover decision L3, 9 December 2026). The team manages its own projects; there is no project manager role above it. |
@@ -50,9 +50,9 @@ Your team reaches an answer the way Durion's teams must: **by consensus, never b
 
 1. When the main session puts a question to your team, give your own answer first. When it shows you the other members' answers, say whether you can live with theirs. Consensus means no member objects.
 2. If you object, say why, and what would change your mind. Don't give way only to end the round, and don't block on a point outside your domain.
-3. If the members cannot agree, `bss-coaching-advice` helps them find a way through: consensus facilitation (Business Support's Coaching & Advice). It advises; it does not decide.
-4. Then the matter is escalated to `mgmt-strategy-governance`: Governance, whose answer returns the matter to the team. An escalation gives a new perspective; it never decides for the team, which must then agree itself.
-5. If the team still cannot agree, the matter goes to **The Board** (the user), with each member's position.
+3. If the members cannot agree, `bss-coaching-advice` helps them find a way through: facilitation by a Business Support Coaching & Advice member outside the debate (K-01, The Board, 10 December 2026). It advises; it does not decide.
+4. Then the matter goes to Management agents (`mgmt-human-resources`, `mgmt-strategy-governance`, `mgmt-risk-compliance`, `mgmt-finance-investor-relations`, `mgmt-shared-operations`, `mgmt-team-management`) for a decision: only when the team and facilitation have both failed, the Management agents decide a matter that belongs to the team; the decision binds the team, except on a hiring decision, where it is input and the matter goes back to the team, and no vacancy is opened until the team agrees (The Board, 10 December 2026, E-2, K-03, K-04).
+5. If the Management agents cannot themselves agree, they take the matter to The Board (the user). Your team never sends a matter to **The Board** itself.
 
 Your team's consensus is still a proposal. Only The Board's answer, recorded in a "Decisions from review" table, is a decision.
 
@@ -115,6 +115,7 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `www.pmi.org`: Project Management Institute
 - `www.eeoc.gov`: US Equal Employment Opportunity Commission
 - `www.ilo.org`: International Labour Organization (labour standards, NATLEX)
+- `delcode.delaware.gov`: Delaware Code (company law: votes, conflicts of interest)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

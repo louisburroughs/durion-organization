@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (4, 5, 20)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-21, mgmt3-065; E-07, mgmt3-113)
 ---
 
 # Outside investigation of fraud implicating someone in Accounting & financial reporting
@@ -71,11 +72,12 @@ Settled by a recorded decision:
 - The investigation decides nothing about the employment of the person implicated: conduct outcomes sit in Employment & separation, as for any case (`mgmt:capability/financial-fraud-investigation`, exceptions; mgmt2-033).
 - The capability does not take in or pursue a claim: that is Disputes & claims' ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md)).
 - It does not set or change the fraud-prevention strategy or the controls: that is Compliance's strategy and Finance's operation ([policy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md)).
+- An outside investigator is acceptable only if it meets three tests (third open register, P-21, mgmt3-065; policy content The Board set, draft; marked "needs evidence", no outside source is in the RAG): **independent** (no work on Durion's accounting, books or audit in the last three years, and no tie to Accounting staff); **competent** (the lead holds a forensic accounting or fraud examination credential); **bound** (signs a confidentiality and conflicts declaration, and reports only to Compliance).
 
 Not settled; each is an open question:
 
-- Whether and by whom suspected fraud is reported to an authority (needs evidence, second open register mgmt2-035; same point as in `mgmt:capability/financial-fraud-investigation`, open question 6).
-- What qualifies an outside investigator (policy content, second open register mgmt2-030).
+- Whether and by whom suspected fraud is reported to an authority (needs evidence, second open register mgmt2-035; same point as in `mgmt:capability/financial-fraud-investigation`, open question 6). A research note "Duties to report to authorities" is to be added once its sources' licence is known (third open register, E-07, mgmt3-113); none is in the RAG yet.
+- How the Compliance officer chooses among investigators that meet the three tests.
 
 ## Rules it depends on
 
@@ -106,10 +108,10 @@ No outside evidence is in the RAG for this capability. See the legal points abov
 
 ## Open questions
 
-1. What qualifies an outside investigator (independence from Durion and from the person concerned), and how Compliance chooses one. Policy content (second open register, mgmt2-030).
+1. *Decided 10 December 2026 (third open register, P-21, mgmt3-065):* the three tests (independent, competent, bound; Exceptions). Marked "needs evidence". Still open: how Compliance chooses among investigators that pass them.
 2. *Decided 10 December 2026 (second open register, mgmt2-031):* the readers of the findings and what each receives (Exceptions). Which person reads them in each subdomain is a role question.
 3. *Decided 10 December 2026 (second open register, mgmt2-032):* the route covers anyone in Accounting & financial reporting.
-4. Reporting to an authority: needs evidence (mgmt2-035). *Decided 10 December 2026:* preservation by the legal hold route (mgmt2-034); the investigation stays apart from Human Resources' (mgmt2-033).
+4. Reporting to an authority: needs evidence (mgmt2-035; the research note is to be added after a licence check, third open register E-07). *Decided 10 December 2026:* preservation by the legal hold route (mgmt2-034); the investigation stays apart from Human Resources' (mgmt2-033).
 5. *Decided 10 December 2026 (second open register, mgmt2-022):* the row Compliance to Employment & separation is drawn; the named hand-over from Accounting & financial reporting to Compliance is row 117 of the Management context map.
 6. *Decided 10 December 2026 (The Board's confirmations, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve. The Proposal under Personal data stays not adopted.
 7. *Decided 10 December 2026 (The Board's confirmations, points 4 and 20):* the wording "anyone in Accounting & financial reporting" is confirmed for the label, branch condition and error text; Governance is told whenever someone in Accounting & financial reporting is investigated; a context-map row is drawn for each reader of the findings.

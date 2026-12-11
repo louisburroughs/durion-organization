@@ -68,7 +68,7 @@ operations:
       - "tech.not-ready.coverage-definition-not-available"
       - "tech.undecided.coverage-comparison-limits-not-set"
       - "tech.not-ready.measurement-sandbox-not-available"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.not-ready.ontology-check-missing"
       - "tech.undecided.coverage-measurement-route-not-agreed"
       - "tech.declined.outside-ontology-coverage-measurement"

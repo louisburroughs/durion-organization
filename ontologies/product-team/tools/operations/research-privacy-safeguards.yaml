@@ -103,20 +103,21 @@ operations:
       Use it once for each practitioner, before the method choice and before a session is held (Product Ontology 5).
     when_not_to_use: >-
       It records consent, not the practitioner's accounts. The practitioner's name stays in the restricted research
-      store and is never in the provenance of handed-over evidence (Product Ontology 4). The form of consent is not
-      decided here (policy content, open register pt-103).
+      store and is never in the provenance of handed-over evidence (Product Ontology 4). Never for spoken consent
+      alone: consent is written or electronic, and recording and an AI agent taking part each need a separate yes
+      (P-60, 10 December 2026).
     inputs:
       - fact: "The practitioner's consent"
         from: "external party: domain practitioners"
         personal_data: true
         required: always
-        note: "The form in which consent is obtained is policy content (pt-103)."
+        note: "Written or electronic, stating purpose, what is recorded, who sees it, how long it is kept and that it can be withdrawn; a separate yes for recording and for an AI agent (P-60; contract guarantee 14)."
     outputs:
       - fact: "The consent record"
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [1]
-    guarantees: [8, 10]
+    guarantees: [8, 10, 14]
     errors:
       - "pt.not-ready.practitioner-consent-not-recorded"
     permission: "pt:permission/research-privacy-safeguards/record-practitioner-consent"
@@ -126,7 +127,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 9 December 2026 (open register pt-102). Open: the form of consent (pt-103, policy content) and the personal-data flag review by Data Management & Security."
+    open_note: "Added 9 December 2026 (open register pt-102). The form of consent was decided 10 December 2026 (third open register, P-60, draft, needs evidence; contract guarantee 14). Open: the law behind it (states not known) and the personal-data flag review by Data Management & Security."
 
   - id: "pt:operation/research-privacy-safeguards/record-practitioner-withdrawal"
     purpose: "Record that a practitioner has withdrawn from the research, so that nothing more is recorded from them."
@@ -283,7 +284,7 @@ events:
 
 open_questions:
   - "No event is emitted. Two are consumed (added 10 December 2026 under point 23 of The Board's confirmations): Business Support's published privacy requirements, which bind, and the Technical Team's safeguards, offered for adoption and binding only where Standards approves them or they carry Business Support's privacy policy (contract guarantee 9)."
-  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; the form in which it is obtained is not defined (contract open question 1; policy content)."
+  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; its form was decided 10 December 2026 (P-60: written or electronic, a separate yes for recording and for an AI agent; contract guarantee 14)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
   - "The personal-data flags on research records, consent and withdrawal have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."
   - "Research personal data is kept in the team's restricted research store, held in Knowledge acquisition & practitioner research, at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Usability and research session material is kept in the product research repository, held by Product design & UX, not here (open register 2, bss2-014; contract guarantee 12)."

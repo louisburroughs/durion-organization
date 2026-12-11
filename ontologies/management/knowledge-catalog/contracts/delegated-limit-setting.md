@@ -23,7 +23,7 @@ sources:
 
 # Delegated limit setting: capability contract
 
-Promises every team that a delegated limit in force is one the Management Team decided, and never a draft; promises Business Support that the limit it publishes reaches it as it was set; and promises a team that setting a limit approves nothing the team decides within it. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources. No limit has a value yet.
+Promises every team that a delegated limit in force is one the Management Team decided, and never a draft; promises Business Support that the limit it publishes reaches it as it was set; and promises a team that setting a limit approves nothing the team decides within it. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources. The limits have draft values set by The Board as policy content (open register 3, P-31, with the measures P-62 to P-64; see the entry); none is in force until decided and published, and the upper dollar cap has no figure.
 
 ## Inputs
 
@@ -46,7 +46,7 @@ Promises every team that a delegated limit in force is one the Management Team d
 ## Preconditions
 
 1. For a limit to be in force: the Management Team has decided it by consensus ("A decided limit is in force and is passed on for publication as it was set").
-2. For a limit to be read: one is in force ("A drafted limit that is not decided is not a limit"). Open: none has a value yet.
+2. For a limit to be read: one is in force ("A drafted limit that is not decided is not a limit"). Draft values exist (P-31); none is yet in force as published.
 3. For a limit to be drafted: the board has approved the risk appetite ("Drafting waits for the board-approved risk appetite").
 
 ## Guarantees
@@ -68,7 +68,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); all were ne
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A drafted limit is to be put in force or passed on and the Management Team has not decided it | `mgmt.not-ready.delegated-limit-not-decided` | The limits in force stand; nothing is passed on (guarantee 3) | Takes the draft to the decision |
-| A limit is asked for and none is in force | `mgmt.not-found.delegated-limit-not-set` | No draft and no assumed value is given in its place | Stops; no limit is assumed. The values are not yet defined (entry, open question 1) |
+| A limit is asked for and none is in force | `mgmt.not-found.delegated-limit-not-set` | No draft and no assumed value is given in its place | Stops; no limit is assumed. The values are drafts (P-31) until decided and published (entry, open question 1) |
 | A separate limit for service credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is set (guarantee 4) | Uses the team pricing limit |
 | A limit is to be drafted and the board has not approved the risk appetite | `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` | Nothing is drafted; the limits in force stand (guarantee 8) | Waits for the board's approval of the risk appetite |
 | A limit other than the three is asked for (for example a "spending" limit) | `mgmt.declined.delegated-limit-not-one-of-three` | Nothing is set (guarantee 7) | Uses the three limits |
@@ -106,7 +106,7 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 ## Open questions
 
 1. Settled on 7 December 2026: the Management Team decides by consensus; the board does not approve the limits (Strategy & Governance 1).
-2. No limit has a value, so precondition 2 cannot yet be met.
+2. The limits have draft values only (P-31), so precondition 2 cannot yet be met until one is decided and published.
 3. Settled on 7 December 2026: the limits are not sent to Product Teams directly, and no "spending" limit exists (Strategy & Governance 5). The Management context map's row to Product Teams still says otherwise.
 4. The evidence inputs other than the risk appetite have no context-map rows.
 5. Guarantee 6 has no scenario.

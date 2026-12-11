@@ -45,10 +45,9 @@ operations:
         to: "pt:role/account-executive"
         personal_data: false
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 8]
     errors:
       - "pt.not-ready.prices-and-plans-not-set"
-      - "pt.undecided.negotiated-term-against-pricing-limit"
       - "bss.undecided.delegated-limit-values"
     permission: "pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices"
     callers:
@@ -58,7 +57,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Discounts and non-standard terms against the team pricing limit are open (contract open question 2)."
+    open_note: "Settled (third open register P-63): a discount counts as price against the team pricing limit; a non-price term counts against the delegated signature limit (contract guarantee 8). Still open: the limit is not yet set and published (bss.undecided.delegated-limit-values)."
 
   - id: "pt:operation/customer-terms-negotiation/record-agreed-terms"
     purpose: "Record the commercial terms the Account executive and the customer have agreed."
@@ -99,13 +98,13 @@ operations:
         to: "pt:subdomain/sales-customer-contracts"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.prices-and-plans-not-set"
       - "pt.not-ready.no-terms-to-negotiate"
       - "pt.not-ready.expansion-setup-not-agreed"
       - "pt.declined.customer-credit-not-agreed"
-      - "pt.undecided.negotiated-term-against-pricing-limit"
+      - "pt.not-ready.term-outside-agreed-range-not-agreed"
       - "pt.declined.prospect-blocked-by-screening"
       - "pt.not-permitted.agreed-terms-not-a-signed-contract"
     permission: "pt:permission/customer-terms-negotiation/record-agreed-terms"
@@ -115,7 +114,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled (steward survey, Legal 10): the Account executive grants a discount inside the range the team agreed by consensus; anything outside needs consensus; a price beyond the pricing limit goes to Governance through Price setting. The code for a term outside the range without consensus, `pt.not-ready.term-outside-agreed-range-not-agreed`, is defined in errors.md. Still open: whether a negotiated discount counts against the team pricing limit (contract open question 2). Also settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15)."
+    open_note: "Settled (steward survey, Legal 10): the Account executive grants a discount inside the range the team agreed by consensus; anything outside needs consensus; a price beyond the pricing limit goes to Governance through Price setting. The code for a term outside the range without consensus, `pt.not-ready.term-outside-agreed-range-not-agreed`, is defined in errors.md. Settled (third open register P-63): a negotiated discount counts as price against the team pricing limit; a non-price term against the signature limit (contract guarantee 8). Also settled: screening need not come first; a pending match does not stop negotiation, a blocked result ends it (steward survey, Go-to-Market 2); a negotiated expansion is one request with any renewal, with its setup agreed (Go-to-Market 15)."
 
   - id: "pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement"
     purpose: "Record that a negotiation ended without agreed terms."

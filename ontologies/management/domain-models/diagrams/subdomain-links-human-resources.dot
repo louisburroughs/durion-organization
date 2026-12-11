@@ -73,7 +73,7 @@ digraph G {
   m10 [label="Request for an unpublished\nrole", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_talent_acquisition -> m10 [color="#2b4c78", penwidth=1.8, dir=back];
   m10 -> x_membership_hiring__talent_acquisition [color="#2b4c78", penwidth=1.8, dir=none];
-  m11 [label="The hire handed over on the\nfirst day", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m11 [label="The hire handed over on the\nfirst day; approval, decline\nor the selected person's\nwithdrawal", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_talent_acquisition -> m11 [color="#2b4c78", penwidth=1.8, dir=none];
   m11 -> x_membership_hiring__talent_acquisition [color="#2b4c78", penwidth=1.8, dir=forward];
   m12 [label="Exit feedback in aggregate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
@@ -132,7 +132,7 @@ digraph G {
   m29 -> x_workplace_technology_support__employment_separation [color="#2b4c78", penwidth=1.8, dir=forward];
   m30 [label="A leaver's device not\nreturned, for Employment &\nseparation's decision on any\nstep with the person (a remote\nlock may follow at once; a\nremote wipe …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_employment_separation -> m30 [color="#2b4c78", penwidth=1.8, dir=back];
-  m30 -> x_workplace_technology_support__employment_separation [color="#2b4c78", penwidth=1.8, dir=none];
+  m30 -> x_workplace_technology_support__employment_separation [color="#2b4c78", penwidth=1.8, dir=forward];
   m31 [label="Original TMLUs for termination\ncases", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_employment_separation -> m31 [color="#2b4c78", penwidth=1.8, dir=back];
   m31 -> x_governance__employment_separation [color="#2b4c78", penwidth=1.8, dir=none];

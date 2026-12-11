@@ -55,12 +55,12 @@ Feature: Budget tracking
     Then the check shows whether the spend falls within the agreed budget line
     And no new decision and no confirmation is needed for a spend within the line
 
-  Scenario: An overspend the team cannot cover goes to facilitation, then Governance
+  Scenario: An overspend the team cannot cover goes to facilitation, then the Management Team
     Given the team's spending exceeds its operating budget
     And the team has not been able to settle it by consensus
     When the overspend is taken further
-    Then it goes to Business Support's consensus facilitation, then to Governance
-    And the outcome returns the matter to the team, which must then agree itself
+    Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
+    And the Management Team's decision binds the team
 
   Scenario: Paid training outside every agreed budget line is not committed
     Given Mentoring & skill growth has proposed a member's paid training

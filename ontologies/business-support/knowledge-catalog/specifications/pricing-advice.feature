@@ -8,7 +8,8 @@
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-027)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
 # Written for bss:journey/new-product-economics, stage 1. Roles named here are candidates from the knowledge graph.
@@ -56,3 +57,12 @@ Feature: Pricing advice
   Scenario: The advice is not charged
     When pricing advice is given
     Then no charge for the advice is made to those who asked
+
+  # Third open register, pt3-027 (10 December 2026).
+  Scenario: The effect of a pricing option is given as advice, not as revenue expectations
+    Given an existing product's team considers a pricing option that it has not agreed
+    When Revenue expectation forecasting asks the Business Support Team for the effect of that option
+    Then the effect is calculated as part of the advice request, with no Business Support approval of the request
+    And the effect is labelled "effect of a pricing option", never "revenue expectations"
+    And it goes back only to the advice request, never to Operating budget planning or the forecast
+    And the advice states that it rests on an option not yet agreed

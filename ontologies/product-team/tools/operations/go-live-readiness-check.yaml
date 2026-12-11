@@ -6,8 +6,9 @@
 # Kept visible: no operation rehearses recovery, sets a requirement or target,
 # or changes monitoring. The checks run without an approval; only the go-live
 # itself is approved, before the product serves its first customers.
-# The approver role is a Proposal (the accountable role is the Site reliability
-# engineer, 9 December 2026).
+# The Delivery engineer approves the go-live, not the role that ran the check
+# (third open register, R-35, pt3-075, 10 December 2026); the accountable role
+# is the Site reliability engineer (9 December 2026).
 
 id: "pt:tools/operations/go-live-readiness-check"
 status: draft
@@ -58,7 +59,7 @@ operations:
         note: "Until requirements are approved. Where they are recorded is open."
     outputs:
       - fact: "The result of the check, drafted go-live awaiting approval"
-        to: "pt:role/site-reliability-engineer"
+        to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 4, 5]
@@ -74,27 +75,27 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/site-reliability-engineer"
+      approver_role: "pt:role/delivery-engineer"
       moment: before_effect
       what_is_approved: "The drafted go-live, before the product serves its first customers."
-    open: true
-    open_note: "The approver role is a Proposal; the accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026). Running the checks is not gated; only the go-live is."
+    open: false
+    open_note: "The Delivery engineer approves the go-live, not the role that ran the check (third open register, R-35, pt3-075); the accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026). Running the checks is not gated; only the go-live is."
 
   - id: "pt:operation/go-live-readiness-check/approve-go-live"
     purpose: "Approve a drafted go-live so that the product may serve its first customers."
     kind: command
     when_to_use: >-
-      Use it when the approving role has read the result of both checks and
+      Use it when the Delivery engineer has read the result of both checks and
       accepts that the product is ready.
     when_not_to_use: >-
-      Never called by an AI agent. It cannot approve a go-live whose checks have
-      not passed.
+      Never called by an AI agent, and never by the role that ran the check. It
+      cannot approve a go-live whose checks have not passed.
     inputs:
       - fact: "The go-live approval"
-        from: "pt:role/site-reliability-engineer"
+        from: "pt:role/delivery-engineer"
         personal_data: false
         required: always
-        note: ""
+        note: "Third open register, R-35."
     outputs:
       - fact: "A go-live, approved"
         to: "pt:subdomain/devops"
@@ -112,28 +113,28 @@ operations:
     permission: "pt:permission/go-live-readiness-check/approve-go-live"
     callers:
       roles:
-        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/site-reliability-engineer"
+      approver_role: "pt:role/delivery-engineer"
       moment: before_effect
       what_is_approved: "The drafted go-live."
-    open: true
-    open_note: "Approver role is a Proposal; the accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026)."
+    open: false
+    open_note: "Approver settled: the Delivery engineer (third open register, R-35, pt3-075, 10 December 2026)."
 
   - id: "pt:operation/go-live-readiness-check/decline-go-live"
     purpose: "Decline a drafted go-live so that the product does not serve its first customers."
     kind: command
     when_to_use: >-
-      Use it when the approving role does not accept the drafted go-live.
+      Use it when the Delivery engineer does not accept the drafted go-live.
     when_not_to_use: >-
       Never called by an AI agent. Declining does not turn a failed check into a
       passed one.
     inputs:
       - fact: "The go-live approval"
-        from: "pt:role/site-reliability-engineer"
+        from: "pt:role/delivery-engineer"
         personal_data: false
         required: always
         note: "Here, a decline."
@@ -149,12 +150,12 @@ operations:
     permission: "pt:permission/go-live-readiness-check/decline-go-live"
     callers:
       roles:
-        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/site-reliability-engineer"
+      approver_role: "pt:role/delivery-engineer"
       moment: before_effect
       what_is_approved: "That the drafted go-live is declined."
     open: false
@@ -195,6 +196,6 @@ operations:
 events: []
 
 open_questions:
-  - "The accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026); the approving role is still a Proposal."
+  - "The accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026); the Delivery engineer approves the go-live (third open register, R-35). The graph has no edge from the Delivery engineer to this capability yet (for the Product Team steward)."
   - "The approved backup and recovery requirements are not written; until they are, the check runs against the team's own recorded targets, whose place is open."
   - "Realization is for Component sourcing to propose."

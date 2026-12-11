@@ -349,7 +349,7 @@ events:
     operation: "mgmt:operation/ip-ownership-and-assignment-approval/decline-ip-registration"
 
 open_questions:
-  - "The decision back travels on the two-way row 'IP assignments and registrations for approval; the decision back' under Business Support's cross-domain contract, widened to registrations with its id kept (Q-107). The two decision event ids are draft names given by Governance; Intellectual property support's consuming operations are bss-legal's to name, so the tool check warns until they exist."
+  - "The decision back travels on the two-way row 'IP assignments and registrations for approval; the decision back' under Business Support's cross-domain contract, widened to registrations with its id kept (Q-107). The two decision event ids are draft names given by Governance; Intellectual property support's consuming operations now exist (third open register, bss3-037)."
   - "The prepared assignment is an input fact from Business Support; no operation here receives, changes or redrafts it."
   - "No operation signs an assignment or keeps an IP register: each is an open question in the contract. Registrations are approved or declined by approve-ip-registration and decline-ip-registration (Q-107)."
   - "The personal-data flags (the other party to an assignment may be a person) have not been reviewed by Data Management & Security."

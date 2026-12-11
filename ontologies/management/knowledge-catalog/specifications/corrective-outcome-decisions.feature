@@ -9,12 +9,13 @@
 #          mgmt:journey/wage-complaint stages 4 and 5; mgmt:journey/conduct-complaint stage 5;
 #          mgmt:journey/termination stage 1),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-21)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: which role, other than the investigator, decides the outcome of a
-# complaint that is not about a Management Team member; which outcomes exist and on what grounds; what a correction of pay holds and by when it is
-# paid; what the people concerned and the team are told; a decider who is named in the complaint; a
-# challenge to an outcome; how a board decision about a C-level executive is applied.
+# Not covered, because undecided: which outcomes exist and on what grounds; what a correction of pay holds
+# and by when it is paid; what the people concerned and the team are told; who decides when the
+# Employment and separation officer is named in the complaint; a challenge to an outcome; how a board
+# decision about a C-level executive is applied.
 # See Open questions in capabilities/corrective-outcome-decisions.md.
 Feature: Corrective outcome decisions
 
@@ -72,3 +73,11 @@ Feature: Corrective outcome decisions
     When the conduct outcome is decided
     Then Employment & separation decides an outcome short of termination on those findings, or refers the case to the Management Team's reserved termination decision
     And Human Resources does not re-investigate the same facts
+
+  # Third open register, R-21 (The Board, 10 December 2026)
+  Scenario: The Employment and separation officer decides an outcome it did not investigate and is not named in
+    Given a complaint not about a Management Team member has been investigated and its findings are recorded
+    And the Employment and separation officer neither investigated it nor is named in it
+    When the outcome is decided
+    Then the Employment and separation officer decides it
+    And the outcome is recorded in Employment & separation

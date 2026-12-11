@@ -4,8 +4,10 @@
 # capability: bss:capability/analytics-training-delivery
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 6),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
-# No scenario states how long a retired training offer stays readable: the notice period is not recorded.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
+# The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
+# policy content The Board set in the third open register; they are draft until the apply is confirmed.
 # Roles named here are candidate roles from the graph; none is agreed.
 Feature: Analytics training delivery
   Team members are trained in the shared analytics methods and reporting
@@ -55,11 +57,19 @@ Feature: Analytics training delivery
   Scenario: At the scheduled review the training offer is marked to keep, revise or retire
     Given the scheduled review point has been reached
     And usage and satisfaction evidence has been gathered
-    When the analytics methods steward approves the proposed marks
+    And the marketing and analytics trainer has supplied the delivery evidence for the offer
+    When the analytics methods steward proposes and approves the marks
     Then the analytics training offer is marked to keep, to revise or to retire
     And training marked to revise stays available as last approved until a revised release is approved
-    And training marked to retire stays readable, marked retired, for a notice period
+    And training marked to retire stays readable, marked retired, for 90 days after the retirement is approved
     And Service catalog & service levels receives all three marks
+
+  Scenario: A retired training offer goes to the archive after its notice period
+    Given the analytics training offer was marked to retire at an approved review
+    And 90 days have passed since the retirement was approved
+    When a team looks for the training
+    Then the offer is not presented as approved training
+    And the offer is in the archive
 
   Scenario: Business Support trains and does not produce the team's analysis
     Given a team's members have received analytics training

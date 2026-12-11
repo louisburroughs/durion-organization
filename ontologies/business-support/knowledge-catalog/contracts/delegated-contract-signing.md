@@ -86,8 +86,8 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 
 ## Open questions
 
-1. Which role signs, and who is on the list (bss-014 and bss2-025, parked; the list is Governance's register).
+1. *Which role signs: answered by The Board (R-02, bss3-070, third open register, 10 December 2026):* the Delegated contract signatory. Who is on the list stays Governance's register.
 2. *Closed by bss2-026 (10 December 2026):* guarantees 6 and 7.
 3. *Closed by bss2-027 (10 December 2026):* the record is kept here (guarantee 8); how long is Records management & retention's to set, and it has not set a period yet.
 4. *Closed by bss2-028:* the cross-domain contract is written, on the existing two-way row "Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit ... the signature result back" (Business Support context map) and "Sales & customer contracts | Contracts for the signature-limit check; signature within the limit ..." (Product Team context map). The signed result of a vendor contract for Purchasing & outside services has no cross-domain contract.
-5. The limit has no value, so nothing can be signed under it today.
+5. The limit's form is set (P-31) but not its dollar cap, so nothing can be signed under it today.

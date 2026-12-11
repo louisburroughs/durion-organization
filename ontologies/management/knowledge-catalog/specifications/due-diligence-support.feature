@@ -4,11 +4,14 @@
 # capability: mgmt:capability/due-diligence-support
 # sources: ontologies/management/domain-models/domain-map.md (New investor relations),
 #          ontologies/management/domain-models/context-map.md (Prospective investors; the disclosure gate)
-# Not covered, because undecided: a request from the other party to a merger, acquisition or exit;
-# diligence Durion performs on a target; personal data in an answer; an undertaking of confidence;
-# what the disclosure policy allows a prospective investor to see; a withdrawn request.
+# Not covered, because undecided: personal data in an answer; an undertaking of confidence;
+# what the disclosure policy allows a prospective investor or a counterparty to see; a withdrawn request.
 # See Open questions in capabilities/due-diligence-support.md.
 # The second scenario rests on the capability's candidate mode (graph), not on a recorded decision.
+# The last three scenarios rest on the third open register, mgmt3-055 (10 December 2026): both
+# directions, one capability, the counterparty behind Strategy's anti-corruption layer; the approval
+# of findings rests on the candidate mode. Sanctions and export screening of a counterparty is done
+# in Compliance, not here (a note, not a condition).
 Feature: Due diligence support
 
   Scenario: A prospective investor's due diligence request is answered with information cleared for release
@@ -38,3 +41,23 @@ Feature: Due diligence support
     When the answer is released
     Then no term is agreed by the answer
     And the decision on the raise or the transaction remains where it sits
+
+  Scenario: A counterparty's due diligence request on Durion is answered through Strategy
+    Given Strategy has passed on a counterparty's due diligence request on Durion
+    And the information asked for has been cleared for release under the disclosure policy
+    When the Investor relations officer approves the release
+    Then the answer goes back to Strategy
+    And the answer holds only the information cleared for release
+
+  Scenario: Financial diligence findings on a counterparty go back to Strategy once approved
+    Given Strategy has asked for support with diligence on a counterparty
+    And the financial diligence findings on the counterparty have been drafted
+    When the Investor relations officer approves the findings
+    Then the findings go to Strategy only
+    And nothing about the transaction is decided by them
+
+  Scenario: A counterparty is dealt with only through Strategy
+    Given a counterparty to a company-level transaction or product sale
+    When it sends a request straight to New investor relations, or an answer or finding is to be sent straight to it
+    Then nothing is taken in from or sent to the counterparty directly
+    And the request, the answer or the finding is routed through Strategy

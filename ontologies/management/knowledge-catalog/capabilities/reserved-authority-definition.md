@@ -99,7 +99,7 @@ Each reserved decision already written as a rule; the definition is where they a
 
 ## Open questions
 
-1. *Settled* (Strategy & Governance 1): the Management Team agrees the definition by consensus and the board approves it. Left open: whether the proposed constitution, which "formalizes authority" (operating model) and is not written, will fix it.
+1. *Settled* (Strategy & Governance 1): the Management Team agrees the definition by consensus and the board approves it. Left open: whether the proposed constitution, which "formalizes authority" (operating model) and is not written, will fix it. Its shape is set as draft policy content (The Board, P-50, 10 December 2026): one generic constitution kept by Governance, with a short annex per team type, holding only what is already decided, by reference; limit values stay in the service catalog.
 2. **Which list is the definition.** The Product Team context map's design rule names six reserved decisions; the operating model's table adds replacing the product mandate, abandoning a product, materially changing corporate obligations, deciding matters outside the team and corporate signature authority; later decisions add more (for example declared emergencies as "a reserved authority"). No single consolidated list is recorded.
 3. *Settled* (Strategy & Governance 1 and 2): the business model is changed in Strategy by Management Team consensus.
 4. *Settled* (Strategy & Governance other 19): inside a team other than a Product Team a role holder's approval suffices for routine internal work; what the team reports or commits outward needs the team's consensus, recorded in its decision record.

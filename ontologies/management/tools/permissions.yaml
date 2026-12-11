@@ -184,8 +184,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder withdraw a received move between teams that was withdrawn before it took effect, so that nothing is passed on for it; it touches personal data and changes nobody's pay.
+  described: true
 - id: mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report
   capability: mgmt:capability/aggregate-people-risk-reporting
   kind: command
@@ -2566,6 +2566,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder release an approved answer to the prospective investor who asked; this is the step at which confidential company information leaves the company.
   described: true
+- id: mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/emergency-communications-coordination/propose-emergency-messages
   capability: mgmt:capability/emergency-communications-coordination
   kind: command
@@ -2916,6 +2926,16 @@ permissions:
   ai_agent: unattended
   description: Report a risk to Enterprise risk in one's own terms and have it recorded in the enterprise risk register, translated there into the risk taxonomy.
   described: true
+- id: mgmt:permission/enterprise-risk-register/record-team-report-overdue
+  capability: mgmt:capability/enterprise-risk-register
+  kind: command
+  operations:
+  - mgmt:operation/enterprise-risk-register/record-team-report-overdue
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/enterprise-risk-register/read-risk-register
   capability: mgmt:capability/enterprise-risk-register
   kind: query
@@ -3754,8 +3774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, record that the configuration change carrying a loaded pay rate was tested, and its result, before the rate takes effect, for a person to approve; it holds no employee data.
+  described: true
 - id: mgmt:permission/hr-payroll-system-configuration/approve-rate-load
   capability: mgmt:capability/hr-payroll-system-configuration
   kind: command
@@ -4776,6 +4796,16 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: mgmt:permission/member-tmlu-record-keeping/read-member-tmlu-content
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: query
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/read-member-tmlu-content
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: command
@@ -4874,8 +4904,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, give the joiner signal to Workplace technology & support once a new hire's employment agreement is signed, for a person to approve; it grants no access and provisions no device itself.
+  described: true
 - id: mgmt:permission/new-hire-intake/record-withdrawal
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -4884,8 +4914,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a selected person withdrew before employment started and tell the handing-over team that fact only, never the reason; any record already started is closed "withdrawn, not used".
+  described: true
 - id: mgmt:permission/new-member-onboarding/read-onboarding-context
   capability: mgmt:capability/new-member-onboarding
   kind: query
@@ -5134,8 +5164,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, tell a leaver's team the fact of the departure, never the reason, for a person to approve before it is sent.
+  described: true
 - id: mgmt:permission/offboarding/record-device-not-returned-decision
   capability: mgmt:capability/offboarding
   kind: command
@@ -5144,8 +5174,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person in Employment & separation record what follows with a leaver whose device is not returned, and send back only the device's asset status; never held by an AI agent, and it locks or wipes nothing.
+  described: true
 - id: mgmt:permission/offer-of-employment/propose-offer
   capability: mgmt:capability/offer-of-employment
   kind: command
@@ -5596,6 +5626,26 @@ permissions:
   ai_agent: none
   description: Record what the CEO or the CTO decided on a referred Management Team deadlock, as direction to the team where it is a hiring decision.
   described: true
+- id: mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/hand-over-matter-to-board
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/own-deadlock-handling/record-board-answer
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/record-board-answer
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
   capability: mgmt:capability/pay-and-reward-decisions
   kind: query
@@ -5614,8 +5664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, apply by rule the one published rate of an employee's role, record the pay and reward decision and pass it to payroll; it touches personal data and allocates no team's profit share.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/read-payment-dispute
   capability: mgmt:capability/payment-dispute-handling
   kind: query
@@ -5754,8 +5804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder register Durion for a state's payroll tax withholding and unemployment accounts where it has none yet, so that withholding can be set up.
+  described: true
 - id: mgmt:permission/payroll-tax-withholding/record-new-hire-report
   capability: mgmt:capability/payroll-tax-withholding
   kind: command
@@ -5764,8 +5814,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder report a new employee to the state where the person works, as Compliance has published the obligation; it passes personal data to a state agency.
+  described: true
 - id: mgmt:permission/payroll-tax-withholding/check-withholding-set-up
   capability: mgmt:capability/payroll-tax-withholding
   kind: query
@@ -7216,6 +7266,16 @@ permissions:
   ai_agent: with_person
   description: Decline a drafted amendment to a service agreement, so that nothing passes on and the agreement stays as it was.
   described: true
+- id: mgmt:permission/service-standards-alignment/check-realigned-agreement
+  capability: mgmt:capability/service-standards-alignment
+  kind: query
+  operations:
+  - mgmt:operation/service-standards-alignment/check-realigned-agreement
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -8464,8 +8524,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a placement the Technical Team declined, with its team-level reason, as an uncompleted placement; it compares no people and keeps no count of declines.
+  described: true
 - id: mgmt:permission/technical-team-placement/hand-over-placed-person
   capability: mgmt:capability/technical-team-placement
   kind: command
@@ -8574,8 +8634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person in Employment & separation tell a member's team, after the member has been told, that a termination case under the TMLU procedures has started and the original TMLU is to go to Governance; never the grounds, never an AI agent.
+  described: true
 - id: mgmt:permission/termination-execution/propose-termination-documents
   capability: mgmt:capability/termination-execution
   kind: command
@@ -9056,6 +9116,16 @@ permissions:
   ai_agent: unattended
   description: Record in the asset register that a device has come back from a person who is leaving, and the state it is in.
   described: true
+- id: mgmt:permission/workplace-asset-register/record-device-asset-status
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/record-device-asset-status
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/workplace-asset-register/record-software-released
   capability: mgmt:capability/workplace-asset-register
   kind: command

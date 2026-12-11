@@ -55,11 +55,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the need is a recruiting partner. An input fact; no cross-domain contract for the row 'partner requirements' is written yet."
-      - fact: "The team's budget"
-        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+      - fact: "The team's budget: the budget line and amount the team shares with its request"
+        from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-        required: open
-        note: "Recorded as arriving over the row 'team budgets'; meanwhile the team states it itself."
+        required: conditional
+        note: "Nothing of a team's budget passes automatically over the row 'team budgets'; only what the team shares with its request (third open register bss3-034, 10 December 2026). No budget is assumed."
       - fact: "Vendors held for every product"
         from: "open"
         personal_data: false
@@ -94,7 +94,6 @@ operations:
       - "bss.declined.sourcing-decision-stays-with-team"
       - "bss.undecided.shared-vendor-pointer-source"
       - "bss.undecided.delegated-limit-values"
-      - "bss.undecided.team-budget-handover-to-sourcing"
       - "bss.undecided.advice-for-other-teams"
       - "bss.undecided.person-joining-sourcing-advice"
     permission: "bss:permission/sourcing-options-advice/issue-sourcing-options"

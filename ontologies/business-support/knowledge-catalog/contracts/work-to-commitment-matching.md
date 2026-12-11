@@ -31,7 +31,7 @@ Promises a Business Support Team member that no planned work is recorded as matc
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The planned work | Which work the team plans, and which member is planned to do it | Project management (`bss:capability/team-work-planning`, the plan the team agreed by consensus; steward survey, Team Management 8) | yes; held in Project management | always |
-| The members' commitment facts | Facts about members' commitments only, such as capacity and availability; never the content of a TMLU (steward survey, Team Management 8) | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`; graph, "source of members' commitments"; Business Support TMLU record keeper) | yes; held in the team's own TMLU records | always |
+| The members' commitment facts | Facts about members' commitments only: capacity, availability and the names of the team responsibilities the member holds or covers; never the content of a TMLU (steward survey, Team Management 8; The Board, P-09, 10 December 2026) | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`; graph, "source of members' commitments"; Business Support TMLU record keeper) | yes; held in the team's own TMLU records | always |
 | The member's acceptance | That the member accepts the work assigned within the agreed plan | The member concerned, in person (no role in the graph stands for a member) | yes | always, before a match is recorded |
 
 ## Outputs
@@ -54,7 +54,7 @@ Promises a Business Support Team member that no planned work is recorded as matc
 3. Planned work that no member's recorded commitments cover is shown as unmatched to the Business Support work coordinator ("Work that no member's commitments cover is shown as unmatched and changes no commitment").
 4. Matching changes no TMLU commitment and states no staffing need (same scenario; domain map, Responsibilities & TMLUs and Membership & hiring rows).
 5. Matching keeps no TMLU record and passes no content of a TMLU on: its outputs name work and members, never a commitment's content (`bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`, points 1 and 4, the latter *Proposed* there; "A proposed match reads commitment facts only").
-6. Matching, and an AI agent proposing a match, reads only facts about members' commitments (capacity, availability), never the content of a TMLU ("A proposed match reads commitment facts only"; steward survey, Team Management 8). An AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
+6. Matching, and an AI agent proposing a match, reads only facts about members' commitments (capacity, availability and the names of the team responsibilities the member holds or covers; names only, never what was committed or how well), never the content of a TMLU ("A proposed match reads commitment facts only"; steward survey, Team Management 8; The Board, P-09, 10 December 2026). An AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 7. Evidence of delivered work goes to the Business Support TMLU record keeper, in Responsibilities & TMLUs (steward survey, Team Management 8; no scenario).
 
 ## Error behaviour
@@ -67,7 +67,7 @@ All codes below are new with this contract, except where marked. `bss.not-ready.
 | Work is to be matched to a member whose commitments are not recorded in the team's own TMLU records | `bss.not-ready.own-member-commitments-not-recorded` | Nothing is matched to that member | Have the member's TMLU negotiated and recorded (TMLU negotiation, TMLU record keeping) |
 | A match is to be recorded and the member has not accepted the work assigned | `bss.not-ready.own-matching-member-not-confirmed` | No match is recorded; the work is shown as unmatched (guarantee 2) | Ask the member. What happens when the member does not accept is Open (open question 3) |
 | Matching is asked to change a commitment, or to state a staffing need | `bss.declined.own-matching-changes-no-commitment` | No commitment is changed and no need stated (guarantee 4) | Take it to TMLU review and TMLU negotiation, or to Staffing needs identification |
-| Matching, or an AI agent proposing a match, asks for the content of a member's TMLU | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | Nothing of the TMLU's content is read; only commitment facts are (guarantee 6) | Use the commitment facts (capacity, availability) |
+| Matching, or an AI agent proposing a match, asks for the content of a member's TMLU | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | Nothing of the TMLU's content is read; only commitment facts are (guarantee 6) | Use the commitment facts (capacity, availability, names of responsibilities held or covered; P-09) |
 | It matters to the caller what follows for unmatched work | `bss.undecided.own-unmatched-work-next-step` | Open; the work stays shown as unmatched | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
@@ -98,7 +98,7 @@ No edge to `bss:capability/tmlu-negotiation` or `bss:capability/responsibility-a
 
 ## Open questions
 
-1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Data Management & Security's agreement is recorded as Business Support's decision: the AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060). Which facts beyond capacity and availability count stays open (policy content, bss2-059).
+1. Settled; no longer open: matching, and an AI agent proposing a match, reads commitment facts only (steward survey, Team Management 8, 7 December 2026). Data Management & Security's agreement is recorded as Business Support's decision: the AI agent reads them only through `read-commitment-facts` of `bss:capability/tmlu-record-keeping`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060). Settled since: the facts are capacity, availability and the names of the team responsibilities the member holds or covers (The Board, P-09, 10 December 2026; bss3-056; marked "needs evidence": state privacy law where members work is not checked).
 2. Settled; no longer open: no approval by the work coordinator; a match stands on the member's acceptance (steward survey, Team Management 8).
 3. What happens when a member does not accept the work assigned.
 4. What follows for unmatched work: replanning, a TMLU review, a staffing need or outside help.

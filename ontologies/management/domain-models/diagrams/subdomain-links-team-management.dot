@@ -48,7 +48,7 @@ digraph G {
   m7 [label="Request for an unpublished\nrole", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m7 [color="#2b4c78", penwidth=1.8, dir=none];
   m7 -> x_talent_acquisition__membership_hiring [color="#2b4c78", penwidth=1.8, dir=forward];
-  m8 [label="The hire handed over on the\nfirst day", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m8 [label="The hire handed over on the\nfirst day; approval, decline\nor the selected person's\nwithdrawal", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m8 [color="#2b4c78", penwidth=1.8, dir=back];
   m8 -> x_talent_acquisition__membership_hiring [color="#2b4c78", penwidth=1.8, dir=none];
   m9 [label="Exit feedback in aggregate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

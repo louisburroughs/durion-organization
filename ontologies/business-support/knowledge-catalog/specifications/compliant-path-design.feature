@@ -12,7 +12,7 @@
 #          (stages 2, 4 and 5, outcome);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Not covered, because undecided: referral of a reserved matter to the Management Team's Compliance;
+# Not covered, because undecided: which Compliance capability receives a reserved matter the team refers;
 # which context-map link carries the alternatives to a Marketing or Business analytics requester or the
 # Management Team;
 # what happens when the outside service cannot deliver. See Open questions in
@@ -59,3 +59,11 @@ Feature: Compliant-path design
     Then Legal's advice is on record
     And the team decides its path itself
     And the legal obligations still bind
+
+  # Third open register, bss3-039 (10 December 2026); Q-046.
+  Scenario: A reserved matter is named to the team, which refers it itself
+    Given a team's preferred path is blocked by a constraint only the Management Team's Compliance can settle
+    When the team is given Legal's answer
+    Then the team is told that the matter is reserved and that it goes to Compliance
+    And the team refers the matter to Compliance itself
+    And Legal makes no referral and approves or refuses nothing

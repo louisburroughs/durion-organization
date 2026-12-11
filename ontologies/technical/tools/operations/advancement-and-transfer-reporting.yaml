@@ -57,7 +57,6 @@ operations:
     guarantees: [3, 6]
     errors:
       - "tech.not-found.nothing-to-report"
-      - "tech.undecided.long-unselected-not-defined"
     permission: "tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report"
     callers:
       roles:
@@ -65,7 +64,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What counts as a long time unselected is not set (contract open question 2)."
+    open_note: "A long time unselected is 12 months (P-80, third open register, draft); when reporting happens is open (contract open question 5)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/propose-outcome-report"
     purpose: "Compile a report of advancement and transfer outcomes and of ready members long unselected, for the Talent pathway steward to approve."
@@ -114,10 +113,10 @@ operations:
         required: conditional
         note: "When long-unselected members are reported."
       - fact: "What counts as a long time unselected"
-        from: "open"
+        from: "tech:team"
         personal_data: false
-        required: open
-        note: "The definition is decided (tech-064: finding stands, listed as available, unselected for the whole period); the period is policy content not set (tech-089; contract open question 2)."
+        required: conditional
+        note: "The definition is decided (tech-064: finding stands, listed as available, unselected for the whole period); the period is 12 months (P-80, third open register, draft policy content; contract open question 2)."
       - fact: "Agreed advancement criteria"
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: false
@@ -142,7 +141,6 @@ operations:
     errors:
       - "tech.not-ready.outcome-not-reached"
       - "tech.not-found.nothing-to-report"
-      - "tech.undecided.long-unselected-not-defined"
       - "tech.declined.outside-advancement-and-transfer-reporting"
     permission: "tech:permission/advancement-and-transfer-reporting/propose-outcome-report"
     callers:
@@ -156,7 +154,7 @@ operations:
       moment: before_effect
       what_is_approved: "The compiled report, before anything in it reaches the Management Team."
     open: true
-    open_note: "The measure of a long time is not set (contract open question 2), and the code for a transfer whose TMLU is not closed is `tech.not-ready.tmlu-not-closed-before-transfer-report`. Named or counted, who decides an advancement and the mentor shortfall are decided (Talent Development 1, 5 and 6)."
+    open_note: "The measure of a long time is 12 months (P-80, third open register), and the code for a transfer whose TMLU is not closed is `tech.not-ready.tmlu-not-closed-before-transfer-report`. Named or counted, who decides an advancement and the mentor shortfall are decided (Talent Development 1, 5 and 6)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/approve-outcome-report"
     purpose: "Approve a compiled report, so that the advancement and transfer outcomes in it are reported to the Management Team."
@@ -275,7 +273,7 @@ open_questions:
   - "The event carries named advancement and transfer outcomes only (Talent Development 5), so its personal-data flag stays true; counts cross in the approved report."
   - "No operation records the team's consensus on an advancement: it sits in Consensus decisions & escalation (Talent Development 1), and no context-map row carries it here yet (contract open question 4)."
   - "The code for a transfer whose TMLU is not closed (`tech.not-ready.tmlu-not-closed-before-transfer-report`) is in the error vocabulary and is still to be added to propose-outcome-report."
-  - "No operation sets the period that makes a wait long; it is policy content (tech-089; contract open question 2). The definition of a long-unselected ready member is decided (tech-064)."
+  - "No operation sets the period that makes a wait long; it is policy content, set at 12 months (P-80, third open register, 10 December 2026, draft). The definition of a long-unselected ready member is decided (tech-064); tech.undecided.long-unselected-not-defined is no longer raised."
   - "The report is also sent to Talent acquisition's role and pay frameworks (tech-063): event advancement-criteria-reported under the cross-domain contract advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria (tech2-056); its context-map row is proposed for the cartographer and not yet drawn. The Management side's role-and-pay-frameworks.yaml now consumes it."
   - "The Management side's intake (mgmt:capability/advancement-outcome-intake, Talent retention) consumes no event yet, so advancement-or-transfer-outcome-reported has no other side (CONFIRMATIONS.md point 23): the consuming event, with this id and the cross-domain contract advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes, is for mgmt-human-resources to add to advancement-outcome-intake.yaml."
   - "No review of the personal-data flags by Data Management & Security has been done."

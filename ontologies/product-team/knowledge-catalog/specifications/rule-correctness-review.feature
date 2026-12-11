@@ -12,7 +12,9 @@
 # rule correction method is optional coaching, rules are picked by the method's criteria, and the team may review
 # without the method, recording that it did (Product Ontology 12); a rule needing remodeling goes in as a scope change
 # through Product roadmap & improvement (Product Ontology 13).
-# Not covered, because undecided: where a confirmation is recorded; whether the evidence may hold personal data.
+# Decided 10 December 2026 (third open register): the selection criteria (P-61); a review outcome is a review entry
+# in the rule's Domain Decision Record (pt3-043.15); evidence holding a person's details is de-identified first, or used
+# under a privacy impact check with restricted access (P-67). P-61 and P-67 are policy content, draft.
 # See Open questions in capabilities/rule-correctness-review.md.
 Feature: Rule correctness review
 
@@ -56,3 +58,30 @@ Feature: Rule correctness review
     When the Catalog steward judges the rule
     Then the outcome stands as judged
     And the record of the review says it was done without the method
+
+  # Basis: third open register, P-61 (FINAL-SET.md, 10 December 2026; draft policy content)
+  Scenario Outline: A rule is selected for review by signal, risk or age
+    Given an approved rule <condition>
+    When rules are selected for review
+    Then the rule is selected
+
+    Examples:
+      | condition                                                                                  |
+      | is pointed at by a signal: a recurring support question, an incident, a defect or a practitioner's account |
+      | carries high risk: its error would affect money, legal duties, personal data or a customer's outcome |
+      | has not been reviewed for 12 months                                                        |
+
+  # Basis: third open register, pt3-043.15 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 3 and 12
+  Scenario: A review outcome is recorded in the rule's Domain Decision Record
+    Given the Catalog steward has judged a rule under review
+    When the outcome is recorded, even a confirmation that changes no meaning
+    Then a review entry is added to the rule's Domain Decision Record in Model decision record
+    And it states the date, the method version or "reviewed without the method", and the outcome
+    And it holds no personal detail
+
+  # Basis: third open register, P-67 (FINAL-SET.md, 10 December 2026; Business Support privacy policy text, draft)
+  Scenario: Evidence holding a person's details is de-identified before review
+    Given evidence for a rule review holds a person's name, contact details or account id
+    When the evidence is prepared for the review
+    Then the names, contacts and account ids are removed before the review
+    And where they cannot be removed, the evidence is used only after a privacy impact check and with access restricted to the review

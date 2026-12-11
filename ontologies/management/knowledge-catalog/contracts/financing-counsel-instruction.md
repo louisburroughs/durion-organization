@@ -35,7 +35,7 @@ Promises Finance & Investor Relations and the corporation that outside counsel a
 | --- | --- | --- | --- | --- |
 | The financing that needs counsel | A raise, a credit facility or other planned capital, or an offering filing, and what counsel is to do | New investor relations, Capital planning or Existing investor relations (same domain) | Open: a raise names investors | always |
 | The comparison of firms and the draft instruction | Firms compared and an instruction drafted with AI help; never a choice | Finance & Investor Relations (this capability) | Open | always |
-| The choice of firm and the confirmed instruction | That the role holder has chosen the firm and confirmed the instruction | A role holder in the instructing subdomain (role open; open register item mgmt-111) | no | before any instruction |
+| The choice of firm and the confirmed instruction | That the role holder has chosen the firm and confirmed the instruction | A role holder in the instructing subdomain: the Investor relations officer for a raise from new investors or a shareholder matter, the Treasurer for a credit facility or other planned capital (The Board, R-14, third open register, 10 December 2026) | no | before any instruction |
 | Durion-side constraints | What a contract obliges and a compliant path, explained on request | Business Support, Legal (`bss:capability/legal-constraint-explanation`; row "legal constraint explanation for a financing, on request") | Open | when asked for |
 | Counsel's advice, drafts and filings | What financing counsel hands back | External legal counsel (external party, through the anti-corruption layer) | Open | for a review |
 

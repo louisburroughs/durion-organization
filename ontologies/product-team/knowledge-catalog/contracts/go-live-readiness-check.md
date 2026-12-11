@@ -24,7 +24,7 @@ sources:
 
 # Go-live readiness check: capability contract
 
-Promises the Product Team, and the customers it is about to serve, that a product does not serve its first customers until a recovery rehearsal has been recorded as met, its monitoring is working and a role has approved the go-live, and that the checks are made against the approved backup and recovery requirements or, until they are approved, the team's own recorded targets. Written for `pt:journey/production-environment-establishment`, stage 6. It sits in **SRE** (`pt:subdomain/sre`). A draft of a candidate capability; the roles named are candidates, the approver is a *Proposal*, and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team, and the customers it is about to serve, that a product does not serve its first customers until a recovery rehearsal has been recorded as met, its monitoring is working and a role has approved the go-live, and that the checks are made against the approved backup and recovery requirements or, until they are approved, the team's own recorded targets. Written for `pt:journey/production-environment-establishment`, stage 6. It sits in **SRE** (`pt:subdomain/sre`). A draft of a candidate capability; the roles named are candidates (the approver is The Board's answer R-35 of 10 December 2026, still a candidate role), and the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -34,13 +34,13 @@ Promises the Product Team, and the customers it is about to serve, that a produc
 | Whether monitoring is working | That the product's monitoring is in place and working | Reliability monitoring (SRE; `pt:catalog/contract/reliability-monitoring`, guarantee 7) | no | always |
 | The approved backup and recovery requirements | What recovery must meet | Standards, Management Team (not written; see Backup and restore operation, open question 1) | no | when approved |
 | The team's own recorded targets | What recovery and monitoring must meet until requirements are approved | SRE. Open: where they are recorded | no | until requirements are approved |
-| The go-live approval | That the role approves or declines the go-live | The approving role (*Proposal*: Site reliability engineer) | no | always, before the product serves its first customers |
+| The go-live approval | That the Delivery engineer approves or declines the go-live | Delivery engineer (`pt:role/delivery-engineer`), never the role that ran the check (third open register, R-35, pt3-075) | no | always, before the product serves its first customers |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The result of the check | Whether the rehearsal and the monitoring passed, and against what | SRE; the approving role | no |
+| The result of the check | Whether the rehearsal and the monitoring passed, and against what | SRE; the Delivery engineer | no |
 | A go-live, approved or declined | Whether the product may serve its first customers | SRE; DevOps (which switches the product on to customers; same domain) | no |
 
 ## Preconditions
@@ -48,7 +48,7 @@ Promises the Product Team, and the customers it is about to serve, that a produc
 1. A recovery rehearsal has been recorded as met (scenario "A product without a passed recovery rehearsal is not ready"; made true by `pt:capability/recovery-exercising`, guarantee 5; Product Development 6).
 2. The product's monitoring is working (scenario "A product without working monitoring is not ready"; made true by `pt:capability/reliability-monitoring`, guarantee 7; Product Development 6).
 3. There is something to check against: approved backup and recovery requirements, or the team's own recorded targets (scenarios "The check is made against the approved requirements or, until then, the team's recorded targets" and "Neither approved requirements nor recorded targets leave nothing to check against").
-4. The role has approved the go-live (scenario "The product serves its first customers only once the role has approved the go-live"; open register, pt-043).
+4. The Delivery engineer, who did not run the check, has approved the go-live (scenario "The product serves its first customers only once the role has approved the go-live"; open register, pt-043; third open register, R-35).
 
 ## Guarantees
 
@@ -69,7 +69,7 @@ Codes marked existing are in `contracts/errors.md`; the others are new and are l
 | No rehearsal is recorded as met (precondition 1) | `pt.not-ready.go-live-recovery-rehearsal-not-passed` (existing) | The product does not serve its first customers | Rehearses recovery and corrects any shortfall |
 | Monitoring is not working (precondition 2) | `pt.not-ready.go-live-monitoring-not-working` (existing) | The product does not serve its first customers | Sets up or repairs the monitoring |
 | No requirements are approved and no targets recorded (precondition 3) | `pt.not-ready.go-live-targets-not-recorded` (new) | The product does not serve its first customers | Has the team record its targets, or asks Standards for the approved requirements |
-| The go-live is to take effect and the role has not approved it (precondition 4) | `pt.not-ready.go-live-not-approved` (new) | The product does not serve its first customers | Takes the result to the approving role |
+| The go-live is to take effect and the Delivery engineer has not approved it (precondition 4) | `pt.not-ready.go-live-not-approved` (new) | The product does not serve its first customers | Takes the result to the Delivery engineer |
 | The role declines the go-live | `pt.declined.go-live-not-accepted` (new) | The product does not serve its first customers | Changes what the role asked for and checks again |
 | A check result is looked for and none exists | `pt.not-found.go-live-check-not-found` (new) | Nothing is changed | Has the check run |
 
@@ -89,6 +89,6 @@ Edges in the Product Team graph: `go-live-readiness-check` `requires` `recovery-
 
 ## Open questions
 
-1. **The approving role and the accountable role** (open register, pt-044). The accountable role was answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Site reliability engineer (`pt:role/site-reliability-engineer`), a candidate role (open register 2, pt2-042). The approving role is still a role question, parked (open register 2, pt2-041).
+1. **The approving role and the accountable role** (open register, pt-044). The accountable role was answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Site reliability engineer (`pt:role/site-reliability-engineer`), a candidate role (open register 2, pt2-042). The approving role is answered (third open register, R-35, pt3-075, 10 December 2026): the Delivery engineer (`pt:role/delivery-engineer`), not the role that ran the check. The graph needs a `relates_to` edge from the Delivery engineer to this capability (for the steward).
 2. **The approved requirements are not written**; where the team's own targets are recorded is open.
 3. **Realization** is for Component sourcing to propose.

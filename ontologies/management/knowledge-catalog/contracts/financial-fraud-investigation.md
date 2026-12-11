@@ -27,6 +27,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmations 5 and 20)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-025, Q-026, Q-028, Q-042)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-017, mgmt3-028, mgmt3-044)
+  - mgmt:catalog/contract/accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee
+  - mgmt:catalog/contract/accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry
 ---
 
 # Financial fraud investigation: capability contract
@@ -74,7 +77,7 @@ Promises the corporation that suspected financial fraud is investigated with a p
 
 ## Error behaviour
 
-All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor-issue-to-claim-handover`, which exists. No scenario covers the `undecided` ones; they stop and raise the open question.
+All codes are draft. No scenario covers the `undecided` ones; they stop and raise the open question. `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here (third open register, mgmt3-044): the failure and the loss are reported to Disputes & claims on the decided row (guarantee 4), and intake decides whether it is a claim.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -82,7 +85,6 @@ All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor
 | The suspicion concerns an area the capability does not cover (payroll, for example) | `mgmt.undecided.fraud-investigation-outside-named-areas` | Nothing is assumed about the area | Stops and raises the open question (entry, open question 10) |
 | The suspicion implicates the Financial controller or anyone else in Accounting & financial reporting | `mgmt.not-permitted.controller-fraud-investigated-in-finance` | It is not investigated here (guarantee 8) | Hands it to Compliance by name; Compliance has an outside investigator investigate |
 | Records are to be preserved and Accounting & financial reporting may not request a legal hold | `mgmt.undecided.fraud-records-preservation-route` | No hold is requested over an assumed route | Stops and raises the open question (entry, open question 4) |
-| A finding shows a supplier or another party owes the corporation and it is not defined when it becomes a claim | `mgmt.undecided.vendor-issue-to-claim-handover` | It is not handed to Disputes & claims on an assumption | Stops and raises the open question (entry, open question 5) |
 | It is asked whether the facts are reported to law enforcement or another authority | `mgmt.undecided.fraud-report-to-authorities` | Nothing is reported by this capability | Stops and raises the open question (entry, open question 6) |
 | An outcome about an employee's conduct is asked of the investigation | `mgmt.not-permitted.conduct-outcome-by-fraud-investigation` | No outcome is decided (guarantee 5) | Takes the findings to Employment & separation on the row drawn under Confirmation 20 |
 | The investigation is asked to pursue recovery from a supplier or another party | `mgmt.not-permitted.claim-pursuit-by-fraud-investigation` | No claim is pursued (guarantee 4) | Reports the failure for a claim |
@@ -101,7 +103,8 @@ Edges to other capabilities of the journey *Pursuing a claim against a supplier 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Financial fraud investigation | precedes | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Order only: stage 1 before stage 2, and the journey lists the investigation among the sources of the reported failure. No context-map row carries the report and when it becomes a claim is undecided, so no `requires` or `triggers` is claimed |
+| Financial fraud investigation | precedes | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Order only: stage 1 before stage 2, and the journey lists the investigation among the sources of the reported failure. The row to Disputes & claims is decided (Risk & Compliance 15); intake decides whether the reported failure is a claim, so no `requires` or `triggers` is claimed |
+| Financial fraud investigation | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Journey `mgmt:journey/suspected-financial-fraud`, main branch only (`branch: main`): the loss and the risk entry go to the register after the findings are established (Q-026; third open register, mgmt3-028, 10 December 2026). A graph change for the steward |
 
 ## Links
 
@@ -109,14 +112,14 @@ Edges to other capabilities of the journey *Pursuing a claim against a supplier 
 - Specification: [`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature)
 - Rules: [`../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md`](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md), [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: Management domain map, Decisions from review, "Who owns employee expenses, company cards and financial fraud?"
-- Cross-domain contracts it relies on: none written yet. The rows to Disputes & claims (Risk & Compliance 15), to Employment & separation (Confirmation 20) and to Enterprise risk (second confirmation cycle, Q-026) are decided and drawn by the cartographer; their cross-domain contracts are still to be written (this domain owns the exposed side; Q-025).
+- Cross-domain contracts it relies on: [`accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee`](accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee.md) and [`accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry`](accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry.md) (third open register, mgmt3-017, 10 December 2026; this domain owns the exposed side). The row to Disputes & claims (Risk & Compliance 15) is decided and drawn; its cross-domain contract is still to be written.
 
 ## Open questions
 
-1. *Settled* (entry, open question 3): delivery to the four destinations the graph names: Compliance (Finance & Investor Relations 9), Disputes & claims (Risk & Compliance 15), Employment & separation (Confirmation 20, 10 December 2026) and Enterprise risk, the loss and the risk entry only (second confirmation cycle, Q-026). `mgmt.undecided.fraud-findings-handover-not-agreed` is retired with no replacement (Q-042). Cross-domain contracts for the rows to Disputes & claims, Employment & separation and Enterprise risk are still to be written.
+1. *Settled* (entry, open question 3): delivery to the four destinations the graph names: Compliance (Finance & Investor Relations 9), Disputes & claims (Risk & Compliance 15), Employment & separation (Confirmation 20, 10 December 2026) and Enterprise risk, the loss and the risk entry only (second confirmation cycle, Q-026). `mgmt.undecided.fraud-findings-handover-not-agreed` is retired with no replacement (Q-042). The cross-domain contracts for the rows to Employment & separation and Enterprise risk are written (mgmt3-017); the one for the row to Disputes & claims is still to be written.
 2. Settled: a suspicion that implicates someone in Accounting & financial reporting, the investigator included, goes to Compliance by named hand-over and an outside investigator (Finance & Investor Relations 9; guarantee 8). That route covers anyone in Accounting & financial reporting, and on the branch `controller-implicated` of `mgmt:journey/suspected-financial-fraud` `mgmt:capability/controller-fraud-outside-investigation` replaces this capability at stages 4 and 5 (second open register, mgmt2-032, mgmt2-097). From the outside investigator's findings, Accounting & financial reporting receives only the established loss amount and the control failures it must correct, for stage 6 (mgmt2-031). Governance is told whenever someone in Accounting & financial reporting is investigated (Confirmation 20); that notice goes from the outside route, not from this capability.
 3. Settled for the route (Confirmation 20): on the main route, findings that concern an employee's conduct go to Employment & separation, which decides any conduct outcome; no facts about the employee go to Human Resources by any other route. Whether Human Resources also investigates the same facts on the main route, as it does not on the outside route (mgmt2-033), is Human Resources' to say. `mgmt.undecided.fraud-investigation-employee-joining-hr` is no longer raised here.
 4. Preserving records on the main route (entry, open question 4). On the outside route Compliance requests the legal hold at stage 3 (mgmt2-034) and holds the hold notice; Accounting & financial reporting is told only which records to preserve, since someone there may be implicated (Confirmation 5, 10 December 2026), and receives it in `mgmt:capability/finance-system-configuration` (`record-preservation-instruction`), not here (Q-028; C-06).
-5. When a finding becomes a claim (entry, open question 5).
+5. *Settled for this capability* (third open register, mgmt3-044): the investigation reports the failure and the loss to Disputes & claims on the decided row, and Disputes & claims' intake decides whether it is a claim; this capability no longer raises `mgmt.undecided.vendor-issue-to-claim-handover`. When a vendor issue becomes a claim stays open as a policy point for Disputes & claims and Procurement.
 6. Reporting to an authority (entry, open question 6); no source in the RAG.
 7. What the AI may read and analyse, and which security, privacy and retention rules bind the investigation record (entry, open question 8; Personal data).

@@ -1590,6 +1590,16 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
+- id: bss:access/member-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/member-selection/request-screening
+  - bss:permission/member-selection/request-training
+  basis: owned_by
+  roles:
+  - bss:role/bss-membership-coordinator
 - id: bss:access/methods-for-a-product-teams-own-analysis
   label: Using the shared methods for a Product Team's own marketing and analysis
   description: Read the published analytics methods, the goal and measure-setting method and the market and competitor research methods, to do the team's own analysis, goal-setting and market study.

@@ -19,6 +19,7 @@ sources:
   - pt:catalog/contract/payment-terms-and-service-suspension
   - pt:catalog/contract/account-health-monitoring
   - pt:catalog/contract/customer-off-boarding
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
@@ -58,7 +59,7 @@ Promises the corporation, the customer and the Product Team that a subscription 
 1. For a stop: failed payment follow-up has ended without the overdue fee being paid (`mgmt:capability/overdue-payment-follow-up`, guarantee 3; scenario "Service is stopped when a failed payment is still unpaid after follow-up", Given).
 2. For a resumption: the subscription's service is stopped for non-payment and the overdue fee has been collected (scenario "Service is resumed once payment is received", Given and When).
 3. The product runs the standard billing service embedded in it, through which service is stopped and resumed (billing policy, point 2; graph edge to DevOps).
-4. For ending a stopped subscription: it has stayed stopped past the set period. The period is policy content and is not set (Finance & Investor Relations 6; parked).
+4. For ending a stopped subscription: it has stayed stopped past the set period, 90 days after the stop (Finance & Investor Relations 6; The Board, P-34, third open register, draft, "needs evidence").
 
 ## Guarantees
 
@@ -67,9 +68,9 @@ Promises the corporation, the customer and the Product Team that a subscription 
 3. Every stop and every resumption is there for the Product Team to see as the stopped-service status ("Service is stopped ..." and "Service is resumed ..."; policy, point 4; context-map row).
 4. Service is resumed once the overdue fee is collected, and never before: no credit is given and no later payment is agreed to resume it ("Service is resumed once payment is received"; "Service is not resumed without payment"; billing policy, point 4).
 5. Stopping and resuming follow the same rule for every customer; the Product Team neither stops nor resumes service nor tells the customer ("The stop is not a case-by-case decision and the Product Team does not act on it"; policy, points 1 and 4).
-6. A subscription stopped past the set period ends, and Customer success & accounts in the Product Team carries out off-boarding; nothing here off-boards a customer, and no subscription ends while the period is not set ("A subscription stopped past the set period ends and passes to off-boarding"; Finance & Investor Relations 6).
+6. A subscription stopped past the set period ends, and Customer success & accounts in the Product Team carries out off-boarding; nothing here off-boards a customer ("A subscription stopped past the set period ends and passes to off-boarding"; Finance & Investor Relations 6). The period is 90 days after the stop, with reminders to the customer in-app and by email at 30 and 60 days (P-34, draft; "A stopped subscription ends 90 days after the stop, after two reminders").
 7. The stop or resumption is set in the billing service here and applied by the product's billing integration, which reports back; nothing is reported to the customer or the team as in effect until it has reported back ("The billing integration applies the stop and reports back"; Finance & Investor Relations 5).
-8. A customer whose overdue fee is collected but whose resumption is not yet applied sees "paid, resumption pending", and past the set time it becomes an incident for Revenue collection & billing operations ("A paid customer whose resumption is pending is told so"; "A pending resumption past the set time becomes an incident").
+8. A customer whose overdue fee is collected but whose resumption is not yet applied sees "paid, resumption pending", and past the set time, 4 hours after the payment is confirmed (P-33, draft), it becomes an incident for Revenue collection & billing operations ("A paid customer whose resumption is pending is told so"; "A pending resumption past the set time becomes an incident").
 9. A dispute of a stop returns to Revenue collection & billing operations ("A dispute of a stop returns to Revenue collection").
 
 ## Error behaviour
@@ -84,7 +85,6 @@ Codes marked *new* are proposed in this run's notes. No scenario covers the `und
 | Payment later, on credit, is asked for to resume service | `mgmt.not-permitted.customer-credit-in-billing` (existing) | No credit is given (guarantee 4) | Offers card on file or prepayment |
 | The product's embedded billing integration does not apply the stop or the resumption | `mgmt.provider-unavailable.stop-or-resumption-not-applied` | Nothing is reported to the customer or the team as stopped or resumed that has not taken effect; for a resumption, the status shows "paid, resumption pending" (guarantee 8) | Applies it again; past the set time it is an incident for Revenue collection & billing operations |
 | The status of a subscription is asked for and it has never been stopped for non-payment | `mgmt.not-found.stopped-service-status-not-found` (*new*) | Nothing is returned | Checks which customer account is meant |
-| A stopped subscription is to end and the set period is not defined | `mgmt.undecided.stopped-subscription-period-not-set` | Nothing is ended or passed on (guarantee 6) | Waits for the period to be set (policy content, parked) |
 | It must be known what a stop withholds from the customer | `mgmt.undecided.what-a-stop-withholds` (*new*) | Nothing is withheld beyond what is decided | Stops and raises the open question (entry, open question 3) |
 | A notice is to be sent and its content, or the channel beside in-app, is not defined | `mgmt.undecided.non-payment-notice-not-defined` (*new*) | No notice is sent on assumed content | Stops and raises the open question (entry, open question 4) |
 
@@ -117,7 +117,7 @@ Proposed from Finance & Investor Relations 5 and 6, not yet in the graph: Non-pa
 ## Open questions
 
 1. Settled: Revenue collection sets the stop, the billing integration applies it, and the Product Team's payment terms capability drops "service suspension" (Finance & Investor Relations 5). `pt-go-to-market` carries that into its own files.
-2. Settled except the period: a subscription stopped past a set period ends and Customer success & accounts off-boards (Finance & Investor Relations 6). The period, and the time after which a pending resumption becomes an incident, are policy content and parked.
+2. *Settled* (Finance & Investor Relations 6; The Board, P-33 and P-34, third open register, 10 December 2026, draft, "needs evidence"): a subscription stopped for 90 days ends, after reminders at 30 and 60 days, and Customer success & accounts off-boards; a pending resumption becomes an incident 4 hours after the payment is confirmed. `mgmt.undecided.stopped-subscription-period-not-set` is no longer raised (to retire). The reminders at 30 and 60 days are sent from here, as the customer is told here (policy, point 3); no operation sends them yet.
 3. The route is settled (set here, applied and reported back by the product's billing integration), but no context-map row carries the stop or resumption to DevOps or the report back, the end of a subscription to Customer success & accounts, or a dispute from Customer support back here.
 4. What a stop withholds and what the notice says (entry, open questions 3 and 4).
 5. Where the team reads the status: Customer support (context-map row) or also Customer success & accounts (graph; Product Team account health contract).

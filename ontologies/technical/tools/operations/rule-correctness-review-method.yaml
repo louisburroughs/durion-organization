@@ -33,9 +33,9 @@ operations:
       toolsmith is driving.
     when_not_to_use: >-
       A draft is not the method and is offered to no team. Do not draw on a team's case the team has
-      not chosen to share, and do not write selection criteria on an assumption or name where an
-      outcome is recorded: the method carries selection criteria (Product Ontology 12), but what they
-      say and where an outcome is recorded are open.
+      not chosen to share, and do not name where an outcome is recorded: the method carries the
+      selection criteria (Product Ontology 12; P-61: a signal, high risk, or 12 months, draft), and the
+      outcome is recorded by the Product Team in the rule's Domain Decision Record.
     inputs:
       - fact: "A method gap or a case for revision"
         from: "tech:role/ontology-quality-toolsmith"
@@ -64,8 +64,6 @@ operations:
     guarantees: [2, 3, 6, 7, 8]
     errors:
       - "tech.undecided.correctness-case-sharing-not-defined"
-      - "pt.undecided.rule-review-selection-not-defined"
-      - "pt.undecided.rule-review-outcome-record-not-defined"
       - "pt.not-permitted.consistency-is-not-correctness"
       - "tech.declined.outside-rule-correctness-review-method"
     permission: "tech:permission/rule-correctness-review-method/propose-method"
@@ -77,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: what the selection criteria say, where an outcome is recorded, shared cases, and the agent side."
+    open_note: "Contract open questions 5 and 6: shared cases, and the agent side. Questions 1 and 2 (selection criteria and where an outcome is recorded) are closed by the third open register, 10 December 2026 (P-61)."
 
   - id: "tech:operation/rule-correctness-review-method/publish-method"
     purpose: "Set a drafted version as the method for checking that a rule is right and make it available to Product Teams."
@@ -199,5 +197,5 @@ events:
 open_questions:
   - "No operation tells a team that the method changed: no capability covers notice (contract open question 4)."
   - "No operation takes in a team's shared case: no route is defined (contract open question 5)."
-  - "No operation selects rules for review or records an outcome: both sit with the Product Team. The team picks rules by the method's criteria and may review without the method, recording that it did (Product Ontology 12); what the criteria say and where an outcome is recorded are undecided (contract open questions 1 and 2)."
+  - "No operation selects rules for review or records an outcome: both sit with the Product Team. The team picks rules by the method's criteria and may review without the method, recording that it did (Product Ontology 12); the criteria are set (P-61, third open register, 10 December 2026, draft) and the outcome is recorded by the Product Team in the rule's Domain Decision Record (contract open questions 1 and 2, closed)."
   - "Another journey (tech:journey/wrong-rule-lesson-feedback) uses this capability; that use is outside this design."

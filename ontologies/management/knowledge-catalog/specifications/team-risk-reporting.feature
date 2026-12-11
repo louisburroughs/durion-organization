@@ -9,8 +9,10 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5 and 7),
 #          ontologies/management/domain-models/journey-map.md (Reducing key-person dependency in the Management Team, stage 5),
 #          pt:catalog/specification/team-risk-reporting (the model)
-# Not specified because undecided: the cycle's length and what the report holds (Enterprise risk's policy content);
-# what a team risk is; which role records the team's consensus and sends the report (a role question).
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30; The Board, 10 December 2026)
+# Decided 10 December 2026: the cycle and what the report holds (P-32); a group under 5 is not reported (P-15); the work
+# coordinator owns the capability (R-30).
+# Not specified because undecided: what a team risk is.
 # See Open questions in capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
   Assembling the Management Team's own one risk report for each cycle, agreeing it by consensus and sending it
@@ -60,3 +62,25 @@ Feature: Team risk reporting
     When the report is read as a decision on a risk, the budget, the plan or a TMLU
     Then nothing is decided by the report
     And assessment against the risk appetite stays in Enterprise risk
+
+  # Third open register P-32 (mgmt3-076), The Board, 10 December 2026.
+  Scenario: The report is sent each quarter
+    Given a quarter has ended
+    When the Management Team's agreed report is sent within 15 working days of the quarter's end
+    Then it holds top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments
+    And the cycle stops no work of the team
+
+  # Third open register P-32 (mgmt3-076), The Board, 10 December 2026.
+  Scenario: A report that does not come is marked not reported
+    Given the Management Team's report for a quarter is due
+    And no report has been sent by the due date
+    When the due date passes
+    Then the team is reminded
+    And if no report has come 10 working days later the register marks the team "not reported"
+
+  # Third open register P-15 (mgmt3-084, bss3-062), The Board, 10 December 2026.
+  Scenario: No group under 5 is reported
+    Given a figure in the draft report concerns a group of fewer than 5
+    When the report is assembled
+    Then the figure is merged with another or withheld
+    And the reason is sent to Enterprise risk

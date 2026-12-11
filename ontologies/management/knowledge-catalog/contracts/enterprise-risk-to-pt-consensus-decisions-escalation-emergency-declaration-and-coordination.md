@@ -24,6 +24,7 @@ sources:
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-011)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-037; P-23)
 ---
 
 # Emergency declaration and coordination for Product Teams: cross-domain contract
@@ -49,7 +50,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, for what g
 | The declaration | That the referred incident is declared an emergency, coordinated from Enterprise risk | no | When it is declared and recorded (capability contract, guarantee 2) |
 | The decision not to declare | That the incident stays with the team below the level of a declared emergency | no | When a person decides not to declare (guarantee 3) |
 | Binding decisions that bind the team | What was decided and that it binds the team | Open | When recorded (guarantee 6) |
-| The closure | Enterprise risk closes the emergency (`mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure`; Management contract guarantee 9) and tells the team over the row Product Teams – Enterprise risk (emergency declaration and coordination out): the binding decisions stop binding and the matter is the team's again. Until the closure arrives the emergency stays declared for the team; no code stands in for it (second open register, pt2-011) | no | When Enterprise risk closes the emergency (steward survey Risk & Compliance 1) |
+| The closure | Enterprise risk closes the emergency (`mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure`; Management contract guarantee 9) and tells the team over the row Product Teams – Enterprise risk (emergency declaration and coordination out): the binding decisions stop binding and the matter is the team's again. Until the closure arrives the emergency stays declared for the team; no code stands in for it (second open register, pt2-011). Sent as the event `mgmt:event/emergency-declaration-and-coordination/emergency-closed-for-product-team`, consumed by `pt:operation/emergency-referral-and-response/record-management-answer` (whose output to `pt:role/incident-coordinator` states that binding decisions stop prevailing once the closure is received) and by `pt:operation/incident-intake-and-reporting/issue-emergency-message` (third open register, pt3-037). Only an irreversible outside commitment made under a binding decision, and the emergency's records, outlast the closure (third open register, P-23; capability contract guarantee 13) | no | When Enterprise risk closes the emergency (steward survey Risk & Compliance 1) |
 
 ## Required
 
@@ -81,7 +82,8 @@ Kind of interface: a service, with the Management Team acting as a reserved auth
 | A declaration is asked for with no referral | `mgmt.not-ready.emergency-referral-not-received` (new, this run) | Refers the incident |
 | The referred incident is not declared an emergency | `mgmt.declined.incident-not-declared-an-emergency` (new, this run) | Keeps handling the incident below that level |
 | Whether the incident crosses teams or cannot wait for consensus must be decided | `mgmt.undecided.emergency-declaration-criteria` (new, this run) | Raises the open question; keeps handling the incident |
-| A binding decision would reach into what the team decides for itself | `mgmt.undecided.emergency-binding-decision-scope` (new, this run) | Raises the open question |
+| A binding decision would reach, during the emergency, into what the team decides for itself | `mgmt.undecided.emergency-binding-decision-scope` (existing; narrowed by the third open register) | Raises the open question |
+| A binding decision is offered as binding on the team after closure, and it is not an irreversible outside commitment | `mgmt.not-permitted.emergency-decision-beyond-closure` (new, third open register apply notes) | Treats the matter as its own again; the measure, if wanted, goes through the normal route |
 
 ## Links
 
@@ -95,4 +97,4 @@ Kind of interface: a service, with the Management Team acting as a reserved auth
 1. Which Product Team subdomain refers: the context maps name Consensus decisions & escalation; the Management graph names SRE. Needs agreement from `pt-product-development` and `pt-management`.
 2. The criteria for a referral and for a declaration (capability contract, open question 2).
 3. What the team does between referral and declaration. *Decided (steward survey Risk & Compliance 1; second open register, pt2-011):* the team learns the emergency is closed from Enterprise risk's closure over this row (Exposed, "The closure").
-4. What a binding decision may require of the team, and how it sits with the team's consensus (capability contract, open question 4).
+4. What a binding decision may require of the team during the emergency, and how it sits with the team's consensus (capability contract, open question 4). *Decided (third open register, P-23):* after closure only irreversible outside commitments and the records outlast it.

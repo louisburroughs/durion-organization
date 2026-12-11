@@ -195,7 +195,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who agrees is closed (Team Management 1: the members whose work is affected; whole-team consensus only for a dispute), so tech.undecided.priority-clash-agreement-route-not-defined is no longer raised (open register 2, confirmation 16). Which role records the agreement is a role question, parked (Management domain map open question 13)."
+    open_note: "Who agrees is closed (Team Management 1: the members whose work is affected; whole-team consensus only for a dispute), so tech.undecided.priority-clash-agreement-route-not-defined is no longer raised (open register 2, confirmation 16). The agreement is recorded by the capability's accountable role, the Work coordinator; the approval stays with the members affected (R-53, 10 December 2026; no new role). Whether the Consensus facilitator stays a caller, for a dispute settled by whole-team consensus, is not stated by R-53."
 
   - id: "tech:operation/work-coordination/record-decision-dependencies"
     purpose: "Record, for coordination, the dependencies and hand-offs that a recorded team decision or a binding emergency decision creates across the team's domains."

@@ -84,12 +84,12 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Open: not recorded."
+        note: "The Management Team, by consensus (Strategy & Governance 1 and 2)."
       - fact: "The approval of the revision"
-        from: "open"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: by whom, and whether the board must approve (contract open question 1)."
+        note: "The Management Team's consensus; the board does not approve the business model (Strategy & Governance 1; contract open question 1, settled)."
     outputs:
       - fact: "The corporate business model in force"
         to: "mgmt:subdomain/strategy"
@@ -98,15 +98,14 @@ operations:
     guarantees: [2, 3, 4]
     errors:
       - "mgmt.not-ready.business-model-revision-not-approved"
-      - "mgmt.undecided.business-model-change-authority"
     permission: "mgmt:permission/business-model-development/record-approved-business-model"
     callers:
       roles:
         - "mgmt:role/chief-executive-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who may change the business model is not recorded, so nothing can yet be recorded as approved (contract open question 1)."
+    open: false
+    open_note: "Settled (Strategy & Governance 1 and 2; contract open question 1): the Management Team's consensus changes the business model, with no board approval of the model itself. mgmt.undecided.business-model-change-authority is no longer raised (retired, open register 3, mgmt3-048)."
 
   - id: "mgmt:operation/business-model-development/read-business-model"
     purpose: "Read the corporate business model in force."

@@ -266,6 +266,6 @@ events:
 
 open_questions:
   - "Settled (Q-052, second confirmation cycle, 10 December 2026): propose-plan consumes mgmt:event/mandatory-cross-team-change-coordination/mandatory-change-published, which carries the declared change and its fixed date (its two required inputs); a declared change enters through Mandatory change planning (Product Team steward survey, Management 17)."
-  - "The graph has no role id for a team member as such, so 'members approve the plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal shared with Work planning."
+  - "The graph has no role id for a team member as such, so 'members approve the plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal shared with Work planning. Settled (R-34, The Board's choice, third open register): no role is added for a team member as such; the callers stay the existing roles."
   - "No operation asks for a later date or an exception, or handles a missed date: both are open (contract open questions 2 and 4)."
   - "Whether a progress report needs approval at all rests only on the capability's candidate mode; the mode reason speaks of approving the plan."

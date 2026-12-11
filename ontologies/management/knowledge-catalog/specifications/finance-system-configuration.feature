@@ -15,7 +15,7 @@
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Covers a configuration change needed for funding envelopes to be held in the books
 # (mgmt:journey/portfolio-capital-allocation, stage 6), and preserving the records Compliance names
-# under a legal hold on the outside fraud investigation (who carries it out is a role question, mgmt2-091).
+# under a legal hold on the outside fraud investigation (the Financial controller, or the Records manager where Accounting may be implicated: R-27, 10 December 2026).
 # Not covered, because undecided: what is configured for an envelope (its content is not defined);
 # what a change does while it waits for platform work; notice to teams; how a test is run and recorded.
 # See Open questions in capabilities/finance-system-configuration.md.

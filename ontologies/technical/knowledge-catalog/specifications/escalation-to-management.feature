@@ -11,9 +11,11 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3; Talent Development 6;
 #          Experimentation & Innovation 12)
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
-# Second confirmation cycle, 10 December 2026: the matter goes to the board through Governance (Q-087);
-#          the board's answer comes back through Governance and binds the team (Q-086; The Board's answer C-02), except on a hiring decision, where it is direction and the team must still reach consensus (C-32);
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md.
+# The Board's escalation answers, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/REVISIT.md, E-0 to E-3):
+#          after Business Support's consensus facilitation the matter goes to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) except on a hiring decision,
+#          where it is direction and the team must still reach consensus; a team never sends a matter to The Board; the Consensus
+#          facilitator sends the matter and records the decision (R-55). They supersede tech-066 and Q-086/Q-087 (the team sending
+#          a matter to The Board) and the outcome being direction on every matter (Team Management 3 as worded).
 # No separate criteria for a persistent deadlock: any member may escalate once facilitation has failed
 #          (Management Strategy & Governance 7; second confirmation cycle, Q-045).
 # See Open questions in capabilities/escalation-to-management.md.
@@ -24,7 +26,7 @@ Feature: Escalation to Management
     Given the Technical Team has sought consensus on an issue and has not reached it
     And the team's members judge that consensus has failed
     When the Consensus facilitator takes the issue to the Management Team
-    Then the issue is with Governance for resolution
+    Then the issue is with the Management Team for a decision
     And the issue stays undecided in the team
     And no vote or tie-breaker settles it
 
@@ -35,10 +37,11 @@ Feature: Escalation to Management
     Then it is not escalated
     And it goes to Business Support's consensus facilitation first
 
-  Scenario: The outcome of an escalated hiring decision returns the matter to the team
+  Scenario: The Management Team's input on a hiring decision goes back to the team
     Given a hiring decision of the Technical Team has been escalated to the Management Team
-    When the Management Team gives its outcome
-    Then the outcome is direction to the team
+    When the Management Team decides
+    Then the Consensus facilitator records the Management Team's decision, kept apart from the team's own consensus
+    And the matter goes back to the team with the Management Team's input
     And the hiring decision is the team's only when the team itself has reached consensus on it
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
@@ -52,35 +55,21 @@ Feature: Escalation to Management
   Scenario: An overspend the team cannot cover takes the same route
     Given the team's spending exceeds its operating budget and the team cannot cover it by consensus
     When the overspend is taken further
-    Then it goes to Business Support's consensus facilitation, then to Governance
-    And the outcome returns the matter to the team, which must then agree itself
+    Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
+    And the Management Team's decision binds the team
 
-  Scenario: The outcome of any escalated matter returns it to the team
+  Scenario: The Management Team's decision on a decision that belongs to the team binds the team
+    Given a decision that belongs to the Technical Team, and is not a hiring decision, has been escalated after the team and Business Support's facilitation both failed to reach consensus
+    When the Management Team decides
+    Then the Consensus facilitator records the Management Team's decision, kept apart from the team's own consensus
+    And the decision binds the team
+
+  Scenario: A team never sends a matter to The Board
     Given a matter of the Technical Team has been escalated to the Management Team
-    When the Management Team gives its outcome
-    Then the outcome is direction to the team
-    And the matter is decided only when the team itself has reached consensus on it
-
-  Scenario: A team that still cannot agree after the matter is returned goes to The Board
-    Given a matter of the Technical Team has been escalated and the outcome has returned it to the team
-    When the team still cannot reach consensus on it
-    Then there is no second escalation to Governance
-    And nothing is decided for the team and the status quo stands
-    And the team sends the matter, with each member's position, to Governance, which puts it to The Board
-    And Business Support's consensus facilitation may be offered again
-
-  Scenario: The board's answer binds the team
-    Given the Technical Team has sent a matter other than a hiring decision that it still cannot agree through Governance to The Board
-    When the board's answer comes back through Governance
-    Then the team records it as the board's answer, kept apart from the team's own consensus
-    And the answer binds the team
-
-  Scenario: The board's answer on a hiring decision is direction, not a decision
-    Given the Technical Team has sent a hiring decision it still cannot agree through Governance to The Board
-    When the board's answer comes back through Governance
-    Then the team records it as the board's answer, kept apart from the team's own consensus
-    And the answer is direction to the team, which must still reach consensus itself
-    And nobody is handed over on the board's answer alone
+    When the team considers taking the matter further
+    Then the team sends nothing to The Board
+    And The Board weighs in only if the Management Team itself cannot reach consensus
+    And that referral is recorded on the Management side
 
   Scenario: A drafted referral is not an escalation
     Given an AI agent has assembled the steps already taken and drafted a referral
@@ -99,5 +88,5 @@ Feature: Escalation to Management
     Given the Technical Team has not reached consensus on a new research agenda
     When the matter is taken further
     Then the previous agenda stands meanwhile
-    And Business Support's consensus facilitation advises first, then Governance gives a new perspective
-    And the matter returns to the team, which must agree itself
+    And Business Support's consensus facilitation advises first
+    And then the Management Team decides, and its decision binds the team

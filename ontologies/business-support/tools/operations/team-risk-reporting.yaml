@@ -98,23 +98,21 @@ operations:
         personal_data: false
         required: open
         note: "Open: whether it must exist before reporting (contract open question 4)."
-      - fact: "That a risk review falls due, a new risk has appeared, or a reporting period for enterprise risk has opened"
-        from: "open"
+      - fact: "That a quarter has ended and the team's report is due within 15 working days, or a new risk has appeared"
+        from: "bss:subdomain/project-management"
         personal_data: false
-        required: open
-        note: "An input fact, not a request to approve. Open: when reporting happens (contract open question 3)."
+        required: always
+        note: "An input fact, not a request to approve. The cycle is quarterly: one report within 15 working days of quarter end, 'no risk' when none (The Board, P-32, 10 December 2026; contract open question 3, settled). Enterprise risk sends a reminder on the due date and marks 'not reported' after 10 more working days; never a gate on work."
     outputs:
-      - fact: "A drafted risk list, awaiting approval"
+      - fact: "A drafted risk list, awaiting approval, or a drafted 'no risk' report"
         to: "bss:role/bss-work-coordinator"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 7]
+    guarantees: [1, 4, 7, 8]
     errors:
-      - "bss.not-found.own-no-team-risk-to-report"
       - "bss.not-permitted.own-member-named-in-team-risk-report"
       - "bss.declined.own-security-risk-not-reported-as-team-risk"
       - "bss.undecided.own-team-risk-not-defined"
-      - "bss.undecided.own-team-risk-reporting-point-not-defined"
       - "bss.undecided.own-key-person-dependency-risk-reporting"
     permission: "bss:permission/team-risk-reporting/propose-team-risk-report"
     callers:
@@ -129,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted risk list, before anything in it reaches the Management Team."
     open: true
-    open_note: "What a team risk is, when reporting happens, and whether a key-person dependency is reported are open (contract open questions 2, 3 and 5)."
+    open_note: "When reporting happens is settled (quarterly, P-32). What a report holds is set at headline level by P-32 (top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes, treatments); how a risk is described or rated, and how key-person risk is put without pointing to one member, stay open (contract open questions 2 and 5)."
 
   - id: "bss:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Approve a drafted risk list, so that the team's risks are reported to the Management Team, in Enterprise risk."
@@ -158,13 +156,12 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.own-team-risk-list-not-drafted"
       - "bss.declined.own-team-risk-report-not-accepted"
       - "bss.declined.own-outside-team-risk-reporting"
       - "bss.not-permitted.own-member-named-in-team-risk-report"
-      - "bss.undecided.own-team-risk-report-link-not-agreed"
       - "bss.undecided.own-team-risk-treatment-before-reporting"
     permission: "bss:permission/team-risk-reporting/approve-team-risk-report"
     callers:
@@ -178,7 +175,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted risk list is reported to the Management Team as it stands."
     open: true
-    open_note: "No context-map row carries the report to Enterprise risk, and whether the team's treatment must be agreed first is open (contract open questions 1 and 4)."
+    open_note: "The report reaches Enterprise risk on the row Project management to Enterprise risk and mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report (third open register, bss3-044). Whether the team's treatment must be agreed first, and whether the report needs the team's consensus beyond the work coordinator's approval (that contract says the team agrees its report by its own consensus), are open (contract open question 4)."
 
   - id: "bss:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read an approved report of the team's own delivery and budget risks."
@@ -204,7 +201,6 @@ operations:
     errors:
       - "bss.not-ready.own-team-risk-report-not-approved"
       - "bss.not-found.own-team-risk-report-not-found"
-      - "bss.undecided.own-team-risk-report-link-not-agreed"
     permission: "bss:permission/team-risk-reporting/read-team-risk-report"
     callers:
       roles:
@@ -213,11 +209,20 @@ operations:
         - "mgmt:role/enterprise-risk-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether the Enterprise risk officer reads the report is open until a context-map link is agreed (contract open question 1)."
+    open: false
+    open_note: "Settled (third open register, bss3-044): the row Project management to Enterprise risk carries the report, so the Enterprise risk officer reads it."
+
+events:
+  - id: "bss:event/team-risk-reporting/team-risk-report-approved"
+    direction: emits
+    fact: "The approved report of the team's delivery and budget risks for the quarter, or 'no risk', in the team's own terms"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "bss:operation/team-risk-reporting/approve-team-risk-report"
 
 open_questions:
-  - "No event is written: no context-map row and no cross-domain contract carries the team's risk report from Project management to Enterprise risk (contract open question 1). The register (mgmt:capability/enterprise-risk-register) stops such a report on mgmt.undecided.risk-report-link-not-agreed."
-  - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 7)."
+  - "The report travels as bss:event/team-risk-reporting/team-risk-report-approved on mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report (third open register, bss3-044; event id proposed by mgmt-risk-compliance in that contract and adopted here). Enterprise risk adds the consumes entry in mgmt:operation/enterprise-risk-register/record-risk-report."
+  - "No operation takes in risk insight coming back from Enterprise risk: the row now carries it ('risk insight back'), but no event is emitted for it on the Management side yet (that contract, open question 2; contract open question 7)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making, Team decision log); it is an input fact here."
   - "No review of the personal-data flags by Data Management & Security has been done; the single-member dependency input is flagged true."

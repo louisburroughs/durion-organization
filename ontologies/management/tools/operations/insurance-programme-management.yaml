@@ -231,9 +231,17 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required"
     counterpart: "mgmt:subdomain/talent-acquisition"
     operation: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
+  - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    direction: consumes
+    fact: "The loss and the risk entry from a fraud investigation; a loss that may be insured is also notice to Insurance programme management"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "mgmt:operation/insurance-programme-management/hand-over-claim-notification"
 
 open_questions:
-  - "The event id keeps the consumer's prefix (conditions-of-employment-publication), as agreed (Q-031: no rename); it has two emitters, this operation for insurers' conditions and mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment for the risk position's."
+  - "The event id keeps the consumer's prefix (conditions-of-employment-publication), as agreed (Q-031: no rename; third open register mgmt3-050: ids never change, a neutral id format for shared events is a method proposal to Standards that renames nothing). It has two emitters, listed here and in risk-assessment-and-treatment.yaml: this operation for insurers' conditions and mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment for the risk position's. Contract tooling reads the emitters from the operations files, never from the id prefix (mgmt3-050 condition)."
+  - "The edge insurance-programme-management precedes conditions-of-employment-publication is drawn with the condition 'only where an insurer or the risk position requires a condition of employment' (third open register, mgmt3-027); no hire is approved until the conditions of employment are published (mgmt3-064 A)."
   - "No operation binds, changes or renews cover, or answers an insurer's risk survey: the contract was written for one journey and who may bind cover is open (contract open questions 2 and 7)."
   - "Insurers are an external party on the Management context map; a broker is not on it. No contract covers either link, so no event is defined."
   - "The notice of a claim from Disputes & claims is an input fact inside Risk & Compliance, not a command with an approval."

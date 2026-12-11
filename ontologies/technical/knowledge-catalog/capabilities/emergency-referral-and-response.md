@@ -32,7 +32,7 @@ The graph relates the capability to Enterprise risk (Risk & Compliance, Manageme
 What sits elsewhere:
 
 - Declaring an emergency, deciding not to declare one, coordinating the response and making the binding decisions: Enterprise risk, as a reserved authority of the Management Team ([policy](../../../management/knowledge-catalog/policies/cross-team-emergencies-declared-in-enterprise-risk.md), points 1 and 2).
-- An issue the team cannot resolve by consensus, which is not an emergency: Escalation to Management ([entry](escalation-to-management.md)), to Governance.
+- An issue the team cannot resolve by consensus, which is not an emergency: Escalation to Management ([entry](escalation-to-management.md)), to the Management Team (Governance) for a decision.
 - Replanning the team's work to carry out a binding decision: the graph names the Work coordinator as contributing for "replanning of the team's work"; in `tech:journey/emergency-referral-and-response` stage 3 the work itself also uses Work coordination (`tech:capability/work-coordination`, Project management). Recording the episode and the team's review use Team decision record keeping and Team process improvement (same journey, stage 4).
 - Emergency (break-glass) access: Workplace technology & support, Management Team (same policy, point 5).
 

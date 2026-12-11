@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
 ---
 
 # Budget and limit guidance: capability contract
@@ -33,7 +34,7 @@ Promises a team that asks for it guidance on how what it plans to buy fits withi
 | --- | --- | --- | --- | --- |
 | Request for guidance | That a team asks for budget and limit guidance (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice". In this journey the stage names the Team finance steward, whose budget work sits in Team budget & P&L (Open question 3) | no | always |
 | Planned buying | What the team plans to buy from outside and what it expects it to cost (specification, Background) | Purchasing & outside services (Product Team) | no. Whether a planned purchase can name an outside provider who is one person is not recorded (Open question 7) | always |
-| The team's budget | What of the team's budget the buying must fit (glossary, "Team budget (for sourcing advice)"). While the budget is being set, the team's draft (guarantee 8; Finance 5) | Pricing, budgeting & expense advisory (Business Support), over the row "team budgets"; what is passed on, and when, is Open in that row's contract, and meanwhile the team states it itself | no. Whether a budget shows any member's own pay is not recorded (that contract's open question 4) | when it exists; when missing, the budget part is "not given, values missing" (guarantee 7) |
+| The team's budget | Only the budget line and amount the team shares with its request (glossary, "Team budget (for sourcing advice)"). While the budget is being set, the team's draft (guarantee 8; Finance 5) | The team itself, with its request (Purchasing & outside services, Product Team). Nothing of a team's budget passes automatically from Pricing, budgeting & expense advisory (third open register bss3-034, 10 December 2026) | no. Whether a budget shows any member's own pay is not recorded (row "team budgets" contract, open question 4) | when the team shares it; when missing, the budget part is "not given, values missing" (guarantee 7) |
 | The published outside-buying limits | The limits within which a team may buy from outside, as the service catalog publishes them (domain map, Decisions from review) | Service catalog & service levels (Business Support). No context-map row carries them to this subdomain (Open question 5) | no | when they have values; they have none yet, and the limits part is then "not given, values missing" (guarantee 6) |
 
 ## Outputs
@@ -51,7 +52,7 @@ Promises a team that asks for it guidance on how what it plans to buy fits withi
 1. The team has asked for the guidance. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
 2. The team has stated what it plans to buy (specification, Background).
 
-The team's budget and the published outside-buying limits are not preconditions: when either is missing, that part of the guidance is recorded as "not given, values missing" and the journey goes on (Procurement Advisory 2; guarantees 6 and 7). The limits are published by Delegated limits publication (`bss:capability/delegated-limits-publication`, no catalog entry yet), from limits the Management Team sets; the budget reaches this subdomain over the row "team budgets", whose hand-over is open, or the team states it itself.
+The team's budget and the published outside-buying limits are not preconditions: when either is missing, that part of the guidance is recorded as "not given, values missing" and the journey goes on (Procurement Advisory 2; guarantees 6 and 7). The limits are published by Delegated limits publication (`bss:capability/delegated-limits-publication`, no catalog entry yet), from limits the Management Team sets; the budget reaches this subdomain only as the budget line and amount the team shares with its request, and nothing of it passes automatically (bss3-034).
 
 ## Guarantees
 
@@ -74,13 +75,12 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has not stated what it plans to buy (precondition 2) | `bss.not-ready.planned-buying-not-stated` | No guidance is given; nothing is decided for the team | States the planned buying, then asks again |
-| The team's budget has not reached Sourcing & purchasing advice over the row "team budgets" | `bss.undecided.team-budget-handover-to-sourcing` (existing) | Nothing is passed on by an unrecorded rule; if the team does not state its budget, the budget part is "not given, values missing" (guarantee 7) | States its budget itself; the open question stays raised |
 | The planned buying is above a published outside-buying limit | `bss.undecided.purchase-above-outside-buying-limit` | The guidance states that the buying is above the limit and nothing more; no route is invented and no limit is waived | Open: Open question 2 |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 9 |
 | The review afterwards finds guidance already given to be wrong | `bss.undecided.guidance-found-wrong-at-review` | Open; the team's decision stays its own | Open: Open question 4 |
 | Guidance is looked for and none has been given | `bss.not-found.no-budget-and-limit-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
 
-Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7). Which budget to guide within while the budget is being set is no longer an error either: it is the team's draft (guarantee 8; Finance 5).
+A budget the team has not shared is not an error either: `bss.undecided.team-budget-handover-to-sourcing` is retired (bss3-034); the team shares the budget line and amount with its request, or the budget part is "not given, values missing". Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7). Which budget to guide within while the budget is being set is no longer an error either: it is the team's draft (guarantee 8; Finance 5).
 
 ## Rules enforced
 
@@ -95,7 +95,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Budget advice from Business Support"; neither is named as the other's input |
-| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 3. Expense advice is the graph's source of the team budget for sourcing advice, but that hand-over is open, so not `requires` |
+| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 3. Nothing of a team's budget passes from Expense advice automatically; the team shares the budget line and amount with its request (bss3-034), so not `requires` |
 | `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/funding-and-phasing-options` | Same stage 3. Guarantee 5 points to it; not `triggers`, because asking for alternatives is the team's choice |
 | `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/operating-budget-planning` | As the graph has it: stage 3 before stage 4, "Drafting of the operating budget". Finance 5 puts the guidance on the draft, so the edge is to be reversed with the journey's stages (a Product Team graph change, not made here) |
 | `pt:capability/commitment-and-capacity-matching` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
@@ -111,7 +111,7 @@ Stage 2 collects "purchasing costs", which is where the planned buying (precondi
 - Specification: [`../specifications/budget-and-limit-guidance.feature`](../specifications/budget-and-limit-guidance.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/alternatives-when-a-plan-does-not-fit.md`](../policies/alternatives-when-a-plan-does-not-fit.md); [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
 - Decisions: Business Support domain map, scope decisions "Procurement", "Funding" and "Buying services from outside"; Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?" and "Who buys, and who advises?"
-- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (written in this run); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (exists; mostly open). The published limits reach the team over [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md); no row brings them to this subdomain.
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (written in this run); [`pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md), over the row "team budgets" (exists; under bss3-034 nothing passes automatically, only what the team shares with its request). The published limits reach the team over [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md); no row brings them to this subdomain.
 
 ## Open questions
 

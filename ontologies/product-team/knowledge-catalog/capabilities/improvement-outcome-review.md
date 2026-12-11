@@ -66,11 +66,12 @@ Settled by the sources:
 - **The judgement does not change the roadmap by itself.** The roadmap is "a collective decision" (context map, row "team decisions"); an order is the roadmap only by the team's consensus ([Consensus, never voting](../invariants/consensus-not-voting.md)). The judgement is evidence for the next prioritization.
 - **An improvement not yet released is not reviewed.** The journey starts when the improvement "has been released to customers".
 - **A kaizen walk.** It is not reviewed here; its review sits in Business Support's Team & individual coaching (Product Evolution 18).
+- **The form of the intended result.** One named measure and its source, the baseline at hand-off, the target, when it is checked, and no personal data, only aggregates (third open register P-55, pt3-060, 10 December 2026; draft). An intended result missing a part counts as not stated.
+- **Feedback on the change.** It reaches the review only as stated needs, with no person named; the Business analyst does not read the body of feedback (open register 2, Q-140; third open register pt3-024).
 
 Not settled; each is an open question:
 
-- The form of a measurable intended result (that it is stated and measurable is settled, Product Evolution 18).
-- Which evidence (usage, feedback, support signals) must be present before a conclusion is drafted, and how long after release.
+- Which evidence beyond the named measure (usage, feedback, support signals) must be present before a conclusion is drafted. (When it is checked is now stated by each item, P-55.)
 - How the release reaches the review (no context-map row from DevOps).
 
 ## Rules it depends on
@@ -105,7 +106,7 @@ This draft was written for the first row; the others were read for triggers and 
 
 ## Open questions
 
-1. **How the intended result of a roadmap item is expressed.** *Partly settled (Product Evolution 18):* every roadmap item states a measurable intended result when handed on, in Roadmap item handoff, and the conclusion compares against it. Its form is not recorded, and the gap on stage 1 of `pt:journey/improvement-outcome-review` still states the old position.
+1. **How the intended result of a roadmap item is expressed.** *Settled (Product Evolution 18; third open register P-55, pt3-060):* five parts, as in Exceptions. The gap on stage 1 of `pt:journey/improvement-outcome-review` still states the old position and can be removed (graph change for the steward).
 2. **Which evidence must be present before a conclusion is drafted**, and how long after release the review is made. No period or condition is recorded.
 3. **No context-map row carries the release from DevOps** to Product roadmap & improvement, though the graph relates the capability to DevOps for "notice of when the release was deployed".
 4. **Whether the row "feedback & needs" carries customer feedback on a released change**, or only stated needs (glossary, "Stated need"). Needs agreement from `pt-customer-experience`.

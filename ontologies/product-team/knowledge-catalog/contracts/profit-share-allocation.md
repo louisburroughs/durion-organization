@@ -29,6 +29,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-049, P-20, P-47, P-49)
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
 ---
 
 # Profit share allocation: capability contract
@@ -71,7 +73,9 @@ Nothing leaves the subdomain from this capability. The funds cross to Marketing 
 7. A correction to bonus allocations sent but not yet paid that would change the split is sent only after the team has agreed the changed split by consensus; until then the agreed split is unchanged (scenario "A correction to sent bonus allocations that changes the split needs the team's consensus"; Finance 4).
 8. While the team's consensus on the split fails, nothing is sent toward Bonus payout; what reaches Payroll & benefits rests on a recorded consensus decision, by the one route every team uses (scenario "Nothing goes toward Bonus payout while the team's consensus on the split fails"; Management survey decisions, Human Resources 13; Technical Team survey decisions, Team Management 2). A member with a stake particular to them declares it and stands aside (scenario "A member with a stake particular to them stands aside"; Management other 18).
 
-It promises nothing about a nil share or a loss, about what is left unallocated, or about changing an agreed split after payment or after funds are committed (questions 2, 3 and 5).
+9. An allocation already in a pay run is never edited. A revision is a new record, agreed by the team's consensus in Profit participation allocation, that names the allocation it corrects; an increase is paid in the next pay run; a decrease is recorded as "difference not recovered" and no paid bonus is recovered from a person until the rule on recovery (mgmt3-088, P-47 "decide later") is set (third open register, pt3-049, settled by consent; P-47, The Board, 10 December 2026). No scenario yet.
+
+It promises nothing about a nil share or a loss, about what is left unallocated, or about changing an agreed split after marketing or R&D funds are committed (questions 2, 3 and 5).
 
 ## Error behaviour
 
@@ -81,14 +85,15 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | --- | --- | --- | --- |
 | A split is to be proposed or agreed and the profit participation for the period has not been calculated (precondition 1) | `pt.not-ready.profit-participation-not-calculated` (*new*) | No split is proposed or agreed for the period | Wait for Business Support's calculation |
 | The agreed split, or one of its portions, is asked for and the team has not agreed a split by consensus (precondition 2) | `pt.not-ready.profit-share-split-not-agreed` (*new*) | The proposed split is not given as the allocation (guarantee 2) | Bring the proposed split to the team's consensus decision |
-| The team does not reach consensus on the split | `pt.declined.consensus-not-reached` | No split stands; an earlier period's split is unchanged; nothing goes to Bonus payout while consensus fails (guarantee 8) | Keep working on it, then the common route: Business Support's consensus facilitation, then escalation to Governance, whose answer returns the matter to the team (Consensus decision-making; Technical Team survey decisions, Team Management 2) |
+| The team does not reach consensus on the split | `pt.declined.consensus-not-reached` | No split stands; an earlier period's split is unchanged; nothing goes to Bonus payout while consensus fails (guarantee 8) | Keep working on it, then the common route: Business Support's facilitation, then the Consensus facilitator sends the matter to the Management Team for a decision, which binds the team only when the team and facilitation have both failed to agree (an allocation the team agrees needs no outside approval; K-06) (Consensus decision-making; escalation path E-0 to E-3, open-register-3 `REVISIT.md`, The Board, 10 December 2026, superseding the route to Governance) |
 | A vote or tie-breaker is proposed to settle the split | `pt.declined.vote-or-tie-breaker` | It settles nothing (guarantee 2) | Return to seeking consensus |
 | The split is to be decided or changed by someone outside the team | `pt.not-permitted.profit-share-allocated-outside-the-team` (*new*) | The split is unchanged (guarantee 3) | Bring the matter to the team |
 | A split is looked for and none, proposed or agreed, exists for the period | `pt.not-found.profit-share-split-not-found` (*new*) | Nothing is returned | Check whether the profit participation was calculated |
 | The calculated profit participation is nil or a loss | `pt.undecided.profit-share-split-without-distributable-profit` (*new*) | Open: nothing is allocated on an assumption | Stop and raise the open question (question 2) |
 | A portion is proposed for a use other than marketing, bonuses or R&D, or part of the share is left unallocated | `pt.undecided.profit-share-use-or-remainder-undefined` (*new*) | Open | Stop and raise the open question (question 3) |
 | A correction to sent, unpaid bonus allocations would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | The agreed split stays as it is; the correction is not sent (guarantee 7) | Bring the changed split to the team's consensus decision |
-| An agreed split is to be changed after bonuses are paid or funds committed | `pt.undecided.profit-share-split-revision` | The agreed split stays as it is | Stop and raise the open question (question 5) |
+| An allocation already in a pay run is to be edited in place | `pt.undecided.profit-share-split-revision` (to be narrowed or replaced by the steward: pt3-049 settles the bonus case, see guarantee 9) | The allocation in the pay run is unchanged | Record a revision as a new record, agreed by the team's consensus, naming the allocation it corrects (guarantee 9) |
+| An agreed split is to be changed after marketing or R&D funds are committed | `pt.undecided.profit-share-split-revision` | The agreed split stays as it is | Stop and raise the open question (question 5) |
 | A member who declared a stake particular to them is to take part in deciding the split | `pt.not-permitted.member-with-stake-stands-aside` (*new*, proposed by `pt-management`) | The member declares the stake and stands aside; the rest of the team decides. A shared stake raises no error (guarantee 6) | Decide without that member (Management other 18) |
 
 Failures of the calculation are defined by Business Support's contract, not here.
@@ -131,10 +136,10 @@ For the steward:
 
 Parked:
 
-2. **A nil share or a loss** (domain map, open question 4). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4).
+2. **A nil share or a loss** (domain map, open question 4). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4). Settled in part (third open register, P-49, The Board, 10 December 2026; draft): distributable profit is net subscription revenue (after sales taxes) minus direct costs, credits and refunds (booked as costs, K-23), a share of shared costs, losses carried forward and a reserve The Board sets; no reserve percentage is set. Losses are carried forward, so a loss yields no share to split until it is covered. A service credit or refund lowers revenue in the period the books record it, so it lowers that period's profit and participation; a closed period is never reopened (P-20). Business Support calculates under these rules (precondition 1); this capability splits what is issued. `pt.undecided.profit-share-split-without-distributable-profit` stays until the rules are in the Management Team's profit participation policy and what happens to a held share is set.
 3. **Uses other than marketing, bonuses and R&D, and what is left unallocated or unspent.**
 4. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed split. The team decision record holds the split (Finance 4). Needs agreement from `pt-management`.
-5. **Changing an agreed split after bonuses are paid or funds committed.** Before payment, guarantee 7 applies (Finance 4).
+5. **Changing an agreed split after funds are committed.** Before payment, guarantee 7 applies (Finance 4). After an allocation is in a pay run, guarantee 9 applies (pt3-049). Still open: changing the split once the marketing or R&D portion is committed.
 6. Settled in part (bss2-021, 10 December 2026): the issued profit participation lands in Team budget & P&L under Business Support's cross-domain contract, and this capability reads it there; the Product Team context-map row "team P&L explained" is to be reworded to include it (cartographer). A team's dispute of a confirmed share follows the Financial Advisory 9 route (mgmt2-003). Still open: whether a team can question a calculation before allocating, beyond that route.
 7. Settled (Finance 2; Management other 18): a stake every member shares does not stop the split; a member with a stake particular to them declares it and stands aside.
 8. **The stage's name.** Stage 2 of the Management journey is "Allocation of bonuses by the team"; this capability agrees the bonus *portion*, and the allocations to members come from Bonus structure design.

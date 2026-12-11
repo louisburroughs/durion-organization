@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043)
 ---
 
 # Cross-team migration method
@@ -73,7 +74,7 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - Whether "every team" includes Business Support and the Technical Team (Open questions 2).
-- How the declaration reaches this subdomain, and how the method reaches the teams (Open questions 3 and 4).
+- How the method reaches the teams (Open questions 4). The declaration reaches this subdomain on the two-way row with Shared services management (Open questions 3, settled).
 - Whether the method waits for the replacement vendor's selection (Open questions 5).
 
 ## Rules it depends on
@@ -104,7 +105,7 @@ None. A method describes how a change is made in a product; it names no person a
 
 1. **Must teams follow the method? Settled** (steward survey decision, Experimentation & Innovation 8): only the change by the fixed date binds; the method is offered. Left: the graph's mode reason still says "a method every team must follow", which now states the old position (listed for the graph in the survey knock-on notes).
 2. **Every team or every Product Team.** The context-map rows say "every team"; the Management decision and glossary say "every Product Team" (Management policy, open question 3; error `mgmt.undecided.mandatory-change-team-scope`).
-3. **The declaration into the Technical Team.** The row to Shared services management runs one way, out of the Technical Team; no row carries the declared change and its fixed date back to Technology portability & migration methods (Management contract, open question 4).
+3. **The declaration into the Technical Team. Settled** (tech3-043, third open register, 10 December 2026): the Technical context map's row with Shared services management is two-way, "A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date". `tech.undecided.migration-method-route-not-agreed` is narrowed to the routes still without a row (open questions 4, 5 and 7). The Management contract's open question 4 should be closed on its side.
 4. **The method to the teams.** Whether Shared services management passes the method on with the change, or the Technical Team publishes it to the teams itself (`tech:journey/mandatory-change-method-supply`, stage 5, "Publication of the method to every team", with Adoption documentation), is not recorded. The Product Team row "technology transfer support" is two-way but belongs to Technology transfer support. Needs agreement from `mgmt-shared-operations`.
 5. **Waiting for the replacement.** In this journey the replacement vendor is selected (stage 2) before the method (stage 5); no context-map row carries the selection from Component sourcing to this subdomain, and whether the method waits for it is not recorded. Needs agreement from `tech-architecture-standards`.
 6. **Tried before it is supplied. Settled** (steward survey decision, Experimentation & Innovation 8): the method is supplied only after a trial, and a declined trial means it is revised, not supplied. Left: `tech:journey/shared-vendor-reselection` has no trial stage, so in that journey the method cannot be supplied until a trial in Technology transfer experiments has been added before stage 5 (a graph change listed in the survey knock-on notes).

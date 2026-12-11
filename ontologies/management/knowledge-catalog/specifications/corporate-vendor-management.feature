@@ -15,11 +15,12 @@
 # mode (AI-assisted; the graph: "vendor relationships and performance conversations rest on trust between
 # people; AI can monitor performance and prepare the reviews"). It is not a recorded decision.
 # Decided by The Board, C-18 and C-19 (10 December 2026): who decides an exit, and the hand-over of contract
-# facts to Disputes & claims when a vendor issue becomes a claim.
+# facts to Disputes & claims when a vendor issue becomes a claim. Third open register (10 December 2026),
+# mgmt3-037: escalation with a vendor every product depends on is decided by Management Team consensus.
 # Not covered, because undecided: how the day-to-day contact with a benefits provider divides between here
 # and Organizational well-being; when a relationship starts; what performance is measured against; the point
-# at which a failure to perform becomes a claim; a matter about one person; a vendor every product depends
-# on; the return of Durion's data at exit.
+# at which a failure to perform becomes a claim; a matter about one person; how the work on a vendor every
+# product depends on divides with shared vendor contract ownership; the return of Durion's data at exit.
 # See Open questions in capabilities/corporate-vendor-management.md.
 Feature: Corporate vendor management
 
@@ -79,3 +80,9 @@ Feature: Corporate vendor management
     When the Corporate buyer hands it on
     Then Disputes & claims receives the contract, its terms and the record of the issue
     And Procurement decides nothing about the claim
+
+  Scenario: An escalation with a vendor every product depends on is decided by Management Team consensus
+    Given an issue is to be escalated with a vendor every product depends on
+    When the Corporate buyer has prepared the escalation
+    Then the Management Team decides it by consensus, with the CTO taking part
+    And nothing is recorded as escalated before that decision

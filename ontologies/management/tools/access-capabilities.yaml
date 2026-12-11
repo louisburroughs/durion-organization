@@ -46,10 +46,9 @@ access_capabilities:
   - mgmt:permission/above-limit-purchase-decision/propose-purchase-review
   - mgmt:permission/above-limit-purchase-decision/approve-purchase-exception
   - mgmt:permission/above-limit-purchase-decision/decline-purchase-exception
-  basis: callers
+  basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-  - mgmt:role/corporate-secretary
 - id: mgmt:access/accounting-policy-reading
   label: Reading the accounting policies
   description: Looking up the published treatment of a matter when recording, paying, billing or planning cash.
@@ -100,9 +99,9 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/advancement-outcome-intake
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdraw an advancement or transfer move
+  description: Lets the reward and retention specialist record that a move the Technical Team reported is withdrawn, so pay and reward decisions no longer rest on it.
+  described: true
   permissions:
   - mgmt:permission/advancement-outcome-intake/withdraw-move
   basis: owned_by
@@ -1497,6 +1496,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/due-diligence-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/emergency-access-custody
   label: Hold and use emergency access to critical accounts
   description: The work of keeping emergency access to registered critical accounts, using it to recover an account whose holder is unavailable, and recording each use and reset. For people only; no AI agent.
@@ -1647,6 +1655,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/enterprise-risk-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/enterprise-risk-register/record-team-report-overdue
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/enterprise-risk-register-contribution
   label: Contribute to and read the enterprise risk register
   description: Report control status, continuity and supplier-dependence risks into the register and read it.
@@ -2312,9 +2329,9 @@ access_capabilities:
   roles:
   - mgmt:role/payroll-and-benefits-administrator
 - id: mgmt:access/hr-payroll-system-configuration
-  label: TODO
-  description: TODO
-  described: false
+  label: Record a test of an HR/payroll system change
+  description: Lets the payroll and benefits administrator record that a configuration change to the HR/payroll system was tested before it is used.
+  described: true
   permissions:
   - mgmt:permission/hr-payroll-system-configuration/record-configuration-change-test
   basis: owned_by
@@ -3084,6 +3101,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu
   - mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record
+  - mgmt:permission/member-tmlu-record-keeping/read-member-tmlu-content
   - mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
   - mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold
   - mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record
@@ -3119,9 +3137,9 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/new-hire-intake
-  label: TODO
-  description: TODO
-  described: false
+  label: Hand over a joiner and record a withdrawal
+  description: Lets the people and pay framework steward send the joiner signal for an approved hire and record that a selected person withdrew, closing the record as withdrawn and not used.
+  described: true
   permissions:
   - mgmt:permission/new-hire-intake/hand-over-joiner-signal
   - mgmt:permission/new-hire-intake/record-withdrawal
@@ -3183,9 +3201,9 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
 - id: mgmt:access/offboarding
-  label: TODO
-  description: TODO
-  described: false
+  label: Notify a team of a departure and decide on an unreturned device
+  description: Lets the Employment and separation officer issue the departure notice to the person's team and record the decision when a device is not returned within the period allowed.
+  described: true
   permissions:
   - mgmt:permission/offboarding/issue-departure-notice-to-team
   - mgmt:permission/offboarding/record-device-not-returned-decision
@@ -3355,6 +3373,16 @@ access_capabilities:
   roles:
   - mgmt:role/chief-executive-officer
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/own-deadlock-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
+  - mgmt:permission/own-deadlock-handling/record-board-answer
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/own-deadlock-route-keeping
   label: Keeping the route for the Management Team's own deadlocks
   description: Recording a deadlock, taking it to Business Support for coaching, recording the outcome of coaching and referring what is unresolved to the CEO or the CTO.
@@ -3431,9 +3459,9 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/pay-and-reward-decisions
-  label: TODO
-  description: TODO
-  described: false
+  label: Record a pay and reward decision
+  description: Lets the reward and retention specialist record a pay or reward decision made within the published pay rates.
+  described: true
   permissions:
   - mgmt:permission/pay-and-reward-decisions/record-pay-and-reward-decision
   basis: owned_by
@@ -3518,9 +3546,9 @@ access_capabilities:
   roles:
   - mgmt:role/treasurer
 - id: mgmt:access/payroll-tax-withholding
-  label: TODO
-  description: TODO
-  described: false
+  label: Record payroll tax registrations and new-hire reports
+  description: Lets the payroll and benefits administrator record a payroll tax registration and a new-hire report made to the authority that requires it.
+  described: true
   permissions:
   - mgmt:permission/payroll-tax-withholding/record-payroll-tax-registration
   - mgmt:permission/payroll-tax-withholding/record-new-hire-report
@@ -4214,6 +4242,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-standards-alignment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-realigned-agreement
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/service-standards-alignment-review
   label: Reviewing service agreements against service standards
   description: See where a service agreement does and does not meet the approved service standards, to supply the current standards and their versions.
@@ -4857,12 +4894,8 @@ access_capabilities:
   - mgmt:permission/team-risk-reporting/record-team-agreement
   - mgmt:permission/team-risk-reporting/hand-over-team-risk-report
   - mgmt:permission/team-risk-reporting/read-team-risk-report
-  basis: callers
+  basis: owned_by
   roles:
-  - mgmt:role/enterprise-risk-officer
-  - mgmt:role/management-budget-steward
-  - mgmt:role/management-consensus-facilitator
-  - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-work-coordinator
 - id: mgmt:access/team-spend-report-issuing
   label: Issuing teams' spend reports
@@ -4897,9 +4930,9 @@ access_capabilities:
   - mgmt:role/chief-technology-officer
   - tech:role/standards-proposer
 - id: mgmt:access/technical-team-placement
-  label: TODO
-  description: TODO
-  described: false
+  label: Record a declined placement
+  description: Lets the people and pay framework steward record that the Technical Team declined a placement, so it returns to Talent acquisition as an uncompleted placement.
+  described: true
   permissions:
   - mgmt:permission/technical-team-placement/record-placement-decline
   basis: owned_by
@@ -4981,9 +5014,9 @@ access_capabilities:
   roles:
   - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/termination-decision
-  label: TODO
-  description: TODO
-  described: false
+  label: Notify a team that a termination case has started
+  description: Lets the Employment and separation officer tell the person's team that a termination case has started, so the team hands over the original TMLU.
+  described: true
   permissions:
   - mgmt:permission/termination-decision/notify-team-of-case-start
   basis: callers
@@ -5334,6 +5367,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/workplace-asset-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/workplace-asset-register/record-device-asset-status
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/workplace-asset-register-leaver-holdings-view
   label: See what a leaver holds
   description: Look up the devices and company software a departing employee holds, to release the licences bought for them.

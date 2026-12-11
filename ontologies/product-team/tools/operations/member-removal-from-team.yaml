@@ -143,5 +143,5 @@ events: []
 open_questions:
   - "No event and no operation passes a removal, or an employment question that follows one, to Employment & separation (Management Team): no context-map row and no cross-domain contract carries it, and whether a removal leads to termination or redeployment is not decided (contract open questions 1 and 4). The contract stops on pt.undecided.removal-referral-not-agreed."
   - "mgmt:journey/termination uses this capability at stage 1 (Referral of the case); until the link is agreed, nothing in this design refers a case."
-  - "The graph has no role id for a team member as such or for the member concerned, so who may raise a removal cannot be expressed beyond the Membership coordinator."
+  - "The graph has no role id for a team member as such or for the member concerned, so who may raise a removal cannot be expressed beyond the Membership coordinator. Settled (R-34, The Board's choice, third open register): no such role is added; 'any member' is written in the notes and the callers stay the existing roles."
   - "The facts here are personal data about the member concerned; no review of the personal-data flags by Data Management & Security has been done."

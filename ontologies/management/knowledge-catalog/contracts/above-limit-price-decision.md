@@ -11,6 +11,7 @@ sources:
   - mgmt:catalog/capability/above-limit-price-decision
   - mgmt:catalog/specification/above-limit-price-decision
   - mgmt:catalog/contract/delegated-limit-setting
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, P-31, P-63, P-64, R-31)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)
@@ -27,15 +28,15 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028); or, for a service credit or refund, Customer success & accounts, sent by `pt:capability/service-credit-and-refund-decisions` on the row "Above-limit credit or refund: the team's request; Governance's recorded exception or decline back" (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle; to be drawn in both maps) | may be | always |
-| The team pricing limit in force | The limit as Governance's record holds it | Governance (Delegated limit setting) | no | always |
-| The decision of the accountable person | Approve or decline | Chief executive officer (candidate) | no | before an answer |
+| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028); or, for a service credit or refund, Customer success & accounts, sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund` on the row "Above-limit credit or refund: the team's request; Governance's recorded exception or decline back" (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle; open register 3, pt3-025; to be drawn in both maps). A credit or refund is measured as the 12-month total of discretionary credits and refunds to the same customer, contractual credits excluded (The Board, P-64); a negotiated discount counts as price (P-63) | may be | always |
+| The team pricing limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap the Management Team sets at the first operating budget (K-18, not The Board) | Governance (Delegated limit setting) | no | always |
+| The decision of the accountable person | Approve or decline | Chief executive officer (The Board, R-31) | no | before an answer |
 
 ## Outputs
 
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
-| The answer to the request | Approved as a recorded exception, or declined with reasons | The team that asked: Pricing & subscriptions, or Customer success & accounts for a credit or refund (Q-093); Revenue collection & billing operations applies a credit or refund once the recorded exception exists | no |
+| The answer to the request | Approved as a recorded exception, or declined with reasons; recorded and returned to the team by the Corporate secretary (The Board, R-31) | The team that asked: Pricing & subscriptions, or Customer success & accounts for a credit or refund (Q-093), where one event, `mgmt:event/above-limit-price-decision/price-exception-decided` (approved or declined), is consumed by `pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision` (pt3-025). The recorded exception goes to Revenue collection & billing operations with the credit or refund on the existing contract; nothing goes from here straight to refund and credit issuance (mgmt3-047). No cross-domain contract carries the event yet | no |
 | The recorded exception | The one price, credit or refund approved | Governance (record); read at stage 1 of `mgmt:journey/delegated-limit-setting` as evidence that a limit may no longer fit (open register 2, mgmt2-058) | no |
 
 ## Preconditions
@@ -83,5 +84,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 
 ## Open questions
 
-1. *Settled* (CONFIRMATIONS point 24): the accountable role is the Chief executive officer (a candidate role).
-2. The value of the limit (mgmt-101, policy content).
+1. *Settled* (CONFIRMATIONS point 24; The Board, R-31): the CEO decides; the Corporate secretary records the exception and returns it to the team.
+2. *Draft value set* (The Board, P-31; measures P-63 and P-64). The upper dollar cap is set at the first operating budget, and the limit is not yet published in the service catalog.
+3. No cross-domain contract carries the Customer success & accounts row, so `price-exception-decided` has no emits entry in the tool design yet (pt3-025).

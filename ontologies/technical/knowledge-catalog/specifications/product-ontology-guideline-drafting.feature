@@ -14,7 +14,9 @@
 #          drafting hands over before that hearing, so no scenario here covers it.
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
 # "Guideline change" is a proposed name.
-# Not covered, because undecided: what happens to a draft left Proposed. A guideline's retirement is drafted here as a change whose content is withdrawal (second confirmation cycle, 10 December 2026, Q-126); the existing scenarios cover it, so no scenario is added.
+# decisions (cont.): ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046): a change Standards
+#          returned may be redrafted as a new version through the same route, answering each recorded reason; no limit.
+# A guideline's retirement is drafted here as a change whose content is withdrawal (second confirmation cycle, 10 December 2026, Q-126); the existing scenarios cover it, so no scenario is added.
 # See Open questions in capabilities/product-ontology-guideline-drafting.md.
 Feature: Product-ontology guideline drafting
 
@@ -55,3 +57,10 @@ Feature: Product-ontology guideline drafting
     Then it is handed to Technical standards
     And Technical standards submits it to Standards
     And drafting submits nothing to Standards itself
+
+  Scenario: A returned guideline change goes forward again only with an answer to each reason
+    Given Standards has left a guideline change Proposed with its recorded reasons
+    When the change is redrafted as a new version and put forward again
+    Then it goes through the same route as a first change
+    And it is put forward only if it says how it answers each of Standards' recorded reasons
+    And the returned version stays on record as returned

@@ -64,10 +64,10 @@ Settled by the sources:
 
 - Nothing is approved or returned here; the decision is taken in Technical standards approval by Management Team consensus with the CTO's agreement (Shared Operations 1).
 - The assessment is not complete without the check against Business Support's security policies and Compliance's obligations (Shared Operations 2).
+- A returned proposal is put forward again: it may be, as a new version through the same route, answering each of Standards' recorded reasons, with no limit; one that does not answer each reason is declined (third open register, tech3-046, 10 December 2026).
 
 Not settled; each is an open question:
 
-- A returned proposal is put forward again.
 - Whether a product may go live before any requirements are approved (`pt:catalog/contract/backup-and-restore-operation`, open question 1).
 
 ## Rules it depends on
@@ -102,4 +102,4 @@ Laws: none is stated here. Whether any law, insurer or customer contract require
 6. **Where approved requirements land in a Product Team.** The graph names SRE; the Management and Product Team context maps carry approved standards to Product engineering only; the Product Team contracts that rely on the requirements sit in DevOps and SRE (`pt:catalog/contract/backup-and-restore-operation`, open question 5).
 7. **Beside the corporate plan.** The graph relates this capability to Enterprise risk, and the continuity plan is checked against the approved requirements, but no context-map row carries them from Standards to Enterprise risk (`mgmt:catalog/contract/corporate-continuity-planning`, `mgmt.undecided.continuity-input-link-not-agreed`).
 8. **What the requirements hold.** None is proposed or approved; whether backups and recovery results recorded under earlier requirements are re-checked when they change is not stated.
-9. **After a return.** Whether a returned proposal may be revised and put forward again.
+9. **After a return.** Decided (third open register, tech3-046, 10 December 2026): it may be redrafted and put forward again as a new version, answering each recorded reason.

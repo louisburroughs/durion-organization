@@ -10,7 +10,8 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Roles named here are candidate roles from the graph; none is agreed (which role signs is bss-014 and bss2-025, parked).
+# Roles named here are candidate roles from the graph; none is agreed. Which role signs: the Delegated contract
+# signatory (The Board, R-02, bss3-070, third open register).
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
 # Not covered, because undecided: how long the record of the signing is kept (Records management & retention sets it).
 # See Open questions in capabilities/delegated-contract-signing.md.

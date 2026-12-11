@@ -58,14 +58,12 @@ Settled by the sources:
 - A reply is to be given about feedback that is not in the body of feedback. It is not: feedback loop closure requires feedback collection and consolidation, and such feedback is added to the body of feedback before the team replies (Decisions from review, steward survey, Customer Experience 7).
 
 - A reply reaches customers through Customer success & accounts and Customer support, not directly from Customer feedback & discovery (steward survey, Product Evolution 19).
+- Feedback the round did not consider gets a reply that it was received and is kept for a later round; a reply never promises a date unless the roadmap item is agreed and handed to planning; a customer who asked not to be contacted gets no reply (open register 3, pt3-046 code 52, settled by consent, 10 December 2026).
 
 Not settled; each is an open question:
 
 - How the two subdomains split customers between them, and the context-map rows that carry the reply to them.
-- What a customer is told about feedback the round did not consider, or about an item the roadmap holds but has not scheduled.
-- What a reply may say about when something will be delivered.
 - A customer who gave feedback is no longer a customer.
-- A customer who asked not to be contacted.
 
 ## Rules it depends on
 
@@ -93,6 +91,6 @@ Jurisdiction: replying to customers uses customer contacts' details and may be a
 1. Whether reporting back to customers sits in Customer feedback & discovery; the capability is a proposal and the domain map's wording of the subdomain does not mention it.
 2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery; the row "feedback & needs" runs the other way. Needs agreement from `pt-product-evolution`.
 3. How customers are reached. Settled (Product Evolution 19): through Customer success & accounts ("renewals, reviews") and Customer support ("support requests"), not directly. Still open: how customers are split between the two, and the graph names the Customer success partner for account customers only.
-4. What a customer is told about feedback the round did not consider, about an item held but not scheduled, and about timing.
+4. Settled (open register 3, pt3-046 code 52): unconsidered feedback is acknowledged and kept; no date is promised before the item is handed to planning.
 5. Whether one reply per customer, per item of feedback or per round, and who is told when feedback came from many customers.
-6. What follows when a customer has left, or asked not to be contacted.
+6. What follows when a customer has left (`pt.undecided.feedback-reply-content`, narrowed to this case); it depends on Business Support's privacy policy. A customer who asked not to be contacted gets no reply (settled, pt3-046 code 52).

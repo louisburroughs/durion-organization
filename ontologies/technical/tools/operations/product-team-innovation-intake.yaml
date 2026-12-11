@@ -48,7 +48,7 @@ operations:
         from: "pt:subdomain/local-innovation"
         personal_data: false
         required: conditional
-        note: "When a trial was run: a trial is optional and runs in the Product Team's own sandbox; the shared write-up carries its result (Experimentation & Innovation 14)."
+        note: "When a trial was run: a trial is optional; the Product Team's own rule (P-66, K-16) governs where it runs; the shared write-up carries its result (Experimentation & Innovation 14, which covers only the Technical Team's experiments)."
       - fact: "That the innovation comes from a product being retired"
         from: "pt:subdomain/local-innovation"
         personal_data: false

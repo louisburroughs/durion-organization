@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 22)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-03, R-14, R-19)
 ---
 
 # Financing counsel instruction
@@ -34,10 +35,14 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 ## Roles
 
-Candidates; none is agreed. The role that instructs financing counsel is a parked role question (open register item mgmt-111).
+Candidates; none is agreed. **The role that instructs financing counsel is answered by kind of financing** (The Board, R-14, third open register item mgmt3-091, 10 December 2026; recommended option):
 
-- Accountable: Treasurer (`mgmt:role/treasurer`), the accountable role of the neighbouring credit facility management; the Treasurer stands in as the graph's owner until open register `mgmt-111` is answered (The Board, 9 December 2026, point 22).
-- Contributing: Corporate buyer (`mgmt:role/corporate-buyer`) for the engagement as a purchase; Investor relations officer (`mgmt:role/investor-relations-officer`) where the matter is a raise.
+- The Investor relations officer (`mgmt:role/investor-relations-officer`) instructs for a raise from new investors and for matters with existing shareholders.
+- The Treasurer (`mgmt:role/treasurer`) instructs for a credit facility or other planned capital.
+- The graph's accountable role is still the Treasurer alone (The Board, 9 December 2026, point 22); the split by kind is a graph change listed for the steward.
+- Contributing: Corporate buyer (`mgmt:role/corporate-buyer`) for the engagement as a purchase.
+- **Outside financing counsel** (The Board, R-19, item mgmt3-096; recommended option): a new candidate role, held by an outside firm engaged through Corporate purchasing. It is not yet a node in the graph and has no id here; it receives the instruction and acts for the corporation, and instructs nobody.
+- The CEO signs financing documents, as the board authorises (The Board, R-03, item bss3-071). This is the financing documents, not the engagement with the firm (open question 2). The Board confirmed on 10 December 2026 (K-12) that R-03 and Finance & Investor Relations 2 read together: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support.
 - Legal advises on request through Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) and does not instruct (open register items mgmt-057, bss-119 and bss-120).
 
 ## How it is done
@@ -63,7 +68,6 @@ Settled by recorded decisions:
 
 Not settled; each is an open question:
 
-- Which role instructs (open register item mgmt-111).
 - Who signs the engagement with the firm, and against which delegated limit.
 - What choosing a firm tests, including a conflict of interest on the firm's side.
 - Who approves counsel's bill for payment, and how the reviewed bill reaches Payables.
@@ -88,7 +92,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Which role instructs (open register item mgmt-111; role question).
+1. **Which role instructs: answered** (The Board, R-14, 10 December 2026): the Investor relations officer for raises from new investors and shareholder matters, the Treasurer for a credit facility or other planned capital. Still open: the graph's `owned_by` edge names the Treasurer for every kind, and the new candidate role Outside financing counsel (R-19) has no graph node.
 2. Who signs the engagement and the delegated limit (shared with `mgmt:capability/corporate-purchasing`).
 3. What choosing a firm tests.
 4. Who approves counsel's bill and the route to Payables.

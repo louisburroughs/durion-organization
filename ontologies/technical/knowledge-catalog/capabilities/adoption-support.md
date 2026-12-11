@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-51, tech3-074)
 ---
 
 # Adoption support
@@ -39,6 +40,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Innovation disseminator (`tech:role/innovation-disseminator`).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Demonstrations drawn from the original experiments"; Mentor (`tech:role/mentor`): "Learning support for members of adopting teams through shared work".
+- **Confirms that a demonstration honestly shows the value:** Innovation generalizer (`tech:role/innovation-generalizer`), against the validation evidence (The Board, R-51, tech3-074, 10 December 2026). Not yet a relation in the graph (Open questions 8).
 - In `tech:journey/agent-framework-recommendation`, stage 6, the journey map also names the Agent tooling engineer (`tech:role/agent-tooling-engineer`); on the adopting side, `tech:journey/innovation-adoption-by-a-team` names the Product engineer (`pt:role/product-engineer`).
 
 ## How it is done
@@ -65,7 +67,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **It shows tools and methods; architectures are shown elsewhere.** Adoption support demonstrates tools and methods. Architecture demonstration (Reference architectures & patterns) shows only architectures (steward survey decision, Experimentation & Innovation 6).
 - **A recommended agent framework is demonstrated here.** Agent framework evaluation records the findings and decides the recommendation; Adoption support demonstrates and helps (steward survey decision, AI & Agent Engineering 9, as amended in review).
 - **Tooling built from a method is helped elsewhere.** Tooling built from a domain agent method or from another team's process follows the full innovation path and is helped in Component adoption support, not here (steward survey decision, AI & Agent Engineering 11).
-- **Every demonstration is confirmed as honest.** Each demonstration carries a confirmation by Packaging & dissemination that it honestly shows the value of the item; a demonstration not so confirmed is shown to no team (same decision). Which role confirms is not named (Open questions 8).
+- **Every demonstration is confirmed as honest.** Each demonstration carries a confirmation by Packaging & dissemination that it honestly shows the value of the item; a demonstration not so confirmed is shown to no team (same decision). The Innovation generalizer confirms, against the validation evidence; the Innovation disseminator contributes (The Board, R-51, 10 December 2026; Open questions 8).
 
 Not settled; each is an open question:
 
@@ -108,4 +110,4 @@ None intended. What is recorded names the item and the team helped, not a member
 5. **Where the row ends.** The graph names the Product Team's Product Evolution domain as destination; both context maps end the row in Product engineering. Needs agreement from `pt-product-evolution` and `pt-product-development`.
 6. **The reasons for not recommending.** The journey outcome includes "the reasons for not recommending it are published"; no capability in stage 6, this one included, is recorded as publishing them. Needs agreement from `tech-architecture-standards`.
 7. **Role question, parked:** who holds the Innovation disseminator role belongs in the Management domain map's open questions.
-8. **Who confirms a demonstration is honest.** The steward survey decision (Experimentation & Innovation 6) puts the confirmation in Packaging & dissemination without naming a role; this draft does not assume that the Innovation disseminator who demonstrates also confirms. Role question, parked for the Management domain map's open questions. Stage 1 of `tech:journey/innovation-adoption-by-a-team` keeps both Adoption support and Architecture demonstration; which one is used depends on whether the packaged innovation is an architecture.
+8. **Who confirms a demonstration is honest.** Settled (The Board, R-51, tech3-074, 10 December 2026): the Innovation generalizer confirms, checked against the validation evidence; the Innovation disseminator, who gives the demonstration, contributes and does not confirm its own demonstration. Architecture demonstrations keep the Reference architect's confirmation (Architecture demonstration). Stage 1 of `tech:journey/innovation-adoption-by-a-team` keeps both Adoption support and Architecture demonstration; which one is used depends on whether the packaged innovation is an architecture.

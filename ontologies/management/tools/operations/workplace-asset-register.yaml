@@ -57,9 +57,9 @@ operations:
       Use it when the recovery of a device the register shows as held by a departing employee
       has been reported.
     when_not_to_use: >-
-      Do not use it before the recovery is reported, or for a device that has not come back: what
-      the register shows for a device that is not returned is not decided. It recovers and wipes
-      nothing itself, and it does not record a loss or a disposal.
+      Do not use it before the recovery is reported, or for a device that has not come back: a device
+      not returned is shown by record-device-asset-status. It recovers and wipes nothing itself, and it
+      does not record a loss or a disposal.
     inputs:
       - fact: "The leaver signal"
         from: "mgmt:subdomain/employment-separation"
@@ -80,7 +80,6 @@ operations:
       - "mgmt.not-ready.no-leaver-signal"
       - "mgmt.not-found.asset-not-in-register"
       - "mgmt.not-ready.asset-change-not-reported"
-      - "mgmt.undecided.device-not-returned"
       - "mgmt.undecided.asset-states-not-defined"
     permission: "mgmt:permission/workplace-asset-register/record-device-recovered"
     callers:
@@ -89,7 +88,47 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Which states an asset may be in, and what is recorded for a device that is not returned, are open (contract open questions 1 and 3). The recovery and a device not returned are reported by device provisioning and lifecycle (record-device-recovery, record-device-not-returned; The Board, C-20, 10 December 2026)."
+    open_note: "Which states a recovered asset may be in is open (contract open question 2). The recovery is reported by device provisioning and lifecycle (record-device-recovery; The Board, C-20, 10 December 2026); a device not returned is recorded by record-device-asset-status (mgmt3-042)."
+
+  - id: "mgmt:operation/workplace-asset-register/record-device-asset-status"
+    purpose: "Show a leaver's device not returned as still pending, then with the asset status Employment & separation's decision gives: written off, recovered or still pending."
+    kind: command
+    when_to_use: >-
+      Use it when device provisioning and lifecycle has recorded that a leaver's device is not returned, and
+      again when Employment & separation's decision comes back as the device id and its asset status
+      (third open register, mgmt3-042).
+    when_not_to_use: >-
+      Never record a reason, a deduction or any fact about the person: only the device id and one of the three
+      statuses. It decides nothing with the person, and it locks or wipes nothing.
+    inputs:
+      - fact: "That a leaver's device is not returned"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "From device-provisioning-and-lifecycle's record-device-not-returned (P-45)."
+      - fact: "The asset status of a device not returned"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: false
+        required: conditional
+        note: "Once Employment & separation has decided; the device id and the status only (mgmt3-042)."
+    outputs:
+      - fact: "The register brought up to date"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4, 5, 8]
+    errors:
+      - "mgmt.not-ready.no-leaver-signal"
+      - "mgmt.not-found.asset-not-in-register"
+      - "mgmt.not-permitted.asset-status-carries-personal-detail"
+    permission: "mgmt:permission/workplace-asset-register/record-device-asset-status"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the third open register (mgmt3-042, 10 December 2026); draft name. The status event is emitted by mgmt-human-resources' record-device-not-returned-decision; its id here is a Proposal until that agent names it. How long a device may stay still pending is open. The new code asset-status-carries-personal-detail is to be defined in errors.md (apply-3 notes)."
 
   - id: "mgmt:operation/workplace-asset-register/record-software-released"
     purpose: "Record that company software is no longer held by a departing employee."
@@ -130,11 +169,18 @@ operations:
     open: true
     open_note: "Who reports a release in this journey is open (contract open question 3)."
 
-events: []
+events:
+  - id: "mgmt:event/offboarding/device-asset-status-decided"
+    direction: consumes
+    fact: "The asset status of a device not returned"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/workplace-asset-register/record-device-asset-status"
 
 open_questions:
   - "Only the leaver side is designed. Registration on purchase, issue to a joiner, loss, disposal, planning and the books have no contract yet, so no operation is defined for them."
-  - "No event is defined: the leaver signal crosses from Human Resources to Shared Operations with no context-map row and no cross-domain contract, and who is told that the register is up to date is open (contract open questions 4 and 5)."
+  - "The asset status of a device not returned comes back on the two-way C-20 row (mgmt3-042). The event id mgmt:event/offboarding/device-asset-status-decided is a Proposal: mgmt-human-resources emits it from record-device-not-returned-decision and may name it otherwise; until it does, the tool check warns 'consumed, not emitted'. The leaver signal has a context-map row (Human Resources 2) but no cross-domain contract, and who is told that the register is up to date is open (contract open questions 4 and 5)."
   - "The leaver signal is an input fact from Employment & separation, not a command with an approval: the register never gates a departure."
-  - "No operation here records a device that is not returned: device provisioning and lifecycle records it (record-device-not-returned) and Employment & separation decides what follows (The Board, C-20, 10 December 2026); what the register shows for it is not decided (contract open question 1)."
+  - "Device provisioning and lifecycle records a device not returned (record-device-not-returned) and Employment & separation decides what follows (The Board, C-20, 10 December 2026); the register shows the asset status that comes back (record-device-asset-status; mgmt3-042)."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the register is brought up to date on a report with nobody calling it is not expressible here."

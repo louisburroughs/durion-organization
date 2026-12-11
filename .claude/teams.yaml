@@ -2,10 +2,15 @@
 #
 # The agents are arranged as Durion's teams are, and they reach answers the way the
 # teams must: by consensus, never by vote, with no tie-breaker inside a team. When a
-# team's agents cannot agree, the matter goes up the team's escalation route. An
-# escalation gives a new perspective; it never decides for the team, which must then
-# agree itself (principle 10; Management decision of 5 December 2026). If the team
-# still cannot agree, the matter goes to The Board.
+# team's agents cannot agree, the matter goes up the team's escalation route.
+# For every team but the Management agents (The Board, 10 December 2026, third open
+# register, REVISIT.md E-0 to E-3, CONFIRMATIONS-3 K-01 to K-07): Business Support
+# facilitates; only if that also fails do the Management agents decide. Their decision
+# binds the team on a matter that belongs to it, except on a hiring decision, where it
+# is input and the team must still agree itself. The Board weighs in only when the
+# Management agents cannot agree; a team never sends a matter to The Board itself.
+# The Management agents keep their own route: coaching, then the founder agents,
+# whose answer is direction, then The Board.
 #
 # The Board is the user: the person who confirms decisions. The founders are
 # represented by the founder agents. An agent team's consensus is still a proposal;
@@ -44,11 +49,12 @@ teams:
     prefix: bss
     members: []
     facilitation: bss-coaching-advice
-    facilitation_kind: mediation by the Coaching & Advice member, who steps outside the debate and takes no side (decided 7 December 2026, Business Support domain map)
+    facilitation_kind: facilitation by a Coaching & Advice member, who steps outside the debate, takes no side and carries no messages between sides (decided 7 December 2026; K-01, The Board, 10 December 2026)
     facilitator_steps_out: true
-    escalation: mgmt-strategy-governance
-    escalation_kind: Governance, whose answer returns the matter to the team
-    unresolved: The Board
+    escalation: management
+    escalation_kind: only when the team and facilitation have both failed, the Management agents decide a matter that belongs to the team; the decision binds the team, except on a hiring decision, where it is input and the matter goes back to the team, and no vacancy is opened until the team agrees (The Board, 10 December 2026, E-2, K-03, K-04)
+    escalation_decides: true
+    unresolved: If the Management agents cannot themselves agree, they take the matter to The Board (the user).
 
   technical:
     title: Technical agents
@@ -56,10 +62,11 @@ teams:
     prefix: tech
     members: []
     facilitation: bss-coaching-advice
-    facilitation_kind: consensus facilitation (Business Support's Coaching & Advice)
-    escalation: mgmt-strategy-governance
-    escalation_kind: Governance, whose answer returns the matter to the team
-    unresolved: The Board
+    facilitation_kind: facilitation by a Business Support Coaching & Advice member outside the debate (K-01, The Board, 10 December 2026)
+    escalation: management
+    escalation_kind: only when the team and facilitation have both failed, the Management agents decide a matter that belongs to the team; the decision binds the team, except on a hiring decision, where it is input and the matter goes back to the team, and no vacancy is opened until the team agrees (The Board, 10 December 2026, E-2, K-03, K-04)
+    escalation_decides: true
+    unresolved: If the Management agents cannot themselves agree, they take the matter to The Board (the user).
 
   durion-product:
     title: Durion Product Team
@@ -72,9 +79,10 @@ teams:
       knowledge-steward: Catalog stewardship & change control
       ontology-consistency-reviewer: Catalog stewardship & change control (quality checks before a change is accepted)
     facilitation: bss-coaching-advice
-    facilitation_kind: consensus facilitation (Business Support's Coaching & Advice)
-    escalation: mgmt-strategy-governance
-    escalation_kind: Governance, whose answer returns the matter to the team
-    unresolved: The Board
+    facilitation_kind: facilitation by a Business Support Coaching & Advice member outside the debate (K-01, The Board, 10 December 2026)
+    escalation: management
+    escalation_kind: only when the team and facilitation have both failed, the Management agents decide a matter that belongs to the team; the decision binds the team, except on a hiring decision, where it is input and the matter goes back to the team, and no vacancy is opened until the team agrees (The Board, 10 December 2026, E-2, K-03, K-04)
+    escalation_decides: true
+    unresolved: If the Management agents cannot themselves agree, they take the matter to The Board (the user).
 
 # For teams with a prefix, every domain agent with that prefix is a member too.

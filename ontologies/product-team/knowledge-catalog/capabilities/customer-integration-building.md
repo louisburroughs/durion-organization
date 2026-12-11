@@ -73,10 +73,11 @@ Settled by a recorded decision, a context-map row or a catalog rule:
 - **Release and running.** An integration is deployed through Release deployment before the hand-back; DevOps then runs it and SRE supports it like the rest of the product (Product Development 9; needs agreement from `pt-customer-experience`).
 - **The customer's people and systems.** Customer onboarding & education leads and arranges contact with a new customer's people; Product engineering connects to the customer's systems on its own external-party row through an anti-corruption layer (Product Development 10; the row is not yet in the context map).
 
+- **An integration that cannot be built, or that the customer does not accept** (for example, because the customer's system offers nothing to connect to): nothing is released or changed in production; Customer onboarding & education decides with the customer what follows (third open register, pt3-047, 10 December 2026; contract guarantee 8).
+
 Not settled; each is an open question:
 
 - The data handling rules for customer data an integration carries (classification, privacy).
-- An integration that cannot be built (for example, because the customer's system offers nothing to connect to), or one the customer does not accept (gap in `pt:journey/customer-onboarding`, stage 6).
 
 ## Rules it depends on
 
@@ -108,7 +109,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 1. **How Product engineering reaches the customer's technical people and systems.** The graph's mode reason says the approving role "deals with the customer's technical people where needed", but the context map has no external-party row between customers and Product engineering, and every external interface goes through an anti-corruption layer. Settled on 7 December 2026 (Product Development 10): people through Customer onboarding & education, systems on Product engineering's own external-party row with an anti-corruption layer; the row is still to be added to the context map.
 2. **Data handling rules for customer data an integration carries** (classification, privacy): not linked. No law is stated here: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG. Needs agreement from `bss-data-management-security`.
 3. **What the integration request must hold**, and the cross-domain contract for the row "Customer onboarding & education | Product engineering": none is written. Existing contracts take the row's "From" side as the owner of what is exposed, which makes it Customer onboarding & education's to write.
-4. **An integration that cannot be built, or that the customer does not accept**: whether it is redone, dropped or the setup changed.
+4. **An integration that cannot be built, or that the customer does not accept.** Settled (third open register, pt3-047, 10 December 2026, with `pt-customer-experience`'s consent): nothing is released or changed in production; whether it is redone, dropped or the setup changed is decided with the customer in Customer onboarding & education. `pt.undecided.integration-unbuildable-or-unaccepted` is retired; the stage 6 gap of `pt:journey/customer-onboarding` that cites it is for the steward.
 5. **Release and running.** Settled on 7 December 2026 (Product Development 9): deployed through Release deployment before the hand-back; run in DevOps, supported in SRE.
 6. **Which approved standards bind an integration.** No approved standard is written (`pt.undecided.approved-standards-not-written`).
 7. **What the Product engineer approves**, and whether the Onboarding specialist's or the Delivery engineer's view is a condition.

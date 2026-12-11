@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-28)
 ---
 
 # Recommendation and adoption register
@@ -47,6 +48,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`).
 - **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Sourcing recommendations for entry in the register".
 - **Named with it in journeys:** Innovation disseminator (`tech:role/innovation-disseminator`), for packaged innovations and their adoptions; Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), on the adopting side.
+- **Who records an adoption** (The Board, R-28, third open register, 10 December 2026): the adopting team. In a Product Team the Product engineer (`pt:role/product-engineer`) records it; for a corporate adoption the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) records it. How this sits with "adoption counts from each product's shipped-component record; no team is asked to report" (Architecture & Standards 9) is a point to confirm (Open questions).
 
 ## How it is done
 
@@ -120,3 +122,4 @@ None. The register names what was recommended and which *teams* adopted it (grap
 6. **Retention.** No period is set for the register's entries (the retention policy's own open question 1), and how the team learns of a legal hold is not recorded.
 7. **A stale gap in the journey map.** `tech:journey/pipeline-tooling-adoption`, stage 4, says "Two adoption registers exist as candidates"; the graph node `tech:capability/innovation-adoption-register` is now labelled "Innovation adoption reporting" and passes to this register. The gap text has not followed.
 8. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.
+9. **Who records an adoption** (The Board, R-28, third open register, 10 December 2026): the adopting team, by its Product engineer in a Product Team and by the Workplace technology administrator for a corporate adoption. To confirm: Architecture & Standards 9 says adoption counts from each product's shipped-component record and no team is asked to report. Read together, the adopting team's role records the adoption from that record; nothing makes the team report anything else. A corporate adoption has no shipped-component record and no context-map row from Workplace technology & support into Reusable frameworks & components (for `context-map-cartographer` and `mgmt-shared-operations`).

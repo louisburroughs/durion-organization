@@ -77,6 +77,8 @@ Promises the team, and those who sell, support and educate customers on a releas
 
 8. For a launch that sells, readiness is not recorded as confirmed until sales readiness has been confirmed, and sales readiness is not confirmed until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans ("Sales readiness is not confirmed before the billing hand-over is accepted", `pt:catalog/specification/sales-readiness-confirmation`; open register pt-109). Support readiness is confirmed in Customer Experience, through `pt:journey/release-education-readiness`.
 
+9. Each area's confirmation means its minimum list is met (sales: billing hand-over accepted, standard terms available, sales roles briefed, trade-screening route in place for new markets abroad; support: help content published, support briefed, known issues listed, escalation route named); the team may add items for a launch. Launch coordination tracks the lists and confirms no item for another area (third open register P-51, pt3-056; policy content set by The Board, 10 December 2026, draft). No scenario yet.
+
 It promises nothing about the order of market launch and deployment (open question 5).
 
 ## Error behaviour

@@ -220,9 +220,11 @@ operations:
     purpose: "At the library's scheduled review, mark the marketing training offer to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
-      Use it when the scheduled review point is reached and the usage and satisfaction
-      evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it. Training marked to retire stays readable, marked retired, for a notice period.
+      Use it when the scheduled review point is reached (once a year from the offer's
+      publication, or earlier if usage reports show no use for six months) and the usage and
+      satisfaction evidence has been gathered. It proposes marks only; no mark stands until a
+      person approves it. Training marked to retire stays readable, marked retired, for 90 days
+      after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       It revises no training itself (a revision goes through a new release), judges no team's
       marketing and does not change the service catalog. It does not review methods or
@@ -233,6 +235,11 @@ operations:
         personal_data: false
         required: always
         note: "Counts and summaries only; nothing about an individual. No context-map row carries it to this subdomain."
+      - fact: "Delivery evidence for the training offer"
+        from: "bss:role/marketing-analytics-trainer"
+        personal_data: false
+        required: always
+        note: "The trainer supplies the delivery evidence for the review (third open register, R-04); counts per team and session only, no named participants (Marketing & Analytics Enablement 6)."
     outputs:
       - fact: "Proposed review outcome"
         to: "bss:role/marketing-methods-steward"
@@ -245,7 +252,6 @@ operations:
     callers:
       roles:
         - "bss:role/marketing-methods-steward"
-        - "bss:role/marketing-analytics-trainer"
       ai_agent: unattended
       on_behalf_of: required
     approval:
@@ -254,7 +260,7 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for the marketing training offer at the scheduled review."
     open: true
-    open_note: "The notice period for a retired offer (open register bss-106) and the scheduled review point are open. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
+    open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for the marketing training offer, and the trainer supplies the delivery evidence (R-04; the trainer is no longer a caller). Still open: who sets the review date. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
 
   - id: "bss:operation/marketing-training-delivery/approve-review-outcome"
     purpose: "Approve the proposed marks for the marketing training offer at the scheduled review."
@@ -263,7 +269,7 @@ operations:
       Use it when a person holding the approving role has read the proposed marks and the
       evidence behind them. Training marked to revise stays available as last approved until
       a revised release is approved; training marked to retire stays readable, marked retired,
-      for a notice period.
+      for 90 days after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       An AI agent never calls it. It approves marks only; it does not update the service
       catalog itself, which receives the marks.
@@ -309,7 +315,7 @@ events:
 
 open_questions:
   - "No operation reviews whether the training was useful: no Business Support capability covers it (gap in bss:journey/marketing-training-cycle, stage 4)."
-  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089); the notice period of a retired offer is not recorded (open register bss-106)."
+  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089); the notice period of a retired offer is set (90 days, then the archive; third open register, P-02), though no operation yet moves it to the archive."
   - "The row 'marketing methods, training', Out to the team, for Product Teams has no cross-domain contract, so no event to Marketing (Product Team) is written."
   - "Accessibility requirements for training material are not set out (contract open question 3)."
   - "Choosing an outside trainer needs a person (graph mode reason); searching for a provider sits in External training programme sourcing, whose scope beyond people practice is open."

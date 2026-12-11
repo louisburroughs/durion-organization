@@ -101,7 +101,7 @@ In `bss:journey/recruiting-partner-engagement`:
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-selection-guidance` | Stage 2 before stage 4. The fitting partners are the vendors under consideration, but the team may state them itself, so not `requires` |
-| `bss:capability/vendor-security-requirements-guidance` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4; the check comes before the team's choice (Data Management & Security 12; People Enablement 10) |
+| `bss:capability/vendor-security-requirements` | precedes | `bss:capability/vendor-selection-guidance` | The check before the team's choice; the result is advice, so not `requires`. Stage 3 before stage 4 (Data Management & Security 12; People Enablement 10). Moved from `vendor-security-requirements-guidance`, which only explains the check (Q-067 rule; third open register bss3-021, 10 December 2026) |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4 |
 | `bss:capability/vendor-selection-guidance` | parallel_with | `pt:capability/team-vendor-management` | Same stage 4, "Choice of partner by the team" |
 | `bss:capability/vendor-selection-guidance` | precedes | `bss:capability/recruiting-partner-engagement-support` | Stage 4 before stage 5. That capability's precondition is the team's choice, which the team makes, not this guidance |

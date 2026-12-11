@@ -43,8 +43,13 @@ operations:
       - fact: "The team pricing limit"
         from: "mgmt:subdomain/governance"
         personal_data: false
-        required: open
-        note: "Open: its value, and whether issuance checks it."
+        required: conditional
+        note: "When the decision is above it. Value set by The Board in P-31 (draft) until Governance writes it into the limit; with no value a check stops on mgmt.undecided.credit-or-refund-above-pricing-limit (narrowed, mgmt3-047)."
+      - fact: "The recorded above-limit exception"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: conditional
+        note: "Above the team pricing limit only. Governance's recorded decision (price-exception-decided) is consumed by the team's approve-credit-or-refund-decision and comes here with the decided credit or refund on the existing contract, never straight from Governance (Q-093; mgmt3-047; pt3-025)."
       - fact: "The retirement decision"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
@@ -57,12 +62,13 @@ operations:
       - fact: "The refunds issued at a wind-down"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
-    preconditions: [1, 2, 4]
-    guarantees: [1, 3, 4, 5, 6, 7]
+    preconditions: [1, 2, 4, 5]
+    guarantees: [1, 3, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.credit-or-refund-not-decided"
       - "mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team"
       - "mgmt.declined.no-separate-limit-for-credits-and-refunds"
+      - "pt.not-ready.above-limit-item-not-decided"
       - "mgmt.undecided.credit-or-refund-above-pricing-limit"
       - "mgmt.not-ready.retirement-decision-not-received"
     permission: "mgmt:permission/refund-and-credit-issuance/issue-credit-or-refund"
@@ -72,7 +78,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule, discretionary credits as decided, billing ends after. What the decided credit or refund carries, the limit check and the computation of a refund by rule are open (contract open questions 1 to 3). A wind-down refund without the retirement decision returns mgmt.not-ready.retirement-decision-not-received. No Product Team role is a caller: the decision is an input fact."
+    open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule (pro rata, no minimum, to the original payment method within 30 days after the end date: P-36, draft), discretionary credits as decided, billing ends after. Above the team pricing limit, issued only with the recorded exception that comes with the decision; without it pt.not-ready.above-limit-item-not-decided (mgmt3-047). What the decided credit or refund carries is open (contract open question 3). A wind-down refund without the retirement decision returns mgmt.not-ready.retirement-decision-not-received. No Product Team role is a caller: the decision is an input fact."
 
   - id: "mgmt:operation/refund-and-credit-issuance/record-credit-or-refund-issued"
     purpose: "Record that the billing provider has carried out a credit or refund, and pass it on to be recorded against the team's revenue."

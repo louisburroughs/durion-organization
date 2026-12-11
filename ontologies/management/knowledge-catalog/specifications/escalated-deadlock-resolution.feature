@@ -12,12 +12,15 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087),
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
-# Not covered, because undecided: the criteria for persistent deadlock beyond failed facilitation and how
-# long a stall lasts before the team is told; what the conflict-of-interest rule requires of a person with
-# a personal stake; a team that resolves the matter itself after escalating.
+# Not covered, because undecided: how long a stall lasts before the team is told; a team that resolves
+# the matter itself after escalating; which Management capability holds the operation that records a
+# referral to The Board (its role is the Management Team's Consensus facilitator, K-07). A hiring decision
+# still without consensus after the Management Team's input is settled by K-04: no vacancy, nobody handed over.
 # The scenario on a summary rests on the capability's candidate mode (human-only).
 # See Open questions in capabilities/escalated-deadlock-resolution.md.
 Feature: Escalated deadlock resolution
@@ -70,6 +73,13 @@ Feature: Escalated deadlock resolution
     When one member of the team escalates the decision
     Then the escalation is taken up without a consensus of the team to escalate
 
+  # open-register-3/FINAL-SET.md (P-17)
+  Scenario: The team's statement that facilitation failed is enough
+    Given a team states that Business Support's facilitation was tried and brought no consensus
+    And Business Support confirms that facilitation took place
+    When a member escalates the decision
+    Then the escalation is taken up with no further test of whether the team is stuck
+
   Scenario: A reserved matter is referred, not escalated
     Given a team brings a matter that is reserved to the Management Team
     When the matter reaches Governance
@@ -93,48 +103,54 @@ Feature: Escalated deadlock resolution
     Then that executive steps aside
     And the other executive takes that executive's place where the route names one
 
-  Scenario: The resolution is the Management Team's consensus and returns the matter as direction
-    Given a team has escalated a decision that is not a reserved matter
+  # open-register-3/REVISIT.md (E-0, E-2, E-3); CONFIRMATIONS-3.md (K-03)
+  Scenario: The Management Team's decision binds the team
+    Given a team has escalated a decision that belongs to the team and is not a hiring decision
+    And the team and Business Support's facilitation have both failed to reach consensus
     When the Management Team reaches consensus on the resolution
-    Then the outcome is returned to the team as direction
-    And the team must reach consensus itself before anything proceeds
+    Then the decision is returned to the team
+    And the decision binds the team
+    And the team's Consensus facilitator records it as the Management Team's decision, apart from the team's own consensus
 
-  Scenario: The outcome binds only on a reserved matter
-    Given an escalated decision touches a reserved matter
-    When the Management Team reaches consensus on the resolution
-    Then the outcome binds the team on the reserved matter
+  # open-register-3/REVISIT.md (E-0)
+  Scenario: A team does not send a matter to The Board
+    Given the Management Team has returned its decision on a team's escalated matter
+    And the team does not agree with it
+    When a member of the team asks for the matter to go to The Board
+    Then nothing is put to The Board from the team
+    And the Management Team's decision stands
 
-  Scenario: A team that still cannot agree sends the matter to The Board
-    Given the outcome of an escalation has returned a matter other than a hiring decision to the team as direction
-    And the team still cannot reach consensus on it
-    When the team acts on the matter
-    Then it sends the matter to Governance with each member's position, for the board
-    And Governance puts it to the board through board reporting
-    And it is not escalated to the Management Team a second time
+  # open-register-3/REVISIT.md (E-0, E-3)
+  Scenario: The Board weighs in only when the Management Team cannot agree
+    Given a team has escalated a decision to the Management Team
+    And the Management Team cannot reach consensus on the resolution
+    When the matter is referred to The Board
+    Then the referral is made and recorded on the Management side
+    And Governance puts the matter to the board through board reporting
     And the status quo stands until The Board answers
 
-  # confirm-apply/BOARD-ANSWERS.md (C-02); confirm-apply/ROUND-2-OUTCOME.md (Q-086 option B)
-  Scenario: The board's answer comes back through Governance and binds the team
-    Given a team has sent Governance a matter it still could not agree after an escalation's outcome
-    And the board has answered it
+  # confirm-apply/BOARD-ANSWERS.md (C-02); open-register-3/REVISIT.md (E-2, E-3)
+  Scenario: The Board's answer comes back through Governance and binds the team
+    Given the Management Team could not agree on a team's escalated matter and referred it to The Board
+    And The Board has answered it
     When board reporting brings the answer in
     Then Governance returns it to the team on the row that carried the matter out
     And the answer binds the team
-    And the team records it as the board's answer, apart from its own consensus
+    And the team's Consensus facilitator records it as The Board's answer, apart from the team's own consensus
 
-  # confirm-apply/BOARD-ANSWERS.md (C-32)
-  Scenario: The board's answer on a hiring decision is direction, not a decision
-    Given a team has sent Governance a hiring decision it still could not agree after an escalation's outcome
-    And the board has answered it
+  # confirm-apply/BOARD-ANSWERS.md (C-32), kept by open-register-3/REVISIT.md (E-2)
+  Scenario: The Board's answer on a hiring decision is direction, not a decision
+    Given the Management Team could not agree on a team's escalated hiring decision and referred it to The Board
+    And The Board has answered it
     When board reporting brings the answer in
     Then Governance returns it to the team on the row that carried the matter out as direction
     And the team must still reach consensus itself
-    And no vacancy is opened and nobody is handed over on the board's answer alone
+    And no vacancy is opened and nobody is handed over on The Board's answer alone
 
-  Scenario: The outcome of an escalated hiring decision is direction to the team
+  Scenario: The outcome of an escalated hiring decision is input to the team
     Given a team has escalated a hiring decision after consensus facilitation
     When the escalated decision is resolved in Governance
-    Then the outcome is returned to the team as direction
+    Then the outcome is returned to the team as the Management Team's input
     And the team must reach consensus itself before anything proceeds
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
@@ -143,6 +159,14 @@ Feature: Escalated deadlock resolution
     When the Management Team cannot reach consensus on the resolution
     Then the Management Team's own-deadlock route applies
     And the escalating team is told that the matter has stalled
+
+  # open-register-3/FINAL-SET.md (P-40)
+  Scenario: A person with a stake gives facts and leaves the discussion
+    Given a member of the Management Team has a personal stake in an escalated matter
+    When the Management Team resolves the matter
+    Then the member may give facts when asked
+    And the member then leaves the discussion and takes no part in the consensus
+    And the record notes in one line that and why the member stood aside
 
   Scenario: A risk treatment that is not agreed goes to Governance for direction
     Given the owning team and Enterprise risk have not agreed a risk treatment

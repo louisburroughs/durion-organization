@@ -10,10 +10,27 @@
 #          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (5, 20)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
 #        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: what qualifies an outside investigator (policy content); reporting to an authority
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-21, mgmt3-065; mgmt3-016)
+# Not covered, because undecided: how Compliance chooses among investigators that qualify; reporting to an authority
 # (needs evidence).
 # See Open questions in capabilities/controller-fraud-outside-investigation.md.
 Feature: Outside investigation of fraud implicating someone in Accounting & financial reporting
+
+  # Third open register, P-21 (mgmt3-065): policy content The Board set, draft, marked "needs evidence".
+  Scenario Outline: Only an investigator that is independent, competent and bound is instructed
+    Given the engagement of an outside investigator is in place and a legal hold has been requested
+    And the investigator <fails>
+    When the investigator is to be instructed
+    Then nobody is instructed
+    And the Compliance officer chooses another investigator that meets the three tests
+
+    Examples:
+      | fails |
+      | has worked on Durion's accounting, books or audit in the last three years |
+      | has a tie to Accounting staff |
+      | has a lead who holds no forensic accounting or fraud examination credential |
+      | has not signed a confidentiality and conflicts declaration |
+      | will not report only to Compliance |
 
   Scenario: A suspicion that implicates someone in Accounting & financial reporting is investigated under Compliance by an outside investigator
     Given a suspicion of financial fraud implicates the Financial controller or anyone else in Accounting & financial reporting

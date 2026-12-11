@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52, P-57, pt3-046 code 7)
 ---
 
 # Customer discovery research: capability contract
@@ -38,7 +39,7 @@ Promises whoever relies on customer research that findings on a customer problem
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The discovery findings | What was found about the customer problem, against the research question | Customer feedback & discovery (Customer need synthesis, same subdomain); Product designer and Product design & UX (graph edge; Open: no context-map row) | no, as *Proposed* (problems by kind, no named person); Open (open question 4) |
-| Evidence of customer needs for an opportunity assessment | The findings, as evidence beyond the existing product's scope | Customer insight steward, who contributes it to the opportunity assessment (`pt:capability/opportunity-assessment`); New product & ontology proposals draws on it as the evidence of customer needs (steward survey, Product Evolution 9). Open: no context-map row to New product & ontology proposals | no, as *Proposed*; Open |
+| Evidence of customer needs for an opportunity assessment | The findings, as evidence beyond the existing product's scope | Customer insight steward, who contributes it to the opportunity assessment (`pt:capability/opportunity-assessment`); New product & ontology proposals draws on it as the evidence of customer needs (steward survey, Product Evolution 9), on the row "Customer feedback & discovery → New product & ontology proposals: Evidence of customer needs" | no, as *Proposed*; Open |
 | Findings for ontology evidence | The findings, to be turned into ontology evidence | Practitioner researcher (graph edge; candidate role). Open: no context-map row to Knowledge acquisition & practitioner research | no, as *Proposed*; Open |
 
 ## Preconditions
@@ -55,7 +56,10 @@ Promises whoever relies on customer research that findings on a customer problem
 5. Findings supplied for an opportunity assessment are evidence only: they decide nothing about a venture and authorize nothing ("Findings are evidence for an opportunity assessment and decide nothing").
 6. Research into a new product idea, including among non-customers, is done here, under the Research privacy safeguards widened to cover it; Marketing, not this capability, studies the new market ("Research for a new product idea sits here, including among non-customers"; steward survey, Product Evolution 9).
 
-Outside research into a new product idea (guarantee 6), it promises nothing about which privacy safeguards were applied beyond the published requirements, because none is recorded for other customer research (entry, open question 2), and it promises nothing about how many customers took part.
+7. Every discovery study follows the practitioner research safeguards, and also: taking part is voluntary and never affects the service a customer gets; what is gathered is used for discovery only; the purpose, the recording, who will see the material and how long it is kept are explained before the session; people who are not customers are approached only where that has been agreed; findings name needs, never a person ("Discovery research follows the safeguards"; open register 3, P-57, The Board, 10 December 2026; draft policy content, needs evidence).
+8. Session material is kept and masked as follows: recordings are deleted 90 days after the findings are written; masked notes and transcripts are kept 2 years; consent records are kept as long as the material they cover. Masked means names, contacts, ids, faces and voices are removed or pseudonymised ("Recordings are deleted 90 days after the findings are written"; open register 3, P-52, draft policy content, needs evidence). A legal hold, where one applies, stops the deletion (Business Support's retention policy).
+
+It promises nothing about how many customers took part.
 
 ## Error behaviour
 
@@ -64,15 +68,16 @@ Outside research into a new product idea (guarantee 6), it promises nothing abou
 | Research is to start or findings are to be recorded and no research question has been framed | `pt.not-ready.research-question-not-framed` | No findings are recorded | Frame the research question |
 | Findings are looked for and none are recorded for the problem or question | `pt.not-found.discovery-findings-not-found` | Nothing is returned as findings | Have the research done, or use what arrived as feedback |
 | The findings are asked for as a stated need for the roadmap | `pt.declined.findings-are-not-a-stated-need` | Findings stay findings (guarantee 3) | Take the findings to Customer need synthesis |
-| A safeguard for customer research other than research into a new product idea is needed (what participants are told and agree to, recording, keeping of research material) and none is recorded. Research into a new product idea applies the Research privacy safeguards, widened (guarantee 6; Product Evolution 9) | `pt.undecided.customer-research-privacy-safeguards` | Open; the published privacy requirements still apply (guarantee 4) | Stops and raises the open question (journey-map gap; entry, open question 2) |
 | No published privacy requirement covers the matter | `bss.not-found.no-privacy-requirement-published` (Business Support) | See the Business Support cross-domain contract | Raises the need with the Privacy officer |
-| The findings are to be handed to another subdomain and no context-map row carries them | `pt.undecided.discovery-findings-handover` | The findings remain available through the contributing roles the graph names; Open: the agreed message | Stops and raises the open question (entry, open question 3) |
+| A session is to be held, or a recording kept, without the participant told first what guarantee 7 lists, or beyond the periods of guarantee 8 | `pt.not-permitted.discovery-research-outside-safeguards` (*new*, open register 3, P-52 and P-57) | Nothing is recorded or kept outside the safeguards | Explains the purpose, recording, viewers and retention first; deletes what is past its period unless a legal hold applies |
+| The findings are to go to a subdomain other than Product roadmap & improvement or New product & ontology proposals, and no row carries them (narrowed, open register 3, pt3-046 code 7: the rows "feedback & needs" and "Evidence of customer needs" carry the findings to both Product Evolution subdomains) | `pt.undecided.discovery-findings-handover` | The findings remain available through the contributing roles the graph names; Open: the agreed message | Stops and raises the open question (entry, open question 3) |
 | The research would reach people who are not customers of the existing product, and it is for something other than a new product idea | `pt.undecided.research-with-non-customers` | Open; research for a new product idea may include non-customers (guarantee 6) | Stops and raises the open question (entry, open question 6) |
 | Too few customers take part, or a participant withdraws | `pt.undecided.research-participation-shortfall-or-withdrawal` | Open | Stops and raises the open question (entry, open question 8) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantee 4 (points 2 and 4 of the policy: every team, accepted as given). The policy states no requirement and no law.
+- Guarantees 7 and 8 rest on The Board's answers P-57 and P-52 (open register 3, `FINAL-SET.md` section 4), draft policy content not yet written as a catalog policy entry. P-52's periods govern recordings (90 days) and masked notes (2 years); P-12's 12 months governs other raw material (The Board, K-20, 10 December 2026).
 - No Product Team policy or invariant exists for this capability. Guarantee 3 upholds the split the journey map and context map show (needs for the roadmap come from Customer need synthesis as "feedback & needs"); guarantee 5 upholds the domain map's "The Management Team decides whether to authorize a new venture". Neither has a catalog entry.
 
 ## Related capabilities
@@ -95,10 +100,10 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 
 ## Open questions
 
-1. Privacy safeguards for customer research other than research into a new product idea (which applies the Research privacy safeguards, widened: Product Evolution 9; kept open on 10 December 2026 because that decision covers only new-product research, open register 2, confirmation 16): no capability covers them, the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada).
-2. No context-map row carries the findings to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research, and none carries a research request into this subdomain. The outputs above follow the graph's edges and the journey stages only.
+1. Settled as draft policy content (open register 3, P-57 and P-52, The Board, 10 December 2026): every discovery study follows the practitioner research safeguards plus five points (guarantee 7), and session material is kept and masked as guarantee 8 says; `pt.undecided.customer-research-privacy-safeguards` is no longer raised here. Still open: the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada; evidence item pt3-087, E-08). Both answers are marked "needs evidence".
+2. The rows "feedback & needs" and "Customer feedback & discovery → New product & ontology proposals: Evidence of customer needs" carry findings to both Product Evolution subdomains. No context-map row carries the findings to Product design & UX or Knowledge acquisition & practitioner research, and none carries a research request into this subdomain (`pt.undecided.discovery-findings-handover`, narrowed, open register 3, pt3-046 code 7).
 3. No external-party row connects Customers to Customer feedback & discovery, so the route by which participants are approached is not recorded.
 4. Whether the findings may identify a customer or a person. The "no" in the Outputs table is *Proposed*, not decided.
 5. Whether research the team starts itself sits in this subdomain at all (entry, open question 1).
 6. Whether anyone confirms the findings before they are used (entry, open question 7). Guarantee 2 rests on the candidate mode only.
-7. Who may be researched for a new product idea; what happens on a shortfall of participants or a withdrawal; how long research material is kept.
+7. Who may be researched for a new product idea, and who agrees that non-customers are approached (P-57 says "only where agreed" and names no one); what happens on a shortfall of participants or a withdrawal. How long research material is kept is settled as draft (guarantee 8).

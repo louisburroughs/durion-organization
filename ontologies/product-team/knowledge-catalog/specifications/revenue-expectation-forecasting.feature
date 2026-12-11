@@ -8,7 +8,9 @@
 # The approval by the Pricing steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Settled (Finance 7): revenue expectations stand on the Pricing steward's approval; only the budget needs consensus.
 # Not specified because undecided: which periods they cover; what they must contain; what happens to earlier revenue expectations when new
-#          ones are approved; whether a calculation on prices the team has not agreed is revenue expectations.
+#          ones are approved.
+# Settled (third open register pt3-027, 10 December 2026): a calculation on a pricing option is part of the advice request, needs no approval
+#          and is never revenue expectations.
 Feature: Revenue expectation forecasting
   Turning prices, plans and subscription numbers into revenue expectations for the
   team budget.
@@ -55,3 +57,18 @@ Feature: Revenue expectation forecasting
     When the Pricing and budget advisor of the Business Support Team gives pricing advice on them
     Then the Business Support Team neither approves nor refuses the revenue expectations
     And the draft becomes the revenue expectations only if the Pricing steward approves it
+
+  # Third open register pt3-027 (contract guarantee 5). Journey: bss:journey/pricing-advice, stage 4
+  Scenario: The effect of a pricing option stays with the advice request
+    Given the team has asked for pricing advice on a pricing option it has not agreed
+    When the effect of that option is calculated for the advice request
+    Then it is labelled "effect of a pricing option" and states that it rests on an unagreed option
+    And it needs no approval
+    And it goes only to the advice request, never to Team budget & P&L or the forecast
+
+  # Third open register pt3-027 (pt.declined.option-effect-not-revenue-expectations)
+  Scenario: The effect of a pricing option is not taken as revenue expectations
+    Given the effect of a pricing option the team has not agreed has been calculated
+    When it is offered to the budget or the forecast as revenue expectations
+    Then it is declined
+    And nothing is given to Team budget & P&L

@@ -4,8 +4,10 @@
 # capability: pt:capability/customer-data-loss-handling
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-handles-customer-data-loss-without-a-breach; pt:catalog/contract/backup-and-restore-operation; bss:catalog/contract/data-loss-recovery-support; mgmt:catalog/contract/enterprise-risk-register
 # Roles are candidates from the graphs. No time limits or report contents are stated because none is recorded.
-# Not specified because undecided: what the report contains and when it is sent; what happens when a security cause is found
-#          during handling; whether and how affected customers must be told; who approves a restore when SRE leads recovery.
+# Not specified because undecided: what the report contains and when it is sent;
+#          whether and how affected customers must be told; who approves a restore when SRE leads recovery.
+# Settled, no scenario yet: a security cause found during handling moves the case to Incident response with Security operations;
+#          a first report already sent stands (third open register pt3-047; contract guarantee 7).
 Feature: Customer data loss handling
   Handling customer data that is lost or corrupted inside the product without a
   security breach: establishing what was affected, recovering it, and reporting

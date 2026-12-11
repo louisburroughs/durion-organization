@@ -1061,7 +1061,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/catalog-error-correction/approve-entry-correction
-  personal_data: true
+  personal_data: false
   approval: true
   ai_agent: none
   description: Approve a drafted correction and its notice, so the corrected entry stands as a new version of the product's approved catalog.
@@ -1111,7 +1111,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/catalog-version-history/record-approved-version
-  personal_data: true
+  personal_data: false
   approval: false
   ai_agent: with_person
   description: Lets the holder record an approved version of a term or rule in the catalog's history, with when it came into force and who approved it; earlier versions cannot be changed.
@@ -1131,7 +1131,7 @@ permissions:
   kind: query
   operations:
   - pt:operation/catalog-version-history/read-version-in-force
-  personal_data: true
+  personal_data: false
   approval: false
   ai_agent: with_person
   description: Lets the holder find which version of a term or rule was in force at a given time and who approved it. May show who approved, which is personal data if a person is recorded.
@@ -2226,16 +2226,6 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the Management Team returned on an escalated issue and route it back to the team, never as the team's own decision on a hiring matter.
   described: true
-- id: pt:permission/deadlock-escalation/hand-over-unresolved-matter
-  capability: pt:capability/deadlock-escalation
-  kind: command
-  operations:
-  - pt:operation/deadlock-escalation/hand-over-unresolved-matter
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: TODO
-  described: false
 - id: pt:permission/deadlock-escalation/read-escalation
   capability: pt:capability/deadlock-escalation
   kind: query
@@ -4736,6 +4726,16 @@ permissions:
   ai_agent: none
   description: Lets the holder record a person's confirmation that those who received the product are ready to run it, which confirms the handover. People only.
   described: true
+- id: pt:permission/product-handover/record-hand-back-from-cover
+  capability: pt:capability/product-handover
+  kind: command
+  operations:
+  - pt:operation/product-handover/record-hand-back-from-cover
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/product-handover/read-product-handover
   capability: pt:capability/product-handover
   kind: query
@@ -6356,6 +6356,16 @@ permissions:
   ai_agent: none
   description: Approve the decision on a customer's credit or refund case, which passes a decided credit or refund to central billing to issue. Gives up revenue; a person only.
   described: true
+- id: pt:permission/service-credit-and-refund-decisions/request-above-limit-credit-or-refund
+  capability: pt:capability/service-credit-and-refund-decisions
+  kind: command
+  operations:
+  - pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command
@@ -7202,6 +7212,16 @@ permissions:
   operations:
   - pt:operation/team-vendor-management/record-vendor-review
   personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-management/record-vendor-renewal-decision
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/record-vendor-renewal-decision
+  personal_data: true
   approval: true
   ai_agent: with_person
   description: TODO

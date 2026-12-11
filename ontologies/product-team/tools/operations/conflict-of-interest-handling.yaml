@@ -198,6 +198,7 @@ events:
 
 open_questions:
   - "Settled (Q-052, 10 December 2026): the rule in force arrives as mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-product-teams on Governance's cross-domain contract for the row 'Code of conduct and conflict-of-interest rule', consumed by record-rule-applied (its input 'The conflict-of-interest rule the team applies'). The code of conduct is consumed by Consensus decision-making's request-team-decision."
-  - "The graph has no role id for a team member as such, so a member's own declaration cannot be expressed in callers.roles; the Consensus facilitator records it."
+  - "The graph has no role id for a team member as such, so a member's own declaration cannot be expressed in callers.roles; the Consensus facilitator records it. Settled (R-34, The Board's choice, third open register): no such role is added; 'any member' is written in the notes and the callers stay the existing roles."
+  - "P-27 (third open register, Governance's conflict-of-interest rule, draft): a member's own TMLU is a stake; the member declares it, may give facts and views, does not count when the team consents on its side, but still agrees or declines as a party (contract guarantee 8)."
   - "Where declared interests are kept and for how long is not recorded (contract open question 4); no dispose operation is designed."
   - "The facts here are personal data about members; no review of the personal-data and AI-agent flags by Data Management & Security has been done."

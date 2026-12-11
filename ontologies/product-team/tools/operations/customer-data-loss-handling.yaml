@@ -57,9 +57,8 @@ operations:
         to: "pt:subdomain/sre"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2]
-    errors:
-      - "pt.undecided.data-loss-security-cause-handling"
+    guarantees: [1, 2, 7]
+    errors: []
     permission: "pt:permission/customer-data-loss-handling/record-data-loss"
     callers:
       roles:
@@ -67,8 +66,8 @@ operations:
         - "pt:role/incident-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: what happens here when a security cause is found during handling."
+    open: false
+    open_note: "Settled (third open register pt3-047, contract guarantee 7): once a security cause is found the case moves to Incident response with Security operations; a first report already sent stands."
 
   - id: "pt:operation/customer-data-loss-handling/propose-data-loss-findings"
     purpose: "Draft what was affected, what is to be restored, and the report of the actions taken."

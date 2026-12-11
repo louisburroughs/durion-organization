@@ -11,11 +11,12 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Disclosure gate)
   - mgmt:catalog/capability/corporate-restructuring-and-transactions
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-055)
 ---
 
 # Due diligence support
 
-Answers prospective investors' due diligence requests with information cleared for release.
+Answers prospective investors' due diligence requests with information cleared for release. It also answers, through Strategy, a counterparty's diligence on Durion in a company-level transaction or product sale, and gives Strategy the financial side of diligence Durion performs on a counterparty (third open register, mgmt3-055).
 
 ## Where it sits
 
@@ -37,7 +38,7 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in 
 
 A prospective investor makes a due diligence request (Management context map, external parties: "Prospective investors, New investor relations: pitches, due diligence, term sheets").
 
-In `mgmt:journey/company-restructuring-or-transaction`, stage 3 ("Due diligence"), it starts when the other party to a company-level transaction asks for information about Durion, after the review of the capital position and funding (stage 2). Whether such a party counts as a "prospective investor" is not recorded (Open questions 1).
+In `mgmt:journey/company-restructuring-or-transaction`, stage 3 ("Due diligence"), it starts when the other party to a company-level transaction asks for information about Durion, after the review of the capital position and funding (stage 2). Such a request reaches this capability through Strategy, behind whose anti-corruption layer the counterparty stays (third open register, mgmt3-055). It also starts when Strategy asks for support with diligence Durion performs on a counterparty (Q-088).
 
 ## Ends when
 
@@ -49,10 +50,10 @@ Settled by a map or a catalog entry:
 
 - Information not approved under the disclosure policy does not leave the company; internal plans and the portfolio model are never exposed directly (Management context map, section 2, "ACL: disclosure gate").
 - Diligence Durion performs on a target, as acquirer: *settled* (Strategy & Governance 9): counterparty diligence is led from Strategy with this capability's support. `mgmt.undecided.acquirer-due-diligence` is retired (open register 2, Confirmation 16). What the support consists of is *settled* (second confirmation cycle, Q-088, 10 December 2026): the financial side only. In, from Strategy: the request (the counterparty, the transaction or product sale, the financial questions, and when); back to Strategy: financial diligence findings on the counterparty, on Management row 167 made two-way.
+- The other party's diligence on Durion in a merger, acquisition, exit or product sale: *settled* (third open register, mgmt3-055, 10 December 2026): both directions sit in this one capability. The counterparty's request comes through Strategy and the cleared answer goes back to Strategy, under the same disclosure gate and approval as an investor's; the counterparty is never dealt with directly. Sanctions and export screening of a counterparty stays in Compliance (a note, not a condition).
 
 Not settled; each is an open question:
 
-- The request comes from the other party to a merger, acquisition or exit, not from a prospective investor (Open questions 1).
 - The request asks for personal data, for example about employees (Open questions 4).
 - The information asked for is not held, or the subdomain that holds it has not supplied it.
 - What the disclosure policy allows a prospective investor to see, and on what undertaking of confidence (Open questions 2 and 3).
@@ -89,7 +90,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Does this capability cover the other party's diligence in a company-level merger, acquisition or exit?** The graph description says "prospective investors"; the journey uses it at stage 3 for a transaction, where the party asking may be an acquirer or a merger partner. If it does not, stage 3 has no capability for diligence on Durion either. The contract stops on `mgmt.undecided.due-diligence-for-transaction-counterparty`.
+1. **The other party's diligence in a company-level transaction: settled** (third open register, mgmt3-055, 10 December 2026): both directions, one capability, the counterparty behind Strategy's anti-corruption layer. `mgmt.undecided.due-diligence-for-transaction-counterparty` is no longer raised. Still open: the graph description still says "prospective investors" only (a label change for the steward), and row 167 must be widened to carry a counterparty's request on Durion and the cleared answer back.
 2. What the disclosure policy allows a prospective investor or a counterparty to see. The policy is not in the catalog; no row carries it from Governance to New investor relations (the row is to Existing investor relations).
 3. Whether an undertaking of confidence must be in place before anything is released, and who signs it. The graph says disclosure is "confidential and binding"; no source says how.
 4. Whether personal data may be released in an answer, and under which safeguard. For Human Resources (employee data) and Business Support's Data Management & Security to say.

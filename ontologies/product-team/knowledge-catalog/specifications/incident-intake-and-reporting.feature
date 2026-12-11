@@ -53,3 +53,12 @@ Feature: Incident intake and reporting
     When the message reaches Customer support from Emergency communications coordination
     Then the team delivers the approved message, unchanged, to its own customers through this capability
     And it delivers no other message to them as the emergency message
+
+  # Open register 3, pt3-037 (ROUND-2-OUTCOME 2.1, ROUND-3-OUTCOME): the closure event
+  # mgmt:event/emergency-declaration-and-coordination/emergency-closed-for-product-team is consumed here.
+  Scenario: Once the emergency is closed the team stops delivering emergency messages
+    Given the Management Team had declared an emergency
+    And the closure of the emergency has reached the team from Enterprise risk
+    When a message is to be delivered to the team's customers as the emergency message
+    Then it is not delivered as the emergency message
+    And the team's messages to its customers go back to the ordinary customer incident notices

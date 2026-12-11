@@ -52,7 +52,7 @@ A **service** the Product Team uses, carried by agreed messages both ways. It is
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Security operations & incident response (Security incident responder) | Coordinate the handling; decide containment and recovery steps; hand breach notification triggers to Privacy & data protection; refer an incident that crosses teams or cannot wait for consensus to the Management Team through Security incident escalation | Run the product or change it without the team; decide notification duties; declare or lead an emergency; choose the team's course with a vendor |
-| SRE (Site reliability engineer) | Report a suspected security incident; handle its product's incidents; carry out containment and recovery in its product jointly | Open: whether it may contain a security incident on its own before Security operations takes part (open question 2) |
+| SRE (Site reliability engineer); the team's Incident coordinator | Report a suspected security incident; handle its product's incidents; contain a suspected security incident at once, including taking the product offline, to stop harm that is happening now, telling Security operations in the same step and keeping the evidence (A5, below); carry out containment and recovery in its product jointly once Security operations takes part | Wipe logs or other evidence; wait for Security operations before stopping harm that is happening now; once Security operations takes part, make containment or recovery decisions alone, including bringing the product back online |
 
 ## Shared meaning
 
@@ -81,7 +81,7 @@ A **service** the Product Team uses, carried by agreed messages both ways. It is
 ## Open questions
 
 1. How a suspected security incident is reported, and how an event is classified as one and rated (gap in `bss:journey/security-incident-response`, stage 2). Needs agreement from `pt-product-development`.
-2. Whether the team may contain on its own before Security operations takes part, and what it may do out of hours. Needs agreement from `pt-product-development`.
+2. Settled (third open register, conflict A5, R3-2 option (a), confirmed by The Board on 10 December 2026; agreed by `pt-product-development` and this domain): "The team's Incident coordinator may contain a suspected security incident at once, including taking the product offline, to stop harm, and tells Security operations in the same step; it keeps the evidence (logs are not wiped). The team does not wait for Security operations before acting to stop harm that is happening now. Once Security operations takes part, containment and recovery decisions, including bringing the product back online, are the Security incident responder's and are carried out jointly with the team in its product. A team that disagrees uses Security incident escalation, and the decision stands in the meantime." Still open: what the team may do out of hours beyond this.
 3. What the shared incident record holds about people, who on each side may read it, and how long it is kept.
 4. The row names the SRE subdomain only. In `bss:journey/vendor-failure-advice` the report comes from the team's purchasing side through Service request intake; whether that report is carried by this row is not recorded.
 5. The Technical Team and the Management Team's corporate systems have no matching row with Security operations & incident response.

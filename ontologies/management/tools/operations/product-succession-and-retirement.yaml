@@ -110,7 +110,7 @@ operations:
         from: "pt:subdomain/product-succession-continuity"
         personal_data: false
         required: conditional
-        note: "At the close of the product in the portfolio, on the row Product succession & continuity <-> Product portfolio management (Q-139; to be drawn)."
+        note: "At the close of the product in the portfolio, on the row Product succession & continuity <-> Product portfolio management (Q-139; to be drawn). For a retirement, the team's report alone: pt:event/product-retirement-execution/retirement-steps-done, sent by record-retirement-step when the last step is recorded (open register 3, pt3-038), on the Retirement coordinator's report."
     outputs:
       - fact: "The succession decision"
         to: "mgmt:subdomain/product-portfolio-management"
@@ -118,7 +118,7 @@ operations:
       - fact: "Product portfolio management's confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as complete)"
         to: "pt:subdomain/product-succession-continuity"
         personal_data: false
-        note: "At the close of a retired product, after the team reports completion; taken by pt:operation/product-retirement-execution/record-retirement-complete (Legal 12; Q-139). Which role confirms is a role question."
+        note: "At the close of a retired product, after the team reports completion; taken by pt:operation/product-retirement-execution/record-retirement-complete (Legal 12; Q-139). The Portfolio steward confirms, on the Retirement coordinator's report (The Board, R-43, 10 December 2026). No event id is named for the confirmation yet."
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 5, 10]
     errors:
@@ -198,7 +198,16 @@ operations:
     open: true
     open_note: "No context-map row carries the signal from Product portfolio management to Employment & separation (contract open question 2)."
 
+events:
+  - id: "pt:event/product-retirement-execution/retirement-steps-done"
+    direction: consumes
+    fact: "The report that the team's steps of a retirement are done, sent once when the last step of the plan is recorded"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/product-succession-continuity-to-product-portfolio-management-retirement-completion"
+    counterpart: "pt:subdomain/product-succession-continuity"
+    operation: "mgmt:operation/product-succession-and-retirement/record-succession-decision"
+
 open_questions:
-  - "No event is defined: no cross-domain contract carries the succession decision to the Product Team, the signal to Employment & separation or the decision to the money side."
+  - "One event is consumed: retirement-steps-done (open register 3, pt3-038). No event is defined going out: no cross-domain contract carries the succession decision to the Product Team, the signal to Employment & separation, the decision to the money side, or the confirmation that a retirement is complete."
   - "The capability is AI-assisted, so no approval block is set; the human decision is the Management Team's, taken outside this tool design by a route that is not recorded."
   - "Whether the signal may say which roles are affected is open; it never names a person."

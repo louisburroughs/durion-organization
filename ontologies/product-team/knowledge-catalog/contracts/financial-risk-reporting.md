@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, R-34)
 ---
 
 # Financial risk reporting: capability contract
@@ -112,12 +113,12 @@ Not reported: edges to `mgmt:capability/revenue-concentration-monitoring` and `t
 For the steward:
 
 1. Settled (pt-028, 9 December 2026): a report stands on the approval of the Team finance steward alone, with no separate consensus on the input; the team's consensus approves the whole risk report in Team risk reporting. Precondition 2 and guarantee 2 stand as written.
-2. Settled (L3): financial risk reaches Enterprise risk only inside the team's one risk report (`pt:capability/team-risk-reporting`); the report is an input there, so no row from Team budget & P&L to Enterprise risk is needed. Which Product Team role sends the team's report stays parked as a role question (Management domain map).
+2. Settled (L3): financial risk reaches Enterprise risk only inside the team's one risk report (`pt:capability/team-risk-reporting`); the report is an input there, so no row from Team budget & P&L to Enterprise risk is needed. Settled (third open register, R-34, The Board, 10 December 2026): the Work coordinator sends the team's report.
 3. **Where the portfolio review collects the report from**: the team at stage 1, or the enterprise risk register at stage 2. The answer would change the journey's stages. Needs agreement from `mgmt-strategy-governance`.
 
 Parked:
 
-4. **What counts as a financial risk, and when a reporting point comes round.**
+4. **What counts as a financial risk, and when a reporting point comes round.** Settled in part (third open register, P-32, The Board, 10 December 2026; draft): the team's risk report goes quarterly, within 15 working days of quarter end, and is never a gate on work; this input is needed in time for it. What counts as a financial risk is still open (`pt.undecided.financial-risk-criteria-undefined` stays).
 5. **Whether the report carries the team's response** as well as the risk.
 6. **The P&L as an input**: settled in part (Financial Advisory 3): "team P&L explained" lands in Team budget & P&L, and Profit participation allocation and Pricing & subscriptions read it there. The Product Team context-map row still ends in Profit participation allocation and is to be moved by the context-map cartographer.
 7. **Personal data** where a risk is read from people costs; Data Management & Security has not reviewed the flags.

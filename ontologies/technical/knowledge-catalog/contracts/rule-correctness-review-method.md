@@ -51,7 +51,7 @@ Promises Product Teams a method, set by a person, for checking that an approved 
 1. For a version to be offered: the Ontology quality toolsmith has set it (scenarios "A set method is available to Product Teams" and "A draft is not offered as the method"; graph mode reason).
 2. For a version to be drafted: a method gap or case for revision is named (`tech:journey/wrong-rule-lesson-feedback`, stage 3).
 3. For a revision to draw on a team's case: the team has chosen to share it (scenario "A team's case reaches the method only by the team's choice"; `tech:journey/wrong-rule-lesson-feedback`, stage 2, gap). How it is shared is Open (open question 5).
-4. For the method to say how a rule is selected for review, or where an outcome is recorded: that is decided. Open (open questions 1 and 2).
+4. For the method to say how a rule is selected for review: that is set (guarantee 7; P-61). Where an outcome is recorded is the Product Team's: a review entry in the rule's Domain Decision Record (`pt:catalog/contract/rule-correctness-review`, guarantee 10); the method records none.
 
 ## Guarantees
 
@@ -61,10 +61,10 @@ Promises Product Teams a method, set by a person, for checking that an approved 
 4. The method judges, confirms, corrects, writes or changes nothing in a team's ontology; the team does that in its own catalog stewardship (scenario "The method leaves the judgement with the team"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2).
 5. Following the method is required of no team; it binds a team only once Standards has approved it (scenario "A set method is available to Product Teams", last Then; Technical domain map, purpose and Decisions from review "Who approves technical standards?"; policy, point 3).
 6. Nothing of a team's case reaches the Technical Team, and no revision is drafted from it, unless the team has chosen to share it (scenario "A team's case reaches the method only by the team's choice").
-7. The method carries the criteria by which a team picks rules for review; a team may review without the method, and records that it did (scenario "A team may review a rule without the method"; decided 7 December 2026, Product Ontology 12). What the criteria say is not yet written (open question 1).
+7. The method carries the criteria by which a team picks rules for review; a team may review without the method, and records that it did (scenario "A team may review a rule without the method"; decided 7 December 2026, Product Ontology 12). The criteria (P-61, third open register, 10 December 2026; draft): a rule is reviewed when a signal points at it, when it carries high risk (money, legal duties, personal data, customer outcome), or when it is 12 months old. The 12 months is not based on any law or source.
 8. When a Product Team corrects a catalog error, the method is the one used at confirmation, and the ontology rule correction method follows for the correction and tracing (scenario "The method is used at confirmation when a team corrects a catalog error"; decided 7 December 2026, Shared Operations other 20).
 
-Not promised, because nothing recorded supports it: any time to set a version; that a team is told of a new version; what the selection criteria say; where an outcome is recorded.
+Not promised, because nothing recorded supports it: any time to set a version; that a team is told of a new version.
 
 ## Error behaviour
 
@@ -78,8 +78,6 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | The method is asked to judge, confirm or correct a rule, record an outcome or change anything in a team's ontology, or to require a team to follow it | `tech.declined.outside-rule-correctness-review-method` | Nothing in the team's ontology is judged, changed or required (guarantees 4 and 5) | The team acts in its own catalog stewardship; a rule found wrong goes to the correction method |
 | A version is to let a rule pass on consistency alone | `pt.not-permitted.consistency-is-not-correctness` (existing) | No such step is set (guarantee 2) | Has the evidence and cases weighed |
 | A revision is to draw on a team's case the team has not shared, or no route for a shared case is defined | `tech.undecided.correctness-case-sharing-not-defined` | Nothing of the case is used (guarantee 6) | Stops and raises the open question; the team keeps its case |
-| The method is to say what selects a rule for review | `pt.undecided.rule-review-selection-not-defined` (existing) | No criterion is set on an assumption | Stops and raises the open question (open question 1) |
-| The method is to say where a review outcome is recorded | `pt.undecided.rule-review-outcome-record-not-defined` (existing) | No place is named on an assumption | Stops and raises the open question (open question 2) |
 | A team is to be told that the method changed | `tech.undecided.rule-correctness-method-change-notice-not-defined` | Nobody is told on an assumed route | Reads the method again; raises the open question (open question 4) |
 
 ## Rules enforced
@@ -107,8 +105,8 @@ Edges to other capabilities of `pt:journey/rule-correctness-review` only. Report
 
 ## Open questions
 
-1. What the selection criteria say (gap, `pt:journey/rule-correctness-review`, stage 1). That the method carries them is decided (guarantee 7); `pt.undecided.rule-review-selection-not-defined` can retire once they are written.
-2. Where a review outcome, especially a confirmation, is recorded (`pt:catalog/contract/rule-correctness-review`, open question 3).
+1. *Closed (P-61, third open register, 10 December 2026):* the selection criteria are written in guarantee 7 (a signal, high risk, or 12 months). `pt.undecided.rule-review-selection-not-defined` is no longer raised here.
+2. *Closed (third open register, 10 December 2026; Product Team contract `rule-correctness-review`, guarantee 10):* the outcome is a review entry in the rule's Domain Decision Record, in the Model decision record. The method records none. `pt.undecided.rule-review-outcome-record-not-defined` is no longer raised here.
 3. Settled 7 December 2026 (Shared Operations other 20): both, this method at confirmation and then the correction method (guarantee 8). The graph's stage 2 of `pt:journey/catalog-error-correction` is still to follow; needs agreement from `pt-product-ontology`.
 4. How a team learns of a new version: no capability covers notice.
 5. How a case a team chooses to share reaches the Technical Team, and whether any of the team's evidence may come with it (precondition 3).

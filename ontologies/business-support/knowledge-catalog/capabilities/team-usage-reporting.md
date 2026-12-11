@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045, bss3-048; P-15; R-09)
 ---
 
 # Team usage reporting
@@ -22,7 +23,7 @@ Reporting each team's service usage back to it transparently. The report is info
 
 Subdomain **Service usage & demand reporting**, in the Business Support Team's **Service Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams)".
 
-The graph relates the capability to Team budget & P&L in the Product Team ("destination of the usage reports"). Both context maps carry the row: "Service usage & demand reporting | usage reports | Out to the team" (Business Support) and "Team budget & P&L | usage reports | Into the Product Team" (Product Team). Every team receives a usage report readable by every team (Team Management other 17); the rows to the other teams are not in the maps.
+The graph relates the capability to Team budget & P&L in the Product Team ("destination of the usage reports"). Both context maps carry the row: "Service usage & demand reporting | usage reports | Out to the team" (Business Support) and "Team budget & P&L | usage reports | Into the Product Team" (Product Team). Every team receives a usage report readable by every team (Team Management other 17); the rows to Team budget & profit-share allocation in the Technical, Management and Business Support Teams are drawn (C-11), each with its own cross-domain contract (bss3-045, third open register, 10 December 2026).
 
 ## Roles
 
@@ -30,7 +31,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Service demand analyst (`bss:role/service-demand-analyst`).
 - **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Supply of the recorded requests behind each report".
-- **On the receiving side** (journey *Reporting service usage to teams*, stage 4): Team finance steward (`pt:role/team-finance-steward`, Product Team).
+- **On the receiving side** (journey *Reporting service usage to teams*, stage 4): Team finance steward (`pt:role/team-finance-steward`, Product Team). Each team's budget steward reads its own team's report (R-09, bss3-077, The Board, 10 December 2026): also `bss:role/bss-budget-steward`, `tech:role/team-budget-steward` and `mgmt:role/management-budget-steward`.
 - **In the journey *Reviewing team capacity against demand*, stage 1:** the stage names the Business Support work coordinator and the Service demand analyst for its three capabilities together. Which of them reads the usage reports is not stated (open question 1).
 
 ## How it is done
@@ -56,12 +57,14 @@ Settled by a recorded source:
 - **Coaching and TMLU content.** Coaching content stays behind a confidentiality wall and teams keep their own TMLU records (context map, design principle 3). A usage report carries none of it.
 - **Which teams receive a report, and who may read it.** Every team receives a usage report, and every team may read every team's report (steward survey, Team Management other 17).
 - **Named people.** A report counts usage per team and per service only, with no named individuals and so no personal data (same decision); the requester's name and the request as the team worded it are never copied into it (confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
+- **A small team's use of a confidential service.** No group under 5 is reported. For a team with fewer than 5 members, its use of a confidential service (coaching, conflict coaching) is counted only in one Business Support-wide total, never in its own report (P-15, The Board, 10 December 2026, with the people-risk threshold mgmt3-084).
+- **How the reports reach the Technical Team, the Management Team and the Business Support Team itself.** On their context-map rows (C-11), each with a cross-domain contract copied from the Product Team's, carrying the one event `bss:event/team-usage-reporting/usage-report` (bss3-045).
 
 Not settled; each is an open question:
 
 - A team used nothing in the reporting period: whether a report is still issued is not recorded.
-- How the use of a confidential service (coaching, conflict coaching) appears in a report beyond "no content" and no names, including counts that could point to one person in a small team (follows Business Support's data classification, Data Management & Security 18; policy content, Q-110): the journey *Reporting service usage to teams* has a gap at stage 2, "No capability covers making sure usage reports show no coaching or TMLU content".
-- How the reports reach the Technical Team, the Management Team and the Business Support Team itself as an agreed message: the context-map rows to Team budget & profit-share allocation in each are drawn and their receiving subdomain confirmed (C-11 item 5, Q-081), but no cross-domain contract exists for them.
+- The journey *Reporting service usage to teams* still has a gap at stage 2, "No capability covers making sure usage reports show no coaching or TMLU content".
+- Which subdomain supplies a team's size, and where the Business Support-wide total is published (contract open questions 7 and 8).
 
 ## Rules it depends on
 
@@ -85,15 +88,15 @@ Not settled; each is an open question:
 
 ## Personal data
 
-A usage report counts usage per team and per service only, with no named individuals and so no personal data (Team Management other 17); the requester's name and the request as the team worded it are never copied into it (confirmed with Data Management & Security, Q-110, 10 December 2026). How small-team counts are shown is policy content still open. Nothing about a person is stored in this repository.
+A usage report counts usage per team and per service only, with no named individuals and so no personal data (Team Management other 17); the requester's name and the request as the team worded it are never copied into it (confirmed with Data Management & Security, Q-110, 10 December 2026). For a team with fewer than 5 members, confidential-service use goes only into a Business Support-wide total (P-15). Nothing about a person is stored in this repository.
 
 ## Open questions
 
 1. *(Closed, Team Management other 17.)* Every team may read every team's usage report.
-2. **No cross-domain contract carries usage reports to Team budget & profit-share allocation** in the Business Support, Technical and Management Teams, though every team receives one (Team Management other 17) and the context-map rows are drawn and their receiving subdomain confirmed (C-11 item 5, Q-081, 10 December 2026). No row reaches Project management for the capacity review.
+2. *(Closed, bss3-045, third open register, 10 December 2026.)* Three cross-domain contracts carry usage reports to Team budget & profit-share allocation in the Business Support, Technical and Management Teams. Still open: no row reaches Project management for the capacity review.
 3. **Reporting period:** not defined.
 4. **The rule a report is generated by** (what a report contains and how usage is grouped) is not recorded. The journey *Reporting service usage to teams* uses Reporting standards definition (Marketing & Analytics Enablement) at stage 3; whether usage reports follow those reporting standards is not stated, and no context-map row links the two subdomains.
 5. **The plain-language summary** the graph allows AI to add "needs no approval per report". Whether it is reviewed at all, and against what, is not recorded.
 6. **Confidential services** and **a team with no usage**: see Exceptions.
 7. **What the capacity review needs of the usage reports that the demand view does not already give** is not stated; both rest on the same recorded service usage.
-8. **Role question, parked:** who holds the Service demand analyst role is a role question for the Management domain map's open questions.
+8. **Role question, parked:** who holds the Service demand analyst role is a role question for the Management domain map's open questions. (Which roles read the reports is settled: R-09.)

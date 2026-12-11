@@ -33,7 +33,7 @@ This entry is written for *Launching a product or major release to market* (`pt:
 
 Customer onboarding & education subdomain, Customer Experience domain, Product Team: "the user guides, help content and training they learn the product from, written from the product ontology" (domain map; Decisions from review, "Who onboards customers and writes user guides and help content?"). (A subdomain says where the responsibility lives; it does not act.) It shares one model of customer, account, request and feedback with the rest of Customer Experience, Customer support among them (context map, section 2, "Customer Experience | Shared kernel").
 
-It writes from the approved catalog over the row "Catalog stewardship & change control | Customer onboarding & education | approved knowledge" (context map, section 1; [cross-domain contract](../contracts/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md), published language). No context-map row carries anything between this subdomain and Marketing (launch coordination), DevOps (release notice) or Customers (the published content) (open questions 2 to 4).
+It writes from the approved catalog over the row "Catalog stewardship & change control | Customer onboarding & education | approved knowledge" (context map, section 1; [cross-domain contract](../contracts/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md), published language). The row "Marketing → Customer onboarding & education" (Go-to-Market 10) carries a launch readiness request and the confirmation back. No context-map row carries anything between this subdomain and DevOps (release notice) or Customers (the published content) (open questions 3 and 4).
 
 ## Roles
 
@@ -74,7 +74,7 @@ Settled by the graph, the maps or a catalog contract:
 
 Not settled; each is an open question:
 
-- What "ready" means for a launch, and the context-map row that carries the readiness result to Product launch coordination (open question 2).
+- What "ready" means for help content beyond "help content published" (support's minimum list, open register 3, P-51). The row that carries the readiness result is settled: "Marketing → Customer onboarding & education" (Go-to-Market 10; open register 3, pt3-046 code 71).
 - Whether publication through the help centre and in-product help is a decision to publish catalog content outside the team (open question 5).
 - Whether help content passes Governance's disclosure gate (open question 6).
 
@@ -103,7 +103,7 @@ Jurisdiction: help content reaches customers, and whether it must meet a digital
 ## Open questions
 
 1. **Accessibility of help content.** Settled where and with what (steward survey, Customer Experience 11 and Go-to-Market 11): checked here when content is approved, using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance. Still open: which accessibility standard binds help content in law (US federal and state first, then Canada), not in the RAG.
-2. **Launch readiness.** Partly settled (Customer Experience 10): the launch reaches education readiness only through release education readiness, whose result the launch stage calls. Still open: what counts as the content being ready, and the context-map row between Marketing and Customer onboarding & education. Needs agreement from `pt-go-to-market`.
+2. **Launch readiness.** Partly settled (Customer Experience 10): the launch reaches education readiness only through release education readiness, whose result the launch stage calls. The row is settled: "Marketing → Customer onboarding & education" (Go-to-Market 10; open register 3, pt3-046 code 71). Support's minimum list includes "help content published" (P-51, draft). Still open: what counts as the content being ready beyond that.
 3. **Notice of what a release changes.** Release planning and rollback tells Customer support (its guarantee 5) with no context-map row from DevOps; whether the notice also reaches this subdomain, and how, is not recorded.
 4. **How content reaches customers.** Settled (steward survey, Shared Operations other 19, answered by Customer Experience): from one source to the support desk's help centre and as in-product help; a team may add channels. Still open: the context map has no row from Customer onboarding & education to Customers.
 5. **Publication outside the team.** Where describing the product in help content ends and publishing catalog content outside the team begins (guidelines rule 15; `pt.undecided.publication-outside-the-team`).

@@ -117,10 +117,10 @@ Not reported: an edge from the stage 1 capabilities of the transfer journey (Mem
 
 ## Open questions
 
-1. Closed (open register bss-003, decided 9 December 2026, following Conflicts 1 and 2): Human Resources publishes to Joiner and leaver setup, which sends the one leaver, move and hire-not-going-ahead signal to Identity & access management; the context-map row that carries it exists. Access is revoked when the departure takes effect (Conflict 2). No period is recorded for "promptly" (open question 4).
+1. Closed (open register bss-003, decided 9 December 2026, following Conflicts 1 and 2): Human Resources publishes to Joiner and leaver setup, which sends the one leaver, move and hire-not-going-ahead signal to Identity & access management; the context-map row that carries it exists. Access is revoked when the departure takes effect (Conflict 2). "Promptly" is now set (The Board, 10 December 2026, P-10): no later than the moment a departure takes effect; within one working day on a role change; within one hour of the signal when a risk is found or the departure is involuntary.
 2. Which of the journey's facts Joiner and leaver setup acts on for a move (entry, open question 2).
 3. The order with Access provisioning is decided (Product Team steward survey, Product Evolution 15): both teams' access is held for an overlap, then the former team's is revoked (guarantee 11). So `bss.undecided.access-change-order-on-move` is no longer raised (confirmed 10 December 2026 under The Board's point 16; listed doubtful by the steward because the decision sits in the Product Team's table). The `parallel_with` edge in the graph still states that no order is recorded; the length of the overlap is not recorded.
-4. Precondition 2 is not yet true: no access policy is written, and "promptly" has no period (entry, open question 3).
+4. Precondition 2 is not yet true: no access policy is written (entry, open question 3). The periods for "promptly" are set by P-10 (open question 1) as policy content, draft; no scenario tests them yet.
 5. Who is told that access was removed, and whether the journey's end waits for it (entry, open question 8).
 6. Member exchange, and a move that is reversed (entry, open questions 6 and 11). A hire that does not go ahead is decided (guarantee 7).
 7. Guarantee 5 rests on the decision of 4 December 2026 as the Management catalog reads it (accounts and their administration in Workplace technology & support); what Joiner and leaver setup does on a move is not written (entry, open question 4).

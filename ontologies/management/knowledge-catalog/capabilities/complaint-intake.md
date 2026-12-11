@@ -50,7 +50,7 @@ Candidates from the graph; none is agreed.
 - **Contributing:** Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`), "Protection and support of the complainant from intake onward".
 - **In the journeys:** the Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`) at stage 1 of *Handling a wage complaint* (with Employee HR enquiries), and at stage 3 of *Answering an employee's HR question*, where an enquiry that is a complaint is passed on.
 
-How a complaint passes from intake to investigation is a parked role question (gap in `mgmt:journey/conduct-complaint`, stage 2; Management domain map, open question 7). Both capabilities are owned by the same candidate role.
+The Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint (third open register, R-25, mgmt3-102, The Board, 10 December 2026). Both capabilities are owned by that role; the gap in `mgmt:journey/conduct-complaint`, stage 2, can be closed in the graph (steward).
 
 ## How it is done
 
@@ -85,12 +85,13 @@ Settled by a source:
 - **A report about a C-level executive** goes to the board (steward survey Human Resources 5).
 - **Protection starts at intake**: the person who raised the complaint is handed to Organizational well-being for protection once, when the complaint is received (steward survey Human Resources 5).
 - **Someone other than the investigator decides the outcome** (steward survey Human Resources 5); intake decides nothing.
+- **A person at intake who is named in the complaint** never takes it: the Employee relations investigator takes it, never a holder named in it (third open register, R-25).
 
 Not settled; each is an open question:
 
 - What a complaint holds and in what form it is received (open question 1).
 - Who says that a matter is a peer disagreement rather than a complaint (open question 5).
-- A person at intake who is named in the complaint (open question 4).
+- Who takes the complaint when every holder of the Employee relations investigator role is named in it (open question 4).
 - A complaint withdrawn by the person who raised it (open question 6).
 
 ## Rules it depends on
@@ -122,9 +123,9 @@ A complaint is personal data about at least two people: the person who raised it
 ## Open questions
 
 1. **What a complaint holds and in what form** it is received is not recorded.
-2. **How a complaint passes from intake to investigation** (role question, parked: Management domain map, open question 7; gap in `mgmt:journey/conduct-complaint`, stage 2).
+2. **Closed** (third open register, R-25, The Board, 10 December 2026): the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint.
 3. **Closed** (steward survey Human Resources 5): former employees, applicants and contractors may complain. The graph's description ("from employees in any team") states the old scope.
-4. **A person at intake who is named in the complaint.** The recorded decision says nobody investigates a complaint about themselves; it says nothing about receiving one.
+4. **A person at intake who is named in the complaint.** Partly closed (R-25): a holder named in the complaint never takes it. Who takes it when every holder of the role is named in it is not recorded.
 5. **Complaint or disagreement.** Peer disagreements are offered conflict coaching (steward survey Human Resources 5). No rule says who decides that a matter is a disagreement, and no context-map row links Employment & separation with Conflict coaching & advice (listed in the knock-on notes).
 6. **A withdrawn complaint**: what happens is not recorded.
 7. **Retention**: how long a complaint record is kept, and under which records rule (Business Support's Records management & retention is not linked).

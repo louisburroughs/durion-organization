@@ -56,20 +56,25 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: always
-        note: "Who judges it is open (contract open question 2)."
+        note: "Judged by the trial owner, the Agent tooling engineer; unclear terms go to Contract counsel and the trial waits (R-52, The Board's choice, third open register)."
+      - fact: "Contract counsel's answer on unclear licence terms"
+        from: "bss:role/contract-counsel"
+        personal_data: false
+        required: conditional
+        note: "Only where the Agent tooling engineer finds the terms unclear (R-52). No context-map row from Automation & agent tooling to Business Support Legal is named for it (see the notes, Context-map links implied)."
     outputs:
       - fact: "The trial results"
         to: "tech:role/agent-tooling-engineer"
         personal_data: false
     preconditions: [1, 2, 4]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 9, 10]
     errors:
       - "tech.not-ready.no-candidate-framework-stated"
       - "tech.not-ready.trial-sandbox-not-available"
       - "tech.declined.trial-outside-tools-development-sandbox"
       - "tech.not-ready.trial-awaits-licence-clearance"
       - "tech.declined.customer-data-in-early-trial"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-sandbox"
     permission: "tech:permission/agent-framework-evaluation/record-framework-trial-results"
     callers:
       roles:
@@ -77,7 +82,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 5: who judges that a licence allows evaluation use, what Business Support's policy allows into a sandbox, and how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9)."
+    open_note: "Contract open question 5: how a candidate arrives. Settled: when a trial may start before the checks, and no customer data in it (AI & Agent Engineering 9); the trial owner judges the licence, unclear terms go to Contract counsel (R-52); only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts go into the sandbox (P-78)."
 
   - id: "tech:operation/agent-framework-evaluation/record-framework-evaluation"
     purpose: "Record the Agent tooling engineer's judgement of a candidate's fit for teams, favourable or not, with the reasons."

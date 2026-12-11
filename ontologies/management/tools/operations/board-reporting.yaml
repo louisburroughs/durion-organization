@@ -109,11 +109,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Over row 42, after Enterprise risk's record-binding-decision-review (open register 2, mgmt2-042; contract guarantee 10)."
-      - fact: "A team's unresolved matter, for the board's answer"
+      - fact: "A team's matter the Management Team could not agree, for The Board's answer"
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "A matter a team still could not agree after an escalation's outcome, with each member's position, sent to Governance by the team (Q-087): from pt:operation/deadlock-escalation/hand-over-unresolved-matter (confirmed C-06), tech:operation/escalation-to-management/record-board-referral, or Business Support's Consensus decisions & escalation. Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
+        note: "A team's escalated matter on which the Management Team could not reach consensus, referred and recorded on the Management side (The Board, E-0 and E-3, 10 December 2026). A team never sends one itself; the team-side referral operations (pt hand-over-unresolved-matter, tech record-board-referral, bss record-board-referral) are superseded. The Management Team's Consensus facilitator records the referral (The Board, K-07, 10 December 2026); which Management capability holds the operation is open (escalated-deadlock-resolution contract, open question 7). Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"
@@ -123,6 +123,7 @@ operations:
     errors:
       - "mgmt.undecided.board-pack-with-reporting-missing"
       - "mgmt.not-permitted.matter-not-reserved-to-board"
+      - "mgmt.not-permitted.board-referral-from-team"
     permission: "mgmt:permission/board-reporting/propose-board-pack"
     callers:
       roles:
@@ -244,10 +245,10 @@ operations:
       - fact: "The board's decisions, for the corporate record"
         to: "mgmt:subdomain/governance"
         personal_data: false
-      - fact: "The board's answer on a team's unresolved matter"
+      - fact: "The Board's answer on a team's matter the Management Team could not agree"
         to: "mgmt:subdomain/governance"
         personal_data: true
-        note: "For mgmt:operation/escalated-deadlock-resolution/hand-over-outcome, which returns it to the team; it binds the team (The Board, C-02; Q-086 option B; contract guarantee 13)."
+        note: "For mgmt:operation/escalated-deadlock-resolution/hand-over-outcome, which returns it to the team; it binds the team (C-02), except on a hiring decision, where it is direction (C-32, kept by E-2; contract guarantee 13)."
       - fact: "The board's appointment of a successor CEO or CTO"
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
@@ -331,16 +332,9 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees"
     counterpart: "mgmt:subdomain/talent-acquisition"
     operation: "mgmt:operation/board-reporting/record-board-decision"
-  - id: "pt:event/deadlock-escalation/unresolved-matter-handed-over"
-    direction: consumes
-    fact: "A matter the team still could not agree after an escalation's outcome, with each member's position, sent to Governance for the board"
-    personal_data: true
-    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
-    counterpart: "pt:subdomain/consensus-decisions-escalation"
-    operation: "mgmt:operation/board-reporting/propose-board-pack"
 
 open_questions:
-  - "Events: risk appetite reporting in (Enterprise risk's contract); a Product Team's unresolved matter in (Q-087); the board's appointee out to Talent acquisition (Q-018, governance-to-talent-acquisition-board-appointees). The board's answer on a team's unresolved matter passes inside Governance to escalated-deadlock-resolution with no event. The board is an external party."
+  - "Events: risk appetite reporting in (Enterprise risk's contract); the board's appointee out to Talent acquisition (Q-018, governance-to-talent-acquisition-board-appointees). The Product Team's event pt:event/deadlock-escalation/unresolved-matter-handed-over is no longer consumed: a team never sends a matter to the board (The Board, E-0, 10 December 2026). A referral of a team's matter the Management Team could not agree comes from inside the Management Team with no event, and The Board's answer passes inside Governance to escalated-deadlock-resolution with no event. The board is an external party."
   - "The capital allocation, borrowing and capital-raise terms are matters for the board after the Management Team's consensus (Finance & Investor Relations 2)."
   - "The mode's rule puts an approval block on issue-board-pack and record-board-decision; both are acts of the accountable role holder in person (secondary mode human-only), so the block restates who acts and is not a second approval."
   - "The board's reserved set (Strategy & Governance 1) is the list propose-board-pack checks a matter against; it is not closed, and a later recorded decision may add to it."

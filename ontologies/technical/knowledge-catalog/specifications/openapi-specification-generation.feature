@@ -12,8 +12,8 @@
 # Not covered, because undecided: what generation does when an operation's documentation is incomplete; generation
 # for other technologies; the OpenAPI specification version.
 # See Open questions in capabilities/openapi-specification-generation.md. The route to a Product Team is settled:
-# only the row "pipeline tooling, CI checks" to DevOps (open register 2, Q-126, extending tech2-032; contract
-# guarantee 6, with no scenario yet).
+# only the row "pipeline tooling, CI checks and release practice" to DevOps (open register 2, Q-126, extending
+# tech2-032; contract guarantee 6; scenario added by the third open register, tech3-012).
 Feature: OpenAPI specification generation
 
   Scenario: The generation tooling is released only after it is tested in a tools-development sandbox
@@ -48,3 +48,10 @@ Feature: OpenAPI specification generation
     When the request is considered
     Then the Technical Team runs nothing in the team's pipeline and approves or blocks nothing
     And the team remains accountable for its own API documentation
+
+  Scenario: A release reaches a Product Team only through its DevOps on the pipeline tooling row
+    Given the API contract steward has released the OpenAPI generation tooling
+    When the release is made available to Product Teams
+    Then it reaches each Product Team's DevOps only on the row "pipeline tooling, CI checks and release practice" from CI/CD practices & pipeline tooling
+    And no release goes from API documentation & contract tooling straight to a Product Team
+    And the OpenAPI document the team generates stays with the team

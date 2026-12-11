@@ -153,12 +153,12 @@ operations:
       required: true
       approver_role: "tech:role/work-coordinator"
       moment: before_effect
-      what_is_approved: "The member's own agreement to the match, which is the approval (Team Management 4); the approval is the agreement of the member whose commitment it is (and the covering member's), stated as 'the member concerned' with no role id (open register pt-039). The approver role shown is only the candidate recording role; which role records it stays parked (open register tech-098; Management open question 7)."
+      what_is_approved: "The member's own agreement to the match, which is the approval (Team Management 4); the approval is the agreement of the member whose commitment it is (and the covering member's), stated as 'the member concerned' with no role id (open register pt-039). The approver role shown is the recording role: the Work coordinator, the capability's accountable role, records the match with the member's agreement; the approval stays with the member (R-53, 10 December 2026; no new role)."
     open: false
     open_note: ""
 
 open_questions:
   - "No event is written: the commitments come from Responsibilities & TMLUs and the matches stay in Project management, both inside the Team Management domain; no context-map row or cross-domain contract is involved."
-  - "A member's confirmation must come from the member concerned, but the graph has no role id for a team member as such; callers and the approver are the candidate roles only."
+  - "A member's confirmation must come from the member concerned, but the graph has no role id for a team member as such. Settled by R-53 (10 December 2026): approval stays with the member, and the recording role is the capability's accountable role (the Work coordinator); no new role."
   - "Unmatched work returns to Team work planning, then to the team, then to Staffing needs planning (Team Management 5); no operation here hands it on, since Team work planning and Staffing needs planning are in the same domain."
   - "No operation ends or redoes a match when a TMLU is revised: not in the contract (open question 8). After a member leaves, matching runs again after replanning (guarantee 7)."

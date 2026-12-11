@@ -12,7 +12,11 @@
 #          carried through 10 December 2026, open-register-2/CONFIRMATIONS.md point 16): for every matter, direct
 #          discussion and consensus facilitation come before escalation, and any member may escalate once
 #          facilitation has failed; no scenario here depends on criteria for a "persistent deadlock".
-#          A team that still cannot agree after an escalation returns the matter sends it to The Board (tech-066).
+#          The Board, E-0 to E-3 (third open register, 10 December 2026; supersedes tech-066 here): after Business
+#          Support's facilitation (K-01) the Management Team decides a decision that belongs to the team; its decision
+#          binds the team only once the team and facilitation have both failed (K-03), and on a hiring decision it is
+#          input and the matter goes back (if there is still no consensus, no vacancy is opened, nobody is handed
+#          over and the team may withdraw the need, K-04); a team never sends a matter to The Board.
 # Decided 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md, pt2-024):
 #          a revised draft budget never opens the vacancy in the journey that gave "does not fit"; "fits" comes only in
 #          a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.
@@ -65,9 +69,9 @@ Feature: Consensus decision-making
     Given the matter is opening a vacancy or the selection of a candidate
     And the team has not reached consensus on it
     And the matter has gone through consensus facilitation and escalation
-    When the escalation gives its direction
+    When the escalation gives the Management Team's input
     Then the matter returns to the team
-    And the direction is not a decision of the team
+    And the input is not a decision of the team
     And no vacancy is opened and no candidate is selected on the outcome of the escalation alone
     And the matter is a decision of the team only when the team itself reaches consensus on it
 

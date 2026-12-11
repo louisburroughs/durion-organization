@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/capability/corporate-purchasing
   - mgmt:catalog/capability/capital-allocation
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39; E-1)
 ---
 
 # Corporate capital spending planning
@@ -69,11 +70,12 @@ Settled by a source:
 - **A larger item is not decided inside the team.** It goes to the board (domain map, Decisions from review, "Where does approval of the corporation's own capital spending sit?").
 - **A larger item the board has not approved is not approved.** The board's approval comes back as the board gave it, never as an approval it has not given ([Board reporting](board-reporting.md) contract, guarantees 3 and 4).
 - **Portfolio capital, retained funds, another team's funding.** Not planned here; taken to Capital planning (portfolio capital policy).
-- **No consensus on a routine item.** It is not a decision of the team; the route for the Management Team's own deadlocks applies ([Own-deadlock handling](own-deadlock-handling.md)).
+- **No consensus on a routine item.** It is not a decision of the team; the route for the Management Team's own deadlocks applies ([Own-deadlock handling](own-deadlock-handling.md)): Business Support's coaching, then the CEO or the CTO, whose answer is direction, then The Board if there is still no consensus (third open register, E-1).
+- **Routine or larger.** An item is routine only if it is in the board-approved annual budget, is not a single commitment above 5% of the annual operating budget, and does not commit the corporation for longer than 12 months; anything else goes to the board (third open register, P-39, mgmt3-079).
 
 Not settled; each is an open question:
 
-- Where the line between routine and larger items runs.
+- Whether the annual operating budget the 5% is taken of includes the corporation's own capital spending.
 - The item does not fit the team's budget, or the cash forecast.
 - The board does not approve a larger item: what the team may then do.
 - A member has a personal stake in the item.
@@ -109,7 +111,7 @@ None expected: the plan is about items and their cost.
 
 ## Open questions
 
-1. **Routine or larger.** No amount or measure separates routine items from larger ones (portfolio capital policy, open questions; gap at stage 3 of `mgmt:journey/mgmt-corporate-capital-spending`). Until it is set, no item can be told to be routine, and no item is treated as routine on an assumed limit.
+1. **Routine or larger.** *Settled (third open register, P-39, mgmt3-079):* see Exceptions. Still open: whether the 5% is taken of an operating budget that includes capital spending (open question 2), and whether the portfolio capital policy and the gap at stage 3 of `mgmt:journey/mgmt-corporate-capital-spending` are updated to carry the line (for `mgmt-finance-investor-relations` and the steward).
 2. **Capital or operating.** No source says what makes spending "capital"; the same stage of `mgmt:journey/corporate-purchase` uses Team spending decisions for the operating budget. Whether that follows an accounting rule is a question for Accounting & financial reporting; needs agreement from `mgmt-finance-investor-relations`.
 3. **"Confirmation of need and budget".** *Settled (steward survey decision, Shared Operations 9):* Corporate purchasing waits for a recorded capital decision, this capability's for a routine item and the board's, through Board reporting, for a larger one; the recorded decision goes to Procurement with what the plan provides for. Whether it and the Corporate buyer's approval are one or two is for `mgmt-shared-operations`.
 4. **The route to the board.** The context map links the board to this subdomain directly; `mgmt:journey/mgmt-corporate-capital-spending`, stage 4, takes larger items through Board reporting (Governance). No context-map row links this subdomain with Governance for it. How a larger item is put between board meetings is open in Board reporting.

@@ -15,10 +15,11 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team; others recorded in domain maps only
 #        (see "Rules it depends on" in the entry)
-# Not covered, because undecided: the context-map row a request from another team travels on; what a proposal
-# holds, including a successor; what follows a decline in Standards. See Open questions in
+# Not covered, because undecided: what a proposal holds, including a successor. See Open questions in
 # capabilities/standards-proposal-drafting.md.
-# Sources also: open register 2 confirmation apply, Q-123 (the one intake is held here; confirmed 10 December 2026).
+# Sources also: open register 2 confirmation apply, Q-123 (the one intake is held here; confirmed 10 December 2026);
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046: resubmission
+#          after a return; tech3-032: the rows a request travels on).
 Feature: Standards proposal drafting
 
   Scenario: An approved draft is submitted to Standards as a proposed standard
@@ -78,3 +79,18 @@ Feature: Standards proposal drafting
     Then it is the start of a draft
     And it approves nothing and binds no team
     And a packaged innovation offered as a request is not recorded as one
+
+  # Third open register, tech3-046 (10 December 2026).
+  Scenario: A returned proposal is put forward again only as a new version that answers each reason
+    Given Standards has returned a proposed standard to the Technical Team with its reasons recorded
+    When a new version of the proposal answers each of Standards' recorded reasons
+    And the Standards proposer approves it
+    Then the new version is submitted to Standards through the same route
+    And no limit on the number of resubmissions applies
+
+  # Third open register, tech3-046 (10 December 2026).
+  Scenario: A new version that does not answer each reason is not submitted
+    Given Standards has returned a proposed standard to the Technical Team with its reasons recorded
+    When a new version is put forward that leaves one of Standards' recorded reasons unanswered
+    Then nothing is submitted to Standards
+    And the returned proposal stays as returned

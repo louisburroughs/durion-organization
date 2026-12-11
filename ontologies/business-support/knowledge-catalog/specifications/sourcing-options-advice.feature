@@ -8,7 +8,8 @@
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2; rows "partner requirements",
 #          "team budgets" and "sourcing and vendor advice"),
 #          bss:catalog/contract/recruiting-partner-search (guarantee 2),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 10; People Enablement 11)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 10; People Enablement 11),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-07: no separate limit for a model provider account)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # No scenario covers the full list of sourcing routes, how the vendors held in the Management Team's Procurement become
@@ -56,6 +57,7 @@ Feature: Sourcing options advice
     Given the need is an AI model provider account for the team's own product
     When sourcing options are set out for the team
     Then the options state that the team buys the account and holds it within its limits
+    And the limit stated is the team's outside-buying limit, with no separate limit for model provider accounts
 
   Scenario: Advice after a vendor incident draws on a summary, not the incident record
     Given the team's vendor has had a security or data incident

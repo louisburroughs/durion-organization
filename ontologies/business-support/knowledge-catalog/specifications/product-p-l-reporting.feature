@@ -6,7 +6,8 @@
 #          ontologies/business-support/domain-models/context-map.md (rows "team books & actuals" and "product results"),
 #          ontologies/management/domain-models/context-map.md (row "Team books and actuals, so Business Support can explain each team's numbers"),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10)
 # rules: bss:catalog/policy/financial-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
 # the content of the cost allocation method and of the report definitions are open questions in the capability entry.
@@ -61,3 +62,17 @@ Feature: Product P&L reporting
     When the view is used to ground advice to the team
     Then the decision on the team's budget, prices and spending stays with the team
     And the view is never an approval or a refusal of anything the team plans
+
+  # Third open register, R-10 (10 December 2026).
+  Scenario Outline: Only the named readers outside Financial Advisory read the view
+    Given the product-level P&L view has been built for the team
+    When <reader> asks to read the view
+    Then the view is <outcome>
+
+    Examples:
+      | reader                                                              | outcome     |
+      | the team that owns the product                                      | handed over |
+      | the Financial controller                                            | handed over |
+      | the Portfolio steward, for a portfolio decision on that product     | handed over |
+      | the Portfolio steward, for anything other than such a decision      | not handed over |
+      | another team                                                        | not handed over |

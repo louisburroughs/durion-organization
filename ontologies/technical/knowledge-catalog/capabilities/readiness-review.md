@@ -55,7 +55,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Ends when
 
-The Capability assessor, with the Mentor's input, has judged the member ready, or not ready, to advance or to transfer against the published criteria. A member found ready to transfer can be made available for selection ([Transfer candidate availability](transfer-candidate-availability.md), precondition 1), and the transfer journeys start at that finding. A finding of ready stands for a set period and then lapses (Talent Development 3); the length of the period is not recorded.
+The Capability assessor, with the Mentor's input, has judged the member ready, or not ready, to advance or to transfer against the published criteria. A member found ready to transfer can be made available for selection ([Transfer candidate availability](transfer-candidate-availability.md), precondition 1), and the transfer journeys start at that finding. A finding of ready stands for a set period and then lapses (Talent Development 3); the period is 12 months (P-80, third open register, 10 December 2026, draft).
 
 What follows a finding of not ready is outside this capability; `tech:journey/candidate-request-from-receiving-team`, stage 5, has "Plans for members who were close but not ready".
 
@@ -66,13 +66,13 @@ Settled by a recorded decision or a catalog rule:
 - **Being found ready decides nothing.** "Being ready, and being made available for selection, is not a transfer and does not decide one" ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md), point 2). The member remains a member of the Technical Team.
 - **No finding without the Capability assessor's judgement.** Evidence assembled by an AI agent or a member is not a finding (graph mode reason; candidate).
 - **Readiness is judged against the published criteria and nothing else** (graph description). Where no criteria are published, no finding is given.
-- **A finding lapses.** A finding stands for a set period; once it has lapsed the member is no longer a ready member on it, and a new review is needed (Technical steward survey, Talent Development 3).
+- **A finding lapses.** A finding stands for a set period; once it has lapsed the member is no longer a ready member on it, and a new review is needed (Technical steward survey, Talent Development 3). The period is 12 months; the same period makes a listed ready member "unselected for long" (P-80, third open register, draft).
 - **A finding stays in the Technical Team.** It is kept in the Technical Team's own record and is not reported to the Management Team; only an advancement or transfer outcome is reported, by name (Talent Development 5). Its restricted store sits in Advancement & transfer pathways, with a named holder under the retention schedule (bss-061, Option C).
 
 Not settled; each is an open question:
 
 - The member disagrees with the finding (Open questions 5).
-- How long a finding stands before it lapses (Open questions 6).
+- Who may ask for a review, and when (Open questions 4).
 - The member leaves, or is selected, before the review ends.
 
 ## Rules it depends on
@@ -81,7 +81,7 @@ Not settled; each is an open question:
 - The published criteria come from Advancement criteria definition (`tech:capability/advancement-criteria-definition`: "Defines and publishes clear criteria and paths by which a member advances"), which has no catalog entry. "Clear criteria and paths to advance" is the subdomain's responsibility in the Technical domain map; the operating model's "clear advancement and transfer criteria" is a *proposed* safeguard (evidence, not policy).
 - The criteria are measured against the [Technical skills framework](technical-skills-framework.md) (its graph description names "advancement criteria").
 
-Who makes a finding, that it lapses and that the transfer journeys start at it are recorded decisions (Technical steward survey, Talent Development 3); no policy was written, and no source sets the period after which a finding lapses or how often a member is reviewed.
+Who makes a finding, that it lapses and that the transfer journeys start at it are recorded decisions (Technical steward survey, Talent Development 3); no policy was written. The period after which a finding lapses is 12 months (P-80, The Board, 10 December 2026, draft policy content); no source sets how often a member is reviewed.
 
 ## Used by
 
@@ -107,9 +107,9 @@ No law is stated here. Which rules bear on how an employer documents a judgement
 1. **No criteria are published yet.** [Advancement criteria definition](advancement-criteria-definition.md) now has an entry; the criteria are agreed by the Technical Team by consensus without Management Team approval (Talent Development 1), but where they are published is not decided (gap, `tech:journey/advancement-criteria-setting`, stage 5). Until criteria are published, no review can give a finding.
 2. **Readiness to advance and readiness to transfer.** The description names both; the criteria capability's description says only "by which a member advances". Whether there are separate transfer criteria, or criteria per receiving team, is not recorded.
 3. *Closed (Talent Development 3 and 1):* the Capability assessor makes the finding with the Mentor's input; for an advancement, the Technical Team decides by consensus after the review (`tech:journey/member-advancement`, stage 2). How the finding reaches that consensus has no output here yet (Open questions 5 of the contract).
-4. **Who may ask for a review, and when:** the member, the Mentor, the Capability assessor, or a fixed point in the development plan. Not recorded; nor is what part the member takes.
+4. **Who may ask for a review, and when:** the member, the Mentor, the Capability assessor, or a fixed point in the development plan. Not recorded; nor is what part the member takes. This is all `tech.undecided.readiness-review-conduct-not-defined` now covers (narrowed in the third open register, tech3-045; who judges is decided, Talent Development 3).
 5. **A disputed finding.** No source says what follows when the member disagrees. The same is open for an assessment (`tech.undecided.assessment-disputed-by-person`).
-6. **How long a finding stands.** Decided that it lapses after a set period and then needs a new review (Talent Development 3); the period is not set (policy content, parked) and who sets it is not recorded. Whether the reviews in `tech:journey/unselected-ready-member` (stages 2 and 3) are a new readiness review or a different conversation is still open.
+6. **How long a finding stands.** Decided that it lapses after a set period and then needs a new review (Talent Development 3); the period is 12 months (P-80, third open register, draft). Who reviews the period later is not recorded. Whether the reviews in `tech:journey/unselected-ready-member` (stages 2 and 3) are a new readiness review or a different conversation is still open.
 7. **What the Mentor's evidence holds** and how it relates to the check of progress against the development plan (`tech:journey/mentoring-and-skill-growth`, stage 4).
 8. **What `mgmt:journey/pay-change-after-advancement`, stage 1, asks of this capability.** Decided that findings stay in the Technical Team's own record and the Management Team receives named outcomes only when employment changes (Talent Development 5), so no finding crosses. *Closed (tech-063, Board choice):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; stage 1 keeps `mgmt:capability/advancement-outcome-intake` and Advancement and transfer reporting. The edge removal is for the Management graph.
 9. **Role question, parked:** who holds the Capability assessor role, and whether a member's own Mentor may also be the assessor, is a role question for the Management domain map's open questions.

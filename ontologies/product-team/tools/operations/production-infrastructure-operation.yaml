@@ -48,9 +48,8 @@ operations:
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: []
-    guarantees: [1, 6]
-    errors:
-      - "pt.undecided.production-change-approval-scope"
+    guarantees: [1, 6, 10]
+    errors: []
     permission: "pt:permission/production-infrastructure-operation/propose-production-change"
     callers:
       roles:
@@ -63,8 +62,8 @@ operations:
       approver_role: "pt:role/delivery-engineer"
       moment: before_effect
       what_is_approved: "The drafted change to production, before it takes effect."
-    open: true
-    open_note: "Contract open question 2: which changes need approval when infrastructure runs itself."
+    open: false
+    open_note: "Settled (third open register pt3-047, contract guarantee 10): an automatic adjustment inside approved limits needs no approval and is not drafted here; a change outside them is."
 
   - id: "pt:operation/production-infrastructure-operation/approve-production-change"
     purpose: "Approve a drafted change to production, or a drafted access request, so that it takes effect or is passed on."
@@ -214,7 +213,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the access request for the member is passed to Identity & access management."
     open: true
-    open_note: "Contract open questions 1, 5 and 6: when the transfer overlap ends and which team's Delivery engineer approves (both teams holding access for an overlap is settled, Product Evolution 14 and 15, guarantee 9), the unwritten access policy, and no cross-domain contract for the 'access requests' row. Precondition 3 applies only to a transfer."
+    open_note: "Contract open questions 1, 5 and 6: which team's Delivery engineer approves in a transfer (both teams holding access for an overlap is settled, Product Evolution 14 and 15; when it ends is settled by P-54, third open register: one full on-call rotation carried alone by the receiving team, at the latest 30 days after the hand-over is confirmed, then removal of the handing-over members' access is requested here; guarantee 9), the unwritten access policy, and no cross-domain contract for the 'access requests' row. Precondition 3 applies only to a transfer."
 
   - id: "pt:operation/production-infrastructure-operation/read-production-state"
     purpose: "Read what the product's production consists of, whether it runs as last approved, and the drafts awaiting approval."
@@ -257,7 +256,7 @@ events: []
 
 open_questions:
   - "No event is written: the row 'DevOps | access requests | Two-way' has no cross-domain contract, and it is Business Support's to write (contract Links)."
-  - "Access during a transfer is open (contract open question 1): when the handing-over members' access is removed, and which team's Delivery engineer approves. No operation removes access on a transfer decision."
-  - "Which changes need approval when infrastructure runs itself is open (contract open question 2); the secondary mode is deterministic, and automatic adjustments have no operation here."
+  - "Access during a transfer (contract open question 1): when the overlap ends is settled (P-54, third open register: one full on-call rotation alone, at the latest 30 days after hand-over; then the handing-over members' access removal is requested through request-production-access). Which team's Delivery engineer approves is still open. No operation removes access itself."
+  - "Automatic adjustments inside approved limits need no approval (contract guarantee 10; third open register pt3-047); the secondary mode is deterministic, and they have no operation here."
   - "Whether provider accounts and arrangements pass with a transferred product, and through which capability, is open (contract open question 3)."
   - "Drafted access requests name a member; the read operation may show them. The personal-data flags have not been reviewed by Data Management & Security."

@@ -151,14 +151,23 @@ hosts:
   www.bis.gov:                   {name: "US Bureau of Industry and Security (export controls)", kind: regulator}
 
 # Sites every agent may use.
+  # Added by the third open register (The Board, E-03 and E-04, 10 December 2026)
+  delcode.delaware.gov:          {name: "Delaware Code (company law: votes, conflicts of interest)", kind: regulator}
+  laws-lois.justice.gc.ca:       {name: "Justice Laws Website (Canadian federal statutes)", kind: regulator}
+  ethics.gc.ca:                  {name: "Panel on Research Ethics (TCPS2, research with people)", kind: regulator}
+  www.e-verify.gov:              {name: "E-Verify (employment eligibility, mismatches)", kind: regulator}
+  fightspam.gc.ca:               {name: "Canada's anti-spam legislation (CASL)", kind: regulator}
+  crtc.gc.ca:                    {name: "CRTC (CASL enforcement and guidance)", kind: regulator}
+  www.ecfr.gov:                  {name: "Electronic Code of Federal Regulations (US)", kind: regulator}
+
 common: [www.domainlanguage.com, martinfowler.com, github.com, graphviz.org]
 
 # Sites per agent, in addition to the common ones.
 agents:
   # Management Team
-  mgmt-human-resources: [www.dol.gov, www.eeoc.gov, www.nlrb.gov, www.uscis.gov, www.osha.gov, www.cdc.gov, www.irs.gov, www.bls.gov, www.shrm.org, www.ilo.org, commission.europa.eu, www.gov.uk, www.canada.ca]
-  mgmt-strategy-governance: [www.oecd.org, www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.svpg.com, www.sba.gov, www.worldbank.org, www.iosco.org]
-  mgmt-risk-compliance: [www.coso.org, www.iso.org, www.nist.gov, csrc.nist.gov, www.ftc.gov, www.naic.org, eur-lex.europa.eu, www.edpb.europa.eu, cppa.ca.gov, www.law.cornell.edu, iapp.org, unctad.org, ico.org.uk, www.priv.gc.ca, www.oaic.gov.au, www.ppc.go.jp, www.gov.br, commission.europa.eu, www.un.org, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, www.gov.uk, www.fatf-gafi.org]
+  mgmt-human-resources: [www.dol.gov, www.eeoc.gov, www.nlrb.gov, www.uscis.gov, www.osha.gov, www.cdc.gov, www.irs.gov, www.bls.gov, www.shrm.org, www.ilo.org, commission.europa.eu, www.gov.uk, www.canada.ca, www.e-verify.gov, www.ecfr.gov]
+  mgmt-strategy-governance: [www.oecd.org, www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.svpg.com, www.sba.gov, www.worldbank.org, www.iosco.org, delcode.delaware.gov]
+  mgmt-risk-compliance: [www.coso.org, www.iso.org, www.nist.gov, csrc.nist.gov, www.ftc.gov, www.naic.org, eur-lex.europa.eu, www.edpb.europa.eu, cppa.ca.gov, www.law.cornell.edu, iapp.org, unctad.org, ico.org.uk, www.priv.gc.ca, www.oaic.gov.au, www.ppc.go.jp, www.gov.br, commission.europa.eu, www.un.org, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, www.gov.uk, www.fatf-gafi.org, laws-lois.justice.gc.ca, www.ecfr.gov]
   mgmt-finance-investor-relations: [www.fasb.org, www.ifrs.org, www.irs.gov, www.sec.gov, www.investor.gov, www.niri.org, www.aicpa-cima.com, www.streamlinedsalestax.org, www.pcisecuritystandards.org, docs.stripe.com, www.ifac.org, www.iosco.org, www.fatf-gafi.org, taxation-customs.ec.europa.eu, www.gov.uk, www.canada.ca, www.oecd.org]
   mgmt-shared-operations: [www.iso.org, www.w3.org, spec.openapis.org, semver.org, adr.github.io, sre.google, commission.europa.eu, www.ism.ws, www.cips.org, www.nist.gov, www.cisecurity.org]
   mgmt-team-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
@@ -166,17 +175,17 @@ agents:
   # Business Support Team
   bss-service-management: [www.iso.org, sre.google, www.nngroup.com]
   bss-financial-advisory: [www.fasb.org, www.irs.gov, www.sba.gov, www.aicpa-cima.com, docs.stripe.com, www.ifrs.org, www.oecd.org, taxation-customs.ec.europa.eu]
-  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu, www.wipo.int, uncitral.un.org, iccwbo.org, unctad.org, iapp.org, www.gov.uk, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov]
+  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu, www.wipo.int, uncitral.un.org, iccwbo.org, unctad.org, iapp.org, www.gov.uk, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, delcode.delaware.gov, laws-lois.justice.gc.ca, www.ecfr.gov]
   bss-coaching-advice: [coachingfederation.org, www.adr.org, www.pon.harvard.edu, www.sociocracyforall.org, uncitral.un.org, iccwbo.org]
   bss-people-enablement: [www.td.org, www.shrm.org, www.eeoc.gov, www.consumerfinance.gov, www.ftc.gov, www.dol.gov, www.ilo.org, commission.europa.eu, www.gov.uk, ico.org.uk]
-  bss-marketing-analytics-enablement: [www.ama.org, www.nngroup.com, www.census.gov, www.bls.gov, www.ftc.gov, eur-lex.europa.eu, iapp.org, ico.org.uk, www.worldbank.org]
+  bss-marketing-analytics-enablement: [www.ama.org, www.nngroup.com, www.census.gov, www.bls.gov, www.ftc.gov, eur-lex.europa.eu, iapp.org, ico.org.uk, www.worldbank.org, fightspam.gc.ca, crtc.gc.ca]
   bss-procurement-advisory: [www.ism.ws, www.cips.org, www.sba.gov, www.aicpa-cima.com, www.iso.org, iccwbo.org, uncitral.un.org, www.sanctionsmap.eu, ofac.treasury.gov, www.un.org]
   bss-team-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
   bss-data-management-security: [www.dama.org, owasp.org, www.cisecurity.org, www.cisa.gov, csrc.nist.gov, nvd.nist.gov, www.cve.org, attack.mitre.org, www.iso.org, www.edpb.europa.eu, cppa.ca.gov, www.pcisecuritystandards.org, iapp.org, unctad.org, commission.europa.eu, ico.org.uk, www.priv.gc.ca, www.oaic.gov.au, www.ppc.go.jp, www.gov.br, eur-lex.europa.eu]
 
   # Technical Team
   tech-experimentation-innovation: [arxiv.org, dl.acm.org, research.google, huggingface.co, www.anthropic.com]
-  tech-knowledge-engineering: [www.w3.org, schema.org, json-schema.org, yaml.org, protege.stanford.edu, neo4j.com, arxiv.org, cucumber.io]
+  tech-knowledge-engineering: [www.w3.org, schema.org, json-schema.org, yaml.org, protege.stanford.edu, neo4j.com, arxiv.org, cucumber.io, ethics.gc.ca]
   tech-ai-agent-engineering: [modelcontextprotocol.io, docs.claude.com, www.anthropic.com, arxiv.org, huggingface.co, www.nist.gov, owasp.org, eur-lex.europa.eu, commission.europa.eu]
   tech-architecture-standards: [c4model.com, adr.github.io, spec.openapis.org, 12factor.net, semver.org, www.iso.org, json-schema.org, www.bis.gov, www.gov.uk]
   tech-delivery-practices-tooling: [dora.dev, sre.google, opentelemetry.io, cucumber.io, www.conventionalcommits.org, semver.org, owasp.org, docs.stripe.com]
@@ -185,10 +194,10 @@ agents:
 
   # Product Team (generic)
   pt-product-development: [dora.dev, sre.google, opentelemetry.io, owasp.org, cucumber.io, docs.stripe.com, 12factor.net, www.bis.gov]
-  pt-go-to-market: [www.svpg.com, www.ama.org, www.ftc.gov, www.census.gov, www.nngroup.com, taxation-customs.ec.europa.eu, iapp.org, iccwbo.org, eur-lex.europa.eu, www.sanctionsmap.eu, ofac.treasury.gov]
+  pt-go-to-market: [www.svpg.com, www.ama.org, www.ftc.gov, www.census.gov, www.nngroup.com, taxation-customs.ec.europa.eu, iapp.org, iccwbo.org, eur-lex.europa.eu, www.sanctionsmap.eu, ofac.treasury.gov, fightspam.gc.ca, crtc.gc.ca]
   pt-customer-experience: [www.nngroup.com, www.w3.org, www.ada.gov, sre.google, commission.europa.eu, eur-lex.europa.eu]
-  pt-product-ontology: [www.w3.org, schema.org, json-schema.org, modelcontextprotocol.io, spec.openapis.org, cucumber.io, adr.github.io]
-  pt-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
+  pt-product-ontology: [www.w3.org, schema.org, json-schema.org, modelcontextprotocol.io, spec.openapis.org, cucumber.io, adr.github.io, ethics.gc.ca]
+  pt-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org, delcode.delaware.gov]
   pt-finance: [www.sba.gov, www.irs.gov, www.fasb.org, docs.stripe.com, www.ifrs.org, taxation-customs.ec.europa.eu]
   pt-product-evolution: [www.svpg.com, www.sba.gov, arxiv.org, www.worldbank.org]
 

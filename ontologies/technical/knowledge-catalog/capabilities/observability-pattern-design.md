@@ -15,6 +15,7 @@ sources:
   - tech:catalog/capability/architecture-demonstration
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50)
 ---
 
 # Observability pattern design
@@ -35,6 +36,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Reference architect (`tech:role/reference-architect`), who "checks they are workable for a team that runs it" (graph mode reason).
 - **Contributing:** none in the graph yet. Decided (steward survey, Architecture & Standards 11): the Observability tooling engineer (`tech:role/observability-tooling-engineer`) is consulted before the pattern is approved, and the Reference architect approves it (needs agreement from `tech-delivery-practices-tooling`, recorded in the decision). The graph is to follow with a contributing `relates_to` edge.
+- **Revising or withdrawing a pattern** (The Board, R-50, third open register, 10 December 2026): the Reference architect decides; the Observability tooling engineer and the Component maintainer (`tech:role/component-maintainer`) contribute.
 
 ## How it is done
 
@@ -103,6 +105,6 @@ None is held here. A pattern describes how to observe an architecture; it names 
 3. **The Observability tooling engineer's part.** Decided (steward survey, Architecture & Standards 11): the role is consulted, and the Reference architect approves. The graph has no edge from the role to this capability yet (see the notes).
 4. **Demonstration first.** Whether a pattern is designed only once the architecture's demonstration is confirmed (Architecture demonstration), or may be drafted alongside it, is not recorded; the journey only orders stage 2 before stage 3.
 5. **Personal data in telemetry.** Which facts a pattern may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG.
-6. **Revision and retirement.** Decided for retirement (steward survey, Architecture & Standards 12): the pattern is revised or withdrawn and Reliability & observability practices is told. Not recorded: what else starts a revision, and who decides between revising and withdrawing.
+6. **Revision and retirement.** Decided for retirement (steward survey, Architecture & Standards 12): the pattern is revised or withdrawn and Reliability & observability practices is told. Who decides between revising and withdrawing: decided by The Board (R-50, third open register, 10 December 2026), the Reference architect, with the Observability tooling engineer (`tech:role/observability-tooling-engineer`) and the Component maintainer (`tech:role/component-maintainer`) contributing. Not recorded: what else starts a revision.
 7. **Binding observability requirements.** Whether any observability requirement is ever proposed as a standard is not recorded; until one is approved in Standards, a pattern binds nothing.
 8. **Role question, parked:** who holds the Reference architect role is for the Management domain map's open questions.

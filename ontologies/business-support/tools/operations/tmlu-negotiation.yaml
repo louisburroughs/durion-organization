@@ -104,7 +104,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "Consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force, the one event published once and sent to TMLU facilitation and here (open register 2 confirm-apply, Q-051 option B). No events entry yet: Governance's cross-domain contract for Responsibilities & TMLUs is not written. Open until the procedures' content is recorded (contract open question 4)."
+        note: "Consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force, the one event published once and sent to TMLU facilitation and here (open register 2 confirm-apply, Q-051 option B), on mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures (events below; third open register, bss3-012). Open until the procedures' content is recorded (contract open question 4)."
     outputs:
       - fact: "That the negotiation is open"
         to: "bss:subdomain/responsibilities-tmlus"
@@ -154,7 +154,7 @@ operations:
         from: "bss:subdomain/tmlu-facilitation"
         personal_data: false
         required: conditional
-        note: "When the team asks (steward survey, Team Management 16). No context-map row (contract open question 3)."
+        note: "When the team asks (steward survey, Team Management 16), on the internal row 'TMLU facilitation | Responsibilities & TMLUs' (Business Support context map; contract open question 3, settled; bss3-017)."
       - fact: "That the team agrees the negotiated commitments by consensus"
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
@@ -182,18 +182,19 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed follows the Team Management 6 route (mediation, then Governance, then back to the team). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
+    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed goes to facilitation, then to the Management Team for a decision, which binds the team (The Board, E-0 to E-3, 10 December 2026, replacing 'then Governance, then back to the team'). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
 
   - id: "bss:operation/tmlu-negotiation/record-first-tmlu-pending"
     purpose: "Record that a transferred member's first TMLU is not yet agreed and is pending, so that the transfer can be reported with the TMLU marked pending."
     kind: command
     when_to_use: >-
       Use it when a member who has moved from the Technical Team and the rest of the Business Support Team cannot agree the
-      member's first TMLU (steward survey, Team Management 6). The transfer stands; the first TMLU goes to mediation by a
-      Coaching & Advice member who steps outside the debate, then to Governance for a new perspective, and returns to the team.
+      member's first TMLU (steward survey, Team Management 6). The transfer stands; the first TMLU goes to facilitation by a
+      Coaching & Advice member who steps outside the debate, then to the Management Team for a decision, which binds the
+      team (The Board, E-0 to E-3, 10 December 2026).
     when_not_to_use: >-
-      Never use it to reverse or suspend the transfer, and never to record a first TMLU on the outcome of mediation or
-      escalation alone: the team must agree it itself. It carries no content of the TMLU. Never by or for an AI agent.
+      Never use it to reverse or suspend the transfer, and never to record a first TMLU on the outcome of mediation alone.
+      It carries no content of the TMLU. Never by or for an AI agent.
     inputs:
       - fact: "That the person is a member of the Business Support Team: arrived by transfer with a handover"
         from: "bss:subdomain/membership-hiring"
@@ -221,10 +222,18 @@ operations:
     open: true
     open_note: "New from the steward survey, Team Management 6. No error code is defined for a first TMLU marked pending, and no context-map row carries the pending mark to the Technical Team's report of the transfer or to Consensus facilitation & escalation support for the team's own TMLU."
 
-events: []
+events:
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: consumes
+    fact: "The TMLU procedures in force and their changes"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/tmlu-negotiation/record-negotiation-opened"
 
 open_questions:
-  - "No event is written and no operation asks TMLU facilitation for facilitation: no context-map row or cross-domain contract links the Business Support Team's own Responsibilities & TMLUs with TMLU facilitation (contract open question 3)."
-  - "record-negotiation-opened reads the TMLU procedures (Q-051 option B: the one Governance event tmlu-procedures-in-force gets this second consumer). The events entry (direction consumes, counterpart mgmt:subdomain/governance, operation record-negotiation-opened) is written once Governance's cross-domain contract for Responsibilities & TMLUs exists; then bss.undecided.own-tmlu-procedures-not-available is reviewed for retirement (contract open question 4)."
+  - "No operation asks TMLU facilitation for facilitation and no event is written for it: the internal row 'TMLU facilitation | Responsibilities & TMLUs' (Business Support context map) carries it inside one team, where a model may be shared, so no cross-domain contract applies (contract open question 3, settled; bss3-017)."
+  - "record-negotiation-opened consumes the TMLU procedures (Q-051 option B; events entry written in the third open register, bss3-012). bss.undecided.own-tmlu-procedures-not-available was reviewed for retirement and is kept, narrowed to the procedures' content not being recorded (contract open question 4)."
+  - "Whether a Management Team decision can stand in for the member's own agreement to a TMLU (contract guarantees 7, 11 and 12, as changed by E-0 to E-3) is a point to confirm (contract open question 10)."
   - "No operation receives a transferred member or the Technical Team's hand-over: no context-map row carries either to the Business Support Team (contract open question 7)."
   - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."

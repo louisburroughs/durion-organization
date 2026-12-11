@@ -52,11 +52,6 @@ operations:
         personal_data: false
         required: open
         note: "Whether they are checked apart from the view is not recorded."
-      - fact: "The effect of service credits and refunds on the amount"
-        from: "bss:subdomain/pricing-budgeting-expense-advisory"
-        personal_data: false
-        required: open
-        note: "No rule says how they enter the amount (contract open question 8)."
       - fact: "The closed period the calculation covers"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -75,7 +70,7 @@ operations:
         to: "bss:role/profit-participation-calculator"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 4, 5, 6, 8]
+    guarantees: [1, 3, 4, 5, 6, 8, 10]
     errors:
       - "mgmt.not-ready.profit-participation-rules-not-in-force"
       - "mgmt.undecided.profit-definitions-not-set"
@@ -95,7 +90,7 @@ operations:
       moment: before_effect
       what_is_approved: "The calculated result for the team and that it follows the rules in force, before it is issued or returned; never a rule, and never the team's use of its share."
     open: true
-    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (`bss.not-ready.product-has-no-profit` and `bss.not-ready.period-not-closed`) must be defined before they are listed here. Still open: whether allocated costs are checked apart from the view, and how service credits and refunds enter the amount (contract open question 8)."
+    open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (`bss.not-ready.product-has-no-profit` and `bss.not-ready.period-not-closed`) must be defined before they are listed here. Service credits and refunds are not a separate input: they reach the view through the books, in the period recorded (third open register, P-20). Still open: whether allocated costs are checked apart from the view."
 
   - id: "bss:operation/profit-participation-calculation/approve-profit-participation"
     purpose: "A person in Business Support reviews and accepts the calculated result, and with that the calculated allocation is returned to Accounting & financial reporting for confirmation against the books. Nothing is issued to the team by this operation."
@@ -173,10 +168,11 @@ operations:
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
-    guarantees: [2, 6, 8]
+    guarantees: [2, 6, 8, 9]
     errors:
       - "bss.not-ready.allocation-not-confirmed-by-accounting"
       - "bss.declined.allocation-not-confirmed-by-accounting"
+      - "bss.not-permitted.issue-approved-by-calculator"
     permission: "bss:permission/profit-participation-calculation/issue-profit-participation"
     callers:
       roles:
@@ -187,9 +183,9 @@ operations:
       required: true
       approver_role: "bss:role/profit-participation-calculator"
       moment: before_effect
-      what_is_approved: "That the confirmation received from Accounting & financial reporting is for this approved result, so that it may be issued to the team."
+      what_is_approved: "That the confirmation received from Accounting & financial reporting is for this approved result, so that it may be issued to the team. The approver holds the Profit participation calculator role and is a different person from the one who calculated the figure (third open register, R-01)."
     open: true
-    open_note: "Added by open register bss-081. The event it consumes, `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, is the id the Management side emits and carries the confirmed outcome only; a decline travels on its own event to `propose-profit-participation` (open register 2, bss2-020, mgmt2-006). The issued profit participation itself lands in Team budget & P&L, where Profit participation allocation reads it (survey decision, Financial Advisory 3; open register bss-095; open register 2, bss2-021). Still open: whether the issued fact can name a member (contract open question 6) and the approver role (open register 2, bss2-019, a role question)."
+    open_note: "Added by open register bss-081. The event it consumes, `mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed`, is the id the Management side emits and carries the confirmed outcome only; a decline travels on its own event to `propose-profit-participation` (open register 2, bss2-020, mgmt2-006). The issued profit participation itself lands in Team budget & P&L, where Profit participation allocation reads it (survey decision, Financial Advisory 3; open register bss-095; open register 2, bss2-021). The approver role is decided (third open register, R-01): a Profit participation calculator who did not calculate the figure. Still open: whether the issued fact can name a member (contract open question 6)."
 
   - id: "bss:operation/profit-participation-calculation/hand-over-rules-dispute"
     purpose: "Passes a team's dispute of an issued figure that turns on the profit participation rules to Accounting & financial reporting, after it has been taken up first in Product economics & profit participation."
@@ -303,6 +299,7 @@ open_questions:
   - "The profit participation rules arrive as an input fact over the Management Team's cross-domain contract; no read operation on the rules is designed here, they are Accounting & financial reporting's."
   - "A case returned as undecided has no recorded route beyond the Management cross-domain contract's error rows: no separate hand-over operation is designed."
   - "The profit participation statement is not defined (contract open question 5): the issued fact is named by kind only."
-  - "Teams without a product, and the Business Support and Management Teams' own shares (contract open question 7): no operation or event is designed for them. The Technical Team's share is issued on the same event, `profit-participation-issued`, one per team per period, under bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation (second confirmation cycle, Q-054); until the format point (one event naming more than one contract) is settled, the event's fields keep naming the Product Team contract and counterpart."
+  - "A team that is not a Product Team asking about its own share of company profits uses the profit participation query, not Product results explanation (third open register, bss3-035); no operation for taking up a query is designed here."
+  - "Teams without a product, and the Business Support and Management Teams' own shares (contract open question 7): no operation or event is designed for them. The Management Team's share is a percentage of distributable profit that the board sets (third open register, P-42, R-23). The Technical Team's share is issued on the same event, `profit-participation-issued`, one per team per period, under bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation (second confirmation cycle, Q-054); until the format point (one event naming more than one contract) is settled, the event's fields keep naming the Product Team contract and counterpart."
   - "A participation that feeds pay is never calculated on the interim cost allocation method (second confirmation cycle, Q-091): `propose-profit-participation` stops with `bss.not-ready.cost-allocation-method-not-in-force` (to be defined in errors.md by the Business Support steward, replacing `bss.undecided.cost-allocation-method-not-defined`)."
   - "The secondary mode (deterministic) would let the calculation run by rule with no approval; nothing decides when it applies, and the reason for the mode says each result is approved before issue."

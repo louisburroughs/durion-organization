@@ -13,9 +13,9 @@
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 8 and 9);
 #            ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9 and 13);
-#            ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
-# Not covered, because undecided: an ending before the process is published or the tools exist; the set period
-# after which a stopped subscription ends; a withdrawn cancellation; a customer who does not answer on
+#            ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-34: 90 days, draft)
+# Not covered, because undecided: an ending before the process is published or the tools exist; a withdrawn cancellation; a customer who does not answer on
 # data return; a credit or refund due at the ending; what is returned, in what form and by when.
 # See Open questions in capabilities/customer-off-boarding.md.
 Feature: Customer off-boarding
@@ -90,3 +90,10 @@ Feature: Customer off-boarding
     When Revenue collection & billing operations ends the subscription after the set period
     Then Customer success & accounts carries out the customer's off-boarding
     And no stopped subscription is off-boarded before it has been ended
+
+  # Open register 3, P-34 (The Board, 10 December 2026; draft, needs evidence).
+  Scenario: A subscription stopped for non-payment is off-boarded after 90 days
+    Given central billing stopped a customer's subscription for non-payment
+    And the customer was reminded in the app and by email 30 and 60 days after the stop
+    When 90 days have passed since the stop and Revenue collection & billing operations has ended the subscription
+    Then Customer success & accounts off-boards the customer

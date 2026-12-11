@@ -11,17 +11,17 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Above-limit purchase decision](above-limit-purchase-decision.feature) | 5 scenarios. | draft |
 | [Accounting policy maintenance](accounting-policy-maintenance.feature) | 7 scenarios. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 8 scenarios. | draft |
-| [Aggregate people-risk reporting](aggregate-people-risk-reporting.feature) | 5 scenarios. | draft |
+| [Aggregate people-risk reporting](aggregate-people-risk-reporting.feature) | 6 scenarios. | draft |
 | [AI agent standards approval](ai-agent-standards-approval.feature) | 6 scenarios. | draft |
 | [Backup and recovery requirements approval](backup-and-recovery-requirements-approval.feature) | 4 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 4 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 8 scenarios. | draft |
 | [Billing operations](billing-operations.feature) | 8 scenarios. | draft |
 | [Billing provider management](billing-provider-management.feature) | 6 scenarios. | draft |
-| [Billing service configuration](billing-service-configuration.feature) | 9 scenarios. | draft |
+| [Billing service configuration](billing-service-configuration.feature) | 10 scenarios. | draft |
 | [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
-| [Board reporting](board-reporting.feature) | 15 scenarios. | draft |
-| [Bonus payout](bonus-payout.feature) | 10 scenarios. | draft |
+| [Board reporting](board-reporting.feature) | 16 scenarios. | draft |
+| [Bonus payout](bonus-payout.feature) | 13 scenarios. | draft |
 | [Brand usage rules](brand-usage-rules.feature) | 8 scenarios. | draft |
 | [Break-glass access custody](break-glass-access-custody.feature) | 7 scenarios. | draft |
 | [Budget spend tracking](budget-spend-tracking.feature) | 4 scenarios. | draft |
@@ -45,46 +45,46 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Company card administration](company-card-administration.feature) | 7 scenarios. | draft |
 | [Company software administration](company-software-administration.feature) | 6 scenarios. | draft |
 | [Complainant protection and support](complainant-protection-and-support.feature) | 5 scenarios. | draft |
-| [Complaint intake](complaint-intake.feature) | 10 scenarios. | draft |
+| [Complaint intake](complaint-intake.feature) | 11 scenarios. | draft |
 | [Complaint investigation](complaint-investigation.feature) | 6 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
-| [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.feature) | 7 scenarios. | draft |
+| [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.feature) | 9 scenarios. | draft |
 | [Continuity plan exercising](continuity-plan-exercising.feature) | 5 scenarios. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.feature) | 9 scenarios. | draft |
 | [Control testing](control-testing.feature) | 7 scenarios. | draft |
-| [Outside investigation of fraud implicating someone in Accounting & financial reporting](controller-fraud-outside-investigation.feature) | 11 scenarios. | draft |
+| [Outside investigation of fraud implicating someone in Accounting & financial reporting](controller-fraud-outside-investigation.feature) | 12 scenarios. | draft |
 | [Corporate bonus rule setting](corporate-bonus-rule-setting.feature) | 5 scenarios. | draft |
 | [Corporate brand stewardship](corporate-brand-stewardship.feature) | 5 scenarios. | draft |
-| [Corporate capital spending planning](corporate-capital-spending-planning.feature) | 6 scenarios. | draft |
+| [Corporate capital spending planning](corporate-capital-spending-planning.feature) | 8 scenarios. | draft |
 | [Corporate communications](corporate-communications.feature) | 6 scenarios. | draft |
 | [Corporate continuity planning](corporate-continuity-planning.feature) | 5 scenarios. | draft |
 | [Corporate performance measurement](corporate-performance-measurement.feature) | 5 scenarios. | draft |
-| [Corporate purchasing](corporate-purchasing.feature) | 17 scenarios. | draft |
+| [Corporate purchasing](corporate-purchasing.feature) | 19 scenarios. | draft |
 | [Corporate records keeping](corporate-records-keeping.feature) | 11 scenarios. | draft |
 | [Corporate restructuring and transactions](corporate-restructuring-and-transactions.feature) | 9 scenarios. | draft |
-| [Corporate vendor management](corporate-vendor-management.feature) | 9 scenarios. | draft |
-| [Corrective outcome decisions](corrective-outcome-decisions.feature) | 8 scenarios. | draft |
+| [Corporate vendor management](corporate-vendor-management.feature) | 10 scenarios. | draft |
+| [Corrective outcome decisions](corrective-outcome-decisions.feature) | 9 scenarios. | draft |
 | [Credit facility management](credit-facility-management.feature) | 7 scenarios. | draft |
 | [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 8 scenarios. | draft |
-| [Decision conflict handling](decision-conflict-handling.feature) | 10 scenarios. | draft |
+| [Decision conflict handling](decision-conflict-handling.feature) | 11 scenarios. | draft |
 | [Defence direction](defence-direction.feature) | 5 scenarios. | draft |
 | [Delegated limit setting](delegated-limit-setting.feature) | 7 scenarios. | draft |
-| [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 6 scenarios. | draft |
+| [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 9 scenarios. | draft |
 | [Disclosure policy](disclosure-policy.feature) | 8 scenarios. | draft |
-| [Dispute settlement and resolution](dispute-settlement-and-resolution.feature) | 9 scenarios. | draft |
-| [Due diligence support](due-diligence-support.feature) | 5 scenarios. | draft |
+| [Dispute settlement and resolution](dispute-settlement-and-resolution.feature) | 10 scenarios. | draft |
+| [Due diligence support](due-diligence-support.feature) | 8 scenarios. | draft |
 | [Emergency communications coordination](emergency-communications-coordination.feature) | 6 scenarios. | draft |
-| [Emergency declaration and coordination](emergency-declaration-and-coordination.feature) | 16 scenarios. | draft |
+| [Emergency declaration and coordination](emergency-declaration-and-coordination.feature) | 17 scenarios. | draft |
 | [Employee expense reimbursement](employee-expense-reimbursement.feature) | 4 scenarios. | draft |
 | [Employee HR enquiries](employee-hr-enquiries.feature) | 6 scenarios. | draft |
 | [Employee record keeping](employee-record-keeping.feature) | 6 scenarios. | draft |
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 5 scenarios. | draft |
 | [Engagement measurement](engagement-measurement.feature) | 6 scenarios. | draft |
-| [Enterprise risk register](enterprise-risk-register.feature) | 14 scenarios. | draft |
+| [Enterprise risk register](enterprise-risk-register.feature) | 15 scenarios. | draft |
 | [Equipment disposal](equipment-disposal.feature) | 6 scenarios. | draft |
 | [Escalated chargeback takeover](escalated-chargeback-takeover.feature) | 6 scenarios. | draft |
-| [Escalated deadlock resolution](escalated-deadlock-resolution.feature) | 22 scenarios. | draft |
+| [Escalated deadlock resolution](escalated-deadlock-resolution.feature) | 24 scenarios. | draft |
 | [Executive decision list](executive-decision-list.feature) | 14 scenarios. | draft |
 | [Exit feedback collection](exit-feedback-collection.feature) | 8 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 12 scenarios. | draft |
@@ -112,7 +112,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.feature) | 12 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 13 scenarios. | draft |
 | [Key-person dependency management](key-person-dependency-management.feature) | 5 scenarios. | draft |
-| [Lawsuit and claim intake](lawsuit-and-claim-intake.feature) | 9 scenarios. | draft |
+| [Lawsuit and claim intake](lawsuit-and-claim-intake.feature) | 10 scenarios. | draft |
 | [Leave administration](leave-administration.feature) | 10 scenarios. | draft |
 | [Management member complaint intake](management-member-complaint-intake.feature) | 10 scenarios. | draft |
 | [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.feature) | 13 scenarios. | draft |
@@ -120,12 +120,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Media relations](media-relations.feature) | 6 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 7 scenarios. | draft |
 | [Member resignation intake](member-resignation-intake.feature) | 7 scenarios. | draft |
-| [Member TMLU agreement](member-tmlu-agreement.feature) | 3 scenarios. | draft |
-| [Member TMLU record keeping](member-tmlu-record-keeping.feature) | 12 scenarios. | draft |
-| [New-hire intake](new-hire-intake.feature) | 19 scenarios. | draft |
+| [Member TMLU agreement](member-tmlu-agreement.feature) | 6 scenarios. | draft |
+| [Member TMLU record keeping](member-tmlu-record-keeping.feature) | 15 scenarios. | draft |
+| [New-hire intake](new-hire-intake.feature) | 22 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
 | [New venture authorization](new-venture-authorization.feature) | 8 scenarios. | draft |
-| [Non-payment service stop](non-payment-service-stop.feature) | 9 scenarios. | draft |
+| [Non-payment service stop](non-payment-service-stop.feature) | 10 scenarios. | draft |
 | [Obligations register publication](obligations-register-publication.feature) | 9 scenarios. | draft |
 | [Offboarding](offboarding.feature) | 13 scenarios. | draft |
 | [Offer of employment](offer-of-employment.feature) | 7 scenarios. | draft |
@@ -137,7 +137,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Outside auditor arrangement](outside-auditor-arrangement.feature) | 6 scenarios. | draft |
 | [Outside counsel instruction](outside-counsel-instruction.feature) | 7 scenarios. | draft |
 | [Failed payment follow-up](overdue-payment-follow-up.feature) | 4 scenarios. | draft |
-| [Own-deadlock handling](own-deadlock-handling.feature) | 13 scenarios. | draft |
+| [Own-deadlock handling](own-deadlock-handling.feature) | 16 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 8 scenarios. | draft |
 | [Payment dispute handling](payment-dispute-handling.feature) | 6 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 7 scenarios. | draft |
@@ -156,7 +156,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Profit-share allocation](profit-share-allocation.feature) | 9 scenarios. | draft |
 | [Progress tracking](progress-tracking.feature) | 3 scenarios. | draft |
 | [Provision and liability accounting](provision-and-liability-accounting.feature) | 4 scenarios. | draft |
-| [Refund and credit issuance](refund-and-credit-issuance.feature) | 7 scenarios. | draft |
+| [Refund and credit issuance](refund-and-credit-issuance.feature) | 9 scenarios. | draft |
 | [Regulator relationship management](regulator-relationship-management.feature) | 5 scenarios. | draft |
 | [Regulatory filings and inspections](regulatory-filings-and-inspections.feature) | 8 scenarios. | draft |
 | [Regulatory requirements translation](regulatory-requirements-translation.feature) | 7 scenarios. | draft |
@@ -171,13 +171,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Risk appetite setting](risk-appetite-setting.feature) | 6 scenarios. | draft |
 | [Risk assessment and treatment](risk-assessment-and-treatment.feature) | 6 scenarios. | draft |
 | [Risk insight sharing](risk-insight-sharing.feature) | 6 scenarios. | draft |
-| [Role and pay frameworks](role-and-pay-frameworks.feature) | 10 scenarios. | draft |
+| [Role and pay frameworks](role-and-pay-frameworks.feature) | 12 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 7 scenarios. | draft |
 | [Sales tax oversight](sales-tax-oversight.feature) | 6 scenarios. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.feature) | 10 scenarios. | draft |
 | [Service agreement management](service-agreement-management.feature) | 13 scenarios. | draft |
 | [Service performance review](service-performance-review.feature) | 8 scenarios. | draft |
-| [Service standards alignment](service-standards-alignment.feature) | 6 scenarios. | draft |
+| [Service standards alignment](service-standards-alignment.feature) | 7 scenarios. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 14 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
 | [Signing authority register](signing-authority-register.feature) | 7 scenarios. | draft |
@@ -200,11 +200,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team hiring within procedures](team-hiring-within-procedures.feature) | 7 scenarios. | draft |
 | [Team process improvement](team-process-improvement.feature) | 5 scenarios. | draft |
 | [Team purchase payment](team-purchase-payment.feature) | 10 scenarios. | draft |
-| [Team risk reporting](team-risk-reporting.feature) | 7 scenarios. | draft |
+| [Team risk reporting](team-risk-reporting.feature) | 10 scenarios. | draft |
 | [Team spend reporting](team-spend-reporting.feature) | 9 scenarios. | draft |
 | [Team spending decisions](team-spending-decisions.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 7 scenarios. | draft |
-| [Technical standards approval](technical-standards-approval.feature) | 10 scenarios. | draft |
+| [Technical standards approval](technical-standards-approval.feature) | 13 scenarios. | draft |
 | [Technical Team placement](technical-team-placement.feature) | 12 scenarios. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.feature) | 9 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 9 scenarios. | draft |
@@ -218,7 +218,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Vision and mission stewardship](vision-and-mission-stewardship.feature) | 5 scenarios. | draft |
 | [Well-being programmes](well-being-programmes.feature) | 5 scenarios. | draft |
 | [Workforce planning](workforce-planning.feature) | 7 scenarios. | draft |
-| [Workplace asset register](workplace-asset-register.feature) | 5 scenarios. | draft |
+| [Workplace asset register](workplace-asset-register.feature) | 6 scenarios. | draft |
 | [Workplace health and safety](workplace-health-and-safety.feature) | 5 scenarios. | draft |
 | [Workplace service management](workplace-service-management.feature) | 4 scenarios. | draft |
 | [Workplace technology planning](workplace-technology-planning.feature) | 6 scenarios. | draft |

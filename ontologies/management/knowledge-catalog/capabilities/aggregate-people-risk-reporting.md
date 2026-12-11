@@ -32,7 +32,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`: aggregate complaint trends, never individual cases); Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`: aggregate retention-risk trends).
 - On the receiving side: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), accountable for the enterprise risk register.
-- The journey `mgmt:journey/mgmt-key-person-dependency` names the Management Team responsibilities steward at the stage that uses this capability; how a team's own signal reaches this capability is a gap (open question 4).
+- This capability leaves stage 5 of `mgmt:journey/mgmt-key-person-dependency`: a team's residual key-person dependency goes into the team's own risk report (third open register, mgmt3-025 (b); D-04).
 
 ## How it is done
 
@@ -53,9 +53,10 @@ Settled by the domain map and the context map:
 - A compiled report holds a fact about one person: it is not approved and nothing about the person leaves Human Resources ([people risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md)).
 - Enterprise risk, or anyone outside Human Resources, asks this capability for a fact about one person: nothing about a person is returned.
 
+- A group is so small that an aggregate could show one person: a group of fewer than 5 people is not reported; it is merged with another group or withheld, and the reason is given to Enterprise risk (Q-044; third open register, P-15, The Board, 10 December 2026).
+
 Not settled; each is an open question:
 
-- A group is so small that an aggregate could show one person. The level of aggregation is not decided (journey gap).
 - No signal is available for a period, or one of the sources has nothing to give.
 - A signal cannot wait for the cycle.
 - The Well-being and safety coordinator does not approve a report for a reason other than a person being identifiable.
@@ -72,7 +73,7 @@ Not settled; each is an open question:
 - `mgmt:journey/people-risk-reporting`, stage 1, "Compilation of aggregate signals".
 - `mgmt:journey/well-being-programme-cycle`, stage 1, "Reading of engagement and people-risk signals".
 - `mgmt:journey/health-and-safety-report`, stage 5, and `mgmt:journey/health-and-safety-reporting`, stage 4: passing of trends to Enterprise risk.
-- `mgmt:journey/mgmt-key-person-dependency`, stage 5, "Reporting of the aggregate people-risk signal".
+- No longer `mgmt:journey/mgmt-key-person-dependency`, stage 5: the `uses` edge is to be removed in the graph (third open register, mgmt3-025 (b)).
 - `tech:journey/advancement-and-transfer-reporting`, stage 3, "Intake by the Management Team".
 
 ## Specification
@@ -85,10 +86,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The level of aggregation that keeps individuals unidentifiable in a small company is not decided (gap in `mgmt:journey/people-risk-reporting`, stage 1). The same gap is open for engagement signals, take-up of well-being programmes, exit feedback and health and safety trends. Until it is decided, the approving person has no recorded test to apply, and no scenario states one.
+1. *Partly closed (third open register, P-15, The Board, 10 December 2026):* no group of fewer than 5 people is reported; a smaller group is merged or withheld, with the reason sent to Enterprise risk (the same figure as Business Support's usage reports, bss3-062). The approving person now has that test, and a scenario states it. Other levels of aggregation (by team, period or kind of signal) are not decided. Whether the same threshold also applies to engagement signals, take-up of well-being programmes, exit feedback and health and safety trends is not stated by P-15, which names people-risk reporting only.
 2. Which signals make up people risk. The sources name burnout and attrition trends (graph), health and safety trends (journey map), complaint trends and retention-risk trends (role edges). Whether engagement signals are drawn on is not recorded (engagement measurement contract, open question 6), and nothing says what a report must contain.
 3. How the aggregates reach this capability from the other Human Resources subdomains (Talent retention; Employment & separation). They are inside one domain and may share a model, but whether the contributing subdomains pass aggregates only, or this capability reads their records and aggregates them itself, is not recorded. *Proposed shape:* each contributing subdomain supplies its own trends already in aggregate, as the role edges word them ("aggregate complaint trends, never individual cases").
-4. *Closed (Risk & Compliance 5 and 7; second open register, Confirmation 16, 10 December 2026):* a team's own people risk, its residual key-person dependency included, reaches Enterprise risk in that team's one approved report per cycle from its Team Management, not through this capability. The gap in `mgmt:journey/mgmt-key-person-dependency`, stage 5, may be closed in the graph (steward).
+4. *Closed (Risk & Compliance 5 and 7; second open register, Confirmation 16, 10 December 2026):* a team's own people risk, its residual key-person dependency included, reaches Enterprise risk in that team's one approved report per cycle from its Team Management, not through this capability. Third open register, mgmt3-025 (b): this capability leaves stage 5 of `mgmt:journey/mgmt-key-person-dependency`, and the journey's outcome is reworded so that residual dependency goes into the team's own risk report (D-04); the graph change is the steward's.
 5. *Closed (Human Resources 9; Talent Development 5; same confirmation):* the Technical Team's outcomes go to advancement outcome intake in Talent retention (only role-changing outcomes by name, the rest as counts) and reach this capability only within Talent retention's aggregate trends.
 6. How often a report is made, and what makes a signal one that cannot wait. The journey names the reporting cycle and gives no period.
 7. Whether anything comes back to Organizational well-being. `mgmt:journey/enterprise-risk-reporting-cycle`, stage 6, returns risk insight to the reporting domains (risk insight sharing); the context-map row runs one way.

@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 ---
 
 # Marketing template provision
@@ -54,7 +55,7 @@ One of these, each from a journey map (candidates):
 
 ## Ends when
 
-An approved marketing template is published by this capability for teams to adapt for their own products, kept current and, in the end, retired (`bss:journey/marketing-method-lifecycle`, outcome: "A compliant marketing method or template is published in the shared library, kept current and retired when no longer useful"). A template is retired when a scheduled review marks it to retire; it stays readable, marked retired, for a notice period (Marketing & Analytics Enablement 4). After a change in marketing rules: the affected templates stay available, flagged as carrying a superseded constraint, until updated; teams using them are told and each re-checks its own material (`bss:journey/marketing-rule-change-update`, outcome; Marketing & Analytics Enablement 3). The route by which teams are told is not recorded (see Open questions).
+An approved marketing template is published by this capability for teams to adapt for their own products, kept current and, in the end, retired (`bss:journey/marketing-method-lifecycle`, outcome: "A compliant marketing method or template is published in the shared library, kept current and retired when no longer useful"). A template is retired when a scheduled review marks it to retire; it stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (Marketing & Analytics Enablement 4; third open register, P-02). After a change in marketing rules: the affected templates stay available, flagged as carrying a superseded constraint, until updated; teams using them are told and each re-checks its own material (`bss:journey/marketing-rule-change-update`, outcome; Marketing & Analytics Enablement 3). The route by which teams are told is not recorded (see Open questions).
 
 ## Exceptions
 
@@ -68,6 +69,9 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 - **Check before publication** (Marketing & Analytics Enablement 1): a new or changed template is published only after its advertising, consent and privacy check passes; an unchecked or failed template is not published.
 - **A built-in rule changes** (Marketing & Analytics Enablement 3): the template stays available, flagged as carrying a superseded constraint; teams are told and each re-checks its own material.
 - **Retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a template to keep, revise or retire; a retired template stays readable, marked retired, for a notice period.
+- **Notice period** (third open register, P-02, bss3-050; draft): a retired template stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive.
+- **Review point** (third open register, P-03, bss3-051; draft): each template is reviewed once a year from its publication, and earlier if usage reports show no use for six months.
+- **Who marks** (third open register, R-04, bss3-072): the Marketing methods steward proposes and approves the keep, revise or retire mark for templates.
 - **Publication and review by this capability** (Marketing & Analytics Enablement 5): this capability publishes templates at lifecycle stage 5 and reviews them at review stage 2; templates cross on the rows "marketing methods, training".
 - **Corporate brand rules** (Marketing & Analytics Enablement 9): a template may carry them as advice; they bind only if approved as a standard. Needs agreement from `mgmt-strategy-governance`.
 
@@ -77,7 +81,7 @@ Resting on the graph's mode (candidate):
 
 Not settled; each is an open question:
 
-- By which route teams using a flagged, updated or retired template are told, and how long the notice period is.
+- By which route teams using a retired template are told (the route for a flagged or updated one is settled, Marketing & Analytics Enablement 3; see `bss:catalog/capability/marketing-compliance-guidance`, open question 5).
 - A draft template is to be tried with a team before it is published.
 
 ## Rules it depends on
@@ -104,7 +108,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Settled (Marketing & Analytics Enablement 5): this capability publishes templates at stage 5 of `bss:journey/marketing-method-lifecycle` and reviews them at stage 2 of `bss:journey/method-library-review`; the graph's journey stages do not show it there yet. (Whether research methods are published through the library is still open in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3.)
-2. Retirement (decided, Marketing & Analytics Enablement 4): the notice period's length and who marks a template to retire are not recorded.
+2. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050); the review point is yearly, early if unused for six months (P-03, bss3-051); the Marketing methods steward marks a template to retire (R-04, bss3-072). Who sets the review date is not recorded.
 3. Teams using a flagged or updated template are told (Marketing & Analytics Enablement 3), but by which route is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
 4. Settled (Marketing & Analytics Enablement 5): templates cross on the rows "marketing methods, training" to Product Teams and to the Management Team. The context-map rows' wording does not yet name templates, and the graph links this capability only to a Product Team's Marketing.
 5. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are advice for templates unless approved as a standard.

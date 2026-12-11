@@ -12,8 +12,8 @@
 # the team adopted (Product Ontology 10); all findings are gathered into one pre-release report for Release planning,
 # a recurring unanswered support question is a gap, and "no support input" is a separate gap (Product Ontology 11); on a
 # rollback the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
-# Not covered, because undecided: where the line falls between a change of meaning and an ordinary fix. See Open
-# questions in capabilities/catalog-change-control.md.
+# Decided 10 December 2026 (third open register, pt3-043.5): the written test for a change of meaning, and that a
+# disputed case is settled by the team's consensus and treated as a change of meaning until then.
 Feature: Catalog change control
 
   Scenario: The catalog is updated before the product's behaviour changes
@@ -74,3 +74,23 @@ Feature: Catalog change control
     When the change of behaviour is rolled back
     Then the catalog keeps the changed meaning
     And the catalog is reverted only if the meaning is withdrawn
+
+  # Basis: third open register, pt3-043.5 (FINAL-SET.md, 10 December 2026)
+  Scenario Outline: A change that alters approved wording, a scenario's outcome or a guarantee is a change of meaning
+    Given a change to the product <alters>
+    When the team considers whether the catalog must change first
+    Then the change is a change of meaning
+    And the catalog is updated before the behaviour changes
+
+    Examples:
+      | alters                                                   |
+      | alters the wording of an accepted catalog entry          |
+      | alters the outcome of an accepted specification scenario |
+      | alters a contract guarantee                              |
+
+  # Basis: third open register, pt3-043.5 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 1
+  Scenario: A disputed change is treated as a change of meaning until the team settles it
+    Given the team disputes whether a change is a change of meaning or an ordinary fix
+    When the team has not yet settled it by consensus
+    Then the change is treated as a change of meaning
+    And the behaviour does not change ahead of the catalog

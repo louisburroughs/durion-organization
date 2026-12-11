@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-39, R-44, pt3-043.2)
 ---
 
 # Catalog version history: capability contract
@@ -33,7 +34,7 @@ Promises the team, and whoever must answer for what the product's rules were, th
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The approved meaning of a term or rule | A term, policy, invariant, state model or specification whose meaning has been approved | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`) | no (Open: open question 6) | to record a version |
-| Who approved it | The approver of the meaning | Catalog stewardship & change control (Meaning approval) | Open: yes if a person is recorded, held in Catalog stewardship & change control; whether a role, the team or a person is recorded is not decided (open question 4) | to record a version |
+| Who approved it | The source of authority for the approval: "the team" with the id of the team decision record, where consensus is needed; the role id the team's decision rights name, for an ordinary entry; never a person's name (R-39) | Catalog stewardship & change control (Meaning approval); recorded by the Catalog steward (`pt:role/catalog-steward`) | no (open question 4, decided) | to record a version |
 | When the version came into force | A point in time: the release that carries the change (Product Evolution 16) | Catalog stewardship & change control; the release from Release planning and rollback (DevOps). No context-map row carries the release here | no | once the change is released |
 | Which term or rule, and which time, is asked about | A question about the history | Catalog steward; Contract and tool curator; Continuity steward | no | to establish a version in force |
 | The versions of contracts, API documentation, permissions and the MCP catalog generated from the catalog | A fact about what was generated | Contracts & MCP tool catalog (same domain; Contract and tool curator) | no | to record the tie |
@@ -44,10 +45,10 @@ Promises the team, and whoever must answer for what the product's rules were, th
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The recorded version | That a version of a term or rule is in the history, with when it came into force and who approved it | Catalog stewardship & change control (Approved knowledge publishing; Catalog change control) | Open (open question 4) |
-| The version in force at a given time | Which version of a term or rule was in force, and who approved it | Catalog steward; Contract and tool curator; Continuity steward | Open (open question 4) |
+| The recorded version | That a version of a term or rule is in the history, with when it came into force and who approved it | Catalog stewardship & change control (Approved knowledge publishing; Catalog change control) | no (open question 4, decided) |
+| The version in force at a given time | Which version of a term or rule was in force, and who approved it | Catalog steward; Contract and tool curator; Continuity steward | no (open question 4, decided) |
 | The tie to the catalog version | Which catalog version a contract, the API documentation, the permissions record or the MCP catalog was generated from | Contracts & MCP tool catalog (Contract and tool curator) | no |
-| The whole catalog history, with its holds, for a transfer | Every recorded version, and the legal holds that cover any of it, passing on a transfer (Product Evolution 15) | Continuity steward, Product succession & continuity (Product handover), for the receiving team. No context-map row carries it yet (listed in the Product Evolution survey knock-on notes) | Open (open question 4) |
+| The whole catalog history, with its holds, for a transfer | Every recorded version, and the legal holds that cover any of it, passing on a transfer (Product Evolution 15) | Continuity steward, Product succession & continuity (Product handover), for the receiving team. No context-map row carries it yet (listed in the Product Evolution survey knock-on notes) | no approver is a person (open question 4, decided); what the evidence brings is open question 6 |
 
 ## Preconditions
 
@@ -66,6 +67,7 @@ Promises the team, and whoever must answer for what the product's rules were, th
 7. A version is recorded at approval and is in force from the release that carries it, not from approval or publication (scenario "A version is in force from release"; Product Evolution 16).
 8. On a transfer, the whole catalog history passes to the receiving team, which holds it from then on, with the legal holds that cover it; no part is left behind and no hold is dropped (scenario "The whole history passes on a transfer, with its holds"; Product Evolution 15).
 9. When a source is withdrawn after its evidence was handed over, the withdrawal is recorded as a note on the evidence's provenance ("source withdrawn on <date>"), the Catalog steward is told, and no recorded version is changed by the note (scenario "A source withdrawn after its evidence was handed over is noted in the history"; open register pt-006). The note is not meaning, so guarantee 6 is not widened.
+10. The approver is recorded as the source of authority, never as a person: "the team" with the id of the team decision record for an item that needs consensus (the first model, the context map, an agent tool exposure), and the role id the team's decision rights name for an ordinary entry. The Catalog steward records it. So the history holds no personal data about approvers (scenario "The approver is recorded as the source of authority, never as a person"; third open register R-39, pt3-079, 10 December 2026; Product Ontology 1).
 
 ## Error behaviour
 
@@ -80,7 +82,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The capability is asked to approve or correct meaning | `pt.not-permitted.history-approves-and-corrects-nothing` (new) | Nothing is approved or corrected here (guarantee 6) | Take it to Meaning approval or Catalog error correction |
 | Disposal of history is asked for and a legal hold covers it | `pt.declined.catalog-history-under-legal-hold` (new) | The history is kept (guarantee 5) | Wait for Records management & retention (Business Support Team) to lift the hold |
 | Disposal of history is asked for and no retention period is set for it | `pt.undecided.catalog-history-retention-period` (new) | The history is kept | Stop and raise the open question (open question 3) |
-| It must be said who approved and no rule says whether a role, the team or a person is recorded | `pt.undecided.approver-of-meaning-not-defined` (new) | Open | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
@@ -112,7 +113,7 @@ The edge `pt:capability/approved-knowledge-publishing` requires `pt:capability/c
 1. *Decided* (Product Evolution 15; confirmed as settling this question on 10 December 2026, point 16 of The Board's confirmations): the whole history passes on a transfer to the receiving team, which then holds it, with the legal holds that cover it (guarantee 8); the receiving team, like any team, sets no hold or retention period of its own (guarantee 5). `pt.undecided.catalog-history-in-product-transfer` is no longer raised. The missing context-map row to Product succession & continuity stays (Links).
 2. *Decided* (Product Evolution 16): a version is recorded at approval and is in force from release (guarantee 7).
 3. No retention period is recorded for catalog history, no context-map row brings the retention schedule or a legal hold to this subdomain, and whether the history of approved meaning is ever disposed of is not recorded.
-4. Whether the approver recorded is a role, the team or a person (gap on stage 4 of `pt:journey/meaning-approval`), and so whether the history holds personal data.
+4. *Decided* (third open register, R-39 and R-44, 10 December 2026): the approver recorded is "the team" with the decision record id where consensus is needed, or the role id for an ordinary entry; never a person's name; the Catalog steward records it (guarantee 10). The history holds no personal data about approvers. `pt.undecided.approver-of-meaning-not-defined` retires with no replacement (pt3-043.2). The gap on stage 4 of `pt:journey/meaning-approval` can be removed in the graph.
 5. Whether the tie to contract and tool versions is recorded here or in Contracts & MCP tool catalog, and for which generated things.
 6. Whether the evidence behind an approved version is part of the history, and what personal data that would bring (`pt:journey/ontology-records-request`, stage 2, with Research privacy safeguards).
 7. Guarantee 6 has no scenario.

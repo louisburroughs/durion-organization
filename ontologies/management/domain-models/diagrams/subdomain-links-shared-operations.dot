@@ -62,7 +62,7 @@ digraph G {
   s_workplace_technology_support -> m9 [color="#2b4c78", penwidth=1.8, dir=back];
   m9 -> x_employment_separation__workplace_technology_support [color="#2b4c78", penwidth=1.8, dir=none];
   m10 [label="A leaver's device not\nreturned, for Employment &\nseparation's decision on any\nstep with the person (a remote\nlock may follow at once; a\nremote wipe …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  s_workplace_technology_support -> m10 [color="#2b4c78", penwidth=1.8, dir=none];
+  s_workplace_technology_support -> m10 [color="#2b4c78", penwidth=1.8, dir=back];
   m10 -> x_employment_separation__workplace_technology_support [color="#2b4c78", penwidth=1.8, dir=forward];
   m11 [label="Platform administration of the\nHR/payroll system (accounts,\nintegrations, vendor contact);\nsystem requirement needs,\nacceptance and access …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_workplace_technology_support -> m11 [color="#2b4c78", penwidth=1.8, dir=back];

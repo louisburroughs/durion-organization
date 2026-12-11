@@ -11,7 +11,7 @@ context_map_link:
   carries: "AI agent and backup-and-recovery requirements proposed for approval"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/technical-standards, mgmt:subdomain/standards]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, tech:catalog/capability/ai-agent-standards-proposal, tech:catalog/contract/ai-agent-standards-proposal, tech:catalog/capability/backup-and-recovery-requirements-proposal, tech:catalog/contract/backup-and-recovery-requirements-proposal, pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent, mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk, mgmt:catalog/contract/standards-publication-and-versioning]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, tech:catalog/capability/ai-agent-standards-proposal, tech:catalog/contract/ai-agent-standards-proposal, tech:catalog/capability/backup-and-recovery-requirements-proposal, tech:catalog/contract/backup-and-recovery-requirements-proposal, pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent, mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk, mgmt:catalog/contract/standards-publication-and-versioning, ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md]
 ---
 
 # Technical standards to Standards, AI agent and backup-and-recovery requirements: cross-domain contract
@@ -73,7 +73,7 @@ Kind of interface: an **agreed message** between the Technical Team and the Mana
 | Proposed requirements are treated as binding, or published, before Standards approves them | `tech.declined.standard-proposal-binds-no-team` | Decides the proposal in Standards; publication follows approval |
 | Proposed requirements are asked for that were not sent | `tech.not-found.standard-proposal-not-found` | Checks which proposal is meant |
 | A revision names requirements that are not approved and published | `mgmt.not-found.standard-not-published` | Checks which standard is meant |
-| Returned requirements are to be sent again | `tech.undecided.standard-proposal-resubmission-after-decline` | Either side stops and raises the open question |
+| Returned requirements are sent again as a new version that does not answer each of Standards' recorded reasons | `tech.declined.resubmission-without-response-to-reasons` (new; third open register, tech3-046; replaces the retired `tech.undecided.standard-proposal-resubmission-after-decline`) | Has nothing new to decide; the returned proposal stays as returned until a new version answers each reason |
 
 ## Links
 

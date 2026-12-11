@@ -42,11 +42,11 @@ operations:
         personal_data: false
         required: always
         note: "Whether a planned purchase can name an outside provider who is one person is not recorded (contract open question 7); if it can, this flag changes."
-      - fact: "The team's budget: what of the team's budget the buying must fit"
-        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+      - fact: "The team's budget: the budget line and amount the team shares with its request"
+        from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: conditional
-        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. When missing, the budget part is 'values missing' (contract guarantee 7). While the budget is being set, it is the team's draft (contract guarantee 8; Finance 5)."
+        note: "Nothing of a team's budget passes automatically; only what the team shares with its request (third open register bss3-034, 10 December 2026). When missing, the budget part is 'values missing' (contract guarantee 7). While the budget is being set, it is the team's draft (contract guarantee 8; Finance 5)."
       - fact: "The published outside-buying limits"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
@@ -63,7 +63,6 @@ operations:
     guarantees: [4, 6, 7, 8]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
-      - "bss.undecided.team-budget-handover-to-sourcing"
     permission: "bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits"
     callers:
       roles:
@@ -100,11 +99,11 @@ operations:
         personal_data: false
         required: always
         note: "Whether a planned purchase can name an outside provider who is one person is not recorded (contract open question 7)."
-      - fact: "The team's budget: what of the team's budget the buying must fit"
-        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+      - fact: "The team's budget: the budget line and amount the team shares with its request"
+        from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: conditional
-        note: "Over the row 'team budgets', whose contract is open; meanwhile the team states it itself. When missing, the budget part is 'not given, values missing' (contract guarantee 7)."
+        note: "Nothing of a team's budget passes automatically; only what the team shares with its request (bss3-034). When missing, the budget part is 'not given, values missing' (contract guarantee 7)."
       - fact: "The published outside-buying limits"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
@@ -118,7 +117,6 @@ operations:
     guarantees: [1, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.not-ready.planned-buying-not-stated"
-      - "bss.undecided.team-budget-handover-to-sourcing"
       - "bss.undecided.purchase-above-outside-buying-limit"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/budget-and-limit-guidance/propose-budget-and-limit-guidance"

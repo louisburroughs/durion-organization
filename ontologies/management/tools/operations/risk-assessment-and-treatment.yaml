@@ -34,7 +34,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Open: its form (policy content, mgmt2-036)."
+        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Its form is per category: six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22); which six categories is open."
       - fact: "Control status"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -222,6 +222,7 @@ events:
     operation: "mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment"
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries a proposed treatment to an owner, progress back, or risk input to Governance (contract open questions 1 and 5)."
+  - "The event condition-required-by-insurer-or-risk-position keeps its id and prefix (third open register, mgmt3-050). It has two emitters, listed here and in insurance-programme-management.yaml: record-agreed-treatment for the risk position's conditions and mgmt:operation/insurance-programme-management/hand-over-condition-required for insurers'. Contract tooling reads the emitters from the operations files, never from the id prefix. The edge risk-assessment-and-treatment precedes conditions-of-employment-publication is drawn with the condition 'only where an insurer or the risk position requires a condition of employment' (mgmt3-027)."
+  - "No other event is defined: no cross-domain contract carries a proposed treatment to an owner, progress back, or risk input to Governance (contract open questions 1 and 5)."
   - "The hand-over of an obligation to Compliance stays inside Risk & Compliance (shared kernel); no cross-domain contract is needed."
   - "The secondary mode (AI-autonomous, for scoring and chasing follow-up) is not used: every command here is with a person."

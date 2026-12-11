@@ -8,10 +8,11 @@
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; row "sourcing and vendor advice"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/purchase-advice, stages 6 and 7),
 #          bss:catalog/contract/purchase-requirements-definition (the request to vendors stays with the team),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1, 2 and 3)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1, 2 and 3),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08: the eight elements of the fixed set)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers which elements make up the short fixed set compared (not yet listed), a team that is not a
+# No scenario covers a team that is not a
 # Product Team, what a quote may hold and who may see it, or what and how often the sampling covers: each is an
 # open question in the capability entry.
 Feature: Quote comparison
@@ -50,6 +51,13 @@ Feature: Quote comparison
     When a quote comparison is prepared for the team
     Then the quotes are compared against the team's purchase requirements
     And the quotes are compared on the same short fixed set of elements
+    And the fixed set is total cost over the contract term, pricing basis and currency, fit to each purchase requirement, term and notice, start date, service level, payment terms and how long the quote is valid
+
+  Scenario: An element a quote leaves out is flagged as a gap, never assumed
+    Given one quote does not state its payment terms
+    When a quote comparison is prepared for the team
+    Then the payment terms of that quote are flagged as a gap
+    And no payment terms are assumed for that quote
 
   Scenario: A comparison is issued although no quote-comparison template is published
     Given no quote-comparison template is published

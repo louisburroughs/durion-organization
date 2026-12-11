@@ -92,7 +92,7 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 - Specification: [`../specifications/preliminary-candidate-screening.feature`](../specifications/preliminary-candidate-screening.feature)
 - Rules: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md); [`../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md); [`../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md)
 - Decisions: Business Support domain map, Decisions from review, "Is a background check part of Business Support's preliminary candidate screening?" (4 December 2026).
-- Cross-domain contracts it relies on: for a Product Team, [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md); for the Business Support Team's own hiring, none exists. See open question 8.
+- Cross-domain contracts it relies on: for a Product Team, [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md); for the Business Support, Technical and Management Teams' own hiring, none exists yet (rows decided, bss3-028). See open question 8.
 
 ## Open questions
 
@@ -103,4 +103,4 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 5. Whether the team may consider a candidate the filter did not pass, and what it is told about such candidates (policy, open question 3; entry, open question 7).
 6. What the reasons must contain, and whether they are part of the applicant record (entry, open question 8).
 7. A screening where no candidate passed: what is handed over (entry, open question 9).
-8. No context-map row carries "screened candidates" from Candidate screening support to the Business Support Team's own Membership & hiring. The existing cross-domain contract is with Product Teams only, and its own open question 5 asks whether it serves other teams.
+8. *Settled in part 10 December 2026 (third open register, bss3-028):* the Business Support, Technical and Management Teams ask for screening as a Product Team does (Q-112), from their own selection capability with their own `request-screening` event, on new rows from each team's Membership & hiring to Candidate screening support; Business Support approves nothing about the request. Still open: the rows are not yet drawn, and no cross-domain contract or event id exists for them, so this capability consumes only the Product Team's request.

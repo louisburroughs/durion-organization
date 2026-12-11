@@ -11,7 +11,7 @@ context_map_link:
   carries: vendor security requirements
   maps: [ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/security-policy-risk, bss:subdomain/vendor-management]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory, "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-024)"]
 ---
 
 # Security policy & risk to Vendor management advice, vendor security requirements: cross-domain contract
@@ -34,7 +34,9 @@ Security policy & risk (Business Support Team, Data Management & Security) owns 
 | --- | --- | --- | --- |
 | The published vendor security requirements | The security requirements vendors must meet | no | Once the Security risk architect (candidate role) has approved them; published, so no request is needed |
 
-Whether an approved assessment result for a vendor also crosses by this row is Open: the row names the requirements only (open question 1).
+| The signed-off check result, read-only | Which published requirements a vendor's evidence meets and what is missing, so that Vendor management advice can explain it (`read-vendor-check-result`) | no | Once the Security risk architect has signed it off (R-11). Event `bss:event/vendor-security-requirements/vendor-assessment-result-approved` (third open register, 10 December 2026, bss3-024: the same event, added read-only here; no second contract) |
+
+The result is read, never produced, approved or declined in Vendor management advice (C-27).
 
 ## Required
 
@@ -65,7 +67,7 @@ This is a **published language**: the requirements are published once and Vendor
 | --- | --- | --- |
 | Vendor management advice relies on a requirement that is not approved | `bss.not-ready.vendor-security-requirements-not-approved` | Uses what is published; waits for the approval |
 | Its guidance needs a requirement and none is published for the matter | `bss.not-found.no-vendor-security-requirement-published` | Raises the need with the Security risk architect |
-| An assessment request or result is to cross by this link | `bss.undecided.vendor-security-requirements-handover-message` | Raises the open question (open question 1) |
+| An assessment request is to cross by this link, or a result to a destination no row names | `bss.undecided.vendor-security-requirements-handover-message` | Raises the open question (open question 2) |
 
 ## Links
 
@@ -76,7 +78,7 @@ This is a **published language**: the requirements are published once and Vendor
 
 ## Open questions
 
-1. Whether a request to assess a vendor, the vendor's evidence and the approved result cross by this row or need rows of their own. Both this side's capability and Vendor security requirements guidance are described as assessing vendors (capability entry, open question 6).
-2. No row carries the requirements to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (capability entry, open question 2).
+1. Settled (C-27; third open register bss3-024): the check is held in Security policy & risk; the signed-off result crosses here read-only by one event; a request and evidence do not cross by this row.
+2. No row carries the requirements to Contract support or the Technical Team. For the Management Team's Procurement rows are drawn (mgmt-073) with no contract; for a Product Team the result travels on [`security-policy-risk-to-purchasing-outside-services-vendor-check.md`](security-policy-risk-to-purchasing-outside-services-vendor-check.md).
 3. How Vendor management advice is told that a requirement changed (capability entry, open question 8).
 4. "Vendor" is in no glossary.

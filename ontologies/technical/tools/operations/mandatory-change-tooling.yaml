@@ -47,6 +47,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the change follows a vendor's reselection."
+      - fact: "What gives way"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: conditional
+        note: "When the tooling was late: the Management Team's consensus decision (moved date, narrowed scope, or teams proceed with their own method or proof; C-16), back on the two-way late-notice row that starts in CI/CD practices & pipeline tooling (third open register, mgmt3-040 option B, A1, tech3-016). An input fact: no cross-domain contract or event realizes the row yet."
     outputs:
       - fact: "The drafted tooling, awaiting approval"
         to: "tech:role/pipeline-tooling-engineer"
@@ -200,7 +205,7 @@ operations:
     open: true
     open_note: "Whether every team or every Product Team receives it is open (contract open question 5). Use is optional (decision, Delivery Practices & Tooling 6)."
   - id: "tech:operation/mandatory-change-tooling/issue-late-tooling-notice"
-    purpose: "Tell Shared services management that the tooling for a declared mandatory change cannot be ready by the fixed date, on the same row as for a late method."
+    purpose: "Tell Shared services management that the tooling for a declared mandatory change cannot be ready by the fixed date, from CI/CD practices & pipeline tooling on the two-way row that brings what gives way back (third open register, mgmt3-040 option B)."
     kind: command
     when_to_use: >-
       Use it when the tooling for a declared change cannot be ready by its fixed date. An AI agent may
@@ -366,5 +371,5 @@ open_questions:
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "No operation takes in the declared change or the method by an agreed link: no context-map row carries either (contract open question 4)."
   - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."
-  - "No operation takes in what gives way when the tooling is late: the Management Team's outcome (C-16; mgmt-shared-operations' record-what-gives-way) goes 'to the Technical Team' with no subdomain or row named (contract open question 9)."
+  - "What gives way when the tooling is late (C-16; mgmt-shared-operations' record-what-gives-way) comes back to CI/CD practices & pipeline tooling on the two-way late-notice row (third open register, mgmt3-040 option B, A1, tech3-016) and is taken in by propose-change-tooling as an input fact; no event is consumed until a cross-domain contract realizes that row."
   - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

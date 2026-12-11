@@ -187,7 +187,6 @@ operations:
       - "pt.not-found.capacity-plan-not-found"
       - "pt.not-ready.capacity-plan-not-approved"
       - "pt.undecided.capacity-plan-periods-undefined"
-      - "pt.undecided.capacity-cost-tracking-source-undefined"
     permission: "pt:permission/capacity-and-cost-planning/read-capacity-plan"
     callers:
       roles:
@@ -197,13 +196,13 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 5: where the tracked cost of capacity comes from is not recorded, so it is not returned; no context-map row carries the cost forecast to Team budget & P&L."
+    open_note: "Contract open question 5: no context-map row carries the cost forecast to Team budget & P&L. The tracked cost of capacity is read from the providers' own figures (contract guarantee 4; third open register pt3-047) but this query does not return it; no operation records it yet."
 
 events: []
 
 open_questions:
   - "No event is written: no context-map row, and so no cross-domain contract, carries usage trends in from Business analytics or the cost forecast out to Team budget & P&L (contract open question 5)."
   - "The approver is the capability's owning role. What that approval commits, and whether a plan that commits spend needs the team's consensus, is for the steward (contract open question 1); a builder cannot fix when a plan stands until it is answered."
-  - "No operation records the tracked cost of capacity: where the figures come from is not recorded (contract open question 3)."
+  - "No operation records the tracked cost of capacity yet. Where the figures come from is settled (contract guarantee 4; third open register pt3-047, 10 December 2026): DevOps reads the providers' own figures and Team budget & P&L reconciles them with the budget. An operation reading them would need the provider as an input, which lands in DevOps through an anti-corruption layer."
   - "No operation adjusts capacity: whether automatic adjustment belongs here or to Production infrastructure operation is not recorded (contract open question 6)."
   - "The periods a plan covers and what it must contain are not recorded (contract open question 2); a builder cannot fix the plan's shape until they are."

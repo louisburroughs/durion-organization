@@ -64,10 +64,7 @@ Settled by the sources:
 
 - Nothing is approved or returned here; the decision is taken in Technical standards approval by Management Team consensus with the CTO's agreement, so without the CTO's agreement nothing is approved (Shared Operations 1).
 - The review is not complete without the check against Business Support's security policies and Compliance's obligations (Shared Operations 2).
-
-Not settled; each is an open question:
-
-- A returned proposal is put forward again.
+- A returned proposal is put forward again: it may be, as a new version through the same route, answering each of Standards' recorded reasons, with no limit; one that does not answer each reason is declined (third open register, tech3-046, 10 December 2026).
 
 ## Rules it depends on
 
@@ -101,6 +98,6 @@ Laws: none is stated here. Whether any US federal or state law, or Canadian law,
 3. **Security and obligations check.** Decided (Shared Operations 2): required before the decision; made in this review.
 4. **Who decides.** Decided (Shared Operations 1): Management Team consensus with the CTO's agreement, in Technical standards approval. By when Standards decides is parked as policy content (survey, #1327).
 5. **The decision back.** No context-map row carries Standards' decision on these requirements back to the Technical Team; the row is one-way, into the Management Team.
-6. **After a return.** Whether a returned proposal may be revised and put forward again.
+6. **After a return.** Decided (third open register, tech3-046, 10 December 2026): it may be redrafted and put forward again as a new version, answering each recorded reason.
 7. **What the requirements hold.** None is proposed or approved; what "behaviour, autonomy and checks" must cover is not written.
 8. **Use as a check.** Three journeys use this capability to check something against approved requirements or to take them in (`mgmt:journey/ai-agent-risk-reporting`, `pt:journey/agent-tool-exposure-request`, `tech:journey/agent-action-observability-provision`) rather than to approve; whether that check sits here or in reading the published standards is not stated.

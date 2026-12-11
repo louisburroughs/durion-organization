@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-007)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-19)
 ---
 
 # Budget planning advice
@@ -70,7 +71,7 @@ The team has its draft budget (here, with the planned hire in it) reviewed again
 
 - [Financial advice is advisory](../policies/financial-advice-is-advisory.md) (`bss:catalog/policy/financial-advice-is-advisory`, draft): the team decides; advice never becomes approval.
 - [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft): the team's decision on its budget and on the hire is taken by consensus.
-- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): the "corporate personnel and budget procedures" a hire must fit. Their content is not yet defined; see Open questions.
+- [Hiring within corporate procedures](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md) (Management Team, draft): the "corporate personnel and budget procedures" a hire must fit. *Decided 10 December 2026 (third open register, P-19):* they say only what is decided: a team checks a hire against its own agreed operating budget, counting full cost (published base pay, employer taxes and benefits) for the rest of the budget period; no corporate approval; if it does not fit, the vacancy is not opened.
 - [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): roles have published pay rates (operating model, section 14, Economics: "Roles have published pay rates"). This capability does not set pay; how the published pay enters a team's budget is not recorded (see Open questions, 4).
 
 Not a rule entry, but recorded in the domain map: Business Support is funded by an agreed percentage of total company profits, so teams are not charged for this advice (Service Management; scope decision "Funding").
@@ -97,10 +98,10 @@ Only the first was examined for this draft.
 
 ## Open questions
 
-1. **The corporate personnel and budget procedures a hire must fit are not defined** (Product Team domain map, open question 3; gap on stage 2 of the journey). Until they are, it is not known whether a hire needs anything beyond the team's own budget decision, and so what this advice must check. No scenario is written for it.
+1. *Decided 10 December 2026 (third open register, P-19):* the corporate personnel and budget procedures ask nothing beyond the team's own agreed operating budget, with the hire counted at full cost for the rest of the budget period and no corporate approval. The advice checks that, and decides nothing (contract guarantee 11; scenario "A hire is advised on against the team's own budget at full cost"). `bss.undecided.corporate-budget-procedures-not-defined` retires.
 2. **Is asking for this advice required before a hire, or optional?** The journey lists the capability at stage 2, but no recorded source says a team must use it. The domain map's stance ("enables rather than gates") points to optional; that is not a recorded decision.
 3. **Which teams may use it?** The domain map scopes financial advice to Product Teams. The Technical, Business Support and Management Team journeys also use this capability for their own budgets; whether they may is not stated (gap on stage 1 of `bss:journey/budget-planning-advice`).
-4. **What the advice covers for a hire.** How the published pay for the role enters a team's budget is not recorded, nor is which employment costs beyond base pay (benefits, employer taxes, equipment) are charged to a team's budget or product P&L. Both depend on the cost-allocation and profit definitions, which are still to define (Product Team domain map, open question 4). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-human-resources`.
+4. **What the advice covers for a hire.** *Decided 10 December 2026 (P-19):* full cost, meaning published base pay, employer taxes and benefits, for the rest of the budget period. Still not recorded: how employer taxes and benefits are estimated for a role, and whether other costs (equipment) are charged to a team's budget or product P&L. Both depend on the cost-allocation and profit definitions, which are still to define (Product Team domain map, open question 4). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-human-resources`.
 5. *Decided 7 December 2026 (Financial Advisory 5):* without product results or a forecast, partial advice on the budget effect alone goes out, naming the missing inputs. Needs agreement from `pt-finance`.
 6. **Is the advice recorded, and where?** The outcome of `bss:journey/budget-planning-advice` says "with the advice recorded"; no recorded source says who keeps it or for how long. Retention would sit with Records management & retention (`bss-data-management-security`).
 7. **Service level.** How quickly a team can expect the advice is for the service catalog (`bss-service-management`); nothing is published yet.

@@ -11,6 +11,8 @@
 # Decided 7 December 2026 (steward survey, Team Management 8): work is planned first, then matched; matching reads
 #          commitment facts only (capacity, availability), never TMLU content; an AI agent may propose; a match stands
 #          on the member's acceptance within the agreed plan, with no approval by the work coordinator.
+# Decided 10 December 2026 (The Board, P-09; open-register-3/FINAL-SET.md): the commitment facts are capacity,
+#          availability and the names of the team responsibilities the member holds or covers; names only.
 # Not covered, because undecided: a member who does not accept; what follows for unmatched work.
 Feature: Work-to-commitment matching
 
@@ -39,8 +41,8 @@ Feature: Work-to-commitment matching
   Scenario: A proposed match reads commitment facts only
     Given an AI agent proposes a match of planned work to members
     When it reads the members' commitments
-    Then it reads only facts about them, such as capacity and availability
-    And it reads no content of any member's TMLU
+    Then it reads only the members' capacity, availability and the names of the team responsibilities each holds or covers
+    And it reads no content of any member's TMLU, nothing of what was committed and nothing of how well
 
   Scenario: Work that no member's commitments cover is shown as unmatched and changes no commitment
     Given planned work that no member's recorded commitments cover

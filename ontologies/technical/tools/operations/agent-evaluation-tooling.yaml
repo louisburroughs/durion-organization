@@ -34,7 +34,7 @@ operations:
       Never build in a criterion of correctness: the Product Team supplies the criteria from its own
       catalog and approved standards when it runs the tooling, and drafted or proposed AI agent
       requirements are never criteria. Never build outside a tools-development sandbox or run the
-      tooling on a product. Never use customer or personal data unless Business Support's policy allows.
+      tooling on a product. Test only with synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (P-78).
     inputs:
       - fact: "The call for evaluation"
         from: "open"
@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not recorded, so the flag is false on the footing that none is used."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built evaluation tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
@@ -65,7 +65,7 @@ operations:
       - "tech.not-ready.no-evaluation-call-stated"
       - "tech.declined.draft-requirements-not-evaluation-criteria"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.evaluation-tooling-for-replacement-model"
       - "tech.declined.outside-agent-evaluation-tooling"
     permission: "tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling"
@@ -81,7 +81,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built evaluation tooling, before any team can rely on it."
     open: true
-    open_note: "Contract open questions 1, 2 and 6: the route of a team's request, a replacement model, and what Business Support's policy allows as test data. Settled: the Product Team supplies the criteria; drafts are not criteria (AI & Agent Engineering 5)."
+    open_note: "Contract open questions 1 and 2: the route of a team's request, and a replacement model. Settled: test data (P-78, third open register); the Product Team supplies the criteria; drafts are not criteria (AI & Agent Engineering 5)."
 
   - id: "tech:operation/agent-evaluation-tooling/approve-agent-evaluation-tooling"
     purpose: "Approve built evaluation tooling, so that Product Teams can rely on it to evaluate their agents."

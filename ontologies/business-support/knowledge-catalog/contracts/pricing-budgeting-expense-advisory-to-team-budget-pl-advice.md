@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-130)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-032, P-19)
 ---
 
 # Financial advice to a Product Team's budget: cross-domain contract
@@ -43,7 +44,7 @@ The two maps word the row identically:
 
 The two ends are joined by the identical text and by the graph, which relates `bss:capability/budget-planning-advice` to `pt:subdomain/team-budget-pl`. At domain level the pattern is **Open host service** in both maps: "Financial Advisory → Product Teams ... The team decides; advice never becomes approval." (Business Support) and "Business Support → Finance ... Advice on pricing, expenses and budgets; the team decides." (Product Team; this wording leaves out "funding", see Open question 4).
 
-**Narrowed 10 December 2026 (second confirmation cycle, Q-089):** pricing advice leaves this row. It gets its own two-way row to Pricing & subscriptions and, for a proposed product, a two-way row to New product & ontology proposals; this row becomes "expense, budget and funding advice" in both maps (to be redrawn by the cartographer; the map quotes above show the wording before the change). The event `bss:event/pricing-advice/pricing-options-given` still names this contract until a contract for the pricing rows is written (Q-053; pricing advice contract, open question 11).
+**Narrowed 10 December 2026 (second confirmation cycle, Q-089):** pricing advice leaves this row. It gets its own two-way row to Pricing & subscriptions and, for a proposed product, a two-way row to New product & ontology proposals; this row becomes "expense, budget and funding advice" in both maps (the map quotes above show the wording before the change). The event `bss:event/pricing-advice/pricing-options-given` no longer names this contract: each pricing row has its own contract (third open register, bss3-032, 10 December 2026).
 
 **The team's budget comparison** reaches Business Support's advisors only on this row, inside the team's own request: the team assembles its product results, forecast and recorded spend and shares them when it asks (Financial Advisory 7; second confirmation cycle, Q-130, which retires `pt.undecided.budget-comparison-handover-not-agreed`). The dispute row (Q-095) is not a second route.
 
@@ -59,7 +60,7 @@ Not this link: the separate row "Advice on the financial effect of a service cre
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Budget advice | Whether a draft operating budget, or a planned change such as a hire, fits, reviewed against actual product results | no | When the team asks (specification, scenario "A planned hire is reviewed against the team's actual product results"). Service level: Open |
+| Budget advice | Whether a draft operating budget, or a planned change such as a hire, fits, reviewed against actual product results. For a hire, fit is checked against the team's own agreed operating budget, counting full cost (published base pay, employer taxes and benefits) for the rest of the budget period; there is no corporate approval (third open register, P-19) | no | When the team asks (specification, scenario "A planned hire is reviewed against the team's actual product results"). Service level: Open |
 | Offer of alternatives | That funding, phasing or cost alternatives are offered when the plan does not fit | no | With advice that the plan does not fit (scenario "A hire that does not fit leads to options, not a refusal") |
 | Pricing advice | No longer on this link: its own rows to Pricing & subscriptions and New product & ontology proposals (second confirmation cycle, Q-089; capability contract `pricing-advice`) | no | Not on this link |
 | Expense advice | Open | Open | Open |
@@ -104,7 +105,7 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 | --- | --- | --- |
 | The team asks without a draft operating budget | `bss.not-ready.draft-budget-missing` | Drafts the budget (Operating budget planning), then asks again |
 | There are no actual product results or forecast to review against | None: not an error. Partial advice on the effect on the budget alone goes out, naming the missing inputs (Financial Advisory 5; funding and phasing options too, open register bss-053). It replaces `bss.undecided.no-product-results-baseline` on this link | The team reads the partial advice; its decision stays its own |
-| The team asks about fit with the corporate personnel and budget procedures | `bss.undecided.corporate-budget-procedures-not-defined` | Open; advice covers the team's own budget only |
+| The team asks about fit with the corporate personnel and budget procedures | None: not an error. The procedures say only what is decided (third open register, P-19): the hire is checked against the team's own agreed operating budget at full cost for the rest of the budget period, with no corporate approval. It replaces `bss.undecided.corporate-budget-procedures-not-defined`, which retires | Reads the advice; if the hire does not fit, the team does not open the vacancy (its own check binds) |
 | Expense or funding advice cannot be given | Open | Open |
 
 ## Links

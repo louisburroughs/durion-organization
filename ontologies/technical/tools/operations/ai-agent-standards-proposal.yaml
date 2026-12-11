@@ -93,15 +93,15 @@ operations:
       - fact: "Proposed AI agent requirements"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5, 6]
+    preconditions: [1, 2, 3, 6]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.not-ready.standard-proposal-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-proposal-binds-no-team"
       - "tech.undecided.standard-proposal-content-not-defined"
-      - "tech.undecided.standard-proposal-resubmission-after-decline"
+      - "tech.declined.resubmission-without-response-to-reasons"
     permission: "tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal"
     callers:
       roles:
@@ -114,7 +114,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted requirements are the Technical Team's proposal and go to Standards."
     open: true
-    open_note: "Contract open questions 3 and 6: content, resubmission after a return. Open question 4 (consultation first) is settled: the hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034); tech.undecided.standards-consultation-before-submission removed with no replacement (Q-004, second confirmation cycle, 10 December 2026)."
+    open_note: "Contract open question 3: content. Resubmission after a return is settled (tech3-046, third open register): a new version answering each of Standards' recorded reasons, no limit. Open question 4 (consultation first) is settled: the hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034); tech.undecided.standards-consultation-before-submission removed with no replacement (Q-004, second confirmation cycle, 10 December 2026)."
 
   - id: "tech:operation/ai-agent-standards-proposal/decline-agent-requirements-draft"
     purpose: "Decline handed-over AI agent requirements, so that nothing is submitted to Standards."

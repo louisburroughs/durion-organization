@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045, bss3-048; P-15; R-09)
 ---
 
 # Team usage reporting: capability contract
@@ -29,13 +30,15 @@ Promises every team (each Product Team, the Technical Team, the Management Team 
 | --- | --- | --- | --- | --- |
 | Recorded service usage | What a team has requested and used of Business Support's services (context map: "Requests are recorded as usage") | Service usage & demand reporting (Service usage recording); Service request coordinator supplies "the recorded requests behind each report" (graph) | no: a usage record and a usage report keep only the team and the service and name no individual; the requester's name and the request as the team worded it are never copied into them (Team Management other 17; Q-110) | always |
 | The reporting period | The period a usage report covers | Open: no reporting period is defined (entry, open question 3) | no | always |
-| A wish to read a usage report | That a role of any team asks for a team's usage report, its own or another team's (Team Management other 17). An input fact, not a request Business Support approves | Team finance steward (`pt:role/team-finance-steward`), Team budget & P&L, Product Team; the roles of the other teams are not named (open question 1) | no | when a report is read |
+| A wish to read a usage report | That a role of any team asks for a team's usage report, its own or another team's (Team Management other 17). An input fact, not a request Business Support approves | Each team's budget steward, for its own team's report (R-09, bss3-077, The Board, 10 December 2026): Team finance steward (`pt:role/team-finance-steward`, Product Team), Business Support budget steward (`bss:role/bss-budget-steward`), Team budget steward (`tech:role/team-budget-steward`, Technical Team), Management budget steward (`mgmt:role/management-budget-steward`) | no | when a report is read |
+| Whether the team has fewer than 5 members | Needed to apply the small-group rule (guarantee 9) | Open: which subdomain supplies a team's size is not recorded (open question 7) | no | always, when a report is issued |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The usage report | What one team requested and used of Business Support's services in a reporting period, counted per team and per service, as information and never as a charge | Every team (Team Management other 17): Team budget & P&L, Product Team (context-map row "usage reports"; cross-domain contract below); Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team (context-map rows drawn, receiving subdomain confirmed: C-11 item 5, Q-081; no cross-domain contract yet, open question 2) | no |
+| The usage report | What one team requested and used of Business Support's services in a reporting period, counted per team and per service, as information and never as a charge | Every team (Team Management other 17): Team budget & P&L, Product Team (context-map row "usage reports"; cross-domain contract below); Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team (context-map rows drawn, receiving subdomain confirmed: C-11 item 5, Q-081; one cross-domain contract each, copied from the Product Team's, bss3-045) | no |
+| The Business Support-wide total of confidential-service use | The use of confidential services (coaching, conflict coaching) by teams with fewer than 5 members, counted together in one total and never per team (P-15) | Open: where this total is published is not recorded (open question 8) | no |
 | The usage reports issued | The same reports, to hand for the comparison of demand with capacity | Service demand analyst, Service usage & demand reporting (journey stage 1). Open: Project management in Team Management, where no context-map row reaches (open question 2) | no |
 
 ## Preconditions
@@ -53,6 +56,7 @@ Promises every team (each Product Team, the Technical Team, the Management Team 
 6. A usage report never decides how a gap between demand and capacity is closed; that remains the team's decision by consensus (same scenario; journey stage 3).
 7. Every team receives a usage report: each Product Team, the Technical Team, the Management Team and the Business Support Team itself ("Every team receives a usage report"; Team Management other 17).
 8. A usage report counts usage per team and per service only and names no individual, so it holds no personal data; the requester's name and the request as the team worded it are never copied into it ("A usage report counts per team and per service and names no one"; Team Management other 17; confirmed with Data Management & Security, Q-110, second confirmation cycle, 10 December 2026).
+9. No group under 5 is reported. For a team with fewer than 5 members, its use of a confidential service (coaching, conflict coaching) is not shown in its usage report, per team or per service; it is counted only in one Business Support-wide total ("A small team's confidential-service use is counted only in a Business Support-wide total"; P-15, bss3-062 with mgmt3-084, The Board, 10 December 2026).
 
 ## Error behaviour
 
@@ -62,9 +66,8 @@ Promises every team (each Product Team, the Technical Team, the Management Team 
 | A usage report is asked for and none has been issued for that team and reporting period | `bss.not-found.usage-report-not-issued` | Nothing is returned in its place | Ask again once the report has been issued |
 | A usage report is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The report is not provided for that purpose; no team is charged (guarantee 3) | Nothing; teams are not charged for Business Support's services |
 | A report is to be issued and no reporting period is defined | `bss.undecided.usage-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
-| The use of a confidential service is to be shown in a usage report | `bss.undecided.confidential-service-use-in-usage-report` | No coaching or TMLU content is shown (guarantee 4) and no individual is named (guarantee 8); whether a count per team and per service is enough to keep a confidential service's use from pointing at a person in a small team is open until the rule on small-team counts exists (Business Support's data classification, Data Management & Security 18; Q-110) | Stops and raises the open question (entry, open question 6) |
 
-Settled and no longer raised: who may read a usage report (every team, guarantee 2) and which teams receive one (every team, guarantee 7), both by Team Management other 17; `bss.undecided.usage-report-readers` and `bss.undecided.usage-report-for-non-product-team` are retired in `errors.md` with no replacement (Confirmation 16; for the readers code, also Q-110, 10 December 2026).
+Settled and no longer raised: how the use of a confidential service is shown for a small team (guarantee 9; P-15, The Board, 10 December 2026), so `bss.undecided.confidential-service-use-in-usage-report` is no longer raised and is to be retired with no replacement (bss3-048: "retire when bss3-062 sets the rule"). Who may read a usage report (every team, guarantee 2) and which teams receive one (every team, guarantee 7), both by Team Management other 17; `bss.undecided.usage-report-readers` and `bss.undecided.usage-report-for-non-product-team` are retired in `errors.md` with no replacement (Confirmation 16; for the readers code, also Q-110, 10 December 2026).
 
 ## Rules enforced
 
@@ -88,13 +91,15 @@ No edge to Team capacity planning is reported: its contract takes the view of ex
 - Specification: [`../specifications/team-usage-reporting.feature`](../specifications/team-usage-reporting.feature)
 - Rules: [`../policies/usage-is-not-a-basis-for-charging.md`](../policies/usage-is-not-a-basis-for-charging.md)
 - Decisions: Business Support domain map, Scope decisions, "Funding"; Decisions from review, "How does Business Support run itself?" and "What is shared on escalation?"
-- Cross-domain contracts it relies on: [`service-usage-demand-reporting-to-team-budget-pl-usage-reports.md`](service-usage-demand-reporting-to-team-budget-pl-usage-reports.md) (draft, written with this contract).
+- Cross-domain contracts it relies on: [`service-usage-demand-reporting-to-team-budget-pl-usage-reports.md`](service-usage-demand-reporting-to-team-budget-pl-usage-reports.md) (draft, written with this contract); [`service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports.md`](service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports.md), [`service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports.md`](service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports.md) and [`service-usage-demand-reporting-to-mgmt-team-budget-usage-reports.md`](service-usage-demand-reporting-to-mgmt-team-budget-usage-reports.md) (draft, bss3-045, third open register, 10 December 2026).
 
 ## Open questions
 
-1. Every team may read every team's usage report (Team Management other 17); which roles of the Technical, Management and Business Support Teams read them is a role question, parked in the Management domain map's open questions, so the tool design lists only the roles already named.
-2. Every team receives a usage report (Team Management other 17). The rows to Team budget & profit-share allocation in the Technical Team, the Management Team and the Business Support Team are drawn and their receiving subdomain confirmed (C-11 item 5, Q-081, 10 December 2026); no cross-domain contract and no agreed message exist for them yet. A row to Project management for the capacity review is not drawn.
+1. *(Closed, R-09, bss3-077, The Board, 10 December 2026.)* Each team's budget steward reads its own team's report: Team finance steward (Product Team), Business Support budget steward, Team budget steward (Technical Team), Management budget steward. Every team may still read every team's report (Team Management other 17).
+2. *(Closed, bss3-045, third open register, 10 December 2026.)* Every team receives a usage report on its own cross-domain contract, each copied from the Product Team's with only the receiver changed, all carrying the one event `bss:event/team-usage-reporting/usage-report`. Still open: a row to Project management for the capacity review is not drawn.
 3. The reporting period, the rule a report is generated by, and whether usage reports follow the reporting standards (entry, open questions 3 and 4).
 4. The plain-language summary AI may add: whether and how it is reviewed (entry, open question 5). No guarantee is written for it.
-5. Closed (Q-110, second confirmation cycle, 10 December 2026): a usage record and a usage report hold no personal data when they keep only the team and the service and name no individual, and the requester's name and the request as the team worded it are never copied into either. Still open (policy content, P): how counts of services that could point to one person in a small team are shown, which follows Business Support's data classification (Data Management & Security 18).
-6. A team with no usage in the period, and how the use of a confidential service is shown (entry, open question 6).
+5. Closed (Q-110, second confirmation cycle, 10 December 2026): a usage record and a usage report hold no personal data when they keep only the team and the service and name no individual, and the requester's name and the request as the team worded it are never copied into either. *(Closed, P-15, The Board, 10 December 2026.)* How counts that could point to one person in a small team are shown: no group under 5 is reported, and a team under 5 has its confidential-service use counted only in one Business Support-wide total (guarantee 9).
+6. A team with no usage in the period (entry, open question 6). How the use of a confidential service is shown is settled (guarantee 9).
+7. Which subdomain supplies a team's size, so the report knows whether a team has fewer than 5 members, is not recorded.
+8. Where the Business Support-wide total of confidential-service use is published, and to whom, is not recorded. P-15 also says a smaller group's reason is sent to Enterprise risk; whether that part applies to usage reports, or only to people-risk reporting (mgmt3-084), is not said, and no row runs from Service usage & demand reporting to Enterprise risk.

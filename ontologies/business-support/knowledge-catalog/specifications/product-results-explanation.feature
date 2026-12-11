@@ -8,7 +8,8 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description; a candidate),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-035)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
 #        bss:catalog/policy/financial-advice-is-advisory
@@ -69,3 +70,10 @@ Feature: Product results explanation
     When the team decides whether to adjust its prices or its budget
     Then the decision stays with the team
     And the explanation is not an approval or a refusal of anything the team plans
+
+  # Third open register, bss3-035 (10 December 2026).
+  Scenario: Another team's question on its share is a profit participation query
+    Given a team that is not a Product Team has a question about its own share of company profits
+    When it asks for an explanation of a period's results
+    Then no product results explanation is given to it
+    And its question is taken up as a profit participation query

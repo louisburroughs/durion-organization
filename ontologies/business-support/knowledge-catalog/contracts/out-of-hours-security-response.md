@@ -98,7 +98,7 @@ Not reported as edges: Reliability monitoring and Incident intake and reporting 
 
 ## Open questions
 
-1. Working hours, which roles hold the on-call rotation (a parked role question), how they are reached and how fast (entry, open question 1). That a rotation of roles answers is decided (Data Management & Security 5).
+1. Working hours, how the role on call is reached and how fast (entry, open question 1). That a rotation of roles answers is decided (Data Management & Security 5); which role holds it is answered (The Board, 10 December 2026, R-08): the Security incident responder, in turn, with the Access administrator contributing.
 2. How long to wait before an unanswered alert escalates; that it escalates to the Management Team's emergency route is decided (entry, open question 2).
 3. The route to Workplace technology & support for corporate accounts and break-glass access (entry, open question 3).
 4. What the Product Team's on-call members are given to reach this capability (entry, open question 4).

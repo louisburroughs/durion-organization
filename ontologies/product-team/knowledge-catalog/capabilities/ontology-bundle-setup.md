@@ -70,9 +70,7 @@ Settled by the graph, a catalog rule or an *Established* guideline:
 
 - Licence advice for the bundle is sought only on the team's request, never as a step of setup; the licence stays proprietary by default (second confirmation cycle, 10 December 2026, Q-129).
 
-Not settled (open questions):
-
-- Whether a prefix must be unique across Durion's products, and where prefixes are listed.
+- Each domain's steward is recorded as a role id, never a named member; who holds the role stays in the team's own records. A prefix is checked against the shared model registry before setup records it: the team checks it itself and records the new prefix there, and the registry approves nothing. Publishing part of the curated catalog is the team's consensus decision; licensing to others stays reserved outside the team (open register 3, pt3-045 oq 2, 6, 7 and conflict A4).
 
 ## Rules it depends on
 
@@ -97,9 +95,9 @@ Not settled (open questions):
 ## Open questions
 
 1. *Decided 7 December 2026 (steward survey, Product Ontology 1):* the team agrees its decision rights once by consensus here; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved under those rights. The bundle records them.
-2. Whether a steward is recorded as a role or as a named member: guide 8, step 2 (*Proposed*) names "a steward for each domain as an OKF actor (`human:<id>`)", which would be personal data in the bundle.
+2. *Decided (open register 3, pt3-045 oq 2, conflict A4):* each steward is recorded as a role id, never a named member. Guide 8, step 2 (*Proposed*) still names "a steward for each domain as an OKF actor (`human:<id>`)"; its revision needs Standards' approval.
 3. No context-map row links Catalog stewardship & change control and Business Support's Intellectual property support, although the graph relates them. *Decided in part (Product Ontology 15):* the bundle is recorded as Durion IP by notice after the inventory (so IP recording moves from stage 4 to after stage 5) and the notice is updated when origin changes. *Decided 9 December 2026 (open register pt-080):* in `pt:journey/existing-product-ontology-build` the use of `bss:capability/ip-recording` moves from stage 4 to stage 6, "Marking of historical and superseded material", after the inventory at stage 5, with no new stage. *Decided 10 December 2026 (second confirmation cycle, Q-129):* licence advice is sought only on the team's request, never as a step of setup, on the existing two-way row with Intellectual property support, widened with "licence advice for the bundle, on the team's request"; `pt.undecided.bundle-licence-advice` is retired with no replacement.
-4. No context-map row carries the team's consensus decision (Consensus decisions & escalation) or the allocation of stewardship (Responsibilities & TMLUs) into Product Ontology.
-5. Which Technical Team row, if any, carries the bundle layout, identifier and front-matter conventions to this subdomain.
-6. Whether a prefix must be unique across products and who keeps the list (guide 1 gives `wks` as an example; no register is recorded).
+4. *Decided (pt3-045 oq 4):* the consensus decision travels on row 130; the stewardship allocation on a new row from Responsibilities & TMLUs to Catalog stewardship & change control, by role (not yet drawn).
+5. *Decided (pt3-045 oq 5):* the conventions travel on the existing row 366, an input the team adopts.
+6. *Decided (pt3-045 oq 6):* the prefix is checked against the shared model registry, where the team records it.
 7. Where an existing product's bundle lives and what happens to it when the product is handed over (not examined).

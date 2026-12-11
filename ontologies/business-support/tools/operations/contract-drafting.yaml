@@ -55,6 +55,11 @@ operations:
         personal_data: true
         required: always
         note: "Drafting waits until it is on record (Risk & Compliance 12). Personal data where the counterparty is a person."
+      - fact: "A research agreement request and its facts"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+        required: conditional
+        note: "For a research agreement: Technology research & experiments is a requester on its own two-way row (Q-084; third open register, bss3-038). Drafted as a partner contract; signature stays with Signature routing. No event yet: the cross-domain contract and event ids are tech-experimentation-innovation's to write (tech3-013). Personal data where a named signatory is a person."
     outputs:
       - fact: "The drafting instruction"
         to: "external party: third-party legal expert service"
@@ -269,6 +274,7 @@ events:
 open_questions:
   - "Whether the capability covers the transaction contracts of a product's sale or spin-off (contract open question 1); no operation or event is designed for that hand-over."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "The inputs and outputs name Sales & customer contracts because a context-map row carries that hand-over; the capability is used by journeys of all four teams whose requesting subdomains have no row."
+  - "The inputs and outputs name Sales & customer contracts because a context-map row carries that hand-over, and Technology research & experiments for a research agreement (Q-084, bss3-038); the capability is used by journeys of all four teams, some of whose requesting subdomains have no row."
+  - "The research agreement request and the agreement back have no event until tech-experimentation-innovation writes the cross-domain contract for the Q-084 row (tech3-013). What a research agreement must settle (ownership of results, intellectual property, data sharing) is not defined (tech3-023)."
   - "What happens when the service cannot deliver, the draft is not accepted or the request is withdrawn is open; no decline or withdraw operation is designed."
   - "Facts are marked personal data because a draft may name a person; to be reviewed by Data Management & Security."

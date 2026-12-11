@@ -203,7 +203,8 @@ events:
     operation: "mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report"
 
 open_questions:
-  - "The size threshold that keeps a person unidentifiable in a small company is policy content, not set (Management domain map open question 13); until it is, the approval applies the merge-or-withhold rule (mgmt.not-permitted.fact-identifies-a-person; Q-044, 10 December 2026) and no operation applies a numeric threshold."
+  - "The size threshold is set (third open register, P-15, The Board, 10 December 2026): no group of fewer than 5 people is reported; the approval applies the merge-or-withhold rule to such a group, with the reason sent to Enterprise risk (mgmt.not-permitted.fact-identifies-a-person; Q-044; contract guarantee 8)."
+  - "This capability leaves stage 5 of mgmt:journey/mgmt-key-person-dependency (third open register, mgmt3-025 (b)); a team's residual key-person dependency goes into the team's own risk report."
   - "Whether the contributing subdomains supply trends already in aggregate, or this capability reads their records, is open. If it reads records, propose-people-risk-report would touch personal data and its flags change."
-  - "A team's own people-risk signal (for example a single-person dependency) and the Technical Team's outcome report have no route into this capability; no operation takes them in."
+  - "A team's own people-risk signal (for example a single-person dependency) and the Technical Team's outcome report do not come into this capability by design (Risk & Compliance 5 and 7; mgmt.not-permitted.people-risk-signal-outside-its-route); no operation takes them in."
   - "Nothing comes back from Enterprise risk on the context-map row; risk insight sharing to Organizational well-being has no row and no input is defined for it."

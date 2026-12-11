@@ -63,8 +63,8 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | A decision is asked and no AI agent requirements have been proposed through Technical standards | `mgmt.not-ready.ai-agent-requirements-not-proposed` (new) | Nothing is decided | Put the requirements forward through Technical standards |
 | Approval or return is sought before the Management Team has decided in Technical standards approval | `mgmt.not-ready.requirements-decision-not-made` (new) | The requirements are neither approved nor returned (guarantee 5) | Pass the prepared review to Technical standards approval |
 | The review is to pass to the decision before the check against security policies and obligations | `mgmt.not-ready.standard-check-not-made` | The review does not pass (precondition 2) | Make the check, then pass the review |
-| The Management Team does not approve the proposal (in Technical standards approval) | `mgmt.declined.ai-agent-requirements-returned` (new) | Nothing passes to publication (guarantee 2) | The Technical Team considers the reasons; whether it may put the proposal forward again is open |
-| A returned proposal is put forward again | `tech.undecided.standard-proposal-resubmission-after-decline` (existing, Technical Team) | Open | Stop and raise the open question (entry, open question 6) |
+| The Management Team does not approve the proposal (in Technical standards approval) | `mgmt.declined.ai-agent-requirements-returned` (new) | Nothing passes to publication (guarantee 2) | The Technical Team considers the reasons; it may redraft and put the proposal forward again as a new version, answering each reason (third open register, tech3-046) |
+| A returned proposal is put forward again as a new version that does not answer each of Standards' recorded reasons | `tech.declined.resubmission-without-response-to-reasons` (Technical Team; added by the third open register, tech3-046) | Nothing passes to the decision; the returned proposal stays as returned | Redraft to answer each recorded reason and put it forward again through the same route |
 | Proposed requirements are treated as binding, or sent for publication, before approval | `mgmt.not-ready.standard-not-approved` (existing) | Nothing binds a team (guarantee 3) | Take the proposal through Standards for approval |
 | Standards is asked to oversee, restrict or halt a product's AI agent | `mgmt.not-permitted.agent-oversight-outside-the-team` (new) | Nothing is done to the agent (guarantee 4) | Take it to the Product Team that owns the agent |
 | A revision names requirements that are not approved and published | `mgmt.not-found.standard-not-published` (existing) | Nothing is decided | Check which requirements are meant |
@@ -101,5 +101,5 @@ Promises the Technical Team, Technical standards approval and every Product Team
 3. Decided (Shared Operations 2): the check is required, and made in this review.
 4. Decided (Shared Operations 1): Management Team consensus with the CTO's agreement.
 5. No context-map row carries the decision back to the Technical Team (entry, open question 5).
-6. Whether a returned proposal may be put forward again (entry, open question 6).
+6. Decided (third open register, tech3-046, 10 December 2026): a returned proposal may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on resubmissions.
 7. Whether checking something against the approved requirements sits here (entry, open question 8).

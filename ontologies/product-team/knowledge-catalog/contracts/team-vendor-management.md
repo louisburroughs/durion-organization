@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-082)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-030, R-34, R-37, P-06)
 ---
 
 # Team vendor management: capability contract
@@ -42,7 +43,10 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 | The approval of the entry | That the accountable role approves or declines the drafted entry | Team purchasing coordinator | no | always, before an entry stands |
 | Vendor-management advice | Business Support's advice on a vendor | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asks for it |
 | Retention and legal-hold rules | How long vendor and purchase records are kept, and any hold that suspends disposal | Records management & retention (Business Support Team). Open: no context-map row carries them | no | when disposal is asked for |
-| The renewal advice-not-ready warning | That renewal advice is not ready and a notice date is near; unapproved advice is not released (Procurement Advisory 3) | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | before a notice date, when the advice is not ready |
+| The renewal advice-not-ready warning | That renewal advice is not ready and a notice date is near; unapproved advice is not released (Procurement Advisory 3). Sent 30 days before the notice date the team stated, and again 7 days before if the advice is still not ready (third open register, P-06, The Board, 10 December 2026; draft) | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | before a notice date, when the advice is not ready |
+| Renewal and exit advice | Business Support's approved advice on whether and how to renew, renegotiate or end a vendor relationship; consumed here for the renewal side, as `bss:event/renewal-and-exit-advice/renewal-and-exit-advice` (the exit side is consumed by Team vendor exit planning) | Vendor management (Business Support Team), over the row "sourcing and vendor advice" | no | when the team asked for it; a conditional input, never a precondition of a renewal or an order (pt3-030) |
+| The team's consensus on a renegotiation or an exit | That the Product Team has agreed by consensus to renegotiate with, or leave, a team vendor (R-37) | Consensus decisions & escalation (`pt:capability/consensus-decision-making`); recorded by the Consensus facilitator (R-34) | no | for a renegotiation or an exit |
+| The budget headroom and the outside-buying limit | Whether a renewal on unchanged terms fits the team budget and the published outside-buying limit | Team budget & P&L (Team finance steward, row "spend within budget"); the limit as published in the service catalog | no | for a renewal on unchanged terms |
 | The summary of an incident's outcome | The outcome of a security incident at a vendor and the notification decision, without the incident record (Procurement Advisory 10; agreed with `bss-data-management-security`, pt-082) | Security operations & incident response and Privacy & data protection, in Data Management & Security (Business Support Team), through vendor failure advice, stage 6. A context-map row is to be drawn (pt-082) | no: the summary only, not the record | when a vendor fails because of an incident; a conditional input, never a precondition |
 | Contract support's help with a single vendor's exit | Help ending one team vendor's contract, and what the contract obliges on the return of data (Legal 11) | Contract support (Business Support Team), through Contract ending and transfer support. Open: no context-map row carries it | Open, as above | when the team asks for help to end a vendor's contract |
 
@@ -52,12 +56,14 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 | --- | --- | --- | --- |
 | The team vendor record entry | That the provider is a team vendor, with its signed contract | Purchasing & outside services; Team purchasing coordinator | Open, as above |
 | The team's vendors, on request | Which vendors the team has and the contracts with them | Purchasing & outside services. The journeys also show it read by Contract support, Procurement and Product succession & continuity; no context-map row carries it there (question 3) | Open, as above |
+| The renewal decision | That a team vendor is renewed on unchanged terms, is to be renegotiated, or is to be left, recorded against the team vendor, with who decided it (the Team purchasing coordinator, or the team's consensus decision id) | Purchasing & outside services; for an exit, Team vendor exit planning (same subdomain) | no |
 
 ## Preconditions
 
 1. To file a vendor: the contract with the provider has been signed, under the delegated authority within the limits or by the Management Team above them (scenario "A signed contract is filed and the provider becomes a team vendor"; made true at stage 7 by `bss:capability/signature-routing` or `mgmt:capability/above-limit-contract-signature`).
 2. Before an entry stands: the Team purchasing coordinator has approved it (same scenario; rests on the candidate mode in the graph).
 3. Before vendor records are disposed of: no legal hold covers them (scenario "Vendor records under a legal hold are kept"). The retention period is Open (question 5).
+4. To record a renewal decision (third open register, pt3-030 and R-37, The Board, 10 December 2026): for a renewal on unchanged terms, the Team purchasing coordinator decides and the renewal fits the team budget and the outside-buying limit; for a renegotiation or an exit, the Product Team has agreed it by consensus (scenarios "The Team purchasing coordinator renews a team vendor on unchanged terms" and "A renegotiation or an exit stands only on the team's consensus").
 
 ## Guarantees
 
@@ -72,7 +78,9 @@ Promises a Product Team, and those who ask it about its vendors, that the team v
 
 9. A summary of an incident's outcome and the notification decision, without the incident record, is a conditional input to the team's handling of a failing vendor and never a precondition of anything here; the operation `record-vendor-incident-summary` records its receipt (pt-082, 9 December 2026; scenario "An incident summary is taken in and holds nothing up").
 
-It promises nothing about a vendor's performance, about when a review is due, or about who decides a renewal (questions 1 and 4).
+10. A renewal decision is recorded only as R-37 sets it: the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit stands only on the team's consensus, never on the coordinator alone, a vote or a tie-breaker. Renewal advice is a conditional input and never a precondition of the decision or of an order (pt3-030). Recording the decision signs nothing, gives no notice and pays nothing; an exit then follows Team vendor exit planning (same scenarios, and "Renewal advice is an input, never a precondition").
+
+It promises nothing about a vendor's performance or about when a review is due (question 4).
 
 ## Error behaviour
 
@@ -88,7 +96,11 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Disposal is asked for and a legal hold covers the records (precondition 3) | `pt.declined.vendor-records-under-legal-hold` (*new*) | The records are kept (guarantee 5) | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention schedule sets no period for vendor and purchase records | `pt.undecided.vendor-record-retention-period` (*new*) | The records are kept | Stop and raise the open question (question 5) |
 | The team's vendor record is to be read by a subdomain outside Purchasing & outside services that no context-map row links for it | `pt.undecided.signed-vendor-contract-handover-not-agreed` (*new*; narrowed in open register 2: the signed contract's arrival is settled by Finance 12 and no longer raises it) | Nothing crosses on an unrecorded link | Stop and raise the open question (question 3) |
-| A renewal, a renegotiation or an exit is to be recorded as decided | `pt.undecided.vendor-renewal-decision-route` (*new*) | Open: no rule says whether the accountable role or the team's consensus decides | Stop and raise the open question (question 1) |
+| A renegotiation or an exit is to be recorded and the team has not reached consensus on it (precondition 4) | `pt.declined.consensus-not-reached` (existing) | Nothing is recorded; the vendor relationship is unchanged (guarantee 10) | Bring it to the team's consensus decision; if the team cannot agree, the common route applies: Business Support's facilitation, then the Management Team's decision, which binds the team once the team and facilitation have both failed (K-03) |
+| A renewal on changed terms, or outside the team budget, is to be recorded on the Team purchasing coordinator's decision alone | New code needed (proposed in the third open register notes as pt.not-permitted.renewal-beyond-coordinator-authority) | Nothing is recorded (guarantee 10) | Bring it to the team's consensus as a renegotiation, or confirm the budget first |
+| A renewal is above the outside-buying limit and the Management Team has not decided it | `pt.not-ready.above-limit-item-not-decided` (existing) | Nothing is recorded as renewed | Send it to the Management Team for its decision (Above-limit purchase decision) |
+
+Retired here (third open register, pt3-030, once R-37 was answered): `pt.undecided.vendor-renewal-decision-route`, no replacement.
 
 ## Rules enforced
 
@@ -122,7 +134,7 @@ Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capa
 
 For the steward:
 
-1. **Who decides a renewal, a renegotiation or an exit**: settled in part (Legal 10): such decisions are taken in Purchasing & outside services. Whether the accountable role or the team by consensus takes them is still open; the answer would add an approval or a consensus precondition.
+1. Settled (Legal 10; third open register, R-37 and pt3-030, The Board, 10 December 2026): such decisions are taken in Purchasing & outside services. The Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation, an exit and the exit plan are the team's by consensus. Precondition 4, guarantee 10, three scenarios and the operation `record-vendor-renewal-decision` follow.
 
 Parked:
 

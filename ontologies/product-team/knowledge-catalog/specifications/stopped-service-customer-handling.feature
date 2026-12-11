@@ -8,9 +8,10 @@
 #          ontologies/product-team/domain-models/journey-map.md (Answering a customer whose service is stopped for non-payment),
 #          ontologies/management/domain-models/journey-map.md (Stopping and resuming service for non-payment, stage 4 and outcome)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-34: 90 days, draft)
 # Not covered, because undecided: the steps a customer takes to pay; whether customer success acts on a
-# stopped account; the set period after which a stopped subscription ends; whether a credit or refund may be
+# stopped account; how the 90-day period is published to the team; whether a credit or refund may be
 # considered for a stopped account.
 # See Open questions in capabilities/stopped-service-customer-handling.md.
 Feature: Stopped-service customer handling
@@ -58,4 +59,11 @@ Feature: Stopped-service customer handling
     Given a customer's service is stopped for non-payment
     When the customer asks whether the subscription will end because of the stop
     Then the customer is told that a subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded
-    And no end date is stated while the period is not set
+    And no end date is stated while the period is not published to the team
+
+  # Open register 3, P-34 (The Board, 10 December 2026; draft, needs evidence).
+  Scenario: Once the period is published, the customer is told the subscription ends 90 days after the stop
+    Given a customer's service is stopped for non-payment
+    And the period of 90 days after the stop is published to the team
+    When the customer asks whether the subscription will end because of the stop
+    Then the customer is told that it ends 90 days after the stop unless paid, with reminders at 30 and 60 days

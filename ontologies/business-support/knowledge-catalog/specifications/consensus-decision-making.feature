@@ -25,13 +25,12 @@
 #          to it (steward survey, Coaching & Advice 6).
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
 #          returns the matter to the team.
-# Settled (Management Strategy & Governance 6 and 7; open register 2, pt2-039): the same route and reading hold for
-#          every other matter (binding only on a reserved matter), and a team that still cannot reach consensus after
-#          the matter has returned sends it to The Board with each member's position. Specified in
-#          escalation-to-management-team.feature.
-# Decided 10 December 2026 (The Board, open register 2 confirm-apply, BOARD-ANSWERS.md C-02 A; ROUND-2-OUTCOME.md
-#          Q-086 option B): the board's answer comes back through Governance, binds the team and is recorded as the
-#          board's answer, never as the team's decision.
+# Decided 10 December 2026 (The Board, E-0 to E-3; open-register-3/REVISIT.md): the same route holds for every other
+#          matter: facilitation, then the Management Team for a decision, which binds the team except on a hiring
+#          decision, where it is input and the matter goes back to the team. The consensus steward sends the matter and records the decision as the
+#          Management Team's. The team never sends a matter to The Board. This replaces Strategy & Governance 6,
+#          pt2-039, C-02 A and Q-086 option B (the board's answer recorded by the team) and C-32 as far as it concerns
+#          the board's answer binding a team. Further specified in escalation-to-management-team.feature.
 Feature: Consensus decision-making
   Making the Business Support Team's own collective decisions by consensus of its members.
 
@@ -102,19 +101,11 @@ Feature: Consensus decision-making
     Then that candidate is the team's selection
     And no candidate is selected while consensus is not reached
 
-  # The Board, C-02 A (10 December 2026); open register 2 confirm-apply, Q-086 option B.
-  Scenario: The board's answer binds the team and is recorded as the board's answer
-    Given the team still could not agree a matter after an escalation's outcome returned it
-    And the matter was put to the board through Governance
-    When the board's answer comes back through Governance
-    Then the matter is settled for the team by the board's answer
-    And it is recorded as the board's answer, not as what the team decided
-
-  # The Board, C-32 (10 December 2026): on a hiring decision the board's answer is direction, not a decision.
-  Scenario: On a hiring decision the board's answer is direction and the team still reaches consensus
-    Given the team still could not agree a hiring decision after an escalation's outcome returned it
-    And the matter was put to the board through Governance
-    When the board's answer comes back through Governance
-    Then it is recorded as the board's answer, not as what the team decided
-    And the team must still reach consensus itself
-    And nobody is handed over for employment on the board's answer alone
+  # The Board, E-2 and E-3 (10 December 2026).
+  Scenario: The Management Team's decision binds the team and is recorded as its own
+    Given the team could not agree a matter that is not a hiring decision
+    And the matter was facilitated and then sent to the Management Team
+    When the Management Team's decision comes back
+    Then the matter is settled for the team by the Management Team's decision
+    And the Business Support consensus steward records it as the Management Team's decision, not as what the team decided
+    And nothing is sent from the team to The Board

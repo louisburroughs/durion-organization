@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/contract/team-and-consolidated-bookkeeping
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-38)
 ---
 
 # Central revenue collection
@@ -58,7 +59,7 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- How long a receipt that cannot be attributed waits in the suspense account (that it waits there is settled: Finance & Investor Relations 7).
+- How long a receipt that cannot be attributed waits in the suspense account outside a wind-down (that it waits there is settled: Finance & Investor Relations 7; at a wind-down it waits 12 months, P-38, draft).
 - How refunds, service credits, chargebacks and sales tax collected reduce or stay out of what is attributed as a team's revenue.
 - How collected revenue passes from the billing service to the finance system, which are separate systems (gap in *Billing subscriptions and collecting revenue*, stage 5).
 - The billing provider or the bank has not reported or settled receipts.
@@ -96,7 +97,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Settled (Finance & Investor Relations 7, 7 December 2026):** a receipt that cannot be attributed to a team, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until attributed. How long it waits and what happens if it is never attributed are not stated.
+1. **Settled (Finance & Investor Relations 7, 7 December 2026):** a receipt that cannot be attributed to a team, or a late receipt for a product that has ended, waits in a suspense account and is in no team's revenue until attributed. *At a wind-down* (The Board, P-38, third open register, draft, "needs evidence"): unmatched money waits 12 months, then is returned to the payer if known, otherwise handled as unclaimed-property law requires (US state law, depending on the payer's state, which is not listed; not researched). Outside a wind-down, how long it waits is not stated.
 2. What "revenue by team" contains: whether refunds, service credits, chargebacks and sales tax collected are taken out before attribution, and when revenue counts as earned. The revenue recognition policy sits in `mgmt:capability/accounting-policy-maintenance` and is not defined.
 3. How revenue passes from the billing service to the finance system: no capability covers that interface (journey map gap).
 4. What "cash receipts" contains and when it is supplied (as collected, or as settled into the corporation's bank account), and how it is matched to the bank's receipts.

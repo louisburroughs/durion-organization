@@ -65,9 +65,9 @@ Decided 7 December 2026 (steward survey):
 - When a change of behaviour is rolled back, the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
 - A Technical Team check the team adopts into its pipeline runs as one of Delivery pipeline operation's checks in DevOps, and this subdomain reads its ontology results (Product Development 8).
 
-Not settled (open questions):
+Decided 10 December 2026 (third open register, pt3-043.5):
 
-- Where the line falls between a change of meaning and an ordinary fix.
+- A change is a change of meaning when it alters the wording of an accepted catalog entry, the outcome of an accepted specification scenario, or a contract guarantee; anything else is an ordinary fix. A disputed case is settled by the team's consensus under its decision rights, and is treated as a change of meaning until then, so the catalog is updated first.
 
 ## Rules it depends on
 
@@ -92,6 +92,6 @@ Not settled (open questions):
 
 1. *Decided* (Product Ontology 1): under the team's decision rights.
 2. *Decided* (Product Ontology 10): a finding, blocking only under an approved standard or an adopted check.
-3. Where the line falls between a change of meaning and an ordinary implementation fix, and who decides it for a given piece of planned work.
+3. Where the line falls between a change of meaning and an ordinary implementation fix, and who decides it for a given piece of planned work. *Decided* (third open register, pt3-043.5, 10 December 2026): see Exceptions and contract guarantee 10; `pt.undecided.change-of-meaning-or-fix` retires with no replacement.
 4. No context-map row carries planned work that needs uncatalogued behaviour from Product engineering or Project management to Catalog stewardship & change control (`pt:catalog/contract/feature-implementation`, open question 7), nor tells Product engineering that the catalog is ready.
 5. Whether the team must use the Technical Team's validation tooling, or may check with its own (the Technical Team demonstrates rather than polices).

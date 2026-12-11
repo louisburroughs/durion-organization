@@ -64,7 +64,7 @@ Candidate, from the graph:
 ## Ends when
 
 - For the filing: the signed contract is recorded in the team vendor record, on the Team purchasing coordinator's approval, and the provider is a team vendor (outcome of `pt:journey/outside-service-contracting`: "A signed contract with the provider is in place and recorded, and the provider is a team vendor").
-- For a review or renewal: the outcome is not specified here. Whether the decision to renew, renegotiate or exit is the accountable role's or the team's by consensus is open (question 2).
+- For a review or renewal: the renewal decision is recorded against the team vendor (`record-vendor-renewal-decision`): the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit is the team's by consensus (R-37, third open register, 10 December 2026).
 - A vendor relationship ends when the vendor is exited; the records are then kept for as long as the retention schedule says.
 
 ## Exceptions
@@ -117,7 +117,7 @@ Other teams' journeys:
 ## Open questions
 
 1. **How the signed contract reaches Purchasing & outside services.** Settled in part (Finance 12): the signature result goes to Outside service contracting, in this subdomain. No context-map row yet carries it from Contract support or from Governance. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
-2. **Who decides a renewal, a renegotiation or an exit**: the accountable role (graph mode reason: "a person's decision") or the team by consensus (the journey "Reviewing and renewing a team vendor", stage 3, uses Consensus decision-making). For the steward.
+2. Settled (third open register, R-37 and pt3-030, The Board, 10 December 2026): the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation, an exit and the exit plan are the team's by consensus (stage 3 of "Reviewing and renewing a team vendor" uses Consensus decision-making). `pt.undecided.vendor-renewal-decision-route` is retired with no replacement.
 3. **Where the signed copy is kept.** Stage 8 lists this capability beside Corporate records keeping (Management Team). Whether the team keeps the signed contract, a copy, or only a reference to it is not recorded. Needs agreement from `mgmt-strategy-governance`.
 4. **What a performance review tests, and how often**, is not recorded; Business Support publishes review guidance, which is advice.
 5. **The retention period for vendor and purchase records** is not recorded.

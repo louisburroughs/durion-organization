@@ -30,8 +30,9 @@ operations:
       Use it once an architecture decision is in an architecture decision record of the Technical Team held
       in Architecture decision practice (ADRs). Link it to the business decision it implements, recorded
       with a stable id (a domain map's Decisions from review row, a team decision record or a DDR), or mark
-      it "no business decision" with a reason. An AI agent may do this with no person present; the
-      Reference architect reviews a sample afterwards.
+      it "no business decision" with the reason the Reference architect wrote from what the team told it
+      (R-49). An AI agent may make links with no person present; the Reference architect reviews a sample
+      afterwards.
     when_not_to_use: >-
       Never for a decision that is not recorded, for a business decision with no stable id or that cannot
       be found, or for a Product Team's records (the Product Team links its own). A link changes, approves
@@ -47,6 +48,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Any record with a stable id: a domain map's Decisions from review row, a team decision record or a DDR (steward survey, Architecture & Standards 1). Where it sits varies, so no single source node is named. Not needed when the decision implements none (Architecture & Standards 3)."
+      - fact: "The reason for a \"no business decision\" mark"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: conditional
+        note: "When the decision implements no business decision. The Reference architect always writes the reason, from what the recording team tells it (The Board, R-49, third open register, 10 December 2026). An AI agent never writes the reason: it records the mark only with the reason the Reference architect gave."
     outputs:
       - fact: "Decision link"
         to: "tech:subdomain/architecture-decision-practice-adrs"
@@ -73,7 +79,7 @@ operations:
       moment: after_effect
       what_is_approved: "That a sample of the links made since the last review resolves to the business decision each architecture decision implements; never either decision."
     open: true
-    open_note: "Contract open question 2: the sample size and what follows a wrong link. Product Teams' records, what counts as a business decision record and a decision with no business decision are decided (steward survey, Architecture & Standards 1 to 3)."
+    open_note: "Contract open question 2: the sample size and what follows a wrong link. Product Teams' records, what counts as a business decision record and a decision with no business decision are decided (steward survey, Architecture & Standards 1 to 3); who writes the 'no business decision' reason is decided (the Reference architect, R-49)."
 
   - id: "tech:operation/business-decision-traceability/check-decision-links"
     purpose: "Check which architecture decision records carry a link that resolves, and report those that are not linked."

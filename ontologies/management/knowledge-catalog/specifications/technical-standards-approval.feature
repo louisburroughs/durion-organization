@@ -8,8 +8,9 @@
 #          bss:catalog/policy/security-policies-published-once-for-every-team,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-098),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-053, mgmt2-098)
-# Not covered, because undecided: whether a security standard binds only once approved here; resubmission after a return;
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-053, mgmt2-098),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046; R-22)
+# Not covered, because undecided: whether a security standard binds only once approved here;
 # how a refused retirement reaches the Technical Team; when an approved standard starts to bind.
 # See Open questions in capabilities/technical-standards-approval.md.
 Feature: Technical standards approval
@@ -29,6 +30,25 @@ Feature: Technical standards approval
     Then it is returned to the Technical Team with reasons
     And it binds no team
     And the approved standards in force are unchanged
+
+  Scenario: A returned proposal may be put forward again, answering each recorded reason
+    Given Standards has returned a proposal to the Technical Team with reasons
+    When the Technical Team redrafts it and puts it forward again as a new version through the same route
+    And the new version answers each of Standards' recorded reasons
+    Then Standards takes it as a new proposal
+    And no limit applies to how often a proposal is put forward again
+
+  Scenario: A resubmission that does not answer each recorded reason is declined
+    Given Standards has returned a proposal to the Technical Team with reasons
+    When a new version is put forward that does not answer each of the recorded reasons
+    Then it is declined as a resubmission without a response to the reasons
+    And the approved standards in force are unchanged
+
+  Scenario: The Standards steward records the consensus decision
+    Given the Management Team has decided a proposal by consensus with the CTO's agreement
+    When the decision is recorded
+    Then the Standards steward records it, with the CTO's agreement
+    And the consensus facilitator contributes the team's record of the consensus
 
   Scenario: Without the CTO's agreement nothing is approved
     Given the Management Team has reached consensus to approve a proposal

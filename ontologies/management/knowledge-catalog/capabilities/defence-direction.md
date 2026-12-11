@@ -81,7 +81,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO, once Governance lists it; the board for material matters. Still open: the limits and what makes a matter material (journey gap, stage 6).
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO, once Governance lists it; the board for material matters. *Decided 10 December 2026 (third open register, P-24 and R-18):* the Disputes and claims lead is the relabelled Disputes and claims coordinator; a matter is material if it is above the board's material figure, admits wrongdoing publicly, is a criminal or regulator action, restricts a product or involves a founder or a board member, and the CEO decides in between. Still open: the figures (journey gap, stage 6).
 2. *Decided in principle (steward survey Risk & Compliance 14):* the defence of an insured claim follows the policy's consent terms, checked through Insurance programme management. Still open: the terms (no policy recorded).
 3. No context-map row carries a request for records, or the records produced, between Disputes & claims and Records management & retention; the rows carry legal hold requests only. Needs agreement from `bss-data-management-security`.
 4. No context-map row carries provisions and costs arising from the case to Accounting & financial reporting. Needs agreement from `mgmt-finance-investor-relations`.

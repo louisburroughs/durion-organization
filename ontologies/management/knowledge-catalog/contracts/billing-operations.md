@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-30)
 ---
 
 # Billing operations: capability contract
@@ -66,7 +67,7 @@ Promises a Product Team and the corporation that every fee due on a subscription
 4. A payment that is not collected is detected and passed on for follow-up, and the fee is never left owing on customer credit ("A payment that is not collected is found and no credit is given"; policy, point 4).
 5. Sales tax on a billed fee is handled by the billing provider ("Sales tax on a billed fee is handled by the billing provider"; policy, point 5).
 6. Billing does not attribute revenue to a team, stop or resume service, or record anything in the books: those are other capabilities' (entry, Where it sits; no scenario).
-7. A first fee the customer starts within the approved offering is collected with no person present; no separate cap is required. A start outside the approved offering, and, where the owner of billing has set the optional cap in billing service configuration, a charge above it, are held for a person to confirm ("A start outside the approved offering goes to a person"; point 3).
+7. A first fee the customer starts within the approved offering is collected with no person present. The cap on such an unattended first fee is the highest first-period price in the approved offering, with no fixed dollar figure (The Board, P-30, third open register item mgmt3-074, 10 December 2026, draft). A start outside the approved offering, and a first fee above the cap, are held for a person to decide ("A start outside the approved offering goes to a person"; "A first fee above the highest first-period price is held for a person"; point 3; P-30).
 
 ## Error behaviour
 
@@ -119,7 +120,7 @@ Edges to other capabilities of the journey *Self-service sign-up to an active su
 
 1. What billing does when a self-service order and payment method are taken, and whether activation waits for the first collected fee (entry, open questions 1 and 2). Activation itself is the Product Team's Pricing & subscriptions, and billing runs in-house on a bought service (Finance & Investor Relations 5). The edge to order handling is `requires` one way; if activation waits on a collected payment the two depend on each other and the order must be decided.
 2. Whether billing waits for the trade screening result (entry, open question 3): no precondition is claimed.
-3. *Settled* (Go-to-Market 5): the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over; Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (entry, open question 4). Go-to-Market 4 also settles that a self-service first fee by card or prepayment runs with no person present, so invoicing and collection of it are unattended. Conflict 15 (confirmed 9 December 2026) confirms this and names Shared Operations 15: a person confirms any irreversible or outward effect beyond a customer-started first fee within the approved offering; a cap on unattended amounts is optional, no figure given.
+3. *Settled* (Go-to-Market 5): the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over; Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (entry, open question 4). Go-to-Market 4 also settles that a self-service first fee by card or prepayment runs with no person present, so invoicing and collection of it are unattended. Conflict 15 (confirmed 9 December 2026) confirms this and names Shared Operations 15: a person confirms any irreversible or outward effect beyond a customer-started first fee within the approved offering; a cap on unattended amounts is optional, no figure given. *Superseded in part* (The Board, P-30, third open register, 10 December 2026, draft): the cap is the highest first-period price in the approved offering, with no fixed dollar figure; above it a person decides.
 4. When fees fall due and what an invoice contains (entry, open question 5).
 5. Whether the team may read the billing record of its customers (entry, open question 6): the readiness and record queries are open to the team's roles only as a question.
 6. Where payment details are held and which security and privacy policy binds billing data (entry, Personal data).

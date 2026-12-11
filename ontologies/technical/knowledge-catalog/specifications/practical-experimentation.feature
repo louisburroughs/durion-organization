@@ -15,11 +15,11 @@
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The second scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a
 # recorded decision. The sixth and seventh scenarios rest on AI & Agent Engineering 9, extended to every
-# technology trial (Q-118; The Board, C-10, 10 December 2026).
-# Not covered, because undecided: who judges that a given licence allows evaluation use (evidence); which
-# data may enter the sandbox; where experiment records are kept and for how long; how findings reach
-# Build-or-buy evaluation and Automation & agent tooling; a reply to an origin team. See Open questions in
-# capabilities/practical-experimentation.md.
+# technology trial (Q-118; The Board, C-10, 10 December 2026). The eighth rests on The Board's R-52 and the
+# ninth on P-78 (open register 3, BOARD-ANSWERS.md and FINAL-SET.md, 10 December 2026).
+# Not covered, because undecided: what a given licence permits (evidence); whether public data and Durion's
+# own non-personal artifacts may enter the sandbox (point to confirm); a reply to an origin team. See Open
+# questions in capabilities/practical-experimentation.md.
 Feature: Practical experimentation
 
   Scenario: An experiment runs in a tools-development sandbox and nothing of it runs in production
@@ -53,7 +53,7 @@ Feature: Practical experimentation
 
   Scenario: A trial starts before the full checks only where the licence allows evaluation use without signing
     Given a technology has been chosen for a trial and its vendor and licence checks are not done
-    And the technology's own licence allows evaluation use without anyone signing for Durion
+    And the trial owner has judged that the technology's own licence allows evaluation use without anyone signing for Durion
     When a sandbox trial is asked for
     Then the trial may start in a tools-development sandbox
     And no customer data is used in it
@@ -63,3 +63,16 @@ Feature: Practical experimentation
     And licence clearance has not been given
     When a sandbox trial is asked for
     Then no trial starts
+
+  Scenario: The trial owner judges the licence and unclear terms go to Contract counsel
+    Given a technology has been chosen for a trial and its vendor and licence checks are not done
+    And the trial owner, the Agent tooling engineer for an agent framework or otherwise the Technology researcher, finds the licence terms unclear
+    When a sandbox trial is asked for
+    Then the question goes to Contract counsel
+    And no trial starts until Contract counsel has answered
+
+  Scenario: Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) enter the trial's sandbox
+    Given a trial is set up in a tools-development sandbox
+    When the trial would use customer data or personal data
+    Then that data does not enter the sandbox
+    And the trial runs on synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts

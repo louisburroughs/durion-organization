@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-046 codes 52 and 56)
 ---
 
 # Feedback loop closure: capability contract
@@ -58,8 +59,11 @@ Promises customers who gave feedback that they are told what became of it, what 
 5. A declined reply is not given ("A declined reply is not given").
 6. No reply is given about feedback that is not in the body of feedback; such feedback is added there first, so every reply traces to the consolidated record ("Feedback not yet in the body of feedback is added before a reply"; Customer Experience 7).
 7. A reply reaches customers through Customer success & accounts and Customer support, and not directly from Customer feedback & discovery ("Customers hear the outcome through Customer success & accounts and Customer support"; steward survey, Product Evolution 19).
+8. Feedback the round did not consider gets a reply that it was received and is kept for a later round ("Feedback the round did not consider is acknowledged and kept"; open register 3, pt3-046 code 52).
+9. A reply never promises a date, unless the roadmap item is agreed and handed to planning ("A reply promises no date before the item is handed to planning"; same source).
+10. A customer who asked not to be contacted gets no reply ("A customer who asked not to be contacted gets no reply"; same source).
 
-It promises nothing about timing or delivery dates, about feedback the round did not consider, or about customers who have left or asked not to be contacted (open questions 4 to 6). It changes nothing on the roadmap.
+It promises nothing about a customer who has left (open question 6), or about whether one reply goes per customer, item or round (open question 5). It changes nothing on the roadmap.
 
 ## Error behaviour
 
@@ -74,7 +78,7 @@ It promises nothing about timing or delivery dates, about feedback the round did
 | The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
 | A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
 | The roadmap outcome is to be taken from Product roadmap & improvement and no agreed message carries it | `pt.undecided.roadmap-outcome-handover-not-agreed` | Open: nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
-| A reply must say something about feedback the round did not consider, about timing, or is for a customer who has left or asked not to be contacted, and no rule says what | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open questions 4 and 6) |
+| A reply is for a customer who has left, and no rule says whether or what (narrowed, open register 3, pt3-046 code 52; the other cases are settled by guarantees 8 to 10) | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open question 6) |
 
 ## Rules enforced
 
@@ -107,6 +111,6 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 1. Whether reporting back to customers sits in Customer feedback & discovery (the capability is a proposal).
 2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery. Needs agreement from `pt-product-evolution`.
 3. Settled (steward survey, Product Evolution 19): customers are reached through Customer success & accounts and Customer support. Still open: how customers are split between them, and the context-map rows that carry the reply.
-4. What a customer is told about feedback the round did not consider, about an item held but not scheduled, and about timing.
+4. Settled (open register 3, pt3-046 code 52): feedback the round did not consider is acknowledged as received and kept for a later round; no date is promised unless the item is agreed and handed to planning (guarantees 8 and 9). What is said of an item held but not scheduled follows the same two rules.
 5. Whether one reply goes per customer, per item of feedback or per round.
-6. What follows when a customer has left or asked not to be contacted. No law is stated on contacting customers (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
+6. What follows when a customer has left. Whether a former customer may be contacted depends on Business Support's privacy policy (`bss-data-management-security`). A customer who asked not to be contacted gets no reply (guarantee 10). No law is stated on contacting customers (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).

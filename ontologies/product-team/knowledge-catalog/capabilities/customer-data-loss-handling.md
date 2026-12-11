@@ -70,7 +70,7 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- A security cause is found behind the loss. Business Support's help then passes the case to Security operations & incident response (`bss:catalog/contract/data-loss-recovery-support`, guarantee 4), but what becomes of this capability's handling and its report is not recorded (open question 2).
+- A security cause is found behind the loss. Business Support's help then passes the case to Security operations & incident response (`bss:catalog/contract/data-loss-recovery-support`, guarantee 4), and the case moves to Incident response with Security operations; a first report already sent to Enterprise risk stands (third open register, pt3-047, 10 December 2026; open question 2).
 - Whether affected customers must be told, and on what terms (gap, `mgmt:journey/customer-data-loss-risk-report`, stage 3; depends on the customer contracts and on the US states, and if relevant Canadian provinces, involved, which are not listed).
 - What the report contains, when it is sent and whether it may identify a customer (open question 1).
 - Who approves a restore when SRE leads recovery (`pt.undecided.restore-approver-in-incident`).
@@ -105,7 +105,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 ## Open questions
 
 1. **What the report contains**, when it is sent (once at the end, or also as the loss is handled), and whether it may identify a customer (`mgmt:catalog/contract/enterprise-risk-register`, Inputs and open question 6). For the steward: whether the report is sent once after the data is recovered or as soon as the loss is known would change the order of stages 1 and 2 of `mgmt:journey/customer-data-loss-risk-report`. Needs agreement from `mgmt-risk-compliance`.
-2. **A security cause found during handling:** whether this capability stops and the case becomes a security incident handled jointly with Security operations, and whether a report still goes to Enterprise risk. Needs agreement from `bss-data-management-security`.
+2. **A security cause found during handling.** Settled (third open register, pt3-047, 10 December 2026, with `bss-data-management-security` and `mgmt-risk-compliance` consenting): the case moves to Incident response with Security operations, and a first report already sent stands. `pt.undecided.data-loss-security-cause-handling` is retired.
 3. **Keeping affected customers informed:** the graph relates the capability to Customer support, but no context-map row carries anything from SRE to Customer support.
 4. **Notice to affected customers:** whether it is owed depends on the customer contracts and on the states and provinces involved; no source is in the RAG.
 5. **Personal data:** the lost data may include personal data; what the record of the loss and the report may hold about people is not recorded, and the flags have not been reviewed by Data Management & Security.

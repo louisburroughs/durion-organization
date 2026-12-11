@@ -10,11 +10,12 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
-# Not covered, because undecided: what happens when no retention period is published for what a sandbox holds;
-# the limits of unattended upkeep themselves (who sets them is decided); how the notice that a sandbox is
-# no longer needed arrives; which contents of a sandbox are records; whether retirement waits for
-# migration help to end.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-71, P-76; The Board,
+#          10 December 2026; P-71 needs evidence)
+# Not covered, because undecided: the figure of the monthly spending cap; periods for kinds of record other
+# than write-ups and agent logs; how the notice that a sandbox is no longer needed arrives; whether
+# retirement waits for migration help to end.
 # See Open questions in capabilities/sandbox-upkeep.md.
 Feature: Sandbox upkeep
 
@@ -55,12 +56,29 @@ Feature: Sandbox upkeep
     Given a tools-development sandbox to be retired holds records still to be kept
     When the sandbox is retired
     Then the records are moved to the record store in Tools-development sandboxes, under the retention schedule of Records management & retention
-    And the records are held as a restricted store where personal data is in them
+    And the records are held in a read-only store
     And the sandbox is reported as retired only once the records have moved
 
-  Scenario: Unattended upkeep stays inside the limits the Technical Team agreed
-    Given Tools-development sandboxes has proposed limits for unattended upkeep
-    And the Technical Team has not reached consensus on them
+  Scenario: Unattended upkeep stays inside the limits The Board set
+    Given a monthly spending cap for sandbox upkeep is set
+    When upkeep with no person present applies a security patch or minor update, rebuilds a sandbox from its recorded definition, or retires a sandbox idle for 30 days with nothing linked to it
+    Then the action is done within the cap
+    And a person reviews it afterwards
+
+  Scenario: Anything else is not done with no person present
+    Given a sandbox needs a major version change, a new outside service or a data import, or is to be retired while still in use
+    When upkeep is to do it with no person present
+    Then nothing is done unattended
+    And a person does it or decides not to
+
+  Scenario: Nothing is done unattended while no spending cap is set
+    Given no figure is set for the monthly spending cap
     When upkeep is to update or retire a sandbox with no person present
     Then nothing is updated or retired with no person present
-    And once the team has agreed the limits, unattended upkeep stays inside them and a person reviews it afterwards
+
+  Scenario: Records of a retired sandbox are kept read-only for the set periods
+    Given a retired sandbox's write-ups and agent logs have moved to the record store in Tools-development sandboxes
+    Then only the Sandbox steward and the role that made a record can read it, and every read is logged
+    And nobody can change the records
+    And write-ups are kept while their item is in the register plus one year, and agent logs for 90 days
+    And a record under a legal hold is kept while the hold applies, whatever its period

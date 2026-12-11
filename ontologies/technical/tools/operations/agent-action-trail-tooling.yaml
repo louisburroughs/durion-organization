@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not recorded, so the flag is false on the footing that none is used."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built trail tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
@@ -65,7 +65,7 @@ operations:
       - "tech.not-ready.no-trail-call-stated"
       - "tech.undecided.agent-log-retention-rules-not-received"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.agent-tooling-for-corporate-systems"
       - "tech.declined.outside-agent-action-trail-tooling"
     permission: "tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling"
@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built trail tooling's completeness, before any team can rely on it."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 6: route of a team's need, retention rules for agent logs, corporate systems, and what Business Support's policy allows as test data. Settled: the split with observability (AI & Agent Engineering 6)."
+    open_note: "Contract open questions 1, 2 and 4: route of a team's need, retention rules for agent logs, and corporate systems. Settled: the split with observability (AI & Agent Engineering 6); test data is synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only (P-78, third open register)."
 
   - id: "tech:operation/agent-action-trail-tooling/approve-agent-action-trail-tooling"
     purpose: "Approve built trail tooling as complete, so that Product Teams can rely on it to trace their agents."

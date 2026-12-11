@@ -32,6 +32,8 @@ Widened (bss-038, open register): it also collects the Technical Team's own memb
 
 Decided (open register 2, bss2-042): the part of that feedback which is about Business Support's people-practice materials and training is handed to People-practice training & materials (`bss:capability/people-practice-materials-feedback`), aggregated, with no member names and no assessment, development-plan or coaching content, under the cross-domain contract [Mentoring & skill growth to People-practice training & materials](../contracts/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback.md) (draft; its context-map row is proposed and not yet drawn). Feedback on a member's own development stays in the Technical Team; the hand-over is feedback, not a gate. Business Support reads it among the sources of a training gap (bss2-040).
 
+Decided (third open register, The Board, 10 December 2026; draft): raw member feedback on talent practices is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months (P-72, marked as needing evidence). At stage 2 of `tech:journey/talent-practice-review` no role is added for a member giving feedback: the Talent pathway steward is accountable, the Capability assessor contributes, and Business Support's trainer leaves the stage (R-48).
+
 The capability is a proposal in the graph (`basis: proposal`). The Technical domain map names mentoring and learning in Mentoring & skill growth and the safeguard that the Technical Team is "neither a second-class team nor a permanent holding area"; it does not name a review of learning.
 
 ## Where it sits
@@ -44,7 +46,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Capability assessor (`tech:role/capability-assessor`).
 - Contributing: Mentor (`tech:role/mentor`; "Evidence of skill growth from mentoring and experiments"); Talent pathway steward (`tech:role/talent-pathway-steward`; "Adjustment of mentoring approach and mentor matching"). Decided that the Talent pathway steward does not approve an adjustment: the Mentor and the member agree it (Talent Development 8).
-- The member whose progress is checked takes part, but no role for the person in development is in any graph.
+- The member whose progress is checked takes part, but no role for the person in development is in any graph. No role is added for a member giving feedback on talent practices either (R-48).
 
 ## How it is done
 

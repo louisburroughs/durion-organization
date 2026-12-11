@@ -12,6 +12,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 4)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-06)
 ---
 
 # Service level performance reporting
@@ -28,7 +29,7 @@ The graph relates the capability to the other subdomain of the domain, where the
 
 ## Roles
 
-Candidates from the graph; none is agreed.
+Candidates from the graph. The Board chose this split on 10 December 2026 (R-06, bss3-074, third open register); the roles stay candidates until agreed.
 
 - **Accountable:** Service demand analyst (`bss:role/service-demand-analyst`).
 - **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Request and response records for the measurement". Service catalog owner (`bss:role/service-catalog-owner`): "Published service levels as the measurement baseline".
@@ -90,7 +91,7 @@ The sources describe performance by service ("how each service performs"), not b
 
 ## Open questions
 
-1. **Closed (Service Management 4):** the capability is wanted and sits in Service catalog & service levels, beside Service level definition, feeding stage 1 of the shortfall journey. Still open: whether its accountable role changes from the Service demand analyst to the Service catalog owner (the decision names the subdomain, not a role; parked with the role questions).
+1. **Closed (Service Management 4):** the capability is wanted and sits in Service catalog & service levels, beside Service level definition, feeding stage 1 of the shortfall journey. *(Closed, R-06, bss3-074, The Board, 10 December 2026.)* The accountable role stays the Service demand analyst; the Service catalog owner and the Service request coordinator contribute.
 2. **No service level has a value, and Service level definition has no catalog entry.** Until a level is published, nothing can be measured against it.
 3. **What is measured.** The graph's reason speaks of "request timestamps". What a service level promises (a time to respond, a time to finish, something else), per service, is not recorded, so neither is the measurement.
 4. **The period a report covers, and how often performance is measured.** Not recorded. The usage report's "reporting period" is also undefined.

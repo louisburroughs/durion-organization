@@ -86,7 +86,7 @@ Turns a promising team-specific result into a general form and proves it works b
 | --- | --- | --- | --- |
 | 1 | Generalization out of the origin team's terms | Innovation generalization, Model reuse compatibility assessment | Innovation generalizer, Technology researcher, Semantic registry curator |
 | 2 | Preparation of validation environments | Sandbox provisioning, Non-production isolation | Sandbox steward |
-| 3 | Cross-context validation<br>*Gap:* Whether validation may use a willing Product Team's own product-development sandbox, besides the Technical Team's, is not decided. | Cross-context validation, Ontology consistency checking | Innovation generalizer, Sandbox steward, Ontology quality toolsmith |
+| 3 | Cross-context validation | Cross-context validation, Ontology consistency checking | Innovation generalizer, Sandbox steward, Ontology quality toolsmith |
 | 4 | Reuse readiness assessment<br>*Gap:* The evidence that counts as 'ready' is not defined. | Reuse readiness assessment | Innovation generalizer, Innovation disseminator |
 | 5 | Report to the origin team | Product Team innovation intake | Innovation generalizer, Innovation liaison (Product Team) |
 
@@ -156,8 +156,8 @@ Works with a university or the research community on a shared research question,
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Identification of the partner and question | Research partnership coordination, Research agenda setting | Technology researcher |
-| 2 | Alignment with strategic partnerships<br>*Gap:* Which Management subdomain agrees to a research partnership, and on which context-map row, is not decided (that Management Team agreement is needed is decided: Talent Development 11). | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
-| 3 | Research agreement<br>*Gap:* Ownership of results and intellectual property, data sharing and signature authority are not defined (delegated signature limits are a known gap). | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team) |
+| 2 | Alignment with strategic partnerships | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
+| 3 | Research agreement<br>*Gap:* What the research agreement must settle (ownership of results, intellectual property, data sharing) is not defined. | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team) |
 | 4 | Joint experiments | Practical experimentation, Sandbox provisioning, Non-production isolation | Technology researcher, Sandbox steward |
 | 5 | Recording of shared results<br>*Gap:* Publication of results and their review are not covered. | Research partnership coordination | Technology researcher |
 
@@ -233,7 +233,7 @@ Sets up, keeps and retires a non-production sandbox in which the Technical Team 
 | 1 | Request for a sandbox<br>*Gap:* No capability covers requesting a sandbox. | Team work planning | Technology researcher, Agent tooling engineer |
 | 2 | Sourcing of the sandbox infrastructure<br>*Gap:* Whether sandbox infrastructure is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided. | Workplace technology planning (Management Team), Corporate vendor management (Management Team), Budget tracking | Workplace technology planner (Management Team), Team budget steward |
 | 3 | Provisioning of the sandbox | Sandbox provisioning | Sandbox steward, Agent tooling engineer, Ontology quality toolsmith |
-| 4 | Isolation and security set-up<br>*Gap:* Rules for which data may enter a sandbox (for example no customer data) belong to Business Support's security and privacy policies and are not yet stated. | Non-production isolation, Security policy and standards (Business Support Team) | Sandbox steward, Security risk architect (Business Support Team) |
+| 4 | Isolation and security set-up | Non-production isolation, Security policy and standards (Business Support Team) | Sandbox steward, Security risk architect (Business Support Team) |
 | 5 | Upkeep of the sandbox | Sandbox upkeep | Sandbox steward, Technology researcher |
 | 6 | Retirement of the sandbox<br>*Gap:* Disposal of sandbox contents against the retention schedule (Records management & retention) has no capability here. | Sandbox upkeep | Sandbox steward |
 
@@ -291,7 +291,7 @@ Takes a need or a promising practice from discovery to a tested, documented onto
 | 5 | Validation of the method beyond its origin<br>*Gap:* No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only. | Cross-context validation | Innovation generalizer, Ontology methodologist, Domain modeler (Product Team) |
 | 6 | Packaging and documentation of the method | Innovation packaging, Adoption documentation | Innovation disseminator, Ontology methodologist |
 | 7 | Offer of the method with coaching | Ontology method coaching, Adoption support | Ontology methodologist, Innovation disseminator |
-| 8 | Retirement of a superseded method<br>*Gap:* No capability covers retiring a superseded ontology method or telling teams that still use it. | – | Ontology methodologist |
+| 8 | Retirement of a superseded method | Domain modeling and context mapping method, Knowledge graph and catalog method | Ontology methodologist |
 
 ### Revising the product-ontology guidelines
 
@@ -649,7 +649,7 @@ Takes a new or revised portable generator from design to a release Product Teams
 | --- | --- | --- | --- |
 | 1 | Intake of the input contracts | OpenAPI specification generation, Permissions file tooling | API contract steward, MCP generator maintainer |
 | 2 | Building of the generator | MCP tool catalog generation | MCP generator maintainer |
-| 3 | Check of the permission mapping against security policy | MCP tool catalog generation, Security policy and standards (Business Support Team) | Standards proposer, MCP generator maintainer, Security risk architect (Business Support Team) |
+| 3 | Check of the permission mapping against security policy | MCP tool catalog generation, Security policy and standards (Business Support Team) | MCP generator maintainer, Security risk architect (Business Support Team) |
 | 4 | Testing of the generator in a sandbox | Sandbox provisioning, Cross-context validation | MCP generator maintainer, Sandbox steward, Innovation generalizer |
 | 5 | Release and registration of the generator version | Recommendation and adoption register | Component maintainer, MCP generator maintainer |
 | 6 | Generation of the product's MCP tool catalog | MCP catalog generation (Product Team), Agent tool exposure (Product Team) | Contract and tool curator (Product Team), Product engineer (Product Team) |
@@ -878,10 +878,10 @@ Builds the tools that automate the end of a customer subscription, to the proces
 | 2 | Mapping of the steps to automate<br>*Gap:* Which steps are automated and which stay with a person (for example a customer's agreement to data return) is not decided. | Customer off-boarding automation tooling | Off-boarding automation engineer, Agent tooling engineer |
 | 3 | Building and sandbox testing of the tools | Customer off-boarding automation tooling, Sandbox provisioning, Non-production isolation | Off-boarding automation engineer, Sandbox steward |
 | 4 | Check against privacy requirements for data return and deletion<br>*Gap:* Which US state privacy laws apply to a customer's data depends on where the customer is; not recorded. | Privacy requirements publication (Business Support Team) | Privacy officer (Business Support Team) |
-| 5 | Validation beyond the originating team | Cross-context validation | – |
-| 6 | Reuse readiness, licence check and component intake | Reuse readiness assessment, Vendor and licence assessment, Component intake | – |
+| 5 | Validation beyond the originating team | Cross-context validation | Innovation generalizer, Off-boarding automation engineer |
+| 6 | Reuse readiness, licence check and component intake | Reuse readiness assessment, Vendor and licence assessment, Component intake | Innovation generalizer, Sourcing analyst, Component maintainer, Off-boarding automation engineer |
 | 7 | Release and documentation for Product Teams | Adoption documentation | Component maintainer, Innovation disseminator |
-| 8 | Documentation and adoption support | Adoption documentation, Component adoption support | – |
+| 8 | Documentation and adoption support | Adoption documentation, Component adoption support | Innovation disseminator, Component maintainer, Off-boarding automation engineer |
 | 9 | Fitting into the product's off-boarding steps | Customer off-boarding (Product Team), Customer environment closure (Product Team) | Customer success partner (Product Team), Delivery engineer (Product Team) |
 
 ### Revising off-boarding automation after a process change
@@ -965,7 +965,7 @@ Takes a need for an architectural or coding standard from a request or a proven 
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Intake of the request or candidate pattern<br>*Gap:* No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives. | Pattern catalog curation, Decision input to standards | Standards proposer, Reference architect |
+| 1 | Intake of the request or candidate pattern | Pattern catalog curation, Decision input to standards, Standards proposal drafting | Standards proposer, Reference architect |
 | 2 | Drafting of the proposed standard | Standards proposal drafting | Standards proposer, Reference architect |
 | 3 | Incorporation of security and privacy policy | Security policy incorporation, Security policy and standards (Business Support Team), Privacy requirements publication (Business Support Team) | Standards proposer, Security risk architect (Business Support Team), Privacy officer (Business Support Team) |
 | 4 | Consultation with the teams the standard would bind<br>*Gap:* No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided. | – | Standards proposer, Product engineer (Product Team) |
@@ -1512,7 +1512,7 @@ Warns the teams that adopted a pipeline, monitoring or contract tool when it is 
 | --- | --- | --- | --- |
 | 1 | Confirmation of the fault<br>*Gap:* A fault in delivery tooling is warned about by the subdomain that supplied it, through the one register, not through Adopter fault notification (Experimentation & Innovation 4) | – | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
 | 2 | Identification of adopters | Recommendation and adoption register | Component maintainer |
-| 3 | Warning of adopters | Pipeline tooling provision, Monitoring tooling provision | Innovation disseminator, Pipeline tooling engineer |
+| 3 | Warning of adopters | Pipeline tooling provision, Monitoring tooling provision | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
 | 4 | Release of the corrected tooling | Pipeline tooling provision, Monitoring tooling provision | Pipeline tooling engineer, Observability tooling engineer |
 | 5 | Uptake by teams | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
 
@@ -1604,7 +1604,7 @@ Fills a skill gap that mentoring and experiments do not cover with a course or c
 | --- | --- | --- | --- |
 | 1 | Identification of the uncovered skill | Development planning, Learning effectiveness review | Mentor, Capability assessor |
 | 2 | Check of programmes Business Support already offers | External training programme sourcing (Business Support Team) | People-practice trainer (Business Support Team) |
-| 3 | Choice of training provider and course<br>*Gap:* Whether a training purchase needs the Management Team's procurement, and under what limit, is not defined (outside-buying limits are a known gap). | External training and certification, Vendor selection guidance (Business Support Team) | Mentor, Sourcing advisor (Business Support Team) |
+| 3 | Choice of training provider and course | External training and certification, Vendor selection guidance (Business Support Team) | Mentor, Sourcing advisor (Business Support Team) |
 | 4 | Budget check | Budget tracking, Team purchase payment (Management Team) | Team budget steward, Payables specialist (Management Team) |
 | 5 | Completion and recording of the certification | External training and certification | Mentor |
 | 6 | Application of the new skill in experiments | Experiment-based learning | Mentor |
@@ -1757,7 +1757,7 @@ Keeps a member who is ready but not selected by any team from becoming stuck, so
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Detection of the unselected member<br>*Gap:* What counts as a long time is not defined, and should not be set here. | Advancement and transfer reporting, Transfer candidate availability | Talent pathway steward |
+| 1 | Detection of the unselected member | Advancement and transfer reporting, Transfer candidate availability | Talent pathway steward |
 | 2 | Review with the member and mentor | Readiness review, Development planning | Capability assessor, Mentor |
 | 3 | Advancement within the Technical Team as an alternative<br>*Gap:* Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided. | Readiness review, Advancement criteria definition | Talent pathway steward |
 | 4 | Coaching support for the member | Individual management coaching (Business Support Team) | Self-management coach (Business Support Team) |
@@ -1791,7 +1791,7 @@ Checks whether onboarding, assessment, mentoring and training produce the growth
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Review of learning effectiveness | Learning effectiveness review | Capability assessor, Mentor, Talent pathway steward |
-| 2 | Collection of member feedback | Engagement measurement (Management Team), Learning effectiveness review | People-practice trainer (Business Support Team), Reward and retention specialist (Management Team) |
+| 2 | Collection of member feedback | Engagement measurement (Management Team), Learning effectiveness review | Talent pathway steward, Capability assessor, Reward and retention specialist (Management Team) |
 | 3 | Agreement on changes to the approach | Team process improvement, Consensus decision-making | Consensus facilitator, Work coordinator |
 | 4 | Sharing of improvements with other teams | Cross-team improvement sharing | Improvement walk host (Business Support Team), Work coordinator |
 
@@ -1929,15 +1929,15 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus on an issue after the steps available to it
-- **Outcome:** The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)
+- **Outcome:** The Management Team has decided the matter and the Consensus facilitator has recorded its decision, which binds the team only on a decision that belongs to the team, after the team and facilitation have both failed to reach consensus, and has been carried out; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus (The Board, E-0 to E-3 and K-03, 10 December 2026)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving a TMLU commitment shortfall (this domain)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
 | 2 | Preparation of the escalation | Escalation to Management, Escalation process history (Business Support Team) | Consensus facilitator |
-| 3 | Resolution by the Management Team<br>*Gap:* Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
-| 4 | Recording and carrying out of the resolution | Team decision record keeping, Team work planning | Consensus facilitator, Work coordinator |
+| 3 | Decision by the Management Team<br>*Gap:* The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20); whether the Governance rules steward also takes part is not stated. Management consults Coaching & Advice on steps already taken before it decides. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
+| 4 | Recording and carrying out of the Management Team's decision | Team decision record keeping, Team work planning, Escalation to Management | Consensus facilitator, Work coordinator |
 
 ### Handling a declared conflict of interest or conduct concern in a team decision
 

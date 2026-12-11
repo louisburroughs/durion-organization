@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/records-disposal]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)", "ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)", "ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-53)"]
 ---
 
 # Records disposal
@@ -57,10 +57,12 @@ Settled by a recorded source:
 - **Applicant records are disposed of by their holder, Candidate screening support**, through Non-hire record disposal, under Records management & retention's rules (Business Support steward survey, People Enablement 2).
 - **Records still to be kept from a retired tools-development sandbox** move to a Technical Team record store under Records management & retention's rules (Technical steward survey, Experimentation & Innovation 1). The store sits in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule and, where personal data is in it, as a restricted store with a named holder (open register tech-047, decided 9 December 2026).
 
+- **How product records are disposed of, and how that is proved** (The Board, 10 December 2026, P-53, pt3-058; policy content, `status: draft`; needs evidence): deletion from production with backups expiring normally (key destruction where allowed); vendors delete and confirm in writing; a content-free disposal record (class, store, date, method, hold check, role). Periods follow the schedule. Asked as the Product Team's question; it is the disposal method this capability sets for records held inside a product.
+
 Not settled; each is an open question:
 
-- What the disposal method is, for any kind of record or system (open question 4).
-- What evidence a holder returns, and whether it is checked (gap in `bss:journey/retention-and-disposal-cycle`, stage 6).
+- What the disposal method is for records held outside a product (open question 4); for product records see P-53 above.
+- Whether the content-free disposal record (P-53) is checked once it reaches Records management & retention (gap in `bss:journey/retention-and-disposal-cycle`, stage 6).
 - What counts as an exception a role approves (open question 5).
 - No retention period is published for any kind of record, so nothing can be disposed of by rule today.
 

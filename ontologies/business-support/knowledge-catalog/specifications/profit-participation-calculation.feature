@@ -12,7 +12,8 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-018),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-005),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-006),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-01, P-20)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
 # Written for bss:journey/new-product-economics, stage 5, which leaves that journey by the decision of
 # 7 December 2026 (Financial Advisory 10). Roles named here are candidates from the knowledge graph.
@@ -76,3 +77,18 @@ Feature: Profit participation calculation
     When the team allocates its share to marketing, bonuses or R&D
     Then the allocation is the team's own decision
     And the Business Support Team makes no payment and records nothing in the books
+
+  # Third open register, R-01 (10 December 2026).
+  Scenario: Issue is approved by someone other than the calculator
+    Given the team's profit participation was calculated by one holder of the Profit participation calculator role
+    And Accounting & financial reporting has confirmed the calculated allocation against the books
+    When the issue to the team is to be approved
+    Then it is approved by a different holder of the Profit participation calculator role
+    And the person who calculated it cannot approve its issue
+
+  # Third open register, P-20 (10 December 2026).
+  Scenario: A credit or refund counts in the period the books record it
+    Given a service credit or refund to a customer of the team's product is recorded in the books in a later period
+    When the team's profit participation is calculated
+    Then the credit or refund counts as a cost, and so lowers profit and participation, only in the period the books record it
+    And no closed period is reopened for it

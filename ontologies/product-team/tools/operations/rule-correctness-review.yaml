@@ -42,7 +42,7 @@ operations:
         from: "pt:role/catalog-steward"
         personal_data: true
         required: always
-        note: "A support question or incident report may hold a customer's details; flagged until decided (contract open question 5). No row carries it in from Customer support or Product engineering (open question 4)."
+        note: "A support question or incident report may hold a customer's details; de-identified before review, or used under a privacy impact check with restricted access (decided 10 December 2026, P-67; contract guarantee 11). Still flagged, since it may hold personal data at source. No row carries it in from Customer support or Product engineering (open question 4)."
     outputs:
       - fact: "The rule under review"
         to: "pt:role/catalog-steward"
@@ -60,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided 7 December 2026 (Product Ontology 12): rules due for review are picked by the method's criteria. Still open: how a suspected error reaches the review from Customer support (contract open question 4)."
+    open_note: "Decided 7 December 2026 (Product Ontology 12): rules due for review are picked by the method's criteria; what the criteria say was decided 10 December 2026 (P-61: signal, high risk or 12 months old; contract guarantee 9). Still open: how a suspected error reaches the review from Customer support (contract open question 4)."
 
   - id: "pt:operation/rule-correctness-review/check-rule-against-evidence"
     purpose: "Gather the practitioner evidence and real cases and compare them with the rule, using the Technical Team's method, for the person judging."
@@ -80,7 +80,7 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
         required: always
-        note: "Flagged until it is decided whether review evidence may hold personal data (contract open question 5)."
+        note: "May hold personal data at source; names, contacts and account ids are removed before review, or the evidence is used only after a privacy impact check with access restricted to the review (decided 10 December 2026, P-67; contract guarantee 11)."
       - fact: "The method for checking that a rule is right"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
@@ -100,11 +100,11 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: true
     preconditions: [1, 3, 4]
-    guarantees: [2, 3, 6, 7]
+    guarantees: [2, 3, 6, 7, 11]
     errors:
       - "pt.not-ready.rule-review-evidence-not-held"
       - "pt.provider-unavailable.rule-correctness-method-unavailable"
-      - "pt.undecided.personal-data-in-rule-review-evidence"
+      - "pt.not-ready.rule-review-evidence-not-de-identified"
       - "pt.not-found.rule-review-not-found"
     permission: "pt:permission/rule-correctness-review/check-rule-against-evidence"
     callers:
@@ -115,7 +115,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided 7 December 2026 (Product Ontology 12): the rule correctness review method applies, or the review is recorded as done without it. Still open: whether the evidence may hold personal data (contract open question 5)."
+    open_note: "Decided 7 December 2026 (Product Ontology 12): the rule correctness review method applies, or the review is recorded as done without it. Decided 10 December 2026 (P-67): evidence is de-identified first, or used under a privacy impact check with restricted access. Still open: the rule text is not yet in Business Support's privacy policy, and pt.not-ready.rule-review-evidence-not-de-identified is to be added to errors.md."
 
   - id: "pt:operation/rule-correctness-review/record-review-outcome"
     purpose: "Record the Catalog steward's judgement on a reviewed rule: confirmed, found wrong, or to be remodeled."
@@ -131,23 +131,25 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: true
         required: always
-        note: "Flagged as its evidence is (contract open question 5)."
+        note: "Flagged as its evidence is; de-identified unless a privacy impact check allows otherwise (P-67; contract guarantee 11)."
       - fact: "The Catalog steward's judgement"
         from: "pt:role/catalog-steward"
-        personal_data: true
+        personal_data: false
         required: always
-        note: "Whether the role or the person judging is recorded is not decided; flagged until it is."
+        note: "The judging role is recorded by role id, never a person's name (decided 10 December 2026, R-39)."
     outputs:
       - fact: "The review outcome"
         to: "pt:role/catalog-steward"
         personal_data: false
+      - fact: "The review outcome"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
     preconditions: [1, 3, 4]
-    guarantees: [1, 2, 3, 4, 7]
+    guarantees: [1, 2, 3, 4, 7, 10]
     errors:
       - "pt.not-permitted.consistency-is-not-correctness"
       - "pt.not-ready.rule-review-outcome-not-judged"
       - "pt.not-permitted.rule-review-changes-no-meaning"
-      - "pt.undecided.rule-review-outcome-record-not-defined"
       - "pt.not-found.rule-review-not-found"
     permission: "pt:permission/rule-correctness-review/record-review-outcome"
     callers:
@@ -156,7 +158,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Where an outcome, and especially a confirmation, is recorded, and whether the Catalog steward judges alone, are open (contract open questions 3 and 7)."
+    open_note: "Decided 10 December 2026 (third open register, pt3-043.15): every outcome, including a confirmation, is a review entry in the rule's Domain Decision Record in Model decision record (contract guarantee 10). Still open: whether the Catalog steward judges alone (contract open question 7)."
 
   - id: "pt:operation/rule-correctness-review/hand-over-rule-finding"
     purpose: "Pass a rule found wrong to Catalog error correction, or a rule to be remodeled to Domain modeling & context mapping, with the evidence that shows it."
@@ -176,7 +178,7 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
         required: always
-        note: "Flagged until decided (contract open question 5)."
+        note: "De-identified before review, or used under a privacy impact check with restricted access (P-67; contract guarantee 11). Still flagged, since it may hold personal data at source."
     outputs:
       - fact: "The rule found wrong, with the evidence"
         to: "pt:subdomain/catalog-stewardship-change-control"
@@ -185,7 +187,7 @@ operations:
         to: "pt:subdomain/product-roadmap-improvement"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [4, 5, 6, 8]
+    guarantees: [4, 5, 6, 8, 11]
     errors:
       - "pt.not-ready.rule-review-outcome-not-judged"
       - "pt.not-permitted.rule-review-changes-no-meaning"
@@ -246,4 +248,4 @@ events:
 open_questions:
   - "No event is emitted: the finding passes to Catalog error correction and Domain modeling & context mapping, both in the Product Ontology domain; no row carries it to Product engineering (contract open question 4)."
   - "The row 'The method for checking that a rule is right' is carried by the Technical Team's cross-domain contract; a version of the method is consumed by check-rule-against-evidence (added 10 December 2026 under point 23 of The Board's confirmations). The Technical Team owns what it exposes."
-  - "The evidence, the comparison and the judgement are flagged as personal data until decided; the flags have not been reviewed by Data Management & Security."
+  - "The evidence and the comparison stay flagged as personal data: P-67 (10 December 2026) has them de-identified before review, but where that is impossible they are used under a privacy impact check. The judgement is no longer flagged (R-39). The handed-over findings stay flagged as their evidence is; whether de-identified evidence lets the flags be cleared is for Data Management & Security, which has not reviewed them."

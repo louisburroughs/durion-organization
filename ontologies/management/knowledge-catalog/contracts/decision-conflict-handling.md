@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 ---
 
 # Decision conflict handling: capability contract
@@ -37,7 +38,7 @@ Promises the Management Team's members that a member's personal stake in one of 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| That the member has declared the stake and stood aside | The declaration; nothing is judged. Open: what standing aside covers | Consensus decisions & escalation (Consensus decision-making); at stage 6 also Membership & hiring (Member selection) | yes; held in Consensus decisions & escalation |
+| That the member has declared the stake and stood aside | The declaration, noted in one line with the reason; nothing is judged (guarantee 10) | Consensus decisions & escalation (Consensus decision-making); at stage 6 also Membership & hiring (Member selection) | yes; held in Consensus decisions & escalation |
 | That no personal stake was raised | That the decision proceeds unchanged | Consensus decisions & escalation (Consensus decision-making) | no |
 | A disputed stake, referred | The stake, the matter and that it is disputed | Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance, complaint intake in Employment & separation; for a C-level subject, the board, as recorded (steward survey decision, Team Management 9, as amended in review). No context-map row carries it | yes |
 
@@ -57,15 +58,17 @@ Promises the Management Team's members that a member's personal stake in one of 
 7. An undisputed stake is not judged, and no handling is recorded beyond the declaration ("An undisputed stake is not judged"; Team Management 10).
 8. A disputed stake is not settled by the team: it goes to Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance to complaint intake in Employment & separation; for a C-level subject to the board ("A disputed stake goes to Governance's intake"; "A disputed stake of someone working in Governance goes to Employment & separation"; "A disputed stake of a C-level executive goes to the board"; Team Management 9, as amended in review).
 9. When the holder of the consensus facilitator role has the stake, another member holds that role for the case ("Another member holds the facilitator role when the facilitator has the stake"; Team Management 9).
+10. A member who stands aside may give facts when asked, then leaves the discussion and takes no part in the consensus; the team's record notes, in one line, that the member stood aside and why ("A member who stands aside gives facts, then leaves"; third open register P-40, mgmt3-080, The Board, 10 December 2026; an input to Governance's conflict-of-interest rule).
+11. On a member's own TMLU the member's stake is handled as [Member TMLU agreement](member-tmlu-agreement.md) guarantee 7 says (third open register P-27, mgmt3-071): the member may give facts and views, does not count in the team's consent on its side, and still agrees or declines as a party.
 
-It promises nothing about whether standing aside means leaving the discussion, the consensus or both: the rule is not in a catalog (open question 1).
+It promises nothing about what counts as a personal stake: the rule is not in a catalog (open question 1).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A stake is raised and no matter is before the team for its collective decision | `mgmt.not-ready.no-matter-before-team` | Nothing is handled | Bring the matter to the team's consensus decision first |
-| A stake is declared and the rule's content is not available, so what standing aside covers cannot be told | `mgmt.undecided.personal-stake-in-decision` | Open: no source says whether the member leaves the discussion, the consensus or both | Stops and raises the open question with Governance, which sets the rule |
+| A stake is raised and the rule's content is not available, so whether it counts as a personal stake cannot be told | `mgmt.undecided.personal-stake-in-decision` (to be narrowed: what standing aside covers is set by P-40, and a member's own TMLU by P-27) | Open: no source says what counts as a personal stake | Stops and raises the open question with Governance, which sets the rule |
 | A stake comes to light after the team has decided | `mgmt.undecided.personal-stake-found-after-decision` | Open: whether the decision stands is not recorded | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
@@ -93,7 +96,7 @@ Edges to capabilities of `mgmt:journey/mgmt-member-hiring` only.
 
 ## Open questions
 
-1. What Governance's conflict-of-interest rule says: what counts as a personal stake, and whether standing aside means leaving the discussion, the consensus or both. It is not in a catalog or in the RAG.
+1. What Governance's conflict-of-interest rule says: what counts as a personal stake. It is not in a catalog or in the RAG. *Settled (The Board, 10 December 2026):* what standing aside covers (P-40, guarantee 10) and a member's stake in its own TMLU (P-27, guarantee 11); both are draft and are inputs to Governance's rule.
 2. No context-map row carries the rule from Governance to the Management Team's own Consensus decisions & escalation, none carries Business Support's facilitation of a decision to it, and none carries a disputed stake to Governance's intake or to complaint intake in Employment & separation. No cross-domain contract was written and the tool design has no event.
 3. *Settled (Team Management 10):* anyone may raise a stake, and the member declares it. Whether members declare interests ahead of every decision is not recorded.
 4. *Settled (Team Management 9, as amended in review):* guarantees 8 and 9. A disputed stake is referred as guarantee 8 says and is not an error; `mgmt.undecided.personal-stake-disputed` is no longer raised (second open register, Confirmation 16). Which route applies to a C-level executive who works in Governance is not said.

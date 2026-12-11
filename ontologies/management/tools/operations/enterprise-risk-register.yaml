@@ -42,7 +42,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The Management Team's own report is assembled by mgmt:capability/team-risk-reporting in its Project management and agreed by consensus (The Board, second confirmation cycle, C-14). Each team's report comes from its Project management on its own context-map row (Management context map: Product Teams, Business Support Team and Technical Team tables, and the row Project management to Enterprise risk)."
+        note: "Once a quarter, within 15 working days of quarter end, holding top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (third open register, P-32). From each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The Management Team's own report is assembled by mgmt:capability/team-risk-reporting in its Project management and agreed by consensus (The Board, second confirmation cycle, C-14). Each team's report comes from its Project management on its own context-map row (Management context map: Product Teams, Business Support Team and Technical Team tables, and the row Project management to Enterprise risk)."
       - fact: "From a fraud investigation where nobody in Accounting & financial reporting is implicated, the loss and the risk entry"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -76,7 +76,7 @@ operations:
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13]
     errors:
       - "mgmt.undecided.risk-taxonomy-not-defined"
       - "mgmt.not-ready.risk-report-source-not-stated"
@@ -106,7 +106,47 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was recorded stands as the reported risk in the right place in the taxonomy."
     open: true
-    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; which Product Team role reports is an open role question. What follows a team's report that does not come in a cycle is not decided, and no error code exists for a second report of the same cycle or a group too small to hide a person (contract open question 7)."
+    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). No error code exists for a second report of the same quarter (contract open question 7); a group of fewer than 5 arrives merged or withheld with its reason (P-15)."
+
+  - id: "mgmt:operation/enterprise-risk-register/record-team-report-overdue"
+    purpose: "Remind a team whose quarterly risk report has not arrived by its due date, and mark the team 'not reported' for the quarter when 10 more working days pass with no report."
+    kind: command
+    when_to_use: >-
+      Use it on the due date (15 working days after quarter end) for each team whose report has not
+      arrived, to send the reminder; and 10 working days later, if the report still has not
+      arrived, to mark the team "not reported" for that quarter.
+    when_not_to_use: >-
+      Never to stop, hold or withhold anything the team does: a missing report is never a gate on
+      work. Never to record "no risk" for a team that has not reported, and never to name a member.
+    inputs:
+      - fact: "The quarter and the teams whose report has not arrived"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A reminder of a team report due"
+        to: "open"
+        personal_data: false
+        note: "To the team's Project management, on its team-report row (third open register, P-32; mgmt3-051)."
+      - fact: "The mark 'not reported'"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: []
+    guarantees: [9, 13]
+    errors: []
+    permission: "mgmt:permission/enterprise-risk-register/record-team-report-overdue"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/enterprise-risk-officer"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the reminder and the mark were given to the right teams for the right quarter."
+    open: true
+    open_note: "Added by the third open register (P-32, mgmt3-076), a Proposal of mgmt-risk-compliance for carrying the policy through; the permission is assembled by generate_tools.py. Whether the reminder is a cross-domain event on each team's row is not decided."
 
   - id: "mgmt:operation/enterprise-risk-register/read-risk-register"
     purpose: "Read the risks in the enterprise risk register, in the enterprise risk taxonomy."
@@ -224,6 +264,34 @@ events:
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
     counterpart: "bss:subdomain/security-policy-risk"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    direction: consumes
+    fact: "The loss and the risk entry from a fraud investigation, for Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-risk-reported"
+    direction: consumes
+    fact: "The risk of an accepted exception or an open shortfall"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-lapse-reviewed"
+    direction: consumes
+    fact: "The outcome of the review at lapse of an exception"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "bss:event/team-risk-reporting/team-risk-report-approved"
+    direction: consumes
+    fact: "The approved report of the Business Support Team's delivery and budget risks for the quarter, or 'no risk', in the team's own terms"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report"
+    counterpart: "bss:subdomain/project-management"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
 open_questions:
   - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits no event yet for its approved report. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."

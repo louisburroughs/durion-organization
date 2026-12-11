@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-51, tech3-074)
 ---
 
 # Adoption support: capability contract
@@ -37,7 +38,7 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 | The team's request | That a team asks to see the item or for help adopting it | Product engineering, a Product Team (context-map row "packaged reusable assets"). An input fact, not a request to approve | no | always |
 | The team's decision to adopt | That the team has decided, by its own consensus, to adopt the item | The Product Team (`tech:journey/innovation-adoption-by-a-team`, stage 2) | no | for help during implementation |
 | Demonstrations drawn from the original experiments | What the experiments showed, for a demonstration | Technology researcher (`tech:role/technology-researcher`), contributing role in the graph | no | when the item came from an experiment |
-| The honesty confirmation | That the demonstration honestly shows the value of the item | Packaging & dissemination (steward survey decision, Experimentation & Innovation 6). Open: which role confirms (entry, open question 8) | no | always, before a demonstration is shown |
+| The honesty confirmation | That the demonstration honestly shows the value of the item | Packaging & dissemination (steward survey decision, Experimentation & Innovation 6): the Innovation generalizer (`tech:role/innovation-generalizer`) confirms, checked against the validation evidence; the Innovation disseminator, who gives the demonstration, contributes (The Board, R-51, tech3-074, 10 December 2026) | no | always, before a demonstration is shown |
 
 ## Outputs
 
@@ -61,7 +62,7 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 2. Help asks the team for no approval and gives it none, and the team remains free not to adopt ("Help is not an approval gate"; context-map design rules; Technical domain map, "Demonstrate, don't police").
 3. Help during implementation is recorded with the item and the team; the team implements the item in its own product and nothing of the Technical Team runs in production ("Help during implementation follows the team's own decision and leaves the work to the team"; sandbox policy, point 1).
 4. Adoption support records nothing in the recommendation and adoption register ("Help is not the record of an adoption"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
-5. No demonstration is shown to a team before Packaging & dissemination has confirmed that it honestly shows the value of the item, and no architecture is demonstrated here (steward survey decision, Experimentation & Innovation 6).
+5. No demonstration is shown to a team before Packaging & dissemination has confirmed that it honestly shows the value of the item, and no architecture is demonstrated here (steward survey decision, Experimentation & Innovation 6). The Innovation generalizer confirms, against the validation evidence, and never the role that gives the demonstration alone (The Board, R-51, 10 December 2026).
 6. A recommended agent framework or automation tool is demonstrated, and teams are helped with it, here; Agent framework evaluation records the findings and decides the recommendation and does not demonstrate ("A recommended agent framework is demonstrated here, not where it was evaluated"; steward survey decision, AI & Agent Engineering 9).
 7. Tooling built from a domain agent method or from another team's process is not helped here: teams are helped to adopt it in Component adoption support, at the end of the full innovation path (steward survey decision, AI & Agent Engineering 11). No scenario states it.
 
@@ -113,4 +114,4 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 3. Which questions AI may answer unattended (entry, open question 3): the third output is open.
 4. Help for teams other than Product Teams (entry, open question 4): precondition 2 is open for them.
 5. Guarantees 1 and 3 rest on candidate journeys and the draft context maps, not on a recorded decision; guarantee 5 and precondition 5 rest on the steward survey decision (Experimentation & Innovation 6).
-6. Which role confirms that a demonstration is honest (entry, open question 8), and the two error codes the decision needs, which `errors.md` does not yet define.
+6. Settled (The Board, R-51, tech3-074, 10 December 2026): the Innovation generalizer confirms that a demonstration is honest, against the validation evidence, and the Innovation disseminator contributes (entry, open question 8). The two error codes the decision needs are defined (open register 2, tech2-035).

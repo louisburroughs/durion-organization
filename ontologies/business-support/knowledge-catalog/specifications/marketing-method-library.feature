@@ -6,9 +6,11 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 # Roles named here are candidate roles from the graph; none is agreed.
-# No scenario states how long a retired method stays readable: the notice period is not recorded.
+# The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
+# policy content The Board set in the third open register; they are draft until the apply is confirmed.
 Feature: Marketing method library
   The shared marketing methods are published and kept current, and
   Product Teams and the Management Team use them to run their own
@@ -38,16 +40,33 @@ Feature: Marketing method library
   Scenario: At the scheduled review each method is marked to keep, revise or retire
     Given the scheduled review point of the library is reached
     And usage and satisfaction evidence for the methods has been gathered
-    When the marketing methods steward approves the review of the methods
+    When the marketing methods steward proposes and approves the review of the methods
     Then each published marketing method is marked to keep, to revise or to retire
     And a method marked to revise stays published as last approved until a revised method is approved
     And Service catalog & service levels receives all three marks
 
+  Scenario Outline: A method's review point is reached
+    Given a marketing method was published <when>
+    And <usage>
+    Then the method's review point is reached
+
+    Examples:
+      | when              | usage                                             |
+      | one year ago      | usage reports show use in the last six months     |
+      | eight months ago  | usage reports show no use for six months          |
+
   Scenario: A retired method stays readable for a notice period
     Given a published marketing method has been marked to retire at an approved review
-    When a team picks up the method during the notice period
+    When a team picks up the method within 90 days after the retirement was approved
     Then the team can still read the method
     And the method is marked retired
+
+  Scenario: A retired method goes to the archive after its notice period
+    Given a published marketing method was marked to retire at an approved review
+    And 90 days have passed since the retirement was approved
+    When a team looks for the method in the shared library
+    Then the method is not presented as a shared method
+    And the method is in the archive
 
   Scenario: A method whose built-in rule has changed is flagged, not withdrawn
     Given a published marketing method carries a constraint that has changed

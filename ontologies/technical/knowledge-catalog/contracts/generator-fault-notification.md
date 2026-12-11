@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-14, bss3-061; tech3-051)
 ---
 
 # Generator fault notification: capability contract
@@ -71,9 +72,10 @@ The fix goes to teams as a released generator version through MCP tool catalog g
 6. A wrong catalog that comes from a team's own files gets no warning; its correction stays with the team ("A wrong catalog that comes from a team's own files is not a generator fault").
 7. Tracking a vulnerability and responding to a security incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
 8. An approved warning goes at once, with the risk and a workaround, without waiting for the corrected version, which follows through MCP tool catalog generation ("The warning goes at once with the risk and a workaround, before the corrected version"; decisions-steward-survey, AI & Agent Engineering 2).
-9. A confirmed mapping that grants more than the team's `permissions.yaml` allows is referred to Business Support's Data Management & Security, which decides whether it is a security incident; the warning is not held back for the referral ("A mapping that grants more than permissions.yaml allows is referred to Business Support"; decisions-steward-survey, AI & Agent Engineering 3).
+9. A confirmed mapping that grants more than the team's `permissions.yaml` allows is referred to Business Support's Data Management & Security, which decides whether it is a security incident; the warning is not held back for the referral ("A mapping that grants more than permissions.yaml allows is referred to Business Support"; decisions-steward-survey, AI & Agent Engineering 3). The referral goes on the drawn row "MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows, to Security operations & incident response" (Technical context map, section 5).
+10. A generator fault is security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE); when in doubt, it is treated as security-relevant (P-14, third open register, bss3-061; draft). An over-granting mapping meets the second test. No scenario states it yet.
 
-It promises nothing about how teams the register does not show are reached, what happens to the faulty version or its refresh step, or by which row the referral reaches Business Support (entry, open questions 1, 5 and 8).
+It promises nothing about how teams the register does not show are reached, what happens to the faulty version or its refresh step, or by which row a security-relevant fault other than an over-granting mapping reaches Business Support (entry, open questions 1, 5 and 8).
 
 ## Error behaviour
 
@@ -94,7 +96,7 @@ It promises nothing about how teams the register does not show are reached, what
 | A drafted or issued warning is asked about, approved or declined and none exists | `tech.not-found.generator-fault-warning-not-found` | Nothing is changed or returned | Checks what is meant, or has the warning drafted |
 | A fault report is to come from a Product Team or a pipeline check and no context-map row carries it | `tech.undecided.generator-fault-report-route` | Nothing is taken in on an assumed link | Stops and raises the open question (entry, open question 3) |
 | The warning is to go to a Product Team, or the adopting teams to come from the register, and no row or cross-domain contract carries it | `tech.undecided.generator-fault-warning-route` | Nothing crosses on an assumed link; the approved warning stays recorded here | Stops and raises the open question (entry, open questions 4 and 5) |
-| A confirmed mapping grants more than `permissions.yaml` allows and no context-map row yet carries the referral to Business Support's Data Management & Security | `tech.undecided.generator-fault-security-referral` | Nothing is passed on an assumed link; the warning is not held back (guarantees 8 and 9) | Stops and raises the open question of the row (entry, open question 1) |
+| A confirmed generator fault other than an over-granting mapping meets a test of P-14 and no context-map row carries it to Security operations & incident response (narrowing proposed, third open register) | `tech.undecided.generator-fault-security-referral` | Nothing is passed on an assumed link; the warning is not held back (guarantees 8 and 10) | Stops and raises the open question of the row (entry, open question 1) |
 | The faulty version, or a refresh step that runs it, is to be withdrawn, kept or superseded | `tech.undecided.catalog-refresh-step-withdrawal-not-defined` | Nothing is withdrawn on an assumed rule | Stops and raises the open question (entry, open question 8) |
 | The capability is asked to track a vulnerability or respond to a security incident | `tech.declined.vulnerability-handling-sits-in-security-operations` | None of it is done here (guarantee 7) | Security operations & incident response, in Business Support |
 | The capability is asked to regenerate, change or hold a product's catalog, set a permission, decide a product agent's tools, run a generator or a refresh step for a team, or require a team to regenerate | `tech.declined.outside-generator-fault-notification` | None of it is done here (guarantees 4 and 5) | The team regenerates and exposes its own catalog (MCP catalog generation, Agent tool exposure); a requirement comes only from an approved standard |
@@ -130,7 +132,7 @@ Not reported: an edge to the Product Team's MCP catalog generation and Agent too
 
 ## Open questions
 
-1. The row by which a mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security; the referral itself is decided (entry, open question 1).
+1. Decided: an over-granting mapping is referred (AI & Agent Engineering 3) on the drawn row to Security operations & incident response; P-14 (third open register) sets when any fault is security-relevant (guarantee 10). Open: the row for a security-relevant generator fault other than an over-granting mapping, and whether a cross-domain contract and event are written for the referral, as for agent tooling (tech3-039) (entry, open question 1).
 2. Decided: adopting teams are advised, not required, to regenerate (decisions-steward-survey, AI & Agent Engineering 2).
 3. How a fault report arrives (entry, open question 3); the first input's source is open.
 4. The warning's route (entry, open question 4); the second output's route is open.

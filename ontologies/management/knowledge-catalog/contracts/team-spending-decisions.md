@@ -24,6 +24,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39; E-1)
 ---
 
 # Team spending decisions: capability contract
@@ -71,7 +72,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | --- | --- | --- | --- |
 | The team has no operating budget | `mgmt.not-ready.operating-budget-missing` (exists) | Nothing is decided | Sets the budget first, in the team's own budget journey |
 | A decision is asked for and no spending need has been stated | `mgmt.not-ready.spending-need-not-stated` | Nothing is decided | States the need and its expected cost |
-| The team does not reach consensus on the item | `mgmt.declined.consensus-not-reached` (exists) | Guarantee 3 | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO |
+| The team does not reach consensus on the item | `mgmt.declined.consensus-not-reached` (exists) | Guarantee 3 | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO, whose answer is direction, then The Board if there is still no consensus (third open register, E-1) |
 | What the team would purchase is to be passed to Procurement and the team has not decided | `mgmt.not-ready.spending-decision-not-made` | Nothing is passed on | Takes the item to the team's decision |
 | The request is to spend corporate retained funds or portfolio capital | `mgmt.not-permitted.spending-outside-team-operating-budget` | Guarantee 4 | Takes it to Capital planning. A capital item of the corporation's own goes to corporate capital spending planning, in this subdomain |
 | The request is for another team's funding (for example a Product Team's request beyond its budget) | `mgmt.not-permitted.other-team-funding-not-a-team-spending-decision` | Guarantee 5 | Takes it to Capital planning; how a team asks for a change to its funding envelope between rounds is open there (`mgmt.undecided.funding-envelope-change-between-rounds`) |
@@ -107,7 +108,7 @@ None is reported. The journey places this capability in stage 4 beside capital a
 
 ## Open questions
 
-1. Which items are routine and need no collective decision, and within which limits (entry, open question 1). Until decided, input 3 cannot say when the team's consensus is needed.
+1. Which items are routine and need no collective decision, and within which limits (entry, open question 1). Until decided, input 3 cannot say when the team's consensus is needed. The Board's line in the third open register (P-39, mgmt3-079) separates spending the team decides from spending that goes to the board; it does not say which items need no collective decision at all, so it does not settle this question.
 2. What follows when an item does not fit what is left of the operating budget (entry, open question 3).
 3. Whether `pt:journey/budget-revision`, stage 4, should use this capability at all (entry, open question 2). Guarantee 5 follows the graph description and the domain map.
 4. No context-map row carries what the team has decided to purchase to Procurement; corporate purchasing has the same question from its side (its contract, open questions 1 and 2), including whether this decision is the "confirmation of need and budget" it lists as an open input.

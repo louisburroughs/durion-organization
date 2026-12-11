@@ -50,7 +50,7 @@ Settled by a recorded decision:
 
 - The vendor is a Product Team's own. It is not managed here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
 - A matter with a vendor has become a claim. Disputes & claims takes it over; the Corporate buyer hands it the contract facts (the contract, its terms and the record of the issue) on the row Procurement to Disputes & claims, "Contract facts for a vendor claim", and Procurement decides nothing about the claim (Management domain map, Decisions from review; The Board, C-19, 10 December 2026).
-- An issue is escalated with a vendor of the corporation, or an exit is considered. For a vendor only one Management subdomain uses, that subdomain decides with the Corporate buyer; for any vendor the corporation or more than one subdomain or team uses, the Management Team decides by consensus; no new gate is put on a Product Team (The Board, C-18, 10 December 2026).
+- An issue is escalated with a vendor of the corporation, or an exit is considered. For a vendor only one Management subdomain uses, that subdomain decides with the Corporate buyer; for any vendor the corporation or more than one subdomain or team uses, the Management Team decides by consensus; no new gate is put on a Product Team (The Board, C-18, 10 December 2026). An escalation with a vendor every product depends on is decided the same way, by Management Team consensus: the Corporate buyer prepares it and the CTO takes part (third open register, mgmt3-037; the CTO's part awaits `durion-cto`'s consent).
 - The vendor is a benefits, well-being or outplacement provider. Organizational well-being chooses it; Procurement sources and contracts it and holds the contract, and it is engaged in advance (decisions-steward-survey.md, Human Resources 4 and 18). The relationship as a contract holder is managed here; the programme it delivers stays with Human Resources.
 
 Following from the capability's boundaries in the journeys (not a decision of its own):
@@ -84,7 +84,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/corporate-vendor-management.md`](../contracts/corporate-vendor-management.md) (draft). No cross-domain contract: the row Procurement to Disputes & claims (C-19) has none yet, and no context-map row carries anything between Procurement and Contract support (for the corporation's own vendors), Organizational well-being or Payroll & benefits.
+[`../contracts/corporate-vendor-management.md`](../contracts/corporate-vendor-management.md) (draft). Cross-domain contract on the row Procurement to Disputes & claims (C-19): [`procurement-to-disputes-claims-contract-facts-for-a-vendor-claim`](../contracts/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim.md) (third open register, mgmt3-018). No context-map row carries anything between Procurement and Contract support (for the corporation's own vendors), Organizational well-being or Payroll & benefits.
 
 ## Open questions
 

@@ -75,9 +75,12 @@ digraph G {
   m13 [label="contact with a new customer's\npeople, arranged for an\nintegration", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
   e_customers -> m13 [color="#2b4c78", penwidth=2.2, dir=back];
   m13 -> s_customer_onboarding_education [color="#2b4c78", penwidth=2.2, dir=forward];
-  m14 [label="integration with a new\ncustomer's systems", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
-  e_customers_systems -> m14 [color="#2b4c78", penwidth=2.2, dir=back];
-  m14 -> s_product_engineering [color="#2b4c78", penwidth=2.2, dir=forward];
+  m14 [label="training arranged with and\ndelivered to customers", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
+  e_customers -> m14 [color="#2b4c78", penwidth=2.2, dir=back];
+  m14 -> s_customer_onboarding_education [color="#2b4c78", penwidth=2.2, dir=forward];
+  m15 [label="integration with a new\ncustomer's systems", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
+  e_customers_systems -> m15 [color="#2b4c78", penwidth=2.2, dir=back];
+  m15 -> s_product_engineering [color="#2b4c78", penwidth=2.2, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Dashed boxes: external parties</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Only the subdomains with an external interface are shown</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-091)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08, bss3-055)
 ---
 
 # Quote comparison
@@ -64,7 +65,7 @@ Settled by a recorded source:
 - **The capability is asked to obtain quotes from vendors.** It does not: the request to vendors is sent only by the team (Purchase requirements definition contract; error `bss.declined.vendor-request-stays-with-team`).
 - **The capability is asked to choose the vendor or the quote.** It does not: "Product Teams place their own orders and manage their own vendors within their limits" (domain map, Scope decisions, "Procurement").
 - **The team sets the comparison aside, or chooses on a ground the comparison does not show.** The choice is the team's and stands as the team decides (rule below).
-- **What "like-for-like" rests on.** The comparison is built on the team's purchase requirements and a short fixed set of elements (decisions-steward-survey.md, Procurement Advisory 1). Which elements make up the fixed set is not yet listed (Open questions, 1).
+- **What "like-for-like" rests on.** The comparison is built on the team's purchase requirements and a short fixed set of elements (decisions-steward-survey.md, Procurement Advisory 1). The fixed set has eight elements (The Board, third open register P-08, bss3-055, 10 December 2026): (1) total cost over the contract term; (2) pricing basis and currency; (3) fit to each purchase requirement; (4) term and notice; (5) start date; (6) service level; (7) payment terms; (8) how long the quote is valid. A quote that leaves an element out has it flagged as a gap, never assumed.
 - **No quote-comparison template is published.** The comparison is issued anyway: a published template is not a precondition (Procurement Advisory 1).
 - **A quote does not fit.** A quote that cannot be put on the same basis as the others, or that leaves out what the others state, is shown as it is, with its gaps flagged, and the team is advised to query the vendor. It is not left out and no figure is assumed for it (Procurement Advisory 1).
 - **Budget and limits.** The comparison does not show the quotes against the team's budget or the outside-buying limits; that guidance is its own stage, Budget and limit guidance, which comes after the comparison (Procurement Advisory 2).
@@ -72,7 +73,6 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- Which elements make up the short fixed set compared (Open questions, 1).
 - A request from a team that is not a Product Team (Open questions, 6).
 - What the Sourcing advisor samples afterwards, and how often (Open questions, 5).
 - Whether what a vendor's quote contains may be shared beyond the team that received it (Open questions, 7).
@@ -109,7 +109,7 @@ Nothing in the Business Support or Management RAG covers the handling of vendors
 
 ## Open questions
 
-1. **Which elements are compared.** The basis is settled: the team's purchase requirements and a short fixed set of elements, with no template precondition (decisions-steward-survey.md, Procurement Advisory 1). Which elements make up the fixed set is not listed, and the quote-comparison template the Procurement guidance curator keeps is not written.
+1. **Settled: which elements are compared.** The basis is the team's purchase requirements and a short fixed set of elements, with no template precondition (decisions-steward-survey.md, Procurement Advisory 1). The set is the eight elements under Exceptions, a missing element flagged as a gap and never assumed (The Board, third open register P-08, bss3-055, 10 December 2026; internal practice, not checked against outside evidence). Still open: the quote-comparison template the Procurement guidance curator keeps is not written, and how each element is shown in detail (for example, whether one-off and recurring costs are shown apart, or how taxes and fees are shown) is not part of the decision.
 2. **A quote that cannot be compared.** Settled: shown as it is, gaps flagged, the team advised to query the vendor (Procurement Advisory 1).
 3. **The team's request and quotes travel against a one-way row** ("sourcing and vendor advice"; that cross-domain contract, open question 1).
 4. **Budget and limits in the comparison.** Settled: the comparison does not show them; Budget and limit guidance is its own stage after the comparison (Procurement Advisory 2). In the graph the journey's stages 5 and 6 are still in the old order; the change is listed for the graph.

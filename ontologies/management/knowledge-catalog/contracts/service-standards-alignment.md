@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-036)
 ---
 
 # Service standards alignment: capability contract
@@ -60,6 +61,7 @@ No fact about a person is an input or an output.
 6. No agreement is checked or amended for a service Business Support has not decided to offer ("Alignment waits for Business Support's decision to offer the service").
 7. The capability approves, changes or retires no standard, decides no exception, sets no service level and publishes no catalog entry (entry, Where it sits; domain map, Standards row).
 8. For a new Business Support service, the check is finished before the service agreement is made: no first agreement is made while the check is unfinished (Service Management 5; "The check is finished before a new service's agreement is made").
+9. After an agreement is realigned to a changed service standard (`record-agreement-realignment` in service agreement management; The Board, C-22), the realigned agreement is checked here as a follow-up. The realignment never waits on the check. A realigned agreement that makes an unapproved method binding through a service standard is named in the result and raised (open register 3, mgmt3-036; "A realigned agreement is checked afterwards and never held up").
 
 ## Error behaviour
 
@@ -72,7 +74,8 @@ No fact about a person is an input or an output.
 | An alignment amendment is to pass on before the Shared services agreement owner has approved it | `mgmt.not-ready.alignment-amendment-not-approved` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Put the drafted amendment to the Shared services agreement owner |
 | The Shared services agreement owner declines the drafted amendment | `mgmt.declined.alignment-amendment-declined` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Redraft from the standards alignment result, or raise the gap (open question 2) |
 | The new service cannot meet an applicable service standard however its agreement is worded | `mgmt.undecided.service-standard-cannot-be-met` (new) | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
-| The agreement is to be agreed before the check is finished | mgmt.not-ready.service-standards-check-not-finished (new, to be defined in errors.md; replaces `mgmt.undecided.standards-check-before-first-agreement`, Service Management 5) | No first agreement is made (guarantee 8) | Finish the check |
+| The agreement is to be agreed before the check is finished | `mgmt.not-ready.service-standards-check-not-finished` (existing; replaces `mgmt.undecided.standards-check-before-first-agreement`, Service Management 5) | No first agreement is made (guarantee 8) | Finish the check |
+| A realigned agreement makes a method binding through a service standard that Standards has not approved | `mgmt.not-permitted.unapproved-method-made-binding-by-service-standard` (existing; raised here too, mgmt3-036) | The realignment already recorded stands; the finding is in the result (guarantee 9) | The Shared services agreement owner takes the finding to Standards and to the other side of the agreement |
 | The agreement is to be agreed with a gap still open | `mgmt.undecided.service-standard-cannot-be-met` (existing) | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
 
 ## Rules enforced
@@ -106,3 +109,4 @@ Only capabilities of `bss:journey/new-service-introduction`, and only what the s
 3. Which service standards apply to which service (entry, open question 3).
 4. Whether Business Support sees the standards alignment result, and over which row (entry, open question 4).
 5. Technical Team services and other uses (entry, open questions 5 and 6).
+6. Decided (open register 3, mgmt3-036): a realigned agreement is checked afterwards (guarantee 9). Whether the realignment arrives as an event or the check is started by hand is not recorded.

@@ -53,6 +53,7 @@ Promises the team, the people who explore its API and the models that pick its t
 5. The human-readable and machine-readable descriptions come from the same metadata, ready for the MCP catalog to be regenerated (guide 5; guidelines rule 8, *Established*). No scenario.
 6. Where no Technical Team documentation standard is maintained, the documentation is written to guide 5 and not held back (scenario "Documentation goes on to guide 5 when no Technical standard is maintained"; Product Ontology 8).
 7. Documentation out of step with its capability contract or with the OpenAPI document is reported as stale to the team's release decision; it stops a release only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "Stale documentation is a finding for the team's release decision"; Product Ontology 8 and 10).
+8. The documentation is generated from the implementation metadata (the OpenAPI document) and checked against the approved contracts. Where the two differ, the difference is a finding in the pre-release report from Catalog stewardship & change control, not a stop (third open register, pt3-043.4, 10 December 2026; guide 5; Product Ontology 8, 10 and 11). No scenario beyond the stale-documentation one.
 
 ## Error behaviour
 
@@ -64,8 +65,8 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | An operation's documentation lacks a required part | `pt.not-ready.api-documentation-incomplete` (*new*) | The documentation is not given as complete (guarantee 1) | Complete the annotations in Product engineering and generate again |
 | An operation is looked for and is not documented | `pt.not-found.api-operation-not-found` (*new*) | Nothing is changed | Check which operation is meant |
 | The documentation tooling cannot be run | `pt.provider-unavailable.api-documentation-tooling-unavailable` (*new*) | Nothing is published as current | Restore the tooling and generate again |
-| The implementation and its contract differ | `pt.undecided.api-documentation-differs-from-contract` (*new*) | The documentation is not given as in step; nothing is assumed about which is right | Stop and raise the open question (open question 2) |
-| An operation's documentation is out of step with its capability contract or the OpenAPI document | `pt.not-ready.generation-input-stale` | Reported as a finding; nothing is rejected unless a blocking check applies (guarantee 7) | Bring it into step, or weigh the finding at the release decision |
+| An operation's documentation is out of step with its capability contract or the OpenAPI document, including where the implementation and its contract differ | `pt.not-ready.generation-input-stale` | Reported as a finding; nothing is rejected unless a blocking check applies (guarantees 7 and 8) | Bring it into step, or weigh the finding at the release decision |
+| A check the team adopted as blocking fails on a difference | `pt.declined.blocking-check-failed` | The release does not go ahead on the documentation as it is (guarantee 7) | Bring the documentation and the contract into step |
 
 ## Rules enforced
 
@@ -92,7 +93,7 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 ## Open questions
 
 1. *Decided* (Product Ontology 8 and 10): guarantees 6 and 7.
-2. Which source wins when implementation metadata and the contract differ (entry, open question 2).
+2. *Decided* (third open register, pt3-043.4, 10 December 2026): the documentation is generated from the implementation metadata and checked against the contracts; a difference is a finding, not a stop (guarantee 8). `pt.undecided.api-documentation-differs-from-contract` retires with no replacement. The graph's mode reason is to read "generated from the implementation metadata and checked against the contracts".
 3. No row carries the Technical Team's documentation tooling into this subdomain (entry, open question 3).
 4. The limits on AI-written text and the timing of the review afterwards (entry, open question 4).
 5. The implementation metadata comes from Product engineering by no recorded row: the only row between the two runs from Contracts & MCP tool catalog to Product engineering.

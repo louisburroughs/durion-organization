@@ -11,8 +11,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3, 8 and 10; Legal 8),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-052)
-# How long before the notice date the warning is given is not recorded; the last scenario does not state it.
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-052),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-06: warnings 30 and 7 days before the notice date)
+# No scenario covers a notice date stated fewer than 30 days ahead: no rule says whether the first warning goes at once.
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # The approval in the second scenario rests on the candidate mode in the graph (AI-led and human-approved), not on a decision.
@@ -62,12 +63,20 @@ Feature: Renewal and exit advice
   Scenario: The team is warned before its notice date that the advice is not ready
     Given the team has stated the notice date of the vendor relationship
     And the advice has not been approved by the Vendor relationship advisor
-    When the notice date is near and has not yet passed
+    When it is 30 days before the notice date
     Then the team is warned that the renewal and exit advice is not ready
     And the warning is sent without waiting for a person's approval
     And the Vendor relationship advisor reviews the warning after it is sent
     And no unapproved advice is released to the team
     And whether to renew, renegotiate or end, and whether to give notice, stay the team's decision
+
+  Scenario: A second warning goes 7 days before the notice date if the advice is still not ready
+    Given the team has stated the notice date of the vendor relationship
+    And the team was warned 30 days before the notice date that the advice is not ready
+    And the advice has still not been approved by the Vendor relationship advisor
+    When it is 7 days before the notice date
+    Then the team is warned again that the renewal and exit advice is not ready
+    And no unapproved advice is released to the team
 
   Scenario: Advice after a vendor incident draws on a summary, not the incident record
     Given the team's vendor has had a security or data incident

@@ -60,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The context-map rows are drawn for every team (contract open question 1, closed; Q-103, C-09), but no cross-domain contract is written for them yet; what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
+    open_note: "The context-map rows are drawn for every team and have cross-domain contracts (bss3-042); what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
 
   - id: "bss:operation/consensus-facilitation/issue-facilitation-offer"
     purpose: "Offer a newly formed team facilitation of its first consensus decisions at start-up."
@@ -174,17 +174,19 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No outcome is noted (steward survey, Coaching & Advice 2); what else may be kept is open (contract open question 4). No persistent-deadlock criterion applies: any member may escalate once facilitation has failed (contract open question 7, closed; Q-045)."
+    open_note: "No outcome is noted (steward survey, Coaching & Advice 2); what else may be kept is open (contract open question 4). No test of when a team is stuck applies: any member may escalate once facilitation was tried and brought no consensus, and this record is what Business Support checks (contract open question 7, closed; Q-045; The Board, P-17, bss3-064)."
 
   - id: "bss:operation/consensus-facilitation/record-help-ended"
     purpose: "Report to the team that Business Support's help with its request has ended, so that the team's record of the request closes."
     kind: command
     when_to_use: >-
       Use it when the Consensus facilitator's help with a team's request has ended, whether or
-      not the team reached consensus.
+      not the team reached consensus. It emits bss:event/consensus-facilitation/help-ended to the
+      asking team's Consensus decisions & escalation (bss3-042).
     when_not_to_use: >-
       Do not use it to say whether the team reached consensus, what it decided or anything
-      that was said. It is not an escalation and starts none.
+      that was said. It is not an escalation, starts none, and the team's decision never waits
+      for it.
     inputs:
       - fact: "Request for consensus facilitation"
         from: "pt:subdomain/consensus-decisions-escalation"
@@ -244,10 +246,43 @@ operations:
     open: false
     open_note: ""
 
-events: []
+# One event, one emits per drawn row and its cross-domain contract (third open register, bss3-042).
+# It carries only the request reference and the fact that help has ended: no coaching content, no
+# outcome, never a precondition of the team's own decision. Each receiving side adds its own
+# consumes in the operation that closes the request.
+events:
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: emits
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "bss:operation/consensus-facilitation/record-help-ended"
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: emits
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "bss:operation/consensus-facilitation/record-help-ended"
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: emits
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation"
+    counterpart: "bss:subdomain/consensus-decisions-escalation"
+    operation: "bss:operation/consensus-facilitation/record-help-ended"
+  - id: "bss:event/consensus-facilitation/help-ended"
+    direction: emits
+    fact: "That the help has ended"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching"
+    counterpart: "mgmt:subdomain/consensus-decisions-escalation"
+    operation: "bss:operation/consensus-facilitation/record-help-ended"
 
 open_questions:
-  - "The context-map rows that carry consensus facilitation through Service request intake are drawn for every team (steward survey, Coaching & Advice 4; Q-103 and C-09 retire bss.undecided.consensus-facilitation-for-team-without-link), but no cross-domain contract is written for them yet, so no event exists (contract open question 1)."
+  - "The receiving sides' consumes entries for bss:event/consensus-facilitation/help-ended are theirs to add (pt-management, tech-team-management, bss-team-management, mgmt-team-management; bss3-042); until then the tool check may warn that no tool design consumes the event."
+  - "After a failed facilitation the team's own Consensus facilitator sends the matter to the Management Team for a decision (The Board, E-0 to E-3); no operation here sends, approves or tests an escalation, and Business Support checks only that facilitation took place (P-17, bss3-064)."
   - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 6)."
   - "What may be kept of a facilitation beyond that it took place and that help has ended is not decided; no operation stores anything said, an outcome or the team's decision (contract open question 4)."
   - "What AI may be given of what a team says is not decided (contract open question 5)."

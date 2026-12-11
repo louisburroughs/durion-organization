@@ -68,9 +68,11 @@ Feature: Policy non-conformance handling
     And the published policy applies to the team meanwhile
     But a legal obligation is not excepted here
 
-  Scenario: An agreed path that is not followed goes to consensus facilitation, then Governance
+  # Escalation path: The Board, 10 December 2026 (open-register-3/REVISIT.md, E-0 to E-3); it supersedes "then Governance".
+  Scenario: An agreed path that is not followed goes to consensus facilitation, then to the Management Team for a decision
     Given a path to meeting a published security policy has been agreed with a team
     When the team does not follow it
     Then the matter goes to consensus facilitation
-    And if it is not resolved there, it is escalated to Governance
+    And if it is not resolved there, the team's Consensus facilitator sends it to the Management Team for a decision
+    And the Management Team's decision binds the team
     And the published policy keeps binding the team throughout

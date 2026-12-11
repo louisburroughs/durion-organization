@@ -37,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Pricing steward (`pt:role/pricing-steward`).
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Renewal and expansion changes and the ending of subscriptions at off-boarding"; Delivery engineer (`pt:role/delivery-engineer`): "Passage of orders through the embedded billing integration"; Retirement coordinator (`pt:role/retirement-coordinator`): "Ending of subscriptions on product retirement".
-- A self-service order, and its first fee by card or prepayment, run with no person from Durion present (steward survey, Go-to-Market 4), within the approved offering (price, plan and self-service first fee) and under Management decision SO 15 (conflict 15): a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. No separate cap is required: the approved offering bounds the first fee, and a start outside the approved offering goes to a person. If the owner of billing sets a cap (one optional value in `mgmt:capability/billing-service-configuration`), a person confirms any charge above it; it is an exception threshold, not a second pricing limit. No figure is recorded (open points, point 3).
+- A self-service order, and its first fee by card or prepayment, run with no person from Durion present (steward survey, Go-to-Market 4), within the approved offering (price, plan and self-service first fee) and under Management decision SO 15 (conflict 15): a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. No separate cap is required: the approved offering bounds the first fee, and a start outside the approved offering goes to a person. If the owner of billing sets a cap (one optional value in `mgmt:capability/billing-service-configuration`), a person confirms any charge above it; it is an exception threshold, not a second pricing limit. No figure is recorded (open points, point 3). Policy content set by The Board (third open register P-30, mgmt3-074, draft): there is no fixed dollar cap; the cap is the highest first-period price in the approved offering, and above that a person decides.
 
 ## How it is done
 
@@ -63,10 +63,7 @@ Settled by a recorded rule or decision:
 - A changed price or plan does not move existing customers at once: they keep their terms until renewal, Customer success & accounts tells them and moves them at renewal, and this capability makes the subscription change (steward survey, Go-to-Market 14).
 - A self-service upgrade within the plan's rules comes straight here; a negotiated expansion comes through Sales & customer contracts as one request with any renewal, and the subscription changes only once its setup is agreed (steward survey, Go-to-Market 15).
 - A service credit or refund on a change or a cancellation is not decided here: Customer success & accounts decides it under the team pricing limit, and Revenue collection & billing operations issues it (Product Team domain map, Decisions from review).
-
-Not settled; each is an open question:
-
-- A change the plan's rules do not cover.
+- A change the plan's rules do not cover is declined (`pt.declined.subscription-change-outside-plan-rules`): the subscription is unchanged, and the request is referred to [Customer terms negotiation](customer-terms-negotiation.md) as a contract change (third open register pt3-048, 10 December 2026).
 
 ## Rules it depends on
 
@@ -95,7 +92,7 @@ Not settled; each is an open question:
 
 1. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal; Customer success & accounts tells them and moves them at renewal; this capability makes the subscription change. What a customer must be told, and when, still depends on each contract and on the customer's state or province.
 2. What an "agreed order" is for a self-service customer: how acceptance of standard terms is captured is not set out (journey gap, self-service sign-up, stage 1).
-3. No context-map row carries a change or an ending from Customer success & accounts, or a retirement from Product succession & continuity, to Pricing & subscriptions; the graph alone relates them. The decisions on price changes and expansions (Go-to-Market 14 and 15) add a move at renewal and a self-service upgrade to what must arrive here.
+3. Settled in part (third open register pt3-048, 10 December 2026): the Customer success & accounts to Pricing & subscriptions row is widened to "A change or ending of a subscription asked for by the customer, or at off-boarding; moving an existing customer at renewal", which carries the changes, the endings at off-boarding and the moves at renewal (Go-to-Market 14 and 15). Still open: no row carries the ending of subscriptions at a product's wind-down, or their hand-over to another team, from Product succession & continuity (`pt.undecided.subscription-change-handover-not-agreed`, narrowed to that half).
 4. What law applies to subscription cancellation, automatic renewal and changes of price for existing subscribers (US federal and the customers' states, which are not listed; then Canada and its provinces) is not in the RAG. No rule is stated.
 5. Settled (steward survey, Go-to-Market 2): no order is activated before a clear trade-screening result.
 6. What the team does when a downgrade or cancellation would call for money back: the decision is Customer success & accounts'; how order handling learns of it is not recorded.

@@ -30,12 +30,24 @@ Feature: Consensus facilitation
     And no vote and no tie-breaker settles it
     And the Consensus facilitator does not settle it
 
-  Scenario: A matter the team cannot settle goes to consensus facilitation first, then to Governance
-    Given a team cannot reach consensus on a matter
+  # The Board, 10 December 2026 (E-0 to E-3, open-register-3/REVISIT.md): after facilitation the
+  # Management Team decides; binding only on a decision that belongs to the team, after the team and facilitation have both failed (not on a hiring decision). Supersedes "escalation to Governance;
+  # the outcome only returns the matter to the team". P-17 (bss3-064): no test of when a team is stuck.
+  Scenario: A matter the team cannot settle goes to consensus facilitation first, then to the Management Team for a decision
+    Given a team other than the Management Team cannot reach consensus on a matter
     When the team asks for consensus facilitation
     Then the discussion is facilitated before the matter is escalated
-    And a matter still unresolved after facilitation is escalated to the Management Team (Governance)
-    And the outcome of the escalation only returns the matter to the team, which must reach consensus itself
+    And a matter still unresolved after facilitation is sent by the team's own Consensus facilitator to the Management Team for a decision
+    And Business Support sends nothing and approves nothing
+    And the Management Team's decision binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself)
+    And the team does not send the matter to The Board itself
+
+  Scenario: Business Support checks only that facilitation took place before a member escalates
+    Given a team's facilitated discussion has ended without consensus
+    When any member says the team is still stuck and wants to escalate
+    Then the member may escalate on the team's own statement
+    And Business Support checks only that facilitation took place
+    And no test of how stuck the team is applies
 
   Scenario: Any member may ask alone
     Given one member of a team asks for consensus facilitation through the team's own request
@@ -55,20 +67,23 @@ Feature: Consensus facilitation
     Given a team's discussion has been facilitated at its request
     When the facilitation ends
     Then Business Support reports to the team that its help has ended, so that the team's record of the request closes
+    And the report carries only the request reference, no coaching content and no outcome
     And whether the team reached consensus is not noted in Business Support
+    And the team's own decision does not wait for the report
 
   Scenario: The Business Support Team's own disagreement is facilitated by a member not party to it
     Given the Business Support Team cannot reach consensus on a matter
     When it asks for consensus facilitation
-    Then a Coaching & Advice member who is not party to the matter steps outside the debate and mediates
+    Then a Coaching & Advice member who is not party to the matter steps outside the debate and helps the team reach consensus
     And that member takes no side on the matter
+    And if facilitation does not bring consensus, the matter goes to the Management Team for a decision
 
-  Scenario: A first TMLU a transferred member and the team cannot agree is mediated by a member outside the debate
+  Scenario: A first TMLU a transferred member and the team cannot agree is helped to consensus by a member outside the debate
     Given a member has transferred into a team
     And the member and the team cannot agree the member's first TMLU
     When the team asks for help
-    Then a Coaching & Advice member who steps outside the debate mediates, taking no side
-    And a first TMLU still not agreed goes to Governance for a new perspective and returns to the team
+    Then a Coaching & Advice member who steps outside the debate helps the team reach consensus, taking no side
+    And a first TMLU still not agreed goes to the Management Team for a decision
     And the transfer stands
 
   Scenario: A data owner asks for facilitation on a data problem it has not fixed

@@ -70,7 +70,7 @@ operations:
       - "tech.provider-unavailable.ontology-layer-not-readable"
       - "tech.provider-unavailable.freshness-source-not-readable"
       - "tech.not-ready.measurement-sandbox-not-available"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.tool-catalog-freshness-placement-not-agreed"
       - "tech.declined.outside-ontology-freshness-measurement"
     permission: "tech:permission/ontology-freshness-measurement/check-ontology-freshness"

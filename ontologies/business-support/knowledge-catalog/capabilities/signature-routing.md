@@ -43,6 +43,15 @@ A final contract has been prepared for signature (`bss:journey/contract-request-
 - **The Management Team's own purchases** (Shared Operations 6). The vendor security, privacy and sanctions checks run during vendor assessment and are conditions of signature, so their results are on record before routing; a failed check returns the purchase to selection. For a vendor contract, supplier risk is among the results Procurement records, and this capability checks only that it is on record; it does not judge it (conflict 12). The supplier risk condition covers the corporation's own purchases and the vendors every product depends on, and its result is produced in Procurement (`mgmt:capability/supplier-risk-and-exit-planning`). A Product Team's own vendor contract, within the team's limits, needs no Procurement result: this capability checks only that the results that apply to that route are on record, without judging them, and neither asks for a supplier risk result nor stops on one for a team vendor. On request, Procurement Advisory gives the team supplier-risk guidance and a checklist; the team makes and keeps its own result, and nobody outside the team, Legal included, approves it. A team vendor's risk reaches Enterprise risk through the team's own risk report (The Board, 9 December 2026, open point 2).
 - **A vendor contract's outcome returns to the team's contracting** (Finance 12, Product Team). The signature result for a Product Team's vendor contract, signed or returned with reasons, goes to Outside service contracting in Purchasing & outside services.
 
+## Decided in the third open register (10 December 2026)
+
+Policy answers The Board gave, recommended options accepted; draft, in the [policy](../policies/contract-signature-by-delegated-authority-or-the-management-team.md), points 5 to 7.
+
+- **Results on a team's own vendor contract within its limits** (P-11, bss3-058; marked "needs evidence"). Four results on record: Compliance's screening of the vendor, always; the vendor security check, where the vendor will receive personal or restricted data; the privacy check, where the contract involves personal data; any legal obligation the obligations register lists for that kind of contract. Trade advice only where Contract support raised a trade question. Each is checked for being on record, never judged.
+- **Form of the delegated signature limit** (P-31). Within the outside-buying limit (one purchase up to 10% of the team's approved yearly budget), 12 months or less, on standard terms. The Management Team sets an upper dollar cap at the first operating budget. Applies to purchases only (The Board, K-17, 10 December 2026): a customer contract follows Sales & customer contracts' own approval, not this limit. How that fits the one check kept here (Legal 1) and the way P-62 measures a customer contract is not yet reconciled.
+- **How a customer contract is measured** (P-62, P-63, pt3-067). Total value over the committed term after discounts; terms outside the published standard terms (liability, indemnity, extra credits, termination rights) go higher whatever the value. A discount counts against the team pricing limit; a non-price term against the signature limit.
+- **Who signs within the limit** (R-02, bss3-070). The Delegated contract signatory signs, in [Delegated contract signing](delegated-contract-signing.md); this capability still signs nothing.
+
 ## Exceptions
 
 Settled by a recorded source:
@@ -55,9 +64,9 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- The limits have no values, so no contract can be tested against one.
-- Which results each contract type requires before signature (Legal 2 decides the kinds, not the list per type).
-- What "value and type" of a contract mean, and who states them.
+- The limit's dollar cap and each team's budget figure are not set yet, so no contract can be tested against one.
+- Which results each contract type other than a team's own vendor contract requires before signature.
+- How a vendor or partner contract's value is measured, and who states value and type.
 - Whether a renewal, an amendment, a notice, a termination or an assignment is tested against the same limits as a new contract.
 - The Management Team returns a contract with reasons.
 - The contract comes from a team with no context-map row to Contract support.
@@ -92,9 +101,9 @@ The RAG holds no source on what makes a signature bind the corporation (Delaware
 
 ## Open questions
 
-1. *Closed by Legal 1 (7 December 2026):* within the limits a Contract support role on Governance's list of signatories signs. Which candidate role that is (the Delegated contract signatory in the graph) stays a role question. The Management policy's "A team signs within its limit" now states an old position (listed for the Management Team).
+1. *Closed by Legal 1 (7 December 2026):* within the limits a Contract support role on Governance's list of signatories signs. *Answered by The Board (R-02, bss3-070, 10 December 2026):* the Delegated contract signatory signs. The Management policy's "A team signs within its limit" now states an old position (listed for the Management Team).
 2. *Closed by Legal 1 and conflict 10:* there is one check, in this capability; the Product Team's Contract signature routing (`pt:capability/contract-signature-routing`) and Outside service contracting (`pt:capability/outside-service-contracting`) `require` it. *Closed by bss-013 (9 December 2026):* the signing step within the limit is its own capability, `bss:capability/delegated-contract-signing` in Contract support (human-only, in-house), which requires the result of this check; Governance's part is the list in `mgmt:capability/signing-authority-register`, and Governance adds no capability. *Closed by bss-017 (9 December 2026):* the Product Team's row from Sales & customer contracts to Governance for a contract above the delegated limit stays; nobody in Business Support signs above the limit, and the Business Support row to Contract support keeps only the check and the within-limit signature (its words "above the limit, routed to Management Team signature" are read as the check's result, not a second route).
-3. The delegated signature limit has no value, and what it is measured in (the contract's value, its type, its term) is not defined; the graph says "value and type".
+3. *Narrowed by P-31 and P-62 (third open register):* the limit is within the outside-buying limit, 12 months or less, on standard terms, and a customer contract is measured by its total value over the committed term after discounts. Still open: the dollar cap (the Management Team, at the first operating budget), each team's figure, and how a vendor or partner contract's value is measured.
 4. Whether renewals, amendments, notices, terminations and assignments follow the same limits as new contracts (policy, open question 4). Five of the journeys that use this capability are of those kinds. Legal 1 settles one case only: a sale's terminations and assignments go straight to Management Team signature.
 5. The signer above the limits is named only as "the Management Team"; which role signs is an open role question (journey gap, stage 7).
 6. What a team may do when the Management Team returns a contract with reasons (Management contract, error behaviour: open).

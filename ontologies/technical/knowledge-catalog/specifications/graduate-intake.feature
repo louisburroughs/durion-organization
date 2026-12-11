@@ -10,7 +10,8 @@
 #          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
 #          ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7 and 11;
-#          Experimentation & Innovation 11)
+#          Experimentation & Innovation 11),
+#          open-register-3/FINAL-SET.md (P-73: no waiting period; a new readiness finding or assessment counts as a change)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: what makes a hire a graduate hire; what a university passes, and what may
 # be shared about a named graduate; a graduate who leaves before intake ends; what an intake record holds.
@@ -66,6 +67,13 @@ Feature: Graduate intake
     When Talent acquisition puts the same person to the Technical Team again without stating what has changed against that record
     Then the ask is not put to the Technical Team
     And the role holder may still place the person elsewhere or leave the person where they are
+
+  Scenario: A further ask that states a change needs no waiting period
+    Given the Technical Team has declined the placement of a graduate hire and recorded what would have to change
+    And a new readiness finding or assessment of the person has been made since the decline
+    When Talent acquisition puts the same person to the Technical Team again, stating that change
+    Then the ask is put to the Technical Team without any waiting period
+    And the Technical Team reaches a new admission consensus
 
   Scenario: A hiring university is not a research partner
     Given graduates are hired from a university with which no research partnership is recorded

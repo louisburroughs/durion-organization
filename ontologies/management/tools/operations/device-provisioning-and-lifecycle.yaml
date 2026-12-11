@@ -6,6 +6,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-20).
+# Changed by ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-25, P-45, mgmt3-019, mgmt3-038, mgmt3-042, mgmt3-018, R-29).
 
 capability: "mgmt:capability/device-provisioning-and-lifecycle"
 contract: "mgmt:catalog/contract/device-provisioning-and-lifecycle"
@@ -51,8 +52,9 @@ operations:
       - fact: "That the device is on its way to the new employee, set up within the policies"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
+        note: "Set up with the standard software bundle, by kind and with no product names (guarantee 9; The Board, P-25, mgmt3-069)."
     preconditions: [1, 2, 3]
-    guarantees: [2]
+    guarantees: [2, 9]
     errors:
       - "mgmt.not-ready.no-joiner-signal"
       - "mgmt.not-ready.no-device-available"
@@ -186,7 +188,7 @@ operations:
         from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: conditional
-        note: "Before any wipe; on the context-map row from the Business Support Team, 'the legal hold check cleared for a leaver'."
+        note: "Before any wipe: the result of bss:operation/legal-hold-handling/check-legal-hold (third open register, mgmt3-019 and mgmt3-038), on the context-map row from the Business Support Team, 'the legal hold check cleared for a leaver'. In the leaver recovery journey the check is held by the Records manager and the Workplace technology administrator (The Board, R-29)."
     outputs:
       - fact: "That the device is recovered"
         to: "mgmt:subdomain/workplace-technology-support"
@@ -210,35 +212,43 @@ operations:
     purpose: "Record that a leaver's device is not returned, and tell Employment & separation, which decides what follows with the person."
     kind: command
     when_to_use: >-
-      Use it when a leaver's device counts as not returned. A remote lock may follow at once; a remote wipe only
-      after the legal hold check has cleared (The Board, C-20).
+      Use it when a leaver's device counts as not returned: 10 business days after the last working day, when a
+      prepaid return kit was sent and at least two reminders went unanswered (The Board, P-45, mgmt3-086). The
+      device is locked remotely at once; a remote wipe follows only after the legal hold check has cleared
+      (The Board, C-20).
     when_not_to_use: >-
       Never called by an AI agent. It decides no step with the person: Employment & separation decides. Never
-      wipes a device remotely before the legal hold check clears.
+      wipes a device remotely before the legal hold check clears. Do not use it before the 10 business days have
+      passed, or if no return kit was sent or fewer than two reminders went unanswered.
     inputs:
       - fact: "The leaver signal"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
+      - fact: "The return kit and reminders sent"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "That a prepaid return kit was sent and at least two reminders went unanswered, and the leaver's last working day (P-45)."
       - fact: "That the legal hold check has cleared"
         from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: conditional
-        note: "Before a remote wipe; a remote lock does not wait for it."
+        note: "Before a remote wipe: the result of bss:operation/legal-hold-handling/check-legal-hold (mgmt3-019, mgmt3-038). A remote lock does not wait for it."
     outputs:
       - fact: "That a leaver's device is not returned"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
-        note: "For Employment & separation's decision on any step with the person (offboarding contract, guarantee 14). No context-map row yet carries it in this direction."
+        note: "For Employment & separation's decision on any step with the person (offboarding contract, guarantee 14), on the row Workplace technology & support to Employment & separation (C-20), under mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned (mgmt3-018, mgmt3-042)."
       - fact: "That a leaver's device is not returned"
         to: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
-        note: "For the workplace asset register, and the remote lock."
-    preconditions: [4]
+        note: "For the workplace asset register (shown as still pending until Employment & separation's decision comes back), and the remote lock."
+    preconditions: [4, 5]
     guarantees: [7, 8]
     errors:
       - "mgmt.not-ready.legal-hold-check-not-cleared"
-      - "mgmt.undecided.device-not-returned"
+      - "mgmt.not-ready.device-return-period-not-passed"
     permission: "mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned"
     callers:
       roles:
@@ -246,13 +256,20 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. How many reminders or days before a device counts as not returned is policy content (Q-074); device-not-returned is to be narrowed to that (apply-2 notes). No cross-domain contract realizes the hand-over to Employment & separation, so no event is emitted; the context-map row is listed in the apply-2 notes."
+    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. When a device counts as not returned is set (P-45, third open register); device-not-returned retires. The new code device-return-period-not-passed is to be defined in errors.md (apply-3 notes). Both wipe steps (this one and record-device-recovery) name check-legal-hold (mgmt3-019)."
 
-events: []
+events:
+  - id: "mgmt:event/device-provisioning-and-lifecycle/device-not-returned"
+    direction: emits
+    fact: "That a leaver's device is not returned"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/device-provisioning-and-lifecycle/record-device-not-returned"
 
 open_questions:
   - "The issue of a device to a new employee and the recovery of a leaver's device are designed (recovery added by the second confirmation cycle, C-20). Maintaining and replacing devices have no contract yet, so no operation is defined for them."
-  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). The count of reminders or days is policy content (Q-074)."
+  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). It counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and at least two reminders went unanswered (The Board, P-45, third open register). The event device-not-returned is consumed by mgmt:operation/offboarding/record-device-not-returned-decision (for mgmt-human-resources to add); Employment & separation's decision comes back to the workplace asset register as the device id and its asset status only (mgmt3-042)."
   - "No cross-domain contract exists for the work location (Employment & separation) or for the security and access policies (Business Support), because no context-map row carries either; no event is defined."
   - "The request to Procurement stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the issue runs from the joiner checklist with nobody calling it is not expressible here."

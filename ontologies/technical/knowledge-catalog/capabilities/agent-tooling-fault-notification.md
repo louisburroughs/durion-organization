@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-004)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-039; P-14, bss3-061; P-78, tech3-061)
 ---
 
 # Agent tooling fault notification
@@ -73,13 +74,12 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **A fault confirmed from an incident goes on to fault correction.** Incident learning hands a confirmed fault to `tech:journey/agent-tooling-fault-correction`, which warns the adopters (decisions-steward-survey, AI & Agent Engineering 2).
 - **It does not judge or oversee a team's agent, and does not replace the team's own risk report.** "Each Product Team owns and oversees its own agent"; "Each Product Team reports its own agents' risk to Enterprise risk" (Technical domain map, Decisions from review).
 - **Security handling is not done here.** Tracking a vulnerability and responding to a security incident moved to Business Support (Technical domain map, scope decision "Security, identity & compliance").
-- **A security-relevant finding is referred once.** A confirmed fault with a security effect goes once, from this capability, to Business Support's Vulnerability tracking, which tells the owning team; the warning to adopters about everything else is not held back (decisions-steward-survey, Experimentation & Innovation 5).
+- **A security-relevant finding is referred once.** A confirmed fault with a security effect goes once, from this capability, to Business Support's Vulnerability tracking, which tells the owning team; the warning to adopters about everything else is not held back (decisions-steward-survey, Experimentation & Innovation 5). It goes as the event `tech:event/agent-tooling-fault-notification/security-relevant-finding-referred`, on a proposed cross-domain contract, and Vulnerability tracking's `record-advisory` takes it in (tech3-039, third open register). A fault is security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE); when in doubt, it is sent (P-14, third open register; draft).
+- **Only synthetic data in a sandbox.** A fault is reproduced, and a corrected version tested, only with synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data from the incident (P-78, third open register; draft).
 
 Not settled; each is an open question:
 
 - How adopters the register does not show are reached (Open questions 6).
-- The context-map row that carries a security-relevant finding to Business Support (Open questions 8).
-- Which data from an incident may be used in a sandbox to reproduce the fault (Open questions 9).
 
 ## Rules it depends on
 
@@ -99,11 +99,11 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/agent-tooling-fault-notification.md`](../contracts/agent-tooling-fault-notification.md) (draft). No cross-domain contract is written: no context-map row carries a fault warning or a corrected version of agent tooling to a Product Team, nor the adopting teams from the register, nor help to Packaging & dissemination.
+[`../contracts/agent-tooling-fault-notification.md`](../contracts/agent-tooling-fault-notification.md) (draft). Cross-domain: [`../contracts/automation-agent-tooling-to-security-operations-incident-response-security-relevant-finding.md`](../contracts/automation-agent-tooling-to-security-operations-incident-response-security-relevant-finding.md) (proposed, tech3-039). No other cross-domain contract is written: no context-map row carries a fault warning or a corrected version of agent tooling to a Product Team, nor the adopting teams from the register, nor help to Packaging & dissemination.
 
 ## Personal data
 
-None is needed. A warning names the tooling, the fault and the corrected version, and the teams it goes to are teams, never persons (as the register names teams: register contract, guarantee 8). A Product Team's incident findings may touch customer or member data; that stays with the team. Which incident data may enter a sandbox to reproduce a fault is not stated (sandbox policy, Not settled).
+None is needed. A warning names the tooling, the fault and the corrected version, and the teams it goes to are teams, never persons (as the register names teams: register contract, guarantee 8). A Product Team's incident findings may touch customer or member data; that stays with the team. No incident data that is customer or personal data enters a sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts (P-78, third open register).
 
 ## Open questions
 
@@ -114,6 +114,6 @@ None is needed. A warning names the tooling, the fault and the corrected version
 5. **No corrected version yet.** Decided: the warning goes at once with the risk and a workaround, and the corrected version follows (decisions-steward-survey, AI & Agent Engineering 2). Still open: when the recommendation is withdrawn instead (`tech:journey/agent-tooling-fault-correction`, outcome; Component advisory and withdrawal).
 6. **What the register shows.** Decided: every released version of an agent framework, automation tool or model integration is in the one register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1). Still open: models used outside an integration are not recorded anywhere (`tech:journey/model-integration-provision`, stage 6, gap), so their users are not shown.
 7. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Component maintainer, who keeps the register, also approves is not recorded.
-8. **Security effect.** Decided: a security-relevant finding goes once, from the Technical side, to Business Support's Vulnerability tracking, which tells the owning team (decisions-steward-survey, Experimentation & Innovation 5); `tech.undecided.agent-tooling-fault-security-referral` is no longer raised (open-register-2 CONFIRMATIONS point 16). Still open: no context-map row yet carries the finding from Automation & agent tooling to Security operations & incident response (the only row to Business Support carries "access requests"); the row is implied by the decision and listed for the cartographer. When a fault counts as security-relevant is not recorded.
-9. **Incident data in a sandbox.** Decided: a tools-development sandbox holds no customer or personal data unless Business Support's policy allows, and holding forbidden data is a breach (decisions-steward-survey, AI & Agent Engineering 12). Still open: what Business Support's policy allows.
+8. **Security effect.** Decided: a security-relevant finding goes once, from the Technical side, to Business Support's Vulnerability tracking, which tells the owning team (decisions-steward-survey, Experimentation & Innovation 5); `tech.undecided.agent-tooling-fault-security-referral` is no longer raised (open-register-2 CONFIRMATIONS point 16). The row is now drawn (Technical context map, section 5, Q-082). Decided (third open register): the referral is an emitted event on a proposed cross-domain contract (tech3-039), and the tests for "security-relevant" are P-14 (bss3-061).
+9. **Incident data in a sandbox.** Decided: holding forbidden data is a breach (decisions-steward-survey, AI & Agent Engineering 12). Decided (P-78, third open register, tech3-061; draft): only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data.
 10. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

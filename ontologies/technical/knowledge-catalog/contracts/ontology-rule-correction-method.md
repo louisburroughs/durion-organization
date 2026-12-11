@@ -23,6 +23,8 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-036)
+  - tech:catalog/contract/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method
 ---
 
 # Ontology rule correction method: capability contract
@@ -43,7 +45,7 @@ Promises Product Teams an approved method for correcting an accepted catalog or 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved correction method | How to correct an accepted catalog or graph entry found wrong and trace what was built on it, with its version | Product Teams: Catalog steward (`pt:role/catalog-steward`), Practitioner researcher (`pt:role/practitioner-researcher`) and Domain modeler (`pt:role/domain-modeler`). Receiving subdomain Open: the graph names Catalog stewardship & change control, no context-map row reaches it (open question 1) | no |
+| The approved correction method | How to correct an accepted catalog or graph entry found wrong and trace what was built on it, with its version | Catalog stewardship & change control, Product Team (cross-domain contract for "The method for correcting a wrong catalog entry"; event `tech:event/ontology-rule-correction-method/method-version-approved`): Catalog steward (`pt:role/catalog-steward`), Practitioner researcher (`pt:role/practitioner-researcher`) and Domain modeler (`pt:role/domain-modeler`) | no |
 | The correction method for agents | What domain agents need to pick up a corrected rule | Domain agent methods, Technical Team (row "knowledge-engineering method"). Open: the alignment needs agreement from `tech-ai-agent-engineering` (open question 5) | no |
 | That a revision is declined | The drafted revision does not stand; the last approved version stays the method | Ontology methodologist | no |
 
@@ -62,7 +64,7 @@ Promises Product Teams an approved method for correcting an accepted catalog or 
 4. Following the method is required of no team; it binds teams only once Standards has approved it as a guideline (scenario "An approved correction method ...", last Then; Technical domain map, purpose and Decisions from review; policy, point 3).
 5. Nothing of a team's case reaches the Technical Team, and no revision is drafted from it, unless the team has chosen to share it (scenario "A team's case reaches the method only by the team's choice").
 
-Not promised, because nothing recorded supports it: any time to approve a revision; a notice to a team of a new version other than a method event on the row "ontology methods, coaching", which this capability does not yet emit (open question 6); a step for telling customers given a wrong answer; when a catalog error counts as product risk.
+Not promised, because nothing recorded supports it: any time to approve a revision; a notice to a team of a new version other than the method event `tech:event/ontology-rule-correction-method/method-version-approved` on its own row (open question 6); a step for telling customers given a wrong answer; when a catalog error counts as product risk.
 
 ## Error behaviour
 
@@ -99,14 +101,14 @@ Edges to other capabilities of `pt:journey/catalog-error-correction` only. Repor
 - Specification: [`../specifications/ontology-rule-correction-method.feature`](../specifications/ontology-rule-correction-method.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md); Product Team: [`catalog-updated-before-behavior-changes`](../../../product-team/knowledge-catalog/policies/catalog-updated-before-behavior-changes.md), [`domain-agents-propose-stewards-decide`](../../../product-team/knowledge-catalog/policies/domain-agents-propose-stewards-decide.md)
 - Decisions: Technical domain map, Knowledge Engineering; Decisions from review "Who approves technical standards?" and "Where does the method for checking that an ontology rule is right ... come from?"
-- Cross-domain contracts it relies on: none carries this method to Catalog stewardship & change control. The row "ontology methods, coaching" ([`ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching`](ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching.md)) reaches Domain modeling & context mapping and does not list this method (open question 1). No event is emitted.
+- Cross-domain contracts it relies on: [`ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method`](ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method.md) (draft; third open register, tech3-036), which carries the method and its event `tech:event/ontology-rule-correction-method/method-version-approved` to Catalog stewardship & change control. The row "ontology methods, coaching" is not widened.
 
 ## Open questions
 
-1. **Receiving subdomain.** The graph relates the method to Catalog stewardship & change control; no context-map row carries it there, and the "ontology methods, coaching" contract does not expose it. Needs agreement from `pt-product-ontology`.
+1. **Receiving subdomain.** Settled 10 December 2026 (third open register, tech3-036, agreed by `pt-product-ontology`): a new row Ontology engineering methods → Catalog stewardship & change control, with its own cross-domain contract; the "ontology methods, coaching" contract is not widened. Still to do: the rows are drawn by `context-map-cartographer`, and the Product Team side adds the `consumes` entry.
 2. Which moment a version is in force from, and so what "since when" means (precondition 4).
 3. Whether and how customers given a wrong answer are told (gap, `pt:journey/catalog-error-correction`, stage 7).
 4. How a case a team chooses to share reaches the Technical Team, and whether any of the team's evidence may come with it (precondition 3).
 5. How domain agents pick up a corrected rule: needs agreement from `tech-ai-agent-engineering` (`tech:journey/wrong-rule-lesson-feedback`, stage 4, gap).
-6. How a team learns of a new approved version: settled 10 December 2026 (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): a Product Team learns of a revised or withdrawn method from the method events on the existing row "ontology methods, coaching", and the notice binds no team. `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. Still open: this capability emits no method event, because no context-map row or cross-domain contract carries it to a Product Team subdomain (open question 1); until one does, a team reads the approved version with `read-method`.
+6. How a team learns of a new approved version: settled 10 December 2026 (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): a Product Team learns of a revised or withdrawn method from the method events on the existing row "ontology methods, coaching", and the notice binds no team. `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. With open question 1 settled (tech3-036), approval emits `tech:event/ontology-rule-correction-method/method-version-approved` on the new row.
 7. Guarantee 2 rests on a *Proposed* outline drawn from Established guidance; the method's content is not agreed.

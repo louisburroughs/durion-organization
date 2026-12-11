@@ -21,6 +21,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-37, P-38)
 ---
 
 # Period close: capability contract
@@ -60,7 +61,7 @@ Promises everyone who plans or reports from the books that a period counts as cl
 3. A declined close does not stand; the period stays open and the close can be proposed again ("A declined close does not stand").
 4. The actuals of a closed period are not changed by an item that arrives afterwards ("The actuals of a closed period are not changed").
 5. Closing approves or refuses no spending of a team and changes no budget ("Closing the books decides nothing for a team").
-6. When a product ends, its team's profit participation is settled to the end date, and late or unattributed money waits in a suspense account rather than reopening the team's closed accounts ("Profit participation of an ended product is settled to its end date"; Finance & Investor Relations 7). How a team's accounts are closed for good is not defined (entry, open question 4).
+6. When a product ends, its team's profit participation is settled to the end date, and late or unattributed money waits in a suspense account rather than reopening the team's closed accounts ("Profit participation of an ended product is settled to its end date"; Finance & Investor Relations 7). Supplier invoices and receipts for the product received within 90 days after the end are booked to its closing accounts, and the team's participation is finalised after that window (The Board, P-37, third open register, draft, "needs evidence"). How a team's accounts are closed for good after the window is not defined (entry, open question 4).
 7. No closed period is reopened here: whether one can be is not recorded (entry, open question 6; no scenario).
 8. No period locks with a fraud alert that is neither cleared nor carried forward with a reason; an alert carried forward keeps its reason (Finance & Investor Relations 9).
 
@@ -115,7 +116,7 @@ The edges from fixed-asset accounting, provision and liability accounting and re
 
 1. What a period is and by when it is closed (entry, open question 1).
 2. What must be complete before a close is proposed (entry, open question 2). The third input is open for that reason, and no precondition states it.
-3. Settled: profit participation for a product that ends is settled to its end date, and late or unattributed money waits in a suspense account (Finance & Investor Relations 7). Still open: the closing of a team's accounts for good (entry, open question 4).
+3. Settled: profit participation for a product that ends is settled to its end date, and late or unattributed money waits in a suspense account (Finance & Investor Relations 7). *Set* (P-37, draft): items received within 90 days after the end go to the closing accounts, and participation is finalised after that window; items after it wait in the suspense account (12 months at a wind-down, P-38). How P-37's window reads beside "settled to the end date" (Finance & Investor Relations 7) is listed for confirmation in the notes. Still open: the closing of a team's accounts for good (entry, open question 4).
 4. Reopening a closed period, and where an item for a closed period goes (entry, open question 6).
 5. Who approves a close (entry, open question 7).
 6. What announces that a period is closed (entry, open question 8): the output "That the period is closed" has no row of its own.

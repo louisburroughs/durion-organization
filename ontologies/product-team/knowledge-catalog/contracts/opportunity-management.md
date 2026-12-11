@@ -108,6 +108,6 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`.
 
 1. Settled (second open register, Q-134): a new-customer opportunity is won when the customer contract is signed and recorded in the register (guarantee 7).
 2. The rules for AI qualification and self-service opportunities (entry, open question 2). The secondary mode (AI-autonomous) has no scenario.
-3. The contract request reaches Business Support twice in the journey's stage 1: through Service request intake and as the "Required" row of the drafting link. Whether a contract request goes through Service request intake or straight to Contract support is not stated.
+3. Settled (third open register bss3-047, consent of `bss-legal`, `bss-service-management` and `pt-go-to-market`, 10 December 2026): a contract request for a deal goes straight to Contract support on the drawn row "contract drafts for deals", where `contract-drafting.yaml` consumes it; it does not go through Service request intake, and `service-request-intake.yaml` does not consume the event. Still open: whether the `triggers` edge to Service request intake in Related capabilities stays (the decision does not name it); for the steward with `bss-service-management`.
 4. No row carries the won opportunity to the contract register or the lost one anywhere; both sit in Sales & customer contracts, which needs none.
 5. Personal data of prospects (entry, open question 4).

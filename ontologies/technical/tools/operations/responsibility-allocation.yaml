@@ -157,5 +157,5 @@ operations:
 open_questions:
   - "No event is written: the hand-off to Project management and a disagreement passed to Consensus decisions & escalation stay inside the Team Management domain, and no context-map row or cross-domain contract carries the new member in from Onboarding & capability assessment."
   - "No operation hands a disagreement to the team's consensus decision: the caller takes it there (code tech.not-ready.allocation-not-agreed). Only a dispute goes there (Team Management 1); the consensus is in the same domain."
-  - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only. Settled by R-53 (10 December 2026): the approval stays with the member and those affected; the recording role is the capability's accountable role in the role map; no new role."
   - "Contract open question 4: which capability sets the team's responsibilities out is not named, so the source of that input is the subdomain only."

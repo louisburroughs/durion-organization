@@ -58,7 +58,6 @@ Not settled; each is an open question:
 - Whether any training may be required of a team, for example because a law or a published obligation requires it.
 - The outside service cannot deliver, or the Regulatory advisor does not accept what it supplies.
 - What is recorded about the people who took part, and where.
-- How the advertising and consent constraints reach Marketing methods & training for its own training.
 
 ## Rules it depends on
 
@@ -89,7 +88,7 @@ The repository holds no source on laws that require particular training of team 
 
 1. *Closed by Legal 14 and conflict 13:* Compliance declares a mandatory change that comes from a legal obligation, from its obligations register; Shared services management publishes it, tracks it and takes later-date requests; stage 5's notice is not training given here.
 2. No context-map row carries the training, or a notice of a change in the law, from Regulatory & compliance advisory to Product Teams, the Technical Team or the Management Team; the rows that exist are "compliant-path design" (Product Teams, two-way) and "obligations" (Compliance, two-way). Whether "compliant-path design" covers training is not recorded.
-3. No row carries recurring questions from Service usage & demand reporting, the training format from People-practice training & materials, or the advertising and consent constraints to Marketing methods & training.
+3. No row carries recurring questions from Service usage & demand reporting, or the training format from People-practice training & materials. *Closed for Marketing methods & training (third open register, bss3-041, 10 December 2026):* the advertising and consent constraints reach it as "explained constraints (on request)" on the existing, widened row from Regulatory & compliance advisory; no new row and no separate hand-over message. The privacy half travels on `privacy-requirements-published` (Data Management & Security's).
 4. *Closed by Legal 6:* training is required only where the law requires it and Compliance publishes it; otherwise it is offered on request. The specification adds that case.
 5. Whether the third-party expert service supplies the content, checks content drafted in-house, or both (the mode reason says "supplies or checks"), and whether it is the same party as the context map's External law firms or the Training & coaching providers.
 6. What happens when the outside service cannot deliver, or the Regulatory advisor declines its content.

@@ -1,6 +1,6 @@
 ---
 id: pt:catalog/contract/consensus-decisions-escalation-to-governance-matters-for-the-board
-status: draft
+status: retired
 steward: TBD
 version: 0.1.0
 supersedes:
@@ -15,6 +15,8 @@ sources: [ontologies/product-team/domain-models/context-map.md, ontologies/manag
 ---
 
 # Consensus decisions & escalation to Governance, matters for the board: cross-domain contract
+
+> **Retired, 10 December 2026 (third open register).** The Board's escalation answers E-0 to E-3 (`ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`, section 3) replace the route this contract realized: a team that cannot reach consensus gets Business Support's facilitation (a Coaching & Advice member outside the debate, K-01), then the Management Team decides a decision that belongs to the team, which binds the team except on a hiring decision. A team never sends a matter to The Board; The Board weighs in only when the Management Team cannot reach consensus, and that referral is recorded on the Management side. The operation `pt:operation/deadlock-escalation/hand-over-unresolved-matter` and the event `pt:event/deadlock-escalation/unresolved-matter-handed-over` were removed. Replacement: none; the escalation and the Management Team's decision travel on [`consensus-decisions-escalation-to-governance-escalations.md`](consensus-decisions-escalation-to-governance-escalations.md). The text below is kept as a record and no longer applies.
 
 Promises Governance (Management Team) that a Product Team sends it a matter for the board only after an escalation's outcome has returned the matter to the team and the team has still not reached consensus, with each member's position; and promises the team that the board's answer comes back on the same row, through Governance, and that the team records it as the board's answer. On a hiring decision the answer is direction: the team must still reach consensus itself and nobody is handed over on it alone (The Board's answer C-32). Written in the second confirmation cycle (10 December 2026) so that the event the team emits (Q-087) has a contract; the agreed message is a Proposal of `pt-management` that The Board confirmed as a command (C-06).
 

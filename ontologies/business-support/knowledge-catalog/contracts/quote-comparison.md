@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-091)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08, bss3-055)
 ---
 
 # Quote comparison: capability contract
@@ -34,7 +35,7 @@ Promises a team that asks for it a comparison, on a like-for-like basis built on
 | Request for a comparison | That a team asks for help comparing vendor quotes (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice", which both maps show one-way, out to the team (Open question 3) | no | always |
 | The vendors' quotes | The quotes the team obtained from vendors for the purchase (graph: "source of the quotes") | Purchasing & outside services (Product Team); the Team purchasing coordinator | Open: whether a quote may name a vendor's contact, or a vendor who is one person, is not recorded (Open question 6) | always |
 | The purchase requirements | What the purchase must provide, as the team settled them; the basis of the comparison (decisions-steward-survey.md, Procurement Advisory 1) | Purchasing & outside services (Product Team); drafted with Purchase requirements definition (`bss:capability/purchase-requirements-definition`, same subdomain) where the team asked for that help | no | always |
-| The short fixed set of elements | The elements every quote is compared on (Procurement Advisory 1). Which elements they are is not yet listed (Open question 1) | Sourcing & purchasing advice | no | always |
+| The short fixed set of elements | The eight elements every quote is compared on (Procurement Advisory 1; The Board, third open register P-08, bss3-055): total cost over the term; pricing basis and currency; fit to each requirement; term and notice; start date; service level; payment terms; quote validity | Sourcing & purchasing advice | no | always |
 | The quote-comparison template | The standing template the comparison is laid out to (graph, Procurement guidance curator's contribution). Not written; not a precondition (Procurement Advisory 1) | Sourcing & purchasing advice | no | conditional: used when published |
 
 ## Outputs
@@ -54,12 +55,12 @@ Promises a team that asks for it a comparison, on a like-for-like basis built on
 
 ## Guarantees
 
-1. The team receives a comparison of the quotes it provided, on a like-for-like basis. Scenario: "A team receives a like-for-like comparison of the quotes it provided". The basis is the team's purchase requirements and a short fixed set of elements (guarantee 6); which elements is Open (Open question 1).
+1. The team receives a comparison of the quotes it provided, on a like-for-like basis. Scenario: "A team receives a like-for-like comparison of the quotes it provided". The basis is the team's purchase requirements and a short fixed set of eight elements (guarantee 6; P-08).
 2. Which quote the team takes and which vendor it chooses stay with the team, which places its own order; no approval from Business Support is needed. Scenario: "The team chooses and buys; the comparison chooses nothing and approves nothing".
 3. It chooses no vendor, accepts and refuses no quote, places no order, pays nothing and charges the team nothing for the comparison. Same scenario; domain map, scope decisions "Procurement" and "Funding".
 4. Where the team chooses on a ground the comparison does not show, the vendor is the one the team chose. Scenario: "The team sets the comparison aside and its own choice stands".
 5. Only the quotes the team provided are compared; no request for a quote is sent to a vendor. Scenario: "Only the quotes the team obtained are compared".
-6. The quotes are compared against the team's purchase requirements and on the same short fixed set of elements, and the comparison is issued whether or not a quote-comparison template is published. Scenarios: "The comparison is built on the team's purchase requirements and a short fixed set of elements"; "A comparison is issued although no quote-comparison template is published". Procurement Advisory 1.
+6. The quotes are compared against the team's purchase requirements and on the same short fixed set of elements, and the comparison is issued whether or not a quote-comparison template is published. The fixed set is eight elements: total cost over the contract term; pricing basis and currency; fit to each purchase requirement; term and notice; start date; service level; payment terms; how long the quote is valid. An element a quote leaves out is flagged as a gap, never assumed. Scenarios: "The comparison is built on the team's purchase requirements and a short fixed set of elements"; "A comparison is issued although no quote-comparison template is published"; "An element a quote leaves out is flagged as a gap, never assumed". Procurement Advisory 1; The Board, third open register P-08 (bss3-055), 10 December 2026.
 7. A quote that cannot be put on the same basis as the others, or leaves out what the others state, is shown as it is with its gaps flagged, and the team is advised to query the vendor; it is not left out and no figure is assumed for it. Scenario: "A quote that does not fit is shown as it is, with its gaps flagged". Procurement Advisory 1.
 8. The comparison does not show the quotes against the team's budget or the outside-buying limits; that guidance is its own stage after the comparison (Budget and limit guidance). Scenario: "The comparison does not weigh the quotes against the budget or the limits". Procurement Advisory 2.
 9. A comparison found wrong after it was handed over is corrected and the team is notified, even after the team has ordered; the team's choice and order stay its own. Scenario: "A comparison found wrong is corrected and the team is told, even after it has ordered". Procurement Advisory 3.
@@ -112,9 +113,9 @@ No edge is reported to the Technical Team's capabilities of stage 3: whether quo
 
 ## Open questions
 
-Questions 2, 4 and the second half of 8 were settled by the steward survey (decisions-steward-survey.md, Procurement Advisory 1 to 3), and question 1 in part; the rest are parked.
+Questions 2, 4 and the second half of 8 were settled by the steward survey (decisions-steward-survey.md, Procurement Advisory 1 to 3), and question 1 by The Board (third open register P-08); the rest are parked.
 
-1. Which elements make up the short fixed set every quote is compared on (Procurement Advisory 1 settles the basis but does not list them; entry, open question 1).
+1. Settled: the short fixed set is eight elements (guarantee 6; P-08, bss3-055). The quote-comparison template that lays them out is not written (entry, open question 1).
 2. Settled: a quote that does not fit is shown as it is, with its gaps flagged and advice to query the vendor (guarantee 7).
 3. The team's request and quotes travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
 4. Settled: the comparison does not show budget and limits; that guidance is its own stage after the comparison (guarantee 8).

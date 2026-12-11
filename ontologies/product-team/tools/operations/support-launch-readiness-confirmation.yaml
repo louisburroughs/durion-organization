@@ -23,7 +23,7 @@ realization_note: "Not yet reviewed by Component sourcing: realization left to C
 
 operations:
   - id: "pt:operation/support-launch-readiness-confirmation/record-support-readiness-checks"
-    purpose: "Check from the records that the support service design is agreed, help content is published and the limits for AI answering are set."
+    purpose: "Check from the records that the support service design is agreed, help content is published, the limits for AI answering are set, and (open register 3, P-51) support is briefed, the known issues are listed and an escalation route is named."
     kind: command
     when_to_use: >-
       Use it when a launch or major release is to reach customers and the request has come through release education readiness.
@@ -40,6 +40,11 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "The state of support's briefing, the known issues and the escalation route"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: "Support's minimum list (open register 3, P-51, draft)."
     outputs:
       - fact: "Support readiness confirmed, or not ready with the reason"
         to: "pt:role/support-specialist"
@@ -50,6 +55,9 @@ operations:
       - "pt.not-ready.support-service-design-not-agreed"
       - "pt.not-ready.help-content-not-approved"
       - "pt.not-ready.support-limits-not-set"
+      - "pt.not-ready.support-not-briefed"
+      - "pt.not-ready.known-issues-not-listed"
+      - "pt.not-ready.escalation-route-not-named"
     permission: "pt:permission/support-launch-readiness-confirmation/record-support-readiness-checks"
     callers:
       roles:
@@ -84,8 +92,7 @@ operations:
         personal_data: false
     preconditions: [1]
     guarantees: [1, 2, 3]
-    errors:
-      - "pt.undecided.launch-readiness-handover-not-agreed"
+    errors: []
     permission: "pt:permission/support-launch-readiness-confirmation/approve-support-launch-readiness"
     callers:
       roles:
@@ -97,10 +104,11 @@ operations:
       approver_role: "pt:role/support-specialist"
       moment: before_effect
       what_is_approved: "The statement of support readiness for the launch, before it goes to launch coordination."
-    open: true
-    open_note: "Contract open question 2: no context-map row carries the result to Product launch coordination."
+    open: false
+    open_note: "The row Marketing → Customer support (Go-to-Market 10) carries the result back; pt.undecided.launch-readiness-handover-not-agreed is retired with no replacement (open register 3, pt3-046 code 71)."
 
 events: []
 
 open_questions:
-  - "What ready means in full for support is policy content and is not defined here (contract open question 1)."
+  - "Support's minimum list is set as draft policy content (open register 3, P-51); what 'briefed' and 'known issues listed' require beyond it is not defined (contract open question 1)."
+  - "No cross-domain contract or event is written for the row Marketing → Customer support, so the result travels as an output with no event."

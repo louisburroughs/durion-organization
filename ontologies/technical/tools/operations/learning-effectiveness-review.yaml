@@ -262,7 +262,7 @@ operations:
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: []
-    guarantees: [5, 7]
+    guarantees: [5, 7, 9]
     errors:
       - "tech.not-permitted.coaching-content-not-used"
       - "tech.declined.outside-learning-effectiveness-review"
@@ -274,7 +274,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may read the feedback and for how long it is kept is not recorded; the stage 2 use in the graph is a change listed in the open-register notes (bss-038)."
+    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months. No operation yet writes the unnamed summary or deletes the raw feedback. The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
 
   - id: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
     purpose: "Hand the part of the collected member feedback that is about Business Support's people-practice materials and training to People-practice training & materials, aggregated, with no member names."
@@ -323,4 +323,5 @@ open_questions:
   - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model. The Business Support side does not yet name a consumed event."
   - "The review across members (talent practice review and other journeys) has no operation."
   - "No role exists in a graph for the member in development, so the member's part is an input fact with no caller."
+  - "Member feedback on talent practices (P-72, third open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; raw feedback deleted within 12 months. Operations to write the summary and to dispose of the raw feedback (with the legal-hold check) are not designed; P-72 is marked as needing evidence."
   - "No review of the personal-data flags by Data Management & Security has been done."

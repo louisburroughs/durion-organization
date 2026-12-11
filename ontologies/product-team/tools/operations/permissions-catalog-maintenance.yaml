@@ -93,7 +93,6 @@ operations:
     errors:
       - "pt.not-ready.contract-not-approved"
       - "pt.not-ready.permissions-change-not-approved"
-      - "pt.undecided.permissions-record-route-to-product-engineering"
     permission: "pt:permission/permissions-catalog-maintenance/approve-permissions-change"
     callers:
       roles:
@@ -105,8 +104,8 @@ operations:
       approver_role: "pt:role/contract-and-tool-curator"
       moment: before_effect
       what_is_approved: "That the change stands in permissions.yaml."
-    open: true
-    open_note: "How the record reaches Product engineering is open (contract open question 2)."
+    open: false
+    open_note: "Decided 10 December 2026 (third open register, pt3-043.7): the record reaches Product engineering on row 74, 'contracts, MCP catalog' (contract open question 2)."
 
   - id: "pt:operation/permissions-catalog-maintenance/decline-permissions-change"
     purpose: "Decline a proposed permissions change; the record is unchanged."
@@ -250,5 +249,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event: the only cross-domain contract on the row to Product engineering does not yet say whether permissions travel on it (contract open question 2); no row links this subdomain with Identity & access management (contract open question 3)."
+  - "No event: permissions travel on the row to Product engineering (decided 10 December 2026, pt3-043.7), but its cross-domain contract does not yet list them as an output or name an event; no row links this subdomain with Identity & access management (contract open question 3)."
   - "Access capabilities and the lexicon are not placed in any capability (contract open question 1)."

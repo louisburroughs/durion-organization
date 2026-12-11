@@ -36,7 +36,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the requesting team, with its reasons. An input fact, not a request to approve. Which context-map row a request from another team travels on is not answered (Q-123; for the cartographer with the requesting teams)."
+        note: "From the requesting team, with its reasons. An input fact, not a request to approve. From another team it travels on the existing standards rows with the Product Team (Product engineering), Business Support (security policies row) and the Management Team (Standards), widened to two-way (third open register, tech3-032); a request channel, never an approval gate."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -64,15 +64,17 @@ operations:
       approver_role: "tech:role/standards-proposer"
       moment: before_effect
       what_is_approved: "That the request is recorded as the start of a draft. It approves no standard, revision or retirement."
-    open: true
-    open_note: "Q-123 (confirmed 10 December 2026): this capability holds the one intake (Experimentation & Innovation 7); no capability is added. Which context-map row carries a request from another team is not answered (contract open question 2)."
+    open: false
+    open_note: "Q-123 (confirmed 10 December 2026): this capability holds the one intake (Experimentation & Innovation 7); no capability is added. The rows are settled (tech3-032), it is the stage 1 intake of technical-standard-proposal and standard-retirement (tech3-026), and its mode stays AI-led, human-approved (tech3-048); third open register, 10 December 2026."
 
   - id: "tech:operation/standards-proposal-drafting/propose-standard-draft"
     purpose: "Draft, with AI, a technical standard, a revision to an approved one or the retirement of one, and put it to the Standards proposer."
     kind: command
     when_to_use: >-
       Use it when a proven pattern or recorded decisions are a candidate for a standard, or when an
-      approved standard is to be revised or retired. The draft is a proposal to the Standards proposer only.
+      approved standard is to be revised or retired, or when a proposal Standards returned is redrafted as a
+      new version answering each of its recorded reasons (tech3-046). The draft is a proposal to the
+      Standards proposer only.
     when_not_to_use: >-
       Do not use it to draft from a packaged innovation directly: it comes only as a proven pattern from
       the pattern catalog (Experimentation & Innovation 7). Not for a revision or retirement of a
@@ -153,6 +155,11 @@ operations:
         personal_data: false
         required: always
         note: "From the teams concerned; for a product ontology guideline, Product Teams' stewards (Shared Operations 2; Product Ontology 18). A comment approves nothing. No context-map row carries them yet."
+      - fact: "Standards' decision on the proposal"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a resubmission: the reasons Standards recorded when it returned the proposal; the new version must answer each (precondition 7; tech3-046)."
     outputs:
       - fact: "A proposed standard or revision"
         to: "mgmt:subdomain/standards"
@@ -160,8 +167,8 @@ operations:
       - fact: "A proposal to retire a standard"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2, 3, 6]
-    guarantees: [1, 2, 4, 5, 6, 8, 10]
+    preconditions: [1, 2, 3, 6, 7]
+    guarantees: [1, 2, 4, 5, 6, 8, 10, 12]
     errors:
       - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.not-ready.standard-proposal-not-approved"
@@ -169,7 +176,7 @@ operations:
       - "tech.declined.standard-proposal-binds-no-team"
       - "tech.not-ready.binding-teams-not-heard"
       - "tech.undecided.standard-proposal-content-not-defined"
-      - "tech.undecided.standard-proposal-resubmission-after-decline"
+      - "tech.declined.resubmission-without-response-to-reasons"
     permission: "tech:permission/standards-proposal-drafting/approve-standard-proposal"
     callers:
       roles:
@@ -182,7 +189,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft is the Technical Team's proposal and goes to Standards."
     open: true
-    open_note: "Contract open questions 4 and 5: what a proposal holds, resubmission after a return. The teams a proposal would bind are heard first and their comments recorded (Shared Operations 2)."
+    open_note: "Contract open question 4: what a proposal holds. Resubmission after a return is settled (tech3-046): a new version answering each of Standards' recorded reasons, no limit. The teams a proposal would bind are heard first and their comments recorded (Shared Operations 2)."
 
   - id: "tech:operation/standards-proposal-drafting/decline-standard-draft"
     purpose: "Decline a draft, so that nothing is submitted to Standards."
@@ -293,7 +300,7 @@ events:
 
 open_questions:
   - "No operation drafts from a packaged innovation: it comes only as a proven pattern from the pattern catalog (Experimentation & Innovation 7; contract guarantee 9)."
-  - "A team's request enters through record-standard-request, the one intake in Technical standards (Experimentation & Innovation 7; Q-123, confirmed 10 December 2026). Which context-map row a request from another team travels on is not answered (contract open question 2)."
+  - "A team's request enters through record-standard-request, the one intake in Technical standards (Experimentation & Innovation 7; Q-123, confirmed 10 December 2026), on the existing standards rows widened to two-way (third open register, tech3-032)."
   - "No operation gathers the teams' comments before submission; approve-standard-proposal takes them as an input, and no context-map row carries them yet (contract open question 3)."
   - "The Management side (mgmt:capability/technical-standards-approval) emits Standards' decision as two events, proposal-approved and proposal-returned, on the same cross-domain contract; read-standard-proposal consumes both (open register 2, confirmation 23)."
   - "Other journeys use this capability; those uses are outside this design."

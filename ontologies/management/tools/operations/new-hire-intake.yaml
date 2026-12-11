@@ -144,10 +144,18 @@ operations:
         to: "bss:subdomain/membership-hiring"
         personal_data: true
       - fact: "The hire approval"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Technical Team's own hire (third open register, conflict A7)."
+      - fact: "The hire approval"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Management Team's own hire; consumed by mgmt:operation/team-hiring-within-procedures/hand-over-selected-member (third open register, mgmt3-057)."
+      - fact: "The hire approval"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 14]
     errors:
       - "mgmt.undecided.conditions-not-defined"
       - "mgmt.withdrawn.selected-person-withdrew"
@@ -163,7 +171,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the hire meets the published conditions of employment, and nothing else."
     open: true
-    open_note: "Whether a hire can be approved while no condition is published is open (conditions contract, error behaviour)."
+    open_note: "Settled (third open register, mgmt3-064 option A): no hire is approved until the conditions of employment are published; conditions the law requires, such as eligibility verification, apply in any case. Still open: what the team is told beyond the approval, and the order of the offer, the checks and the approval (open question 9 of the domain map)."
 
   - id: "mgmt:operation/new-hire-intake/decline-hire"
     purpose: "Decline a selected hire on the published condition that is not met."
@@ -186,6 +194,14 @@ operations:
       - fact: "The decline with the condition it rests on"
         to: "bss:subdomain/membership-hiring"
         personal_data: true
+      - fact: "The decline with the condition it rests on"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Technical Team's own hire (third open register, conflict A7)."
+      - fact: "The decline with the condition it rests on"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Management Team's own hire; consumed by mgmt:operation/team-hiring-within-procedures/hand-over-selected-member (third open register, mgmt3-057)."
       - fact: "The decline with the condition it rests on"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -319,8 +335,20 @@ operations:
       - fact: "That the selected person withdrew"
         to: "bss:subdomain/membership-hiring"
         personal_data: true
+      - fact: "That the selected person withdrew"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Technical Team's own hire; the fact only (third open register, conflict A7)."
+      - fact: "That the selected person withdrew"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Management Team's own hire; the fact only; consumed by mgmt:operation/team-hiring-within-procedures/hand-over-selected-member (third open register, mgmt3-057)."
+      - fact: "Any employment agreement or eligibility record already started for the person, closed 'withdrawn, not used'"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        note: "Kept in the restricted store, never used for another hire, and disposed of when its retention period ends and the legal-hold check clears (guarantee 13; mgmt3-059). The period follows P-43: the longest US federal period for each record."
     preconditions: [1]
-    guarantees: [3, 12]
+    guarantees: [3, 12, 13]
     errors:
       - "mgmt.withdrawn.selected-person-withdrew"
     permission: "mgmt:permission/new-hire-intake/record-withdrawal"
@@ -336,7 +364,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the withdrawal is recorded and the handing-over team is told the fact only."
     open: true
-    open_note: "The output goes to the Membership & hiring of the team that handed the person over (Product Team, or Business Support Team for its own hire, on the row 'Talent acquisition: the outcome of a hire the team handed over'). What happens to an employment agreement or eligibility record already started for the person is not recorded (contract open question 7)."
+    open_note: "The output goes to the Membership & hiring of the team that handed the person over (Product Team; Business Support, Technical or Management Team for its own hire; third open register, mgmt3-057, mgmt3-058, conflict A7). An agreement or eligibility record already started is closed 'withdrawn, not used' (guarantee 13; mgmt3-059). Which operation in Employment & separation closes the record is not named."
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
@@ -381,13 +409,56 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
     counterpart: "pt:subdomain/membership-hiring"
     operation: "mgmt:operation/new-hire-intake/record-withdrawal"
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: emits
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/approve-hire"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: emits
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/decline-hire"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: emits
+    fact: "That the selected person withdrew"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/record-withdrawal"
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: emits
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/approve-hire"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: emits
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/decline-hire"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: emits
+    fact: "That the selected person withdrew"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/record-withdrawal"
 
 open_questions:
   - "The mode's rule puts an approval block on record-selected-hire and hand-over-employee. The receipt must not become a routine approval gate on a team's selection; whether these two steps are better treated under the capability's secondary mode (deterministic) is for the Technical Team's method and the steward."
   - "Intake starts the offer and, where a published condition calls for it, the background check (contract Related capabilities, triggers). Both sit in Human Resources and may share a model, so no event is defined; the order between them is to be decided."
   - "The new-hire handover to Talent retention stays inside Human Resources; no cross-domain contract is needed or referenced."
-  - "The cross-domain contract covers Product Teams only; the hand-over of a selected hire from the Business Support, Technical and Management Teams' own hiring has no contract."
+  - "The cross-domain contract talent-acquisition-to-membership-hiring-procedures-and-hires covers Product Teams only. The outcomes going back to the Business Support and Technical Teams have their own contracts (third open register, mgmt3-058, A7); the hand-over of a selected hire from those teams to intake is theirs to expose and has no contract yet."
   - "The consumed event id was changed on 10 December 2026 (second open register, Confirmation 23) from mgmt:event/new-hire-intake/selected-hire-handed-over to the Product Team's emitted id pt:event/member-selection-and-hiring/selected-hire-handed-over, so both sides use the same id. The emitted events hire-approved, hire-declined-on-condition and employee-handed-back are for pt:capability/member-selection-and-hiring (approval, decline) and pt:capability/new-member-onboarding (hand-back) to consume; their designs name the facts but write no consuming event yet (Other domains' files)."
   - "A successor CEO or CTO appointed by the board reaches intake from Governance (Confirmation 1, 10 December 2026) on the drawn row Governance to Talent acquisition (board-reporting precedes new-hire-intake, only for a successor CEO or CTO; Q-018, second confirmation cycle, 10 December 2026). record-selected-hire consumes mgmt:event/board-reporting/successor-appointed, which Governance names (cross-domain contract governance-to-talent-acquisition-board-appointees). To be checked against the founding documents once they are in the RAG."
   - "The applicant record of the selected person reaches Talent acquisition (this capability) directly from Candidate screening support on a new context-map row (open register mgmt-078, mgmt-096; the row is for the cartographer to draw); its cross-domain contract is not written here (contract open question 4)."
-  - "Settled (Q-104; Board answer C-06, second confirmation cycle, 10 December 2026): record-withdrawal records the selected person's withdrawal and emits selected-person-withdrew to the handing-over team's Membership & hiring, the fact only. The event entry names the Product Team counterpart; the same event goes to bss:subdomain/membership-hiring for the Business Support Team's own hire, as hire-approved and hire-declined-on-condition do (one event naming more than one counterpart is a format point the events list cannot show). The cross-domain contract named covers Product Teams only (open question 4)."
+  - "Settled (Q-104; Board answer C-06, second confirmation cycle, 10 December 2026): record-withdrawal records the selected person's withdrawal and emits selected-person-withdrew to the handing-over team's Membership & hiring, the fact only. Third open register (mgmt3-057, mgmt3-058 (c), conflict A7): hire-approved, hire-declined-on-condition and selected-person-withdrew go to every team's Membership & hiring by the same ids, one emits entry per receiving team's cross-domain contract (Product Teams; Business Support, talent-acquisition-to-bss-membership-hiring-hire-outcomes; Technical Team, talent-acquisition-to-tech-membership-hiring-hire-outcomes). The Management Team's own Membership & hiring receives them as outputs (consumer mgmt:operation/team-hiring-within-procedures/hand-over-selected-member); no cross-domain contract between the two Management domains was asked for, so no events entry names it."
+  - "No hire is approved until the conditions of employment are published (third open register, mgmt3-064 option A); conditions the law requires, such as eligibility verification, apply in any case."

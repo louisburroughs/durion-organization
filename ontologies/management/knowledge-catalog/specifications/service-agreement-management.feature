@@ -9,11 +9,13 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10 and 11),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5 and 6),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-21, C-22),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-111),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-46, mgmt3-087; mgmt3-036)
 # Written for bss:journey/service-change-or-retirement; first agreements (Q-111), renewal on a fixed term (C-21)
-# and realignment at once on a changed service standard (C-22) were added on 10 December 2026. Not covered,
-# because undecided: a check against service standards for a change the providing team proposes; open
-# requests; the length of the fixed term (policy content).
+# and realignment at once on a changed service standard (C-22) were added on 10 December 2026; the term of
+# 12 months is policy content The Board set (P-46). Not covered, because undecided: a check against service
+# standards for a change the providing team proposes; open requests; what follows if the service performance
+# review is not made by the end of the term.
 # See Open questions in capabilities/service-agreement-management.md.
 Feature: Service agreement management
 
@@ -90,10 +92,12 @@ Feature: Service agreement management
     And the providing team is told, so that a provisional service level can be recorded without the provisional mark
 
   Scenario: A service agreement renews on a fixed term
-    Given a service agreement between teams is in force
+    Given a service agreement between teams is in force for its fixed term of 12 months
+    And the service performance review for the term has been made
     When it reaches the end of its fixed term
-    Then it renews, unchanged or with changes both sides have agreed
-    And it does not wait for a review to renew
+    Then it renews for another 12 months, in step with the annual budget
+    And it renews unchanged or with changes both sides have agreed
+    And it renews on its term, not on a review alone
 
   Scenario: A changed service standard changes an agreement at once
     Given a service agreement is in force

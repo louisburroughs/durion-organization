@@ -57,7 +57,7 @@ operations:
         from: "mgmt:subdomain/disputes-claims"
         personal_data: false
         required: always
-        note: "Within delegated limits, decided in Disputes & claims; above a limit the CEO (through Governance); a material matter, the board (steward survey Risk & Compliance 13). The limits are not set."
+        note: "Within delegated limits, decided in Disputes & claims by the Disputes and claims lead (third open register, R-18); above a limit the CEO (through Governance); a material matter, the board, by the five tests of P-24 (third open register) (steward survey Risk & Compliance 13). The figures are not set."
     outputs:
       - fact: "The pursuit decision"
         to: "mgmt:subdomain/disputes-claims"
@@ -75,6 +75,7 @@ operations:
       - "mgmt.not-permitted.claim-pursued-without-a-persons-decision"
       - "mgmt.not-permitted.claim-pursued-outside-disputes-claims"
       - "mgmt.undecided.claim-pursuit-decision-authority"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
       - "mgmt.undecided.jurisdictions-not-listed"
     permission: "mgmt:permission/supplier-claim-pursuit/record-pursuit-decision"
     callers:

@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-18, C-19)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-018, mgmt3-033, mgmt3-037, mgmt3-044)
+  - mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim
 ---
 
 # Corporate vendor management: capability contract
@@ -65,7 +67,8 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 5. A Product Team's own vendor is never managed here ("A Product Team's own vendor is not managed in Procurement").
 6. The contract with a benefits, well-being or outplacement provider that Organizational well-being has chosen is held in Procurement, and the provider is engaged in advance; the choice is not made here (Human Resources 4 and 18).
 7. Escalating with, or exiting, a vendor of the corporation is decided by the subdomain that has the need, with the Corporate buyer, for a vendor only that one Management subdomain uses, and by Management Team consensus for any vendor the corporation or more than one subdomain or team uses; no new gate is put on a Product Team (The Board, C-18, 10 December 2026; scenarios "A vendor only one subdomain uses is exited by that subdomain with the Corporate buyer" and "A vendor used more widely is exited by Management Team consensus"). A vendor every product depends on follows Shared Operations 5 (shared vendor contract ownership).
-8. When a vendor issue becomes a claim, the Corporate buyer hands the contract facts (the contract, its terms and the record of the issue) to Disputes & claims; Procurement decides nothing about the claim (The Board, C-19, 10 December 2026; Risk & Compliance 13 and 14; "Contract facts for a vendor claim go to Disputes & claims").
+8. When a vendor issue becomes a claim, the Corporate buyer hands the contract facts (the contract, its terms and the record of the issue) to Disputes & claims; Procurement decides nothing about the claim (The Board, C-19, 10 December 2026; Risk & Compliance 13 and 14; "Contract facts for a vendor claim go to Disputes & claims"). They cross under [`procurement-to-disputes-claims-contract-facts-for-a-vendor-claim`](procurement-to-disputes-claims-contract-facts-for-a-vendor-claim.md) (third open register, mgmt3-018). When a vendor issue becomes a claim is not defined (mgmt3-044).
+9. An escalation with a vendor every product depends on, or any vendor used more widely, is decided by Management Team consensus; the Corporate buyer prepares it and the CTO takes part. Nothing is recorded as escalated before that decision (C-18, extended by the third open register, mgmt3-037, 10 December 2026; "An escalation with a vendor every product depends on is decided by Management Team consensus"). The CTO's part needs `durion-cto`'s consent, not yet given.
 
 ## Error behaviour
 
@@ -79,7 +82,8 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | What is reported, or what is to be passed to the vendor, holds a fact about an employee | `mgmt.not-permitted.personal-data-in-vendor-management` | The fact is not recorded and not passed on (guarantee 4) | Takes the matter to the Human Resources subdomain that holds it |
 | The vendor is an outside expert provider other than a benefits, well-being or outplacement provider (those are settled by guarantee 6), or the day-to-day contact for one of those is in question, and it is not settled which subdomain holds it | `mgmt.undecided.outside-provider-relationship-owner` | Open | Stops and raises the open question (entry, open question 1) |
 | It is needed what the vendor's performance is measured against, or what a review leads to | `mgmt.undecided.vendor-performance-measures` | Open | Stops and raises the open question (entry, open question 4) |
-| An exit is to be recorded and it has not been decided where it sits (guarantee 7) | `mgmt.not-ready.vendor-exit-not-decided` (existing; widening to this capability proposed, apply-2 notes) | Nothing is exited | Takes the exit to the subdomain that has the need with the Corporate buyer, or to the Management Team's consensus |
+| An exit is to be recorded and it has not been decided where it sits (guarantee 7) | `mgmt.not-ready.vendor-exit-not-decided` (existing) | Nothing is exited | Takes the exit to the subdomain that has the need with the Corporate buyer, or to the Management Team's consensus |
+| An escalation with a vendor every product depends on, or used more widely, is to be recorded before the Management Team's consensus (guarantee 9) | `mgmt.not-ready.vendor-escalation-not-decided` (new; mgmt3-037) | Nothing is recorded as escalated | The Corporate buyer prepares the escalation for the Management Team's consensus, with the CTO taking part |
 | The vendor is one every product depends on and it is needed which capability handles the matter | `mgmt.undecided.shared-vendor-work-division` | Open | Stops and raises the open question (entry, open question 5) |
 | A matter with the vendor concerns one person | `mgmt.undecided.vendor-matter-about-a-person` | No personal data enters Procurement meanwhile (guarantee 4) | Stops and raises the open question (entry, open question 7) |
 | The vendor is exited and it is needed how Durion's data comes back or is destroyed | `mgmt.undecided.vendor-exit-data-return` | Open | Stops and raises the open question (gap, *Managing a corporate vendor from selection to exit*, stage 5) |
@@ -110,7 +114,7 @@ Corporate purchasing (`mgmt:capability/corporate-purchasing`) and renewal and li
 - Specification: [`../specifications/corporate-vendor-management.feature`](../specifications/corporate-vendor-management.feature)
 - Rules: [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
 - Decisions: Management domain map, Decisions from review: "Who runs workplace technology and buys for the corporation?"; "Who owns disputes and litigation: receiving lawsuits and claims, directing the defence, instructing outside counsel and pursuing claims against suppliers?"
-- Cross-domain contracts it relies on: none. Suppliers connect to Procurement as an external party ("Quotes, orders, renewals"); no contract for that link exists. Everything between Procurement and Workplace technology & support stays inside Shared Operations.
+- Cross-domain contracts it relies on: [`procurement-to-disputes-claims-contract-facts-for-a-vendor-claim`](procurement-to-disputes-claims-contract-facts-for-a-vendor-claim.md) (draft; third open register, mgmt3-018). Suppliers connect to Procurement as an external party ("Quotes, orders, renewals"); no contract for that link exists. Everything between Procurement and Workplace technology & support stays inside Shared Operations.
 
 ## Open questions
 

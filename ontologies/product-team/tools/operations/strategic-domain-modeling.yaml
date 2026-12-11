@@ -68,7 +68,6 @@ operations:
     guarantees: [2, 5, 6, 7]
     errors:
       - "pt.not-ready.new-product-idea-not-taken-up"
-      - "pt.undecided.proposal-model-agreement"
       - "pt.undecided.domain-model-content"
     permission: "pt:permission/strategic-domain-modeling/propose-domain-model-draft"
     callers:
@@ -77,7 +76,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided 7 December 2026 (Product Evolution 2): this capability drafts a proposed ontology's outline, kept as a draft in the proposing team's repository (contract guarantee 7). Still open (contract open questions 2 and 4): whether a draft division for a new product idea needs the team's consensus, and that no context-map row carries the draft to New product & ontology proposals."
+    open_note: "Decided 7 December 2026 (Product Evolution 2): this capability drafts a proposed ontology's outline, kept as a draft in the proposing team's repository (contract guarantee 7). Decided 10 December 2026 (third open register, pt3-043.1): a draft division for a new product idea needs no team consensus while it stays a draft (contract open question 2). Still open (contract open question 4): no context-map row carries the draft to New product & ontology proposals."
 
   - id: "pt:operation/strategic-domain-modeling/record-domain-model-agreed"
     purpose: "Records that the team has agreed a division of the domain by consensus, which makes it the agreed model and makes it available to Catalog stewardship & change control."

@@ -20,7 +20,9 @@
 # (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner.
 # Sources: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014);
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-049)
-# Not covered, because undecided: in what form a practitioner's consent is obtained; which US state
+# Decided 10 December 2026 (third open register, P-60; draft, needs evidence): consent is written or electronic, with
+# a separate yes for recording and for an AI agent taking part.
+# Not covered, because undecided: which US state
 # (or Canadian) law applies; how long research records are kept; what happens to records already made when a
 # practitioner withdraws (Business Support's privacy policy).
 # See Open questions in capabilities/research-privacy-safeguards.md.
@@ -102,3 +104,11 @@ Feature: Research privacy safeguards
     When the practitioner withdraws
     Then the withdrawal is recorded as part of the safeguards
     And nothing more is recorded from that practitioner
+
+  # Basis: third open register, P-60 (FINAL-SET.md, 10 December 2026; draft policy content, needs evidence)
+  Scenario: Consent is written, with a separate yes for recording and for an AI agent
+    Given a practitioner is to take part in a session
+    When the practitioner's consent is recorded as part of the safeguards
+    Then it is recorded only in written or electronic form, before the session
+    And it states what the research is for, what is recorded, who may see it, how long it is kept and that it can be withdrawn
+    And a separate yes is recorded for recording the session and for an AI agent taking part

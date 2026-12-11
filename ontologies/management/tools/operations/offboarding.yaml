@@ -28,7 +28,7 @@ operations:
         from: "open"
         personal_data: true
         required: conditional
-        note: "From Membership & hiring of the member's own team (pt, bss, tech or mgmt); an input fact, not a request to be approved."
+        note: "From Membership & hiring of the member's own team (pt, bss, tech or mgmt); an input fact, not a request to be approved. Each team's membership role takes the resignation; the Employment and separation officer receives it on the employment side (third open register, R-24, mgmt3-101)."
       - fact: "The person, passed on from termination execution"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -65,7 +65,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the departure is established by one of the recorded ways of leaving; never the resignation itself."
     open: true
-    open_note: "A retirement follows the resignation route (steward survey Human Resources 2). From whom a death reaches offboarding is open (contract Inputs), and the rows that carry a resignation have no cross-domain contract."
+    open_note: "A retirement follows the resignation route (steward survey Human Resources 2). From whom a death reaches offboarding is open (contract Inputs). Each team's resignation arrives under that team's cross-domain contract (events below); the Employment and separation officer receives it (R-24)."
 
   - id: "mgmt:operation/offboarding/hand-over-ending-of-pay-and-benefits"
     purpose: "Pass the ending of a leaving person's pay and benefits to Payroll & benefits."
@@ -306,11 +306,15 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: always
-        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned; no event id is named on that side yet."
+        note: "Emitted by device-provisioning-and-lifecycle, record-device-not-returned, once the device counts as not returned (10 business days after the last working day, with a return kit sent and two reminders unanswered; P-45). The event id and cross-domain contract are mgmt-shared-operations' to write (mgmt3-018)."
     outputs:
       - fact: "The decision on what follows with the person"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
+      - fact: "The device id and its asset status (written off, recovered or still pending)"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        note: "One event carrying only the device id and its status: no reason, no deduction, no fact about the person (third open register, mgmt3-042 option B; the C-20 row becomes two-way). Proposed event id mgmt:event/offboarding/device-not-returned-decided; no events entry until the cross-domain contract for the two-way row exists."
     preconditions: []
     guarantees: [14]
     errors: []
@@ -326,7 +330,7 @@ operations:
       moment: before_effect
       what_is_approved: "What follows with the person for the device not returned."
     open: true
-    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. When a device counts as not returned is policy content (Q-074). No cross-domain contract carries the fact in this direction, so no event is consumed; the context-map row is listed in the apply-2 notes. Whether the close-out may be approved while the device is still out stays open (contract open question 4)."
+    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. When a device counts as not returned is set (P-45). The row Workplace technology & support and Employment & separation is two-way (mgmt3-042), but no cross-domain contract carries it yet (mgmt3-018, mgmt-shared-operations), so no event is consumed or emitted. Whether the close-out may be approved while the device is still out stays open (contract open question 4)."
 
 events:
   - id: "pt:event/member-departure-handling/team-members-resignation"
@@ -357,6 +361,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/membership-hiring-to-employment-separation-management-team-members-resignation"
     counterpart: "mgmt:subdomain/membership-hiring"
     operation: "mgmt:operation/offboarding/record-departure"
+  - id: "mgmt:event/device-provisioning-and-lifecycle/device-not-returned"
+    direction: consumes
+    fact: "That a leaver's device is not returned"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
+  - id: "mgmt:event/offboarding/device-asset-status-decided"
+    direction: emits
+    fact: "The asset status of a device not returned (written off, recovered or still pending); the device id and the status only"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
 
 open_questions:
   - "A resignation reaches record-departure from the member's own team under that team's cross-domain contract; the four consumed events are the teams' own ids (second open register, Confirmation 23, 10 December 2026). The leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2), so no event is written for them."
@@ -364,4 +382,4 @@ open_questions:
   - "Which of offboarding and termination execution hands over final pay and gives the leaver signal is open (contract open question 1); both designs carry a hand-over to Payroll & benefits until it is decided."
   - "issue-departure-notice-to-team tells the person's team, and request-leaver-recovery gives the leaver signal to Governance; no operation tells Payables of the departure (open)."
   - "No operation records sensitive handling; the graph says sensitive cases need human contact and nothing records what counts as one."
-  - "A leaver's device not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears, both in Workplace technology & support (contract guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026). The fact arrives from device-provisioning-and-lifecycle's record-device-not-returned (Shared Operations); its event id is not yet named on that side, and no source names the operation here that records Employment & separation's decision, so no consumed event is written; the operation record-device-not-returned-decision was added by The Board's answer D-05 (10 December 2026)."
+  - "A leaver's device not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears, both in Workplace technology & support (contract guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026). The fact arrives from device-provisioning-and-lifecycle's record-device-not-returned (Shared Operations); record-device-not-returned-decision (D-05) records the decision and sends back only the device id and its asset status (mgmt3-042 option B). The event ids and the cross-domain contract for the two-way row are to be written by mgmt-shared-operations (mgmt3-018); until then no events entry is written here."

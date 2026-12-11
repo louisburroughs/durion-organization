@@ -23,7 +23,7 @@ Promises Product portfolio management (Management Team) that an IP assignment re
 | The IP clauses that decide ownership | The clauses of the contracts concerned | Contract support, Contract counsel (context map, section 1, "IP clauses") | no | when a contract decides who owns what |
 | The record of the assets concerned | Which recorded IP assets the assignment must cover | Intellectual property support (`bss:capability/ip-recording`). Open: where the record is kept (entry, open question 5) | no | always |
 | The outside service's drafted assignment | The assignment as drafted, in the service's own terms | External party: the third-party expert service | yes, where the other party is a person | always |
-| That a handed-over assignment was declined | The Management Team's decision | Product portfolio management, on the two-way row "IP assignments and registrations for approval; the decision back" (Business Support `context-map.md`; Management `context-map.md`; Strategy & Governance 13; second confirmation cycle, Q-107). Open: the Management event that carries the decision is Governance's to name | no | when an assignment is to be prepared again |
+| That a handed-over assignment was declined | The Management Team's decision | Product portfolio management, on the two-way row "IP assignments and registrations for approval; the decision back" (Business Support `context-map.md`; Management `context-map.md`; Strategy & Governance 13; second confirmation cycle, Q-107). It arrives as Governance's event `mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided` (third open register, bss3-037); one IP record, no second approval | no | when an assignment is to be prepared again |
 
 ## Outputs
 
@@ -96,7 +96,7 @@ No edge is reported to `bss:capability/contract-ending-and-transfer-support`: th
 
 1. Whether the third-party expert service is the context map's "External law firms" party (entry, open question 1).
 2. No context-map row carries the need for an assignment from Product portfolio management (or from any other domain) to Intellectual property support; the row "IP assignments for approval" runs one way, out.
-3. *Closed (second confirmation cycle, 10 December 2026, Q-107):* the decision comes back on the two-way row "IP assignments and registrations for approval; the decision back", and the cross-domain contract is widened to carry it; `bss.undecided.ip-assignment-decision-return-message` is retired with no replacement. Still open: the event Governance's `ip-ownership-and-assignment-approval` emits for the decision is not named (Governance's to name).
+3. *Closed (second confirmation cycle, 10 December 2026, Q-107):* the decision comes back on the two-way row "IP assignments and registrations for approval; the decision back", and the cross-domain contract is widened to carry it; `bss.undecided.ip-assignment-decision-return-message` is retired with no replacement. The event is `mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided`, consumed by `propose-prepared-ip-assignment` (third open register, bss3-037).
 4. Whether preparation waits for a recorded decision to sell, and whether it comes before or after the transaction contracts (entry, open questions 2 and 3).
 5. Personal data where the other party is a person: which subdomain holds it and what may go to the outside service (entry, open question 7).
 6. What the IP recorder's approval covers (entry, open question 9); guarantee 2 says only that it comes first.

@@ -70,7 +70,7 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4, 5, 6, 7]
+    guarantees: [2, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.customer-setup-not-stated"
       - "pt.not-permitted.customer-setup-step-done-where-it-sits"
@@ -93,7 +93,7 @@ operations:
       moment: before_effect
       what_is_approved: "The environment and the migrated data, before they are handed back for the customer's acceptance."
     open: true
-    open_note: "Contract open questions 2, 3 and 5: the data handling rules, customer user accounts and a failed migration. A setup the customer does not accept is settled (Customer Experience 1, guarantee 6); a vendor exit is settled (Product Development 11, guarantee 7)."
+    open_note: "Contract open questions 2, 3 and 5: the data handling rules, customer user accounts, and how long an unaccepted environment is kept. A failed migration is rolled back and nothing goes live (guarantee 8; third open register pt3-047). A setup the customer does not accept is settled (Customer Experience 1, guarantee 6); a vendor exit is settled (Product Development 11, guarantee 7)."
 
   - id: "pt:operation/customer-environment-and-data-migration/approve-migration-result"
     purpose: "Approve a migration result, so that the environment and the migrated data are handed back to Customer onboarding for the customer's acceptance."
@@ -147,8 +147,9 @@ operations:
     when_to_use: >-
       Use it when the accountable role does not accept the result.
     when_not_to_use: >-
-      Never called by an AI agent. It removes no environment and deletes no
-      data: what happens to them is undecided.
+      Never called by an AI agent. The declined migration is rolled back and
+      nothing goes live (contract guarantee 8); how long the unaccepted
+      environment is kept is undecided, so it removes no environment.
     inputs:
       - fact: "The migration result"
         from: "pt:subdomain/devops"
@@ -165,7 +166,7 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 8]
     errors:
       - "pt.declined.migration-result-not-accepted"
       - "pt.not-found.customer-environment-not-found"
@@ -182,7 +183,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the result is declined and does not stand."
     open: true
-    open_note: "Contract open question 5: what happens to the environment and the data already in it."
+    open_note: "Contract open question 5: how long the unaccepted environment is kept (retention content, P). The rollback is settled (guarantee 8; third open register pt3-047)."
 
   - id: "pt:operation/customer-environment-and-data-migration/read-customer-environment-setup"
     purpose: "Read whether a customer's environment is in place, how far its migration has come and whether the result is approved."

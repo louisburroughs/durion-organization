@@ -9,10 +9,18 @@
 #          pt:catalog/invariant/consensus-not-voting,
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
 # Not covered, because undecided: which results the report holds and by which metric definitions; the reporting
-# period; where billing and revenue data comes from; whether the report is the source of revenue actuals for the
+# period; whether the report is the source of revenue actuals for the
 # budget comparison; customer data in the report; figures found wrong after use.
 # See Open questions in capabilities/commercial-results-reporting.md.
+# Settled: billing and revenue data come from Revenue collection & billing operations (third open register pt3-048).
 Feature: Commercial results reporting
+
+  # Third open register pt3-048 (contract guarantee 7)
+  Scenario: Billing figures are not reported as booked revenue
+    Given billing and revenue data for the team's own product have come from Revenue collection & billing operations
+    When the commercial results report is recorded
+    Then the billed and collected amounts are shown as billing figures
+    And they are not given as the booked revenue
 
   Scenario: Commercial results are reported to the team against its goals
     Given data about the product's commercial results has been prepared for analysis

@@ -123,6 +123,8 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `commission.europa.eu`: European Commission (employment, data transfers, accessibility)
 - `www.gov.uk`: UK Government (HMRC, employment, Companies House, export control)
 - `www.canada.ca`: Government of Canada (CRA, employment)
+- `www.e-verify.gov`: E-Verify (employment eligibility, mismatches)
+- `www.ecfr.gov`: Electronic Code of Federal Regulations (US)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

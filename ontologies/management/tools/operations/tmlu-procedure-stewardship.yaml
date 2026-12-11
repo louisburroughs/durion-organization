@@ -107,7 +107,7 @@ operations:
       - fact: "The TMLU procedures in force"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
-        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); the row Governance -> Responsibilities & TMLUs is to be drawn."
+        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); the row Governance -> Responsibilities & TMLUs is to be drawn. Every publication carries the identifier of the version in force, which record-tmlu-agreed stores beside the TMLU (open register 3, mgmt3-060; confirmed by Governance, R2-4.15)."
     preconditions: [1]
     guarantees: [1, 2, 7]
     errors:
@@ -155,6 +155,7 @@ operations:
     errors:
       - "mgmt.declined.original-tmlu-for-termination-cases-only"
       - "mgmt.not-permitted.original-tmlu-kept-by-person-concerned"
+      - "mgmt.declined.copy-not-accepted-as-original-tmlu"
     permission: "mgmt:permission/tmlu-procedure-stewardship/record-original-custody"
     callers:
       roles:
@@ -168,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the original is taken into Governance's custody for this case and no other."
     open: true
-    open_note: "Custody passes from the member's own team only when a termination case starts, for every team (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026). Open: the context-map rows from a Product Team and Business Support (contract open question 2), and who covers the governance role (a role question). The originals are held outside this repository."
+    open_note: "Custody passes from the member's own team only when a termination case starts, for every team (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026). Open: the context-map rows from a Product Team and Business Support (contract open question 2). Who covers the role keeping originals when its holder is the member concerned is settled (The Board, R-41, 10 December 2026): the Corporate secretary; if one person holds both roles, the team names another member by consensus. A copy is never recorded as the original (open register 3, mgmt3-049: mgmt.declined.copy-not-accepted-as-original-tmlu). The originals are held outside this repository."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
     purpose: "Supply the original TMLU held in Governance to Employment & separation for the termination case."

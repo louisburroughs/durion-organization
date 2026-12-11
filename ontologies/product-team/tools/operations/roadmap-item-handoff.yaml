@@ -43,7 +43,7 @@ operations:
         required: conditional
         note: "For an imposed change that is not a declared mandatory change, carried through Roadmap prioritization (Product Evolution 3)."
     outputs:
-      - fact: "A drafted roadmap item, with its measurable intended result (Product Evolution 18)"
+      - fact: "A drafted roadmap item, with its measurable intended result in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (Product Evolution 18; P-55)"
         to: "pt:role/roadmap-steward"
         personal_data: false
     preconditions: [1]
@@ -66,7 +66,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted item says what the team meant, before it is handed on."
     open: true
-    open_note: "Contract open question 1: what else a defined item holds, and the form of a measurable intended result. Settled: every item states a measurable intended result (Product Evolution 18); an imposed change carries any binding date (Product Evolution 3)."
+    open_note: "Contract open question 1: what else a defined item holds. Settled: every item states a measurable intended result (Product Evolution 18) in the five parts of P-55 (third open register, pt3-060); an imposed change carries any binding date (Product Evolution 3)."
 
   - id: "pt:operation/roadmap-item-handoff/approve-roadmap-item"
     purpose: "Confirm that a drafted roadmap item says what the team meant."
@@ -237,5 +237,5 @@ events:
     operation: "pt:operation/roadmap-item-handoff/hand-over-roadmap-items"
 
 open_questions:
-  - "What a defined item holds is not recorded (contract open question 1); a builder cannot fix an item's shape until it is. It carries a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3)."
+  - "What a defined item holds is not recorded (contract open question 1); a builder cannot fix an item's shape until it is. It carries a measurable intended result (Product Evolution 18) in the five parts of P-55 (third open register, pt3-060) and, for an imposed change, any binding date (Product Evolution 3)."
   - "Whether items are pushed when confirmed or read when planning starts is open in the cross-domain contract (question 4); both an event and a list operation are designed."

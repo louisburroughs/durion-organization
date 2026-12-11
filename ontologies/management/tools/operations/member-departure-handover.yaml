@@ -59,7 +59,7 @@ operations:
         from: "mgmt:subdomain/project-management"
         personal_data: true
         required: always
-        note: "From the work plan. Management Team members have TMLUs (Q-001); whether the member's TMLU record is read too is open (contract open question 7)."
+        note: "From the work plan only; the member's TMLU record is not read (third open register mgmt3-061, option B; contract open question 7, settled)."
       - fact: "What the member knows that the responsibilities need, documented or passed on in person"
         from: "open"
         personal_data: true

@@ -72,7 +72,7 @@ Settled by the open register (pt-099, 9 December 2026):
 
 - **A candidate stands aside** from the decision on their own selection.
 - **The member whose removal is decided** declares the stake, stands aside and is heard first.
-- **A member's own TMLU is not a stake to stand aside from:** the member takes part as a party to it, and no member is barred from a TMLU they are party to. This part, (c), stays a *Proposal*.
+- **A member's own TMLU is a stake:** the member declares it, may give facts and views, does not count when the team consents on its side, but still agrees or declines as a party to it; no member is barred from a TMLU they are party to (P-27, The Board, third open register, 10 December 2026, Governance's conflict-of-interest rule, draft). It replaces the *Proposal* (c) of pt-099 that a member's own TMLU is not a stake. P-40 governs the meeting (a member with a personal stake gives facts when asked, then leaves) and P-27 governs what is recorded; both apply in every team (The Board, K-24, 10 December 2026).
 - Governance's conflict-of-interest rule is recorded (Product Team "Management other 18" and "Finance 2"; Management "Team Management 10"). The earlier statement that it is "not recorded anywhere" is out of date.
 - The wording of `pt.undecided.personal-stake-in-decision`: "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision." Since the question is settled, the code is no longer raised by any contract or tool design and is to be retired; a member who has declared a stake and would take part raises `pt.not-permitted.member-with-stake-stands-aside` (second-register confirmation 16, 10 December 2026).
 
@@ -109,7 +109,7 @@ That a named member has a personal stake in a matter, what kind of stake it is, 
 
 1. **The content of the conflict-of-interest rule.** Settled in part: a personal stake is declared and the member stands aside (steward survey, Management other 18). Still not recorded: what counts as a stake and who says a member stands aside. Governance's policy entry is `mgmt-strategy-governance`'s to update.
 2. **Decisions in which every member has a stake.** Settled: they go ahead with every stake declared (steward survey, Management other 18).
-3. **Settled (pt-099):** the member whose removal is decided declares the stake, stands aside and is heard first; a candidate stands aside from the decision on their own selection; a member's own TMLU is not a stake (the member takes part as a party; this part stays a Proposal).
+3. **Settled (pt-099):** the member whose removal is decided declares the stake, stands aside and is heard first; a candidate stands aside from the decision on their own selection; for a member's own TMLU, P-27 (third open register) now applies: it is a stake, declared, and the member does not count when the team consents on its side but still agrees or declines as a party.
 4. **Known stakes.** The mode reason speaks of checking "against known stakes"; no source says whether stakes are declared once and kept, or per matter, where they are held, or for how long. Retention follows Business Support's rules, which no context-map row carries to this subdomain.
 5. **No context-map row** from Profit participation allocation to Consensus decisions & escalation for bonus allocations to be decided.
 6. **An undeclared stake**, a stake found after the decision, and too few members remaining: what follows is not recorded, nor whether the 5 December 2026 route for a failed hiring consensus applies.

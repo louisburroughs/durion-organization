@@ -166,13 +166,16 @@ operations:
     purpose: "At the library's scheduled review, mark each published marketing method to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
-      Use it when the scheduled review point is reached and the usage and satisfaction
-      evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it. A method marked to retire stays readable, marked retired, for a notice period.
+      Use it when the scheduled review point is reached (once a year from the method's
+      publication, or earlier if usage reports show no use for six months) and the usage and
+      satisfaction evidence has been gathered. It proposes marks only; no mark stands until a
+      person approves it. A method marked to retire stays readable, marked retired, for 90 days
+      after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       It revises no method itself (a revision goes through a new release), judges no team's
       marketing and does not change the service catalog. It does not review templates or
-      training: their own capabilities do that at the same stage.
+      training: their own capabilities do that at the same stage. It marks no analytics
+      method: the Analytics methods steward marks those.
     inputs:
       - fact: "Usage and satisfaction evidence"
         from: "bss:subdomain/service-usage-demand-reporting"
@@ -196,7 +199,6 @@ operations:
     callers:
       roles:
         - "bss:role/marketing-methods-steward"
-        - "bss:role/marketing-analytics-trainer"
       ai_agent: unattended
       on_behalf_of: required
     approval:
@@ -205,7 +207,7 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
     open: true
-    open_note: "The notice period for a retired method and who marks a method to retire (contract open question 1), the evidence's route (open question 2) and what the scheduled review point is (open question 5) are open. Retirement itself is decided (Marketing & Analytics Enablement 4)."
+    open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for marketing methods, and the trainer contributes feedback only (R-04; the trainer is no longer a caller). Still open: who sets the review date (contract open question 5). Retirement itself is decided (Marketing & Analytics Enablement 4)."
 
   - id: "bss:operation/marketing-method-library/approve-review-outcome"
     purpose: "Approve the proposed marks of a scheduled review of the marketing method library."
@@ -214,7 +216,7 @@ operations:
       Use it when a person holding the approving role has read the proposed marks and the
       evidence behind them. A method marked to revise stays published as last approved
       until a revised release is approved; a method marked to retire stays readable, marked
-      retired, for a notice period.
+      retired, for 90 days after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       An AI agent never calls it. It approves marks only; it does not update the service
       catalog itself, which receives the marks.
@@ -250,7 +252,7 @@ operations:
     open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4) on the context-map row 'Marketing methods & training to Service catalog & service levels, review marks' (contract open question 2, settled; bss.undecided.method-review-service-catalog-handover retired). No event is written: no cross-domain contract for the row exists yet and no Service Management tool design consumes the marks."
 
 open_questions:
-  - "Retirement is marked at review (Marketing & Analytics Enablement 4); no operation ends a retired method's readability, because the notice period is not recorded (contract open question 1)."
+  - "Retirement is marked at review (Marketing & Analytics Enablement 4) and the notice period is now set (90 days after approval, then the archive; third open register, P-02). No operation yet moves a retired method to the archive or answers a team that asks for an archived one; designing one is a tool-design change not made in this apply."
   - "Teams are told that a method carries a superseded constraint by the flag read through read-published-method, on the row 'marketing methods, templates, training', Out to the team (Marketing & Analytics Enablement 3; contract open question 6, settled); no operation sends a separate notice."
   - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."

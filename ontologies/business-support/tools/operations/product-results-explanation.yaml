@@ -43,7 +43,9 @@ operations:
       approved and confirmed by Accounting & financial reporting. It never changes a figure, the books,
       a rule or a limit, and never says what the team should do about its prices, its budget
       or its share. A disputed figure goes first to Product economics & profit participation,
-      then to Accounting & financial reporting on the rules.
+      then to Accounting & financial reporting on the rules. A period's results are explained
+      to Product Teams only; another team's question on its own share of company profits is a
+      profit participation query (third open register, bss3-035).
     inputs:
       - fact: "Product-level P&L view: the team's product results for the period"
         from: "bss:subdomain/product-economics-profit-participation"
@@ -59,7 +61,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "In this journey always. Rules come from Accounting & financial reporting (Management Team), limits from Service catalog & service levels; the limits have no values yet."
+        note: "In this journey always. Rules come from Accounting & financial reporting (Management Team), limits from Service catalog & service levels; the limits' values are decided (third open register, P-31) but not yet published."
       - fact: "The modelled effect of the change for the team, before the effective date"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
@@ -78,7 +80,7 @@ operations:
         to: "bss:role/product-economics-analyst"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 7, 8, 10]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 10, 11]
     errors:
       - "bss.not-found.no-p-l-view-built"
       - "bss.not-found.no-profit-participation-calculated"
@@ -86,7 +88,6 @@ operations:
       - "mgmt.not-ready.profit-participation-rules-not-in-force"
       - "bss.undecided.delegated-limit-values"
       - "bss.not-ready.effect-of-change-not-modelled"
-      - "bss.undecided.results-explanation-for-other-teams"
     permission: "bss:permission/product-results-explanation/propose-results-explanation"
     callers:
       roles:

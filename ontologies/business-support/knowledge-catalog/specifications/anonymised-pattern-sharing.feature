@@ -4,10 +4,11 @@
 # capability: bss:capability/anonymised-pattern-sharing
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for mgmt:journey/engagement-and-retention-review, stage 3. No scenario hands a pattern
-# to the Management Team's Talent retention (no context-map row carries it), states the test
-# for adequate anonymisation, or says whether a privacy check is required before sharing:
-# all are open questions in the capability entry. What crosses the wall follows the steward
-# survey, Coaching & Advice 2, and what a pattern may hold Coaching & Advice 11.
+# to the Management Team's Talent retention (no context-map row carries it) or states the test
+# for adequate anonymisation: both are open questions in the capability entry. What crosses the
+# wall follows the steward survey, Coaching & Advice 2, and what a pattern may hold Coaching &
+# Advice 11. No separate privacy check inside Business Support: The Board, P-16 (bss3-063),
+# 10 December 2026, marked "needs evidence".
 Feature: Anonymised pattern sharing
   Recurring themes from coaching are distilled into anonymised patterns
   that can cross the confidentiality wall without naming people.
@@ -42,6 +43,13 @@ Feature: Anonymised pattern sharing
     When the pattern is to go to the Management Team's Organizational well-being
     Then it is handed over only once a privacy check has passed
     And a pattern without a passed privacy check is not handed over
+
+  Scenario: A pattern is shared inside Business Support without a separate privacy check
+    Given the Self-management coach has judged that an anonymised pattern identifies nobody
+    And the pattern follows the rule on what a pattern may hold
+    When the pattern is to be shared with Conflict coaching & advice
+    Then it is shared without a separate privacy check
+    And the privacy check stays only before a pattern reaches Organizational well-being
 
   Scenario: What a pattern may hold follows one rule for every team
     Given the coach has stripped a recurring theme into a pattern

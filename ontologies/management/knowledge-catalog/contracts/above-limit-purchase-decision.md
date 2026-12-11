@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-029, mgmt3-062, pt3-031, P-31, R-31)
 ---
 
 # Above-limit purchase decision: capability contract
@@ -26,16 +27,16 @@ Promises a team that a purchase above the outside-buying limit is decided one pu
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A request to buy above the outside-buying limit | What is to be bought, from which supplier, the amount and the reason | A Product Team: Purchasing & outside services, on the existing two-way row "Above-limit purchases for decision and signature; the signature result back" (Product Team context map; Management context map row 293, Product Teams to Governance; Q-024) | no | always |
-| The outside-buying limit in force | The limit as Governance's record holds it | Governance (Delegated limit setting) | no | always |
-| The decision of the accountable person | Approve or decline | The accountable role, not yet named (Management domain map, open question 13) | no | before an answer |
+| A request to buy above the outside-buying limit | What is to be bought, from which supplier, the amount and the reason | A Product Team: Purchasing & outside services, on the existing two-way row, widened "Above-limit purchases for decision and signature; the decision (a recorded exception, or declined with reasons) and the signature result back" (pt3-031, conflict A11; Management context map row 293, Product Teams to Governance; Q-024) | no | always |
+| The outside-buying limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets at the first operating budget (K-18, not The Board) | Governance (Delegated limit setting) | no | always |
+| The decision of the accountable person | Approve or decline | Chief executive officer (The Board, R-31) | no | before an answer |
 
 ## Outputs
 
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
-| The answer to the request | Approved as a recorded exception for that one purchase, or declined with reasons | The team that asked: Purchasing & outside services. The team then passes the purchase to Payables with the recorded decision (`mgmt:capability/team-purchase-payment`, input "The Management Team's recorded decision on an above-limit purchase"); it does not go to Payables from Governance | no |
-| The recorded exception | The one purchase approved | Governance (record) | no |
+| The answer to the request | Approved as a recorded exception for that one purchase, or declined with reasons; recorded and returned to the team by the Corporate secretary (The Board, R-31) | The team that asked: Purchasing & outside services. The team then passes the purchase to Payables with the recorded decision (`mgmt:capability/team-purchase-payment`, input "The Management Team's recorded decision on an above-limit purchase"); it does not go to Payables from Governance | no |
+| The recorded exception | The one purchase approved | Governance (record); read as a count and a reason at the review of the outside-buying limit in Delegated limit setting (mgmt3-062) | no |
 
 ## Preconditions
 
@@ -49,6 +50,7 @@ Promises a team that a purchase above the outside-buying limit is decided one pu
 3. A purchase within the limit is not decided here; it stays the team's own ("A purchase within the limit is not decided here").
 4. The limit changes only through Delegated limit setting ("Changing the outside-buying limit is a separate act").
 5. The answer goes back to the team, which carries it with the purchase to Payables; Payables pays an above-limit purchase only with the recorded decision and does not weigh the purchase itself ("Payables pays an above-limit purchase only with the recorded decision"; Q-024).
+6. The recorded exceptions are evidence for reviewing the outside-buying limit, read as a count and a reason; they never change a limit on their own (mgmt3-062). No scenario.
 
 ## Error behaviour
 
@@ -72,8 +74,9 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 | --- | --- | --- | --- |
 | Above-limit purchase decision | relates_to | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | The limit it works within; changed only there |
 | Above-limit purchase decision | relates_to | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | The counterpart for a contract; a purchase that also needs a contract above the signature limit is signed there |
-| Above-limit purchase decision | relates_to | Team purchase payment (`mgmt:capability/team-purchase-payment`) | Payables pays an above-limit purchase only with the decision recorded here |
-| Product purchasing (`pt:capability/product-purchasing`) | precedes | Above-limit purchase decision | Only for a purchase above the outside-buying limit; *Proposal* of `pt-finance`, not adopted and not in the graph |
+| Team purchase payment (`mgmt:capability/team-purchase-payment`) | requires | Above-limit purchase decision | Condition "only above the outside-buying limit; the decision comes with the purchase from Purchasing & outside services" (mgmt3-029); listed for the graph |
+| Product purchasing (`pt:capability/product-purchasing`) | precedes | Above-limit purchase decision | Only for a purchase above the outside-buying limit; in the Product Team graph (The Board, D-06) |
+| Above-limit purchase decision | precedes | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | Optional, condition "at the limit's review" (mgmt3-062, accepted with or without the edge); listed for the graph |
 
 ## Links
 
@@ -83,7 +86,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 
 ## Open questions
 
-1. The accountable role (Management domain map, open question 13; Q-024 names none).
-2. The value of the outside-buying limit (policy content).
-3. Whether the recorded exceptions are read as evidence when the limit is reviewed, as for prices (mgmt2-058 covers prices only).
+1. *Settled* (The Board, R-31): the CEO decides; the Corporate secretary records and returns.
+2. *Draft value set* (P-31); the upper dollar cap is set at the first operating budget.
+3. *Settled* (mgmt3-062): guarantee 6.
 4. No cross-domain contract carries the team's request; the row exists in both context maps but no contract is written.

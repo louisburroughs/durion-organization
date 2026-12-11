@@ -62,7 +62,7 @@ A product's domain is to be modelled, or its division is to be reconsidered. The
 
 The team has agreed, by consensus, a model of the domain and its division into subdomains (graph, mode reason). That is the **agreed model**, and it is available to Catalog stewardship & change control, where agreed models are recorded in the catalog (context map, "agreed model").
 
-In `pt:journey/new-product-proposal` the capability ends for the journey when a drafted division of the new product's domain is available for the outline of the proposed ontology. Whether that draft must first be agreed by the team is not recorded (open question 2).
+In `pt:journey/new-product-proposal` the capability ends for the journey when a drafted division of the new product's domain is available for the outline of the proposed ontology. That draft need not first be agreed by the team; it stays a draft (open question 2, decided 10 December 2026).
 
 Recording the model in the catalog is not this capability: it sits in Catalog stewardship & change control. Recording the reasons behind the modelling choices is Model decision record (`pt:capability/model-decision-record`). Defining bounded contexts and their relationships is Bounded context mapping.
 
@@ -81,9 +81,12 @@ Decided 7 December 2026 (steward survey, Product Evolution 2):
 
 - **The outline of a new product idea's proposed ontology** is drafted here, by the proposing team, kept as `status: draft` in the proposing team's product ontology repository, and moved to the new product's repository once the venture is authorized. Scope change modeling stays for changes to an existing product.
 
+Decided 10 December 2026 (third open register, pt3-043.1):
+
+- **A draft division for a new product idea** needs no team consensus before it supports the outline of the proposed ontology. It stays `status: draft`, and needs consensus only when it becomes the first model of an authorized product (Product Ontology 1).
+
 Not settled; each is an open question:
 
-- Whether a draft division for a new product idea needs the team's consensus before it supports the outline (open question 2).
 - What "consensus" requires, and who must take part, when the team agrees a model (open question 3).
 - What a model must contain before the team can agree it (open question 4).
 - What happens to the model of a new product idea when the proposal is declined (open question 7).
@@ -125,7 +128,7 @@ Only the first has been taken through phases 5 to 8. This entry, its specificati
 ## Open questions
 
 1. **Which capability models a proposed ontology.** *Decided* (Product Evolution 2): this one; Scope change modeling stays for changes to an existing product. The graph still gives Scope change modeling (`pt:capability/scope-change-modeling`) the description "Rework the model first when the roadmap changes scope or a new ontology is proposed", the relation to New product & ontology proposals ("source of the proposed ontology") and the Venture proposer as a contributor; those graph edges and descriptions now state the old position (listed in the survey knock-on notes).
-2. **Whether a draft division for a new product idea needs the team's consensus** before it supports the outline of the proposed ontology. The graph's mode reason says the division is made "by consensus"; Proposed ontology drafting has the Venture proposer alone approve the outline, and whether the proposed ontology needs consensus is that entry's open question 3. The team's agreement to submit comes later (stage 5). No scenario states either answer.
+2. **Whether a draft division for a new product idea needs the team's consensus** before it supports the outline of the proposed ontology. *Decided* (third open register, pt3-043.1, 10 December 2026): no. The draft stays `status: draft` and needs consensus only when it becomes the first model of an authorized product (Product Ontology 1). Whether the outline itself is approved is checked with `pt.declined.ontology-outline-not-approved` (C-08 B). `pt.undecided.proposal-model-agreement` retires with no replacement. No scenario has been added for it yet.
 3. **What consensus on a model requires**: who takes part, and what counts as agreement (the invariant leaves both open). Also whether every later change to the division needs the team's consensus, or only the first division.
 4. **What a model must contain before it can be agreed.** Guide 2 names the business scope and core, supporting and generic domains; no source states a test, or how far the proposed ontology of a new product must go.
 5. **Which team's Domain modeling & context mapping does the work for a new product idea.** *Decided* (Product Evolution 2): the proposing team's, which keeps the draft until the venture is authorized; it then moves to the new product's repository (`pt:journey/initial-ontology-establishment`, stage 6, is where the new product's domain map is drawn).

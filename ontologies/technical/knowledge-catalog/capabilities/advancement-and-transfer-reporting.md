@@ -86,7 +86,7 @@ Settled by a recorded decision or a catalog rule:
 - **A request about the role and pay framework travels in the next report** (tech-059, Board choice, Option B), when criteria do not match the published framework; a request for a missing role also goes to Talent acquisition and the Management Team decides.
 - **The second destination has its own event and contract** (open register 2, tech2-056). Agreed criteria and a request about the framework reach Talent acquisition on the event `tech:event/advancement-and-transfer-reporting/advancement-criteria-reported`, under the cross-domain contract [Advancement & transfer pathways to Talent acquisition, agreed advancement criteria](../contracts/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria.md) (draft); the context-map row is proposed and not yet drawn.
 - **Agreed criteria come before the next report** (open register 2, tech2-055): Advancement criteria definition `precedes` this capability. Order only: a report also runs for transfers with no new criteria.
-- **A ready member left unselected for long** is a member whose readiness finding still stands (not lapsed), who is listed as available in Transfer candidate availability, and whom no team has selected for the whole of the set period; reported as a count, not by name (tech-064). The period is policy content (`tech-089`), not set.
+- **A ready member left unselected for long** is a member whose readiness finding still stands (not lapsed), who is listed as available in Transfer candidate availability, and whom no team has selected for the whole of the set period; reported as a count, not by name (tech-064). The period is 12 months, the same period after which a readiness finding lapses (P-80, third open register, 10 December 2026; draft policy content).
 
 Not settled; each is an open question:
 
@@ -125,7 +125,7 @@ No law is stated here. Which rules bear on passing an employee's development and
 ## Open questions
 
 1. *Closed (Talent Development 5):* named for an advancement or a transfer, where employment changes; counts otherwise.
-2. **The period that makes an unselected wait "a long time".** *Closed in part (tech-064):* what a long-unselected ready member is, is decided (see Exceptions). The period itself is policy content, `tech-089`, not set here (gap, `tech:journey/unselected-ready-member`, stage 1).
+2. *Closed (tech-064; P-80, third open register):* what a long-unselected ready member is, is decided (see Exceptions), and the period is 12 months. The gap at stage 1 of `tech:journey/unselected-ready-member` can be removed (for the Technical steward). Settled (The Board, K-22, 10 December 2026): a finding renewed before it lapses counts as current, so the 12-month wait can pass.
 3. *Closed (Talent Development 1):* the Technical Team decides an advancement by consensus; the outcome exists once that consensus is recorded.
 4. *Closed (Talent Development 6):* a persistent mentor shortfall is reported here, as Mentor capacity monitoring states it against the measure the team sets; escalation follows only a failed consensus. The context-map row "advancement & transfer outcomes" does not yet name the shortfall. Needs agreement from `tech-team-management`.
 5. **When reporting happens:** on each outcome, at a reporting point, or both (gap, `tech:journey/advancement-and-transfer-reporting`, stage 1).

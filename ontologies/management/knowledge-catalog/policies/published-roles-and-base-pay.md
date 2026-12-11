@@ -23,6 +23,8 @@ The Management Team determines the roles and their base pay and publishes them o
 4. **Other countries and regions.** The same hiring and pay model applies. The South Carolina rates do not carry over: base pay is based on the market of Durion's corporate headquarters in that country or region.[^2]
 5. **Yearly adjustment.** The published rates are adjusted yearly for inflation. Pay and reward decisions within the published rates, including the yearly adjustment, sit in Talent retention.[^3]
 6. **Earning more than base pay.** Base pay stays the published rate for the role. Team members can add to their earnings through profit sharing, team and corporate.[^4]
+7. **One rate everywhere in the US, for now.** One published rate per role applies everywhere in the US. Whether pay varies by high-wage area is decided later, once Durion has products and knows its people's states.[^5]
+8. **A successor CEO or CTO.** The board sets the base pay of a successor CEO or CTO at appointment, on a proposal benchmarked to the South Carolina market; the Corporate secretary records it.[^6]
 
 ## Classification
 
@@ -30,7 +32,7 @@ The Management Team determines the roles and their base pay and publishes them o
 
 ## Open questions
 
-- Whether high-wage areas of the US get pay adjustment bands (Management domain map, open question 4; to be decided once Durion has products).
+- Whether high-wage areas of the US get pay adjustment bands (Management domain map, open question 4; The Board chose to decide later, P-41; point 7 applies meanwhile).
 - Which inflation measure is used for the yearly adjustment, and when it is applied (not decided).
 - Which pay data sources the benchmark uses (not decided).
 - Which corporate headquarters applies in each country or region outside the US (none named yet).
@@ -41,3 +43,5 @@ The Management Team determines the roles and their base pay and publishes them o
 [^2]: Same file, Decisions from review, "Does the hiring and pay model change by country?" and "Do the South Carolina rates carry over to other countries?".
 [^3]: Same file, Human Resources, Talent retention row.
 [^4]: Same file, Decisions from review, "How can team members earn more than base pay?".
+[^5]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, P-41 (mgmt3-081), The Board, 10 December 2026.
+[^6]: Same file, R-33 (mgmt3-111), The Board, 10 December 2026.

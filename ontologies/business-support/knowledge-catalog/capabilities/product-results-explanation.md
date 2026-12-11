@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-069)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-035, P-31)
 ---
 
 # Product results explanation
@@ -64,9 +65,9 @@ Each affected team holds an explanation of what the change does to its numbers, 
 ## Exceptions
 
 - **There is no figure to explain.** No product-level P&L view has been built, or no profit participation has been calculated and approved. Nothing is explained as if it existed.
-- **No profit participation rule is in force, or the limit has no value.** The limits have no values yet (Management glossary, "Delegated limits"), and the profit rules are in no knowledge catalog (journey map, `bss:journey/profit-participation-calculation`, stage 1 gap). The effect of a change cannot then be stated.
+- **No profit participation rule is in force, or the limit is not published.** The limits' values were set by The Board on 10 December 2026 (third open register, P-31) but are not yet published in the service catalog, and the profit rules are in no knowledge catalog (journey map, `bss:journey/profit-participation-calculation`, stage 1 gap). The effect of a change cannot then be stated.
 - **The team disputes its numbers.** The dispute comes first to Product economics & profit participation; a dispute about the rules then goes to Accounting & financial reporting (Financial Advisory 9). The journey is `bss:journey/profit-participation-query` (a candidate).
-- **The affected team is not a Product Team.** A change in the profit rules or the pricing limit is explained to every affected team (Financial Advisory 11), so the Technical, Business Support and Management Teams are told as well. The rows exist (open register bss-069): the receiving subdomain is Team budget & profit-share allocation in the Technical, Business Support and Management Teams; only a wording fix to line 295 of the Business Support context map remains. No link is drawn between a team pricing limit and the operating budget or profit share (bss-055): the notice of a change to the limit is the row above, nothing more.
+- **The affected team is not a Product Team.** A change in the profit rules or the pricing limit is explained to every affected team (Financial Advisory 11), so the Technical, Business Support and Management Teams are told as well. The rows exist (open register bss-069): the receiving subdomain is Team budget & profit-share allocation in the Technical, Business Support and Management Teams; only a wording fix to line 295 of the Business Support context map remains. No link is drawn between a team pricing limit and the operating budget or profit share (bss-055): the notice of a change to the limit is the row above, nothing more. An explanation of a period's results, by contrast, is given to Product Teams only: another team's question about its own share of company profits is a profit participation query (`bss:journey/profit-participation-query`; for the Technical Team, the Q-054 contract), decided 10 December 2026 (third open register, bss3-035).
 - **The change is to the outside-buying or signature limit.** The journey names the pricing limit and the outside-buying limit; what "its numbers" are for a limit on buying or signature is not recorded.
 
 ## Rules it depends on

@@ -99,7 +99,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Nothing says what the limit measures (contract open question 1). Settled: while it has no value prices stand and are re-checked once one is published; a price outside it may go to Governance as a request (steward survey, Go-to-Market 7)."
+    open_note: "Settled in content (third open register P-31, P-63, P-64): a discount counts as price; the limit allows a discount up to 20% off the published price and a credit or refund up to one month's fees. Still open: Governance has not set it and Business Support has not published it (contract open question 1). Settled: while it has no value prices stand and are re-checked once one is published; a price outside it may go to Governance as a request (steward survey, Go-to-Market 7)."
 
   - id: "pt:operation/price-setting/request-price-outside-limit"
     purpose: "Send a price the team prefers that falls outside the team pricing limit to Governance as a request."
@@ -208,11 +208,11 @@ events:
     direction: consumes
     fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
     personal_data: false
-    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/price-setting/record-price-proposal"
 
 open_questions:
   - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
-  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). The contract id is the one the emitter names today; if bss-financial-advisory writes a separate contract for the row to Pricing & subscriptions (Q-089 b), this entry takes the new id."
+  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). Settled (third open register bss3-032, 10 December 2026): bss-financial-advisory wrote a new contract for the row to Pricing & subscriptions, bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice, and pricing-options-given now names it. The inbound request event is the Product Team's to name; Go-to-Market proposes pt:event/price-setting/pricing-advice-requested (a name only), emitted by a request operation not yet designed here."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."

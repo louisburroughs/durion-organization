@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
+  - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-47, tech3-070)
 ---
 
 # Innovation packaging
@@ -35,7 +36,7 @@ Packaging & dissemination subdomain, Experimentation & Innovation domain, Techni
 Candidates from the graph; none is agreed.
 
 - Accountable: Innovation disseminator (`tech:role/innovation-disseminator`), who approves each package before release (graph mode reason).
-- Contributing: Innovation generalizer (`tech:role/innovation-generalizer`), "Hand-over of the validated, generalized innovation" (graph).
+- Contributing: Innovation generalizer (`tech:role/innovation-generalizer`), "Hand-over of the validated, generalized innovation" (graph); it also approves the withdrawal of a packaged innovation outside the maintained reusable set (The Board, R-47, 10 December 2026).
 - Named with it in `tech:journey/domain-agent-tooling-release`, stage 5: the Component maintainer (`tech:role/component-maintainer`), for the register.
 
 ## How it is done
@@ -61,7 +62,7 @@ Settled by a recorded decision or a catalog rule:
 - **A package binds no team and runs nowhere.** Teams adopt because it helps; only Standards-approved standards bind (Technical domain map, purpose). The Technical Team runs nothing in production or in a product ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
 - **A package goes towards a standard only through the pattern catalog.** A packaged innovation reaches a standard proposal only through the pattern catalog (Reference architectures & patterns), once it is proven in use; packaging drafts no standard proposal and sends nothing straight to Technical standards (steward survey decision, Experimentation & Innovation 7).
 
-- **A packaged innovation outside the maintained reusable set can be corrected and withdrawn here** (open register, tech-046). This capability has two further operations: correct a packaged innovation and withdraw it, each approved by a role holder (the Innovation disseminator, candidate). They apply only to a packaged innovation outside the maintained reusable set; one inside it is corrected or withdrawn through `tech:capability/component-advisory-and-withdrawal`. The edge `tech:capability/adopter-fault-notification` `precedes` this capability is added for that case: a fault reported to adopters is followed by a correction or withdrawal here. No new capability is added.
+- **A packaged innovation outside the maintained reusable set can be corrected and withdrawn here** (open register, tech-046). This capability has two further operations: correct a packaged innovation and withdraw it. A correction is approved by the Innovation disseminator (candidate). A withdrawal is proposed by the Innovation disseminator and approved by the Innovation generalizer, as a second check that the fault is real (The Board, R-47, tech3-070, 10 December 2026). They apply only to a packaged innovation outside the maintained reusable set; one inside it is corrected or withdrawn through `tech:capability/component-advisory-and-withdrawal`. The edge `tech:capability/adopter-fault-notification` `precedes` this capability is added for that case: a fault reported to adopters is followed by a correction or withdrawal here. No new capability is added.
 - **A packaged innovation entering the maintained set needs a licence record** (open register, tech-045, Option A): a record in `tech:capability/licence-clearance-record-keeping`, like any other component (the licences of the third-party material in it and the licence it is released under). The obligation does not depend on advice.
 
 Not settled; each is an open question:

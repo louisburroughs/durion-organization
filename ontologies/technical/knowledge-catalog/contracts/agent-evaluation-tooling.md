@@ -38,7 +38,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 | The evaluation criteria | What counts as a correct action, drawn from the team's own catalog and from approved standards (approved AI agent requirements among them); never drafted or proposed requirements | The Product Team, when it runs the tooling (decisions-steward-survey, AI & Agent Engineering 5) | no | to run |
 | The ontology consistency checks | The checks the evaluation builds on | Ontology quality & validation tooling (graph relation). Open: no context-map row (entry, open question 5) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build and test |
-| Test data | Data used to test the tooling | No customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). Open: what that policy allows is not recorded | Open | Open |
+| Test data | Data used to test the tooling | Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12) | no | to test |
 | The approval or the decline | The Agent tooling engineer's decision on the built tooling | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the tooling |
 
 ## Outputs
@@ -70,7 +70,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 
 ## Error behaviour
 
-`tech.undecided.sandbox-data-rules-not-stated` exists. `tech.not-ready.tooling-sandbox-not-ready` is proposed in the same batch by `tech:catalog/contract/agent-tooling-from-methods`; this contract also raises it. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.declined.data-not-allowed-in-sandbox` replaces `tech.undecided.sandbox-data-rules-not-stated` here (P-78, third open register; proposed). `tech.not-ready.tooling-sandbox-not-ready` is proposed in the same batch by `tech:catalog/contract/agent-tooling-from-methods`; this contract also raises it. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Promises a Product Team that the evaluation tooling it is offered was built and 
 | Drafted or proposed, not approved, AI agent requirements are offered as criteria | `tech.declined.draft-requirements-not-evaluation-criteria` | They are not used as criteria (guarantee 6) | The team supplies criteria from its catalog and approved standards |
 | A validation or packaging of approved tooling fails | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn and the tooling is not available as released (guarantee 7) | Corrects the tooling and puts it for approval again |
 | Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
-| Customer or personal data is to be used to test the tooling and what Business Support's policy allows is not recorded | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used on an assumption (decisions-steward-survey, AI & Agent Engineering 12) | Stops and raises the open question |
+| Data other than synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts is to be used to test the tooling (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data, the Technical Team's own test accounts, public data or Durion's own non-personal artifacts |
 | Tooling is asked for, or is to be relied on, and the Agent tooling engineer has not approved it | `tech.not-ready.agent-evaluation-tooling-not-approved` | It is available to no team (guarantee 1) | Puts the built tooling to the Agent tooling engineer |
 | The Agent tooling engineer declines the built tooling | `tech.declined.agent-evaluation-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 1) | Changes the build and proposes it again |
 | Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-evaluation-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |
@@ -121,4 +121,4 @@ Not reported: an edge with Model provider watch (stage 1), whose notice starts t
 3. Decided: proposed AI agent requirements are not criteria; the Product Team supplies them (decisions-steward-survey, AI & Agent Engineering 5).
 4. Decided by the same row: the Product Team supplies the criteria, so the Agent methods engineer approves none here (entry, open question 4).
 5. The ontology consistency checks have no context-map row into this subdomain (entry, open question 5).
-6. What Business Support's policy allows as test data; otherwise no customer or personal data (decisions-steward-survey, AI & Agent Engineering 12).
+6. Decided (P-78, third open register, tech3-061; draft): test data is synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts only; no customer or personal data.

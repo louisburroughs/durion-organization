@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
 ---
 
 # Expense advice
@@ -29,7 +30,7 @@ Subdomain **Pricing, budgeting & expense advisory**, in the **Financial Advisory
 
 The graph relates the capability to two other places:
 
-- **Sourcing & purchasing advice** (Business Support, Procurement Advisory), the destination of the team budget, for sourcing advice. The context map carries the row "team budgets" ("Sourcing advice works within the team's budget").
+- **Sourcing & purchasing advice** (Business Support, Procurement Advisory), the destination of the team budget, for sourcing advice. The context map carries the row "team budgets" ("Sourcing advice works within the team's budget"); only the budget line and amount the team shares with its request pass on it (third open register, bss3-034).
 - **Purchasing & outside services** (Product Team, Finance), where the spending within the budget is done.
 
 The advice itself goes to the team over the row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps; on the Product Team side it arrives in Team budget & P&L). It was decided on 7 December 2026 (steward survey, Financial Advisory 7) that the team assembles its product results, forecast and recorded spend and shares them with its advisor when it requests advice; Financial Advisory reads nothing directly.
@@ -95,7 +96,7 @@ Only the first was examined for this draft.
 4. **What a "recurring expense" is, and what the effect "on product economics" is measured in.** Both phrases come from the graph description; neither is defined. The second depends on the cost allocation method, which is not defined (Product P&L reporting entry, open question 2).
 5. **Which budget the effect is shown against** outside this journey: the draft operating budget (here) or the team's agreed operating budget. Not recorded.
 6. **Which teams may use it.** The domain map scopes financial advice to Product Teams (journey stage 1 gap). The Management journey `mgmt:journey/employee-expense-reimbursement` also uses this capability, at its stage 1; what expense advice means for one employee's expense is not recorded, and it could bring a person's expense (personal data) into this capability.
-7. **What is handed to Sourcing & purchasing advice, and when.** The row says "team budgets"; whether that is the whole budget or only what a purchase may cost, and whether the team must agree to it being passed on, is not recorded. Needs agreement from `bss-procurement-advisory` and `pt-finance`.
+7. *Decided 10 December 2026 (third open register, bss3-034):* **what is handed to Sourcing & purchasing advice, and when.** Nothing of a team's budget passes automatically; Sourcing & purchasing advice gets only the budget line and amount the team shares with its request (contract guarantee 10). `bss.undecided.team-budget-handover-to-sourcing` retires.
 8. **Whether a team's budget or a stated expense shows one member's pay or one person's expense.** If so, inputs here are personal data. Not recorded anywhere.
 9. **Is the advice recorded, and where?** The journey's outcome says "with the advice recorded"; who keeps it and for how long is not stated (Records management & retention).
 10. **Service level** (service catalog; `bss-service-management`), and the candidate role names.

@@ -7,11 +7,12 @@
 #          Hiring a Technical Team member, stage 1),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7),
+#          open-register-3/FINAL-SET.md (P-81: a mentor within 4 weeks; no mentor guides more than 3;
+#          persists if missed at two quarterly checks in a row; draft policy content)
 # rules: none in a catalog (see the entry, Rules it depends on)
-# Not covered, because undecided: what counts as enough experienced mentors and when a shortfall persists
-# (the team sets both; every scenario assumes the measure has been set and says nothing about its value);
-# mentor load and availability that are missing or out of date; when the comparison is made; what closes or withdraws a raised shortfall; what a
+# Not covered, because undecided: who counts as an experienced mentor and as a person in development;
+# when the 4 weeks start; mentor load and availability that are missing or out of date; when the comparison is made; what closes or withdraws a raised shortfall; what a
 # shortfall means for a placement by the Management Team.
 # See Open questions in capabilities/mentor-capacity-monitoring.md.
 Feature: Mentor capacity monitoring
@@ -50,10 +51,20 @@ Feature: Mentor capacity monitoring
     And no vacancy is opened on the shortfall alone
     And the team's own budget check and its consensus to open a vacancy still come before any vacancy
 
+  Scenario Outline: The measure of enough experienced mentors is applied
+    Given the Mentors' load and availability are noted
+    And the people the team is developing are known
+    When <situation>
+    Then the comparison shows a mentor shortfall
+
+    Examples:
+      | situation                                                            |
+      | a developing member has had no mentor for more than 4 weeks          |
+      | a mentor is guiding more than 3 developing members                   |
+
   Scenario: A persistent shortfall is stated and passed on for reporting
-    Given the Technical Team has set when a mentor shortfall counts as persistent
-    And a mentor shortfall has been raised
-    When mentor capacity is compared again and the shortfall persists against the team's measure
+    Given a mentor shortfall has been raised at a quarterly check
+    When the measure is missed again at the next quarterly check
     Then it is stated that the shortfall persists
     And the statement passes to Advancement and transfer reporting for the Management Team
     And the shortfall is not escalated to the Management Team on that statement alone

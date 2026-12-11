@@ -8,11 +8,11 @@
 #          corporation's own capital spending sit?"),
 #          ontologies/management/domain-models/context-map.md (Board of directors & advisors and Team budget & profit-share allocation),
 #          ontologies/management/domain-models/journey-map.md (corporate-purchase stage 1; mgmt-corporate-capital-spending stages 1 to 5),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39, mgmt3-079: the line)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# Not covered, because undecided: where the line between routine and larger items runs (so no scenario says which an
-# item is); what makes an item capital rather than operating spending; an item that does not fit the budget or the cash
+# Not covered, because undecided: whether the annual operating budget the 5% is taken of includes capital spending; what makes an item capital rather than operating spending; an item that does not fit the budget or the cash
 # forecast; what the team may do when the board does not approve. See Open questions in
 # capabilities/corporate-capital-spending-planning.md.
 # The last scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
@@ -37,6 +37,25 @@ Feature: Corporate capital spending planning
     When the Management Team has agreed to put it forward
     Then the item is taken to the board for approval
     And the item is not approved, and nothing is passed on to be bought, until the board has approved it
+
+  Scenario: An item in the approved budget, within 5% and 12 months, is routine
+    Given a planned capital item is in the board-approved annual budget
+    And it is not a single commitment above 5% of the annual operating budget
+    And it does not commit the corporation for longer than 12 months
+    When the Management Team considers the item
+    Then the item is a routine item, decided inside the team
+
+  Scenario Outline: An item outside the approved budget, above 5% or longer than 12 months goes to the board
+    Given a planned capital item <condition>
+    When the Management Team considers the item
+    Then the item is a larger item
+    And it is not decided inside the team
+
+    Examples:
+      | condition                                                          |
+      | is not in the board-approved annual budget                         |
+      | is a single commitment above 5% of the annual operating budget     |
+      | commits the corporation for longer than 12 months                  |
 
   Scenario: A recorded capital decision reaches Procurement
     Given the Management Team has decided a routine capital item, or the board has approved a larger one

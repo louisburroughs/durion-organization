@@ -11,7 +11,7 @@ context_map_link:
   carries: TMLU negotiation & reviews
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/tmlu-facilitation, pt:subdomain/responsibilities-tmlus]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)]
 ---
 
 # TMLU facilitation to Responsibilities & TMLUs, TMLU negotiation & reviews: cross-domain contract
@@ -71,7 +71,7 @@ This is a **service the team requests**. It is never a routine approval gate: a 
 | The team asks Business Support to set, agree or decide a commitment | `bss.declined.tmlu-commitments-stay-with-member-and-team` | The member and the team agree it themselves |
 | The team asks Business Support to keep or supply a TMLU | `bss.not-permitted.tmlu-record-not-held-in-business-support` | Keeps it in its own TMLU records |
 | The TMLU procedures have not reached TMLU facilitation | `bss.not-ready.tmlu-procedures-not-received` | Negotiates without facilitation, or waits; the matter goes to Governance (Management Team) |
-| The member and the team do not reach agreement | `pt.declined.consensus-not-reached` | Records nothing, since a TMLU is agreed by consensus before it is recorded; asks for consensus facilitation, then escalates to Governance (steward survey, Coaching & Advice 1 and 12) |
+| The member and the team do not reach agreement | `pt.declined.consensus-not-reached` | Records nothing, since a TMLU is agreed by consensus before it is recorded; asks for consensus facilitation; if still not agreed, its Consensus facilitator sends the matter to the Management Team for a decision (steward survey, Coaching & Advice 1 and 12; The Board, E-0 to E-3, 10 December 2026, superseding "escalates to Governance") |
 
 ## Links
 
@@ -83,7 +83,8 @@ This is a **service the team requests**. It is never a routine approval gate: a 
 ## Open questions
 
 1. Closed: the request crosses through Service request intake, as a catalog service (steward survey, Coaching & Advice 4). The context-map rows it needs are not yet added.
-2. Closed: without agreement nothing is recorded, and the matter goes to consensus facilitation, then escalation (steward survey, Coaching & Advice 1 and 12).
+2. Closed: without agreement nothing is recorded, and the matter goes to consensus facilitation, then to the Management Team for a decision (steward survey, Coaching & Advice 1 and 12; The Board, E-0 to E-3).
+6. The request for facilitation arrives from the Product Team's `pt:operation/tmlu-negotiation/request-facilitation`; its event id is not yet named on either side (third open register, pt3-014). This contract carries only the fact of the request (Required, first row); the id is to be agreed with `pt-management`.
 3. What TMLU facilitation may note of a negotiation without holding a TMLU record.
 4. The same link carries needs identification and the quarterly reviews; a contract for those waits for their journeys.
 5. No row carries TMLU facilitation to the Technical Team, the Management Team or the Business Support Team's own Responsibilities & TMLUs, though the graph has their journeys using it. The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6), so a row for it is implied.

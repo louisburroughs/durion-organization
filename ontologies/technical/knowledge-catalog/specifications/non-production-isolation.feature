@@ -8,10 +8,12 @@
 #          Providing a tools-development sandbox, stage 4; Restoring a breached sandbox isolation, stage 1),
 #          tech:catalog/contract/sandbox-provisioning (output "The provisioned sandbox, for isolation and upkeep"),
 #          tech:catalog/contract/customer-off-boarding-automation-tooling (guarantee 5),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78: no customer or personal
+#          data in a sandbox)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what Business Support's policy allows into a sandbox (including customer data
-# for testing the off-boarding tools); what the isolation rules hold; whether work stops while a breach is open;
+# Not covered, because undecided: whether public data and Durion's own non-personal artifacts may enter a
+# sandbox (point to confirm); what the isolation rules hold; whether work stops while a breach is open;
 # how a breach is reported to Business Support; how a breach is found.
 # See Open questions in capabilities/non-production-isolation.md.
 Feature: Non-production isolation
@@ -42,7 +44,6 @@ Feature: Non-production isolation
 
   Scenario: A sandbox found holding data it may not hold is recorded as a breach
     Given a tools-development sandbox is found holding customer or personal data
-    And Business Support's policy does not allow that data in a sandbox
     When the finding is recorded
     Then a breach is recorded against that sandbox
     And the Sandbox steward knows of the breach

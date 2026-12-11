@@ -32,6 +32,10 @@ Under the US Fair Labor Standards Act a bonus can change what is owed for overti
 5. **A bonus that covers more than one workweek.** It is apportioned back over the weeks in which it was earned, and the additional overtime pay is owed for the overtime hours in those weeks. Until the amount is known, overtime may be paid without it (finding 6).
 6. **Exempt employees.** Nondiscretionary bonuses paid at least annually may count toward the required salary level, up to the share the regulation sets (finding 7).
 
+## How Durion applies it (draft)
+
+Payroll treats every corporate bonus as nondiscretionary pay and includes it in the overtime rate of hourly employees who are entitled to overtime, unless the plan is later shown to be a bona fide profit-sharing plan (third open register, P-59, pt3-063, The Board, 10 December 2026; recommended by `mgmt-human-resources`). This is Durion's choice, not part of the law; the evidence for the other option (keeping the plan outside the regular rate) is not gathered. It is carried by the [bonus payout contract](../contracts/bonus-payout.md), guarantee 10.
+
 ## Canada, where it differs
 
 The note records no federal rule: overtime law for employers that are not federally regulated is provincial and was not researched (finding 14).
@@ -46,4 +50,4 @@ The note records no federal rule: overtime law for employers that are not federa
 - Whether a Product Team's bonus from its profit participation meets the conditions of a "bona fide profit-sharing plan" (29 CFR Part 549) was not read. The note calls this a legal question for `bss-legal` and `mgmt-human-resources`; nothing here answers it. A bonus structure a team agrees in advance (`pt:journey/bonus-structure-and-payout`, stages 2 and 3) bears on points 3 and 4. Needs agreement from `bss-legal` and `pt-finance`.
 - Where the additional overtime pay of point 5 would be worked out is not decided: the bonus payout contract pays "as allocated" and no entry covers the pay run or the recording of time worked for this purpose.
 - State overtime law and Canadian provincial law are not covered; the US states where people work are not listed.
-- The bonus payout entry and contract still say that no law on a bonus is in the RAG; they have not been brought into line with this entry. Whether a specification outcome changes is for the steward.
+- The bonus payout entry and contract still say that no law on a bonus is in the RAG; they have not been brought into line with this entry. The contract now carries Durion's choice (guarantee 10; P-59) and its specification has a scenario for it.

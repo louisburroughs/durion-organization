@@ -7,10 +7,11 @@
 #          other teams), ontologies/management/domain-models/journey-map.md (Revising an operating rule),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1 and 3;
 #          Team Management 9 and 10), ontologies/product-team/domain-models/decisions-steward-survey.md
-#          (Management other 18; Finance 2)
+#          (Management other 18; Finance 2),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
-# Not covered, because undecided: what standing aside covers in detail; whether the rule reaches a board
-# nominee; a change while a decision is under way.
+# Not covered, because undecided: whether the rule reaches a board nominee; a change while a decision is
+# under way; whether interests are declared ahead of a matter.
 # See Open questions in capabilities/conflict-of-interest-rule-setting.md.
 Feature: Conflict-of-interest rule setting
 
@@ -55,3 +56,19 @@ Feature: Conflict-of-interest rule setting
     When it is asked whether a person has a conflict of interest in the matter
     Then the deciding team applies the check under the rule
     And this capability makes no finding about the person
+
+  # open-register-3/FINAL-SET.md (P-27)
+  Scenario: A member's own TMLU is a stake, and the member stays a party
+    Given a conflict-of-interest rule is in force
+    When the rule is read for a team deciding on a member's own TMLU
+    Then it says that the member declares the stake and may give facts and views
+    And it says that the member does not count when the team consents on its side
+    And it says that the member still agrees or declines as a party to the TMLU
+
+  # open-register-3/FINAL-SET.md (P-40)
+  Scenario: Standing aside means facts when asked, then leaving
+    Given a conflict-of-interest rule is in force
+    When the rule is read for a member who stands aside from a decision
+    Then it says that the member may give facts when asked
+    And it says that the member then leaves the discussion and takes no part in consensus
+    And it says that the record notes in one line that and why the member stood aside

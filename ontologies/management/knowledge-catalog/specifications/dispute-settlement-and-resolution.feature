@@ -58,6 +58,21 @@ Feature: Dispute settlement and resolution
     When the corporation is to settle it, withdraw or pursue it
     Then the board decides
 
+  # Third open register, P-24 (mgmt3-068): structure now, figures later; policy content The Board set, draft.
+  Scenario Outline: A matter meeting a test of materiality goes to the board whatever its amount
+    Given a claim is within the Disputes and claims lead's delegated limit
+    And the matter <test>
+    When the corporation is to settle it, withdraw or pursue it
+    Then the board decides
+    And neither the Disputes and claims lead nor the CEO decides it
+
+    Examples:
+      | test |
+      | admits wrongdoing publicly |
+      | is a criminal or regulator action |
+      | restricts a product |
+      | involves a founder or a board member |
+
   Scenario: A service credit in a settlement is decided by Customer success & accounts
     Given a settlement with a customer would include a service credit
     When the settlement is weighed

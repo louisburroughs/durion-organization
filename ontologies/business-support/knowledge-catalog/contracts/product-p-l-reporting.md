@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10)
 ---
 
 # Product P&L reporting: capability contract
@@ -61,6 +62,7 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 6. The view is built once for each closed period and never from a period that is not closed. Scenarios: "The view is built once for each closed period"; "No view is built from a period that is not closed" (Financial Advisory 1).
 7. A planned cost is never put into the view; questions on it go to Pricing, budgeting & expense advisory. Scenario: "A planned cost is not put into the view" (Financial Advisory 1).
 8. Until the cost allocation method, the report definitions and the reporting standards are agreed, the view states the interim method it was built on and is labelled provisional. Scenario: "Until the method and definitions are agreed, the view is built on a provisional method" (Financial Advisory 2).
+9. Outside Financial Advisory the view is read only by the team that owns the product, the Financial controller (`mgmt:role/financial-controller`), and the Portfolio steward (`mgmt:role/portfolio-steward`) only for a portfolio decision on that product. Scenario: "Only the named readers outside Financial Advisory read the view" (third open register, R-10).
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | The view is asked for a period that is not closed (precondition 4) | `bss.not-ready.period-not-closed` (listed in the survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period`, Financial Advisory 1) | No view is built for that period | Waits for the period to be closed in the Management Team's books |
 | The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
 | A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
-| The view is asked for by a reader no source names | `bss.undecided.p-l-view-readers` | The view is not handed over | Open: entry open question 7 |
+| The view is asked for, outside Financial Advisory, by anyone other than the owning team, the Financial controller, or the Portfolio steward for a portfolio decision on that product | `bss.not-permitted.p-l-view-reader-not-named` (new, third open register, R-10; replaces `bss.undecided.p-l-view-readers`, which retires) | The view is not handed over (guarantee 9) | Asks through the owning team, or, for a portfolio decision, through the Portfolio steward |
 
 The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here. The second is to be retired (second open register confirmations, point 16, 10 December 2026); the first is replaced by `bss.not-ready.cost-allocation-method-not-in-force`, raised only by the profit participation calculation (second confirmation cycle, Q-091, 10 December 2026).
 
@@ -120,3 +122,4 @@ Parked:
 6. *Decided 7 December 2026 (Financial Advisory 3):* the view reaches a team in the message "team P&L explained", sent by Product results explanation and landing in Team budget & P&L. The cross-domain contract for that row still ends in Profit participation allocation and is to be changed.
 7. No cross-domain contract exists for "team books & actuals"; needs writing by `mgmt-finance-investor-relations`.
 8. Teams without a product (entry, open question 6); retention of the view (open question 9); the candidate mode and role names (open question 10).
+9. *Decided 10 December 2026 (third open register, R-10):* readers outside Financial Advisory (guarantee 9). No context-map row carries the view to the Financial controller's or the Portfolio steward's subdomain in the Management Team; which rows would carry those reads is listed for the cartographer and the steward, not drawn here.

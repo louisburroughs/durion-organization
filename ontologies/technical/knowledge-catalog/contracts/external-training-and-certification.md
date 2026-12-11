@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-82)
 ---
 
 # External training and certification: capability contract
@@ -66,7 +67,7 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 
 1. An arrangement is proposed only for a skill in the member's agreed development plan that mentoring and experiments do not cover, and names the training provider and the course or certification ("A training arrangement is proposed for a skill mentoring and experiments do not cover"; "No arrangement is proposed for a skill outside the member's development plan").
 2. A proposed arrangement takes no effect until a person holding the Mentor role approves it: until then it is not given as the member's arrangement, and neither the team's budget nor the member's time is committed ("A proposed arrangement takes no effect until the Mentor approves it"). Rests on the candidate mode reason.
-3. An approved arrangement stands as the member's training arrangement in Mentoring & skill growth (entry, Ends when). A paid arrangement stands only within a line of the team's agreed budget; within it no new decision is needed, and an arrangement outside it waits for the team's consensus on a budget change (Talent Development 8). Within the line the team makes the purchase itself without further approval; Business Support's procurement advice is available as advice and not as a gate (tech-061). The limit for paid training is policy content and is not set (`tech-091`); how payment is made is Open.
+3. An approved arrangement stands as the member's training arrangement in Mentoring & skill growth (entry, Ends when). A paid arrangement stands only within a line of the team's agreed budget; within it no new decision is needed, and an arrangement outside it waits for the team's consensus on a budget change (Talent Development 8). Within the line the team makes the purchase itself without further approval; Business Support's procurement advice is available as advice and not as a gate (tech-061). There is no separate limit for paid training: it is limited by the team's agreed training budget line, and above that line the team decides by consensus (P-82, third open register, 10 December 2026; `status: draft`). How payment is made is Open.
 4. A noted completion is given to the Mentor for the member's application of the new skill in experiments ("A completed course passes to application in experiments"; journey stages 5 and 6 and outcome).
 5. Training or a certification never makes, changes or ends the member's employment or placement, and sets no published role and no base pay ("Training leaves employment, role and base pay as the Management Team set them").
 6. The capability pays no training provider: payment sits in Payables (Management Team) (entry, Exceptions; Management domain map, Payables row).
@@ -83,8 +84,9 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 | An arrangement is to be approved and none has been proposed | `tech.not-ready.training-arrangement-not-proposed` (*new*) | Nothing is approved | Proposes the arrangement first |
 | The proposed arrangement is declined at approval | `tech.declined.training-arrangement-not-accepted` (*new*) | The proposal takes no effect (guarantee 2) | Changes the proposal and proposes it again |
 | A completion is to be noted, or the arrangement read as in effect, and it has not been approved | `tech.not-ready.training-arrangement-not-approved` (*new*) | Nothing is noted; nothing is committed (guarantee 2) | Puts the arrangement to the Mentor |
-| A paid arrangement is to be approved and its cost does not fall within a line of the team's agreed budget | `tech.not-ready.training-outside-agreed-budget-line` | Nothing is committed (guarantee 3) | Takes the budget change to the team's consensus (Talent Development 8) |
-| A paid arrangement is to be bought and the limit for paid training has not been set (`tech-091`) | `tech.undecided.training-purchase-limit-not-set` (*new*; replaces `tech.undecided.training-purchase-route-not-defined`, the route being decided in tech-061) | Nothing is bought on an assumed limit | Stops and raises the open question (entry, open question 2) |
+| A paid arrangement is to be approved or bought and its cost does not fall within the team's agreed training budget line | `tech.not-ready.training-outside-agreed-budget-line` | Nothing is committed (guarantee 3) | Takes it to the team's consensus (Talent Development 8; P-82: no separate limit, the budget line is the limit) |
+
+`tech.undecided.training-purchase-limit-not-set` is no longer raised here: P-82 (third open register) sets no separate limit, so the agreed budget line is the limit and `tech.not-ready.training-outside-agreed-budget-line` covers the case above it.
 | The member does not complete the course or does not obtain the certification | `tech.undecided.training-not-completed` (*new*) | No completion is noted; guarantee 5 holds | Stops and raises the open question (entry, open question 5) |
 | The training provider cannot deliver the course or certification | `tech.provider-unavailable.training-provider-cannot-deliver` (*new*) | No completion is noted. Open: what follows | Raises it with the Mentor (entry, open question 5) |
 | The member leaves, or the placement ends, while an arrangement is open | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, open question 6) |
@@ -125,7 +127,7 @@ Edges to other capabilities of `tech:journey/external-training-and-certification
 ## Open questions
 
 1. *Closed (Talent Development 8, as amended):* paid training is checked against the team's agreed budget in Team budget & profit-share allocation; within an agreed line no new decision is needed, and a budget change goes to the team's consensus. The Mentor approves the arrangement; the approval does not commit the spend.
-2. *Closed in part (tech-061):* the Technical Team buys training itself within its agreed budget line, with no further approval; Business Support's procurement advice is not a gate. The limit is policy content, not set (`tech-091`); `tech.undecided.training-purchase-limit-not-set` stands in for that answer only.
+2. *Closed (tech-061; P-82, third open register):* the Technical Team buys training itself within its agreed training budget line, with no further approval; Business Support's procurement advice is not a gate. There is no separate limit: above the line the team decides by consensus. `tech.undecided.training-purchase-limit-not-set` is no longer raised.
 3. How the approved arrangement reaches Payables, and the context-map row that carries the budget check to Team budget & profit-share allocation (entry, open question 3). Whether completion may be noted before payment is not recorded.
 4. *Closed (Talent Development 5):* course and certification records stay in the Technical Team's own record, in Mentoring & skill growth. `tech.undecided.certification-record-holder-not-defined` is no longer raised.
 5. What follows a course not completed or a provider that cannot deliver (entry, open question 5).

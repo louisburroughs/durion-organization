@@ -41,7 +41,7 @@ An issue a team could not resolve by consensus has been escalated to the Managem
 
 ## Ends when
 
-The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it sits in Governance (`mgmt:capability/escalated-deadlock-resolution`).
+The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it is the Management Team's decision (`mgmt:capability/escalated-deadlock-resolution`), which binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself) (The Board, E-0 to E-2, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`). The process history is not a judgement on the issue and does not weigh on that decision.
 
 ## Exceptions
 
@@ -53,7 +53,7 @@ The Management Team (Governance) knows which of the named steps have been taken 
 - It cannot be told whether an engagement Business Support holds a fact about concerned the escalated issue: Open. The fact is kept without anything that was said (open question 1).
 - Conflict coaching was not the applicable step, because the matter was a conduct or wage complaint: the fact that a check was made, with its team, date and result, is shown to the Management Team in the list of steps, with no person, content or reasons (OUTCOME.md, conflict 3, answer A; it replaces the reading of Coaching & Advice 2 that this notice is not shown).
 - No direct discussion is on record, or it cannot be told whether it took place: nothing is reported as missing and no escalation is delayed or refused for it; Governance's own route may ask the team (OUTCOME.md, conflict 4).
-- The escalated issue is the Business Support Team's own: its own disagreements are mediated by a Coaching & Advice member not party to the matter and, if that does not bring consensus, escalated as before (domain map, Decisions from review, 7 December 2026, which settles the point parked on 5 December 2026). The history is given as for any team.
+- The escalated issue is the Business Support Team's own: its own disagreements are helped to consensus by a Coaching & Advice member not party to the matter and, if that does not bring consensus, escalated as before (domain map, Decisions from review, 7 December 2026, which settles the point parked on 5 December 2026). The history is given as for any team.
 - The deadlock is the Management Team's own, going to the CEO or the CTO: the graph relates this capability to it and `mgmt:journey/mgmt-own-deadlock`, stage 3, uses it; no context-map row carries a process history there. Not covered here (open question 5).
 
 ## Rules it depends on

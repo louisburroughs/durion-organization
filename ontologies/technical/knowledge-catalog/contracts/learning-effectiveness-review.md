@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
   - tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-72, R-48)
 ---
 
 # Learning effectiveness review: capability contract
@@ -53,7 +54,7 @@ Promises a member in development, the Mentor and development planning that a mem
 | The progress finding | Whether the member is showing the growth set out in the plan | Mentor (role); Onboarding & capability assessment (Development planning, for a revision of the plan); held in Mentoring & skill growth | yes |
 | A proposed adjustment, awaiting approval | A change to the learning approach for the member: the mentoring approach, the choice of experiments, the pairing, training, or a revision of the plan | Mentor (role) and the member | yes |
 | The approved adjustment | The change to the learning approach, as approved | Mentor (role); Mentoring & skill growth (Mentor matching for a new pairing); Onboarding & capability assessment (Development planning for a revision) | yes |
-| The collected member feedback | The members' feedback on the team's talent practices, collected (bss-038) | Used at stage 2 of `tech:journey/talent-practice-review`; Talent pathway steward (role) | yes |
+| The collected member feedback | The members' feedback on the team's talent practices, collected (bss-038) | Used at stage 2 of `tech:journey/talent-practice-review`, where the Talent pathway steward is accountable and the Capability assessor contributes (R-48); readable by those two roles only (P-72) | yes |
 | Technical Team's aggregated feedback on the materials and training | The part of the collected feedback that is about Business Support's people-practice materials and training, aggregated: no member names and no assessment, development-plan or coaching content (bss2-042) | People-practice training & materials (Business Support Team; `bss:capability/people-practice-materials-feedback`), under `tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback`; its context-map row is proposed, not yet drawn | no |
 
 ## Preconditions
@@ -73,6 +74,7 @@ Promises a member in development, the Mentor and development planning that a mem
 6. A finding or an adjustment never makes, changes or ends the member's employment or placement, sets no published role and no base pay, and is not a readiness finding (fourth scenario).
 7. The Technical Team's own member feedback on its talent practices is collected here and not in a capability of Business Support; collecting it judges no member, changes no plan and is not a progress finding ("Member feedback is collected here"; bss-038).
 8. Only feedback on Business Support's people-practice materials and training is handed to People-practice training & materials, aggregated, with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the Technical Team. The hand-over is feedback, not a gate ("Feedback on Business Support's materials is handed over aggregated"; bss2-042).
+9. Raw member feedback on talent practices is read only by the Talent pathway steward and Capability assessor roles, and is kept apart from progress records; after the review it is summarised without names, and the raw feedback is deleted within 12 months (P-72, The Board, third open register, 10 December 2026; draft policy content, marked as needing evidence; "Raw member feedback is read only by two roles and deleted within 12 months").
 
 ## Error behaviour
 
@@ -130,5 +132,6 @@ No edge is reported to Business Support's coaching (stage 3): the review uses no
 4. What may be recorded of confidential conversations, who may read a finding and for how long (entry, open question 5).
 5. What follows when the member disagrees (entry, open question 6).
 6. Whether the finding passes to Readiness review (entry, open question 7). Not promised; only the Mentor's evidence crosses by the row "readiness".
-7. The review across members (`tech:journey/talent-practice-review` and others) is not covered.
+7. The review across members (`tech:journey/talent-practice-review` and others) is not covered, except for the member feedback it uses at stage 2 (guarantee 9; R-48: no new role for a member giving feedback; the Talent pathway steward is accountable, the Capability assessor contributes, and Business Support's trainer leaves the stage).
+9. *Closed (P-72, third open register):* who may read member feedback and for how long it is kept (guarantee 9). Still open: whether the 12 months run from collection or from the review, and whether a legal hold stops the deletion (not stated in P-72).
 8. Whether any law bears on development reviews or employees' access to them (entry, open question 9). No source is in the RAG.

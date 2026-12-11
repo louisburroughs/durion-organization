@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/funding-envelope-accounting
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-37)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
@@ -64,7 +65,7 @@ Not settled; each is an open question:
 
 Settled by the steward survey (7 December 2026):
 
-- Profit participation of a product that ends is settled to its end date; late or unattributed money waits in a suspense account (Finance & Investor Relations 7).
+- Profit participation of a product that ends is settled to its end date; late or unattributed money waits in a suspense account (Finance & Investor Relations 7). Supplier invoices and receipts received within 90 days after the end go to the closing accounts, and the team's participation is finalised after that window (The Board, P-37, third open register, draft, "needs evidence").
 - A period locks only when every fraud alert is cleared or carried forward with a reason (Finance & Investor Relations 9).
 - Whether a closed period can be reopened, and by whom.
 

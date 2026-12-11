@@ -6,9 +6,11 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 # Roles named here are candidate roles from the graph; none is agreed.
-# No scenario states how long a retired template stays readable: the notice period is not recorded.
+# The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
+# policy content The Board set in the third open register; they are draft until the apply is confirmed.
 Feature: Marketing template provision
   Reusable marketing templates are approved and published once, and each
   team adapts them for its own product and produces its own marketing.
@@ -30,10 +32,22 @@ Feature: Marketing template provision
 
   Scenario: At the scheduled review each template is marked to keep, revise or retire
     Given the scheduled review point of the library is reached
-    When the marketing methods steward approves the review of the templates
+    When the marketing methods steward proposes and approves the review of the templates
     Then each published template is marked to keep, to revise or to retire
     And Service catalog & service levels receives all three marks
-    And a template marked to retire stays readable, marked retired, for a notice period
+    And a template marked to retire stays readable, marked retired, for 90 days after the retirement is approved
+
+  Scenario: A template unused for six months is reviewed early
+    Given a marketing template was published less than a year ago
+    And usage reports show no use of it for six months
+    Then the template's review point is reached
+
+  Scenario: A retired template goes to the archive after its notice period
+    Given a published template was marked to retire at an approved review
+    And 90 days have passed since the retirement was approved
+    When a team looks for the template
+    Then the template is not presented as a shared template
+    And the template is in the archive
 
   Scenario: A template whose built-in rule has changed is flagged, not withdrawn
     Given a published template carries a constraint that has changed

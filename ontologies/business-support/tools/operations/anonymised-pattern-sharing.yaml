@@ -91,7 +91,6 @@ operations:
       - "bss.not-ready.no-recurring-coaching-theme"
       - "bss.declined.pattern-could-identify-person"
       - "bss.undecided.anonymisation-test"
-      - "bss.undecided.privacy-check-before-pattern-sharing"
     permission: "bss:permission/anonymised-pattern-sharing/record-anonymised-pattern"
     callers:
       roles:
@@ -100,7 +99,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The test for adequate anonymisation (contract open question 2) and whether a privacy check is required before a pattern is shared inside Business Support (bss.undecided.privacy-check-before-pattern-sharing, split from privacy-check-required by Q-102; policy content for Privacy & data protection; contract open question 3) are not decided."
+    open_note: "The test for adequate anonymisation is not decided (contract open question 2). No separate privacy check is required before a pattern is shared inside Business Support (The Board, P-16, bss3-063; contract guarantee 8), so bss.undecided.privacy-check-before-pattern-sharing is no longer raised."
 
   - id: "bss:operation/anonymised-pattern-sharing/hand-over-anonymised-pattern"
     purpose: "Share a recorded anonymised pattern with a recipient a context-map row carries it to."
@@ -127,7 +126,7 @@ operations:
         to: "bss:subdomain/mediation-conflict-resolution"
         personal_data: false
     preconditions: [3, 4, 5]
-    guarantees: [1, 4, 5, 6, 7]
+    guarantees: [1, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-permitted.engagement-notes-stay-in-subdomain"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
@@ -181,5 +180,5 @@ events: []
 open_questions:
   - "No context-map row carries anonymised patterns to the Management Team's Talent retention, so no cross-domain contract and no event exist (contract open question 1)."
   - "The test for adequate anonymisation is not decided; the coach's judgement is the only test (contract open question 2)."
-  - "Whether a privacy check is required before a pattern is shared is not decided (contract open question 3)."
+  - "Inside Business Support no separate privacy check is required (The Board, P-16, bss3-063); which capability holds the check before Organizational well-being is not decided (contract open question 3)."
   - "What a pattern holds and how long it is kept are not decided (contract open question 4)."

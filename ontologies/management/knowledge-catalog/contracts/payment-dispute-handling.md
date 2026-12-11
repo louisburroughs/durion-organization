@@ -114,7 +114,7 @@ Outside this journey, in `mgmt:journey/card-chargeback`: Payment dispute handlin
 ## Open questions
 
 1. *Settled* (Go-to-Market 17): Lawsuit and claim intake receives the hand-back and records the claim on the hand-back alone (entry, open question 1).
-2. *Settled* (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): evidence comes from Sales & customer contracts, and the request and the evidence travel on the existing two-way row; `mgmt.undecided.chargeback-evidence-route` is no longer used here. Still open: which role supplies it (a parked role question, pt-058).
+2. *Settled* (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): evidence comes from Sales & customer contracts, and the request and the evidence travel on the existing two-way row; `mgmt.undecided.chargeback-evidence-route` is no longer used here. *Answered* (The Board, R-38, third open register item pt3-078, 10 December 2026): the Product Team's Account executive (`pt:role/account-executive`) supplies it.
 3. The set limits and what is large (entry, open question 3).
 4. Whether the hand-over needs a role holder's approval (entry, open question 4).
 5. What is passed to the books (entry, open question 5).

@@ -147,30 +147,30 @@ operations:
     open_note: "Decided (survey decisions, Financial Advisory 4, 5 and 7; open register bss-080): two operations, propose and approve, review before issue, partial advice without results or forecast. Only the record of the advice is open (contract open question 7)."
 
   - id: "bss:operation/expense-advice/hand-over-team-budget"
-    purpose: "Pass a team's budget to Sourcing & purchasing advice, so that sourcing advice works within it."
+    purpose: "Pass to Sourcing & purchasing advice the budget line and amount a team shares with its request for sourcing advice, so that sourcing advice works within it."
     kind: command
     when_to_use: >-
-      Use it when sourcing advice for a team is to work within the team's budget. The
-      cross-domain contract for the row 'team budgets' governs it.
+      Use it only when a team has asked for sourcing advice and has shared a budget line and
+      an amount with its request. The cross-domain contract for the row 'team budgets'
+      governs it.
     when_not_to_use: >-
-      It never decides what the team buys and is never a limit enforced on the team: the team
-      buys and the Management Team's Payables pays. What is passed on, when, and on whose say
-      is not decided; until it is, stop and raise the question.
+      Never pass anything of a team's budget automatically, and never more than the budget line
+      and amount the team shared (third open register, bss3-034). It never decides what the
+      team buys and is never a limit enforced on the team: the team buys and the Management
+      Team's Payables pays.
     inputs:
-      - fact: "The team's budget, for sourcing advice"
+      - fact: "The budget line and amount the team shares with its request for sourcing advice"
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Whether the whole budget or only what a purchase may cost is open (cross-domain contract, open question 2)."
+        note: "Only what the team shares; nothing passes automatically (third open register, bss3-034)."
     outputs:
-      - fact: "The team's budget, for sourcing advice"
+      - fact: "The budget line and amount the team shared, for sourcing advice"
         to: "bss:subdomain/sourcing-purchasing"
         personal_data: false
-    preconditions: [3]
-    guarantees: [2, 6]
-    errors:
-      - "bss.undecided.team-budget-handover-to-sourcing"
-      - "bss.not-ready.draft-budget-missing"
+    preconditions: []
+    guarantees: [2, 6, 10]
+    errors: []
     permission: "bss:permission/expense-advice/hand-over-team-budget"
     callers:
       roles:
@@ -181,9 +181,9 @@ operations:
       required: true
       approver_role: "bss:role/pricing-and-budget-advisor"
       moment: before_effect
-      what_is_approved: "That what was passed to Sourcing & purchasing advice was the team's budget as the team stated it; never the team's purchase."
+      what_is_approved: "That what is passed to Sourcing & purchasing advice is only the budget line and amount the team shared with its request; never the team's purchase."
     open: true
-    open_note: "The whole operation is open: the cross-domain contract's open questions 2 and 3 (what is passed on, when, and whether the team must agree). It is not a stage of this journey; the journey only leads to sourcing advice."
+    open_note: "What passes, when and on whose say is decided (third open register, bss3-034): only the budget line and amount the team shares with its request; nothing automatically. Still open: whether the other teams' budgets pass over this row too (cross-domain contract, open question 4). It is not a stage of this journey; the journey only leads to sourcing advice."
 
   - id: "bss:operation/expense-advice/list-expense-advice"
     purpose: "List the expense advice given, for the review afterwards."
@@ -229,7 +229,7 @@ events:
     operation: "bss:operation/expense-advice/approve-expense-advice"
   - id: "bss:event/expense-advice/team-budget-for-sourcing"
     direction: emits
-    fact: "The team's budget, for sourcing advice"
+    fact: "The budget line and amount the team shared with its request, for sourcing advice"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets"
     counterpart: "bss:subdomain/sourcing-purchasing"

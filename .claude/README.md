@@ -46,15 +46,15 @@ Only **domain agents** may use imagination and invention, only to answer the que
 
 ## Agent teams
 
-The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation; if they still cannot agree, it goes to The Board, the user. Use the `team-consensus` skill.
+The agents are arranged as Durion's teams are (`teams.yaml`). Each team reaches an answer by consensus, never by vote, with no tie-breaker inside the team. When its members cannot agree, the matter goes through facilitation, then escalation. A team other than the Management agents goes to Business Support for mediation, then to the Management agents for a decision, which binds it except on a hiring decision; The Board, the user, weighs in only when the Management agents cannot agree (The Board, 10 December 2026). Use the `team-consensus` skill.
 
 | Team | Members | Facilitation | Escalation | Still no consensus |
 | --- | --- | --- | --- | --- |
 | Founder agents | `durion-ceo`, `durion-cto` | none | none | The Board |
 | Management agents | `mgmt-human-resources`, `mgmt-strategy-governance`, `mgmt-risk-compliance`, `mgmt-finance-investor-relations`, `mgmt-shared-operations`, `mgmt-team-management` | `bss-coaching-advice` | Founder agents | The Board |
-| Business Support agents | `bss-service-management`, `bss-financial-advisory`, `bss-legal`, `bss-coaching-advice`, `bss-people-enablement`, `bss-marketing-analytics-enablement`, `bss-procurement-advisory`, `bss-data-management-security`, `bss-team-management` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
-| Technical agents | `tech-experimentation-innovation`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `tech-talent-development`, `tech-team-management` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
-| Durion Product Team | `pt-product-development`, `pt-go-to-market`, `pt-customer-experience`, `pt-product-ontology`, `pt-management`, `pt-finance`, `pt-product-evolution`, `research-librarian`, `context-map-cartographer`, `knowledge-steward`, `ontology-consistency-reviewer` | `bss-coaching-advice` | `mgmt-strategy-governance` | The Board |
+| Business Support agents | `bss-service-management`, `bss-financial-advisory`, `bss-legal`, `bss-coaching-advice`, `bss-people-enablement`, `bss-marketing-analytics-enablement`, `bss-procurement-advisory`, `bss-data-management-security`, `bss-team-management` | `bss-coaching-advice` | Management agents | The Board, if the Management agents cannot agree |
+| Technical agents | `tech-experimentation-innovation`, `tech-knowledge-engineering`, `tech-ai-agent-engineering`, `tech-architecture-standards`, `tech-delivery-practices-tooling`, `tech-talent-development`, `tech-team-management` | `bss-coaching-advice` | Management agents | The Board, if the Management agents cannot agree |
+| Durion Product Team | `pt-product-development`, `pt-go-to-market`, `pt-customer-experience`, `pt-product-ontology`, `pt-management`, `pt-finance`, `pt-product-evolution`, `research-librarian`, `context-map-cartographer`, `knowledge-steward`, `ontology-consistency-reviewer` | `bss-coaching-advice` | Management agents | The Board, if the Management agents cannot agree |
 
 ## Topics shared across teams
 
@@ -107,7 +107,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 
 ## Network allow-list
 
-Every host the agents may research (110). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
+Every host the agents may research (117). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
 
 | Host | Source | Kind |
 | --- | --- | --- |
@@ -120,13 +120,17 @@ Every host the agents may research (110). Edit `research-sources.yaml`, then re-
 | `coachingfederation.org` | International Coaching Federation (competencies, ethics) | professional-body |
 | `commission.europa.eu` | European Commission (employment, data transfers, accessibility) | regulator |
 | `cppa.ca.gov` | California Privacy Protection Agency (CCPA/CPRA) | regulator |
+| `crtc.gc.ca` | CRTC (CASL enforcement and guidance) | regulator |
 | `csrc.nist.gov` | NIST Computer Security Resource Center | standards-body |
 | `cucumber.io` | Cucumber / Gherkin reference | vendor-docs |
+| `delcode.delaware.gov` | Delaware Code (company law: votes, conflicts of interest) | regulator |
 | `dl.acm.org` | ACM Digital Library | research |
 | `docs.claude.com` | Claude / Anthropic API documentation | vendor-docs |
 | `docs.stripe.com` | Stripe documentation (billing, tax, revenue recognition) | vendor-docs |
 | `dora.dev` | DORA (delivery performance research) | research |
+| `ethics.gc.ca` | Panel on Research Ethics (TCPS2, research with people) | regulator |
 | `eur-lex.europa.eu` | EUR-Lex (GDPR, EU AI Act and other EU law) | regulator |
+| `fightspam.gc.ca` | Canada's anti-spam legislation (CASL) | regulator |
 | `github.com` | GitHub (this repo, ddd-crew context-mapping, adr templates) | practitioner |
 | `graphviz.org` | Graphviz documentation | vendor-docs |
 | `huggingface.co` | Hugging Face (models, datasets, papers) | research |
@@ -134,6 +138,7 @@ Every host the agents may research (110). Edit `research-sources.yaml`, then re-
 | `iccwbo.org` | International Chamber of Commerce (Incoterms, arbitration and mediation rules) | professional-body |
 | `ico.org.uk` | UK Information Commissioner's Office | regulator |
 | `json-schema.org` | JSON Schema | standards-body |
+| `laws-lois.justice.gc.ca` | Justice Laws Website (Canadian federal statutes) | regulator |
 | `martinfowler.com` | Martin Fowler (bounded contexts, architecture) | practitioner |
 | `modelcontextprotocol.io` | Model Context Protocol specification | standards-body |
 | `neo4j.com` | Neo4j graph documentation | vendor-docs |
@@ -176,6 +181,8 @@ Every host the agents may research (110). Edit `research-sources.yaml`, then re-
 | `www.dama.org` | DAMA International (DMBOK) | professional-body |
 | `www.dol.gov` | US Department of Labor | regulator |
 | `www.domainlanguage.com` | Domain Language (Eric Evans, DDD reference) | practitioner |
+| `www.e-verify.gov` | E-Verify (employment eligibility, mismatches) | regulator |
+| `www.ecfr.gov` | Electronic Code of Federal Regulations (US) | regulator |
 | `www.edpb.europa.eu` | European Data Protection Board guidance | regulator |
 | `www.eeoc.gov` | US Equal Employment Opportunity Commission | regulator |
 | `www.fasb.org` | Financial Accounting Standards Board (US GAAP) | standards-body |

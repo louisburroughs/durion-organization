@@ -32,7 +32,7 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The risk | A risk in the enterprise risk register, in the enterprise risk taxonomy | Enterprise risk (`mgmt:capability/enterprise-risk-register`) | no; people risk in aggregate only | always |
-| The risk appetite | What Governance has set (graph edge: "setting of the risk appetite the assessment is measured against"). Drafted in `mgmt:capability/risk-appetite-setting` and approved by the board; it arrives, with each revision, over the Management context-map row Governance to Enterprise risk, and Enterprise risk applies it and does not originate it (second open register, mgmt2-037). Open: its form (policy content, mgmt2-036) | Governance | no | to measure against the appetite |
+| The risk appetite | What Governance has set (graph edge: "setting of the risk appetite the assessment is measured against"). Drafted in `mgmt:capability/risk-appetite-setting` and approved by the board; it arrives, with each revision, over the Management context-map row Governance to Enterprise risk, and Enterprise risk applies it and does not originate it (second open register, mgmt2-037). Its form: per category, six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22); which six categories is open | Governance | no | to measure against the appetite |
 | Control status | The state of the controls that bear on the risk | Compliance (context map, "Obligations; control status") | no | Open: whether always |
 | The owner's agreement to a treatment | That the owning domain or team agrees how the risk is to be treated | The owning domain or team: Product portfolio management, Capital planning, Security policy & risk (Business Support Team) and others (graph edges). Open: how it arrives (entry, open question 5) | no | before a treatment is recorded as agreed |
 | Progress of the treatment | That the treatment is under way or done | The owning domain or team. Open: how it arrives | no | for follow-up |
@@ -95,11 +95,12 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 
 ## Related capabilities
 
-Only edges to capabilities of `mgmt:journey/delegated-limit-setting`.
+Edges to capabilities of `mgmt:journey/delegated-limit-setting`, and the edge to conditions of employment of the third open register (mgmt3-027).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Risk assessment and treatment | precedes | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | Stage 2 ("Risk and capital input") before stage 3 ("Drafting of the limits"). Not `requires`: no source says the drafting waits for the input, and what the input is is open |
+| Risk assessment and treatment | precedes | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | Condition: only where an insurer or the risk position requires a condition of employment. The agreed treatment's condition is published before a hire is approved (third open register, mgmt3-027 and mgmt3-064 A). The `relates_to` edge stays. Edge for the steward |
 
 No edge is reported to `mgmt:capability/capital-allocation` (same stage): no source says whether the two inputs are given together or in an order.
 

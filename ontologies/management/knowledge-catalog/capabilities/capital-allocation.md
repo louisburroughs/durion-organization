@@ -13,6 +13,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-01)
 ---
 
 # Capital allocation
@@ -58,7 +59,7 @@ Not settled; each is an open question:
 
 - The capital available does not cover the investment cases received.
 - An envelope has to change between planning rounds (several journeys use this capability to adjust, release or transfer an envelope).
-- A product is not yet profitable (gap in the Product Team journey map; Product Team domain map, open question 4).
+- A product is not yet profitable (gap in the Product Team journey map): answered in principle by P-01 (Open questions 7); the release in phases is not yet in the contract.
 
 ## Rules it depends on
 
@@ -97,7 +98,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 4. **What a funding envelope contains** (an amount, a period, conditions, phasing) and whether one is set for the Business Support, Technical and Management Teams as well as for products and Product Teams. The graph says "each product and team"; the domain map says "for the portfolio".
 5. What happens when the capital available does not cover the investment cases, and how cases are ranked. The context map says only that capital follows the strategic priorities.
 6. How and when an envelope is changed, released or transferred between planning rounds, and whether that is this capability or one of its own.
-7. Funding of products not yet profitable (Product Team domain map, open question 4).
+7. **Funding of products not yet profitable: answered** (The Board, P-01, third open register item bss3-049, 10 December 2026, draft): each approved product gets its own funding envelope, an amount and a period from its costed business model, set by the Management Team at the investment decision, released in phases and reviewed at each one. No figure is set; the amount depends on capital not yet raised. How the phases are set and what a review tests (P-56: time box and milestones set in Product portfolio management) are not yet written into this capability's contract.
 8. "Only disclosed figures leave the domain": which figures of the allocation may leave Finance & Investor Relations, and to whom, depends on Governance's disclosure policy, which is not in the catalog.
 9. Outside evidence is missing (US first, Delaware for the entity; then Canada): whether the corporation's governing documents or Delaware corporate law reserve approval of capital allocation to the board; whether investor agreements restrict the use of capital raised; whether credit facility covenants limit the allocation. None of these documents is in the RAG.
 10. The financial exposure that Capital planning reports to Enterprise risk ("Funding gaps and commitments are risk") may arise from an allocation; the graph does not tie this capability to that link.

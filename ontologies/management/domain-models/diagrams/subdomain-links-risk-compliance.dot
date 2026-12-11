@@ -179,6 +179,9 @@ digraph G {
   m45 [label="A settlement or pursuit above\na limit, for the CEO's\ndecision and signature; a\nmaterial matter, for the board", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_disputes_claims -> m45 [color="#2b4c78", penwidth=1.8, dir=none];
   m45 -> x_governance__disputes_claims [color="#2b4c78", penwidth=1.8, dir=forward];
+  m46 [label="Served legal papers received\nthrough the registered agent,\npassed on the day received", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_disputes_claims -> m46 [color="#2b4c78", penwidth=1.8, dir=back];
+  m46 -> x_governance__disputes_claims [color="#2b4c78", penwidth=1.8, dir=none];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Management Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

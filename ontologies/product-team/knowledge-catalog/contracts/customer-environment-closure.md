@@ -49,7 +49,7 @@ Promises Customer success & accounts that, on its call, a departing customer's e
 | The prepared closure | What will be returned, kept and deleted for this customer, and what will be closed | Delivery engineer, for approval | Open, as the closure call |
 | The returned data | The customer's data, as the data rules and the customer's agreement say | External party: customers. Open: whether directly or through Customer success & accounts | Open: yes where the customer's data holds personal data, which is not recorded |
 | The closed environment | That the customer's environment and access in the product are closed | DevOps | no |
-| A request to remove access | That access to the customer's environment is to be revoked | Identity & access management, Business Support Team (context map, "access requests"; `pt:journey/customer-environment-closure`, stage 4). Open: whether the customer's users fall under it (open question 5) | yes: whose access; held in Identity & access management |
+| A request to remove access | That access to the customer's environment is to be revoked | Identity & access management, Business Support Team (context map, "access requests"; `pt:journey/customer-environment-closure`, stage 4), for Durion people's access only; the customer's own user accounts are closed here (third open register, pt3-047; open question 5) | yes: whose access; held in Identity & access management |
 | Confirmation of the closure | That the environment is closed and the data returned, kept or deleted, and which | Customer success & accounts (`pt:catalog/contract/customer-off-boarding`, input "That a step has been done where it sits"); in a retirement, the Retirement coordinator. Open: no context-map row | Open, as the closure call |
 
 ## Preconditions
@@ -66,6 +66,7 @@ Promises Customer success & accounts that, on its call, a departing customer's e
 3. Data a legal hold or the retention schedule keeps is kept, and the closure is not confirmed as having deleted it ("Customer data under a legal hold or kept by the retention schedule is not deleted").
 4. No closure is prepared without a closure call; it ends no subscription, stops no billing and deals with the customer on nothing but the return of its data ("No environment is closed without a call from Customer success"; off-boarding rule, statement 2).
 5. In a retirement each customer's closure is called for, approved by the Delivery engineer, carried out and confirmed per customer in the same way (Customer Experience 9), and the product itself is not switched off here; it decides no retirement ("In a retirement each customer's environment is closed and the product is not switched off here"). Each closure's confirmation, or its record as an exception, is what the product's switch-off waits for (Product Development 12; `pt:catalog/contract/production-infrastructure-operation`, precondition 4).
+6. The customer's own user accounts in the product are closed here, in DevOps, as part of the approved closure; Identity & access management is asked only to remove Durion people's access, since it covers Durion's people only (third open register, pt3-047 `customer-access-closure-scope`, retired, 10 December 2026, with `bss-data-management-security`'s consent; *draft*, no scenario yet).
 
 It promises nothing about what is returned, in what form or by when, how deletion reaches backups, or what evidence of deletion is kept (open questions 3 and 4).
 
@@ -88,7 +89,6 @@ It promises nothing about what is returned, in what form or by when, how deletio
 | A call, the data rules or a confirmation is to cross to or from DevOps and no agreed message carries it | `pt.undecided.off-boarding-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 1) |
 | It must be said what is returned, in what form or by when, or what evidence of deletion is kept | `pt.undecided.customer-data-return-terms` | Nothing is returned or deleted on an assumed term | Stops and raises the open question (open question 4) |
 | It must be said how deletion reaches backups | `pt.undecided.deletion-from-backups` | No backup is altered on an assumed rule; the closure is not confirmed as having deleted data from backups | Stops and raises the open question (open question 3) |
-| It must be said whether the customer's users' access is closed here or in Identity & access management | `pt.undecided.customer-access-closure-scope` | Open | Stops and raises the open question (open question 5) |
 ## Rules enforced
 
 - `pt:catalog/policy/team-carries-out-customer-off-boarding`: precondition 1 and guarantees 1 and 4 (DevOps closes the environment; Customer success & accounts carries out the off-boarding; Pricing & subscriptions ends the subscription).
@@ -126,7 +126,7 @@ Question 2 is settled; the rest are parked.
 2. **Who calls for closure in a retirement, and whether the Delivery engineer approves each closure or the set.** Settled (Customer Experience 9): one off-boarding case per customer in Customer success & accounts calls for each closure, and each is approved per customer.
 3. **How deletion reaches backups**, and how deletion divides between this capability, Backup and restore operation and Records disposal (Business Support Team).
 4. **What is returned, in what form and by when; what evidence of deletion is kept.** No law is stated.
-5. **Customer user accounts:** closed here or through Identity & access management.
+5. **Customer user accounts.** Settled (third open register, pt3-047, 10 December 2026): closed here, in DevOps; Identity & access management covers Durion's people only (guarantee 6). `pt.undecided.customer-access-closure-scope` is retired.
 6. **One approval or one for each irreversible step.**
 7. **A withdrawn cancellation after a closure has begun; a customer that does not take its data.**
 8. **Whether the off-boarding tools are a condition of a closure.**

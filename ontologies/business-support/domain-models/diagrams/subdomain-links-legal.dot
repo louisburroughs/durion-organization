@@ -61,7 +61,7 @@ digraph G {
   m11 [label="legal question referral", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_business_analytics_methods_training__regulatory_compliance_advisory -> m11 [color="#2b4c78", penwidth=1.8, dir=none];
   m11 -> s_regulatory_compliance_advisory [color="#2b4c78", penwidth=1.8, dir=forward];
-  m12 [label="confirmation of new or changed\nconstraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m12 [label="explained constraints (on\nrequest) and confirmation of\nnew or changed constraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_regulatory_compliance_advisory -> m12 [color="#2b4c78", penwidth=1.8, dir=none];
   m12 -> x_marketing_methods_training__regulatory_compliance_advisory [color="#2b4c78", penwidth=1.8, dir=forward];
   m13 [label="legal question referral", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

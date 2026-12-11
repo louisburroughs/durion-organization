@@ -301,10 +301,11 @@ operations:
     purpose: "Send the team's periodic delivery-risk input, the deployment risk weighed across the period's releases, to Project management for the team's risk report."
     kind: command
     when_to_use: >-
-      Use it when the team's periodic risk report is being prepared. The input
-      goes only once the Delivery engineer approves it. What the periodic
-      report holds is Enterprise risk's policy content and is not fixed here
-      (open register, pt-029).
+      Use it when the team's quarterly risk report is being prepared (due within
+      15 working days of quarter end, sent by the Work coordinator; third open
+      register, P-32 and R-26). The input goes only once the Delivery engineer
+      approves it. The report lists delivery risk among its contents and is
+      never a gate on work (open register, pt-029; P-32).
     when_not_to_use: >-
       Not for an event: that keeps its own route. It sends nothing to
       Enterprise risk itself; the team's consensus approves the whole report
@@ -323,7 +324,6 @@ operations:
     guarantees: [10]
     errors:
       - "pt.not-ready.delivery-risk-input-not-approved"
-      - "pt.undecided.delivery-risk-content"
     permission: "pt:permission/release-planning-and-rollback/issue-periodic-delivery-risk-input"
     callers:
       roles:
@@ -336,7 +336,7 @@ operations:
       moment: before_effect
       what_is_approved: "The periodic delivery-risk input, before it goes to Project management."
     open: true
-    open_note: "Contract open question 7: content and frequency are Enterprise risk's policy content. Carried on the new row DevOps -> Project management (open register 2, pt2-017; to be drawn) and the edge release-planning-and-rollback precedes team-risk-reporting (pt2-036)."
+    open_note: "Contract open question 7: content and frequency are set by P-32 (third open register; quarterly, delivery risk among the listed contents); what the input draws on is still not recorded. Carried on the new row DevOps -> Project management (open register 2, pt2-017; to be drawn) and the edge release-planning-and-rollback precedes team-risk-reporting (pt2-036)."
 
   - id: "pt:operation/release-planning-and-rollback/read-release-plans"
     purpose: "Read release plans, their accepted risk, their way back and any roll-back."

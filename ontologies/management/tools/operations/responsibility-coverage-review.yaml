@@ -50,11 +50,11 @@ operations:
         personal_data: true
         required: open
         note: "Only for overcommitment, whose measure is not defined (contract open question 2)."
-      - fact: "What each member has committed to"
-        from: "open"
+      - fact: "Each member's capacity and availability, never TMLU content"
+        from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "Management Team members have TMLUs (Q-001); whether the commitment facts are read from member-tmlu-record-keeping is not yet recorded (contract open question 3)."
+        required: always
+        note: "Read from mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record (third open register mgmt3-061, option B; contract open question 3, settled)."
     outputs:
       - fact: "The drafted coverage findings, awaiting confirmation"
         to: "mgmt:role/management-responsibilities-steward"

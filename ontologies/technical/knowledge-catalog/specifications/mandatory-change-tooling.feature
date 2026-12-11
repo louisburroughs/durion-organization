@@ -17,16 +17,25 @@
 # Not covered, because undecided: how the declared change and the method reach this subdomain; whether every
 # team or every Product Team receives it; what help a stuck team receives.
 # Open register tech-078 (9 December 2026): Shared services management is told when the tooling cannot be ready
-# by the fixed date, on the same row as for a late method.
+# by the fixed date. Third open register (mgmt3-040 option B, A1, tech3-016, 10 December 2026): the notice
+# leaves from CI/CD practices & pipeline tooling and what gives way comes back to it on the same two-way row;
+# a late method uses Technology portability & migration methods' own row.
 # See Open questions in capabilities/mandatory-change-tooling.md.
 Feature: Mandatory change tooling
 
   Scenario: Shared services management is told when the tooling will be late
     Given Shared services management has declared a mandatory cross-team change with its fixed date
     When the tooling for the change cannot be ready by the fixed date
-    Then Shared services management is told on the same row as for a late method
+    Then Shared services management is told from CI/CD practices & pipeline tooling
     And nothing unapproved is made available to save time
     And the tooling still binds no team unless it is approved as a standard
+
+  Scenario: What gives way comes back to CI/CD practices & pipeline tooling
+    Given Shared services management has been told that the tooling for a declared change will be late
+    And the Management Team has decided by consensus what gives way
+    When what gives way reaches CI/CD practices & pipeline tooling
+    Then the tooling is drafted to the moved date or the narrowed scope, or no further tooling is drafted where teams proceed with their own method or proof
+    And nothing is decided about what gives way in the Technical Team
 
   Scenario: Tooling is supplied for a declared mandatory change
     Given Shared services management has declared a mandatory cross-team change with its fixed date

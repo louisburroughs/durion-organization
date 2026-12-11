@@ -61,15 +61,15 @@ Settled by the sources:
 - An AI-drafted assessment of the trial is not its result: judging value needs a person (graph mode reason).
 - A trial hands nothing to the Technical Team and passes nothing on as a new product idea. Handing over happens only in Innovation sharing and passing on only in New product idea referral, each once the Innovation liaison approves (`pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2).
 - A trial records and assigns no intellectual property (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
-- The trial would run on the live product, or would use customer data: it runs only in the Product Team's own sandbox and uses customer data only as Business Support's privacy rules allow (decisions from the steward survey, Technical Team, Experimentation & Innovation 14).
+- The trial would run on the live product, or would use customer data: it runs in the Product Team's own sandbox (Experimentation & Innovation 14), or in production only behind a switch for customers who have consented, and uses only the data the sandbox policy allows (third open register P-66, pt3-070, 10 December 2026; draft; The Board confirmed on 10 December 2026 that P-66 governs a Product Team's own trial and Experimentation & Innovation 14 covers only the Technical Team's experiments, K-16).
+- A trial outgrows "small scale": it is not recorded. A trial is small-scale when it runs as above, is paid from money already committed, changes no contract, price, data rule or approved standard, can be switched off at once, and ends by a set date (P-66). No figure is set.
+- The Innovation liaison chooses what is tried; the team's consensus is not needed (Product Evolution 1; third open register pt3-042).
 - No trial was run: a trial is optional, and the innovation may still be shared; when one was run, the shared write-up carries its result (Experimentation & Innovation 14).
 
 Not settled; each is an open question:
 
 - No fund is available for the trial: neither the agreed R&D share nor, before a profit share exists, the operating budget covers it. The trial is not recorded (Product Evolution 6); what the team does then is its own decision.
 - The trial shows no value: what then happens to the innovation.
-- The team, and not the Innovation liaison alone, is to decide what is tried.
-- A trial outgrows "small scale".
 
 ## Rules it depends on
 
@@ -100,7 +100,7 @@ The Technical Team's rule [Tools-development sandboxes are non-production](../..
 2. **Funding.** *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split by consensus; until then from the operating budget. *Settled (open register, pt-093):* two source rows are drawn into Local innovation (trial funding): from Profit participation allocation (`r-d-fund-allocation`), the R&D share committed to a trial once a profit share exists; and from Team budget & P&L, the operating budget committed to a trial until a profit share exists. The journey's stage 2 gap still states the old question (a graph change for the steward).
 3. **No row for the sandbox.** The context map carries "SRE | Product engineering | fixes, sandbox environments", not SRE to Local innovation. Product Development to Product Evolution is a partnership at domain level; whether a sandbox for a trial crosses by that row or needs its own is not recorded.
 4. *Settled (open register, pt-093):* the rows for the fund are drawn by the cartographer: from Profit participation allocation (the R&D share, once a profit share exists) and from Team budget & P&L (the operating budget, until a profit share exists) into Local innovation. Until they are drawn, no row carries it (also `pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund`, open question 2).
-5. **Who decides what is tried.** The graph names a person; the Product Evolution domain is a partnership. Whether the Innovation liaison chooses, or the team by consensus, is not recorded; nor what "small scale" bounds.
+5. **Who decides what is tried.** *Settled (third open register pt3-042 and P-66, 10 December 2026):* the Innovation liaison chooses; "small scale" is bounded by P-66's five conditions (Exceptions above). `pt.undecided.local-innovation-trial-decision-undefined` retires.
 6. **Whether a trial must come before sharing or referral.** *Settled (Experimentation & Innovation 14):* a trial is optional. Earlier text: the graph description says "before sharing or proposing it" and the Technical journey's trigger says "trialled locally"; no rule makes it a condition (also `pt:catalog/capability/innovation-sharing`, open question 2).
 7. **A trial that shows no value.** Whether the innovation stays, is closed, or may still be shared is not recorded.
 8. **What a trial result holds**, and whether it may name members or hold customer information. *Proposed:* it names no person and no customer.

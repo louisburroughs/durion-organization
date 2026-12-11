@@ -11,7 +11,8 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031, mgmt2-042, mgmt2-043),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-018, Q-086, Q-087)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-018, Q-086, Q-087),
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
 # Not covered, because undecided: what follows when the board does not approve; a matter between
 # meetings; whether the board pack passes the disclosure gate.
@@ -105,18 +106,25 @@ Feature: Board reporting
     And a "does not fit" result of the team's budget check, shown in its view, did not bind the board's choice
     And no other hire reaches new-hire intake through board reporting
 
-  # confirm-apply/ROUND-2-OUTCOME.md (Q-087)
-  Scenario: A team's unresolved matter is put to the board by Governance
-    Given an escalation's outcome returned a matter to a team and the team still cannot agree
-    And the team has sent the matter to Governance with each member's position
+  # open-register-3/REVISIT.md (E-0, E-3)
+  Scenario: A team's matter the Management Team could not agree is put to the board by Governance
+    Given a team escalated a matter and the Management Team could not reach consensus on it
+    And the referral to the board has been made and recorded on the Management side
     When the next board pack is assembled
     Then the matter is put to the board for its answer
     And it is not refused as a matter outside the reserved set
-    And Governance adds nothing to the members' positions and decides nothing on it
+    And Governance adds nothing to the matter and decides nothing on it
+
+  # open-register-3/REVISIT.md (E-0)
+  Scenario: A matter a team sends to the board itself is not put
+    Given a team sends a matter to the board without the Management Team having failed to agree on it
+    When the next board pack is assembled
+    Then the matter is not put to the board
+    And the team is told to take it to the Management Team
 
   # confirm-apply/BOARD-ANSWERS.md (C-02); confirm-apply/ROUND-2-OUTCOME.md (Q-086 option B)
-  Scenario: The board's answer on a team's unresolved matter comes back through Governance
-    Given the board has answered a team's unresolved matter
+  Scenario: The Board's answer on a team's matter comes back through Governance
+    Given The Board has answered a team's matter the Management Team could not agree
     When the answer is recorded
-    Then it is brought back to Governance as the board gave it
-    And escalated deadlock resolution returns it to the team, where it binds
+    Then it is brought back to Governance as The Board gave it
+    And escalated deadlock resolution returns it to the team, where it binds except on a hiring decision

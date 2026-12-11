@@ -11,11 +11,13 @@
 #          pt:catalog/contract/innovation-sharing (guarantee 2); pt:catalog/contract/new-product-idea-referral (guarantee 2);
 #          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6);
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
-# Not specified because undecided: whether the Innovation liaison or the team
-#          chooses what is tried, and what "small scale" bounds;
-#          what happens to an innovation whose trial shows no value. See Open questions in
-#          capabilities/local-innovation-trials.md.
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14);
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-042; P-66, pt3-070)
+# Not specified because undecided: what happens to an innovation whose trial shows no value.
+#          See Open questions in capabilities/local-innovation-trials.md.
+# Confirmed by The Board (K-16, 10 December 2026): P-66 governs a Product Team's own trial, which may run in
+#          production behind a switch for consenting customers; Experimentation & Innovation 14 covers only the
+#          Technical Team's experiments.
 Feature: Local innovation trials
   Trying a promising local idea on a small scale to show whether it has value before sharing or proposing it.
 
@@ -38,12 +40,21 @@ Feature: Local innovation trials
     When the Innovation liaison's chosen trial is recorded
     Then the trial is funded from the team's operating budget
 
-  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14,
+  # as widened by the third open register, P-66 (pt3-070), 10 December 2026.
   Scenario: A trial runs in the team's own sandbox
     Given the Innovation liaison has chosen to try an innovation
     When the trial is set up
-    Then it runs in the Product Team's own sandbox and not on the live product
-    And it uses customer data only as Business Support's privacy rules allow
+    Then it runs in the Product Team's own sandbox, or in production only behind a switch for customers who have consented
+    And it uses only the data the sandbox policy allows
+
+  # Third open register, pt3-042 and P-66 (pt3-070), 10 December 2026.
+  Scenario: A trial stays small-scale
+    Given the Innovation liaison has chosen to try an innovation
+    And the trial would change a contract, a price, a data rule or an approved standard, or cannot be switched off at once, or has no set end date
+    When the trial is to be recorded
+    Then no trial is recorded
+    And the change is taken to the roadmap or the route that owns it
 
   # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
   Scenario: An innovation may be shared without a trial

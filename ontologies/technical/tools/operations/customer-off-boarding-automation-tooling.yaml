@@ -63,7 +63,7 @@ operations:
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
-        note: "An input fact. No customer or personal data is used for testing unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not stated (contract open question 4)."
+        note: "An input fact. Only synthetic or made-up data, the Technical Team's own test accounts, public data and Durion's own non-personal artifacts are used for testing; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
       - fact: "A change or a fault"
         from: "open"
         personal_data: false
@@ -79,7 +79,7 @@ operations:
       - "tech.not-ready.off-boarding-process-not-supplied"
       - "tech.undecided.off-boarding-steps-to-automate"
       - "tech.not-ready.off-boarding-data-rules-not-approved"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.not-ready.retest-after-sandbox-breach"
       - "tech.declined.outside-off-boarding-tooling"
     permission: "tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools"

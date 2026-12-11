@@ -56,13 +56,12 @@ Settled by a source (leftovers L1 and L2, confirmed 9 December 2026):
 - **A decline never starts onboarding or a development plan.** Graduate intake and Capability assessment begin only after an admission (Talent Development). A declined person is not marked unfit, and their development plan continues where they are.
 - **The decline record** holds the team-level reason, whether the team would consider another ask and what would have to change, and the date. It is not a profile of the person, and no count of declines is kept.
 - **A further ask** for the same person into the same team is a new admission consensus, not an appeal. Talent acquisition does not put the same person to the same team again unless the ask states what has changed against the record (the precondition is on Talent acquisition's side, in `mgmt:capability/technical-team-placement`). The role holder may place the person elsewhere or leave them where they are.
-- **The rule limits the asking, not the person.** Any limit or waiting period is the Technical Team's policy content and is not set here.
+- **The rule limits the asking, not the person.** There is no waiting period: only the settled rule applies, that a further ask must state what changed, and a new readiness finding or assessment counts as a change (The Board, P-73, 10 December 2026, `open-register-3/FINAL-SET.md` section 4; draft).
+- **A decline record is kept 2 years** from the decline, or until 1 year after employment ends if that is later (The Board, P-74, 10 December 2026; draft). The figure is an agent's proposal The Board accepted; the evidence behind it (US federal, the states involved and Canada) is not yet in the RAG.
 - **No applicant record, and no Technical journey on a decline** (Team Management open point 1).
 
 Not settled; open:
 
-- How long decline records are kept (Records management & retention, with Data Management & Security).
-- Any limit or waiting period before a further ask (policy content for the Technical Team).
 - Where the record of a decline is kept (open question 3).
 
 ## Rules it depends on
@@ -87,8 +86,8 @@ That a person was placed with the team, was admitted or was declined, and the te
 
 ## Open questions
 
-1. How long decline records are kept (retention, personal data); needs `mgmt-human-resources` and Data Management & Security.
-2. Any limit or waiting period before a further ask: the team's policy content, not set.
+1. *Closed (P-74, 10 December 2026):* a decline record is kept 2 years from the decline, or until 1 year after employment ends if later. The evidence for the figure is still needed (tech-talent-development, tech-team-management, bss-data-management-security).
+2. *Closed (P-73, 10 December 2026):* no waiting period before a further ask; the ask must state what changed, and a new readiness finding or assessment counts as a change.
 3. Where the record is kept: no source names it. The realization is `build`, in the team register Durion builds, in the same application as the other Membership & hiring capabilities (open register tech-070, confirmed 9 December 2026).
 4. *Closed (open register tech-019):* the decline crossing has a cross-domain contract, [`membership-hiring-to-talent-acquisition-declined-placement`](../contracts/membership-hiring-to-talent-acquisition-declined-placement.md).
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

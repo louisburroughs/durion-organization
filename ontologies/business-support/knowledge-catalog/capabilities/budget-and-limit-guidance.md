@@ -31,7 +31,7 @@ Subdomain **Sourcing & purchasing advice**, in the **Procurement Advisory** doma
 
 The graph relates the capability to three other places:
 
-- **Pricing, budgeting & expense advisory** (Business Support, Financial Advisory), "source of the team budget the advice works within". The context map carries the row "team budgets" ("Sourcing advice works within the team's budget"); its cross-domain contract exists and is mostly open.
+- **Pricing, budgeting & expense advisory** (Business Support, Financial Advisory), "source of the team budget the advice works within". The context map carries the row "team budgets" ("Sourcing advice works within the team's budget"); its cross-domain contract exists. Nothing of a team's budget passes over it automatically: this capability gets only the budget line and amount the team shares with its request (third open register bss3-034, 10 December 2026).
 - **Service catalog & service levels** (Business Support, Service Management), "publication of the outside-buying limits". No row of the Business Support context map runs from that subdomain to this one (Open questions, 5).
 - **Purchasing & outside services** (Product Team, Finance), "destination of the guidance; buying within its limits". Both teams' context maps carry the row "sourcing and vendor advice", out to the team.
 
@@ -98,7 +98,7 @@ Only the first was examined for this draft.
 4. **A planned purchase above an outside-buying limit.** The domain map says buying outside is allowed "within limits" and records what happens above the limit for contract signature only. Whether such a purchase goes to the Management Team, is split, or cannot be made is not recorded. Needs agreement from `mgmt-shared-operations` and `pt-finance`.
 5. **How the published limits reach this capability.** The graph names Service catalog & service levels as their publication; the Business Support context map has no row from it to Sourcing & purchasing advice. Whether reading the published catalog needs a row is not recorded. Needs agreement from `bss-service-management`.
 6. **Settled in part: the review.** A person reviews the guidance before it reaches the team (open register bss-054; Finance other 16). What follows when the review finds the guidance wrong, and what the review covers beyond "sound guidance", is not recorded.
-7. **How the team's budget reaches it.** The cross-domain contract for the row "team budgets" leaves open what is passed on, when, and whether the team must agree; meanwhile the team states its budget itself.
+7. **Settled: how the team's budget reaches it.** Nothing of a team's budget passes automatically; the guidance gets only the budget line and amount the team shares with its request, and `bss.undecided.team-budget-handover-to-sourcing` is retired (third open register bss3-034, 10 December 2026).
 8. **Pricing limits.** `pt:journey/price-and-plan-change` and `pt:journey/pricing-limit-change` use this capability at a price-setting stage. The graph description covers buying and the outside-buying limits only; whether this capability also guides on pricing limits (Financial Advisory's Pricing advice does) is not recorded.
 9. **Which teams may use it.** The domain map scopes Procurement Advisory to Product Teams; the Technical Team's `tech:journey/operating-budget-cycle` and the Management Team's `mgmt:journey/delegated-limit-setting` also use it.
 10. **Whether a planned purchase can name an individual** (an outside provider who is one person). If so, an input here is personal data. Not recorded.

@@ -8,11 +8,12 @@
 #          ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, where
 #          granting a new employee's access sits, 4 December 2026),
 #          mgmt:catalog/contract/offboarding (guarantee 3),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14 and other 18)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14 and other 18),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-042, P-45)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: the leaver side only (journey mgmt:journey/voluntary-separation). Registration on purchase, issue to a
 # joiner, loss, disposal, planning and the books are not covered.
-# Not covered, because undecided: a device that is not returned; which states an asset may be in; who reports a
+# Not covered, because undecided: how long a device may stay "still pending"; which other states an asset may be in; who reports a
 # recovery in this journey; how long a past holder stays recorded; who is told the register is up to date;
 # a resignation withdrawn after recovery has started.
 # See Open questions in capabilities/workplace-asset-register.md.
@@ -46,3 +47,10 @@ Feature: Workplace asset register
     When the role holder who received the device confirms that it was returned
     Then the register shows the device as no longer held by that person
     And no further agreement is asked for
+
+  Scenario: A device not returned shows the asset status that comes back
+    Given a departing employee's device counts as not returned
+    And the register shows it as still pending
+    When Employment & separation's decision comes back as the device id and its asset status
+    Then the register shows the device as written off, recovered or still pending, as the status says
+    And the register records no reason, no deduction and no fact about the person

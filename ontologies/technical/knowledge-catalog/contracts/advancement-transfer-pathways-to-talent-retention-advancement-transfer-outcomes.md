@@ -66,7 +66,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | Advancement or transfer outcome | Management | Draft; what it holds is not recorded there either |
 | Ready member | Technical Team | |
 | Member available for selection | Technical Team | |
-| Long-unselected ready member | Technical Team | Proposed term; not yet in the glossary. What a long time is, is open |
+| Long-unselected ready member | Technical Team | Proposed term; not yet in the glossary. A long time is 12 months (P-80, third open register, draft) |
 | Published role | Management | Whether an outcome names one is open |
 
 ## Error behaviour
@@ -75,7 +75,6 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | --- | --- | --- |
 | An outcome is expected and no approved report has been given | `tech.not-ready.outcome-report-not-approved` | Waits for, or asks for, the report; its own side raises `mgmt.not-ready.advancement-or-transfer-outcome-not-reported` |
 | The Technical Team is asked through this link to decide pay, to have a reported member selected or moved, or to name a member for anything but an advancement or a transfer | `tech.declined.outside-advancement-and-transfer-reporting` | Pay is decided in Talent retention; the receiving team selects; other matters come as counts (Talent Development 5) |
-| Long-unselected members are asked for and no measure of a long time has been set | `tech.undecided.long-unselected-not-defined` | Stops and raises the open question |
 
 ## Links
 
@@ -88,7 +87,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 1. *Closed (Talent Development 5):* named outcomes cross only for an advancement or a transfer; everything else crosses as counts. The Management side's `mgmt.undecided.individual-or-aggregate-outcome` is settled by the same decision and retired there (agreement given by `mgmt-human-resources`, open register 2, confirmation 16). No law is stated; no source in the RAG.
 2. Whether an outcome says which published role the member holds after it, and whether a transfer or an advancement changes role and pay (intake entry, open question 2).
-3. What a long time unselected is, and who sets it.
+3. *Closed (P-80, The Board, third open register, 10 December 2026):* a long time unselected is 12 months; `tech.undecided.long-unselected-not-defined` is no longer raised on this link. The Management side's `retention-risk-review` files do not cite the code.
 4. What the Management Team may do about a ready member who stays unselected, and whether anything comes back on this link.
 5. *Closed (Talent Development 6):* a persistent mentor shortfall crosses here, as a count; escalation follows only a failed consensus. Both context maps still name only "advancement & transfer outcomes" on the row.
 6. Whether Organizational well-being and people-risk reporting also receive the report; the row names Talent retention only.

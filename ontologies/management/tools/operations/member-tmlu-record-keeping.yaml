@@ -66,6 +66,8 @@ operations:
     kind: query
     when_to_use: >-
       Use it when another capability needs a fact about a member's TMLU: that one is recorded, revised or closed.
+      Commitment matching and Responsibility coverage review read the commitment facts here, never the content
+      (third open register mgmt3-061, option B).
       An AI agent may use it, with a person accountable, only to prepare a disposal list a person approves
       or a commitment match (open register mgmt2-064).
     when_not_to_use: >-
@@ -87,6 +89,9 @@ operations:
       - fact: "The member's commitment facts: capacity and availability"
         to: "mgmt:role/management-work-coordinator"
         personal_data: true
+      - fact: "The member's commitment facts: capacity and availability"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
     preconditions: [2]
     guarantees: [3, 8]
     errors:
@@ -100,6 +105,39 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
+
+  - id: "mgmt:operation/member-tmlu-record-keeping/read-member-tmlu-content"
+    purpose: "Let a Management Team member read the content of any member's TMLU inside the team's own TMLU records."
+    kind: query
+    when_to_use: >-
+      Use it when a member of the Management Team needs to read what a member's TMLU says (The Board's role
+      answer R-17, mgmt3-094, 10 December 2026: every Management Team member may read every member's TMLU content; safeguards, K-09: reads only for the team's own work, every read logged, no AI agent reads the content, no copies).
+    when_not_to_use: >-
+      Never for anyone outside the Management Team, and never by an AI agent, which reads facts only
+      (check-member-tmlu-record; open register mgmt2-064). It copies nothing out of the team's own records.
+    inputs:
+      - fact: "That the person is a member of the Management Team"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Both the member who reads and the member whose TMLU is read."
+    outputs:
+      - fact: "The content of the TMLU the team agreed, as the member's current TMLU"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3, 8, 10]
+    errors:
+      - "mgmt.not-found.member-tmlu-record-not-found"
+      - "mgmt.not-permitted.member-tmlu-content-stays-in-team-records"
+    permission: "mgmt:permission/member-tmlu-record-keeping/read-member-tmlu-content"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "R-17 names every Management Team member, but the graph has no role for a team member as such, so the caller listed is a candidate only. The Board confirmed R-17 with safeguards (K-09, 10 December 2026): reads only for the team's own work, every read logged, no AI agent reads the content, no copies. Data Management & Security has not reviewed it."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed"
     purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."
@@ -166,14 +204,16 @@ operations:
     when_to_use: >-
       Use it when the period the retention schedule sets for a TMLU record has passed and no legal hold covers the record.
     when_not_to_use: >-
-      Never while a legal hold applies, before the period has passed, or while the schedule sets no period for TMLU records.
-      Closing the record of a member who leaves is a different operation.
+      Never while a legal hold applies, or before three years have passed since the member left or a new TMLU
+      replaced the record (contract guarantee 9). The marked copy of a handed-over original is disposed of
+      together with its record, never on its own (guarantee 6). Closing the record of a member who leaves is a
+      different operation.
     inputs:
       - fact: "How long a TMLU record is kept and when it is disposed of"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No period is recorded, and no context-map row carries the schedule to the Management Team."
+        note: "The period is set: three years after the member leaves or a new TMLU replaces the record (third open register P-29, mgmt3-073); the copy goes with its record (P-44, mgmt3-085). No context-map row carries the schedule or a hold to the Management Team."
       - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -184,11 +224,11 @@ operations:
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [3]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 6, 9]
     errors:
       - "mgmt.not-found.member-tmlu-record-not-found"
       - "mgmt.declined.member-tmlu-records-under-legal-hold"
-      - "mgmt.undecided.member-tmlu-record-retention-period"
+      - "mgmt.declined.member-tmlu-record-retention-not-ended"
     permission: "mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record"
     callers:
       roles:
@@ -201,7 +241,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the named TMLU records are disposed of."
     open: true
-    open_note: "The retention schedule sets no period for TMLU records, so every call stops on mgmt.undecided.member-tmlu-record-retention-period until one is set."
+    open_note: "The period is set (P-29) and mgmt.undecided.member-tmlu-record-retention-period is no longer raised; P-29 is marked as needing evidence. Still open: no context-map row carries the schedule or a hold from Records management & retention."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original"
     purpose: "Hand the original of a Management TMLU record over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over."
@@ -241,9 +281,16 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who covers the governance role when its holder is the member concerned is a role question and stays open; how long the copy is kept is policy content for Records management & retention (Q-033). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
+    open_note: "Who covers the governance role when its holder is the member concerned: R-41 (pt3-081) names the Corporate secretary; its reading for a Management Team member is to be confirmed. The copy is kept as long as its record (P-44, mgmt3-085). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
 
-events: []
+events:
+  - id: "mgmt:event/termination-decision/case-start-notified"
+    direction: consumes
+    fact: "Notice that a case under the TMLU procedures concerning a Management Team member has started and that the original TMLU is to be handed to Governance; no grounds"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/employment-separation-to-responsibilities-tmlus-case-start-notice"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original"
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention or Membership & hiring; the row to Governance for the original (open register mgmt2-065) is between two subdomains of the Management Team and has no cross-domain contract."

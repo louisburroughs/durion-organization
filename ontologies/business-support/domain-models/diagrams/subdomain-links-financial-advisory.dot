@@ -18,7 +18,7 @@ digraph G {
   m2 [label="the effect of a profit-rule or\npricing-limit change,\nexplained before the effective\ndate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_product_economics_profit_participation -> m2 [color="#2b4c78", penwidth=1.8, dir=none];
   m2 -> x_team_budget_profit_share_allocation__product_economics_profit_participation [color="#2b4c78", penwidth=1.8, dir=forward];
-  m3 [label="team budgets", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m3 [label="only the budget line and\namount a team shares with its\nrequest for sourcing advice;\nnothing automatically", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_pricing_budgeting_expense_advisory -> m3 [color="#2b4c78", penwidth=1.8, dir=none];
   m3 -> x_sourcing_purchasing__pricing_budgeting_expense_advisory [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;

@@ -7,13 +7,14 @@
 #          stage 2; Setting the research agenda, stages 1 to 4),
 #          ontologies/technical/domain-models/domain-map.md (Consensus decisions & escalation; purpose
 #          "Demonstrate, don't police"), context-map design rules (no routine approval gates),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12 and 13)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12 and 13),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-75: the share is 20%)
 # rules: pt:catalog/invariant/consensus-not-voting (points 1 and 2);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # "Agenda draft" and "agreed research agenda" are proposed names: the first for what stage 3 of
 # Setting the research agenda drafts, the second the journey's outcome wording.
-# Not covered, because undecided: the size of the share reserved for scouted work; how candidate topics
+# Not covered, because undecided: how the research capacity the share is taken from is measured; how candidate topics
 # are ranked; whether an unchosen candidate is set aside with a
 # reason; whether strategic themes or technical priorities bind the agenda; how the agreed agenda reaches
 # Team work planning. See Open questions in capabilities/research-agenda-setting.md.
@@ -45,7 +46,7 @@ Feature: Research agenda setting
     And nothing has been bought, licensed or run in production because it was chosen
 
   Scenario: A scouted topic goes on alone only within the reserved share
-    Given the agreed research agenda reserves a share of capacity for scouted work
+    Given the agreed research agenda reserves 20% of the research capacity it plans for scouted work
     And a technology found by scouting is not on the agreed research agenda
     When the Technology researcher takes it up alone within the share
     Then it goes to Practical experimentation as a chosen topic recorded against the share
@@ -54,9 +55,11 @@ Feature: Research agenda setting
   Scenario: When consensus on a new agenda fails, the previous agenda stands
     Given the Technical Team has an agreed research agenda
     And the team cannot reach consensus on a new agenda draft
-    When Business Support's consensus facilitation has advised and Governance has returned the matter to the team
+    When Business Support's facilitation has been tried and the team still cannot agree
     Then the previous agreed research agenda still stands
-    And the new draft becomes the agreed research agenda only when the team itself reaches consensus
+    And the Consensus facilitator sends the matter to the Management Team
+    And the agreed research agenda is the one the team reaches by consensus or the one the Management Team decides
+    And the Consensus facilitator records the Management Team's decision
 
   Scenario: A change to the MCP specification is not a scouting signal
     Given the MCP specification has changed

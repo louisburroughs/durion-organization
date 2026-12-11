@@ -87,7 +87,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a proposed standard Standards has not yet decided is to be shown to the teams, so that
-      they see it only as advice; and when Standards returns a proposal already shown, to mark its advice
+      they see it only as advice ("proposed, not approved"), at any time from its submission to Standards
+      until Standards decides (tech3-047); and when Standards returns a proposal already shown, to mark its advice
       "returned" with Standards' reason (steward survey, Architecture & Standards 5).
     when_not_to_use: >-
       Never to show a proposal as a standard or without the advice marking, and never to withdraw advice
@@ -124,8 +125,8 @@ operations:
       approver_role: "tech:role/standards-proposer"
       moment: after_effect
       what_is_approved: "That each proposal shown since the last review is marked as advice."
-    open: true
-    open_note: "Contract open question 3, narrowed (Q-004, second confirmation cycle, 10 December 2026): whether the teams are consulted is settled, the hearing of binding teams sitting in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034), and a proposal shown here is already marked as advice; tech.undecided.standards-consultation-before-submission is removed with no replacement. No recorded rule sets the moment at which a proposal is shown."
+    open: false
+    open_note: "Contract open question 3 closed (third open register, tech3-047, 10 December 2026): a proposal may be shown, marked \"proposed, not approved\", from its submission to Standards until Standards decides (contract precondition 2). The hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech2-034)."
 
   - id: "tech:operation/standards-publication-and-guidance/issue-guidance-answer"
     purpose: "Answer a team's question on meeting an approved standard."

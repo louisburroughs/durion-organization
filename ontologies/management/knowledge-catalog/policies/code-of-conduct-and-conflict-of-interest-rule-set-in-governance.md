@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 ---
 
 # The code of conduct and the conflict-of-interest rule are set in Governance and applied by every team
@@ -31,6 +32,8 @@ Draft. Not agreed until the steward approves it.
 6. **Anyone may raise a stake.** The handling is judged and recorded only if the stake is disputed.[^5]
 7. **A disputed stake** goes to Governance's intake, which any member may use; a disputed stake of someone working in Governance goes to complaint intake in Employment & separation, and a C-level subject goes to the board.[^6]
 8. **Before a deadlock decision or an investigation**, the deciding team applies the conflict-of-interest check.[^7]
+9. **What standing aside means.** A member standing aside may give facts when asked, then leaves the discussion and takes no part in consensus. The record notes, in one line, that and why they stood aside.[^8]
+10. **A member's own TMLU is a stake.** When the team decides on a member's own TMLU, the member declares it, may give facts and views, and does not count when the team consents on its side, but still agrees or declines as a party.[^8]
 
 ## Classification
 
@@ -38,7 +41,7 @@ Draft. Not agreed until the steward approves it.
 
 ## Open questions
 
-- The content of the code of conduct is not recorded in a catalog or in the RAG. The conflict-of-interest rule's content is items 4 to 8; what standing aside covers in detail is not recorded.
+- The content of the code of conduct is not recorded in a catalog or in the RAG. The conflict-of-interest rule's content is items 4 to 10. Item 10 is marked "needs evidence": no law on conflicts of interest is in the RAG (United States: Delaware for the entity, which may now be researched on delcode.delaware.gov; Canada differs).
 - *Settled* (Strategy & Governance 1 and 3): a change to the code or the rule is drafted where it is set and agreed by the Management Team's consensus; neither is in the board's reserved set.
 - The conflict-of-interest rule is recorded "for consensus decisions". Whether it also covers decisions that are not consensus decisions (an approval by one role holder, a board member's seat) is not recorded.
 - No context-map row carries the rule to the Management Team's own Consensus decisions & escalation.
@@ -50,3 +53,4 @@ Draft. Not agreed until the steward approves it.
 [^5]: `ontologies/management/domain-models/decisions-steward-survey.md`, Team Management 10.
 [^6]: Same file, Team Management 9 (as amended in review).
 [^7]: Same file, Strategy & Governance 3.
+[^8]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, section 4: P-40 (mgmt3-080) and P-27 (mgmt3-071), The Board, 10 December 2026 (recommended options accepted; draft policy content).

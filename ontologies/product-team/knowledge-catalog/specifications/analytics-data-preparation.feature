@@ -8,8 +8,9 @@
 #          ontologies/product-team/domain-models/journey-map.md (analysis request; commercial results reporting),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
-# Not covered, because undecided: which states and provinces apply to identifiable customer data; billing and revenue data from
-# central billing; reporting a data quality problem; data from the team's other domains.
+# Not covered, because undecided: which states and provinces apply to identifiable customer data; reporting a data quality
+# problem; data from the team's other domains. (Billing and revenue data from central billing: row settled by the third open
+# register, pt3-048; its contract and event are not written, so no scenario yet.)
 # See Open questions in capabilities/analytics-data-preparation.md.
 Feature: Analytics data preparation
 

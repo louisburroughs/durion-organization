@@ -20,12 +20,25 @@
 # human-approved; the graph: "committing the corporation's money needs a role holder's approval until buying
 # limits are defined"). It is not a recorded decision. The recorded capital decision and the requester's
 # confirmation of receipt rest on Shared Operations 9.
-# Not covered, because undecided: the amount that separates routine from larger spending (parked, #659);
-# whether the Corporate buyer's approval remains beside the capital decision; a purchase above a limit for
-# outside buying (the limits are not defined); whether a contract is signed before every order; a supplier
-# that does not confirm or deliver; a need withdrawn after the order is placed.
+# The line between routine and board spending is The Board's P-39 (third open register, 10 December 2026).
+# Not covered, because undecided: whether the Corporate buyer's approval remains beside the capital decision;
+# whether the team limit for outside buying (P-31) binds the corporation's own purchases; whether a contract
+# is signed before every order; a supplier that does not confirm or deliver; a need withdrawn after the order
+# is placed.
 # See Open questions in capabilities/corporate-purchasing.md.
 Feature: Corporate purchasing
+
+  Scenario: Spending outside the budget, above 5% or longer than 12 months goes to the board
+    Given a Management Team subdomain needs something bought for the corporation
+    When the purchase is outside the board-approved annual budget, or is a single commitment above 5% of the annual operating budget, or is a commitment longer than 12 months
+    Then the capital decision covering it is the board's, through Board reporting
+    And no order is prepared before that decision is recorded
+
+  Scenario: An item in the board-approved annual budget is routine spending
+    Given a purchase is an item in the board-approved annual budget
+    And it is not a single commitment above 5% of the annual operating budget or a commitment longer than 12 months
+    When its capital decision is recorded in Team budget & profit-share allocation
+    Then the order may be prepared
 
   Scenario: An approved order is placed for the corporation and passed on for payment
     Given a Management Team subdomain needs something bought for the corporation

@@ -10,7 +10,8 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
 # rules: mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance,
 #        mgmt:catalog/policy/people-risk-reported-in-aggregate-only
-# Not covered, because undecided: what a complaint holds; a person at intake named in the complaint; who says a
+# Not covered, because undecided: what a complaint holds; who takes a complaint when every holder of the intake
+# role is named in it (R-25 settles the rest); who says a
 # matter is a peer disagreement; a withdrawn complaint; how long the record is kept.
 # See Open questions in capabilities/complaint-intake.md.
 Feature: Complaint intake
@@ -84,3 +85,11 @@ Feature: Complaint intake
     When someone outside Human Resources asks for it
     Then nothing about the person who raised it or the person it is about is returned
     And only complaint trends in aggregate reach people-risk reporting
+
+  # Third open register, R-25 (The Board, 10 December 2026)
+  Scenario: A holder of the intake role who is named in the complaint does not take it
+    Given a complaint names a holder of the Employee relations investigator role
+    And another holder of that role is not named in it
+    When the complaint is received
+    Then the holder who is not named takes it from intake to investigation
+    And the holder who is named does not record it or pass it on

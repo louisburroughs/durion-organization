@@ -13,9 +13,11 @@
 #        mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service,
 #        pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
 # Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5, 6)
-# Not covered, because undecided: the set period after which a stopped subscription ends, and the set
-# time after which a pending resumption becomes an incident (policy content, parked); what a stop
-# withholds; what the notice says. See Open questions in capabilities/non-payment-service-stop.md.
+# Also: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33: the set time is
+#       4 hours after the payment is confirmed; P-34: the set period is 90 days after the stop, with
+#       reminders at 30 and 60 days; draft figures The Board accepted, "needs evidence")
+# Not covered, because undecided: what a stop withholds; what the notice says. See Open questions in
+# capabilities/non-payment-service-stop.md.
 Feature: Non-payment service stop
 
   Scenario: The billing integration applies the stop and reports back
@@ -33,7 +35,7 @@ Feature: Non-payment service stop
 
   Scenario: A pending resumption past the set time becomes an incident
     Given a customer's status has shown "paid, resumption pending"
-    When the set time has passed without the resumption applied
+    When 4 hours have passed since the payment was confirmed without the resumption applied
     Then it becomes an incident for Revenue collection & billing operations
 
   Scenario: A dispute of a stop returns to Revenue collection
@@ -46,6 +48,12 @@ Feature: Non-payment service stop
     When the period ends
     Then the subscription ends
     And Customer success & accounts in the Product Team carries out off-boarding
+
+  Scenario: A stopped subscription ends 90 days after the stop, after two reminders
+    Given a customer's service was stopped for non-payment and has not been paid
+    When 30 days and then 60 days have passed since the stop
+    Then the customer is reminded in-app and by email each time
+    And when 90 days have passed since the stop, the subscription ends
 
   Scenario: Service is stopped when a failed payment is still unpaid after follow-up
     Given a customer's card payment failed or prepayment ran out

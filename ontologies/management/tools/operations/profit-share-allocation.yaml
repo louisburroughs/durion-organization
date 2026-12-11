@@ -77,7 +77,7 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Nothing is recorded or passed on while consensus fails; a deadlock gets direction only (steward survey decisions, Human Resources 13 and Team Management 2)."
+        note: "Nothing is recorded or passed on while consensus fails; a deadlock gets direction only (steward survey decisions, Human Resources 13 and Team Management 2), then goes to The Board if the team still cannot agree (D-02; kept by E-1, 10 December 2026)."
       - fact: "The effect of a profit-rule change, on a modelled figure that states the effective date"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false

@@ -15,7 +15,8 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
-# Not covered, because undecided: the criteria for declaring; what the binding decisions may cover beyond their duration;
+# Not covered, because undecided: the criteria for declaring; what a binding decision may cover during the emergency
+# within what a team decides for itself (what outlasts closure is decided, P-23);
 # who reviews the binding decisions afterwards (a role question); what a notice of a loss must hold.
 # See Open questions in capabilities/emergency-declaration-and-coordination.md.
 Feature: Emergency declaration and coordination
@@ -92,6 +93,17 @@ Feature: Emergency declaration and coordination
     And the binding decisions taken during it stop binding
     And the teams are told that the emergency is closed and the matter is back with them
     And the binding decisions are marked for review afterwards
+
+  # Third open register, P-23 (mgmt3-067), policy content The Board set, draft; pt3-037 for the Product Team event.
+  Scenario: Only irreversible outside commitments and the records outlast the closure
+    Given an emergency is declared and recorded in Enterprise risk
+    And a contract was signed under a binding decision during it
+    And another measure was decided during it
+    When Enterprise risk closes the emergency
+    Then the signed contract is recorded as standing
+    And the other measure binds nobody after the closure
+    And the emergency's records are kept
+    And a referring Product Team is told by an event that the binding decisions no longer prevail
 
   Scenario: The binding decisions are reviewed in Enterprise risk after closure and the result goes to Governance for the board
     Given an emergency has been closed in Enterprise risk

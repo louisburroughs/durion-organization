@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-045, P-80)
 ---
 
 # Readiness review: capability contract
@@ -56,7 +57,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 3. A finding of ready to transfer can be used to make the member available for selection; a finding of not ready cannot ("A member is found ready to transfer"; "A member who does not meet the criteria is not found ready"; `tech:catalog/contract/transfer-candidate-availability`, precondition 1).
 4. A finding decides nothing: the member remains a member of the Technical Team, no transfer and no advancement is decided, and nobody is listed, selected or moved by the review ("Being found ready decides no transfer"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`, point 2).
 5. The judgement is made against the published criteria and nothing else (graph description; entry, Exceptions).
-6. A finding of ready stands for a set period and then lapses; a lapsed finding makes nobody a ready member, and a new review is needed ("A finding of ready lapses after the set period"; Talent Development 3).
+6. A finding of ready stands for a set period and then lapses; a lapsed finding makes nobody a ready member, and a new review is needed ("A finding of ready lapses after the set period"; Talent Development 3). The period is 12 months from the finding (P-80, third open register, 10 December 2026; `status: draft`).
 7. A finding to advance decides no advancement: the Technical Team decides it by consensus ("Being found ready to advance decides no advancement"; Talent Development 1).
 8. A finding is kept in the Technical Team's own record and is not sent to the Management Team ("A readiness finding stays in the Technical Team"; Talent Development 5).
 
@@ -71,7 +72,7 @@ Promises a member, and Transfer candidate availability, that a member counts as 
 | A finding is used, or read as current, after its set period has passed | `tech.not-ready.readiness-finding-lapsed` | The member is not a ready member on it (guarantee 6) | Asks for a new readiness review |
 | The review is asked to decide an advancement or a transfer, to list the member for selection, or to select or move the member | `tech.declined.outside-readiness-review` | Nothing changes (guarantee 4) | Goes to Transfer candidate availability for a listing; the receiving team selects |
 | The member disagrees with the finding | `tech.undecided.readiness-finding-disputed` | The finding stands as recorded. Open: what follows | Stops and raises the open question (entry, open question 5) |
-| A review is asked for by someone, or at a time, that no source covers | `tech.undecided.readiness-review-conduct-not-defined` | No finding is given on an assumed procedure | Stops and raises the open question (entry, open question 4). Who judges is decided: the Capability assessor with the Mentor's input |
+| A review is asked for: who may ask for a review and when are not recorded (code narrowed in the third open register, tech3-045; basis Talent Development 3, which decides who judges: the Capability assessor with the Mentor's input) | `tech.undecided.readiness-review-conduct-not-defined` | No finding is given on an assumed procedure | Stops and raises the open question (entry, open question 4) |
 | The member leaves the team, or the member's development ends, before the review ends | `tech.withdrawn.person-left-during-development` (existing code) | Open; no finding is given | Open (`tech:journey/departure-during-development` is a candidate) |
 
 ## Rules enforced
@@ -105,7 +106,7 @@ No edge to Technical Team member selection, Member transfer handover, Membership
 1. Precondition 1 cannot be met today: no criteria are published (entry, open question 1). Every guarantee holds only once criteria exist.
 2. Whether transfer has criteria of its own, or criteria per receiving team (entry, open question 2); the finding's "to advance or to transfer" rests on it.
 3. Who may ask for a review, and the member's part (entry, open question 4): the third and fourth inputs are open. Who judges is decided (Talent Development 3).
-4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6); the period, and who sets it, are not (entry, open question 6). The lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
+4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6), and the period is 12 months (P-80, third open register); who reviews the period is not recorded (entry, open question 6). The lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
 5. The fourth output goes to the team's consensus (Talent Development 1); no context-map row carries it from Advancement & transfer pathways to Consensus decisions & escalation yet.
 6. *Closed (tech-063):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; no finding crosses to the Management Team (guarantee 8; Talent Development 5). The edge removal is for the Management graph.
 7. `tech.withdrawn.person-left-during-development` is reused; its wording in the error vocabulary names the assessment, the plan and the pairing, not the review.

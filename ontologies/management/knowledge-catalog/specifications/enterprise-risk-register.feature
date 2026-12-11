@@ -12,13 +12,24 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029, tech-068),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-076)
 # rules: none in the catalog; the context-map pattern and the decisions above
 # Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
 # what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
-# to the portfolio review; what follows a team's report that does not come in a cycle.
+# to the portfolio review.
 # See Open questions in capabilities/enterprise-risk-register.md.
 Feature: Enterprise risk register
+
+  # Third open register, P-32 (mgmt3-076): policy content The Board set, draft.
+  Scenario: A team report that does not come is marked not reported and blocks nothing
+    Given a quarter has ended
+    And a team's risk report for that quarter has not arrived within 15 working days
+    When the due date is reached
+    Then the team is reminded that its report is due
+    And if 10 more working days pass with no report the register marks the team "not reported" for that quarter
+    And the mark is not recorded as "no risk"
+    And nothing the team does waits for the report or is blocked by its absence
 
   Scenario: A risk reported in a domain's own terms is recorded in the enterprise risk taxonomy
     Given a domain or team reports a risk in its own terms

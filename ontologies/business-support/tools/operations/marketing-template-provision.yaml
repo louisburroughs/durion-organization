@@ -151,15 +151,17 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: "Settled: templates reach the Management Team's Brand & corporate communications too (Marketing & Analytics Enablement 5). A retired template is shown marked retired during its notice period (Marketing & Analytics Enablement 4)."
+    open_note: "Settled: templates reach the Management Team's Brand & corporate communications too (Marketing & Analytics Enablement 5). A retired template is shown marked retired during its notice period of 90 days after the retirement is approved (Marketing & Analytics Enablement 4; third open register, P-02)."
 
   - id: "bss:operation/marketing-template-provision/propose-review-outcome"
     purpose: "At the library's scheduled review, mark each published marketing template to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
-      Use it when the scheduled review point is reached and the usage and satisfaction
-      evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it. A template marked to retire stays readable, marked retired, for a notice period.
+      Use it when the scheduled review point is reached (once a year from the template's
+      publication, or earlier if usage reports show no use for six months) and the usage and
+      satisfaction evidence has been gathered. It proposes marks only; no mark stands until a
+      person approves it. A template marked to retire stays readable, marked retired, for 90
+      days after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       It revises no template itself (a revision goes through a new release), adapts no team's
       template and does not change the service catalog. It does not review methods or
@@ -187,7 +189,6 @@ operations:
     callers:
       roles:
         - "bss:role/marketing-methods-steward"
-        - "bss:role/marketing-analytics-trainer"
       ai_agent: unattended
       on_behalf_of: required
     approval:
@@ -196,7 +197,7 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published marketing template at the scheduled review."
     open: true
-    open_note: "The notice period for a retired template (open register bss-106) and who marks a template to retire (contract open question 1) are open. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
+    open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for templates, and the trainer contributes feedback only (R-04; the trainer is no longer a caller). Still open: who sets the review date. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
 
   - id: "bss:operation/marketing-template-provision/approve-review-outcome"
     purpose: "Approve the proposed marks of a scheduled review of the marketing templates."
@@ -205,7 +206,7 @@ operations:
       Use it when a person holding the approving role has read the proposed marks and the
       evidence behind them. A template marked to revise stays published as last approved
       until a revised release is approved; a template marked to retire stays readable,
-      marked retired, for a notice period.
+      marked retired, for 90 days after the retirement is approved, then goes to the archive.
     when_not_to_use: >-
       An AI agent never calls it. It approves marks only; it does not update the service
       catalog itself, which receives the marks.
@@ -241,6 +242,6 @@ operations:
     open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 3), so no event is written."
 
 open_questions:
-  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089); the notice period of a retired template is not recorded (open register bss-106)."
+  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089). The notice period (90 days, then the archive) is set (third open register, P-02); no operation yet moves a retired template to the archive."
   - "No operation tells teams using a template that it changed or carries a superseded constraint: the route is not set out (contract open question 2)."
   - "No event is written: the rows 'marketing methods, training' carry templates (Marketing & Analytics Enablement 5), but the event needs the cross-domain contracts to list templates first."

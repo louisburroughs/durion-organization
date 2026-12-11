@@ -59,7 +59,7 @@ Settled by a recorded decision (steward survey Human Resources 13):
 
 Not settled; each is an open question:
 
-- What happens when a check fails (a person not on payroll, or who has left; a total above the bonus portion), beyond the payment not being made.
+- What happens when a check fails (a person not on payroll; a total above the bonus portion). A person who has left is paid pro rata (The Board, K-15, 10 December 2026: P-58 governs and the contract's guarantee 6 changed to match), beyond the payment not being made.
 - An allocation does not fit the corporate rules a bonus structure must fit; those rules are not defined anywhere in the repository.
 - The team withdraws or changes an allocation after passing it on.
 - An allocation does not state a fact the payout needs.
@@ -101,4 +101,5 @@ Not settled; each is an open question:
 7. Every legal point is unsourced: how a bonus is taxed and withheld, whether a bonus changes what is owed for hours worked, and when an allocated bonus must be paid, including to a person who has left (US federal and the states where people work, which are not listed; then Canada). Nothing here states it.
 8. How "personal data stays inside this domain" fits a bonus allocation, which names people and amounts and is decided in the team before it reaches Human Resources.
 9. How the cost reaches the team's books: the context map carries payroll costs to Accounting & financial reporting; the Management journey's last stage also names a Payables role.
-10. Partly closed (steward survey Human Resources 13): every team's allocation goes by one route; the Management Team's only under board-approved profit rules. No context-map row carries the Business Support, Technical or Management Teams' allocations to Payroll & benefits.
+10. Partly closed (steward survey Human Resources 13): every team's allocation goes by one route; the Management Team's only under board-approved profit rules. The rows carrying the Business Support, Technical and Management Teams' allocations to Payroll & benefits are drawn; no cross-domain contract or event yet (third open register, conflict A10, tech3-040).
+11. **Closed** (third open register, pt3-049; P-47 and P-59, The Board, 10 December 2026): an allocation already in a pay run is never edited; a revision is a new record naming the one it corrects, agreed by the team's consensus; an increase is paid in the next run; a decrease is recorded as "difference not recovered", and a paid bonus is never recovered until state wage-deduction law and Canadian provincial rules are known (contract guarantee 9). Every corporate bonus is treated as nondiscretionary and counts toward the overtime rate of hourly staff unless the plan is shown to be a bona fide profit-sharing plan (contract guarantee 10). This narrows open question 7 for those two points; the rest of it stands.

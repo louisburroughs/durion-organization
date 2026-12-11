@@ -5,9 +5,10 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources hiring and pay model;
 #          Decisions from review: roles and base pay, earning more than base pay, other countries, South Carolina rates),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11, Human Resources 12),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-41, R-33)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: adjustment bands for high-wage US areas, the inflation measure,
+# Not covered, because undecided: adjustment bands for high-wage US areas (P-41: decided later), the inflation measure,
 # the pay data sources, what a team does while a requested role is decided, and whether a rate is
 # yearly or hourly.
 # See Open questions in capabilities/role-and-pay-frameworks.md.
@@ -37,6 +38,20 @@ Feature: Role and pay frameworks
     When the member's team allocates part of its profit participation to bonuses
     Then the member's base pay stays the published rate for the role
     And the extra earnings are profit sharing, not a change to base pay
+
+  # Third open register, P-41 (The Board, 10 December 2026)
+  Scenario: One published rate applies everywhere in the US until high-wage areas are decided
+    Given a role is published for the US
+    And a person hired into the role will work in a high-wage area of the US
+    When the person's base pay is set
+    Then it is the one published rate for the role
+
+  # Third open register, R-33 (The Board, 10 December 2026)
+  Scenario: The board sets a successor CEO's or CTO's base pay at appointment
+    Given the board is appointing a successor CEO or CTO
+    When the successor's base pay is set
+    Then the board sets it at appointment, on a proposal benchmarked to the South Carolina market
+    And the Corporate secretary records it
 
   Scenario: The published rates carry the yearly inflation adjustment
     Given the yearly inflation adjustment has been agreed as a change to the frameworks

@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 5)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046)
 ---
 
 # AI agent standards proposal: capability contract
@@ -51,6 +52,7 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 3. For a revision: the AI standards concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
 4. For anything to be proposed: Agent requirements drafting has handed over a finished draft; nothing is drafted here (scenario "AI agent requirements are not drafted here"; steward survey, Architecture & Standards 4 and AI & Agent Engineering 5).
 5. For a submitted proposal to be read: it has been submitted (guarantee 1).
+6. For a resubmission of requirements Standards returned: the new version answers each of Standards' recorded reasons (third open register, tech3-046).
 
 ## Guarantees
 
@@ -60,8 +62,9 @@ Promises the Management Team's Standards subdomain that every set of proposed AI
 4. Proposed requirements bind no team and stay advice until Standards approves them ("Proposed requirements bind no team and oversee no agent"; Technical domain map, Decisions from review "Who approves technical standards?").
 5. This capability oversees, approves, halts or changes no product's agent; each Product Team owns and oversees its own ("Proposed requirements bind no team and oversee no agent"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, points 1 and 2).
 6. AI agent requirements reach Standards only through this capability in Technical standards, from a draft finished in Agent requirements drafting, and are decided in Standards' one approval capability ("AI agent requirements reach Standards only through Technical standards"; steward survey, Architecture & Standards 4).
+7. Requirements Standards returned may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on resubmissions; a new version that does not answer each reason is not submitted, and the returned proposal stays as returned (third open register, tech3-046). No scenario states it.
 
-Not promised, because nothing recorded supports it: what the requirements hold (entry, open question 3); that returned requirements are redrafted (open question 6). The hearing of the teams the requirements would bind is not promised here: it sits in `tech:capability/standards-proposal-drafting` (its precondition 6 and guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034; open question 4).
+Not promised, because nothing recorded supports it: what the requirements hold (entry, open question 3); that returned requirements are in fact redrafted (open question 6). The hearing of the teams the requirements would bind is not promised here: it sits in `tech:capability/standards-proposal-drafting` (its precondition 6 and guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034; open question 4).
 
 ## Error behaviour
 
@@ -78,7 +81,7 @@ New codes are reported in the run notes; the others exist in `contracts/errors.m
 | A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned | Checks which proposal is meant |
 | Requirements are to be proposed and no finished draft has come from Agent requirements drafting | `tech.not-found.standard-proposal-draft-not-found` | Nothing is drafted here and nothing is submitted (precondition 4) | Has the draft finished in Agent requirements drafting |
 | It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 3) |
-| Returned requirements are to be submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question (entry, open question 6) |
+| Returned requirements are put forward again as a new version that does not answer each of Standards' recorded reasons | `tech.declined.resubmission-without-response-to-reasons` (new; third open register, tech3-046; replaces the retired `tech.undecided.standard-proposal-resubmission-after-decline`) | Nothing is submitted; the returned proposal stays as returned (precondition 6; guarantee 7) | Redrafts to answer each reason, then puts the new version forward again |
 
 ## Rules enforced
 
@@ -111,5 +114,5 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 3. What the requirements hold (entry, open question 3).
 4. Consultation before submission: settled (Q-004, second confirmation cycle, 10 December 2026). The hearing of binding teams sits in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034); `tech.undecided.standards-consultation-before-submission` is removed from this contract with no replacement (entry, open question 4).
 5. Which Management node is Standards' one approval capability (entry, open question 5).
-6. After a return (entry, open question 6).
+6. After a return: settled (third open register, tech3-046; guarantee 7; entry, open question 6).
 7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 and 5 on draft domain maps and a draft Product Team policy; guarantee 6 on Board decisions of 7 December 2026.

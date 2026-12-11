@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
 ---
 
 # Stopped-service customer handling: capability contract
@@ -59,8 +60,8 @@ Promises a customer whose service central billing has stopped for non-payment th
 3. A customer who disputes the stop or the charge has the case taken by the Support specialist, never answered by AI alone, and a dispute of the stop is sent on to Revenue collection & billing operations, which decides it; nothing about the dispute is decided here ("A disputed stop is taken by a person and sent to Revenue collection"; graph mode reason; steward survey, Finance & Investor Relations 6).
 4. Customer success & accounts is told that an account's service has stopped, and nothing is decided for the account by that notice alone ("Customer success learns that an account's service has stopped"; graph edge; `pt:journey/stopped-service-enquiry`, stage 3).
 5. A customer who asks after payment is told, from the status, that service has resumed; the team resumed nothing ("A customer is told that service has resumed"; `pt:journey/stopped-service-enquiry`, stage 4).
-6. A customer who has paid and whose service is not yet resumed is told "paid, resumption pending", answered from the status without a person approving it first; the team resumes nothing, and a resumption still pending after a set time is an incident for Revenue collection & billing operations, not here ("A paid customer whose service is not yet resumed is told that resumption is pending"; Finance & Investor Relations 6).
-7. A customer who asks whether its subscription will end because of the stop is told that a subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded; no end date is stated while the period is not set ("A customer is told what happens to a long-stopped subscription"; Finance & Investor Relations 6).
+6. A customer who has paid and whose service is not yet resumed is told "paid, resumption pending", answered from the status without a person approving it first; the team resumes nothing, and a resumption still pending after a set time (draft: 4 hours after the payment is confirmed; open register 3, P-33, needs evidence) is an incident for Revenue collection & billing operations, not here ("A paid customer whose service is not yet resumed is told that resumption is pending"; Finance & Investor Relations 6).
+7. A customer who asks whether its subscription will end because of the stop is told that a subscription stopped for non-payment ends 90 days after the stop, with in-app and email reminders at 30 and 60 days, is ended by Revenue collection & billing operations and is then off-boarded ("A customer is told what happens to a long-stopped subscription"; Finance & Investor Relations 6; open register 3, P-34, The Board, 10 December 2026, draft, needs evidence). The answer is given only once the period is published to the team (open question 5).
 
 It promises nothing about the steps a customer takes to pay, or whether customer success acts on a stopped account (open questions 2 and 5).
 
@@ -78,7 +79,7 @@ It promises nothing about the steps a customer takes to pay, or whether customer
 | The customer asks how exactly to pay to restore service, and no steps are published to the team | `pt.undecided.restoration-steps-not-published` | Payment is named as what restores service; no steps are invented | Stops and raises the open question (open question 2) |
 | The team is asked to decide a dispute of the stop itself | `pt.not-permitted.service-stop-sits-in-central-billing` | Nothing is decided here (guarantee 3) | Sends the dispute to Revenue collection & billing operations |
 | The customer asks for a service credit or refund on a stopped account | `pt.undecided.credit-or-refund-for-stopped-account` | Nothing is promised to the customer | Stops and raises the open question (open question 6) |
-| The customer asks when exactly the subscription will end because of the stop, and the set period is not recorded | `pt.undecided.off-boarding-after-non-payment` | No end date is stated (guarantee 7) | Stops and raises the open question (open question 5) |
+| The customer asks when exactly the subscription will end because of the stop, and the period is not yet published to the team (the draft value, 90 days, is set by open register 3, P-34) | `pt.undecided.off-boarding-after-non-payment` | No end date is stated (guarantee 7) | Stops and raises the open question (open question 5) |
 | The plan or subscription state is needed from Pricing & subscriptions and no context-map row carries it | `pt.undecided.plan-state-handover-not-agreed` | The answer rests on the stopped-service status only | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -111,6 +112,6 @@ Edges within `mgmt:journey/non-payment-stop-and-resume` only.
 2. The steps a customer takes to restore service; billing holds them and none is published to the team.
 3. No context-map row carries the plan and subscription state from Pricing & subscriptions to Customer support. Needs agreement from `pt-go-to-market`.
 4. Settled for a dispute of the stop (steward survey, Finance & Investor Relations 6): it goes to Revenue collection & billing operations. No context-map row carries it yet.
-5. Whether customer success acts on a stopped account. When a stopped subscription passes to off-boarding is settled (Finance & Investor Relations 6: after a set period, once Revenue collection & billing operations ends it); the period is not set.
+5. Whether customer success acts on a stopped account. When a stopped subscription passes to off-boarding is settled (Finance & Investor Relations 6: after a set period, once Revenue collection & billing operations ends it), and the period is set as draft: 90 days, with reminders at 30 and 60 days (open register 3, P-34). Still open: how the period is published to the team; until it is, `pt.undecided.off-boarding-after-non-payment` stands and no end date is told. The code retires once the period is published (for the Product Team steward).
 6. Whether a service credit or refund may be considered for a stopped account.
 7. What is kept of the enquiry and answer, who may read it and for how long. What the law requires (US federal and the states involved, not listed; Canada federal and provincial) has no source in the RAG.

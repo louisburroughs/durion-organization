@@ -7,10 +7,11 @@
 #          guidelines/product-ontology/03-knowledge-authority.md (stewardship and intellectual capital, Established);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1 and 15)
 # rules: pt:catalog/invariant/consensus-not-voting, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Not covered, because undecided: whether a steward is recorded as a role or a named member; whether a prefix must
-# be unique across products. See Open questions in capabilities/ontology-bundle-setup.md.
 # Decided 10 December 2026 (second confirmation cycle, Q-129): licence advice is sought only on the team's request,
 # never as a step of setup; no scenario changes.
+# Decided (open register 3, FINAL-SET pt3-045 oq 2, oq 6 and conflict A4): each steward is recorded as a role id,
+# never a named member; a prefix is checked against the shared model registry before setup records it, and the
+# team records the new prefix there (the registry approves nothing). Scenarios 7 and 8.
 Feature: Ontology bundle setup
 
   Scenario: The bundle is set up on the team's own decisions
@@ -48,3 +49,17 @@ Feature: Ontology bundle setup
     And the existing knowledge has not yet been inventoried
     When the bundle's licence is recorded
     Then no notice of the bundle as Durion IP is recorded at setup
+
+  Scenario: Each steward is recorded as a role
+    Given the stewardship of a domain has been allocated as a responsibility
+    When the bundle records that domain's steward
+    Then the steward is recorded as a role id
+    And no named member is recorded as the steward
+    And who holds the role stays in the team's own records
+
+  Scenario: The prefix is checked against the shared model registry
+    Given the team has decided a prefix by consensus
+    And the prefix is already listed in the shared model registry
+    When the bundle is to be set up
+    Then the prefix is not recorded for the bundle
+    And the team is asked to decide another prefix

@@ -79,11 +79,15 @@ Decided 7 December 2026 (steward survey):
 - The rule correctness review method from Ontology quality & validation tooling (`tech:capability/rule-correctness-review-method`) governs a review; the rule correction method is optional coaching; rules due for review are picked by the method's criteria; the team may review without the method and records that it did (Product Ontology 12).
 - A rule that cannot be put right without remodeling goes in as a scope change through Product roadmap & improvement (Product Ontology 13).
 
+Decided 10 December 2026 (third open register; P-61 and P-67 are policy content, `status: draft`):
+
+- A rule is selected for review when a signal points at it, when it carries high risk (money, legal duties, personal data, customer outcome), or when it is 12 months old; the 12 months rests on no law or source (P-61).
+- Every outcome, including a confirmation, is a review entry in the rule's Domain Decision Record in Model decision record, with the date, the method version or "reviewed without the method", and the outcome (pt3-043.15).
+- Evidence holding a person's details is de-identified first (names, contacts and account ids removed); where that is impossible, it is used only after a privacy impact check and with access restricted to the review (P-67, Business Support's privacy policy text).
+
 Not settled; each is an open question:
 
-- Where a confirmation is recorded (3).
 - How a suspected error reaches the review from Customer support (4).
-- Whether the evidence holds personal data (5).
 
 ## Rules it depends on
 
@@ -112,10 +116,10 @@ The second journey was read for its trigger and outcome; the third only for its 
 ## Open questions
 
 1. **Which method at stage 2.** The domain-map decision supplies the method from **Ontology quality & validation tooling**, where `tech:capability/rule-correctness-review-method` sits and which `pt:journey/rule-correctness-review` uses; stage 2 of `pt:journey/catalog-error-correction` uses instead `tech:capability/ontology-rule-correction-method`, in **Ontology engineering methods** ("the method for correcting a catalog or graph entry found to be wrong"). *Decided* (Product Ontology 12): the review method governs; the correction method is optional coaching. *Decided 9 December 2026 (open register pt-007):* the optional use of `tech:capability/ontology-rule-correction-method` moves from stage 2 to stage 5, "Correction of the entry", of `pt:journey/catalog-error-correction` (`props.optional: true`, no new node); stage 2 keeps this capability as its required review.
-2. **What selects a rule for review.** *Decided* (Product Ontology 12): the method's criteria.
-3. **Where the outcome is recorded.** `pt:journey/rule-correctness-review` records it at stage 4 in Catalog version history and Model decision record, but Catalog version history records only approved meaning (`pt:catalog/contract/catalog-version-history`, guarantee 6); where a confirmation, which changes no meaning, is recorded is not defined.
+2. **What selects a rule for review.** *Decided* (Product Ontology 12): the method's criteria. *Decided* (third open register, P-61, 10 December 2026): a signal, high risk or 12 months since the last review (contract guarantee 9).
+3. **Where the outcome is recorded.** `pt:journey/rule-correctness-review` records it at stage 4 in Catalog version history and Model decision record, but Catalog version history records only approved meaning (`pt:catalog/contract/catalog-version-history`, guarantee 6); where a confirmation, which changes no meaning, is recorded was not defined. *Decided* (third open register, pt3-043.15, 10 December 2026): as a review entry in the rule's Domain Decision Record in Model decision record (contract guarantee 10); a change of meaning goes on through Catalog change control and Catalog version history.
 4. **No row from Customer support or Product engineering.** A suspected error reported by Customer support (stage 1 of `pt:journey/catalog-error-correction`) and a defect from Product engineering (stage 3 of `pt:journey/defect-resolution`) reach this subdomain on no context-map row (`pt:catalog/contract/support-issue-pattern-capture`, open question 1).
-5. **Personal data in the evidence.** A customer's question, an incident's details or a practitioner's account may hold personal data; whether the review may hold any, and where it is kept, is not defined. Practitioner findings are recorded "without practitioners' personal details" (Product Team glossary, "Findings").
+5. **Personal data in the evidence.** A customer's question, an incident's details or a practitioner's account may hold personal data; whether the review may hold any, and where it is kept, was not defined. Practitioner findings are recorded "without practitioners' personal details" (Product Team glossary, "Findings"). *Decided* (third open register, P-67, 10 December 2026): de-identify first; where impossible, a privacy impact check and restricted access for the review only (contract guarantee 11). The rule text is Business Support's privacy policy, still to be written there. No law is stated.
 6. **Remodeling's entry point.** *Decided* (Product Ontology 13): the rule goes in as a scope change through Product roadmap & improvement, where *Remodeling the domain for a change of scope* starts. No context-map row carries it there yet.
 7. **Who judges.** The Catalog steward is the accountable role; whether the team, or the Domain modeler for the rule's fit with the model, shares the judgement is not recorded.
 8. **The roles are candidates.** Who holds "Catalog steward" is a role question, parked in the Management domain map's open questions.

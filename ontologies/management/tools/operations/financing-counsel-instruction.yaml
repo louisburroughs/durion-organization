@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: buy
-realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing; this design follows its neighbour outside-counsel-instruction (a matter register). The Treasurer stands in as owner until mgmt-111 is answered (CONFIRMATIONS.md point 22)."
+realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing; this design follows its neighbour outside-counsel-instruction (a matter register). The Treasurer stays the graph owner; the instructing role is answered by kind of financing (third open register R-14: Investor relations officer or Treasurer)."
 
 operations:
   - id: "mgmt:operation/financing-counsel-instruction/propose-financing-counsel-instruction"
@@ -57,7 +57,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which role instructs is a parked role question (open register item mgmt-111); the callers are candidates from the neighbouring capabilities. Added from open register item mgmt-056."
+    open_note: "Which role instructs is answered by kind of financing (The Board, R-14, third open register, 10 December 2026): the Investor relations officer for a raise from new investors or a shareholder matter, the Treasurer for a credit facility or other planned capital; the output goes to the Treasurer here and to the Investor relations officer for its kinds. Added from open register item mgmt-056."
 
   - id: "mgmt:operation/financing-counsel-instruction/issue-financing-counsel-instruction"
     purpose: "Instruct the firm a role holder has chosen to act for the corporation in a financing, record the engagement with its instructing subdomain, and hand the engagement to Procurement as a purchase."
@@ -104,7 +104,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who signs and the limit are open; the engagement goes to Corporate purchasing on Procurement's Suppliers row. The record of the engagement is held in the instructing subdomain named for the matter (shown here as Capital planning)."
+    open_note: "The choice and confirmation come from the instructing role by kind of financing (R-14): the Investor relations officer for a raise from new investors or a shareholder matter, the Treasurer for a credit facility or other planned capital (shown here as the Treasurer). The firm holds the new candidate role Outside financing counsel (R-19), which has no graph id yet. Who signs the engagement and the limit are open; the engagement goes to Corporate purchasing on Procurement's Suppliers row. The record of the engagement is held in the instructing subdomain named for the matter (shown here as Capital planning)."
 
   - id: "mgmt:operation/financing-counsel-instruction/hand-over-financing-dispute"
     purpose: "Hand a financing that has become a dispute to Disputes & claims, with the facts and records."

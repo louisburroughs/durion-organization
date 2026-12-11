@@ -302,8 +302,8 @@ operations:
       approver_role: "pt:role/account-executive"
       moment: before_effect
       what_is_approved: "The evidence drawn from the register, before it leaves the team."
-    open: true
-    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16) and settled as this operation, not a separate capability (open register pt-057, Board choice B; stage 2 of the card chargeback journey still names the hand-over to Revenue collection & billing operations). Settled (open register 2 pt2-034): the existing two-way row Sales & customer contracts to the Management Team, 'Requests for chargeback evidence; the evidence back', carries the request and the evidence; no new row. Still open: the role that supplies it is a parked role question (pt-058, pt2-072)."
+    open: false
+    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16) and settled as this operation, not a separate capability (open register pt-057, Board choice B; stage 2 of the card chargeback journey still names the hand-over to Revenue collection & billing operations). Settled (open register 2 pt2-034): the existing two-way row Sales & customer contracts to the Management Team, 'Requests for chargeback evidence; the evidence back', carries the request and the evidence; no new row. Settled (third open register R-38, pt3-078, The Board, 10 December 2026): the Account executive supplies the evidence, as the caller and approver above already name."
 
 events:
   - id: "pt:event/customer-contract-register/promised-service-levels"

@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 ---
 
 # Analytics method library
@@ -65,6 +66,9 @@ Settled by decision (Business Support, `decisions-steward-survey.md`):
 
 - **Check before publication** (Marketing & Analytics Enablement 1): a new or changed method is published only after its data-use check (Analytics data-use guidance) passes; an unchecked or failed method is not published.
 - **Revision and retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a method to keep, revise or retire; a method marked to revise stays published as last approved until a revised release is approved; a retired method stays readable, marked retired, for a notice period.
+- **Notice period** (third open register, P-02, bss3-050; draft): a retired method stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive.
+- **Review point** (third open register, P-03, bss3-051; draft): each method is reviewed once a year from its publication, and earlier if usage reports show no use for six months.
+- **Who marks** (third open register, R-04, bss3-072): the Analytics methods steward proposes and approves the keep, revise or retire mark for analytics methods.
 - **A legal question raised while helping a team apply a method** (Marketing & Analytics Enablement 15): the Analytics methods steward refers it to Legal (Regulatory & compliance advisory); the alternatives go to the team subdomain that asked; if no compliant path is found, the team decides with Legal's advice on record, and legal obligations still bind.
 
 Resting on the graph's mode (candidate):
@@ -73,7 +77,6 @@ Resting on the graph's mode (candidate):
 
 Not settled; each is an open question:
 
-- How long the notice period for a retired method is.
 - A team's own practice that is product-specific or competitively sensitive is offered for the library.
 - A draft method is to be tried with a team before it is published.
 
@@ -107,7 +110,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Closed: Management's use of Business Support's analytics methods sits in Strategy, as the context map shows; reporting standards needed company-wide go to Standards for approval, which is approval and not use (open register mgmt-086).
-2. Revision and retirement (decided, Marketing & Analytics Enablement 4): the notice period's length and who marks a method to retire (a role question not yet agreed; gap in `bss:journey/method-library-review`, stage 2) are not recorded. No tool operation records the review marks yet.
+2. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050); the review point is yearly, early if unused for six months (P-03, bss3-051); the Analytics methods steward marks an analytics method to retire (R-04, bss3-072). The review marks are proposed and approved by operations of the tool design (open register bss-089). The gap in `bss:journey/method-library-review`, stage 2, is for the steward to remove. Who sets the review date is not recorded.
 3. Settled (Marketing & Analytics Enablement 1): a method must pass the data-use check (stage 3) before it is published (stage 4).
 4. How a method need reaches this subdomain from Service request intake, and how a published method and the review marks reach the service catalog: both cross to the Service Management domain and no context-map row carries either (`bss:journey/analytics-method-lifecycle`, stages 1 and 4). Service level definition for the method offer waits for an approved review (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).
 5. Whether a team's practice that is product-specific or competitively sensitive may be shared (gap in `bss:journey/team-practice-harvest`, stage 2).

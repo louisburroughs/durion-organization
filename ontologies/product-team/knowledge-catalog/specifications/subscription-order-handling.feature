@@ -9,9 +9,17 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# Not covered, because undecided: a change the plan's rules do not cover; a self-service customer's
-# acceptance of standard terms. See Open questions in capabilities/subscription-order-handling.md.
+# Not covered, because undecided: a self-service customer's acceptance of standard terms.
+# See Open questions in capabilities/subscription-order-handling.md.
+# A change the plan's rules do not cover: settled by the third open register, pt3-048 (10 December 2026).
 Feature: Subscription order handling
+
+  # Third open register pt3-048 (pt.declined.subscription-change-outside-plan-rules)
+  Scenario: A change the plan's rules do not cover is declined and referred
+    Given a customer has an active subscription
+    When a change is asked for that the plan's rules do not cover
+    Then the change is declined and the subscription is unchanged
+    And the request is referred to Customer terms negotiation as a contract change
 
   Scenario: An order is taken on a signed contract in the register
     Given a customer contract is signed

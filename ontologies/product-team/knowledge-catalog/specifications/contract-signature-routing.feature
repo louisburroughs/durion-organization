@@ -12,8 +12,8 @@
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance,
 #        mgmt:catalog/policy/signing-authority-kept-in-governance
-# Not covered, because undecided: the value of the delegated signature limit and how a contract is measured
-# against it; whether a signing capability exists on Governance's side (Governance's call); a customer who withdraws before signature; what
+# Settled: how a contract is measured against the limit (third open register P-62, The Board, 10 December 2026).
+# Not covered, because undecided: the value of the delegated signature limit until it is set and published; whether a signing capability exists on Governance's side (Governance's call); a customer who withdraws before signature; what
 # follows a contract the Management Team returned. See Open questions in capabilities/contract-signature-routing.md.
 Feature: Contract signature routing
 
@@ -80,3 +80,15 @@ Feature: Contract signature routing
     When the signed contract returns to Sales & customer contracts
     Then the Customer contract register keeps the contract, the fact that it was signed and under which authority
     And the record of who signed, when, under which entry of the signing authority register and which limit is kept by Contract support
+
+  # Third open register P-62 (contract guarantee 8)
+  Scenario: A contract is measured by its total value over the committed term
+    Given the customer and the team have agreed the terms of a customer contract on the published standard terms
+    When the contract is measured against the delegated signature limit
+    Then its total value over the committed term, after discounts, is what is compared with the limit
+
+  # Third open register P-62 (contract guarantee 8)
+  Scenario: A contract with terms outside the standard terms goes higher whatever its value
+    Given the customer and the team have agreed a customer contract with a term outside the published standard terms
+    When the contract is routed for signature
+    Then it takes the above-limit route whatever its value

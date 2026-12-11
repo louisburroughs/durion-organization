@@ -79,7 +79,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 6, "Configuration in the billing service": the hand-over before the configuration.
+- `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 6, "Configuration in the billing service": the hand-over before the configuration. By the third open register (pt3-020, option A, settled by consent; confirmed by The Board as K-25 on 10 December 2026) the stage is renamed "Hand-over of agreed prices and plans for configuration in central billing" and the Delivery engineer leaves its roles; the graph change is made.
 - Product Team journey map: self-service sign-up (stage 1); *Responding to a change in the team pricing limit* (stage 4); the launch journey (stage 3); the billing integration journey (stages 1 and 3).
 - Management journey map: the plan and price journey (stage 2, "Configuration in the billing service"), new-product billing set-up, the ending of billing on retirement, and operational set-up of a new venture. Technical journey map: "Configuration of the billing service for products". Each records the split as a gap, which the decision closes.
 

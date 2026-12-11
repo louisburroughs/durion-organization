@@ -134,11 +134,12 @@ Feature: Operating budget planning
     And the Product Team decides which alternative, if any, to take
     And the vacancy stays unopened until the hire fits the existing budget
 
-  # Rules: pt invariants/consensus-not-voting
+  # Rules: pt invariants/consensus-not-voting; escalation path E-0 to E-3 (open-register-3/REVISIT.md, The Board, 10 December 2026)
   Scenario: The team cannot reach consensus on the budget
     Given the Team finance steward has drafted the operating budget for the product
     And the members of the Product Team do not reach consensus on the draft
     Then the budget is not agreed
     And the budget is not settled by a majority vote or a tie-breaker
-    And the Product Team may ask the Business Support Team to coach and advise it
-    And an issue that stays unresolved goes to the Management Team
+    And the Product Team may ask the Business Support Team to facilitate
+    And an issue that stays unresolved is sent by the Consensus facilitator to the Management Team for a decision
+    And the Management Team's decision binds the team

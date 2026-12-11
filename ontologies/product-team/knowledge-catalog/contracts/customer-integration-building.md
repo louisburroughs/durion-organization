@@ -61,8 +61,9 @@ Promises Customer onboarding & education that, once it has stated which integrat
 5. It grants no access to the customer's environment ("Access to a customer's environment is not granted here"; `bss:catalog/policy/access-follows-access-policy`).
 6. An integration is handed back only once approved and deployed through Release deployment; afterwards DevOps runs it and SRE supports it like the rest of the product (scenarios "The integrations a new customer's setup needs are built and handed back for acceptance" and "An approved integration not yet deployed is not handed back"; Product Development 9).
 7. Contact with the customer's technical people is led and arranged by Customer onboarding & education; the customer's systems are reached only through an anti-corruption layer (scenario "The customer's people are reached through Customer onboarding & education and its systems through an anti-corruption layer"; Product Development 10; context-map design rule on external parties).
+8. When an integration cannot be built, or the customer does not accept it, nothing is released or changed in production for it; that it could not be built, or was not accepted, is reported back to Customer onboarding & education, which decides with the customer what follows (third open register, pt3-047 `integration-unbuildable-or-unaccepted`, retired, 10 December 2026, with `pt-customer-experience`'s consent; *draft*, no scenario yet).
 
-It promises nothing about how long building takes, how customer data an integration carries is classified, or what happens to an integration that cannot be built or is not accepted (open questions 2 and 4).
+It promises nothing about how long building takes or how customer data an integration carries is classified (open question 2).
 
 ## Error behaviour
 
@@ -83,7 +84,6 @@ It promises nothing about how long building takes, how customer data an integrat
 | An integration is to be handed back and it has not been deployed through Release deployment (precondition 4) | `pt.not-ready.customer-integration-not-deployed` | Nothing is handed back (guarantee 6) | Passes the approved integration to DevOps as a release |
 | The customer's technical people are to be contacted directly from Product engineering | `pt.not-permitted.customer-contact-led-in-onboarding` | No contact is made here (guarantee 7) | Asks Customer onboarding & education to arrange it |
 | It must be said how customer data an integration carries is classified or what privacy requires of it | `pt.undecided.integration-customer-data-handling-rules` | Open: no rule is linked | Stops and raises the open question (open question 2) |
-| An integration cannot be built, or the customer does not accept it | `pt.undecided.integration-unbuildable-or-unaccepted` | Open: nothing is removed or changed on an assumed rule | Stops and raises the open question (open question 4) |
 | A choice in the integration must be checked against an approved standard and none is written | `pt.undecided.approved-standards-not-written` | Nothing is recorded as meeting a standard | Stops and raises the open question with Standards (Management Team) (open question 6) |
 
 ## Rules enforced
@@ -119,7 +119,7 @@ Question 1 was for the steward; the rest are parked.
 1. **How the customer's technical people and systems are reached.** Settled on 7 December 2026 (Product Development 10): Customer onboarding & education leads and arranges contact with people; Product engineering connects to the customer's systems on its own external-party row through an anti-corruption layer. The row is not yet in the context map. Needs agreement from `pt-customer-experience`.
 2. **Data handling rules for customer data an integration carries** (classification, privacy): not linked. No law is stated.
 3. **What the integration request must hold**, and the cross-domain contract for the context-map row.
-4. **An integration that cannot be built, or that the customer does not accept.**
+4. **An integration that cannot be built, or that the customer does not accept.** Settled (third open register, pt3-047, 10 December 2026): nothing is released or changed in production; Customer onboarding & education decides with the customer what follows (guarantee 8). `pt.undecided.integration-unbuildable-or-unaccepted` is retired, and the gap on stage 6 of `pt:journey/customer-onboarding` it names can be cleared by the steward.
 5. **Release and running.** Settled on 7 December 2026 (Product Development 9): it is deployed through Release deployment before the hand-back; DevOps runs it and SRE supports it. Needs agreement from `pt-customer-experience`.
 6. **Which approved standards bind an integration**; none is written.
 7. **What the Product engineer approves**, and whether another role's view is a condition.

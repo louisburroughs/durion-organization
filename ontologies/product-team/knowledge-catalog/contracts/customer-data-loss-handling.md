@@ -61,8 +61,9 @@ Promises the Product Team's customers and the Management Team that customer data
 4. The report of the actions taken goes to Enterprise risk in the team's own terms, and recording it there decides nothing about what the team did (scenario "The actions taken are reported to Enterprise risk in the team's own terms"; policy, point 3; `mgmt:catalog/contract/enterprise-risk-register`, guarantees 2, 6 and 7).
 5. No findings are recorded as established and no report is sent before the Site reliability engineer has accepted them (scenario "A report drafted by AI is not sent until a person has accepted it").
 6. It decides no notification duty and declares no emergency (policy, "What this entry does not say"; `pt:catalog/contract/incident-response`, guarantee 6; no scenario).
+7. Once a security cause is found during handling, the case moves to Incident response, handled with Security operations, and this capability takes no further step on it; a first report already sent to Enterprise risk stands (third open register, pt3-047 `data-loss-security-cause-handling`, retired, 10 December 2026, with `mgmt-risk-compliance`'s and, in round 3, `bss-data-management-security`'s consent; *draft*, no scenario yet).
 
-It promises nothing about how fast the data is recovered, what the report contains or when it is sent, whether affected customers must be told, or what happens when a security cause is found during handling.
+It promises nothing about how fast the data is recovered, what the report contains or when it is sent, or whether affected customers must be told.
 
 ## Error behaviour
 
@@ -75,7 +76,6 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | The Site reliability engineer declines drafted findings or a drafted report | `pt.declined.data-loss-draft-not-accepted` | The draft does not stand; nothing is sent | Change the draft and propose it again |
 | A report would hold a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (existing) | Nothing about the person is sent | Report the event and actions without it |
 | It must be said what the report contains, when it is sent, or whether it may identify a customer | `pt.undecided.data-loss-report-content` | The report is kept as drafted; nothing is added or sent on an assumption | Stop and raise the open question (open question 1) |
-| A security cause is found during handling | `pt.undecided.data-loss-security-cause-handling` | The case is handled as a suspected security incident in Incident response with Security operations; nothing more is done here on an assumption | Stop and raise the open question (open question 2) |
 | Affected customers are to be passed from SRE to Customer support and no context-map row carries them | `pt.undecided.incident-status-handover-not-agreed` (new, from Incident response, run `pt-product-development-1` for `mgmt:journey/cross-team-emergency`) | Nothing passes on an unrecorded link | Stop and raise the open question (open question 4) |
 | It must be known whether affected customers must be told, and on what terms | `pt.undecided.customer-notice-of-data-loss` | No notice is given or withheld on an assumed rule | Stop and raise the open question (open question 5) |
 | It must be said who approves a restore when SRE leads recovery | `pt.undecided.restore-approver-in-incident` (existing) | No restore takes effect without an approval | Stop and raise the open question |
@@ -110,7 +110,7 @@ Edges within `mgmt:journey/customer-data-loss-risk-report` only.
 Question 1 is for the steward; the rest are parked.
 
 1. **What the report contains and when it is sent** (once after recovery, or as soon as the loss is known), and whether it may identify a customer. Would change the order of stages 1 and 2 of `mgmt:journey/customer-data-loss-risk-report`. Needs agreement from `mgmt-risk-compliance`.
-2. **A security cause found during handling:** whether this capability stops and the case becomes a security incident, and whether a report still goes to Enterprise risk. Needs agreement from `bss-data-management-security`.
+2. **A security cause found during handling.** Settled (third open register, pt3-047, 10 December 2026): the case moves to Incident response with Security operations; a first report already sent stands (guarantee 7). `pt.undecided.data-loss-security-cause-handling` is retired.
 3. **What the record of what was affected may hold about customers and people.**
 4. **No context-map row** carries affected customers or updates from SRE to Customer support.
 5. **Notice to affected customers:** whether it is owed depends on the customer contracts and on the US states (and, if relevant, Canadian provinces) involved; no source is in the RAG.

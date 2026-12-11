@@ -62,3 +62,12 @@ Feature: Agent action observability
     When a Product Team chooses not to use it
     Then the team is not required to use it
     And only AI agent requirements approved in the Management Team's Standards subdomain would bind the team
+
+  # Third open register, tech3-035 (shape of tech3-039); what counts as security-relevant is P-14 (bss3-061), draft.
+  Scenario: A security-relevant finding about offered agent observability tooling goes once to Security operations
+    Given agent observability tooling is offered
+    And a fault is found in it that exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability, or it is not clear whether it does
+    When the finding is recorded
+    Then it is sent once, from Reliability & observability practices, to Security operations & incident response for vulnerability tracking
+    And it is not also sent on the Automation & agent tooling row
+    And it carries no personal data and no run-time agent activity

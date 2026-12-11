@@ -18,6 +18,7 @@ sources:
   - pt:catalog/contract/payment-terms-and-service-suspension
   - pt:catalog/contract/account-health-monitoring
   - pt:catalog/contract/customer-off-boarding
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
@@ -52,7 +53,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: s
 - Service is stopped, the customer has been told, and the status is there for the Product Team to see; or
 - service is resumed on payment, the customer has been told, and the status is there for the team to see.
 
-The journey's outcome also allows that service "stays stopped and passes to customer off-boarding": a subscription stopped past a set period ends, and Customer success & accounts in the Product Team carries out off-boarding (Finance & Investor Relations 6). The period is not set.
+The journey's outcome also allows that service "stays stopped and passes to customer off-boarding": a subscription stopped past a set period ends, and Customer success & accounts in the Product Team carries out off-boarding (Finance & Investor Relations 6). The period is 90 days after the stop, with reminders in-app and by email at 30 and 60 days (The Board, P-34, third open register, draft, "needs evidence").
 
 ## Exceptions
 
@@ -65,7 +66,6 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- The set period after which a stopped subscription ends, and the set time after which a pending resumption becomes an incident (policy content, parked; Open questions 2).
 - What a stop withholds from the customer (Open questions 3).
 - What the notice says and how a customer who cannot be reached in-app is told (Open questions 4).
 
@@ -102,7 +102,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Division with the Product Team: settled.** Revenue collection & billing operations sets the stop or resumption in the billing service; the product's billing integration applies it automatically and reports back; `pt:capability/payment-terms-and-service-suspension` drops "service suspension" (Finance & Investor Relations 5, 7 December 2026). The Product Team's files still raise `pt.undecided.payment-terms-split-with-central-billing`.
-2. **Long-stopped subscription: settled except the period.** A subscription stopped past a set period ends, and Customer success & accounts carries out off-boarding (Finance & Investor Relations 6). The period is policy content and parked. Also settled: a paid-but-not-resumed customer sees "paid, resumption pending", answered by AI from the status, and past a set time it becomes an incident here; disputes of a stop return here.
+2. **Long-stopped subscription: settled.** A subscription stopped for 90 days ends, after in-app and email reminders at 30 and 60 days, and Customer success & accounts carries out off-boarding (Finance & Investor Relations 6; The Board, P-34, third open register, draft, "needs evidence"). Also settled: a paid-but-not-resumed customer sees "paid, resumption pending", answered by AI from the status, and 4 hours after the payment is confirmed it becomes an incident here (P-33, draft); disputes of a stop return here. Still open: no operation sends the reminders.
 3. What a stop withholds: all use of the product, or less; whether the customer can still reach its own data while stopped. No source says.
 4. What the notice of a stop or a resumption says, and what "mostly in-app" leaves to other channels.
 5. Where in the Product Team the status lands: the context-map row says Customer support; the graph also relates this capability to Customer success & accounts, and the Product Team's account health contract reads it there.

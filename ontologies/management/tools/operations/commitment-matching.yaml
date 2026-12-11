@@ -43,11 +43,11 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "What each member has committed to"
-        from: "open"
+      - fact: "Each member's capacity and availability, never TMLU content"
+        from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "Management Team members have TMLUs (Q-001); whether the commitment facts are read from member-tmlu-record-keeping is not yet recorded (contract open question 1)."
+        required: always
+        note: "Read from mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record (third open register mgmt3-061, option B; contract open question 1, settled)."
       - fact: "That a member has left, is absent or is on leave, and when; never the reason"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true

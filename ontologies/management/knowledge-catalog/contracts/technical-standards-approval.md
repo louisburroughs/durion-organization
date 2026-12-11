@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046; R-22)
 ---
 
 # Technical standards approval: capability contract
@@ -67,6 +68,8 @@ Promises the Technical Team that every proposal it submits to Standards gets a d
 6. This capability publishes nothing and decides no exception (entry, Where it sits; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 6).
 7. Each decision is recorded in Standards with the proposal it decides and its reasons (entry, Ends when; Shared Operations 1). *Proposed* shape.
 8. Product Teams' comments reach the decision only through the Technical Team's proposal; Standards runs no consultation of its own (scenario "Product Teams are heard through the Technical Team's proposal"; Shared Operations 2).
+9. A returned proposal may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on how often; a new version that does not answer each recorded reason is declined and the standards in force are unchanged (scenarios "A returned proposal may be put forward again, answering each recorded reason" and "A resubmission that does not answer each recorded reason is declined"; third open register, tech3-046, 10 December 2026).
+10. The Standards steward records each consensus decision, with the CTO's agreement; the Management consensus facilitator contributes the team's record of the consensus (scenario "The Standards steward records the consensus decision"; The Board, R-22, 10 December 2026).
 
 Not promised, because nothing recorded supports it: a time by which Standards decides (open question 10); that an approved standard binds before it is published (open question 9).
 
@@ -81,14 +84,14 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 | A revision or retirement names a standard that is not approved and published | `mgmt.not-found.standard-not-published` (existing) | Nothing is decided | Checks which standard is meant |
 | A review prepared with AI help is to be acted on, or a proposal passed to publication, before the Standards steward decides | `mgmt.not-ready.standard-decision-not-made` (new) | Nothing is approved, returned or published (guarantee 3) | Puts the review to the Standards steward |
 | A proposal is relied on as binding before it is approved | `mgmt.not-ready.standard-not-approved` (existing) | It binds no team (guarantee 2) | Waits for the decision in Standards |
-| The Management Team does not approve a proposed standard or revision | `mgmt.declined.standard-proposal-returned` (new) | Returned with reasons; the standards in force are unchanged (guarantee 2) | The Technical Team considers the reasons; whether it may send it again is open |
+| The Management Team does not approve a proposed standard or revision | `mgmt.declined.standard-proposal-returned` (new) | Returned with reasons; the standards in force are unchanged (guarantee 2) | The Technical Team considers the reasons; it may redraft and put the proposal forward again as a new version, answering each reason (guarantee 9) |
 | The Management Team does not approve a proposed retirement | `mgmt.declined.standard-retirement-not-approved` (new) | The standard still applies (guarantee 4) | Meets the standard; how the refusal reaches the Technical Team is open |
 | Approval is asked to change, restate or keep a version of a published security policy | `mgmt.not-permitted.security-policy-changed-only-in-security-policy-risk` (new) | The security policy is unchanged (guarantee 5) | Takes the change to Security policy & risk |
 | A published security policy is needed in the review and no context-map row carries it to Standards | `bss.undecided.security-policy-handover-message` (existing, Business Support) | Nothing is decided on an assumed link | Stops and raises the open question (open question 3) |
 | A decision is asked for before the proposal has been checked against Business Support's security policies and Compliance's obligations | `mgmt.not-ready.standard-check-not-made` | Nothing is approved or returned (guarantee 3) | Has the check made, then asks again |
 | An approval is asked for without the Management Team's consensus or without the CTO's agreement `mgmt.not-ready.standard-decision-not-made` (existing) for no consensus; for the CTO, `mgmt.not-ready.cto-agreement-not-given` | Nothing is approved (guarantee 3) | Takes the proposal to the Management Team's consensus, or to the CTO |
 | A proposal carries a security standard and it must be known whether it binds as Business Support's policy or only once approved here | `mgmt.undecided.security-standard-binding-route` (new) | The security policy stands as published; nothing is decided on an assumed rule | Stops and raises the open question (open question 4) |
-| A returned proposal is sent again | `tech.undecided.standard-proposal-resubmission-after-decline` (existing, Technical) | The returned proposal stays as returned | Stops and raises the open question (open question 5) |
+| A returned proposal is put forward again as a new version that does not answer each of Standards' recorded reasons | `tech.declined.resubmission-without-response-to-reasons` (Technical; added by the third open register, tech3-046) | Nothing is decided on it; the returned proposal stays as returned and the standards in force are unchanged (guarantee 9) | Redrafts the proposal to answer each recorded reason and puts it forward again through the same route |
 | What a proposal must hold, including a successor, is needed to decide it | `tech.undecided.standard-proposal-content-not-defined` (existing, Technical) | Nothing is decided on an assumed content | Stops and raises the open question (open question 6) |
 | A refused retirement is to reach the Technical Team or the team that asked for it and no row carries it back | `mgmt.undecided.retirement-decision-link-not-agreed` (new) | The refusal is recorded; nothing is sent on an assumed link | Stops and raises the open question (open question 7) |
 | A working standard drawn from a regulatory requirement is proposed and it is not decided whether its approval sits here or in Regulatory requirements translation | `mgmt.undecided.working-standard-drafting-route` (existing) | Nothing is approved on an assumed route | Stops and raises the open question (open question 8) |
@@ -123,11 +126,11 @@ Not reported: an edge with Security risk assessment, Post-incident review, Legal
 
 ## Open questions
 
-1. Decided: Management Team consensus with the CTO's agreement (Shared Operations 1). Still open: which role holds the decision record for a consensus decision (entry, open question 1).
+1. Decided: Management Team consensus with the CTO's agreement (Shared Operations 1). Decided (The Board, R-22, 10 December 2026): the Standards steward records the decision, with the CTO's agreement; the consensus facilitator contributes the team record (guarantee 10).
 2. Decided: no consultation of Standards' own (Shared Operations 2).
 3. The check is required (Shared Operations 2); no row yet carries Business Support's security policies to Standards (entry, open question 3).
 4. Whether a security standard binds only once approved here (entry, open question 4).
-5. Resubmission after a return (entry, open question 5).
+5. Decided (third open register, tech3-046, 10 December 2026): a returned proposal may be redrafted and put forward again as a new version through the same route, answering each recorded reason, with no limit (guarantee 9).
 6. What a proposal holds (entry, open question 6).
 7. How a refused retirement goes back (entry, open question 7).
 8. Approval of working standards proposed by the Technical Team (entry, open question 8).

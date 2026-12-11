@@ -60,7 +60,7 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: always
-        note: "Which elements is not yet listed (contract open question 1)."
+        note: "Eight elements: total cost over the term; pricing basis and currency; fit to each requirement; term and notice; start date; service level; payment terms; quote validity. A missing element is flagged as a gap, never assumed (contract guarantee 6; The Board, third open register P-08, bss3-055, 10 December 2026)."
       - fact: "The quote-comparison template"
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
@@ -98,7 +98,7 @@ operations:
       moment: after_effect
       what_is_approved: "That a sampled comparison handed to a team was sound; never the team's choice of vendor."
     open: true
-    open_note: "Contract open questions 1 and 6: which elements make up the fixed set is not listed, and what a quote may hold and who may see it. The basis, a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3)."
+    open_note: "Contract open question 6: what a quote may hold and who may see it. The basis, the eight elements of the fixed set (P-08), a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3; third open register P-08)."
 
   - id: "bss:operation/quote-comparison/issue-corrected-quote-comparison"
     purpose: "Give a team a corrected comparison, with a notice, when a comparison already handed over was found wrong."

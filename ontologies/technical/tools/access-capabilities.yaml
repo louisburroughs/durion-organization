@@ -204,6 +204,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/agent-action-observability
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-action-observability/hand-over-security-relevant-finding
+  basis: owned_by
+  roles:
+  - tech:role/observability-tooling-engineer
 - id: tech:access/agent-action-trail-tooling
   label: Hand over and withdraw agent action trail tooling
   description: Offer released trail tooling and its reader to Reliability & observability practices to fit into monitoring, and withdraw the approval of trail tooling whose later validation or packaging failed.
@@ -361,7 +370,7 @@ access_capabilities:
   - pt:role/site-reliability-engineer
 - id: tech:access/agent-observability-tooling-stewardship
   label: Steward agent observability tooling
-  description: Build, approve or decline agent observability tooling and see what is offered to Product Teams.
+  description: Build, approve or decline agent observability tooling, see what is offered to Product Teams, and send a security-relevant finding about it once to Security operations.
   described: true
   permissions:
   - tech:permission/agent-action-observability/propose-agent-observability-tooling
@@ -1496,16 +1505,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
-- id: tech:access/escalation-to-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/escalation-to-management/record-board-referral
-  - tech:permission/escalation-to-management/record-board-answer
-  basis: owned_by
-  roles:
-  - tech:role/consensus-facilitator
 - id: tech:access/existing-product-artifact-supply
   label: Run drafting on the team's own artifacts
   description: Run the reverse engineering tooling on the team's own product artifacts for the Domain modeler to review.
@@ -1899,20 +1898,12 @@ access_capabilities:
   - pt:role/product-engineer
   - pt:role/delivery-engineer
 - id: tech:access/mandatory-change-tooling
-  label: Handle late tooling and read the tooling check
-  description: Tell Shared services management that tooling for a declared mandatory change cannot be ready by the fixed date, and read the result of the tooling's check on a team's own product.
+  label: Handle late or faulty tooling and read the tooling check
+  description: Tell Shared services management that tooling for a declared mandatory change cannot be ready by the fixed date, warn adopters when released tooling is faulty, and read the result of the tooling's check on a team's own product.
   described: true
   permissions:
   - tech:permission/mandatory-change-tooling/issue-late-tooling-notice
   - tech:permission/mandatory-change-tooling/read-tooling-check-result
-  basis: owned_by
-  roles:
-  - tech:role/pipeline-tooling-engineer
-- id: tech:access/mandatory-change-tooling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
   - tech:permission/mandatory-change-tooling/issue-fault-warning
   basis: owned_by
   roles:
@@ -2193,9 +2184,9 @@ access_capabilities:
   roles:
   - tech:role/portability-method-steward
 - id: tech:access/model-adoption-record
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording a team's shared decision not to adopt a model
+  description: Record, by rule, a decision not to adopt a registered model that a Product Team chose to share, with its reason; it is never counted as an adoption.
+  described: true
   permissions:
   - tech:permission/model-adoption-record/record-shared-non-adoption
   basis: owned_by
@@ -2485,9 +2476,9 @@ access_capabilities:
   - pt:role/delivery-engineer
   - pt:role/site-reliability-engineer
 - id: tech:access/ontology-check-integration
-  label: TODO
-  description: TODO
-  described: false
+  label: Warning adopters of faulty ontology pipeline steps
+  description: Warn the teams that adopted released ontology pipeline steps that the steps are faulty, through the one register; nothing in a team's pipeline is run or changed.
+  described: true
   permissions:
   - tech:permission/ontology-check-integration/issue-fault-warning
   basis: owned_by

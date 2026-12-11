@@ -58,7 +58,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- What a risk appetite states and in what form (policy content, not set here).
+- What a risk appetite states: its form is set in draft (third open register, P-22, mgmt3-066): for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; which six categories is not recorded.
 - Who accepts a residual risk above the appetite for the corporation (gap, `mgmt:journey/risk-treatment`, stage 3).
 
 ## Rules it depends on
@@ -81,6 +81,6 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What the risk appetite states, in what form and how often it is reviewed (policy content).
+1. *In part set (P-22):* the form of the appetite: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances; which six categories is not recorded. Still open: the six categories and how often the appetite is reviewed (policy content).
 2. *Settled* (10 December 2026, open register 2, mgmt2-038): stage 2 of `mgmt:journey/delegated-limit-setting` uses this capability; `mgmt:journey/enterprise-risk-reporting-cycle` does not (its stage 4 reads the approved appetite).
 3. Who accepts a residual risk above the appetite.

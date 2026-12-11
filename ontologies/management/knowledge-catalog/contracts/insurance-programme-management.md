@@ -100,6 +100,7 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 | Insurance programme management | parallel_with | Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | Both are used at stage 4; no source orders them |
 | Insurance programme management | parallel_with | Defence direction (`mgmt:capability/defence-direction`) | The insurance claim runs alongside the defence (graph edges; guarantee 3) |
 | Insurance programme management | precedes | Outside counsel instruction (`mgmt:capability/outside-counsel-instruction`) | Order only: stage 4 before stage 5. Whether the insurer has a say in counsel is open |
+| Insurance programme management | precedes | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | Condition: only where an insurer or the risk position requires a condition of employment. An insurer's condition is published before a hire is approved (third open register, mgmt3-027 and mgmt3-064 A). The `relates_to` edge stays. Edge for the steward |
 
 ## Links
 

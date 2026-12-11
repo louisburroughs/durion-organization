@@ -16,7 +16,8 @@
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: which role buys (role question bss-014); a fee above the outside-buying limit; a firm that cannot deliver outside a capacity shortfall;
+# Which role buys is answered (The Board, R-02, bss3-070: the Regulatory advisor); a fee above the outside-buying
+# limit takes the above-limit route (P-05). Not covered, because undecided: a firm that cannot deliver outside a capacity shortfall;
 # a brief that identifies a person. See Open questions in
 # capabilities/outside-counsel-engagement.md.
 Feature: Outside counsel engagement

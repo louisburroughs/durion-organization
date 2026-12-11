@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-49)
 ---
 
 # Business decision traceability: capability contract
@@ -37,6 +38,7 @@ Promises that a recorded architecture decision held in Architecture decision pra
 | A recorded architecture decision | An architecture decision in an architecture decision record, naming the business decision it implements where it implements one, or the reason it implements none | Architecture decision practice (ADRs), the Technical Team's own records only (steward survey, Architecture & Standards 2) | no (the record may name who decided; the link does not need it) | always |
 | The recorded business decision | The business decision the architecture decision carries out, in any record with a stable id: a domain map's Decisions from review row, a team decision record or a DDR (steward survey, Architecture & Standards 1) | Where it is recorded (a domain map, a team's decision records, a product's `decisions/`) | no | where the architecture decision implements one |
 | The Reference architect's review | That a sample of the links made since the last review has been looked at | Reference architect (`tech:role/reference-architect`) | no | afterwards, never before a link is made |
+| The reason for a "no business decision" mark | Why the architecture decision implements no recorded business decision | Reference architect (`tech:role/reference-architect`), who always writes it from what the recording team tells it (The Board, R-49, third open register) | no | when the decision implements no business decision |
 
 ## Outputs
 
@@ -51,7 +53,7 @@ Promises that a recorded architecture decision held in Architecture decision pra
 1. For a link to be made: the architecture decision is in an architecture decision record of the Technical Team held in Architecture decision practice (ADRs) (scenario "A recorded architecture decision is linked to the business decision it implements"; graph description "each recorded architecture decision").
 2. For a link to be kept: the business decision it points to is recorded with a stable id, in a domain map's Decisions from review row, a team decision record or a DDR, and can be found (scenarios "A link may point to any recorded decision with a stable id", "A link to a business decision that cannot be found is not kept"; steward survey, Architecture & Standards 1).
 3. A Product Team's architecture decision is not linked here; the Product Team links its own (scenario "A Product Team's architecture decision is not linked here"; steward survey, Architecture & Standards 2).
-4. For an architecture decision to be marked "no business decision": it implements no recorded business decision, and a reason is given (scenario "An architecture decision that implements no business decision is marked, not returned"; steward survey, Architecture & Standards 3).
+4. For an architecture decision to be marked "no business decision": it implements no recorded business decision, and a reason is given, written by the Reference architect from what the team tells it (R-49) (scenario "An architecture decision that implements no business decision is marked, not returned"; steward survey, Architecture & Standards 3).
 5. For a link to be read or reviewed: it has been made (guarantee 1).
 
 ## Guarantees
@@ -107,6 +109,6 @@ No edge to *ADR method and templates* (stage 1) or *ADR and DDR practice* (stage
 
 ## Open questions
 
-1. Decided: whose architecture decisions are linked (Architecture & Standards 2), what counts as the record of a business decision (Architecture & Standards 1), and an architecture decision with no business decision (Architecture & Standards 3). Who writes the "no business decision" reason is not recorded (entry, open question 3).
+1. Decided: whose architecture decisions are linked (Architecture & Standards 2), what counts as the record of a business decision (Architecture & Standards 1), and an architecture decision with no business decision (Architecture & Standards 3). Who writes the "no business decision" reason: decided, the Reference architect always writes it from what the team tells it (The Board, R-49, third open register, 10 December 2026; entry, open question 3).
 2. How large the sampled review is, and what follows a review that finds a link wrong (entry, open questions 5 and 6).
 3. Guarantees 1 to 5 rest on the graph's candidate description and mode, draft domain and context maps, guidelines not shown to be approved and a draft policy applied by analogy; none is ratified. Guarantee 6 and preconditions 2 to 4 rest on Board decisions of 7 December 2026.

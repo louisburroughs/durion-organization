@@ -75,7 +75,9 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- What standing aside covers (the discussion, the consensus or both), as the rule's content is not available (common consensus contract, error row `mgmt.undecided.personal-stake-in-decision`).
+- What counts as a personal stake, as the rule's content is not available (common consensus contract, error row `mgmt.undecided.personal-stake-in-decision`). What standing aside covers is now set (below).
+
+- **Standing aside** (The Board, third open register P-40, mgmt3-080, 10 December 2026; draft, an input to Governance's rule): the member may give facts when asked, then leaves the discussion and takes no part in the consensus; the record notes, in one line, that and why the member stood aside. On a member's own TMLU the member gives facts and views, does not count in the team's consent on its side, and still agrees or declines as a party (P-27, mgmt3-071; [Member TMLU agreement](member-tmlu-agreement.md)).
 - A stake comes to light after the team has decided, or after the selected person has been handed over for employment.
 - Every member has a stake in the matter (for example the team's own profit-share allocation; gap in `mgmt:journey/mgmt-profit-share-allocation`, stage 2).
 - A candidate for membership, not a member, has the stake.
@@ -112,7 +114,7 @@ That a named member has a personal stake in a matter, what the stake is, and how
 
 ## Open questions
 
-1. **What the rule says.** Governance's conflict-of-interest rule is not in a catalog or in the RAG: what counts as a personal stake, and whether standing aside means leaving the discussion, the consensus or both. The shape is decided (Team Management 10); its content is Governance's (common consensus entry, open question 5; common member selection entry, open question 4).
+1. **What the rule says.** Governance's conflict-of-interest rule is not in a catalog or in the RAG: what counts as a personal stake. What standing aside covers is set (P-40, 10 December 2026; Exceptions). The shape is decided (Team Management 10); its content is Governance's (common consensus entry, open question 5; common member selection entry, open question 4).
 2. *Settled (steward survey decision, Team Management 10):* anyone may raise a stake and the member declares it. Whether members declare interests ahead of every decision is not recorded.
 3. *Settled (Team Management 9):* another member holds the facilitator role for the case.
 4. *Settled (Team Management 9, as amended in review):* a disputed stake goes to Governance's intake, under Governance's conflict-of-interest rule, or for someone working in Governance to complaint intake in Employment & separation; a C-level subject goes to the board. It is not a deadlock of the team. No context-map row carries the referral from Consensus decisions & escalation yet.

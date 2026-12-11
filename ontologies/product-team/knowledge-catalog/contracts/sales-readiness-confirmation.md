@@ -50,6 +50,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 1. Sales readiness is confirmed explicitly by the Account executive, and by nobody else; no AI agent and no other area confirms it ("Nobody else confirms sales readiness"; Go-to-Market 10).
 2. For a launch that sells, sales readiness is not confirmed until the billing hand-over is accepted ("Sales readiness is not confirmed before the billing hand-over is accepted"; open register pt-109). The acceptance is read from Agreed price and plan handover (`pt:capability/billing-service-configuration`), which receives it from Revenue collection & billing operations; a hand-over returned with reasons is not an acceptance (open register 2 pt2-030).
 3. A sales readiness that is not confirmed leaves the launch readiness unconfirmed and puts the choice to wait or go without sales to the team's consensus ("Sales is not ready and the team decides"; Go-to-Market 10).
+4. Sales readiness is confirmed only when the minimum list is met: the billing hand-over is accepted (for a launch that sells, guarantee 2); standard terms are available; the sales roles are briefed; and, for new markets abroad, the trade-screening route is in place. The team may add items to the list for a launch; nothing on the list makes another area a gate (third open register P-51, pt3-056; policy content set by The Board, 10 December 2026, draft). No scenario yet.
 
 ## Error behaviour
 
@@ -83,7 +84,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 
 ## Open questions
 
-1. What else makes sales ready beyond the accepted billing hand-over: the readiness criteria, policy content parked as pt2-021 (P) (open register 2 pt2-030, part 2).
+1. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): the minimum list for sales readiness (guarantee 4). Not yet a catalog rule; where the list is written as a policy is for the steward.
 2. Which role confirms sales readiness (candidate: Account executive; a role question, parked).
 3. Settled (open register 2 pt2-030, part 1): the row Pricing & subscriptions to Revenue collection & billing operations is widened to two-way, carrying the acceptance of the hand-over (configured, or returned with reasons) back to `pt:capability/billing-service-configuration`, from which this capability reads it. No event is defined yet.
 4. How a launch that does not sell is recognised: **Proposal** (open register 2 pt2-030, part 3), not a decision: a launch sells when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in; any other launch has no billing condition.

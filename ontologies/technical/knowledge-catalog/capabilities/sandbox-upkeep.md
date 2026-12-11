@@ -16,6 +16,7 @@ sources:
   - bss:catalog/contract/retention-schedule-management
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-71, P-76, P-78)
 ---
 
 # Sandbox upkeep
@@ -36,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. Where the limits come from is decided: the Technical Team agrees them by consensus, on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite, and a person reviews the unattended work afterwards (steward survey decision, Experimentation & Innovation 1). The limits themselves have not yet been agreed (Open questions, 2).
+Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. Where the limits come from is decided: the Technical Team agrees them by consensus, on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite, and a person reviews the unattended work afterwards (steward survey decision, Experimentation & Innovation 1). The Board set the limits on 10 December 2026 (P-76, tech3-059): with no person present, AI may apply security patches and minor updates, rebuild a sandbox from its recorded definition and retire a sandbox idle for 30 days with nothing linked, all within a monthly spending cap, and a person reviews afterwards. No figure for the cap is decided (Open questions, 2).
 
 ## Starts when
 
@@ -56,15 +57,15 @@ Settled by recorded decisions:
 
 - Nothing in production and nothing in a Product Team's product-development sandbox is changed or retired here (scope decision "Production operations"; Decisions from review, "Lab environments"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`). Retiring the Technical Team's sandbox for agent tooling changes no adopting team's product.
 - Records held in a sandbox are within the reach of the retention schedule and legal holds, and the holder carries the rule out (Business Support and Technical domain maps, Decisions from review, "How far do legal holds and the retention schedule reach?"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). So a record under a legal hold is not disposed of while the hold applies, and a record is not disposed of before the published period for its kind has passed.
-- **Records still to be kept leave a retiring sandbox.** When a sandbox is retired, records still to be kept (under a hold, or within their period) move to a Technical Team record store under Records management & retention's rules, so the sandbox can be retired (steward survey decision, Experimentation & Innovation 1). The record store sits in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention and, where personal data is in it, as a restricted store (open register, tech-047).
-- **Unattended upkeep stays inside agreed limits.** The limits are agreed by the Technical Team's consensus on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite; a person reviews afterwards (same decision). Until the team has agreed them, nothing is updated or retired with no person present.
+- **Records still to be kept leave a retiring sandbox.** When a sandbox is retired, records still to be kept (under a hold, or within their period) move to a Technical Team record store under Records management & retention's rules, so the sandbox can be retired (steward survey decision, Experimentation & Innovation 1). The record store sits in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention (open register, tech-047). It is read-only, readable only by the Sandbox steward and the role that made the record, and every read is logged; write-ups are kept while their item is in the register plus one year, agent logs for 90 days, and a legal hold overrides both (The Board, P-71, tech3-054, 10 December 2026; needs evidence).
+- **Unattended upkeep stays inside the limits The Board set** (P-76, tech3-059, 10 December 2026): patches and minor updates, rebuilds from the recorded definition, and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap; anything else is done by a person; a person reviews afterwards. Until the cap's figure is set, nothing is updated or retired with no person present.
+- **Only allowed data (synthetic data, the team's own test accounts, public data, Durion's non-personal artifacts) are in a sandbox.** No customer or personal data (The Board, P-78, tech3-061; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4).
 
 Not settled by any recorded decision; each is an open question:
 
-- No period is published for the kinds of record a sandbox holds (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1). Nothing is disposed of on an assumed period.
-- What the limits within which upkeep may update or retire a sandbox with no person present are: who sets them is decided, the limits are not yet agreed (Open questions, 2).
+- No period is set for kinds of record a sandbox holds other than write-ups and agent logs (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1). Nothing is disposed of on an assumed period.
+- The figure of the monthly spending cap (Open questions, 2).
 - A sandbox is used for more than one piece of tooling or experiment, and only one of them is retired.
-- Which data may be in a sandbox at all: Business Support's security and privacy policies are not stated (`tech:journey/sandbox-lifecycle`, stage 4, gap).
 
 ## Rules it depends on
 
@@ -89,10 +90,10 @@ Not settled by any recorded decision; each is an open question:
 ## Open questions
 
 1. **Settled** (steward survey decision, Experimentation & Innovation 1; open register, tech-047): records still to be kept move to a record store in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention and, where personal data is in it, as a restricted store; the withdraw operation of this capability outputs the records to that subdomain, and the sandbox is retired. How the move is recorded is the record of upkeep.
-2. **Settled in part** (same decision): the Technical Team agrees the limits by consensus on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite, and a person reviews afterwards. Open: the limits themselves, which are not yet agreed. The deterministic secondary mode is not tied to any part of the work.
+2. **Settled in part** (same decision; The Board, P-76, tech3-059, 10 December 2026): the limits are patches and minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap, reviewed afterwards. Open: the cap's figure, and where it is set (the round-1 Proposal named the Technical Team's budget; not decided). The deterministic secondary mode is not tied to any part of the work.
 3. How the notice that a sandbox is no longer needed reaches this capability. In this journey the retirement of the tooling is agreed in Consensus decisions & escalation and withdrawn in Reusable frameworks & components (Architecture & Standards); the tooling is kept in Automation & agent tooling or MCP tool generation (AI & Agent Engineering). No context-map row carries any of these to Tools-development sandboxes.
 4. How the retention schedule and legal holds reach Tools-development sandboxes: no context-map row carries them from Records management & retention (Business Support) to the Technical Team (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). The journey map names the hand-over ("Leads to: bss Records management & retention: retention rules for sandbox records").
-5. Which contents of a sandbox count as records (for example logs an agent wrote while tooling was tried), and which may be discarded with the sandbox as working material. Not recorded.
+5. Which contents of a sandbox count as records, and which may be discarded with the sandbox as working material. *Settled in part* (The Board, P-71): write-ups and agent logs are records, with set periods. Other contents are not named in P-71's wording (the round-1 Proposal treated build files, caches and test data as working material; not decided).
 6. Whether a sandbox kept for agent tooling may be retired before migration help to adopters (stage 4) has ended, for example when an architecture demonstration still runs in it. The stages give an order; no source says retirement waits.
 7. What "current" means for a sandbox (updates to what, and how often). Not recorded; no time limit or frequency is stated.
-8. No outside evidence has been gathered on whether any US federal or state rule, or a Canadian federal or provincial one, bears on disposing of the contents of a non-production environment (see the run notes, `evidence_needed`).
+8. P-71 needs evidence. No outside evidence has been gathered on whether any US federal or state rule, or a Canadian federal or provincial one, bears on disposing of the contents of a non-production environment (see the run notes, `evidence_needed`).

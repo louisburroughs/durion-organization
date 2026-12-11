@@ -137,7 +137,7 @@ operations:
         to: "bss:role/security-risk-architect"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 4, 7]
+    guarantees: [2, 4, 7, 13]
     errors:
       - "bss.not-ready.vendor-evidence-not-provided"
       - "bss.not-found.no-vendor-security-requirement-published"
@@ -155,7 +155,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "Decided (The Board, 10 December 2026, C-27; Q-100 option (a)): this capability holds the vendor check; Vendor security requirements guidance only explains, helps gather evidence and reads the signed-off result (contract guarantee 11, open question 6). Which evidence is acceptable is open (open question 4); which role signs off is a role question."
+    open_note: "Decided (The Board, 10 December 2026, C-27; Q-100 option (a)): this capability holds the vendor check; Vendor security requirements guidance only explains, helps gather evidence and reads the signed-off result (contract guarantee 11, open question 6). Which evidence is acceptable is open (open question 4). The Security risk architect signs off (R-11). A vendor that receives no personal or restricted data needs only a self-declaration recorded with the purchase, and a renewal is re-checked only on a change, after 24 months or after an incident (P-13; contract guarantee 13)."
 
   - id: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
     purpose: "Approve a proposed assessment result so that it is passed to the team that asked."
@@ -179,7 +179,7 @@ operations:
       - fact: "The approved assessment result, for a Product Team"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-        note: "On the two-way row decided in the second confirmation cycle (Q-100; C-27): advice before the team's choice, not an approval of the purchase; a conditional input of pt:operation/outside-service-contracting/request-contract, never a precondition (contract guarantee 12). No cross-domain contract yet, so no event is defined."
+        note: "On the two-way row decided in the second confirmation cycle (Q-100; C-27): advice before the team's choice, not an approval of the purchase; a conditional input of pt:operation/outside-service-contracting/request-contract, never a precondition (contract guarantee 12). Sent by the event vendor-assessment-result-approved on the cross-domain contract security-policy-risk-to-purchasing-outside-services-vendor-check (third open register, bss3-024)."
       - fact: "Recommended contract terms"
         to: "bss:subdomain/contract-support"
         personal_data: false
@@ -187,7 +187,7 @@ operations:
         to: "bss:subdomain/security-policy-risk"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 3, 4, 8, 11, 12]
+    guarantees: [2, 3, 4, 8, 11, 12, 14]
     errors:
       - "bss.declined.vendor-assessment-result-not-accepted"
       - "bss.undecided.vendor-security-requirements-handover-message"
@@ -203,7 +203,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms. Decided (C-27; Q-100): the sign-off is held here, and a Product Team gets the result on its own two-way row; no row carries it to the Technical Team or to Contract support yet (contract open question 2). Decided (Legal 3): a result of not met is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the approval signs off the result, not the purchase."
+    open_note: "Decided (The Board, 10 December 2026, R-11): the Security risk architect signs off; the Privacy officer contributes where personal data is involved. Decided (bss3-024): one event, vendor-assessment-result-approved, for every reader. Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms. Decided (C-27; Q-100): the sign-off is held here, and a Product Team gets the result on its own two-way row; no row carries it to the Technical Team or to Contract support yet (contract open question 2). Decided (Legal 3): a result of not met is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the approval signs off the result, not the purchase."
 
   - id: "bss:operation/vendor-security-requirements/read-vendor-security-requirements"
     purpose: "Read the published vendor security requirements, the ones that bear on a vendor contract, or an approved assessment result."
@@ -262,9 +262,23 @@ events:
     cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
     counterpart: "bss:subdomain/vendor-management"
     operation: "bss:operation/vendor-security-requirements/approve-vendor-security-requirements"
+  - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    direction: emits
+    fact: "That a vendor security check result has been signed off: which published requirements the vendor's evidence meets and what is missing (passed, not passed or not yet done)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
+  - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    direction: emits
+    fact: "The same signed-off result, read-only, for Vendor management advice to explain (C-27; bss3-024: no second contract)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
 
 open_questions:
-  - "No cross-domain contract carries the requirements, a request for an assessment or a result to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (contract open question 2), so no event is defined for them and the asking team is 'open'. Rows are decided for Procurement (mgmt-073) and for a Product Team's Purchasing & outside services (Q-100; C-27, 10 December 2026). Once the Product Team row's cross-domain contract exists, an emitted event for the signed-off result, consumed by pt:operation/outside-service-contracting/request-contract, replaces the guidance's removed event bss:event/vendor-security-requirements-guidance/vendor-check-result; its id is not named by any source."
+  - "Decided (third open register, 10 December 2026, bss3-024): the signed-off result is the event vendor-assessment-result-approved, on the new cross-domain contract to a Product Team's Purchasing & outside services (consumed by pt:operation/outside-service-contracting/request-contract as a conditional input) and read-only on the existing contract to Vendor management advice (consumed by read-vendor-check-result). Recruiting partner sourcing reads the same event for the hand-back (bss3-025). Still no cross-domain contract carries the requirements, a request or a result to Contract support, the Management Team's Procurement or the Technical Team (contract open question 2), so the asking team stays 'open' on the inputs."
   - "Decided (The Board, 10 December 2026, C-27): the vendor check is held here; the guidance capability's check operations (propose-, approve-, decline-vendor-check-result) and its event are removed by its owner; its read-vendor-check-result reads the result signed off here."
   - "Decided (Legal 3): when a vendor does not meet a requirement, the owning team handles the risk by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the exception is recorded with policy-non-conformance-handling, so no exception operation is designed here."
   - "Decided (Data Management & Security 12): the check comes before the team's choice and the data classification sets which requirements apply; the contract journey's stages are still to be brought in line (contract open question 5)."

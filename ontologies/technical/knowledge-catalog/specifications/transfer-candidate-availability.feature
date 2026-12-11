@@ -9,11 +9,12 @@
 #          ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture, stage 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10),
-#          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126)
+#          open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29) and ROUND-3-OUTCOME.md (Q-126),
+#          open-register-3/FINAL-SET.md (R-54, P-80, tech3-038)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
-# Not covered, because undecided: which Product portfolio management role asks and reads; whether a member may decline to be put forward;
+# Not covered, because undecided: whether a member may decline to be put forward;
 # what a profile holds and who may see it; when a listing ends other than on a lapsed finding; the
-# Business Support side of the link; use for cover, redeployment or a retired product's team.
+# Business Support side of the link; a retired product's team. Cover and redeployment stop on an undecided code.
 # See Open questions in capabilities/transfer-candidate-availability.md.
 Feature: Transfer candidate availability
 
@@ -46,7 +47,7 @@ Feature: Transfer candidate availability
 
   Scenario: A listing ends when its readiness finding lapses
     Given a member is available for selection on a readiness finding
-    When the set period for the finding has passed
+    When 12 months have passed since the finding
     Then the member is no longer available for selection
     And the member is listed again only after a new readiness review finds the member ready
 
@@ -58,7 +59,7 @@ Feature: Transfer candidate availability
 
   Scenario: Product portfolio management is shown the members available when it forms a new team
     Given Product portfolio management is forming a new Product Team's first members or rebuilding a team that has lost most of its people
-    When it asks which Technical Team members are available
+    When the Chief technology officer asks which Technical Team members are available
     Then it is shown the same view a selecting team is given, only ready members whose profile the member confirmed
     And a member moves only if Product portfolio management selects the member and the member agrees
 
@@ -67,3 +68,9 @@ Feature: Transfer candidate availability
     When members available are shown to Product portfolio management
     Then the running Product Team's own selection of members from the Technical Team is not replaced
     And that selection stays in Membership & hiring
+
+  Scenario: The view is not given for cover or redeployment while that use is undecided
+    Given Product portfolio management asks for the members available to cover a product or to redeploy people in a collective separation
+    When the request is received
+    Then no member is shown for that purpose
+    And the open question is raised as tech.undecided.availability-for-cover-or-redeployment-not-defined

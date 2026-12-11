@@ -47,6 +47,7 @@ Settled by a recorded source:
 - **Third-party material is not recorded as Durion's.** Rights to third-party reference material are not assumed ([Product Team policy](../../../product-team/knowledge-catalog/policies/reference-material-rights-not-assumed.md); guidelines rule 15). Where an asset's origin includes such material, the record says so and does not show that material as Durion's intellectual property.
 - **Recording is not registration.** Preparing a registration is `bss:capability/ip-registration-preparation`; `bss:journey/ip-recording` leads to the IP registration journey "if the asset should be registered".
 - **A legal hold stops disposal** of a record ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
+- **Recording before outside sharing only** (The Board, third open register, P-65, pt3-069, 10 December 2026; draft, marked "needs evidence"). A new idea need not be recorded as Durion IP before it is shared inside Durion: recording runs alongside sharing. It must be recorded before any outside disclosure (open source, partner, customer, publication). The rule is the Management Team's (Product portfolio management owns Durion's IP); this capability records once the notice comes.
 
 Not settled; each is an open question:
 

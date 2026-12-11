@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-002)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-51, pt3-046 code 71)
 ---
 
 # Support launch readiness confirmation: capability contract
@@ -30,13 +31,14 @@ Promises Product launch coordination (Go-to-Market), through `pt:journey/release
 | --- | --- | --- | --- | --- |
 | The agreed support service design | Whether the team has agreed its support service design, and the AI answering limits it sets | Support service design (same subdomain; `pt:catalog/contract/support-service-design`) | no | always |
 | The state of the help content for the release | Whether the help content asked for has been approved and published | User guide and help content authoring, Customer onboarding & education (guarantee 6 of its contract) | no | always |
-| The request to prepare for the launch | That a launch or major release is to reach customers | Product launch coordination, through `pt:journey/release-education-readiness` | no | always |
+| The request to prepare for the launch | That a launch or major release is to reach customers | Product launch coordination, Marketing, on the context-map row "Marketing → Customer support: Launch readiness request; the area's explicit confirmation back" (Go-to-Market 10), through `pt:journey/release-education-readiness` | no | always |
+| The state of support's briefing, the known issues and the escalation route | Whether support has been briefed on the release, the known issues are listed and an escalation route is named | Customer support (same subdomain; Support specialist) | no | always (open register 3, P-51) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Support readiness confirmed, or not ready with the reason | An explicit statement for the launch | Product launch coordination, Marketing, as part of the result of `pt:journey/release-education-readiness` (stage 4). Open: no context-map row carries it (open question 2) | no |
+| Support readiness confirmed, or not ready with the reason | An explicit statement for the launch | Product launch coordination, Marketing, on the same context-map row back (Go-to-Market 10), as part of the result of `pt:journey/release-education-readiness` (stage 4). No cross-domain contract or event is written for the row yet (open question 2) | no |
 
 ## Preconditions
 
@@ -44,8 +46,8 @@ Promises Product launch coordination (Go-to-Market), through `pt:journey/release
 
 ## Guarantees
 
-1. Support readiness is confirmed explicitly only when the support service design is agreed, the help content is published and the limits for AI answering are set ("Support is confirmed ready when the three checks hold").
-2. While any of the three does not hold, readiness is not confirmed and the reason is recorded (the three "Support is not confirmed while ..." scenarios).
+1. Support readiness is confirmed explicitly only when the support service design is agreed, the help content is published and the limits for AI answering are set ("Support is confirmed ready when the three checks hold"), and, as the minimum list for support The Board set (open register 3, P-51, draft), support has been briefed, the known issues are listed and an escalation route is named ("Support is not confirmed until it is briefed, known issues are listed and an escalation route is named"). The team may add items.
+2. While any of these does not hold, readiness is not confirmed and the reason is recorded (the "Support is not confirmed while ..." scenarios).
 3. This capability does not decide whether the launch waits or goes without a readiness; that is the team's (Go-to-Market 10; "The team decides whether to wait or go without a readiness").
 
 ## Error behaviour
@@ -54,12 +56,16 @@ Promises Product launch coordination (Go-to-Market), through `pt:journey/release
 | --- | --- | --- | --- |
 | The support service design is not agreed | `pt.not-ready.support-service-design-not-agreed` | Readiness is not confirmed (guarantee 2) | The team agrees a design |
 | The help content for the release is not published | `pt.not-ready.help-content-not-approved` | Readiness is not confirmed | Takes the draft to the accountable role's check |
-| The limits for AI answering are not set | `pt.not-ready.support-limits-not-set` (*new*) | Readiness is not confirmed | Sets the limits in the support service design |
-| Readiness is to be passed to Product launch coordination and no row carries it | `pt.undecided.launch-readiness-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 2) |
+| The limits for AI answering are not set | `pt.not-ready.support-limits-not-set` | Readiness is not confirmed | Sets the limits in the support service design |
+| Support has not been briefed on the release | `pt.not-ready.support-not-briefed` (*new*, open register 3, P-51) | Readiness is not confirmed | Briefs support, then checks again |
+| The known issues of the release are not listed | `pt.not-ready.known-issues-not-listed` (*new*, P-51) | Readiness is not confirmed | Lists the known issues, then checks again |
+| No escalation route is named for the release | `pt.not-ready.escalation-route-not-named` (*new*, P-51) | Readiness is not confirmed | Names the route in the support service design, then checks again |
+
+Retired from this contract (open register 3, pt3-046 code 71, 10 December 2026): `pt.undecided.launch-readiness-handover-not-agreed`, with no replacement: the context-map row "Marketing → Customer support" (Go-to-Market 10) carries the request and the confirmation back.
 
 ## Rules enforced
 
-- Guarantees 1 to 3 rest on the open register decision pt-109, Go-to-Market 10 and Customer Experience 10; no catalog rule states them.
+- Guarantees 1 to 3 rest on the open register decision pt-109, Go-to-Market 10 and Customer Experience 10; the support minimum list in guarantee 1 rests on The Board's answer P-51 (open register 3, draft policy content). No catalog rule states them.
 
 ## Related capabilities
 
@@ -77,5 +83,5 @@ Decided (open register 2, pt2-002).
 
 ## Open questions
 
-1. What "ready" means in full for support (policy content).
-2. How the result reaches Product launch coordination; no context-map row (`pt.undecided.launch-readiness-handover-not-agreed`).
+1. Settled as a minimum (open register 3, P-51, draft): help content published, support briefed, known issues listed, escalation route named; teams may add items. What "briefed" and "known issues listed" require is not defined further.
+2. Settled (open register 3, pt3-046 code 71): the result travels back to Product launch coordination on the row "Marketing → Customer support" (Go-to-Market 10). No cross-domain contract or event is written for that row.

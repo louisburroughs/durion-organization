@@ -69,6 +69,7 @@ Promises an employee, a former employee, an applicant or a contractor who raises
 10. A peer disagreement is offered conflict coaching and is not passed on for investigation ("A peer disagreement is offered conflict coaching"; steward survey Human Resources 5).
 11. A complaint or concern about the whole Management Team is received here; one about someone working in Governance, including a disputed personal stake of someone working in Governance, is received from the Management Team and handled as a report about Governance (guarantee 6); a C-level subject goes to the board ("A complaint about the whole Management Team is received here"; Team Management 8 and 9).
 12. A complaint that surfaces in Business Support's conflict coaching reaches intake only when the person brings it, except where law puts the employer on notice; intake asks coaching for nothing ("A complaint raised in coaching is brought by the person"; Product Team Management 14).
+13. The Employee relations investigator (`mgmt:role/employee-relations-investigator`) takes a complaint from intake to investigation; a holder of the role who is named in the complaint never takes it (third open register, R-25, mgmt3-102, The Board, 10 December 2026).
 
 ## Error behaviour
 
@@ -83,7 +84,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | The complaint record is asked for from outside Human Resources | `mgmt.not-permitted.complaint-record-requested-outside-human-resources` | Nothing about the individuals is returned (guarantee 8) | Asks for complaint trends in aggregate |
 | A complaint is asked for and none is recorded | `mgmt.not-found.complaint-not-recorded` | Nothing is returned | Checks which complaint is meant |
 | What a complaint holds, or in what form, must be known | `mgmt.undecided.complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
-| The person who would receive the complaint is named in it | `mgmt.undecided.intake-recipient-named-in-complaint` | That person does not record it on this contract | Stops and raises the open question (entry, open question 4) |
+| The person who would receive the complaint is named in it | `mgmt.undecided.intake-recipient-named-in-complaint` | That person does not record it on this contract (guarantee 13); a holder of the role who is not named takes it | Stops and raises the open question only when no holder of the role is free of the complaint (entry, open question 4) |
 | Who says whether the matter is a complaint or a peer disagreement must be known | `mgmt.undecided.complaint-or-peer-disagreement` | It is recorded as raised; nothing about it is passed to Business Support; the person may still be offered conflict coaching (guarantee 10) | Stops and raises the open question (entry, open question 5) |
 | The person who raised the complaint withdraws it | `mgmt.undecided.complaint-withdrawn` | The record stays; nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 6) |
 
@@ -98,7 +99,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Complaint intake | triggers | Complaint investigation (`mgmt:capability/complaint-investigation`) | Guarantee 2: a recorded complaint is passed on for investigation (`mgmt:catalog/contract/complaint-investigation`, precondition 1; journey stages 2 and 4). Who passes it is a parked role question |
+| Complaint intake | triggers | Complaint investigation (`mgmt:capability/complaint-investigation`) | Guarantee 2: a recorded complaint is passed on for investigation (`mgmt:catalog/contract/complaint-investigation`, precondition 1; journey stages 2 and 4). The Employee relations investigator passes it (guarantee 13; R-25) |
 | Complaint intake | triggers | Complainant protection and support (`mgmt:capability/complainant-protection-and-support`) | Guarantee 3: handing over the complainant starts protection (its contract, preconditions 1 and 2; graph edge "Hand-off of complainants ..."; journey stages 2 and 3) |
 | Complaint route signposting (`bss:capability/complaint-route-signposting`) | precedes | Complaint intake | Order only: signposting at stage 1 hands nothing over; the person reports, or does not (`bss:catalog/contract/complaint-route-signposting`, Outputs; `bss:journey/complaint-signposting`, stages 3 and 4) |
 | Employee HR enquiries (`mgmt:capability/employee-hr-enquiries`) | triggers | Complaint intake | Already in the graph; guarantee 4. Not a capability of this journey |
@@ -114,8 +115,8 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 ## Open questions
 
 1. What a complaint holds and in what form (entry, open question 1).
-2. Who passes a complaint from intake to investigation (entry, open question 2; parked role question).
-3. A person at intake named in the complaint, and a withdrawn complaint (entry, open questions 4 and 6). Who may complain is settled (steward survey Human Resources 5).
+2. *Settled (third open register, R-25):* the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint (guarantee 13).
+3. A person at intake named in the complaint is settled in part (guarantee 13); who takes the complaint when every holder of the role is named in it is not. A withdrawn complaint is open (entry, open questions 4 and 6). Who may complain is settled (steward survey Human Resources 5).
 4. Complaint or peer disagreement: a disagreement is offered coaching (guarantee 10), but who says a matter is one is not recorded, and no context-map row links Employment & separation with Conflict coaching & advice (entry, open question 5).
 5. Where intake learns whether the person complained about is a Management Team member (Inputs).
 6. How long the record is kept (entry, open question 7).

@@ -219,7 +219,6 @@ operations:
     errors:
       - "pt.not-permitted.portfolio-decision-not-from-portfolio-management"
       - "pt.undecided.portfolio-decision-contested-by-team"
-      - "pt.undecided.funding-of-unprofitable-product"
     permission: "pt:permission/product-results-reporting/record-portfolio-decisions-received"
     callers:
       roles:

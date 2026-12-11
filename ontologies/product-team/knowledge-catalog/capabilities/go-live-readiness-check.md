@@ -30,7 +30,8 @@ Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:sub
 
 All roles are candidates. None is agreed.
 
-- **Approver of the go-live:** a role approves the go-live (open register, pt-043). *Proposal:* the Site reliability engineer (`pt:role/site-reliability-engineer`), who is accountable for both capabilities the check reads. - **Accountable:** the Site reliability engineer (`pt:role/site-reliability-engineer`) (The Board, 9 December 2026: open register confirmations, point 3).
+- **Approver of the go-live:** the Delivery engineer (`pt:role/delivery-engineer`), not the role that ran the check (The Board, third open register, R-35, pt3-075, 10 December 2026).
+- **Accountable:** the Site reliability engineer (`pt:role/site-reliability-engineer`) (The Board, 9 December 2026: open register confirmations, point 3).
 
 ## How it is done
 
@@ -60,7 +61,6 @@ Settled by a recorded decision:
 Not settled; each is an open question:
 
 - The approved backup and recovery requirements are not written (see [Backup and restore operation](backup-and-restore-operation.md), open question 1).
-- Who holds the approval (the accountable role is the Site reliability engineer).
 
 ## Rules it depends on
 
@@ -82,6 +82,6 @@ No catalog rule entry applies. It rests on the Product Development 6 decision an
 
 ## Open questions
 
-1. **Approver role:** still a Proposal. The accountable role (pt-044) was answered on 9 December 2026: the Site reliability engineer.
+1. **Approver role:** answered (third open register, R-35, 10 December 2026): the Delivery engineer, not the role that ran the check. The accountable role (pt-044) was answered on 9 December 2026: the Site reliability engineer.
 2. **The approved requirements are not written**, so until they are the check runs against the team's own recorded targets (Product Development 6). Where the targets are recorded is open (see Reliability monitoring, open question 2).
 3. **Realization** is for the Technical Team's Component sourcing to propose.

@@ -10,6 +10,8 @@
 # open register's FINAL-SET bss-118 (both rules stand: Board answer 8, open register 2, tech2-017).
 # A request from the Technical or Management Teams is served as a Product Team's, on the row drawn
 # under decisions row bss-065 (open register 2, bss2-008).
+# What follows facilitation or mediation is The Board's escalation path of 10 December 2026
+# (E-0 to E-3, open-register-3/REVISIT.md): the Management Team decides, superseding "Governance".
 Feature: TMLU commitment negotiation support
   The negotiation of TMLU commitments between a member and the team is facilitated
   at the team's request. The team keeps the record.
@@ -47,7 +49,7 @@ Feature: TMLU commitment negotiation support
     When the member and the colleagues the TMLU affects do not reach agreement
     Then nothing is recorded, since a TMLU is recorded only after agreement of those affected
     And whole-team consensus applies only to a dispute
-    And the matter goes to consensus facilitation, then to escalation to Governance
+    And the matter goes to consensus facilitation, then to the Management Team for a decision
     And neither the facilitator nor AI decides the commitments
 
   Scenario: A Business Support Team member's renegotiation after a held review needs the consensus of the member and the team
@@ -55,7 +57,7 @@ Feature: TMLU commitment negotiation support
     And a renegotiation of the member's commitments is facilitated
     When the member and the team do not reach consensus
     Then nothing is recorded in Responsibilities & TMLUs
-    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate, then to Governance, then back to the team
+    And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate, then to the Management Team for a decision
     And neither the facilitator nor AI decides the commitments
 
   Scenario: The Business Support Team's own negotiation is facilitated

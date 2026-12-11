@@ -22,6 +22,7 @@ digraph G {
   x_local_innovation__profit_participation_allocation [label="Local innovation\n(Product Evolution)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_product_roadmap_improvement__profit_participation_allocation [label="Product roadmap &\nimprovement\n(Product Evolution)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_project_management__purchasing_outside_services [label="Project management\n(Management)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  x_devops__purchasing_outside_services [label="DevOps\n(Product Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_product_engineering__purchasing_outside_services [label="Product engineering\n(Product Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_sre__purchasing_outside_services [label="SRE\n(Product Development)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   s_team_budget_pl -> s_purchasing_outside_services [label="spend within budget", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
@@ -67,15 +68,18 @@ digraph G {
   m14 [label="the team's own vendor risk\nresult", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_purchasing_outside_services -> m14 [color="#2b4c78", penwidth=1.8, dir=none];
   m14 -> x_project_management__purchasing_outside_services [color="#2b4c78", penwidth=1.8, dir=forward];
-  m15 [label="Model change notice", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_product_engineering__purchasing_outside_services -> m15 [color="#2b4c78", penwidth=1.8, dir=none];
-  m15 -> s_purchasing_outside_services [color="#2b4c78", penwidth=1.8, dir=forward];
-  m16 [label="Hosting or provider chosen, to\nbuy", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m15 [label="The decision to leave the\nvendor (the approved vendor\nexit plan)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  s_purchasing_outside_services -> m15 [color="#2b4c78", penwidth=1.8, dir=none];
+  m15 -> x_devops__purchasing_outside_services [color="#2b4c78", penwidth=1.8, dir=forward];
+  m16 [label="Model change notice", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_product_engineering__purchasing_outside_services -> m16 [color="#2b4c78", penwidth=1.8, dir=none];
   m16 -> s_purchasing_outside_services [color="#2b4c78", penwidth=1.8, dir=forward];
-  m17 [label="Vendor services the product\ndepends on; vendor failure\nnotice", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
-  x_sre__purchasing_outside_services -> m17 [color="#2b4c78", penwidth=1.8, dir=none];
+  m17 [label="Hosting or provider chosen, to\nbuy", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_product_engineering__purchasing_outside_services -> m17 [color="#2b4c78", penwidth=1.8, dir=none];
   m17 -> s_purchasing_outside_services [color="#2b4c78", penwidth=1.8, dir=forward];
+  m18 [label="Vendor services the product\ndepends on; vendor failure\nnotice", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  x_sre__purchasing_outside_services -> m18 [color="#2b4c78", penwidth=1.8, dir=none];
+  m18 -> s_purchasing_outside_services [color="#2b4c78", penwidth=1.8, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  Link between subdomains (table: Subdomain connections in context-map.md)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Grey dashed boxes: subdomains of other Product Team domains, drawn once beside each subdomain they link with</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

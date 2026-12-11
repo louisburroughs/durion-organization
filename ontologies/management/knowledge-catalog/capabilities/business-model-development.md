@@ -80,7 +80,7 @@ No external constraint is stated. Whether Delaware (US) law or the corporate doc
 ## Open questions
 
 1. What the corporate business model is, as a recorded thing. The operating model describes how Durion earns and shares (Product Teams as autonomous enterprises, profit sharing, Business Support funded by an agreed share of total profits), but no entry or decision names "the business model" or says what it holds.
-2. Who may change it. The graph says Governance defines this; the journey records as a gap that it "is a capability description, not a recorded decision", and the Reserved authority definition contract raises `mgmt.undecided.business-model-change-authority`.
+2. *Settled* (Strategy & Governance 1 and 2): who may change it is the Management Team, by consensus, with no board approval of the model itself. `mgmt.undecided.business-model-change-authority` is retired (open register 3, mgmt3-048); the journey's gap on this stage is listed for the graph.
 3. Whether the board must approve a change (journey gap, stage 4).
 4. How a revision and a change to the profit participation rules are kept in step. The journey records that such a change "needs [Accounting & financial reporting's] agreement"; no context-map row links Strategy and Accounting & financial reporting. Needs agreement from `mgmt-finance-investor-relations`.
 5. How a Product Team's outline of its product's business model reaches Strategy, and what "within the corporate one" requires. The Product Team row for proposals goes to Product portfolio management, not Strategy. Needs agreement from `pt-product-evolution`.

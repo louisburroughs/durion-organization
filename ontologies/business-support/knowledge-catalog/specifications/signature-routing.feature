@@ -15,7 +15,8 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-11, P-31, P-62)
 # The signing itself within the limit is the capability bss:capability/delegated-contract-signing (its own specification); the scenarios here that mention it state only what this capability promises.
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
@@ -23,7 +24,8 @@
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
 # Not covered, because undecided: a contract tested with no limit value; renewals, amendments, notices, and
 # terminations and assignments other than a sale's; a contract the Management Team returns with reasons; a
-# limit that changes before signature; which results each contract type requires. See Open questions in
+# limit that changes before signature; which results each contract type other than a team's own vendor contract
+# requires. See Open questions in
 # capabilities/signature-routing.md.
 Feature: Signature routing
   A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.
@@ -116,3 +118,22 @@ Feature: Signature routing
     When anyone relies on the result of the check as a signature
     Then nobody is bound by it
     And the contract binds only when a person who may sign it has signed
+
+  # The Board, third open register, P-11 (bss3-058), 10 December 2026; draft, marked "needs evidence".
+  Scenario: A team's own vendor contract within its limits needs four results on record
+    Given a Product Team's own vendor contract, within the team's limits
+    When the contract is put forward for signature routing
+    Then the check confirms that Compliance's screening of the vendor is on record
+    And that the vendor security check is on record where the vendor will receive personal or restricted data
+    And that the privacy check is on record where the contract involves personal data
+    And that each legal obligation the obligations register lists for that kind of contract is on record
+    And it asks for trade advice only where Contract support raised a trade question
+    And it judges none of the results
+
+  # The Board, third open register, P-31 and P-62 (pt3-067), 10 December 2026; draft.
+  Scenario: A customer contract with non-standard terms is above the delegated signature limit whatever its value
+    Given a final customer contract whose total value over the committed term, after discounts, is within the outside-buying limit
+    And it carries a liability, indemnity, extra-credit or termination term outside the published standard terms
+    When the contract is checked against the delegated signature limit
+    Then the result is that the contract is above the limit
+    And the contract is sent to the Management Team for signature

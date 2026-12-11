@@ -34,6 +34,8 @@ Candidates from the graph; none is agreed.
 
 Who gives the approval was decided on 7 December 2026 (steward survey, Product Ontology 1): the team agrees its decision rights once, by consensus, in Ontology bundle setup (`pt:capability/ontology-bundle-setup`); the first model needs the team's consensus; ordinary entries are approved here under those rights. Which role the rights name for ordinary entries is the team's own choice and is not recorded here.
 
+Decided 10 December 2026 (third open register, R-44, pt3-084): the Catalog steward brings a rule's meaning to approval and records it; the approval itself is the team's, by consensus or under the decision rights it set. The Domain modeler and the Practitioner researcher contribute. No new role is added. The approver is recorded in Catalog version history as "the team" with the decision record id, or as a role id, never as a person (R-39).
+
 ## How it is done
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Approval of authoritative meaning is the accountable human decision; AI supports it with consistency checks and evidence summaries but cannot give it."

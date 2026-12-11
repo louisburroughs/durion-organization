@@ -8,8 +8,9 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt-member-hiring stage 6; mgmt-consensus-decision stages 2 and 3),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9 and 10, as amended in review)
 # rules: none in a catalog. The conflict-of-interest rule is set in Governance and is not yet a catalog entry.
-# Not covered, because undecided: what standing aside covers (the discussion, the consensus or both) and what counts as a
-# stake (the rule's content); a disputed stake of a C-level executive who works in Governance (the decision names both
+# Decided 10 December 2026 (The Board, third open register P-40, mgmt3-080; P-27, mgmt3-071): what standing aside covers,
+# and a member's stake in its own TMLU (see Member TMLU agreement).
+# Not covered, because undecided: what counts as a stake (the rule's content); a disputed stake of a C-level executive who works in Governance (the decision names both
 # routes and does not say which comes first); a stake found after the decision; a stake every member shares; a candidate's
 # stake. See Open questions in capabilities/decision-conflict-handling.md.
 # The last scenario rests on the capability's candidate mode (human-only), which is not agreed.
@@ -81,3 +82,11 @@ Feature: Decision conflict handling
     When the stake is raised or declared
     Then a person raises or declares it
     And no AI agent judges the stake or handles the member's part in the decision
+
+  # Third open register P-40 (mgmt3-080), The Board, 10 December 2026.
+  Scenario: A member who stands aside gives facts, then leaves
+    Given a member has declared a personal stake in a matter before the team
+    When the team discusses the matter
+    Then the member may give facts when asked
+    And the member then leaves the discussion and takes no part in the consensus
+    And the team's record notes in one line that the member stood aside and why

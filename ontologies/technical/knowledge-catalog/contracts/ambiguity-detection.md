@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-002)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-025)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-84, tech3-067)
 ---
 
 # Ambiguity detection: capability contract
@@ -41,8 +42,8 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The knowledge-engineering method | The domain-first lifecycle and the domain modeling and context mapping method the detection follows | Ontology engineering methods (context-map row "knowledge-engineering method"; `tech:catalog/contract/domain-modeling-and-context-mapping-method`, outputs; journey stage 2) | no | always |
-| The criteria for ambiguous or conflicting terms and rules | What makes a term or rule ambiguous or conflicting | Ontology methodologist (`tech:role/ontology-methodologist`, graph relation), who writes them first (AI & Agent Engineering 10). Open: no criteria are written yet (entry, open question 1) | no | always, before a version is designed |
-| The trial and missed-ambiguity test results | That a designed version passed a trial and a missed-ambiguity test in Domain agent methods (AI & Agent Engineering 10) | Domain agent methods. Open: how the test is run (entry, open question 2) | no | before a version is approved |
+| The criteria for ambiguous or conflicting terms and rules | What makes a term or rule ambiguous or conflicting | Ontology methodologist (`tech:role/ontology-methodologist`, graph relation), who writes them first (AI & Agent Engineering 10). The kinds the criteria cover are set by P-84 (third open register, 10 December 2026, draft): a term with two meanings, an undefined term, a rule without an actor, condition or limit, a contradiction, "where" written as "who", and an unnamed jurisdiction. The written criteria themselves are still the Ontology methodologist's | no | always, before a version is designed |
+| The trial and missed-ambiguity test results | That a designed version passed a trial and a missed-ambiguity test in Domain agent methods (AI & Agent Engineering 10). The test is run on seeded passages; a version passes if it finds every seeded case of three of the kinds and at least 80% of the rest (P-84). Open: which three kinds (entry, open question 2) | Domain agent methods | no | before a version is approved |
 | The need for a new or revised method | That domain agents need a new or revised way to find ambiguities | A Product Team, Knowledge Engineering or the Technical Team's own experiments (journey trigger and stage 1). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version |
 | The approval or the decline | The Agent methods engineer's finding that a drafted version raises ambiguities as open questions and leaves meaning to stewards, or does not | Agent methods engineer (`tech:role/agent-methods-engineer`) | no | always, before a version is available |
 
@@ -70,6 +71,7 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 5. A version of the method is available to Product Teams only once the Agent methods engineer has approved it; a declined version does not stand, and a version approved earlier is unchanged ("A version of the method does not reach Product Teams until the Agent methods engineer approves it"; graph mode reason).
 6. The approved method binds no team: each team applies it by choice; the Technical Team runs no domain agent for a team and resolves no ambiguity in any team's ontology ("The approved method binds no team and resolves no ambiguity for it"; Technical domain map, purpose).
 7. No version is designed before the Ontology methodologist's criteria are written, and none is approved before it has passed a trial and a missed-ambiguity test in Domain agent methods (last two scenarios; AI & Agent Engineering 10).
+8. Under the method, a domain agent flags as an ambiguity at least these six kinds: a term with two meanings, an undefined term, a rule without an actor, condition or limit, a contradiction, "where" written as "who", and an unnamed jurisdiction; the missed-ambiguity test is run on seeded passages and a version passes only if it finds every seeded case of three of the kinds and at least 80% of the other seeded cases (P-84, third open register, 10 December 2026; draft; scenarios "A domain agent flags the six kinds of ambiguity" and "The missed-ambiguity test is run on seeded passages"). Which three kinds must always be found is not named.
 
 ## Error behaviour
 
@@ -83,7 +85,7 @@ Promises every Product Team that applies it, and the stewards who resolve what i
 | A version is to be approved, declined or read and none exists | `tech.not-found.ambiguity-detection-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
 | A drafted version is to be relied on, or passed to a team, before the Agent methods engineer has approved it | `tech.not-ready.ambiguity-detection-method-not-approved` | It goes nowhere (guarantee 5) | Puts the drafted version to the Agent methods engineer |
 | The Agent methods engineer finds a drafted version lets an agent resolve an ambiguity, pick a winner or fill a gap | `tech.declined.ambiguity-detection-method-not-accepted` | The version does not stand; a version approved earlier is unchanged (guarantee 5) | Changes the draft and proposes it again |
-| The missed-ambiguity test is to be run and how it is run is not defined | `tech.undecided.ambiguity-detection-check-not-defined` | No version is described as tested on an invented test, and none is approved (guarantee 7) | Stops and raises the open question (entry, open question 2) |
+| The missed-ambiguity test is to be scored and it is not named which three kinds of ambiguity must be found in every seeded case (narrowing proposed, third open register, P-84) | `tech.undecided.ambiguity-detection-check-not-defined` | No version is described as passed on an invented choice of kinds, and none is approved (guarantees 7 and 8) | Stops and raises the open question (entry, open question 2) |
 | A team asks for the method and no version has been published to Product Teams | `tech.not-ready.domain-agent-method-not-published` | Nothing is given in its place | Waits for, or asks for, a published version |
 | The capability is asked to resolve an ambiguity or a conflict in a team's ontology, decide meaning, run a domain agent for a team, or require a team to apply the method | `tech.declined.outside-ambiguity-detection` | None of it is done here (guarantees 1 and 6) | The team's agents raise the point and its stewards resolve it; Standards for anything binding |
 
@@ -120,8 +122,8 @@ No edge shows that the approval of a version waits on the missed-ambiguity test 
 
 ## Open questions
 
-1. Decided: the Ontology methodologist writes the criteria first (AI & Agent Engineering 10), in the capability Ambiguity criteria writing (open-register tech-040, closed); the criteria themselves are not yet written (policy content, tech-093; entry, open question 1).
-2. Decided: a version must pass a trial and a missed-ambiguity test in Domain agent methods before approval (AI & Agent Engineering 10), and the test applies to this capability only (open-register tech-041); the journey has a stage for it after stage 4 (tech-071). How the test is run is not defined (tech-093; entry, open question 2).
+1. Decided: the Ontology methodologist writes the criteria first (AI & Agent Engineering 10), in the capability Ambiguity criteria writing (open-register tech-040, closed); the kinds of ambiguity are set by P-84 (third open register, tech3-067; guarantee 8); the written criteria are the Ontology methodologist's (entry, open question 1).
+2. Decided: a version must pass a trial and a missed-ambiguity test in Domain agent methods before approval (AI & Agent Engineering 10), and the test applies to this capability only (open-register tech-041); the journey has a stage for it after stage 4 (tech-071). Decided (P-84): seeded passages, every seeded case of three kinds and at least 80% of the rest. Open: which three kinds; P-84 does not name them (entry, open question 2).
 3. No context-map row carries a Product Team's need for a method into Domain agent methods; the third input is open.
 4. Whether the Agent methods engineer alone approves (entry, open question 4).
 5. What happens to open questions raised under a revised version (entry, open question 5).

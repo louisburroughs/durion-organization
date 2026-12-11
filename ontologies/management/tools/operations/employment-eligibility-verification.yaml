@@ -105,7 +105,7 @@ operations:
 open_questions:
   - "The request and the outcome pass inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, and no event is defined."
   - "No contract is written for the link to the selected person, so no event is defined for the evidence coming in."
-  - "Where verification records are kept and which retention and privacy rules cover them are parked (contract open question 3); the holding subdomain follows the graph's candidate placement."
+  - "Verification records stay in the restricted store held by Employment & separation, which alone reads it; each is kept for the longest US federal period (Form I-9: three years after hire or one year after employment ends, whichever is later), and a legal hold suspends disposal (third open register, P-43; contract open question 3). No operation here disposes of a record; state and Canadian periods are not checked."
   - "What Compliance tracks and reports about verifications, never as individual data, is open (contract open question 4); no operation or event is designed for it."
   - "mgmt.declined.published-condition-not-met is raised by intake on a not-met outcome, not by an operation here."
   - "Work outside the US and Canada would need its own rule (contract open question 2)."

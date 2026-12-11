@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026);
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
-# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock.
+# Not specified because undecided: what counts as consensus, who must take part. No criteria for persistent deadlock
+#          are needed (Q-045; mgmt.undecided.persistent-deadlock-criteria retired, third open register mgmt3-012).
 #          See the entry's Differences and Open questions.
 # Decided 7 December 2026 (steward survey: Management other 18 and Finance 2, Product Team; Team Management 10,
 #          Management Team): a member with a personal stake declares it and stands aside; a decision every decider
@@ -23,13 +24,19 @@
 #          for Business Support's own hires. For the Management Team's own hires the earlier decision on its own
 #          deadlocks stands (Business Support coaches the team through it; if unresolved, the matter goes to the CEO or
 #          the CTO, by the domain the matter belongs to and its weight). Not specified because undecided: how
-#          facilitation and escalation work, the criteria for persistent deadlock, and (parked) that
-#          Business Support would be facilitating its own disagreement.
+#          facilitation and escalation work, and (parked) that Business Support would be facilitating its own
+#          disagreement.
+# Decided 10 December 2026 (The Board, E-0 to E-3, open-register-3/REVISIT.md): a team other than the Management Team
+#          that cannot reach consensus goes to Business Support for mediation, then to the Management Team for a
+#          decision, which binds the team only on a decision that belongs to it after facilitation failed (K-03), and on a hiring decision is input that the team must still
+#          reach consensus. The team's Consensus facilitator sends the matter and records the decision. A team never
+#          sends a matter to The Board; The Board weighs in only when the Management Team cannot reach consensus. The
+#          Management Team's own route: Business Support coaching, then the CEO or the CTO, then The Board.
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
 #          returns the matter to the team. The escalation gives direction, and the team must then reach consensus itself
 #          before anything proceeds. For the Management Team's own hires, what the CEO or the CTO decides on the team's
 #          deadlock is direction to the team, not the team's decision to open or its selection.
-# Decided (open register tech-066, tech2-018): if the team still cannot reach consensus after an escalation returns the matter, there is no second escalation; the status quo stands and the team sends the matter to The Board with each member's position.
+# Decided (open register tech-066, tech2-018), as far as E-0 does not supersede it: if the team still cannot reach consensus after an escalation returns a hiring decision with direction, nothing is decided for the team and the status quo stands. Superseded by E-0 (10 December 2026): the team no longer sends the matter to The Board. What follows instead is not decided.
 Feature: Consensus decision-making (common)
   The team reaches a decision by consensus, never by voting.
 

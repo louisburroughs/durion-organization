@@ -2097,7 +2097,7 @@ nodes:
   - id: bss:role/bss-consensus-steward
     type: Actor
     label: "Business Support consensus steward"
-    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team, without authority over members."
+    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team and recording its decision (E-3), without authority over members. Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
     props:
       status: candidate
       basis: proposal
@@ -2111,7 +2111,7 @@ nodes:
   - id: bss:role/bss-tmlu-record-keeper
     type: Actor
     label: "Business Support TMLU record keeper"
-    description: "Responsibility for keeping the Business Support Team's own TMLU records current, scheduling their reviews, and tracking reallocation of responsibilities and cover during a member's long absence."
+    description: "Responsibility for keeping the Business Support Team's own TMLU records current, scheduling their reviews, and tracking reallocation of responsibilities and cover during a member's long absence. Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
     props:
       status: candidate
       basis: proposal
@@ -2303,7 +2303,7 @@ nodes:
       trigger: "A team finds that a member's TMLU commitment is not being fulfilled"
       outcome: "The commitment is fulfilled or renegotiated, or the people concerned settle it themselves with conflict coaching, or the team escalates with a known process history"
       hands_from: ["Quarterly TMLU review (this domain)"]
-      hands_to: ["Escalation support (this domain)", "Governance (Management Team): escalated deadlock resolution", "Employment & separation (Management Team) where termination follows"]
+      hands_to: ["Escalation support (this domain)", "Management Team: escalated deadlock resolution (decision)", "Employment & separation (Management Team) where termination follows"]
       stages:
         - name: "Direct discussion within the team"
           roles: ["pt:role/tmlu-steward"]
@@ -2358,9 +2358,9 @@ nodes:
       basis: proposal
       kind: event
       trigger: "A team escalates an unresolved issue to the Management Team"
-      outcome: "Governance (Management Team) knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can take up the escalation"
+      outcome: "The Management Team knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can decide. Its decision binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself) (The Board, E-0 to E-2, 10 December 2026; open-register-3/REVISIT.md)"
       hands_from: ["Consensus facilitation (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
-      hands_to: ["Governance (Management Team): escalated deadlock resolution"]
+      hands_to: ["Management Team: escalated deadlock resolution (decision)"]
       stages:
         - name: "Escalation by the team"
           roles: ["pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "bss:role/bss-consensus-steward"]
@@ -2373,7 +2373,7 @@ nodes:
         - name: "Offer of conflict coaching if not yet tried"
           roles: ["bss:role/mediator"]
           gap: "Whether the Management Team may send an issue back for conflict coaching is not recorded."
-        - name: "Resolution under reserved authority"
+        - name: "Decision by the Management Team"
           roles: ["mgmt:role/chief-executive-officer"]
           gap: "Management Team's step; outside this domain."
   - id: bss:journey/tmlu-establishment-for-new-member
@@ -3133,7 +3133,6 @@ nodes:
           roles: ["bss:role/product-economics-analyst", "bss:role/profit-participation-calculator"]
         - name: "Correction in the books where the error lies there"
           roles: ["mgmt:role/financial-controller"]
-          gap: "No agreed message carries a correction request from Financial Advisory to Accounting & financial reporting."
         - name: "Recalculation and reissue of the figures"
           roles: ["bss:role/product-economics-analyst", "bss:role/profit-participation-calculator"]
         - name: "Escalation of a disagreement on the rules themselves"
@@ -3173,7 +3172,7 @@ nodes:
       kind: request
       trigger: "A Product Team asks for advice on a new price, plan, subscription or discount"
       outcome: "The team holds costed pricing options within the limits and decides its prices itself"
-      hands_to: ["Price setting and plan design (pt-go-to-market)", "Billing service configuration (mgmt-finance-investor-relations)"]
+      hands_to: ["Price setting and plan design (pt-go-to-market)", "Billing service configuration (mgmt-finance-investor-relations)", "Above-limit price decision (mgmt-strategy-governance), requested by the team"]
       stages:
         - name: "Intake of the pricing request"
           roles: ["bss:role/service-request-coordinator", "pt:role/pricing-steward"]
@@ -3186,7 +3185,6 @@ nodes:
           roles: ["bss:role/pricing-and-budget-advisor", "pt:role/business-analyst"]
         - name: "Decision on prices by the team"
           roles: ["pt:role/pricing-steward"]
-          gap: "What happens when the team's preferred price falls outside the limit (who it goes to) is not described in the domain maps."
   - id: bss:journey/budget-planning-advice
     type: Journey
     label: "Advising a team on its budget"
@@ -3291,9 +3289,16 @@ nodes:
       basis: proposal
       kind: event
       trigger: "A Product Team considers or promises a service credit or refund to a customer"
-      outcome: "The team decides the credit or refund within the team pricing limit knowing its financial effect, and the effect shows correctly in its product results"
+      outcome: "The team decides the credit or refund within the team pricing limit, or requests a recorded decision above it, knowing its financial effect, and the effect shows correctly in its product results"
       hands_from: ["Service level breach or customer complaint (pt-customer-success)"]
       hands_to: ["Credit and refund issuance (mgmt-finance-investor-relations)", "Contract obligation advice (bss-legal)"]
+      branches:
+        - key: above-limit-credit-or-refund
+          when: "the credit or refund is above the team pricing limit"
+          from_stage: 4
+          to_stage: 4
+          rejoins: 5
+          decision: "open-register-3 FINAL-SET bss3-031 (consent round 2, ROUND-2-OUTCOME 2.1), 10 December 2026; the deciding role follows R-31 (BOARD-ANSWERS.md): the CEO decides and the Corporate secretary records the exception"
       stages:
         - name: "Request from Customer success & accounts"
           roles: ["pt:role/customer-success-partner", "bss:role/service-request-coordinator"]
@@ -3303,6 +3308,9 @@ nodes:
           roles: ["bss:role/service-credit-financial-advisor", "bss:role/profit-participation-calculator"]
         - name: "Decision by the team"
           roles: ["pt:role/customer-success-partner"]
+          variants:
+            - branch: above-limit-credit-or-refund
+              roles: ["pt:role/customer-success-partner", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
         - name: "Issue through central billing"
           roles: ["mgmt:role/billing-operations-specialist", "mgmt:role/financial-controller"]
         - name: "Reflection in the product results"
@@ -3576,7 +3584,7 @@ nodes:
           roles: ["pt:role/consensus-facilitator"]
         - name: "Referral to the Management Team where the constraint is a reserved matter"
           roles: ["mgmt:role/compliance-officer"]
-          gap: "No capability covers referral of a legal question that only the Management Team's Compliance can settle; route not decided."
+          gap: "The team refers a reserved matter to the Management Team's Compliance (Q-046: referred, not escalated). Legal's compliant alternatives say the matter is reserved and name Compliance. The Compliance capability that receives it is not named (open-register-3 bss3-039)."
   - id: bss:journey/legal-obligation-tracking
     type: Journey
     label: "Tracking a change in the law"
@@ -3685,6 +3693,7 @@ nodes:
             - bss:role/contract-counsel
         - name: Choice and engagement of the law firm
           roles:
+            - bss:role/regulatory-advisor
             - bss:role/contract-counsel
             - bss:role/sourcing-advisor
         - name: Translation of the advice into Durion's terms
@@ -4088,7 +4097,6 @@ nodes:
           roles: ["bss:role/service-demand-analyst"]
         - name: "Review of methods, templates, standards and training"
           roles: ["bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward", "bss:role/marketing-analytics-trainer"]
-          gap: "The review may mark a method keep, revise or retire; which role marks it is a role question not yet agreed."
         - name: "Planning of capacity for the coming period"
           roles: ["bss:role/service-demand-analyst", "bss:role/bss-work-coordinator"]
         - name: "Update of the offer in the service catalog"
@@ -5312,7 +5320,7 @@ nodes:
       basis: proposal
       kind: event
       trigger: "The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus"
-      outcome: "The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)"
+      outcome: "The Management Team's decision has been recorded by the team's Consensus facilitator and applied. It binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself); nobody is handed over on the Management Team's decision alone (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md, which replaces the earlier route through The Board)"
       hands_from: ["Making a team decision by consensus (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
       hands_to: ["Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait"]
       stages:
@@ -8894,6 +8902,86 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["bss:catalog/contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken"]
+  - id: bss:contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation
+    type: Document
+    label: "Consensus facilitation to a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation"]
+  - id: bss:contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation
+    type: Document
+    label: "Consensus facilitation to the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation"]
+  - id: bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
+    type: Document
+    label: "Consensus facilitation to the Business Support Team's own consensus decisions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation"]
+  - id: bss:contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching
+    type: Document
+    label: "Coaching through the Management Team's own deadlocks: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching"]
+  - id: bss:contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports
+    type: Document
+    label: "Usage reports to the Business Support Team's own budget: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports"]
+  - id: bss:contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports
+    type: Document
+    label: "Usage reports to the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports"]
+  - id: bss:contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports
+    type: Document
+    label: "Usage reports to the Management Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports"]
+  - id: bss:contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
+    type: Document
+    label: "Pricing advice to Pricing & subscriptions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice"]
+  - id: bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+    type: Document
+    label: "Pricing advice to New product & ontology proposals: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice"]
+  - id: bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
+    type: Document
+    label: "Vendor check result to Purchasing & outside services: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check"]
   - id: bss:contract/cost-driver-analysis
     type: Document
     label: "Cost driver analysis: capability contract"
@@ -13784,7 +13872,7 @@ edges:
     to: bss:capability/vendor-security-requirements
     type: relates_to
     props:
-      role: "Privacy requirements for vendors handling personal data"
+      role: "Privacy requirements for vendors handling personal data; contributes to the sign-off where personal data is involved (R-11)"
   - from: bss:capability/security-awareness-guidance
     to: bss:role/security-risk-architect
     type: owned_by
@@ -17684,11 +17772,6 @@ edges:
     type: uses
     props:
       stage: 5
-  - from: bss:journey/compliant-path-design
-    to: pt:capability/deadlock-escalation
-    type: uses
-    props:
-      stage: 6
   - from: bss:journey/compliant-path-design
     to: mgmt:capability/standards-exception-and-non-conformance-handling
     type: uses
@@ -24601,12 +24684,6 @@ edges:
     props:
       role: "shared-meaning"
   - from: bss:capability/data-protection-impact-checks
-    to: bss:capability/vendor-security-requirements-guidance
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Both at stage 3; no source orders them."
-  - from: bss:capability/data-protection-impact-checks
     to: bss:capability/vendor-selection-guidance
     type: precedes
     props:
@@ -24654,18 +24731,6 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
       note: "Stage 2 before stage 3; the partners to check come from the search, but a team may name a vendor itself."
-  - from: bss:capability/vendor-security-requirements-guidance
-    to: bss:capability/data-protection-impact-checks
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
-      note: "Same stage 3; no source orders them or joins their results."
-  - from: bss:capability/vendor-security-requirements-guidance
-    to: bss:capability/vendor-selection-guidance
-    type: precedes
-    props:
-      basis: "bss:catalog/contract/vendor-security-requirements-guidance; bss:catalog/contract/vendor-selection-guidance"
-      note: "Stage 3 before stage 4; whether the check must come before the choice is open, so not requires."
   - from: bss:capability/vendor-security-requirements
     to: pt:capability/team-vendor-management
     type: precedes
@@ -25526,8 +25591,8 @@ edges:
     to: bss:capability/vendor-security-requirements
     type: precedes
     props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement, bss:journey/recruiting-partner-sourcing-advice); ROUND-3-OUTCOME.md (Q-067); BOARD-ANSWERS C-31"
-      note: "Stage 2 before stage 3. The partners to check come from the search, but a team may name a vendor itself, so this is not `requires`."
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement, bss:journey/recruiting-partner-sourcing-advice); ROUND-3-OUTCOME.md (Q-067); BOARD-ANSWERS C-31; open-register-3/FINAL-SET.md (bss3-026)"
+      note: "The search's stage before the check at stage 3 (stage 2 of `bss:journey/recruiting-partner-engagement`, stage 1 of `bss:journey/recruiting-partner-sourcing-advice`). The partners to check come from the search, but a team may name a vendor itself, so this is not `requires`."
   - from: bss:capability/external-training-programme-sourcing
     to: bss:capability/role-and-pay-framework-alignment
     type: parallel_with
@@ -27928,3 +27993,110 @@ edges:
     props:
       basis: "open register bss-041"
       note: "The vendor security check is a condition of engaging a recruiting partner that will handle personal data."
+  # ---- third open register (10 December 2026): edges
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/vendor-security-requirements; bss:catalog/contract/vendor-selection-guidance; BOARD-ANSWERS C-27; open-register-3/FINAL-SET.md (bss3-021)"
+      note: "The check before the team's choice; the result is advice, so not requires. Stage 3 before stage 4. Moved from vendor-security-requirements-guidance (Q-067 rule)."
+  - from: bss:capability/vendor-security-requirements
+    to: bss:capability/data-protection-impact-checks
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement); open-register-3/FINAL-SET.md (bss3-021)"
+      note: "Same stage 3; no source orders them or joins their results. Moved from vendor-security-requirements-guidance (Q-067 rule)."
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:capability/vendor-security-requirements
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement); open-register-3/FINAL-SET.md (bss3-021)"
+      note: "Same stage 3; no source orders them or joins their results. Moved from vendor-security-requirements-guidance (Q-067 rule)."
+  - from: bss:role/access-administrator
+    to: bss:capability/out-of-hours-security-response
+    type: relates_to
+    props:
+      role: "contributes to the out-of-hours on-call rotation (R-08)"
+  - from: bss:role/bss-budget-steward
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "reads its own team's usage report (R-09)"
+  - from: tech:role/team-budget-steward
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "reads its own team's usage report (R-09)"
+  - from: mgmt:role/management-budget-steward
+    to: bss:capability/team-usage-reporting
+    type: relates_to
+    props:
+      role: "reads its own team's usage report (R-09)"
+  - from: mgmt:role/financial-controller
+    to: bss:capability/product-p-l-reporting
+    type: relates_to
+    props:
+      role: "may read a product's P&L view outside Financial Advisory (R-10)"
+  - from: mgmt:role/portfolio-steward
+    to: bss:capability/product-p-l-reporting
+    type: relates_to
+    props:
+      role: "may read a product's P&L view outside Financial Advisory only for a portfolio decision on that product (R-10)"
+  - from: bss:capability/team-usage-reporting
+    to: bss:subdomain/team-budget-profit-share-allocation
+    type: relates_to
+    props:
+      role: "destination of the usage reports"
+  - from: bss:capability/team-usage-reporting
+    to: tech:subdomain/team-budget-profit-share-allocation
+    type: relates_to
+    props:
+      role: "destination of the usage reports"
+  - from: bss:capability/team-usage-reporting
+    to: mgmt:subdomain/team-budget
+    type: relates_to
+    props:
+      role: "destination of the usage reports"
+  - from: bss:capability/member-selection
+    to: bss:subdomain/people-practice-training-materials
+    type: relates_to
+    props:
+      role: "training in hiring and interviewing, on request (bss3-028)"
+  - from: bss:journey/credit-refund-financial-effect
+    to: mgmt:capability/above-limit-price-decision
+    type: uses
+    props:
+      basis: "open-register-3/FINAL-SET.md (bss3-031)"
+      stage: 4
+      branch: above-limit-credit-or-refund
+      adds: true
+  - from: bss:subdomain/consensus-facilitation-escalation-support
+    to: bss:contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation
+    type: documented_by
+  - from: bss:subdomain/consensus-facilitation-escalation-support
+    to: bss:contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation
+    type: documented_by
+  - from: bss:subdomain/consensus-facilitation-escalation-support
+    to: bss:contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
+    type: documented_by
+  - from: bss:subdomain/consensus-facilitation-escalation-support
+    to: bss:contract/consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching
+    type: documented_by
+  - from: bss:subdomain/service-usage-demand-reporting
+    to: bss:contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports
+    type: documented_by
+  - from: bss:subdomain/service-usage-demand-reporting
+    to: bss:contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports
+    type: documented_by
+  - from: bss:subdomain/service-usage-demand-reporting
+    to: bss:contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports
+    type: documented_by
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
+    type: documented_by
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice
+    type: documented_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:contract/security-policy-risk-to-purchasing-outside-services-vendor-check
+    type: documented_by

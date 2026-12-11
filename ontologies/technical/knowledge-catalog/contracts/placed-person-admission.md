@@ -56,7 +56,8 @@ Promises the Technical Team that the outcome of its consensus on a placed person
 4. A decline starts no onboarding and no development plan, and the person is not marked unfit.
 5. An admission is handed on to graduate intake or onboarding and to first TMLU agreement, as today.
 6. A further ask for the same person into the same team is a new admission consensus, not an appeal.
-7. The capability limits the asking, not the person, and sets no limit or waiting period (Technical Team policy content).
+7. The capability limits the asking, not the person. There is no waiting period before a further ask: the ask must state what changed, and a new readiness finding or assessment counts as a change (The Board, P-73, 10 December 2026; draft).
+8. A decline record is kept 2 years from the decline, or until 1 year after employment ends if later, then disposed of (The Board, P-74, 10 December 2026; draft; evidence still needed). No scenario yet.
 
 ## Error behaviour
 
@@ -89,8 +90,8 @@ None in the catalog. Guarantees rest on the recorded decisions of 9 December 202
 
 ## Open questions
 
-1. How long decline records are kept (Records management & retention, with Data Management & Security).
+1. *Closed (P-74):* how long decline records are kept (guarantee 8). How disposal is carried out and confirmed to Records management & retention is not recorded.
 2. *Closed (open register tech-019):* the decline's crossing to Talent acquisition has its own cross-domain contract (see Links).
-3. Any limit or waiting period before a further ask: the Technical Team's policy content, not set.
+3. *Closed (P-73):* no waiting period before a further ask (guarantee 7).
 4. Where the record is kept: no source names it.
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

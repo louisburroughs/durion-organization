@@ -153,7 +153,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "When the partner will handle personal data; a condition of engaging (People Enablement 10). Held by bss:capability/vendor-security-requirements (open register bss-041)."
+        note: "When the partner will handle personal data; a condition of engaging (People Enablement 10). Held by bss:capability/vendor-security-requirements (open register bss-041); read from `bss:event/vendor-security-requirements/vendor-assessment-result-approved` (third open register, bss3-024)."
       - fact: "Risk acceptance or exception"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
@@ -258,11 +258,20 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    direction: consumes
+    fact: "Vendor security check result"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/vendor-security-requirements"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
+
 open_questions:
-  - "No context-map row links Recruiting partner sourcing to the Product Teams, so no cross-domain contract exists and no event is defined for the request in or the terms and contract out (contract open question 1)."
+  - "No context-map row links Recruiting partner sourcing to the Product Teams yet (the row \"Recruiting partner sourcing to Membership & hiring\" is to be drawn, third open register bss3-025), so no cross-domain contract exists and no event is defined for the request in or the terms and contract out (contract open question 1)."
   - "No cross-domain contract carries the drafting request to Contract support, the draft back, or a contract above the limits on to Governance; no event is defined for them."
   - "No error code exists for the partner stopping before terms are agreed, or for Contract support's third-party expert service not delivering the draft (the second is for Legal to define)."
-  - "The values of the outside-buying and delegated-signature limits are not defined (contract open question 2)."
+  - "The outside-buying and delegated-signature limits are the Management Team's, with no separate Business Support limit (third open register, P-05); P-31 sets them relative to the team's approved yearly budget, but the upper dollar cap has no value yet (contract open question 2)."
   - "Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (contract open question 3)."
   - "What a partner contract must say about candidates' personal data is not written (contract open question 4)."
   - "The privacy impact and vendor security checks are conditions of engaging a partner who handles personal data (People Enablement 10). The code for a failed check is defined (bss.declined.recruiting-partner-failed-checks) and request-partner-recheck starts the re-check when a requirement changes (contract guarantee 7); its permission waits for generate_tools.py (open register bss-074, bss-090)."
