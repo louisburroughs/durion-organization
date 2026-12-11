@@ -14,6 +14,7 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 - 11 December 2026 (Technical domain map, Decisions from review): The Board accepted the recommendation on all five questions for the steward, (a) in each case, and reworded rule 25 as the reviewers suggested (see "Changes to the guidelines"). The guideline changes stay *Proposed* until the Standards subdomain approves them; the CI steps wait for a Governance decision. The other concerns in "Review by the ontology topic" are not decided.
 - 11 December 2026, the same day (Technical domain map, Decisions from review, item 5): The Board **amended** answer 5. SHACL still takes on new rules first, as warnings. Once that first step has been validated, a later step of the migration plan moves the existing Python graph checks to SHACL too. This changes our earlier recommendation that existing checks stay in Python; the sections changed are marked "Changed by The Board, 11 December 2026". The Board also asked for a migration plan for all the repository's current content; it is in "Migration plan" below.
 - 11 December 2026 (Technical domain map, Decisions from review): The Board answered the migration questions: M1 (a) and M2 (a) as recommended; on M3 it chose none of the options: the parallel run lasts **at most five runs**. Wave 8's exit criterion follows that answer where it differs from the text below.
+- 11 December 2026 (Technical domain map, Decisions from review): The Board set the plan's **scope**. A Product Team chooses whether its own product ontology uses this structure (the models, the RDF export, shapes and queries); it is optional. This repository's own Product Team ontology, `ontologies/product-team/` (prefix `pt`), the generic Product Team that serves as the default and example, is still migrated with the other three teams' content. See "Scope" in the migration plan.
 
 ## Answer
 
@@ -226,6 +227,14 @@ The journey already has competency questions with recorded answers, so a query h
 Asked for by The Board on 11 December 2026. **Everything in this section is a Proposal** except the counts, which are facts about the repository. It plans within the decisions recorded in the Technical domain map on 11 December 2026 (see "Decided since") and reopens none of them. Nothing is built.
 
 **The plan in one paragraph.** Ten waves, each one a pull request or a short series of them, each able to stop safely. The first five only *read* today's files through typed models and prove that nothing is lost; no authored file changes. Waves 5 to 7 add the RDF export, the new shapes and the competency queries. Waves 8 and 9 move the existing Python graph checks to SHACL, as The Board's amendment asks, retiring each Python check only after both have reported the same findings. A local Neo4j loader can be added at any point after wave 1 and is never a gate.
+
+### Scope
+
+*Set by The Board on 11 December 2026.*
+
+- **Migrated: all of this repository's content**, the four teams' graphs, catalogs, tool designs and competency questions. That includes the generic Product Team ontology, `ontologies/product-team/` (prefix `pt`: 1,267 graph nodes, 4,246 edges, 180 tool designs and 302 competency questions). It describes how every Product Team runs and is the default and example a Product Team starts from, so it moves in every wave with the Management, Business Support and Technical content.
+- **Optional for Product Teams.** A Product Team's own product ontology (Workshop for Positivity is expected first) chooses whether to use this structure at all. If it does, it takes the published RDF mapping, the shapes and the query templates as a service (rule 25 as The Board reworded it); if it does not, nothing in this plan applies to it, and no check in this repository reads it. Its own stack and tooling stay its choice.
+- **What this changes in the waves:** nothing in the order or the exit criteria. Wave 7's competency queries for the `pt` questions are written by the Product Team's domain agents, as M1 decided for every owning agent; they test this repository's generic Product Team, not any product.
 
 ### What "all current content" is
 
