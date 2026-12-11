@@ -18,6 +18,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4; Team Management 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-06)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039; W row mgmt4-018)
+  - mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
 ---
 
 # Responsibility allocation

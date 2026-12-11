@@ -47,6 +47,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | --- | --- | --- | --- |
 | The agreed commercial terms | What the customer and the team have agreed, not yet signed | Sales & customer contracts (held there); as deal facts to Contract support where a draft is asked for or changed | Open, as above |
 | That the negotiation ended without agreement | A fact about the negotiation | Sales & customer contracts | no |
+| The team's own approval of the contract, on record | Who approved it as P-41 requires (the Account executive alone, or the team's consensus with its decision record) | Sales & customer contracts (Contract signature routing); Business Support's Signature routing checks it is on record (C-01). How it reaches Signature routing is not named in the source | no |
 
 ## Preconditions
 

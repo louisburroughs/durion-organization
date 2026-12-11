@@ -73,6 +73,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/capital-raise`, stage 3, "Preparation of the pitch and materials cleared for release".
+- `mgmt:journey/capital-raise`, stage 6 (offering filings): at stage 6 the check covers what is filed and anything changed since the stage 3 check (fourth open register, mgmt4-051, option A; the `uses` edge is for the steward to add).
 - Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/outbound-disclosure-check` (stages 3 and 4), `mgmt:journey/investor-reporting-cycle` (4), `mgmt:journey/regulatory-filing` (3), `mgmt:journey/government-inquiry-response` (5), `mgmt:journey/cross-team-emergency` (4), `mgmt:journey/corporate-communication-release` (2), `mgmt:journey/emergency-communications` (3); and Business Support's `bss:journey/personal-data-breach-notification` (4).
 
 ## Specification

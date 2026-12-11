@@ -30,6 +30,11 @@ operations:
         from: "mgmt:role/trade-compliance-officer"
         personal_data: false
         required: always
+      - fact: "A reserved sanctions or export-control matter a team referred"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "Passed on inside Compliance from obligations-register-publication, which receives every reserved matter a team refers (fourth open register, bss4-049). Which operation here takes it up first is not named; it is listed here as the nearest fit."
     outputs:
       - fact: "The question as put to outside counsel"
         to: "external party: external legal counsel"

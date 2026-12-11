@@ -89,6 +89,8 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 | Investor pitching (`mgmt:capability/investor-pitching`) | requires | Outbound disclosure compliance check | Stage 3 ends with "materials cleared for release", and anything leaving the company passes the gate in Governance and Compliance (policy, point 2). Whether the pitch contract states it as a precondition is for that contract; reported here from this side only |
 | Outbound disclosure compliance check | precedes | Due diligence support (`mgmt:capability/due-diligence-support`) | Order only: stage 3 before stage 4. Whether the stage 3 clearance covers what is released in due diligence is not stated, so no `requires` |
 
+*Decided 11 December 2026 (fourth open register, mgmt4-051, option A):* the journey also uses this capability at stage 6 (offering filings), with the edge note "at stage 6 the check covers what is filed and anything changed since the stage 3 check" (guarantee 8; policy `disclosure-gate-for-what-leaves-the-company`, points 2 and 3). `mgmt:capability/disclosure-policy` is not added at stage 6: it is a rule the check applies, not a step (`mgmt-strategy-governance`). No typed edge to the stage 6 capabilities is claimed here.
+
 ## Links
 
 - Capability entry: [`../capabilities/outbound-disclosure-compliance-check.md`](../capabilities/outbound-disclosure-compliance-check.md)

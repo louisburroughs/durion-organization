@@ -54,8 +54,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Check a team's request for a price, credit or refund above the team pricing limit and prepare a review for the CEO to decide on; approves nothing.
+  described: true
 - id: mgmt:permission/above-limit-price-decision/approve-price-exception
   capability: mgmt:capability/above-limit-price-decision
   kind: command
@@ -64,8 +64,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the CEO's approval of one price, credit or refund above the limit as an exception and return the answer to the team; never changes the limit.
+  described: true
 - id: mgmt:permission/above-limit-price-decision/decline-price-exception
   capability: mgmt:capability/above-limit-price-decision
   kind: command
@@ -74,8 +74,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return a request for a price, credit or refund above the limit to the team unapproved, with the CEO's reasons; records no exception.
+  described: true
 - id: mgmt:permission/above-limit-purchase-decision/propose-purchase-review
   capability: mgmt:capability/above-limit-purchase-decision
   kind: command
@@ -84,8 +84,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Check a team's purchase above the outside-buying limit and prepare a review for the CEO to decide on; approves nothing.
+  described: true
 - id: mgmt:permission/above-limit-purchase-decision/approve-purchase-exception
   capability: mgmt:capability/above-limit-purchase-decision
   kind: command
@@ -94,8 +94,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the CEO's approval of one purchase above the outside-buying limit as an exception and return the answer to the team; never changes the limit.
+  described: true
 - id: mgmt:permission/above-limit-purchase-decision/decline-purchase-exception
   capability: mgmt:capability/above-limit-purchase-decision
   kind: command
@@ -104,8 +104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return a purchase above the outside-buying limit to the team unapproved, with the CEO's reasons; records no exception.
+  described: true
 - id: mgmt:permission/accounting-policy-maintenance/propose-accounting-policy
   capability: mgmt:capability/accounting-policy-maintenance
   kind: command
@@ -834,7 +834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
+  description: Give Product portfolio management Capital planning's part in the answer on a team's funding request, whether and how much the envelopes allow. Decides nothing and changes no envelope or budget.
+  described: true
   described: false
 - id: mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
   capability: mgmt:capability/cash-flow-and-treasury-management
@@ -2574,7 +2575,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
+  description: Hand Strategy the approved financial findings of diligence on a counterparty. Never contacts the counterparty and agrees no term.
+  described: true
   described: false
 - id: mgmt:permission/emergency-communications-coordination/propose-emergency-messages
   capability: mgmt:capability/emergency-communications-coordination
@@ -3234,7 +3236,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
+  description: Record the result of testing a prepared finance system configuration change before it may take effect. Puts nothing into effect.
+  described: true
   described: false
 - id: mgmt:permission/finance-system-configuration/withdraw-configuration-change
   capability: mgmt:capability/finance-system-configuration
@@ -3244,7 +3247,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
+  description: Withdraw a finance system configuration change, returning to the configuration held before it. The data in the system stays as it was.
+  described: true
   described: false
 - id: mgmt:permission/finance-system-configuration/record-preservation-instruction
   capability: mgmt:capability/finance-system-configuration
@@ -3254,7 +3258,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
+  description: Keep the finance records Compliance names from change and disposal under a legal hold, only where the Compliance officer has judged Accounting not implicated. Takes in no hold notice and no names.
+  described: true
   described: false
 - id: mgmt:permission/financial-fraud-controls/record-transaction-check
   capability: mgmt:capability/financial-fraud-controls
@@ -5634,8 +5639,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a matter the Management Team still cannot agree on, its own after direction or a team's escalated matter, is referred to The Board. Never with coaching content.
+  described: true
 - id: mgmt:permission/own-deadlock-handling/record-board-answer
   capability: mgmt:capability/own-deadlock-handling
   kind: command
@@ -5644,8 +5649,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record The Board's answer on a matter the Management Team referred; for a team's escalated matter, pass it to Escalated deadlock resolution to return to the team. On a hiring decision it is never the team's decision.
+  described: true
 - id: mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
   capability: mgmt:capability/pay-and-reward-decisions
   kind: query
@@ -8154,8 +8159,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record in the Management Team's decision record a decision that reached the team from elsewhere, once a member has approved the entry. Decides nothing.
+  described: true
 - id: mgmt:permission/team-decision-recording/record-decision-correction
   capability: mgmt:capability/team-decision-recording
   kind: command
@@ -8164,8 +8169,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a correction to an entry in the Management Team's decision record, keeping the original entry, once a member has approved it. Changes no decision.
+  described: true
 - id: mgmt:permission/team-decision-recording/propose-decision-reopening
   capability: mgmt:capability/team-decision-recording
   kind: command
@@ -8174,8 +8179,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Put to the Management Team a proposal to reopen a recorded decision; the decision stands until the team decides again by consensus. Never an AI agent.
+  described: true
 - id: mgmt:permission/team-decision-recording/read-team-decision
   capability: mgmt:capability/team-decision-recording
   kind: query
@@ -8334,8 +8339,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: List, as aggregates naming no member, the Management Team's risk inputs for the quarter under P-32's headings. Sends nothing to Enterprise risk.
+  described: true
 - id: mgmt:permission/team-risk-reporting/propose-team-risk-report
   capability: mgmt:capability/team-risk-reporting
   kind: command
@@ -8344,8 +8349,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the Management Team's one risk report for the quarter, or "no risk", for the team to agree by consensus. A draft reports nothing.
+  described: true
 - id: mgmt:permission/team-risk-reporting/record-team-agreement
   capability: mgmt:capability/team-risk-reporting
   kind: command
@@ -8354,8 +8359,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the Management Team has agreed its drafted risk report by consensus, so that it may be sent. Never an AI agent.
+  described: true
 - id: mgmt:permission/team-risk-reporting/hand-over-team-risk-report
   capability: mgmt:capability/team-risk-reporting
   kind: command
