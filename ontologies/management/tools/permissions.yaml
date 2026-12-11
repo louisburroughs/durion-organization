@@ -4794,8 +4794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the facts of a member's TMLU record (that it exists, status and dates, retention status, any legal hold, capacity and availability), never its content. An AI agent only with a person accountable.
+  described: true
 - id: mgmt:permission/member-tmlu-record-keeping/read-member-tmlu-content
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: query
@@ -4804,8 +4804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Let a Management Team member read any member's TMLU content inside the team's own records, for the team's own work; every read is logged and no copy is made. Never an AI agent.
+  described: true
 - id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: command

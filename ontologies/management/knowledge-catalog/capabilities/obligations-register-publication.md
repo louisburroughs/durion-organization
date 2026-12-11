@@ -18,6 +18,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
 ---
 
 # Obligations register publication
@@ -49,6 +50,7 @@ So the work has two parts: the question of which obligations bind is handed to o
 - A new or changed law, regulation or binding obligation is identified (`mgmt:journey/obligation-adoption`, stage 1; `bss:journey/legal-obligation-tracking`).
 - A risk treatment creates an obligation or a control (`mgmt:journey/risk-treatment`, stage 4; context map, Enterprise risk and Compliance, "Risks create obligations; controls report back").
 - A domain or journey needs the obligations that apply to something it is doing and none is published for it (for example `mgmt:journey/work-location-change`, stage 2; `mgmt:journey/tax-obligation-in-new-jurisdiction`, stage 2).
+- A team refers a reserved matter that Business Support's compliant-path design has named reserved to Compliance (stage 6 of `bss:journey/compliant-path-design`). Every such matter is received here; a sanctions or export-control matter is passed on inside Compliance to `mgmt:capability/trade-compliance-programme` (fourth open register, bss4-049, 11 December 2026; draft). Which context-map row carries the referral is not named.
 
 ## Ends when
 

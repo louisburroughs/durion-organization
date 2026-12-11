@@ -80,7 +80,8 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | The team pricing limit must be known and has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
 | Terms are to be agreed and Compliance has returned a blocked result for the prospect | `pt.declined.prospect-blocked-by-screening` | No terms are recorded as agreed; the opportunity is closed (steward survey, Go-to-Market 2) | Ends the negotiation. A pending result does not stop it |
 | The customer withdraws from the negotiation | `pt.withdrawn.customer-withdrew-from-negotiation` | No terms are recorded as agreed. Open: what else follows | Open |
-| Business Support is asked to sign, or agreed terms are passed to it as signed | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound | Takes the final contract to the check against the delegated signature limits |
+| Business Support is asked to sign, or agreed terms are passed to it as signed | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound | Takes the final contract to Contract signature routing |
+| A contract is to go to Signature routing and the approval P-41 requires for it is not recorded | `pt.not-ready.customer-contract-approval-not-recorded` (new with the fourth open register; proposed for `errors.md`) | The contract does not go to signature routing (guarantee 9) | Has the Account executive approve it, or takes it to the team's consensus, as P-41 says |
 
 ## Rules enforced
 
