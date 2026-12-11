@@ -108,6 +108,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 - **The founder agents** (`durion-ceo`, `durion-cto`) answer the steward's questions from the recorded decisions, the founder's intentions ([`principles/founder-intentions.md`](principles/founder-intentions.md)) and the [core principles](principles/principles.md), and agree their answers between them. Where these don't settle a question, they ask The Board, and they add only The Board's own answers to the intentions file. Their answers are proposals until The Board confirms them. Use the `answer-survey` skill to work through the steward survey with them.
 - **Agents on the same topic cross-reference each other.** `.claude/topics.yaml` groups agents from different teams that cover the same topic (money and books, pricing limits, billing, people, security and others). Each agent checks the others before it answers and reports contradictions as **Cross-team conflicts** instead of resolving them. For a topic question, consult every agent in the topic.
 - External research uses only the hosts in `.claude/research-sources.yaml`.
+- **Models:** domain and founder agents run at the main session's model (`inherit`); the four support agents run at `sonnet`. Choose a cheaper model for a single mechanical run, and keep agents' reading and reports short, with the `save-tokens` skill.
 - After changing a domain map, run `python3 scripts/generate_agents.py`. Never hand-edit a generated agent.
 
 ## Product ontology guidelines

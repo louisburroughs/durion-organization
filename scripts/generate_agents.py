@@ -313,10 +313,11 @@ def render_index(model, names, common, agent_hosts, topics, teams=None, board=No
             "| Topic | Agents |", "| --- | --- |"]
     for v in topics.values():
         out.append(f"| {v['title']} | {', '.join(f'`{a}`' for a in v['agents'])} |")
-    out += ["", "## Support and founder agents (no invention)", "", "| Agent | Purpose |", "| --- | --- |"]
+    out += ["", "## Support and founder agents (no invention)", "", "| Agent | Model | Purpose |", "| --- | --- | --- |"]
     for p in support:
         fm = desc(p)
-        out.append(f"| `{fm['name']}` | {fm['description']} |")
+        out.append(f"| `{fm['name']}` | {fm.get('model', 'inherit')} | {fm['description']} |")
+    out += ["", "Domain agents run at `inherit`, the main session's model. Model choice per run, and other ways to save tokens: the `save-tokens` skill."]
     out += ["", "## Skills (no invention)", "", "| Skill | Use it to |", "| --- | --- |"]
     for p in skills:
         fm = desc(p)
