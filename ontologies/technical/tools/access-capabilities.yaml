@@ -205,9 +205,9 @@ access_capabilities:
   roles:
   - tech:role/talent-pathway-steward
 - id: tech:access/agent-action-observability
-  label: TODO
-  description: TODO
-  described: false
+  label: Refer security findings about agent observability tooling
+  description: Send a security-relevant finding about the agent observability tooling this subdomain offers, once, to Security operations & incident response, so that vulnerability tracking can tell the owning teams.
+  described: true
   permissions:
   - tech:permission/agent-action-observability/hand-over-security-relevant-finding
   basis: owned_by

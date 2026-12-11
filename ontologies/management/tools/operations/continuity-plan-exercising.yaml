@@ -82,10 +82,10 @@ operations:
         required: open
         note: "From Product Team SRE or Business Support Security operations & incident response; no context-map row (contract open question 4)."
       - fact: "A Product Team's recovery results"
-        from: "open"
+        from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "When reported (pt:journey/backup-and-recovery-assurance, stage 8). No context-map row."
+        note: "When reported (pt:journey/backup-and-recovery-assurance, stage 8), on the row SRE to Enterprise risk, read here from the continuity plan's inputs; a report, never a gate (fourth open register, mgmt4-056, row 3)."
     outputs:
       - fact: "Exercise findings"
         to: "mgmt:subdomain/enterprise-risk"

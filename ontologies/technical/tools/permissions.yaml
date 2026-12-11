@@ -394,8 +394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a security-relevant finding about offered agent observability tooling, once, to Business Support's Security operations & incident response for vulnerability tracking, after the Observability tooling engineer approves it; never run-time agent activity and never personal data.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
