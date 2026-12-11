@@ -29,7 +29,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Calculated allocation confirmation](calculated-allocation-confirmation.feature) | 12 scenarios. | draft |
 | [Capital allocation](capital-allocation.feature) | 10 scenarios. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 7 scenarios. | draft |
-| [Central revenue collection](central-revenue-collection.feature) | 5 scenarios. | draft |
+| [Central revenue collection](central-revenue-collection.feature) | 6 scenarios. | draft |
 | [Certification and external audits](certification-and-external-audits.feature) | 8 scenarios. | draft |
 | [Code of conduct application](code-of-conduct-application.feature) | 10 scenarios. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.feature) | 4 scenarios. | draft |

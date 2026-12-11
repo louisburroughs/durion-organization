@@ -48,7 +48,7 @@ Paths are under `ontologies/management/`. `tools/operations/payment-dispute-hand
 
 ## Unknown payer (The Board, 11 December 2026)
 
-**Answer.** The source could not be read again, so finding 1 is not confirmed word for word. Its wording matches the librarian's earlier summary in the repository. On that reading, an unknown payer's money need not stop: Durion holds no address for that payer, so Delaware is the state that may claim it. The **Proposal** below says so in five files and narrows the error code to the cases where no rule yet names the state. It is not applied: it changes an outcome, so The Board confirms it.
+**Answer.** The source could not be read again, so finding 1 is not confirmed word for word. Its wording matches the librarian's earlier summary in the repository. On that reading, an unknown payer's money need not stop: Durion holds no address for that payer, so Delaware is the state that may claim it. The **Proposal** below says so in five files and narrows the error code to the cases where no rule yet names the state. **Confirmed by The Board** on 11 December 2026, with `bss-legal`'s addition (`evidence-review/bss-legal.md`, "Unknown payer check"), and applied the same day.
 
 ### Check of finding 1 against its source
 
@@ -59,10 +59,10 @@ Paths are under `ontologies/management/`. `tools/operations/payment-dispute-hand
 - **Three gaps, none of them a contradiction:**
   1. Finding 1 was read "through a fetch summary", not as full text, and the note itself asks for a check before a rule relies on it.
   2. Finding 1 adds that the Court rejected the issuer's head-office state. The earlier row does not say this. Nothing in the repository confirms or refutes it, and nothing below depends on it.
-  3. The rule comes from an earlier case, *Texas v. New Jersey*, which the earlier row names and finding 1 does not. Neither row says whether Delaware's claim is final, or whether a state that later proves the owner's address there can still claim. Not stated; open for `bss-legal`.
+  3. The rule comes from an earlier case, *Texas v. New Jersey*, which the earlier row names and finding 1 does not. Neither row says whether Delaware's claim is final, or whether a state that later proves the owner's address there can still claim. Answered by `bss-legal` from both cases: a state that later proves the address takes priority over Delaware (`evidence-review/bss-legal.md`, "Unknown payer check", 2(a)).
 - **A translation step the note does not make.** The case speaks of "no address in the holder's records". The operation speaks of a payer who "is not known". Whether the billing service provider's records count as Durion's records is a legal reading. It is not stated in the sources; open for `bss-legal`.
 
-### Proposal
+### Proposal (Confirmed by The Board, 11 December 2026)
 
 *Builds on* finding 1 of `mgmt:rag/research-note-unclaimed-property-which-state-may-claim` and P-38 (third open register, draft). *To adopt it*, The Board confirms the outcome, and `bss-legal` confirms the two open readings above (needs agreement from `bss-legal`). No figure is added; the 12 months are P-38's and keep their "needs evidence" flag.
 
@@ -107,6 +107,6 @@ The idea: when Durion holds no address for the payer, the operation names Delawa
 
 ### Open questions and knock-on effects
 
-- For `bss-legal`: whether the billing service provider's records count as Durion's records, and whether Delaware's claim can later yield to the state of a proven address. Its host list holds `www.law.cornell.edu` and `delcode.delaware.gov`.
+- For `bss-legal`: whether the billing service provider's records count as Durion's records (not found; confirmation from counsel or `mgmt-risk-compliance` still needed).
 - Where held money sits in the books is still not decided (operation `open_note`).
-- Applying the proposal touches the five files above. Afterwards `validate_tools.py` and `validate_catalog.py` must pass.
+- **Applied (11 December 2026).** The five files above, citing "The Board, unknown payer, 11 December 2026". Wherever the money is "held for Delaware", this sentence was added, as `bss-legal` asked: "Delaware's claim yields to any state that later proves the payer's last known address from Durion's or the billing service provider's records (*Texas v. New Jersey*; *Delaware v. New York*)." The scenario's added `And` step says the same. `generate_tools.py` and `generate_catalog_index.py` were run (the specifications index changed); `validate_catalog.py` 0 errors; `validate_tools.py` OK, 83 warnings (unchanged).
