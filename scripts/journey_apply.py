@@ -6,6 +6,7 @@ checks, review notes. Graph text is edited by insertion, never by dumping YAML.
 """
 import glob, json, os, pathlib, re, subprocess, sys
 import yaml
+from tools_common import assembled, dump, load_assembled
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
@@ -280,19 +281,20 @@ def add_tools(notes):
         if not pf.exists():
             continue
         head = lambda f: "".join(l for l in open(f) if l.startswith("#"))
-        d = yaml.safe_load(open(pf))
+        # both files are read and written through the models in tool_models.py (wave 4)
+        d = load_assembled(pf)
         for x in d["permissions"]:
             if x["id"] in desc:
                 x["description"], x["described"] = desc[x["id"]], True
-        pf.write_text(head(pf) + yaml.safe_dump(d, sort_keys=False, allow_unicode=True, width=10000))
-        d = yaml.safe_load(open(af))
+        pf.write_text(dump(head(pf), assembled(pf.name, d)))
+        d = load_assembled(af)
         kept = {b["id"]: b for b in d["access_capabilities"] if b.get("described")}
         for _, a in each(notes, "access_capabilities"):
             if isinstance(a, dict) and str(a.get("id", "")).startswith(p + ":"):
                 kept[a["id"]] = {"id": a["id"], "label": a.get("label"), "description": a.get("description"), "described": True,
                                  "permissions": a.get("permissions") or [], "basis": a.get("basis"), "roles": a.get("roles") or []}
         d["access_capabilities"] = [kept[k] for k in sorted(kept)]
-        af.write_text(head(af) + yaml.safe_dump(d, sort_keys=False, allow_unicode=True, width=10000))
+        af.write_text(dump(head(af), assembled(af.name, d)))
     sourcing = notes.get("sourcing") or {}
     for c in sourcing.get("capabilities") or []:
         p, sl = c["id"].split(":")[0], c["id"].split("/")[-1]

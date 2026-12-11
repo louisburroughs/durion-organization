@@ -7,11 +7,13 @@ entry marked `described: true` keeps its hand-written text (and, for an access c
 its permissions, roles and basis) across runs; everything else is regenerated and a missing
 description is written as "TODO". lexicon.yaml is generated whole.
 
-Usage: python3 scripts/generate_tools.py [--check]   (needs PyYAML)
+Every file is read and written through the models in tool_models.py (wave 4 of the semantic-tooling
+migration): a file the models refuse is not written.
+
+Usage: python3 scripts/generate_tools.py [--check]   (needs PyYAML and Pydantic)
 """
 import sys
-import yaml
-from tools_common import ONT, ROOT, load_graphs, load_operations, dump
+from tools_common import ONT, ROOT, assembled, load_assembled, load_graphs, load_operations, dump
 
 NOTE = ("# {what} Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.\n"
         "# {edit}\n"
@@ -25,7 +27,7 @@ stale = []
 def existing(path, key):
     if not path.exists():
         return {}
-    data = yaml.safe_load(open(path)) or {}
+    data = load_assembled(path)
     return {x["id"]: x for x in data.get(key) or [] if x.get("described")}
 
 
@@ -41,7 +43,7 @@ def write(path, text):
 
 
 for team, prefix in sorted(prefixes.items()):
-    files = [d for _, d, _ in load_operations(team) if isinstance(d, dict)]
+    files = [d for _, d, _, _ in load_operations(team) if isinstance(d, dict)]
     if not files:
         continue
     tools = ONT / team / "tools"
@@ -66,8 +68,8 @@ for team, prefix in sorted(prefixes.items()):
     write(tools / "permissions.yaml", dump(
         NOTE.format(what="Every permission this team's tool design defines.",
                     edit="Edit only `description`, and set `described: true` to keep it."),
-        {"id": f"{prefix}:tools/permissions", "status": "draft", "generated_from": ["operations/*.yaml"],
-         "permissions": perms}))
+        assembled("permissions.yaml", {"id": f"{prefix}:tools/permissions", "status": "draft", "generated_from": ["operations/*.yaml"],
+         "permissions": perms})))
 
     # access-capabilities.yaml: hand-described bundles are kept; the rest are drafted per capability
     perm_ids = {p["id"] for p in perms}
@@ -106,7 +108,7 @@ for team, prefix in sorted(prefixes.items()):
     write(tools / "access-capabilities.yaml", dump(
         NOTE.format(what="Job-shaped bundles of permissions, each described as work a role does.",
                     edit="A bundle marked `described: true` is kept as written; the others are drafts."),
-        {"id": f"{prefix}:tools/access-capabilities", "status": "draft", "access_capabilities": bundles}))
+        assembled("access-capabilities.yaml", {"id": f"{prefix}:tools/access-capabilities", "status": "draft", "access_capabilities": bundles})))
 
     # lexicon.yaml: each glossary term and what it leads to
     ops_by_cap = {}
@@ -129,7 +131,7 @@ for team, prefix in sorted(prefixes.items()):
     write(tools / "lexicon.yaml", dump(
         NOTE.format(what="For each glossary term: the capabilities, rules, operations and documents it leads to.",
                     edit="Generated whole. Never edit by hand: change the glossary, the graph or operations/."),
-        {"id": f"{prefix}:tools/lexicon", "status": "draft", "language_default": "en", "entries": entries}))
+        assembled("lexicon.yaml", {"id": f"{prefix}:tools/lexicon", "status": "draft", "language_default": "en", "entries": entries})))
 
 if stale:
     print("Out of date (run python3 scripts/generate_tools.py):\n  " + "\n  ".join(stale))

@@ -12,7 +12,8 @@ without a note; more than eight sentences of when-to-use; a permission in no acc
 an access capability with no role.
 Warnings (printed, do not fail): a third-party capability realized as build or manual; an
 event another file should mirror and does not; a description still "TODO".
-Prints coverage. Usage: python3 scripts/validate_tools.py   (needs PyYAML)
+Operations files are read through the models in tool_models.py; what a model refuses is an error.
+Prints coverage. Usage: python3 scripts/validate_tools.py   (needs PyYAML and Pydantic)
 """
 import glob, pathlib, re, sys
 import yaml
@@ -66,11 +67,13 @@ op_ids, events, n_ops, n_files, n_open = {}, [], 0, 0, 0
 realized = {}
 for team, prefix in sorted(prefixes.items()):
     perms_used = set()
-    for path, d, problem in load_operations(team):
+    for path, d, problem, refusals in load_operations(team):
         n_files += 1
         if problem or not isinstance(d, dict):
             err(path, f"does not parse: {problem}")
             continue
+        for r in refusals:
+            err(path, f"model: {r}")
         slug = path.stem
         if d.get("id") != f"{prefix}:tools/operations/{slug}":
             err(path, f"id {d.get('id')} does not match the path")
