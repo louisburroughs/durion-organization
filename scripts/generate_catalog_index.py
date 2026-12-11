@@ -3,9 +3,12 @@
 
 The root index lists the groups; each folder's index has one line per entry with its
 description (the entry's first sentence) and status. Generated from the entries: curate the
-entries, never the indexes. Usage: python3 scripts/generate_catalog_index.py [--check]
+entries, never the indexes. Each entry's status is read through the models in
+catalog_models.py (wave 3 of the semantic-tooling migration). Usage: python3 scripts/generate_catalog_index.py [--check]
 """
 import glob, os, pathlib, re, sys
+
+import catalog_models as cm
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GROUPS = [("capabilities", "Capabilities", "What the business can do"),
@@ -39,12 +42,12 @@ def describe(path):
     text = open(path).read()
     if path.endswith(".feature"):
         title = re.search(r"^Feature: (.+)$", text, re.M).group(1).strip()
-        status = (re.search(r"^# status: (\S+)", text, re.M) or [None, "?"])[1]
+        status = cm.load("specification", text).status
         n = len(re.findall(r"^\s*Scenario( Outline)?:", text, re.M))
         return title, f"{n} scenario{'s' if n != 1 else ''}.", status
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     body = text[m.end():] if m else text
-    status = (re.search(r"^status: (\S+)", m.group(1), re.M) or [None, "?"])[1] if m else "?"
+    status = cm.load(cm.kind_of(path), text).status if m else "?"
     title = re.search(r"^# (.+)$", body, re.M).group(1).strip()
     rest = body[body.index(title) + len(title):]
     return title, first_sentence(rest), status
@@ -59,7 +62,7 @@ for cat in sorted(glob.glob(str(ROOT / "ontologies/*/knowledge-catalog"))):
             "Read this index first, then one group's index. What each folder holds is in the [README](README.md).\n\n",
             "| Group | Entries | Contents |\n| --- | --- | --- |\n",
             "| [Glossary](glossary.md) | "
-            + str(sum(1 for l in open(os.path.join(cat, "glossary.md")) if l.startswith("| ") and not l.startswith(("| Term", "| ---"))))
+            + str(len(cm.glossary_rows(open(os.path.join(cat, "glossary.md")).read())))
             + " terms | Terms and their definitions |\n"]
     for folder, label, what in GROUPS:
         files = sorted(f for f in glob.glob(os.path.join(cat, folder, "*")) if os.path.basename(f) not in ("index.md", "README.md"))

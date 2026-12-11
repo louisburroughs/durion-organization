@@ -8,10 +8,15 @@ a capability entry without its specification (its own, or that of the slot it fi
 external constraint or invariant with no source; an error code used but not defined; a rule a
 capability contract enforces with no governed_by edge in the graph; a graph
 node whose `sources` name a catalog entry that does not exist.
-Prints a coverage summary. Usage: python3 scripts/validate_catalog.py   (needs PyYAML)
+Front matter and specification headers are read through the models in catalog_models.py
+(wave 3 of the semantic-tooling migration); what a model refuses is reported as an error.
+Prints a coverage summary. Usage: python3 scripts/validate_catalog.py   (needs PyYAML and Pydantic)
 """
 import glob, os, pathlib, re, sys
 import yaml
+from pydantic import ValidationError
+
+import catalog_models as cm
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
@@ -28,16 +33,26 @@ def err(path, msg):
     errors.append(f"{pathlib.Path(path).relative_to(ROOT)}: {msg}")
 
 
-def front_matter(path, text):
-    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
-    if not m:
-        err(path, "no front matter")
-        return None
+def front_matter(path, text, kind):
+    """The file's front matter (a specification's header) read through its model. Where the model
+    refuses it, each reason is an error and the data as read is checked further."""
+    if kind != "specification":
+        try:
+            raw = cm.raw_front_matter(text)
+        except yaml.YAMLError as e:
+            err(path, f"front matter does not parse: {e}")
+            return None
+        if raw is None:
+            err(path, "no front matter")
+            return None
+    else:
+        raw = cm.header_fields(text)
     try:
-        return yaml.safe_load(m.group(1)) or {}
-    except yaml.YAMLError as e:
-        err(path, f"front matter does not parse: {e}")
-        return None
+        return cm.dump(cm.load(kind, text))
+    except ValidationError as e:
+        for m in cm.messages(e):
+            err(path, f"front matter: {m}")
+        return raw
 
 
 graph_ids, graph_sources, prefixes, caps = set(), [], {}, 0
@@ -71,22 +86,18 @@ for team, p in prefixes.items():
         slug = name.rsplit(".", 1)[0]
         text = open(path).read()
         if name.endswith(".feature"):
-            head = dict(re.findall(r"^# (id|status|steward|capability): (\S+)", text, re.M))
-            meta, kind, want = head, "specification", f"{p}:catalog/specification/{slug}"
-            if head.get("capability") not in graph_ids:
-                err(path, f"capability {head.get('capability')} is not a graph node")
+            kind, want = "specification", f"{p}:catalog/specification/{slug}"
+            meta = front_matter(path, text, kind)
+            if meta.get("capability") not in graph_ids:
+                err(path, f"capability {meta.get('capability')} is not a graph node")
         elif name.endswith(".md"):
-            meta = front_matter(path, text)
-            if meta is None:
-                continue
-            if folder == "knowledge-catalog":
-                kind, want = "glossary", f"{p}:catalog/glossary"
-            elif name == "errors.md":
-                kind, want = "errors", f"{p}:catalog/errors"
-            elif folder in KINDS:
-                kind, want = KINDS[folder], f"{p}:catalog/{KINDS[folder]}/{slug}"
-            else:
+            kind = cm.kind_of(path)
+            if kind is None:
                 err(path, "file is in no known catalog folder")
+                continue
+            want = f"{p}:catalog/{kind}" if kind in ("glossary", "errors") else f"{p}:catalog/{kind}/{slug}"
+            meta = front_matter(path, text, kind) if kind != "state-model" else cm.raw_front_matter(text)
+            if meta is None:
                 continue
         else:
             err(path, "unexpected file type")
@@ -110,7 +121,7 @@ for path, (kind, meta, text, p, slug) in files.items():
             err(path, f"graph_nodes names {n}, which is not a graph node")
     srcs = meta.get("sources") if isinstance(meta.get("sources"), list) else []
     for s in srcs:
-        s = str(s)
+        s = cm.source_text(s)
         tok = s.split()[0] if s.split() else ""
         if re.match(r"^[a-z]+:rag/", tok) and tok not in rag_ids:
             err(path, f"source {tok} is not in a RAG manifest")

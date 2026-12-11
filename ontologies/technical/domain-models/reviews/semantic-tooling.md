@@ -418,8 +418,32 @@ Exit criteria:
 
 - **`--check` passes locally.** All eight existing checks give the baseline's output, line for line.
 - **Not done: adding `generate_schema.py --check` to CI.** That waits for a Governance decision (`mgmt-strategy-governance`), with `tech-delivery-practices-tooling` to add the step. Until then, a change to `models.py` without regenerating the schema is caught only by running the check by hand.
+- *Since done:* Governance decided on 11 December 2026 that a generated-file check joins CI as soon as its wave is finished (Management domain map, Decisions from review), and `generate_schema.py --check` now runs in CI.
 
 Wave 3 (models for the catalog front matter) can start.
+
+### Wave 3 result (11 December 2026)
+
+`scripts/catalog_models.py` holds the catalog models: one for each kind of front matter (capability, contract with its context-map link, policy and invariant, glossary, error vocabulary), one for a specification's header (the `# key: value` lines above `Feature:`, a value running on over lines indented with `#` and spaces), and one each for an error-code row and a glossary row. They are strict, like the graph models: a status, rule kind or contract kind outside its list, a version not written `x.y.z`, a missing key or an unknown key is an error. They only read; no entry is rewritten.
+
+`validate_catalog.py` reads every front matter and specification header through the models and reports what a model refuses as an error; `generate_catalog_index.py` reads each entry's status through them. No check reads the rows' cells yet, so the row models are used only by `python3 scripts/catalog_models.py`, which loads everything and proves the front matter unchanged. No new dependency.
+
+Exit criteria:
+
+- **1,779 front-matter files and 699 specification headers load**: 711 capability entries, 953 contracts, 105 policies, 2 invariants, 4 glossaries, 4 error vocabularies. The plan's 1,783 counted the four `log.md` files, which have no front matter, so they have no model.
+- **Same data:** every front matter dumped from its model equals the data YAML reads directly.
+- **Checks unchanged:** all eight checks of the baseline give its output line for line, and `generate_schema.py --check` passes. The one exception is a fix, below: three catalog indexes now count their glossaries correctly.
+- **Rows: 5,011 of 5,012 error codes and 1,808 of 1,809 glossary rows load** (1,809 is wave 0's count). Two rows do not (below).
+- **Planted faults:** twelve faults planted one at a time in Management entries. Every fault the old `validate_catalog.py` caught, the new one catches too; it also catches five it let through (a version as a number, a version not `x.y.z`, an unknown front-matter key, `graph_nodes` as text, a contract with no `supersedes`). Where the old script already reported a fault, the model's message is added beside it.
+
+**Found while modelling** (the data was left as it is):
+
+- **58 sources read as a mapping.** Their text holds `: ` unquoted (for example `context-map.md (section 3, Other Durion teams: Product Teams ...)`), so YAML reads each as a one-key mapping, not as text. The models accept that, and `validate_catalog.py` now reads them back as text, so their paths are checked too; none is missing. Quoting them would be a content edit.
+- **One error-code row has six cells:** `mgmt.undecided.ip-record-holder` (Management `contracts/errors.md`, line 224) lacks the divider between *Retry* and *Rule or decision behind it*. The code is still counted and defined.
+- **One glossary line holds two rows:** in the Product Team glossary (line 20), *Membership need* runs on into *Candidate (person)*, with no line break. So the glossaries hold 1,810 terms in 1,809 rows, and *Candidate (person)* does not show as a row. The Product Team index's count is one short.
+- **Fixed: glossary counts in the catalog indexes.** `generate_catalog_index.py` skipped every row whose text began `| Term`, which drops the header but also eight terms that begin with the word (*Term sheet*, *Termination case* and six others). It now reads the rows through the model, and the Business Support, Management and Product Team indexes count 406, 557 and 465 terms (they said 405, 552 and 463).
+
+Wave 4 (the tool-design models) can start; it depends only on wave 1.
 
 ### Converting the competency questions
 
