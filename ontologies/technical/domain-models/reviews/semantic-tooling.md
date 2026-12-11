@@ -268,3 +268,19 @@ None of these changes a journey's stages, a capability's owner or a specificatio
 - The props the schema README does not list (`hands_to`, `hands_from` and any others the models find) need listing or removing before unknown keys can become errors. That is a schema question for Knowledge Engineering, and it touches every team's graph.
 - Guide 8 step 18 proposes node and edge types (`Operation`, `Permission`, `Event`, `State`, and others) that differ from the representation the schema README uses (`Document` with `props.kind`). The vocabulary follows the README until one is chosen.
 - Competency questions flagged for retest (CLAUDE.md, known gaps) would be the natural next queries after the slice.
+
+## Review by the ontology topic (11 December 2026)
+
+The other agents on the `ontology-and-agents` topic (`.claude/topics.yaml`) read this note. Each **consented with concerns**; none objected and none reported a cross-team conflict. Their proposals are labelled as such and are not decisions.
+
+| Agent | Concern | Their Proposal |
+| --- | --- | --- |
+| `pt-product-ontology` | Rule 25 says checks "are written as SHACL shapes or SPARQL queries". That fixes the format and contradicts "offered, not imposed" (Cross-team conflicts). Workshop for Positivity runs on another stack. | Say "can be", and supply the RDF mapping and shapes as a service. |
+| `pt-product-ontology` | Competency tests "before a release" could become a release gate. | Results go into Catalog stewardship's pre-release report and never block a release. |
+| `pt-product-ontology` | Writing queries for every dependency, impact or placement question is heavy. | Knowledge Engineering supplies query templates; teams automate only the questions they choose. |
+| `mgmt-shared-operations` | Same point on rule 25: under guide README line 29 a team must follow a Proposed rule or record why not. | Word rule 25 as what the checks must achieve, with SHACL and SPARQL as examples. |
+| `mgmt-shared-operations` | Every guideline change is tagged Proposed, but none cites the operating model or a recorded decision. | Before Standards can approve: the steward's answers to questions 1–5, the published RDF mapping, agreement from `tech-architecture-standards` and `tech-delivery-practices-tooling`, then Management consensus with the CTO. |
+| `tech-ai-agent-engineering` | Agrees: no Pydantic contract models feeding MCP schemas (rule 8). But a shared Pydantic model of the operations file shapes what `generate_tools.py` writes into `permissions.yaml`. This repository has no OpenAPI and no MCP tool catalog yet. | The operations models stay repository tooling and stop at the design stage; any operations-to-OpenAPI mapping belongs to MCP tool generation. |
+| `mgmt-strategy-governance` | The knowledge-authority rule holds. Adding checks to `.github/workflows/checks.yml`, and turning shape warnings into errors, need a Governance decision. The `dv:` vocabulary mirrors the schema's type list, so the type list would be defined in two places. | Governance records one decision covering the CI gates and when a warning becomes an error. |
+
+No responsibility moves between teams. Rule review stays with Catalog stewardship & change control.
