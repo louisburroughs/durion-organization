@@ -6,7 +6,7 @@
 # Roles are candidates from the Product Team and Business Support graphs. No times or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: when the handing-over members' access is removed in a transfer and which team's
-#          Delivery engineer approves; which changes need approval when infrastructure runs itself; whether provider
+#          Delivery engineer approves; whether provider
 #          accounts and arrangements pass with the product; what happens when a provider is unavailable.
 Feature: Production infrastructure operation
   Running the product's production hosting and services, including its cloud
@@ -73,3 +73,11 @@ Feature: Production infrastructure operation
     When Product retirement execution orders the switch-off
     And the Delivery engineer approves it
     Then the product is switched off
+
+  # Third open register pt3-047 (production-change-approval-scope); contract guarantee 10.
+  Scenario: An automatic adjustment inside approved limits needs no further approval
+    Given the Delivery engineer has approved limits within which production adjusts itself
+    When production adjusts itself automatically inside those limits
+    Then the adjustment takes effect without a further approval
+    When a change to production would go outside those limits
+    Then it takes effect only once the Delivery engineer has approved it

@@ -92,9 +92,9 @@ operations:
       - fact: "The list of shared vendors"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-        note: "Finance 13 (Product Team): teams consider shared vendors first but are not bound; where it is published is open (contract open question 7)."
+        note: "Finance 13 (Product Team): teams consider shared vendors first but are not bound. A provider on this list is 'used across teams' (The Board, P-16, fourth open register; guarantee 16). Where it is published for the other teams is open (contract open question 7)."
     preconditions: [1, 2]
-    guarantees: [2, 6, 11]
+    guarantees: [2, 6, 11, 16]
     errors:
       - "mgmt.not-found.shared-vendor-contract-not-held"
       - "mgmt.undecided.shared-vendor-contract-content-for-teams"
@@ -106,6 +106,38 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "What of the contract the Product Teams receive, and in which subdomain, is open (contract open question 3)."
+
+  - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing"
+    purpose: "Add a provider to Procurement's published list of shared vendors once a second team uses it or asks to use it for the same kind of service."
+    kind: command
+    when_to_use: >-
+      Use it when a second Durion team (of any team) uses a provider, or asks to use it, for the same kind of
+      service another team already uses it for (The Board, P-16, bss4-070, fourth open register).
+    when_not_to_use: >-
+      Do not use it while only one team uses the provider: that team's account stays its own, within its
+      outside-buying limit (P-07). It signs no contract and moves no team's existing account by itself.
+    inputs:
+      - fact: "That a second team uses a provider, or asks to use it, for the same kind of service"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No context-map row names how a second team's use or request reaches Procurement (contract open question 7)."
+    outputs:
+      - fact: "The list of shared vendors"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        note: "Published, with the provider added."
+    preconditions: []
+    guarantees: [9, 11, 16]
+    errors: []
+    permission: "mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-listing"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the fourth open register (P-16, bss4-070); draft name. What follows for the first team's own account once the provider is listed (a move under a shared contract) is not recorded. No error code is needed for the rule itself."
 
   - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract-end"
     purpose: "Record that the contract with a shared vendor has ended, once the Management Team has decided the exit and, for a replacement, every product has switched or has an agreed fallback."

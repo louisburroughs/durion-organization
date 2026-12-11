@@ -17,6 +17,7 @@ sources:
   - pt:catalog/capability/recovery-exercising
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 ---
 
 # Continuity plan exercising
@@ -53,7 +54,7 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: the
 
 - In *Declaring and coordinating an emergency*, stage 7: a declared emergency has been recorded in Enterprise risk with its binding decisions, and the journey has reached its review (stage 6, closure, comes first; how an emergency is closed is not defined).
 - In *Keeping the corporate continuity plan ready*, stage 4: an exercise is scheduled (journey trigger). How often, and on which scenarios, is not recorded.
-- In *Assuring backup and recovery* (Product Team), stage 8, "Report to corporate continuity": a Product Team's recovery results are reported. No context-map row carries them (open question 4).
+- In *Assuring backup and recovery* (Product Team), stage 8, "Report to corporate continuity": a Product Team's recovery results are reported, on the row SRE to Enterprise risk (fourth open register, mgmt4-056, row 3).
 
 ## Ends when
 
@@ -107,6 +108,6 @@ Not settled; each is an open question:
 1. **Corporate review of a declared emergency.** The journey places this capability at stage 7 but records the gap that no capability names a corporate review of a declared emergency. Whether that review sits here (a declared emergency treated as an unplanned exercise) or needs a capability of its own is not decided.
 2. *Decided 7 December 2026 (steward survey Risk & Compliance 1):* Enterprise risk closes the emergency and its binding decisions are reviewed afterwards, so the review follows closure. The Board did not say where the review sits (open question 1); the survey's recommendation to hold it here as an unplanned exercise was not adopted in the decision.
 3. How often the plan is exercised, which scenarios are rehearsed, and who takes part. Nothing is recorded.
-4. No context-map row carries to Enterprise risk the teams' post-incident review findings (Product Team SRE; Business Support Security operations & incident response), a Product Team's recovery results, or Workplace technology & support's and Brand & corporate communications' part in an exercise.
+4. No context-map row carries to Enterprise risk the teams' post-incident review findings (Product Team SRE; Business Support Security operations & incident response), or Workplace technology & support's and Brand & corporate communications' part in an exercise.
 5. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* continuity input names responsibilities only, so findings name responsibilities, never a person.
 6. Whether any law, insurer or customer contract requires the plan to be exercised, or at what interval (US federal and the states involved, which are not listed; Canada). No source is in the RAG.

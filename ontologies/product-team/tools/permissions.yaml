@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Share the team's ontology quality results and its experience with the methods with the Technical Team's validation tooling, only when the team chooses to; nothing is sent by default.
+  described: true
 - id: pt:permission/campaign-management/propose-campaign-plan
   capability: pt:capability/campaign-management
   kind: command
@@ -1034,8 +1034,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Gather every finding before a release (checks, competency tests, stale permission entries, support's unanswered questions and missing support input) into one pre-release report for Release planning; the report decides nothing.
+  described: true
 - id: pt:permission/catalog-change-control/record-rollback
   capability: pt:capability/catalog-change-control
   kind: command
@@ -1044,8 +1044,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a change of behaviour was rolled back and whether its meaning is withdrawn; the catalog reverts only if the meaning is withdrawn.
+  described: true
 - id: pt:permission/catalog-error-correction/propose-entry-correction
   capability: pt:capability/catalog-error-correction
   kind: command
@@ -1104,8 +1104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand a wrong rule that cannot be put right without remodeling to Product roadmap & improvement, as a scope change.
+  described: true
 - id: pt:permission/catalog-version-history/record-approved-version
   capability: pt:capability/catalog-version-history
   kind: command
@@ -1124,8 +1124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Note on the provenance of evidence already handed over that a source behind it was withdrawn; the note changes no approved meaning.
+  described: true
 - id: pt:permission/catalog-version-history/read-version-in-force
   capability: pt:capability/catalog-version-history
   kind: query
@@ -4294,8 +4294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record an access capability, a named bundle of permissions the permissions record already holds, kept with that record; it adds no permission of its own.
+  described: true
 - id: pt:permission/permissions-catalog-maintenance/check-permission-entries
   capability: pt:capability/permissions-catalog-maintenance
   kind: query
@@ -4444,8 +4444,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a practitioner was recruited for a round of research, and any incentive offered under the team's rule (none, or the same small fixed thank-you for all).
+  described: true
 - id: pt:permission/practitioner-interviews-and-observation/record-session
   capability: pt:capability/practitioner-interviews-and-observation
   kind: command
@@ -5734,8 +5734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a practitioner's written or electronic consent before any session, with a separate yes for recording and for an AI agent taking part.
+  described: true
 - id: pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
   capability: pt:capability/research-privacy-safeguards
   kind: command
@@ -5744,8 +5744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a practitioner has withdrawn from the research, so nothing more is recorded from them.
+  described: true
 - id: pt:permission/research-privacy-safeguards/request-requirement-explanation
   capability: pt:capability/research-privacy-safeguards
   kind: command
@@ -6454,8 +6454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the risk the team accepts when it stays, for now, on a shared asset found faulty or withdrawn.
+  described: true
 - id: pt:permission/shared-model-registration/list-reusable-models
   capability: pt:capability/shared-model-registration
   kind: query
@@ -6534,8 +6534,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the governing team's authorization, or refusal, of another Durion product's reuse of a model it governs; it assigns no intellectual property.
+  described: true
 - id: pt:permission/shared-model-registration/record-adoption-decline
   capability: pt:capability/shared-model-registration
   kind: command
@@ -6544,8 +6544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Share with the registry, only when the team chooses to, a decision not to adopt a registered model and its reason.
+  described: true
 - id: pt:permission/shipped-component-inventory/record-shipped-components
   capability: pt:capability/shipped-component-inventory
   kind: command

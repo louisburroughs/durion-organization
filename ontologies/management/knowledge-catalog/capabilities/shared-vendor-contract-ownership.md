@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-073)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-16, bss4-070)
 ---
 
 # Shared vendor contract ownership
@@ -38,7 +39,7 @@ Procurement subdomain, Shared Operations domain, Management Team. (A subdomain s
 
 Procurement buys and holds the contract for anything the corporation or more than one team uses, such as shared components, AI model accounts and security tests; the Technical Team's build-or-buy outcome is a recommendation, and a single team buys its own within its limits (decisions-steward-survey.md, Shared Operations 7; Business Support decisions, Procurement Advisory 4). Billing provider performance matters pass to Procurement (Shared Operations 8).
 
-Procurement publishes which vendors are shared and holds their contracts; a team considers shared vendors first but is not bound to them, and a product's end leaves shared vendors untouched (Product Team decisions, Finance 13).
+Procurement publishes which vendors are shared and holds their contracts; a team considers shared vendors first but is not bound to them, and a product's end leaves shared vendors untouched (Product Team decisions, Finance 13). A provider is "used across teams" when it is on Procurement's published list of shared vendors; Procurement adds a provider once a second team (of any Durion team) uses it or asks to use it for the same kind of service, and until then the first team's account stays its own, within its outside-buying limit (The Board, P-16, fourth open register, draft).
 
 For an AI model provider, Procurement holds a shared contract with the provider for the corporation, and each team, the Technical Team included for its sandboxes, has its own account under it; the Technical Team keeps selecting the provider (Technical decisions, AI & Agent Engineering 7; Business Support decisions, Coaching & Advice 19). A provider account one Product Team uses alone is that team's own, within its limits (Procurement Advisory 4). Which products depend on which model is recorded in the Technical Team's recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`), not here (Coaching & Advice 19).
 

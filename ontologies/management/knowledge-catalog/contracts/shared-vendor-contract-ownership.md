@@ -33,6 +33,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-018, mgmt3-037)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-16, bss4-070, C13)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -140,4 +141,4 @@ Both edges start at the other capability; they are reported in this run's notes 
 4. Which register holds the signed copy, and how this capability relates to Corporate records keeping in the same stage (entry, open question 3).
 5. How the work on one shared vendor is divided between this capability, corporate vendor management and supplier risk and exit planning (entry, open question 8).
 6. The contract covers the filing, the standing ownership and the hand-over of contract facts for a claim (guarantee 15). Escalation with a shared vendor is decided by Management Team consensus, prepared by the Corporate buyer with the CTO taking part (C-18 extended by the third open register, mgmt3-037; the CTO's part awaits `durion-cto`'s consent); it is recorded in corporate vendor management (`record-vendor-escalation`). A shared vendor's exit stays with Shared Operations 5. For termination, only the order on a replacement is decided (guarantee 12); the end of the contract is recorded by the operation `record-shared-vendor-contract-end`, and `mgmt.not-ready.products-not-switched-to-replacement` names an end asked for while a product has neither switched nor an agreed fallback (open register 2, mgmt2-051).
-7. Where the list of shared vendors is published, and which context-map rows carry it and the per-team AI model provider accounts (guarantees 10 and 11), are not recorded.
+7. What makes a provider "used across teams", and when it joins the list, is decided (The Board, P-16, fourth open register; guarantee 16). The list goes to Product Teams on the row "Contracts with vendors every product depends on, and the published list of shared vendors". Still open: where the list is published for the Business Support and Technical Teams and for Business Support's Sourcing options advice (no row carries it there), how a second team's use or request reaches Procurement (no row names it), and the row for the per-team AI model provider accounts (guarantee 10).

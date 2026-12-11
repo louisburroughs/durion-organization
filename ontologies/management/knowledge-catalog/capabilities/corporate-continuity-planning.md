@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
   - mgmt:catalog/capability/supplier-risk-and-exit-planning
   - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 ---
 
 # Corporate continuity planning
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 
 - Who approves the plan (gap, *Keeping the corporate continuity plan ready*, stage 3).
 - A vendor fails suddenly before the plan addresses it (the supplier-exit journey leads to an emergency declaration).
-- An input reaches the plan over a link no context map records (supplier risk, backup and recovery requirements, emergency access, a Product Team's recovery results).
+- An input reaches the plan over a link no context map records. Supplier risk, backup and recovery requirements, emergency access and a Product Team's recovery results now each have a row (Shared Operations 5 and 8; fourth open register, mgmt4-056).
 
 ## Rules it depends on
 
@@ -104,7 +105,7 @@ Not settled; each is an open question:
 
 1. Who approves the corporate continuity plan (recorded gap, *Keeping the corporate continuity plan ready*, stage 3). The tool design names the accountable role as approver until it is set.
 2. What the plan must hold (which disruptions, which recovery objectives) and how often it is reviewed: nothing is recorded.
-3. No context-map row carries backup and recovery requirements from Standards, emergency access arrangements from Workplace technology & support, or a Product Team's recovery results to Enterprise risk. The graph and journeys show each. Supplier risk from Procurement now crosses the row Enterprise risk and Procurement (Shared Operations 5 and 8), and every team's continuity input crosses its report row, the Management Team's included (second confirmation cycle, Q-083 and C-14, 10 December 2026).
+3. *Decided 11 December 2026 (fourth open register, mgmt4-056):* backup and recovery requirements come on a separate row Standards to Enterprise risk (row 1, option A), emergency access arrangements on the row Workplace technology & support to Enterprise risk (row 2: which accounts, never the credentials), and a Product Team's recovery results on the row SRE to Enterprise risk (row 3: a report, never a gate), all taken up here; the cartographer draws them. Supplier risk from Procurement now crosses the row Enterprise risk and Procurement (Shared Operations 5 and 8), and every team's continuity input crosses its report row, the Management Team's included (second confirmation cycle, Q-083 and C-14, 10 December 2026).
 4. Whether the plan is made known to Product Teams, the Business Support Team and the Technical Team, and in what form: the Product Team's backup and recovery journey "comes from" the plan, but no context-map row carries it.
 5. How the plan joins Brand & corporate communications when it is in use: the graph names the coordination; the only row (Enterprise risk to Brand & corporate communications, "Declared emergencies") carries declared emergencies, not the plan.
 6. In *Exiting or replacing a critical vendor*, what the continuity planning step adds to the report to the risk register: whether the plan is revised for each critical vendor's assessed risk, or only checked. The journey names the capability without saying.

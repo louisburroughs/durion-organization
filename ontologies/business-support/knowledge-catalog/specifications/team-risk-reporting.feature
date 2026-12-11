@@ -10,9 +10,11 @@
 #          ontologies/management/domain-models/context-map.md (section 2)
 # Third open register: the link is mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report
 # (bss3-044); when the report goes and its headings are set by The Board's policy decision P-32 (mgmt3-076).
-# Not specified because undecided: what a team risk is; whether a new risk between quarters is reported at once;
-# whether the team's treatment must be agreed before the report goes; whether a residual key-person dependency is
-# reported beyond "key-person risk in aggregate". See Open questions in capabilities/team-risk-reporting.md.
+# Fourth open register: what a team risk is and how it is rated (The Board, P-22, option A); no separate report
+# between quarters (bss4-060, consent); risk insight back (mgmt4-041, bss4-061).
+# Not specified because undecided: whether the team's treatment must be agreed before the report goes; how a
+# residual key-person dependency is put in a small team without pointing to one member. See Open questions in
+# capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
   Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the
   Management Team's enterprise risk owner.
@@ -54,3 +56,18 @@ Feature: Team risk reporting
     When 10 more working days have passed after the due date
     Then the team is shown as "not reported" for that quarter
     And none of the team's work waits on the report
+
+  # The Board, P-22, option A (fourth open register, 11 December 2026).
+  Scenario: Each reported risk is rated for likelihood and harm
+    Given something may or may not happen that would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams
+    When the team puts it in its quarterly risk report
+    Then it is stated in the team's own words under the report's headings
+    And it is rated low, medium or high for likelihood and for harm
+
+  # Fourth open register, bss4-060 (consent).
+  Scenario: A new risk between quarters waits for the next report
+    Given the team has sent its quarterly risk report
+    And the team finds a new risk to its delivery or budget before the quarter ends
+    When the risk can wait for the next report
+    Then no separate report is sent
+    And the risk goes into the next quarterly report under "changes since the last report"

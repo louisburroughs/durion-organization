@@ -102,7 +102,6 @@ operations:
       - "mgmt.not-permitted.exercise-decides-nothing"
       - "mgmt.not-permitted.team-post-incident-review-not-taken-over"
       - "mgmt.undecided.corporate-emergency-review-not-assigned"
-      - "mgmt.undecided.continuity-input-link-not-agreed"
     permission: "mgmt:permission/continuity-plan-exercising/record-findings"
     callers:
       roles:
@@ -110,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the corporate review of a declared emergency sits here and inputs with no context-map row are open (contract open questions 1 and 4). Decided 7 December 2026: the review follows closure and findings name responsibilities only (contract guarantees 8 and 9; steward survey Risk & Compliance 1 and 7); their error codes are not yet defined."
+    open_note: "Whether the corporate review of a declared emergency sits here, and the inputs that still cross no context-map row (a team's post-incident review findings; Workplace technology & support's part in an exercise), are open (contract open questions 1 and 4). The three continuity inputs of mgmt3-046 have rows (fourth open register, mgmt4-056), so continuity-input-link-not-agreed is no longer raised here. Decided 7 December 2026: the review follows closure and findings name responsibilities only (contract guarantees 8 and 9; steward survey Risk & Compliance 1 and 7); their error codes are not yet defined."
 
   - id: "mgmt:operation/continuity-plan-exercising/read-findings"
     purpose: "Read what exercises of the plan, and declared emergencies, have shown."

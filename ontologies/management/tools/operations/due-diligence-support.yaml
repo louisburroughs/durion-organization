@@ -59,7 +59,7 @@ operations:
         from: "mgmt:subdomain/strategy"
         personal_data: true
         required: conditional
-        note: "When the counterparty to a company-level transaction or product sale asks; it stays behind Strategy's anti-corruption layer (mgmt3-055). Row 167 is to be widened for this direction."
+        note: "When the counterparty to a company-level transaction or product sale asks; it stays behind Strategy's anti-corruption layer (mgmt3-055). Row 167 is widened for this direction and realized by mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers."
     outputs:
       - fact: "The drafted answer, for approval"
         to: "mgmt:role/investor-relations-officer"
@@ -260,10 +260,26 @@ operations:
       moment: before_effect
       what_is_approved: "That these financial findings on the counterparty go to Strategy as drafted."
     open: true
-    open_note: "Added by the third open register (mgmt3-055, 10 December 2026; Q-088). Row 167 has no cross-domain contract, so no event is defined; the request side is Strategy's to write. Where the counterparty is a person, the personal-data flags are to be reviewed by Data Management & Security."
+    open_note: "Added by the third open register (mgmt3-055, 10 December 2026; Q-088). Row 167 is realized by mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers (fourth open register, mgmt4-007), which this operation emits on; the request side and its event are Strategy's to name. Where the counterparty is a person, the personal-data flags are to be reviewed by Data Management & Security."
+
+events:
+  - id: "mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over"
+    direction: emits
+    fact: "Financial diligence findings on the counterparty"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings"
+  - id: "mgmt:event/due-diligence-support/counterparty-answer-released"
+    direction: emits
+    fact: "The answer released, for the counterparty"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "mgmt:operation/due-diligence-support/issue-due-diligence-answer"
 
 open_questions:
-  - "No event is defined: the answer to an investor goes to an external party through an anti-corruption layer, and no cross-domain contract realizes row 167 with Strategy (the counterparty's request in and the cleared answer back; the request for diligence on a counterparty in and the findings back)."
+  - "The answer to a prospective investor goes to an external party through an anti-corruption layer, so no event is defined for it. Row 167 with Strategy is realized by a cross-domain contract (fourth open register, mgmt4-007) with two draft event ids emitted here; the requests coming in from Strategy have no event until Strategy names them, and no Strategy operation consumes the two events yet."
   - "The permission for hand-over-counterparty-financial-findings is added with scripts/generate_tools.py; mgmt.not-permitted.counterparty-contact-outside-strategy is new and needs adding to errors.md."
   - "No operation records a withdrawal of the request; mgmt.withdrawn.due-diligence-request-withdrawn is listed where it can surface."
   - "The mode's rule puts an approval block on propose-due-diligence-answer and issue-due-diligence-answer as well as on the approval itself; whether one person's approval of the release is enough for all three is for the Technical Team's method and the steward."

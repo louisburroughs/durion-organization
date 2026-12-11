@@ -8,14 +8,16 @@
 #          ontologies/technical/domain-models/domain-map.md (Consensus decisions & escalation; purpose
 #          "Demonstrate, don't police"), context-map design rules (no routine approval gates),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12 and 13),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-75: the share is 20%)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-75: the share is 20%),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-25: counted in planned
+#          person-days from the team's work plan; tech4-042: only the escalation route of Experimentation &
+#          Innovation 12 is superseded)
 # rules: pt:catalog/invariant/consensus-not-voting (points 1 and 2);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions;
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # "Agenda draft" and "agreed research agenda" are proposed names: the first for what stage 3 of
 # Setting the research agenda drafts, the second the journey's outcome wording.
-# Not covered, because undecided: how the research capacity the share is taken from is measured; how candidate topics
-# are ranked; whether an unchosen candidate is set aside with a
+# Not covered, because undecided: how candidate topics are ranked; whether an unchosen candidate is set aside with a
 # reason; whether strategic themes or technical priorities bind the agenda; how the agreed agenda reaches
 # Team work planning. See Open questions in capabilities/research-agenda-setting.md.
 Feature: Research agenda setting
@@ -51,6 +53,13 @@ Feature: Research agenda setting
     When the Technology researcher takes it up alone within the share
     Then it goes to Practical experimentation as a chosen topic recorded against the share
     And a topic beyond the share goes on only with the team's consensus
+
+  Scenario: The scouted-work share is counted in planned person-days
+    Given the agreed research agenda plans a number of person-days for research in this cycle, in the team's work plan
+    And scouted work taken up alone has already used 20% of those person-days
+    When the Technology researcher wants to take up another scouted topic alone in the same cycle
+    Then the topic does not go on alone because the scouted-work share is used up
+    And it goes to the team's consensus on the agenda
 
   Scenario: When consensus on a new agenda fails, the previous agenda stands
     Given the Technical Team has an agreed research agenda

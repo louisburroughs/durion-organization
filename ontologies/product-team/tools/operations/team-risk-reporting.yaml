@@ -11,6 +11,8 @@
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028, pt-029, pt-030, pt-031, pt-038)
 # Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017, pt2-036)
 # Source: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32; R-26; R-34)
+# Source: ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22: what a team risk is;
+#   P-40: the cycle as P-32 says) and FINAL-SET.md (mgmt4-041: the risk insight event), 11 December 2026.
 id: "pt:tools/operations/team-risk-reporting"
 status: draft
 steward: TBD
