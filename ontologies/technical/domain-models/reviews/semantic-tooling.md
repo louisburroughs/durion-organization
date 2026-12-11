@@ -465,6 +465,32 @@ Exit criteria, all met:
 
 Wave 5 (the RDF export) can start: it needs wave 1 and the M2 answer, both done.
 
+### Wave 5 result (11 December 2026)
+
+`python3 scripts/export_rdf.py` writes the four graphs together as one Turtle file, `build/rdf/knowledge-graph.ttl`, which is never committed. It then reads the file back and checks it. It follows "The RDF mapping" and "How journey structure survives the qualified-edge mapping" above. It reads the graphs through the models, which tell it which props hold an id, and it uses rdflib 7.6.0, pinned as The Board's library decision asked.
+
+- **Base IRI:** a placeholder, `https://ontology.durion.invalid`, as decision 4 asked. `.invalid` is a top-level domain reserved never to resolve, so no real domain is invented, and changing it is one line.
+- **Prefixes:** one per team and kind. The plan's example wrote `ptcap:`; the export spells each one out (`pt-capability:`), so it reads as the id does. Where a short name cannot hold an id (a stage, a branch, an edge node), the full IRI is written.
+- **Order:** lists of plain values (`hands_to`, `subdomains`, `mode_secondary`) are written as RDF lists, so their order survives. A stage's roles are written as plain links, so their order is not kept; no check depends on it.
+
+Exit criteria, all met:
+
+| Count | RDF | Expected |
+| --- | ---: | ---: |
+| Typed resources (one per node) | 5,096 | 5,096 |
+| Definition records (which file defines each node, and where) | 5,096 | 5,096 |
+| Qualified edge nodes | 11,436 | 11,435 edges with props, plus 1 (below) |
+| Plain edge triples | 15,934 | 15,934 distinct source-type-target triples |
+
+- **The difference, reported:** 609 of the 16,543 edges share a source, type and target with another edge and differ only in their props (a journey using a capability at two stages, for example). They are one plain triple and two qualified nodes. One edge has no props but shares its triple with an edge that has props; without a node of its own it would vanish into the other, so it gets a qualified node with no props. That is the one above 11,435.
+- **Reverse check: exact.** The 16,543 edges rebuilt from the RDF equal the YAML edges, props included, on all four graphs. Planting a fault in the exporter (dropping one prop key) makes the check fail and name each edge it changed.
+- **Every prop key is mapped:** no key falls back to the unlisted-key warning.
+- **Journey structure:** all 32 concrete stages with `of` and all 10 deviations link to the shape's stage nodes; every `uses` edge with a stage links to its stage node.
+
+**Not done: the export is not in CI.** Governance's rule is that a new check of this kind first joins CI as a report that does not fail it. Adding it would also add rdflib to CI (about 18 seconds a run). That waits for The Board's go-ahead.
+
+Wave 6 (new SHACL shapes, as warnings) can start: it needs wave 5.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

@@ -53,6 +53,7 @@ scripts/generate_catalog_index.py  writes index.md for each knowledge catalog an
 scripts/journey.py          takes one journey through phases 5 to 8: `next` (which journey), `plan` (the worklist and agent runs), `apply` (carries the agents' notes into errors.md, the glossaries, the graphs and the tools files, runs every check, writes the review notes)
 scripts/validate_tools.py   checks every tool design against the graphs, the contracts and the error vocabularies
 scripts/generate_tools.py   assembles each team's permissions.yaml, access-capabilities.yaml and lexicon.yaml from its operations files
+scripts/export_rdf.py       writes the four graphs as RDF (Turtle) to build/rdf/ (not committed) and checks it against the YAML: counts and a reverse check of every edge; needs rdflib
 scripts/migration_baseline.py  wave 0 of the semantic-tooling migration: counts the content and saves every check's output to build/migration-baseline/ (not committed)
 scripts/generate_diagrams.py  writes each team's generated diagrams (subdomain links per domain, external parties, each other team, candidate roles) and the image blocks in context-map.md from the context-map tables and graph.yaml
 .claude/
