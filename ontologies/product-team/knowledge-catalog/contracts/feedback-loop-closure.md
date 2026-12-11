@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-046 codes 52 and 56)
+  - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-020, pt4-024)
 ---
 
 # Feedback loop closure: capability contract
@@ -108,7 +109,7 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 ## Open questions
 
 1. Whether reporting back to customers sits in Customer feedback & discovery (the capability is a proposal).
-2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery. Needs agreement from `pt-product-evolution`.
+2. Settled: the row "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome, for closing the loop with the customers who gave the feedback" is drawn (open register 3, pt3-046 code 56), so `pt.undecided.roadmap-outcome-handover-not-agreed` is no longer raised here and is for the steward to retire (open register 4, pt4-020). Still open: no cross-domain contract or event carries the row (`pt-product-evolution` owns it).
 3. Settled (steward survey, Product Evolution 19): customers are reached through Customer success & accounts and Customer support. Still open: how customers are split between them, and the context-map rows that carry the reply.
 4. Settled (open register 3, pt3-046 code 52): feedback the round did not consider is acknowledged as received and kept for a later round; no date is promised unless the item is agreed and handed to planning (guarantees 8 and 9). What is said of an item held but not scheduled follows the same two rules.
 5. Whether one reply goes per customer, per item of feedback or per round.

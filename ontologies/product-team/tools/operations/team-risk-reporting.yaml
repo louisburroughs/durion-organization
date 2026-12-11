@@ -143,7 +143,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before it is put to the team for consensus."
     open: true
-    open_note: "What a team risk is, is open (contract open question 2). The cycle and the report's content are set by P-32 (quarterly; within 15 working days of quarter end; third open register), Enterprise risk's policy content; pt.undecided.team-risk-reporting-cycle-not-defined stays listed until Enterprise risk's policy entry states it."
+    open_note: "Settled (P-22, 11 December 2026): what a team risk is. The cycle and the report's content are set by P-32 and confirmed by P-40 (quarterly; within 15 working days of quarter end), Enterprise risk's policy content; pt.undecided.team-risk-reporting-cycle-not-defined stays listed until Enterprise risk's policy entry states it (P-40)."
 
   - id: "pt:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Record that the team has agreed the drafted report by consensus, so that it may be sent."
@@ -208,7 +208,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 6, 7, 8]
+    guarantees: [1, 2, 6, 7, 8, 10]
     errors:
       - "pt.not-ready.team-risk-report-not-agreed"
       - "pt.not-found.team-risk-report-not-found"
@@ -225,7 +225,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the agreed report is sent to Enterprise risk."
     open: true
-    open_note: "The context-map row to Enterprise risk is implied by Risk & Compliance 5 and L3 and drawn in stage 2; the operation stays open until both maps show it."
+    open_note: "The row Project management to Enterprise risk is drawn two-way in the Product Team map (L3); no cross-domain contract for it is written, so no event is emitted (contract, Links)."
 
   - id: "pt:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read the team's agreed risk report for a cycle."
@@ -265,7 +265,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the report until the context-map row from Project management to Enterprise risk is drawn."
+  - "No event is written: no cross-domain contract carries the report on the row Project management to Enterprise risk (Business Support's matching row has mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report; the Product Team's counterpart is Enterprise risk's to write)."
   - "Delivery risk and AI-agent risk arrive as input facts on the rows DevOps to Project management and SRE to Project management (open register 2, pt2-017, pt2-036), not as consumed events: this design names no cross-domain contract for either row, and an event keeps its own route."
   - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 5)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."

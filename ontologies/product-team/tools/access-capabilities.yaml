@@ -482,9 +482,9 @@ access_capabilities:
   roles:
   - pt:role/product-engineer
 - id: pt:access/catalog-version-history
-  label: TODO
-  description: TODO
-  described: false
+  label: Noting a withdrawn source
+  description: Note on the provenance of evidence already handed over that a source behind it was withdrawn, without changing approved meaning.
+  described: true
   permissions:
   - pt:permission/catalog-version-history/record-source-withdrawal-note
   basis: owned_by
@@ -2582,9 +2582,9 @@ access_capabilities:
   roles:
   - pt:role/team-purchasing-coordinator
 - id: pt:access/permissions-catalog-maintenance
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording access capabilities
+  description: Record an access capability, a named bundle of permissions the permissions record already holds, with that record.
+  described: true
   permissions:
   - pt:permission/permissions-catalog-maintenance/record-access-capability
   basis: owned_by
@@ -2711,9 +2711,9 @@ access_capabilities:
   roles:
   - pt:role/product-engineer
 - id: pt:access/practitioner-interviews-and-observation
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording practitioner recruitment
+  description: Record that a practitioner was recruited for a round of research, and any incentive offered under the team's rule. Holds personal data.
+  described: true
   permissions:
   - pt:permission/practitioner-interviews-and-observation/record-practitioner-recruitment
   basis: owned_by
@@ -3595,9 +3595,9 @@ access_capabilities:
   roles:
   - pt:role/team-finance-steward
 - id: pt:access/research-privacy-safeguards
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording practitioner consent and withdrawal
+  description: Record a practitioner's written or electronic consent before any session, and a withdrawal, so nothing more is recorded from them. Holds personal data.
+  described: true
   permissions:
   - pt:permission/research-privacy-safeguards/record-practitioner-consent
   - pt:permission/research-privacy-safeguards/record-practitioner-withdrawal
@@ -4085,9 +4085,9 @@ access_capabilities:
   roles:
   - pt:role/team-purchasing-coordinator
 - id: pt:access/shared-asset-dependency-tracking
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording a dependency risk
+  description: Record the risk the team accepts when it stays, for now, on a shared asset found faulty or withdrawn.
+  described: true
   permissions:
   - pt:permission/shared-asset-dependency-tracking/record-dependency-risk
   basis: owned_by
