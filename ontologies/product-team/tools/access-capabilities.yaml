@@ -101,6 +101,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/architecture-and-framework-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/architecture-and-framework-selection/request-standard-change
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/architecture-decision-contribution
   label: Contribute operability and reliability to architecture choices
   description: Draft considerations into an architecture choice and look up the recorded decisions the product is deployed and run to.
@@ -1012,6 +1021,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/customer-environment-and-data-migration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-environment-and-data-migration/dispose-unaccepted-environment
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/customer-environment-closing
   label: Closing a departing customer's environment
   description: Preparing, approving or declining, carrying out and confirming the closure of a departing customer's environment and the return or deletion of its data.
@@ -1296,6 +1314,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/onboarding-specialist
+- id: pt:access/deadlock-escalation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/deadlock-escalation/withdraw-escalation
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/deadlock-escalation-preparation
   label: Preparing an escalation
   description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
@@ -1582,6 +1609,15 @@ access_capabilities:
   - pt:role/product-designer
   - pt:role/work-coordinator
   - pt:role/delivery-engineer
+- id: pt:access/feedback-collection-and-consolidation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/feedback-collection-and-consolidation/issue-improvement-feedback-evidence
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/flag-expansion-opportunities
   label: Flag expansion opportunities
   description: Record an expansion opportunity that the team's usage or customer analysis shows, for the Customer success partner to decide on.
@@ -2387,6 +2423,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
+  - pt:permission/member-selection-and-hiring/read-fitting-recruiting-partners
   - pt:permission/member-selection-and-hiring/request-screening
   - pt:permission/member-selection-and-hiring/request-training
   - pt:permission/member-selection-and-hiring/record-hire-outcome
@@ -2578,6 +2615,15 @@ access_capabilities:
   - pt:permission/product-purchasing/approve-order
   - pt:permission/product-purchasing/decline-order
   - pt:permission/product-purchasing/read-order
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/outside-service-contracting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/outside-service-contracting/request-vendor-check
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
@@ -2805,6 +2851,15 @@ access_capabilities:
   described: true
   permissions:
   - pt:permission/price-setting/request-price-outside-limit
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
+- id: pt:access/price-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/price-setting/request-pricing-advice
   basis: owned_by
   roles:
   - pt:role/pricing-steward
@@ -3074,6 +3129,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/product-purchasing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-purchasing/request-budget-and-limit-guidance
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -3213,25 +3277,23 @@ access_capabilities:
   roles:
   - pt:role/incident-coordinator
 - id: pt:access/production-ai-agent-oversight
-  label: Oversee the product's AI agent
-  description: Watch the agent's action trail, restrict or restore it, dispose of the trail under the retention schedule and report the agent's risk to Enterprise risk.
-  described: true
-  permissions:
-  - pt:permission/production-ai-agent-oversight/propose-agent-control-change
-  - pt:permission/production-ai-agent-oversight/approve-agent-control-change
-  - pt:permission/production-ai-agent-oversight/decline-agent-control-change
-  - pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
-  - pt:permission/production-ai-agent-oversight/issue-agent-risk-report
-  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
-  basis: owned_by
-  roles:
-  - pt:role/site-reliability-engineer
-- id: pt:access/production-ai-agent-oversight
   label: Report the AI agent's risk to the team's risk report
   description: Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report.
   described: true
   permissions:
   - pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/production-ai-agent-oversight
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/production-ai-agent-oversight/approve-agent-control-change
+  - pt:permission/production-ai-agent-oversight/decline-agent-control-change
+  - pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
+  - pt:permission/production-ai-agent-oversight/issue-agent-risk-report
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
@@ -3614,6 +3676,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/practitioner-researcher
+- id: pt:access/responsibility-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/responsibility-allocation/request-emergency-access
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.

@@ -1736,6 +1736,16 @@ permissions:
   ai_agent: unattended
   description: Run the released compatibility check in the team's own pipeline on two versions of the team's contract and see the findings; nothing is changed.
   described: true
+- id: tech:permission/contract-compatibility-checking/issue-fault-warning
+  capability: tech:capability/contract-compatibility-checking
+  kind: command
+  operations:
+  - tech:operation/contract-compatibility-checking/issue-fault-warning
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/contract-compatibility-checking/list-compatibility-check-releases
   capability: tech:capability/contract-compatibility-checking
   kind: query
@@ -2206,6 +2216,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder draft, with or without an AI agent's help, the referral of an issue the Technical Team has not resolved by consensus, including the steps already taken; the draft stays in the team.
   described: true
+- id: tech:permission/escalation-to-management/record-facilitation-request
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-facilitation-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/escalation-to-management/close-facilitation-request
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/close-facilitation-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/escalation-to-management/hand-over-escalation
   capability: tech:capability/escalation-to-management
   kind: command
@@ -2816,6 +2846,36 @@ permissions:
   ai_agent: with_person
   description: Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices.
   described: true
+- id: tech:permission/learning-effectiveness-review/write-feedback-summary
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/write-feedback-summary
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/record-feedback-legal-hold
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/record-feedback-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/delete-raw-feedback
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/delete-raw-feedback
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/learning-effectiveness-review/hand-over-materials-feedback
   capability: tech:capability/learning-effectiveness-review
   kind: command
@@ -3976,6 +4036,16 @@ permissions:
   ai_agent: unattended
   description: Run the OpenAPI generation in a Product Team's own pipeline to produce that product's OpenAPI document from its API source.
   described: true
+- id: tech:permission/openapi-specification-generation/issue-fault-warning
+  capability: tech:capability/openapi-specification-generation
+  kind: command
+  operations:
+  - tech:operation/openapi-specification-generation/issue-fault-warning
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/openapi-specification-generation/list-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: query
@@ -4026,6 +4096,16 @@ permissions:
   ai_agent: with_person
   description: See the patterns in the pattern catalog and what each draws on.
   described: true
+- id: tech:permission/pattern-catalog-curation/withdraw-catalog-pattern
+  capability: tech:capability/pattern-catalog-curation
+  kind: command
+  operations:
+  - tech:operation/pattern-catalog-curation/withdraw-catalog-pattern
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/permissions-file-tooling/publish-permissions-file-tooling
   capability: tech:capability/permissions-file-tooling
   kind: command
@@ -4226,6 +4306,26 @@ permissions:
   ai_agent: none
   description: Record that the team has decided by consensus to decline a placed person, with a team-level reason that compares no people, and give the decline to Talent acquisition as an uncompleted placement.
   described: true
+- id: tech:permission/placed-person-admission/record-decline-record-legal-hold
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/record-decline-record-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/placed-person-admission/dispose-decline-record
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/dispose-decline-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/placed-person-admission/read-admission-status
   capability: tech:capability/placed-person-admission
   kind: query
@@ -5056,6 +5156,26 @@ permissions:
   ai_agent: none
   description: Lets a person record the results of completed joint research with a partner so that promising results can go on to generalization and validation. It publishes nothing. No AI agent may use it.
   described: true
+- id: tech:permission/research-partnership-coordination/request-partnership-agreement
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/request-partnership-agreement
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/research-partnership-coordination/request-research-agreement
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/request-research-agreement
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/research-partnership-coordination/list-research-partnerships
   capability: tech:capability/research-partnership-coordination
   kind: query
@@ -5136,6 +5256,16 @@ permissions:
   ai_agent: with_person
   description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
   described: true
+- id: tech:permission/responsibility-cover-planning/request-emergency-access
+  capability: tech:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - tech:operation/responsibility-cover-planning/request-emergency-access
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/reuse-readiness-assessment/check-validation-evidence
   capability: tech:capability/reuse-readiness-assessment
   kind: query
@@ -5506,6 +5636,16 @@ permissions:
   ai_agent: unattended
   description: Send the governing team's warning that a registered shared model is faulty or withdrawn to every team recorded as having adopted it, and record what was sent.
   described: true
+- id: tech:permission/shared-model-fault-notification/issue-proposed-version-notice
+  capability: tech:capability/shared-model-fault-notification
+  kind: command
+  operations:
+  - tech:operation/shared-model-fault-notification/issue-proposed-version-notice
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/shared-model-fault-notification/list-fault-warnings
   capability: tech:capability/shared-model-fault-notification
   kind: query
@@ -5936,6 +6076,16 @@ permissions:
   ai_agent: with_person
   description: Read an approved report of the Technical Team's own risks; never a draft.
   described: true
+- id: tech:permission/team-risk-reporting/receive-risk-insight
+  capability: tech:capability/team-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/team-risk-reporting/receive-risk-insight
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/team-work-planning/read-work-plan
   capability: tech:capability/team-work-planning
   kind: query

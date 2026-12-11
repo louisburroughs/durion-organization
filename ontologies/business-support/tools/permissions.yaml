@@ -246,26 +246,6 @@ permissions:
   ai_agent: none
   description: Approve or decline the proposed review mark for the analytics training offer; a person only, never an AI agent.
   described: true
-- id: bss:permission/analytics-training-delivery/withdraw-retired-training-offer
-  capability: bss:capability/analytics-training-delivery
-  kind: command
-  operations:
-  - bss:operation/analytics-training-delivery/withdraw-retired-training-offer
-  personal_data: false
-  approval: true
-  ai_agent: unattended
-  description: Move a retired analytics training offer to the archive once its 90-day notice period has ended, after the Analytics methods steward confirms; it retires nothing and deletes nothing.
-  described: true
-- id: bss:permission/analytics-training-delivery/read-archived-training-offer
-  capability: bss:capability/analytics-training-delivery
-  kind: query
-  operations:
-  - bss:operation/analytics-training-delivery/read-archived-training-offer
-  personal_data: false
-  approval: false
-  ai_agent: unattended
-  description: Read a retired analytics training offer from the archive, marked for reference and not as training to take; open to the teams that take the training, with no request or approval.
-  described: true
 - id: bss:permission/analytics-training-delivery/propose-training-release
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -305,6 +285,26 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Record that approved analytics training was delivered to the team that asked for it, and pass method feedback to the methods steward; records nothing about an individual.
+  described: true
+- id: bss:permission/analytics-training-delivery/withdraw-retired-training-offer
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/withdraw-retired-training-offer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Move a retired analytics training offer to the archive once its 90-day notice period has ended, after the Analytics methods steward confirms; it retires nothing and deletes nothing.
+  described: true
+- id: bss:permission/analytics-training-delivery/read-archived-training-offer
+  capability: bss:capability/analytics-training-delivery
+  kind: query
+  operations:
+  - bss:operation/analytics-training-delivery/read-archived-training-offer
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Read a retired analytics training offer from the archive, marked for reference and not as training to take; open to the teams that take the training, with no request or approval.
   described: true
 - id: bss:permission/anonymised-pattern-sharing/propose-pattern-wording
   capability: bss:capability/anonymised-pattern-sharing
@@ -4176,6 +4176,16 @@ permissions:
   ai_agent: none
   description: Record that a member no longer carries a responsibility, so that it shows as not allocated.
   described: true
+- id: bss:permission/responsibility-allocation/request-emergency-access
+  capability: bss:capability/responsibility-allocation
+  kind: command
+  operations:
+  - bss:operation/responsibility-allocation/request-emergency-access
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/responsibility-cover-planning/list-single-member-dependencies
   capability: bss:capability/responsibility-cover-planning
   kind: query
@@ -5176,6 +5186,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved report of the Business Support Team's own delivery and budget risks; drafts are never shown.
   described: true
+- id: bss:permission/team-risk-reporting/receive-risk-insight
+  capability: bss:capability/team-risk-reporting
+  kind: command
+  operations:
+  - bss:operation/team-risk-reporting/receive-risk-insight
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/team-usage-reporting/issue-usage-report
   capability: bss:capability/team-usage-reporting
   kind: command

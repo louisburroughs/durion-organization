@@ -2401,25 +2401,21 @@ access_capabilities:
   roles:
   - bss:role/privacy-officer
 - id: bss:access/policy-non-conformance-handling
-  label: Handle policy shortfalls
-  description: Record a team's shortfall against a security or privacy policy, work out and record a path to meeting it with the team, pass the open risk to Enterprise risk and close the shortfall when the policy is met.
-  described: true
-  permissions:
-  - bss:permission/policy-non-conformance-handling/record-shortfall
-  - bss:permission/policy-non-conformance-handling/propose-path
-  - bss:permission/policy-non-conformance-handling/record-agreed-path
-  - bss:permission/policy-non-conformance-handling/record-policy-met
-  - bss:permission/policy-non-conformance-handling/read-non-conformance
-  basis: owned_by
-  roles:
-  - bss:role/security-risk-architect
-- id: bss:access/policy-non-conformance-handling
   label: Record risk acceptances and hand over unfollowed paths
   description: Record a team's written, time-limited acceptance of a security risk within the risk appetite, and hand a path the team is not following to consensus facilitation; neither imposes anything on the team.
   described: true
   permissions:
   - bss:permission/policy-non-conformance-handling/record-risk-acceptance
   - bss:permission/policy-non-conformance-handling/hand-over-unfollowed-path
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/policy-non-conformance-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-agreed-path
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
@@ -2971,6 +2967,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/responsibility-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/responsibility-allocation/request-emergency-access
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/restricted-repository-access-control-view
   label: Seeing what a restricted repository holds, to control access to it
   description: Check which restricted repository is provided for a kind of record and read the record of deposits, so that access to restricted records can be granted and reviewed in Identity & access management.
@@ -3507,6 +3512,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/team-purchasing-coordinator
+- id: bss:access/team-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-risk-reporting/receive-risk-insight
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/team-use-of-people-enablement
   label: Use People Enablement's hiring services as a team
   description: 'As the team running its own hiring: pick up the current materials, read the screening result and the partner recommendation it asked for, ask for help engaging a chosen partner, and tell Business Support that the hiring has ended.'

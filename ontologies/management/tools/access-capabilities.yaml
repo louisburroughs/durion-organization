@@ -214,6 +214,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/billing-operations
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-operations/hand-over-billing-and-revenue-data
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/billing-provider-day-to-day-work
   label: Day-to-day work with the billing provider
   description: Take matters in the billing provider's handling of card payments and sales tax up with the provider and keep their outcomes.
@@ -245,6 +254,15 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
   - pt:role/pricing-steward
+- id: mgmt:access/billing-service-configuration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/billing-service-configuration/issue-wind-down-notice
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/board-change-administration
   label: Board change administration
   description: 'Carries a change to the board''s membership from nomination to the register of directors: takes up nominations, has the papers prepared, and approves or declines them.'
@@ -391,6 +409,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/break-glass-access-custody/request-emergency-access-use
   - mgmt:permission/break-glass-access-custody/approve-emergency-access-use
+  - mgmt:permission/break-glass-access-custody/list-held-critical-accounts
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -522,6 +541,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/central-revenue-collection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/central-revenue-collection/record-suspense-money-return
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/certification-evidence-contribution
   label: Contribute evidence to a certification audit
   description: Help gather the evidence for a certification audit from the workplace systems, the asset register and technical knowledge, and see the certifications' status.
@@ -1399,6 +1427,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/dependent-vendor-return
+  label: Returning a vendor every product depends on
+  description: Record, for approval, that a vendor every product depends on goes back to the Technical Team because a check failed or it will not sign on acceptable terms.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/deputy-cover-for-replanning
   label: Seeing deputy cover to replan an absent member's work
   description: Seeing which deputy holds which responsibility of an absent or unavailable member, so that member's work can be replanned.
@@ -1420,16 +1457,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/leaver-device-recovery
-  label: Recovering a leaver's device
-  description: Record that a leaver's device came back, or that it did not and Employment & separation is told; nothing is wiped until the legal hold check clears.
-  described: true
-  permissions:
-  - mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery
-  - mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/disclosure-policy-application
   label: Applying the disclosure policy to one's own material
   description: Reading the policy and checking one's own outside material against it before bringing it to the gate.
@@ -1616,6 +1643,15 @@ access_capabilities:
   - mgmt:permission/employment-agreements/approve-employment-agreement
   - mgmt:permission/employment-agreements/record-agreement-acceptance
   - mgmt:permission/role-and-pay-frameworks/read-published-role
+  basis: owned_by
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/employment-agreements
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/employment-agreements/close-withdrawn-hire-records
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
@@ -2631,6 +2667,25 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/leaver-device-recovery
+  label: Recovering a leaver's device
+  description: Record that a leaver's device came back, or that it did not and Employment & separation is told; nothing is wiped until the legal hold check clears.
+  described: true
+  permissions:
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/leaver-licence-release
+  label: Releasing a leaver's licence
+  description: Record that a leaver's licence is released once the legal hold check has cleared.
+  described: true
+  permissions:
+  - mgmt:permission/renewal-and-licence-tracking/record-licence-release
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/leaver-pay-and-benefits-hand-over
   label: Starting a leaver's final pay and benefits
   description: Pass a decided termination, or the ending of a leaving person's pay and benefits, to Payroll & benefits for settlement.
@@ -3008,16 +3063,6 @@ access_capabilities:
   - mgmt:role/standards-steward
   - mgmt:role/enterprise-risk-officer
   - pt:role/work-coordinator
-- id: mgmt:access/mandatory-change-technical-judgement
-  label: Advise on a mandatory change's scope
-  description: Help prepare a mandatory change with technical judgement on its scope and feasibility, and follow its progress.
-  described: true
-  permissions:
-  - mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
-  - mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
-  basis: contributes
-  roles:
-  - mgmt:role/chief-technology-officer
 - id: mgmt:access/mandatory-change-readiness
   label: Following the readiness of a mandatory change
   description: Record the method and tooling the Technical Team supplies for a declared mandatory change, its notice when they cannot be ready, and what the Management Team decided gives way.
@@ -3029,6 +3074,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/mandatory-change-technical-judgement
+  label: Advise on a mandatory change's scope
+  description: Help prepare a mandatory change with technical judgement on its scope and feasibility, and follow its progress.
+  described: true
+  permissions:
+  - mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
+  - mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/market-intelligence-interpretation
   label: Interpreting market intelligence
   description: Record and read market intelligence on technology trends and on signals for the products and new ventures; the Portfolio steward also records key-account input.
@@ -3094,6 +3149,16 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/member-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/member-selection/request-screening
+  - mgmt:permission/member-selection/request-training
+  basis: owned_by
+  roles:
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/member-tmlu-record-keeping
   label: Keeping the Management Team members' TMLU records
   description: Recording, checking and reading the TMLUs Management Team members agreed by consensus, closing a record, recording a legal hold on it, disposing of a record when its time is up, and handing over an original for a termination case.
@@ -3152,6 +3217,15 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/non-payment-service-stop/record-subscription-end
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
+- id: mgmt:access/non-payment-service-stop
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/non-payment-service-stop/issue-stopped-subscription-reminder
   basis: owned_by
   roles:
   - mgmt:role/billing-operations-specialist
@@ -3916,6 +3990,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/realigned-agreement-checking
+  label: Checking a realigned service agreement
+  description: Check, as a follow-up, an agreement realigned to a changed service standard and name any method it makes binding that Standards has not approved.
+  described: true
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-realigned-agreement
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/regulator-history-keeping
   label: Keeping the regulator history
   description: Records dealings with regulators, reads the history and reviews what was recorded.
@@ -3970,15 +4053,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/leaver-licence-release
-  label: Releasing a leaver's licence
-  description: Record that a leaver's licence is released once the legal hold check has cleared.
-  described: true
-  permissions:
-  - mgmt:permission/renewal-and-licence-tracking/record-licence-release
-  basis: owned_by
-  roles:
-  - mgmt:role/corporate-buyer
 - id: mgmt:access/report-to-investors
   label: Report to investors and shareholders
   description: Draft reports to investors and shareholders, approve or decline them, deliver what was approved and read what was delivered.
@@ -4206,6 +4280,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-agreement-reading
+  label: Read the service agreements for Business Support services
+  description: See what is agreed for a Business Support service, to keep the catalog and service levels in step or to route requests.
+  described: true
+  permissions:
+  - mgmt:permission/service-agreement-management/read-agreement-in-force
+  basis: cross-team-caller
+  roles:
+  - bss:role/service-catalog-owner
+  - bss:role/service-request-coordinator
+  - bss:role/service-demand-analyst
 - id: mgmt:access/service-agreement-recording
   label: Drafting and recording shared-service agreements
   description: Draft a first service agreement, record it once both parties agree, and record its renewals and the realignments a changed service standard makes.
@@ -4218,17 +4303,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
-- id: mgmt:access/service-agreement-reading
-  label: Read the service agreements for Business Support services
-  description: See what is agreed for a Business Support service, to keep the catalog and service levels in step or to route requests.
-  described: true
-  permissions:
-  - mgmt:permission/service-agreement-management/read-agreement-in-force
-  basis: cross-team-caller
-  roles:
-  - bss:role/service-catalog-owner
-  - bss:role/service-request-coordinator
-  - bss:role/service-demand-analyst
 - id: mgmt:access/service-performance-reviewing
   label: Reviewing shared-service performance
   description: Compare a shared service's reported measures with its agreement, draft the review, approve or decline it, and read the approved result to agree and follow up improvements.
@@ -4239,15 +4313,6 @@ access_capabilities:
   - mgmt:permission/service-performance-review/approve-review
   - mgmt:permission/service-performance-review/decline-review
   - mgmt:permission/service-performance-review/read-review-result
-  basis: owned_by
-  roles:
-  - mgmt:role/shared-services-agreement-owner
-- id: mgmt:access/realigned-agreement-checking
-  label: Checking a realigned service agreement
-  description: Check, as a follow-up, an agreement realigned to a changed service standard and name any method it makes binding that Standards has not approved.
-  described: true
-  permissions:
-  - mgmt:permission/service-standards-alignment/check-realigned-agreement
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
@@ -4310,6 +4375,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
+  - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-listing
   - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
   - mgmt:permission/shared-vendor-contract-ownership/hand-over-contract-facts
   basis: owned_by
@@ -4420,15 +4486,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/standards-proposer
-- id: mgmt:access/standards-exception-lapse-review
-  label: Reviewing a standards exception at its lapse
-  description: Record whether a granted exception to a standard ends, is renewed or becomes a change to the standard when it lapses.
-  described: true
-  permissions:
-  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
-  basis: owned_by
-  roles:
-  - mgmt:role/standards-steward
 - id: mgmt:access/standards-exception-deciding
   label: Decide exceptions and shortfalls
   description: Receive exception requests and shortfall reports, prepare assessments and grant or refuse exceptions.
@@ -4440,6 +4497,15 @@ access_capabilities:
   - mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception
   - mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
   - mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/standards-exception-lapse-review
+  label: Reviewing a standards exception at its lapse
+  description: Record whether a granted exception to a standard ends, is renewed or becomes a change to the standard when it lapses.
+  described: true
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-lapse-review
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
@@ -4597,15 +4663,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
-- id: mgmt:access/dependent-vendor-return
-  label: Returning a vendor every product depends on
-  description: Record, for approval, that a vendor every product depends on goes back to the Technical Team because a check failed or it will not sign on acceptable terms.
-  described: true
-  permissions:
-  - mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return
-  basis: owned_by
-  roles:
-  - mgmt:role/corporate-buyer
 - id: mgmt:access/supplier-risk-and-exit-preparation
   label: Assess supplier risk and prepare exits
   description: Prepare, accept or decline the assessment of the risk of losing a vendor Durion depends on and the plan for leaving or replacing it.
@@ -4666,6 +4723,15 @@ access_capabilities:
   - mgmt:role/billing-operations-specialist
   - mgmt:role/payables-specialist
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/support-effect-approval
+  label: Approving a support resolution that cannot be undone
+  description: Confirm, as a person, a support resolution's effect that cannot be undone or reaches outside the corporation before it takes effect.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-support-agent
 - id: mgmt:access/take-cash-receipts-into-the-cash-plan
   label: Take cash receipts into the cash plan
   description: Read the revenue collected and have the cash receipts supplied for the cash forecast.
@@ -5373,6 +5439,7 @@ access_capabilities:
   described: false
   permissions:
   - mgmt:permission/workplace-asset-register/record-device-asset-status
+  - mgmt:permission/workplace-asset-register/request-overdue-device-decision
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -5460,12 +5527,3 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
-- id: mgmt:access/support-effect-approval
-  label: Approving a support resolution that cannot be undone
-  description: Confirm, as a person, a support resolution's effect that cannot be undone or reaches outside the corporation before it takes effect.
-  described: true
-  permissions:
-  - mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-support-agent

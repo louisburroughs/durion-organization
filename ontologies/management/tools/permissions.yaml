@@ -386,6 +386,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read what has been invoiced, collected or failed on a customer's subscription.
   described: true
+- id: mgmt:permission/billing-operations/hand-over-billing-and-revenue-data
+  capability: mgmt:capability/billing-operations
+  kind: command
+  operations:
+  - mgmt:operation/billing-operations/hand-over-billing-and-revenue-data
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/billing-provider-management/record-provider-matter
   capability: mgmt:capability/billing-provider-management
   kind: command
@@ -466,6 +476,16 @@ permissions:
   ai_agent: with_person
   description: See how the billing service is set up and whether a change is prepared, in effect or declined; no customer data.
   described: true
+- id: mgmt:permission/billing-service-configuration/issue-wind-down-notice
+  capability: mgmt:capability/billing-service-configuration
+  kind: command
+  operations:
+  - mgmt:operation/billing-service-configuration/issue-wind-down-notice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/board-membership-changes/read-board-change
   capability: mgmt:capability/board-membership-changes
   kind: query
@@ -696,6 +716,16 @@ permissions:
   ai_agent: none
   description: Lets a person see whether a critical account is registered and emergency access to it is held; gives no access to the account.
   described: true
+- id: mgmt:permission/break-glass-access-custody/list-held-critical-accounts
+  capability: mgmt:capability/break-glass-access-custody
+  kind: query
+  operations:
+  - mgmt:operation/break-glass-access-custody/list-held-critical-accounts
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/budget-spend-tracking/record-spend-against-budget
   capability: mgmt:capability/budget-spend-tracking
   kind: command
@@ -834,8 +864,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: Give Product portfolio management Capital planning's part in the answer on a team's funding request, whether and how much the envelopes allow. Decides nothing and changes no envelope or budget.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast
   capability: mgmt:capability/cash-flow-and-treasury-management
@@ -927,6 +956,16 @@ permissions:
   ai_agent: with_person
   description: See what has been collected and attributed for a product, and the receipts held because they could not be attributed; no customer payment details.
   described: true
+- id: mgmt:permission/central-revenue-collection/record-suspense-money-return
+  capability: mgmt:capability/central-revenue-collection
+  kind: command
+  operations:
+  - mgmt:operation/central-revenue-collection/record-suspense-money-return
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/certification-and-external-audits/propose-audit-evidence
   capability: mgmt:capability/certification-and-external-audits
   kind: command
@@ -1605,8 +1644,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Hand Corporate purchasing the need to engage an outside investigator when a fraud suspicion implicates someone in Accounting & financial reporting. Engages no one itself.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1616,8 +1654,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Instruct the engaged outside investigator to investigate, once the investigator has been chosen and a legal hold covering the records has been requested.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/record-investigation-findings
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1627,8 +1664,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Record the facts and the loss the outside investigator has established.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/hand-over-investigation-findings
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1638,8 +1674,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Hand each reader of an outside investigation only what it must act on; Accounting & financial reporting receives only the loss amount and the control failures.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/read-investigation
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1649,8 +1684,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Read where an outside fraud investigation stands and what it found.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/corporate-bonus-rule-setting/propose-bonus-rules
   capability: mgmt:capability/corporate-bonus-rule-setting
@@ -2500,8 +2534,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Hand Governance a settlement, pursuit or agency penalty above the delegated limit for the CEO to decide and sign, or a material matter for the board. Decides nothing itself.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/dispute-settlement-and-resolution/request-service-credit-decision
   capability: mgmt:capability/dispute-settlement-and-resolution
@@ -2511,8 +2544,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Ask the Product Team's Customer success & accounts to decide a service credit that a settlement would include.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome
   capability: mgmt:capability/dispute-settlement-and-resolution
@@ -2582,8 +2614,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: Hand Strategy the approved financial findings of diligence on a counterparty. Never contacts the counterparty and agrees no term.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/emergency-communications-coordination/propose-emergency-messages
   capability: mgmt:capability/emergency-communications-coordination
@@ -2673,8 +2704,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Record that a further referral of a situation already open joins the case the first referral opened.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/emergency-declaration-and-coordination/record-emergency-closure
   capability: mgmt:capability/emergency-declaration-and-coordination
@@ -2684,8 +2714,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: Record that a declared emergency is closed, so its binding decisions stop binding and are marked for review.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/emergency-declaration-and-coordination/record-binding-decision-review
   capability: mgmt:capability/emergency-declaration-and-coordination
@@ -2695,8 +2724,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Record the later review of the binding decisions taken during a closed emergency, and send its result to Governance for the board.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
   capability: mgmt:capability/emergency-declaration-and-coordination
@@ -2868,6 +2896,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that the person has signed and tell intake that an employment agreement is in force.
   described: true
+- id: mgmt:permission/employment-agreements/close-withdrawn-hire-records
+  capability: mgmt:capability/employment-agreements
+  kind: command
+  operations:
+  - mgmt:operation/employment-agreements/close-withdrawn-hire-records
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/employment-eligibility-verification/request-eligibility-verification
   capability: mgmt:capability/employment-eligibility-verification
   kind: command
@@ -2946,8 +2984,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Remind a team whose quarterly risk report is late, and mark it "not reported" for the quarter when 10 more working days pass with no report.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/enterprise-risk-register/read-risk-register
   capability: mgmt:capability/enterprise-risk-register
@@ -3247,8 +3284,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Record the result of testing a prepared finance system configuration change before it may take effect. Puts nothing into effect.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/finance-system-configuration/withdraw-configuration-change
   capability: mgmt:capability/finance-system-configuration
@@ -3258,8 +3294,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: Withdraw a finance system configuration change, returning to the configuration held before it. The data in the system stays as it was.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/finance-system-configuration/record-preservation-instruction
   capability: mgmt:capability/finance-system-configuration
@@ -3269,8 +3304,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: Keep the finance records Compliance names from change and disposal under a legal hold, only where the Compliance officer has judged Accounting not implicated. Takes in no hold notice and no names.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/financial-fraud-controls/record-transaction-check
   capability: mgmt:capability/financial-fraud-controls
@@ -3310,8 +3344,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: Release a payment, claim or card spend a fraud control has held, by a role other than the one that requested it. Never done by an AI agent.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/financial-fraud-investigation/record-investigation
   capability: mgmt:capability/financial-fraud-investigation
@@ -3411,8 +3444,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Compare firms for a financing and draft the instruction to outside financing counsel, for a role holder to choose and confirm. Sends nothing.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction
   capability: mgmt:capability/financing-counsel-instruction
@@ -3422,8 +3454,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Instruct the financing counsel a role holder has chosen, record the engagement, and hand it to Procurement as a purchase. Signs no financing document.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/financing-counsel-instruction/hand-over-financing-dispute
   capability: mgmt:capability/financing-counsel-instruction
@@ -3433,8 +3464,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Hand a financing that has become a dispute to Disputes & claims. Pursues no claim itself.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/fixed-asset-accounting/record-asset-acquisition
   capability: mgmt:capability/fixed-asset-accounting
@@ -3634,8 +3664,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Ask Records management & retention to widen a hold Compliance requested while the facts for a government inquiry are gathered. Places no hold itself.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/government-inquiry-response/request-legal-hold-release
   capability: mgmt:capability/government-inquiry-response
@@ -3645,8 +3674,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Ask Records management & retention to release every hold Compliance requested for a government inquiry, once the inquiry closes.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/government-inquiry-response/request-inquiry-counsel
   capability: mgmt:capability/government-inquiry-response
@@ -3656,8 +3684,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Ask Disputes & claims to instruct outside counsel for a recorded government inquiry that Compliance leads.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/government-inquiry-response/request-facts-and-records
   capability: mgmt:capability/government-inquiry-response
@@ -3917,8 +3944,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: Pass Talent acquisition a condition of employment an insurer requires, with its source, to be kept and published with the other conditions of employment.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/insurance-programme-management/read-insurance-claim
   capability: mgmt:capability/insurance-programme-management
@@ -4770,6 +4796,26 @@ permissions:
   ai_agent: none
   description: Lets the holder see whether a member's resignation has been received in the team and passed on. People only; no AI agent.
   described: true
+- id: mgmt:permission/member-selection/request-screening
+  capability: mgmt:capability/member-selection
+  kind: command
+  operations:
+  - mgmt:operation/member-selection/request-screening
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/member-selection/request-training
+  capability: mgmt:capability/member-selection
+  kind: command
+  operations:
+  - mgmt:operation/member-selection/request-training
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/member-tmlu-agreement/read-tmlu-status
   capability: mgmt:capability/member-tmlu-agreement
   kind: query
@@ -5058,8 +5104,17 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Record the end of a subscription stopped for non-payment and still unpaid 90 days after the stop, and pass it to the Product Team for off-boarding. Off-boards no customer.
-  described: true
+  description: TODO
+  described: false
+- id: mgmt:permission/non-payment-service-stop/issue-stopped-subscription-reminder
+  capability: mgmt:capability/non-payment-service-stop
+  kind: command
+  operations:
+  - mgmt:operation/non-payment-service-stop/issue-stopped-subscription-reminder
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
   described: false
 - id: mgmt:permission/obligations-register-publication/hand-over-identification-request
   capability: mgmt:capability/obligations-register-publication
@@ -5119,8 +5174,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: Give Talent acquisition the register entry of a legally required condition of employment, so the published condition cites it.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/offboarding/record-departure
   capability: mgmt:capability/offboarding
@@ -5300,8 +5354,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: Hand a securities regulator's inquiry about an offering filing to Compliance, which leads every government inquiry. Answers nothing to the regulator.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/operating-procedure-documentation/read-operating-rule
   capability: mgmt:capability/operating-procedure-documentation
@@ -5991,8 +6044,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: Hand a regulator's inquiry about a periodic disclosure to Compliance, which leads every government inquiry. Answers nothing to the regulator.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
@@ -7102,8 +7154,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: Record Tax & statutory filings' decision on a sales tax difference found in what the billing provider handled, before anything is corrected.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/sanctions-and-export-screening/record-party-screening
   capability: mgmt:capability/sanctions-and-export-screening
@@ -7325,6 +7376,16 @@ permissions:
   ai_agent: with_person
   description: May make a held shared vendor contract known to the Product Teams that depend on the vendor.
   described: true
+- id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-listing
+  capability: mgmt:capability/shared-vendor-contract-ownership
+  kind: command
+  operations:
+  - mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -8153,8 +8214,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Register a team's agreed budget once in the books, so that Payables and the spend reports read it from there. Changes no budget.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
   capability: mgmt:capability/team-and-consolidated-bookkeeping
@@ -8894,8 +8954,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Release a planned payment run to the bank, by a Financial controller who holds no payables or scheduling duty. Never done by an AI agent.
-  described: true
+  description: TODO
   described: false
 - id: mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers
   capability: mgmt:capability/vendor-sourcing-and-selection
@@ -9157,6 +9216,16 @@ permissions:
   ai_agent: unattended
   description: Show a leaver's unreturned device as still pending, flagged overdue after 30 days, then with the status Employment & separation's decision gives (written off, recovered or still pending).
   described: true
+- id: mgmt:permission/workplace-asset-register/request-overdue-device-decision
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/request-overdue-device-decision
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/workplace-asset-register/record-software-released
   capability: mgmt:capability/workplace-asset-register
   kind: command
