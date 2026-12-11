@@ -64,12 +64,11 @@ Settled by a domain map or a catalog rule:
 - **What a partner brings is translated at the edge.** A partner's own vocabulary and model do not enter Durion's reusable assets as they are (Technical context map, section 3 and design principle 3).
 - **A university graduates are hired from is not, as such, a research partner.** It is a separate kind of party, handled in Talent Development (steward survey decision, Experimentation & Innovation 11; needs agreement from `tech-talent-development`). Feedback to it about graduates is not this capability's: the existing code `tech.declined.not-a-research-partner` applies, unless a recorded research partnership with that university exists. Even then, nothing about a named graduate is taken in or told here.
 
-- **Nothing is shared before the partnership is agreed.** A research partnership needs the Management Team's agreement and a research agreement before anything is shared with the partner (steward survey decision, Talent Development 11); Strategy agrees by Management Team consensus (Q-084); until both exist, sharing stops with `tech.not-ready.research-partnership-not-agreed`.
+- **Nothing is shared before the partnership is agreed.** A research partnership needs the Management Team's agreement and a research agreement before anything is shared with the partner (steward survey decision, Talent Development 11); Strategy agrees by Management Team consensus (Q-084); until both exist, sharing stops with `tech.not-ready.research-partnership-not-agreed`. The Technology researcher asks for both: the request to Strategy names the partner as an organisation only, with the research question, why a partner is needed, what would be shared and that nothing runs in production (mgmt4-052); the request to Contract support gives Contract counsel the research question, the partner and what would be shared (R-10).
+- **What a research agreement settles.** The Board's P-14 (bss4-068, 11 December 2026): parties and scope; background IP (each side keeps what it brings); results (who owns what each side creates, any licence to the other side; Durion's share recorded by Intellectual property support, any assignment approved by the Management Team); data sharing (no customer or personal data unless the privacy check is on record); publication and Durion's review time; confidentiality; term, ending, return or deletion of shared data; governing law. Contract support writes the agreement; this capability relies on it.
 
 Not settled; each is an open question:
-- What the research agreement settles: ownership of results and intellectual property, data sharing and signature authority are not defined (Open questions 3).
-- Which Management subdomain agrees to a partnership, and on which context-map row (Open questions 2).
-- Shared results are to be published (Open questions 5).
+- Who on Durion's side decides that shared results are published, within the agreement's terms (Open questions 5).
 - A partner withdraws before the joint research is completed (Open questions 6).
 - The other party is not a university or a member of the research community: a vendor or an open-source community connects through other rows of the context map ("tools to evaluate", "components, licences"). What makes a party part of "the research community" is not defined (Open questions 7).
 
@@ -94,7 +93,7 @@ No rule was written for this capability: no domain map, decision or operating-mo
 
 ## Contract
 
-[`../contracts/research-partnership-coordination.md`](../contracts/research-partnership-coordination.md) (draft). No cross-domain contract was written for the external-party row "research partnerships": everything the row carries is open (Open questions 3 and 8).
+[`../contracts/research-partnership-coordination.md`](../contracts/research-partnership-coordination.md) (draft). Cross-domain contracts for the two Q-084 rows (fourth open register, tech4-019): [`../contracts/technology-research-experiments-to-strategy-research-partnership-agreement.md`](../contracts/technology-research-experiments-to-strategy-research-partnership-agreement.md) and [`../contracts/technology-research-experiments-to-contract-support-research-agreement.md`](../contracts/technology-research-experiments-to-contract-support-research-agreement.md) (draft). No cross-domain contract was written for the external-party row "research partnerships": everything the row carries is open (Open questions 4 and 8).
 
 ## Personal data
 

@@ -484,7 +484,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
+  description: Dispose of product records in production whose published period has passed, by P-53's method and after a fresh check that no legal hold covers them.
   described: false
 - id: pt:permission/backup-and-restore-operation/read-backups
   capability: pt:capability/backup-and-restore-operation

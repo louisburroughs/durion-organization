@@ -191,9 +191,9 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/billing-service-configuration
-  label: TODO
-  description: TODO
-  described: false
+  label: Record central billing's answer to a hand-over
+  description: Recording whether central billing configured a hand-over of agreed prices and plans or returned it with reasons, so sales readiness can read it.
+  described: true
   permissions:
   - pt:permission/billing-service-configuration/record-handover-acceptance
   basis: owned_by
