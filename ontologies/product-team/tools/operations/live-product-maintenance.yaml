@@ -44,7 +44,7 @@ operations:
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: conditional
-        note: "When an AI model the product depends on changes or is ending (Finance other 18). By task (R-08): a model change or end of support affecting the product's model integration is received by the Product engineer; a provider exit touching the team's vendor account is passed on for the Team purchasing coordinator, with the Site reliability engineer contributing."
+        note: "When an AI model the product depends on changes or is ending (Finance other 18). By task (R-08): a model change or end of support affecting the product's model integration is received by the Product engineer; the notice is addressed to Product engineering, and a provider exit touching the team's vendor account is for the Team purchasing coordinator to act on at the vendor account, with the Site reliability engineer contributing."
       - fact: "A drafted change to the live product"
         from: "pt:subdomain/product-engineering"
         personal_data: false

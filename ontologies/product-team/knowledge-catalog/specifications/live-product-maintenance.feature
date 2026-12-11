@@ -34,7 +34,7 @@ Feature: Live product maintenance
     Then Product engineering passes it on to Purchasing & outside services
     And Product engineering passes it on to SRE
 
-  # R-08 (The Board, 11 December 2026): provider notices are received by task.
+  # R-08 (The Board, 11 December 2026): provider notices are received by task. L4-26: the notice is addressed to Product engineering; the team's purchasing coordinator acts on the vendor account.
   Scenario: A model provider's notice is received by task
     Given Automation & agent tooling has sent a notice about an AI model provider the product depends on
     When the notice is a model change or end of support that affects the product's model integration

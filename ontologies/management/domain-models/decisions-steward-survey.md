@@ -704,3 +704,12 @@ The items left unsettled after the third open register were gathered into a four
 - Figures that the accepted options fix later: P-01 (dollar figures, at the first operating budget), P-12 (the percentage, at the first audited yearly accounts).
 
 - Reading note (knowledge steward, apply of the fourth open register, 11 December 2026): rows D-02, E-2, Q-086 and Q-087 above and in earlier registers still say "direction" for an escalated hiring decision. They are decision records and are not edited. K-03 (The Board, 10 December 2026) reads that outcome as input to the team (mgmt4-014); the glossary and the error vocabulary now say "input".
+
+### Confirmations (CONFIRMATIONS-4.md)
+
+The Board answered the points left for confirmation on 11 December 2026 ([`CONFIRMATIONS-4.md`](../../management/domain-models/reviews/open-register-4/CONFIRMATIONS-4.md)). Points that concern this team:
+
+- **L4-17.** Stage 3 of `mgmt:journey/escalated-deadlock-resolution` is the right stage for the R-12 roles: it is where the escalation is received.
+- **L4-21.** R-01: when the financial controller is suspected, Accounting is always treated as implicated. It gets only the loss amount and the control failures; the Records manager places the hold.
+- **L4-25.** P-16 applies: the first team holds the model vendor account until Procurement lists the vendor as shared; then Procurement holds the shared contract.
+- The 24 bookkeeping points (L4-01, L4-03 to L4-16, L4-18 to L4-20 and L4-27 to L4-32) were confirmed as applied.

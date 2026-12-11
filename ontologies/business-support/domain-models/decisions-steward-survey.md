@@ -607,3 +607,13 @@ The items left unsettled after the third open register were gathered into a four
 - C15 stays parked: whether P-15's "reason sent to Enterprise risk" also covers the merged line of bss4-057 needs a row from Service usage & demand reporting to Enterprise risk, and only The Board can say it applies.
 - Evidence: E-01 (research notes) are added only after a licence check; E-02 (list of states and provinces) is parked, so state and provincial law is not checked.
 - The conflicts parked in this team's open questions are in `FINAL-SET.md` section 2.
+
+### Confirmations (CONFIRMATIONS-4.md)
+
+The Board answered the points left for confirmation on 11 December 2026 ([`CONFIRMATIONS-4.md`](../../management/domain-models/reviews/open-register-4/CONFIRMATIONS-4.md)). Points that concern this team:
+
+- **L4-02.** `bss.undecided.plan-against-funding-envelope` is retired (bss4-046 settles it).
+- **L4-23.** "Durion people" (pt4-060) means Durion's own people, services and AI agents, as opposed to customers. Identity & access management covers all three; only customers' accounts are made in DevOps.
+- **L4-24.** The disposal of a failed or unaccepted setup (P-18) sits in Customer environment & data migration, not in Customer environment closure. The retention schedule entry is changed to match.
+- **L4-25.** P-16 applies: the first team holds the model vendor account until Procurement lists the vendor as shared; then Procurement holds the shared contract.
+- The 24 bookkeeping points (L4-01, L4-03 to L4-16, L4-18 to L4-20 and L4-27 to L4-32) were confirmed as applied.

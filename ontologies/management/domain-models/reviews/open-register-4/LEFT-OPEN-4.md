@@ -15,6 +15,8 @@ Format as in [`../open-register-3/LEFT-OPEN-3.md`](../open-register-3/LEFT-OPEN-
 
 ## Part 1: To confirm
 
+**Answered on 11 December 2026:** see [`CONFIRMATIONS-4.md`](CONFIRMATIONS-4.md). 24 points were confirmed as applied; L4-02, L4-17, L4-21 to L4-26 were answered one by one. Parts 2 and 3 stay open.
+
 ### Error codes
 
 - **L4-01. Codes retired by reading the decisions** (`apply-4/steward-*.md`). The four stewards retired 50 codes (Management 9, Business Support 9, Product Team 18, Technical 14), each after a search showing no contract table or tool design lists it. Confirm each retirement stands. Codes still cited only in prose and competency questions are listed in each steward's notes.

@@ -658,3 +658,12 @@ The items left unsettled after the third open register were gathered into a four
 - pt4-068 (the Product Team's domain-coupling pairs): not done; its owner, `context-map-cartographer`, draws only what is decided, and `pt-management` and `mgmt-strategy-governance` stand aside.
 - Figures that the accepted options fix later: P-37 (the reserve percentage, at the first operating budget). P-36 sets no company-wide figures; each venture's figures come with its authorization.
 - The conflicts parked in this team's open questions are in `FINAL-SET.md` section 2.
+
+### Confirmations (CONFIRMATIONS-4.md)
+
+The Board answered the points left for confirmation on 11 December 2026 ([`CONFIRMATIONS-4.md`](../../management/domain-models/reviews/open-register-4/CONFIRMATIONS-4.md)). Points that concern this team:
+
+- **L4-23.** "Durion people" (pt4-060) means Durion's own people, services and AI agents, as opposed to customers. Identity & access management covers all three; only customers' accounts are made in DevOps.
+- **L4-24.** The disposal of a failed or unaccepted setup (P-18) sits in Customer environment & data migration. An environment that was never accepted is never closed.
+- **L4-26.** R-08 and Finance other 18 both hold: the notice is addressed to Product engineering; the team's purchasing coordinator acts on the vendor account.
+- The 24 bookkeeping points (L4-01, L4-03 to L4-16, L4-18 to L4-20 and L4-27 to L4-32) were confirmed as applied.
