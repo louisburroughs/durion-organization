@@ -159,7 +159,7 @@ Open (10 December 2026, third open register, `ontologies/management/domain-model
 Open (11 December 2026, fourth open register, `ontologies/management/domain-models/reviews/open-register-4/`; not decided):
 
 - Asking Business Support for candidate screening or hiring-practice training from Membership & hiring (tech4-023, with bss4-014): parked here (C11). Each team names its own request events (bss3-028). Member selection is a slot filler with a binding entry only, so no Technical operation or contract is written for the ask until the shape or the team's own files say where it sits.
-- The member count Membership & hiring gives for a Business Support report: a number only, no names; only yes/no ("fewer than 5") enters the report (bss4-056, all four teams). No Technical operation gives it yet, and which role gives it is a role question (`bss-team-management`).
+- The member count Membership & hiring gives for a Business Support report: a number only, no names; only yes/no ("fewer than 5") enters the report (bss4-056, all four teams). No Technical operation gives it yet, and which role gives it is a role question (`bss-team-management`). Answered on 11 December 2026 (R-01, fifth open register, tech5-074): the Technical Team's `tech:role/membership-coordinator` gives the count, as each team's membership role does; no Technical operation gives it yet.
 
 Recorded from the open register (9 December 2026, `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`):
 
