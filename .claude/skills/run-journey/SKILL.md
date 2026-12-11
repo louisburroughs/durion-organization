@@ -9,6 +9,8 @@ One piece of work, no stops for a go-ahead (CLAUDE.md, working agreements). The 
 
 Choosing a journey when the user has not: `python3 scripts/journey.py next` lists unfinished journeys, those with most of their capabilities already written first. Propose the first one that continues a finished journey, and start.
 
+Choose each agent run's model with the `save-tokens` skill: domain agents writing a first specification or contract keep their default; a binding entry for a slot filler can run at `sonnet`; collating notes and running checks can run at `haiku`.
+
 While agents write, the stop hook asks for a commit each time files appear: wait for the notes files with one `until [ $(ls <notes> | wc -l) -ge <n> ]; do sleep 5; done` loop, then commit once.
 
 ## Steps

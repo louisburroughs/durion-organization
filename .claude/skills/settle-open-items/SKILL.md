@@ -17,7 +17,7 @@ Skills grant no invention. Stewards list, sort, collate and apply; only domain a
 - Give lettered options with the recommended one first, marked "(Recommended)", and say who recommends it. Use a multiple-choice question where the options are not exclusive (for example, which of several Proposals to adopt).
 - Don't treat silence as agreement. An answer is recorded only once The Board gives it.
 - Never put policy content (figures, limits, periods, lists, rule text) to the agent teams. It goes to The Board as an open item.
-- Use a smaller model for sub-agents doing mechanical work: stewards, collation, applying listed rows, running checks. Domain agents answer at their usual model.
+- Use a smaller model for sub-agents doing mechanical work: stewards, collation, applying listed rows, running checks. Domain agents answer at their usual model. Which model for which run: the `save-tokens` skill.
 
 ## Steps
 

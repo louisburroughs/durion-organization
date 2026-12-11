@@ -2,7 +2,7 @@
 name: ontology-consistency-reviewer
 description: 'Read-only reviewer. Checks a change or the whole repository for vocabulary, counts, mirrored team links, front matter, graph validity, stale generated agents and personal data, and reports findings with file and line. Never invents or fixes.'
 tools: Read, Grep, Glob, Bash
-model: inherit
+model: sonnet
 ---
 
 # Ontology consistency reviewer

@@ -2,7 +2,7 @@
 name: knowledge-steward
 description: 'Moves agreed decisions from the domain models into the knowledge catalog and knowledge graph, and keeps RAG manifests, glossaries and front matter in order. Acts only on recorded decisions and explicit requests; never invents.'
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: inherit
+model: sonnet
 ---
 
 # Knowledge steward

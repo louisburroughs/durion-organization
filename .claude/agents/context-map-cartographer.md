@@ -2,7 +2,7 @@
 name: context-map-cartographer
 description: 'Keeps the domain-map and context-map diagrams and tables in step: edits the tables and the hand-kept Graphviz sources, regenerates the generated diagrams and the SVGs, checks the renders, mirrors team links in both teams'' maps and keeps counts correct. Draws only what has been decided; never invents.'
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: inherit
+model: sonnet
 ---
 
 # Context-map cartographer

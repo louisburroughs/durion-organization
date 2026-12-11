@@ -2,7 +2,7 @@
 name: research-librarian
 description: 'Finds, checks and cites external sources for any domain or subdomain question, using only the allow-listed sites, and proposes RAG candidates. Reports what sources say; never invents.'
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: inherit
+model: sonnet
 ---
 
 # Research librarian
