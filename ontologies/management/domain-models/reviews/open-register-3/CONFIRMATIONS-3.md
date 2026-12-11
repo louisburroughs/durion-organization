@@ -27,3 +27,7 @@ The Board answered the points to confirm in [`LEFT-OPEN-3.md`](LEFT-OPEN-3.md) P
 | K-14 | R-37 against Finance 7 and 15 | (a) R-37 governs: a vendor exit plan, renegotiation and exit rest on the team's consensus (recommended). |
 | K-15 | P-58 against bonus payout guarantee 6 | (a) P-58 governs: leavers are paid pro rata, and guarantee 6 changes to match (recommended). |
 | K-16 | P-66 against Experimentation & Innovation 14 | (a) P-66 governs a Product Team's own trials; decision 14 covers only the Technical Team's experiments (recommended). |
+| K-17 | P-31's signature limit | (a) It applies to purchases only; customer contracts follow Sales & customer contracts' own approval (recommended). |
+| K-18 | P-31's upper dollar cap against Strategy & Governance 1 | The Board's own answer: "The management team sets the cap." The upper dollar cap on delegated limits is set by the Management Team, not The Board; the limits stay outside the reserved matters. This replaces P-31's "The Board sets an upper dollar cap". |
+| K-19 | P-35 and P-36 on retirement | (a) Minimums: a customer contract or a law that asks for more wins (recommended). |
+| K-20 | P-12 against P-52 | (a) P-52 governs recordings (90 days) and masked notes (2 years); P-12's 12 months governs other raw material (recommended). |
