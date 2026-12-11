@@ -32,6 +32,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-063, Q-100)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-024, P-11, P-13, P-31, R-31, R-37)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-054, P-03)
+  - ontologies/management/domain-models/reviews/open-register-4/register-business-support.md (bss4-029)
 ---
 
 # Outside service contracting: capability contract
@@ -60,6 +61,7 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 | The request for a contract | The team's request, with the deal facts | Business Support Team, at Service request intake (journey stage 1; row "service catalog, service levels", two-way). Open: the row names no contract request (question 2) | Open, as above |
 | The record of the agreed terms | That terms are agreed with the provider, and that nothing is signed | Purchasing & outside services; Team purchasing coordinator | Open, as above |
 | The contract passed on for signature | The agreed contract | Contract support's signature routing (Business Support Team; `bss:capability/signature-routing`), which holds the one check against the delegated signature limit: within the limit a Contract support role on Governance's list of signatories signs; above it the contract goes to Management Team signature (Legal 1; Service Management 7) | Open, as above |
+| The request for a vendor check | Which vendor, for what purchase or renewal, with the vendor's evidence | Security policy & risk (Business Support Team; `bss:capability/vendor-security-requirements`), on the two-way row "Purchasing & outside services \| Security policy & risk", as `pt:event/outside-service-contracting/vendor-check-requested` under `bss:catalog/contract/security-policy-risk-to-purchasing-outside-services-vendor-check` (fourth open register, bss4-029; draft name) | no; Open whether the evidence can hold personal data (that contract's open question 2) |
 | The signed contract, for the vendor record | That the contract is signed, so the provider may become a team vendor (Finance 12) | Team vendor management (same subdomain) | Open, as above |
 
 ## Preconditions
@@ -83,6 +85,8 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 8. The contract is tested against the delegated signature limit only by the one check in Contract support's signature routing, which this capability calls and keeps no check of its own; the check reads the value published in the service catalog, and routing above the limit is not an approval; above the limit the team may plan the contract and the Management Team decides it (scenario "A contract is tested by the one check of the limit"; Finance 11; Legal 1; Service Management 7).
 9. Hosting or a provider that Product engineering chose as an architecture choice is contracted for here, with the chosen provider; the choice is Product engineering's and the purchase this subdomain's (scenario "Hosting or a provider chosen in Product engineering is bought here"; Product Development 16).
 10. A team's own vendor contract, within the team's limits, needs no supplier risk result from Procurement; Signature routing checks only that the results that apply to that route are on record, without judging them. The supplier risk condition covers the corporation's own purchases and the vendors every product depends on, whose result Procurement produces (`mgmt:capability/supplier-risk-and-exit-planning`). On request Procurement Advisory gives the team guidance and a checklist; the team makes and keeps its own result, nobody outside the team approves it, and the team vendor's risk reaches Enterprise risk through the team's own risk report (scenarios "A team's own vendor within its limits needs no supplier risk result from Procurement" and "The team makes and keeps its own supplier risk result"; decided 9 December 2026, open point 2).
+
+11. The team may ask Security policy & risk for a vendor check, sending which vendor, for what purchase or renewal, and the vendor's evidence; asking is the team's choice, nothing waits for the request, and the result it gets back is advice, never an approval of the purchase (no scenario; bss3-024; fourth open register, bss4-029).
 
 It promises nothing about the provider's performance, or about payment: the Management Team's Payables pays (domain map).
 

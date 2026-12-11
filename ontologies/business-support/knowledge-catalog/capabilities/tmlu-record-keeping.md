@@ -28,6 +28,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033, Q-038)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01, C-05)
+  - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-05)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-20)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-043)
 ---
 
 # TMLU record keeping
@@ -49,7 +52,7 @@ The original out to Governance has a context-map row; nothing from Records manag
 
 Candidates from the graph; none is agreed.
 
-- **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`). The role is held by a member the team chooses by consensus, rotating at the quarterly TMLU review (The Board, R-12, 10 December 2026; bss3-080). The keeper never keeps their own TMLU record alone (option A as worded in `open-register-3/CHOICES.md`, which The Board accepted).
+- **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`). The role is held by a member the team chooses by consensus, rotating at the quarterly TMLU review (The Board, R-12, 10 December 2026; bss3-080). The keeper never keeps their own TMLU record alone (option A as worded in `open-register-3/CHOICES.md`, which The Board accepted). Nobody keeps the record of their own TMLU: when the holder of the role keeping TMLU originals is the member concerned, the Corporate secretary covers, and if one person holds both roles, the team names another member by consensus (R-41, applied to every team by the fourth open register, tech4-043).
 - **Contributing:** none recorded in the graph.
 - **In `bss:journey/new-member-onboarding`, stage 5:** Business Support TMLU record keeper and TMLU facilitator (`bss:role/tmlu-facilitator`); the facilitator supports "without holding any TMLU record" (graph).
 - **In `bss:journey/team-records-retention-and-hold`:** the Records manager (`bss:role/records-manager`) is named beside the record keeper.
@@ -58,7 +61,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **deterministic**, with an **AI-led and human-approved** secondary mode; provider **in-house**. Reason given there: "Storage, access and retention follow fixed rules; applying or lifting a legal hold needs a role holder's approval." The second half is superseded: a legal hold needs no approval in the team (steward survey, Coaching & Advice 12).
 
-The fixed rules themselves (what a record holds, who may see it, how long it is kept) are not recorded yet (open questions 2 to 4).
+How long a record is kept is now set (P-20, below). What a record holds and who may see it are not recorded yet (open questions 3 and 4).
 
 ## Starts when
 
@@ -87,9 +90,12 @@ Settled by a source:
 - **A TMLU is agreed by consensus before it is recorded.** For the Business Support Team's own members, first responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by the team's consensus, then recorded (steward survey, Team Management 5, 7 December 2026); a renegotiation after a held TMLU review needs the consensus of the member and the team (open register, bss-118). Conflict 20 (agreement of those affected, whole-team consensus only for a dispute) applies to the other teams' TMLUs, not to these records (The Board, answer 8, 10 December 2026; open register 2, tech2-017).
 - **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity, availability and the names of the team responsibilities the member holds or covers (names only, never what was committed or how well; The Board, P-09, 10 December 2026), never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8). An AI agent proposing matches reads only those facts, through `read-commitment-facts`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 
+- **How long a record is kept.** A TMLU record is kept 3 years after the member leaves or a new TMLU replaces it, then disposed of with the approval of the TMLU record keeper's role, unless a legal hold applies; the marked copy follows it (The Board, P-20, option A, 11 December 2026, the same as P-29 for the Management Team; P-44). Marked "needs evidence": no state or provincial employment-record or contract-claim law has been checked (E-02, parked).
+- **A Management Team decision does not agree a TMLU for the member.** Where a TMLU the team could not agree is escalated, the Management Team's decision cannot stand in for the member's own agreement; nothing is recorded until the member agrees (The Board, K-05).
+
 Not settled; each is an open question:
 
-- How long a TMLU record is kept: no period is written anywhere in the repository.
+- Whether each revision of a TMLU restarts the 3-year period for the earlier version.
 - Who in the team may see the content of a member's TMLU.
 - What closing a record does, and whether the record of a member who transfers moves with the member.
 - How the team's records are produced for a case without exposing other members' records (journey gap).
@@ -123,7 +129,7 @@ A member's TMLU and everything in it are personal to the member and confidential
 ## Open questions
 
 1. **No context-map row** carries the retention schedule or a legal hold from Records management & retention to the team's own Responsibilities & TMLUs, or a confirmation back. The original out to Governance has a row; the case notice from Employment & separation has a row and a contract, `mgmt:catalog/contract/employment-separation-to-bss-responsibilities-tmlus-case-start-notice` (Q-036; bss3-015); the TMLU procedures come in on Governance's contract for Responsibilities & TMLUs (Q-051 B; bss3-012).
-2. **How long a TMLU record is kept**, from when the period runs, and whether earlier versions follow it. No period is recorded.
+2. Settled in part: a record is kept 3 years after the member leaves or a new TMLU replaces it (The Board, P-20, fourth open register; "needs evidence"). Still open: whether each revision restarts the period for the earlier version.
 3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU content at all. (An AI agent proposing matches reads commitment facts only, never content: open register 2, bss2-060.)
 4. **What the TMLU procedures require of a record.** Not in a catalog.
 5. Settled; no longer open: a first TMLU is agreed by the team's consensus (steward survey, Team Management 5, 7 December 2026) and a renegotiation after a held review by the consensus of the member and the team (open register, bss-118) before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8; open register 2, tech2-017).
@@ -132,4 +138,4 @@ A member's TMLU and everything in it are personal to the member and confidential
 8. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).
 9. **Records and holds inside one team.** Records management & retention is a subdomain of the same team as the records' holder; no source says whether that changes anything.
 10. **Employment-record law for a TMLU** (how long it must be kept, a member's right to see it): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source on TMLUs as records.
-11. Settled; no longer open: the Business Support TMLU record keeper is held by a member the team chooses by consensus, rotating at the quarterly TMLU review (The Board, R-12, 10 December 2026).
+11. Settled; no longer open: the Business Support TMLU record keeper is held by a member the team chooses by consensus, rotating at the quarterly TMLU review (The Board, R-12, 10 December 2026); nobody keeps the record of their own TMLU, and the cover for the role keeping originals is the Corporate secretary or a member the team names (tech4-043, fourth open register).

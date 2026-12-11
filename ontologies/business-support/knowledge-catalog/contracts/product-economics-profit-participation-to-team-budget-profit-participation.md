@@ -73,7 +73,7 @@ Kind of interface: an **agreed message** issued to the team as part of a service
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Calculated allocation | bss | The share as calculated; not the team's own allocation of it |
-| Profit participation rules | none | Used in the Management domain map and the context maps; in no glossary |
+| Profit participation rules | mgmt | `mgmt:term/profit-participation-rules` |
 | Company-wide distributable profit | none | Defined by P-12 (fourth open register); in no glossary |
 
 ## Error behaviour

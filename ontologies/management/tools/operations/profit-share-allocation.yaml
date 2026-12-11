@@ -72,7 +72,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "No context-map row carries the share to this subdomain (contract open question 1)."
+        note: "Calculated in Profit participation calculation, approved by a different person (R-01), confirmed by Accounting & financial reporting, and issued on bss:event/profit-participation-calculation/profit-participation-issued (fourth open register bss4-047). A percentage of company-wide distributable profit, paid yearly after the year-end close and the outside audit (P-12; contract guarantee 12)."
       - fact: "That the team has reached consensus on how the share is used"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -91,7 +91,7 @@ operations:
         to: "mgmt:role/management-budget-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 5, 6, 7, 9, 10, 11]
+    guarantees: [2, 3, 5, 6, 7, 9, 10, 11, 12]
     errors:
       - "mgmt.not-ready.management-profit-share-not-calculated"
       - "mgmt.undecided.management-profit-share-not-set"

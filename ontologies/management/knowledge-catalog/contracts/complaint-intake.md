@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
 ---
 
 # Complaint intake: capability contract

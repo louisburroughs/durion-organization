@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-81)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-30, P-31, P-32)
 ---
 
 # Mentor capacity monitoring: capability contract
@@ -30,9 +31,9 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Mentor load and availability | Which members mentor, how much mentoring each carries and whether each is available for more ("notice of mentor load and availability", graph) | Mentor (`tech:role/mentor`); held in Mentoring & skill growth | yes | always |
-| The people in development | Who the team is developing, and whether each has a mentor. Open: who counts as a person in development (entry, open question 1) | Mentoring & skill growth (Mentor matching), from the development plans that Onboarding & capability assessment sets (context map, "development plans"); held in Talent Development | yes | always |
-| What counts as enough experienced mentors, and when a shortfall persists | The measure the comparison is made against (Talent Development 6). Set by P-81 (third open register, 10 December 2026; draft): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Open: who counts as an experienced mentor and as a person in development (entry, open question 1) | The Technical Team (where the measure is recorded is not stated) | no | always |
+| Mentor load and availability | Which members mentor, how much mentoring each carries and whether each is available for more ("notice of mentor load and availability", graph). Only experienced mentors count: a Technical Team member who holds the Mentor role (`tech:role/mentor`) by the team's consensus and is not themselves a person in development (P-31, fourth open register) | Mentor (`tech:role/mentor`); held in Mentoring & skill growth | yes | always |
+| The people in development | Who the team is developing, whether each has a mentor, and from which day each needed one. A person in development is anyone with an agreed development plan in Talent Development that is not closed: placed persons and graduates after admission, members working toward advancement or transfer, and directly hired members of other teams for whom a mentor was asked (P-32). The 4 weeks run from the day the person starts needing a mentor: the start of onboarding after admission, the day a mentoring pairing ends with no replacement, or the day a request for a mentor for a directly hired member of another team is received (P-30) | Mentoring & skill growth (Mentor matching), from the development plans that Onboarding & capability assessment sets (context map, "development plans"); held in Talent Development | yes | always |
+| What counts as enough experienced mentors, and when a shortfall persists | The measure the comparison is made against (Talent Development 6). Set by P-81 (third open register, 10 December 2026; draft): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Its terms are defined by P-30, P-31 and P-32 (fourth open register, 11 December 2026; draft) | The Technical Team (where the measure is recorded is not stated) | no | always |
 
 ## Outputs
 
@@ -46,7 +47,7 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 
 1. The Mentors' load and availability are noted (graph: the Mentor role contributes "notice of mentor load and availability"; specification, first and second scenarios).
 2. The people the team is developing are known, and whether each has a mentor (Mentor matching, `tech:capability/mentor-matching`, in the same subdomain; context map, "development plans"; specification, first and second scenarios).
-3. What counts as enough experienced mentors, and when a shortfall persists, is set (Talent Development 6; P-81): every developing member has a mentor within 4 weeks of needing one; no mentor guides more than 3 members; a shortfall persists when the measure is missed at two quarterly checks in a row. Open: who counts as an experienced mentor and as a person in development (entry, open question 1); where that cannot be told, the capability stops on `tech.undecided.mentor-sufficiency-not-defined`.
+3. What counts as enough experienced mentors, and when a shortfall persists, is set (Talent Development 6; P-81): every developing member has a mentor within 4 weeks of needing one; no mentor guides more than 3 members; a shortfall persists when the measure is missed at two quarterly checks in a row. An experienced mentor holds the Mentor role by the team's consensus and is not in development (P-31); a person in development has an agreed development plan that is not closed (P-32); the 4 weeks run from the day the person starts needing a mentor (P-30) (fourth open register, The Board, 11 December 2026; draft). Specification: "The terms of the measure are applied as defined".
 
 ## Guarantees
 
@@ -61,13 +62,12 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Who counts as an experienced mentor, or as a person in development, cannot be told (the measure itself is set by P-81) | `tech.undecided.mentor-sufficiency-not-defined` (to be narrowed to this case) | No result is given, no shortfall is raised and no persistence is stated | Stops and raises the open question with the team (entry, open question 1) |
-| Mentor load and availability, or the people in development, are not noted | `tech.not-ready.mentor-capacity-facts-not-noted` | No result is given and no shortfall is raised. Open: when a noted fact counts as out of date | Has the Mentors note their load and availability, or has the people in development recorded, and compares again |
+| Mentor load and availability, or the people in development, are not noted; or it is not recorded who holds the Mentor role by the team's consensus, whose development plan is open, or from which day a person has needed a mentor (P-30 to P-32) | `tech.not-ready.mentor-capacity-facts-not-noted` (widened, fourth open register) | No result is given and no shortfall is raised. Open: when a noted fact counts as out of date | Has the Mentors note their load and availability, or has the missing facts recorded, and compares again |
 | A shortfall is to be raised and the comparison shows enough experienced mentors | `tech.declined.no-mentor-shortfall-found` | Nothing is raised (guarantee 3) | Nothing; a need for a member on other grounds is stated in Staffing needs planning |
 
 ## Rules enforced
 
-No policy or invariant in any catalog governs this capability (entry, Rules it depends on). The contract adds none.
+No policy or invariant in any catalog governs this capability (entry, Rules it depends on). The contract adds none. The measure and its terms are The Board's policy answers P-81 (third open register) and P-30 to P-32 (fourth open register), draft, carried here as content.
 
 - Management steward survey decision of 7 December 2026: Team Management 7 (guarantee 2: raised in one act, without a separate approval). Technical steward survey decisions of 7 December 2026: Talent Development 6 (precondition 3, guarantee 6) and Team Management 6 (use in stage 5 of `tech:journey/membership-adjustment-after-transfer`).
 
@@ -94,7 +94,7 @@ No edge to Responsibility cover planning is reported: the two are used in the sa
 ## Open questions
 
 1. No context-map row carries a raised shortfall from Mentoring & skill growth to Membership & hiring, so no cross-domain contract was written and the output is named as a fact only (entry, open question 4).
-2. *Closed in part (P-81, third open register, 10 December 2026):* the measure is set (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row). Still open: who counts as an experienced mentor and as a person in development (entry, open question 1), and when the 4 weeks start. The quarterly check fixes how often persistence is judged; whether the comparison is also made between checks is open (open question 5).
+2. *Closed in part (P-81, third open register, 10 December 2026):* the measure is set (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row). *Closed (P-30, P-31, P-32, fourth open register, 11 December 2026):* when the 4 weeks start, who counts as an experienced mentor and who counts as a person in development (precondition 3); `tech.undecided.mentor-sufficiency-not-defined` is no longer raised here, and a missing fact is `tech.not-ready.mentor-capacity-facts-not-noted`. Who holds the Mentor role stays a role question for the team's consensus. The quarterly check fixes how often persistence is judged; whether the comparison is also made between checks is open (open question 5).
 3. *Closed (Management steward survey, Team Management 7):* a mentor shortfall is raised in one act, without a separate approval, before it reaches Membership & hiring; the Talent pathway steward does not confirm it first (guarantee 2).
 4. What withdraws or closes a raised shortfall (entry, open question 6); no error or output covers it.
 5. When the comparison is made, and when a noted fact is out of date (entry, open question 3).

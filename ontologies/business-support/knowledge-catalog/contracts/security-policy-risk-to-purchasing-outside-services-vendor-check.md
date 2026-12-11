@@ -52,8 +52,12 @@ Security policy & risk owns the vendor security requirements and the signed-off 
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Vendor security requirements | Business Support | Proposed term; not yet agreed |
-| Vendor check | Open | The row's wording; in no glossary |
+| Vendor security requirements | Business Support (`bss:term/vendor-security-requirements`) | Proposed term; not yet agreed |
+| Vendor assessment result | Business Support (`bss:term/vendor-assessment-result`) | The signed-off result this contract carries (fourth open register, bss4-064) |
+| Vendor's evidence | Business Support (`bss:term/vendor-s-evidence`) | What the team provides with its request (bss4-064) |
+| Vendor | Business Support (`bss:term/vendor`) | No definition is recorded; Procurement Advisory's to define. The edge only points to it (bss4-064) |
+| Advice (as opposed to approval) | Business Support (`bss:term/advice-as-opposed-to-approval`) | The result is advice before the team's choice, never an approval of the purchase (bss4-064) |
+| Vendor check | Open | The row's wording; in no glossary. Not `bss:term/vendor-check-result`, whose definition covers Vendor management advice explaining the result, not this hand-over (bss4-064) |
 
 ## Error behaviour
 

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-27, P-28)
 ---
 
 # Learning effectiveness review
@@ -33,6 +34,8 @@ Widened (bss-038, open register): it also collects the Technical Team's own memb
 Decided (open register 2, bss2-042): the part of that feedback which is about Business Support's people-practice materials and training is handed to People-practice training & materials (`bss:capability/people-practice-materials-feedback`), aggregated, with no member names and no assessment, development-plan or coaching content, under the cross-domain contract [Mentoring & skill growth to People-practice training & materials](../contracts/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback.md) (draft; its context-map row is proposed and not yet drawn). Feedback on a member's own development stays in the Technical Team; the hand-over is feedback, not a gate. Business Support reads it among the sources of a training gap (bss2-040).
 
 Decided (third open register, The Board, 10 December 2026; draft): raw member feedback on talent practices is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months (P-72, marked as needing evidence). At stage 2 of `tech:journey/talent-practice-review` no role is added for a member giving feedback: the Talent pathway steward is accountable, the Capability assessor contributes, and Business Support's trainer leaves the stage (R-48).
+
+Decided (fourth open register, The Board, 11 December 2026; draft, both marked as needing evidence): the 12 months run from the day each piece of raw feedback is collected, so every item has its own fixed deletion date (P-27); a legal hold placed through Records management & retention pauses deletion of the feedback it covers, which stays restricted to the two roles, and deletion goes ahead once the hold is lifted, or at the end of the 12 months if that is later (P-28). Three operations are proposed to write the unnamed summary, record a hold and delete raw feedback (tech4-036; tool design).
 
 The capability is a proposal in the graph (`basis: proposal`). The Technical domain map names mentoring and learning in Mentoring & skill growth and the safeguard that the Technical Team is "neither a second-class team nor a permanent holding area"; it does not name a review of learning.
 

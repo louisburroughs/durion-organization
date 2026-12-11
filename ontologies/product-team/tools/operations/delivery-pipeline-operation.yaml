@@ -126,12 +126,17 @@ operations:
         personal_data: false
         required: conditional
         note: "For a mandatory change; reaches DevOps through Product engineering."
+      - fact: "A warning of a fault in delivery tooling"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: conditional
+        note: "When the Technical Team's issue-fault-warning warns adopters of a faulty tooling version (fourth open register tech4-056, R-45). Advice: DevOps decides whether to roll back or keep the version (guarantee 9). No event id is named on the sending side, so no consumes entry is written."
     outputs:
       - fact: "The drafted pipeline change, awaiting approval"
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3, 8]
+    guarantees: [2, 3, 8, 9]
     errors:
       - "mgmt.not-ready.mandatory-change-not-declared"
       - "mgmt.undecided.mandatory-change-method-and-tooling-route"

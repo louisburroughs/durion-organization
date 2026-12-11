@@ -11,10 +11,11 @@
 #          bss:catalog/policy/privacy-requirements-published-once-for-every-team (points 2 and 4)
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9);
 #            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52, P-57: draft policy content,
-#            needs evidence)
+#            needs evidence);
+#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-42, C-03: draft, needs evidence)
 # Not specified because undecided: how findings cross to Product design & UX or Knowledge acquisition & practitioner
-#          research (no context-map row); who agrees that non-customers are approached; whether findings may identify a customer or a person; what happens when too few
-#          customers take part or a participant withdraws; who may be researched for a new product idea.
+#          research (no context-map row); whether findings may identify a customer or a person; what happens when too few
+#          customers take part or a participant withdraws.
 #          See Open questions in capabilities/customer-discovery-research.md.
 Feature: Customer discovery research
   Actively exploring customer problems through interviews, surveys and observation,
@@ -62,11 +63,27 @@ Feature: Customer discovery research
     And what is gathered is used for discovery only
     And the findings name needs, never a person
 
-  # Open register 3, P-52 (The Board, 10 December 2026; draft, needs evidence).
+  # Open register 3, P-52 (The Board, 10 December 2026; draft, needs evidence); consent records follow P-12
+  # (open register 4, C-03, The Board, 11 December 2026).
   Scenario: Recordings are deleted 90 days after the findings are written
     Given findings from a discovery session have been written
     And no legal hold applies to the session material
     When 90 days have passed since the findings were written
     Then the recordings of the session are deleted
     And masked notes and transcripts are kept for 2 years
-    And the consent records are kept as long as the material they cover
+    And the consent records are kept as long as the material they cover plus 12 months
+
+  # Open register 4, P-42 (The Board, 11 December 2026; draft, needs evidence).
+  Scenario: Research material is used beyond the safeguards only with fresh consent and the team's consensus
+    Given research material from a discovery study is held
+    And a use beyond the safeguards is proposed
+    When the Customer insight steward brings the proposed use
+    Then the material is used that way only if the participant has given fresh, separate consent for the new use
+    And the team has agreed the use by consensus, recorded by the Consensus facilitator
+    And otherwise the material is not used beyond the safeguards
+
+  Scenario: Non-customers are approached only where the team has agreed by consensus
+    Given a discovery study would approach people who are not customers
+    When the study is planned
+    Then nobody is approached until the team has agreed by consensus, for that study, who is approached and how
+    And a person reached through a customer, partner or other organisation is approached only if that organisation has agreed too

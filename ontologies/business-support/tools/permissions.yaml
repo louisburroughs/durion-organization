@@ -3074,8 +3074,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a team's or a screener's feedback on the people-practice materials and screening guides, or the Technical Team's aggregated report; names no member.
+  described: true
 - id: bss:permission/people-practice-materials-feedback/record-training-gap
   capability: bss:capability/people-practice-materials-feedback
   kind: command
@@ -3084,8 +3084,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the training gap the feedback shows, as the people-practice trainer states it; searches for, judges and buys nothing.
+  described: true
 - id: bss:permission/people-practice-materials-feedback/read-materials-feedback
   capability: bss:capability/people-practice-materials-feedback
   kind: query
@@ -3094,8 +3094,18 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the feedback held on the people-practice materials and any stated training gap, for the quarterly review, alignment or revision; shows no individual's name.
+  described: true
+- id: bss:permission/people-practice-materials-feedback/delete-expired-feedback
+  capability: bss:capability/people-practice-materials-feedback
+  kind: command
+  operations:
+  - bss:operation/people-practice-materials-feedback/delete-expired-feedback
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Delete each piece of feedback on the people-practice materials once it has been kept 2 years, keeping its grouped summary with the materials version it changed.
+  described: true
 - id: bss:permission/personal-data-inventory/record-inventory-entry
   capability: bss:capability/personal-data-inventory
   kind: command

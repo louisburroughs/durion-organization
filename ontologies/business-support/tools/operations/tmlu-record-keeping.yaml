@@ -45,7 +45,7 @@ operations:
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: always
-        note: "A TMLU is agreed by consensus before it is recorded (steward survey, Team Management 5). Where the team could not agree it and escalated it, the Management Team's decision binds the team (The Board, E-0 to E-2, 10 December 2026); whether that decision can stand in for the member's agreement is a point to confirm (TMLU negotiation contract, open question 10)."
+        note: "A TMLU is agreed by consensus before it is recorded (steward survey, Team Management 5). Where the team could not agree it and escalated it, the Management Team's decision cannot stand in for the member's own agreement: the TMLU is not agreed until the member agrees (The Board, K-05, third open register; contract open question 13)."
       - fact: "The procedures a TMLU record follows"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -269,7 +269,7 @@ operations:
         to: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [4]
-    guarantees: [2, 7, 10, 11]
+    guarantees: [2, 7, 10, 11, 12]
     errors:
       - "bss.not-found.own-tmlu-record-not-found"
       - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
@@ -318,18 +318,24 @@ operations:
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-
-      Use it when the period the retention schedule sets for a TMLU record has passed and no legal hold
-      covers the record.
+      Use it when 3 years have passed since the member left the team or a new TMLU replaced the record,
+      the holder of the Business Support TMLU record keeper's role approves the disposal, and no legal
+      hold covers the record (The Board, P-20, fourth open register).
     when_not_to_use: >-
-      Never while a legal hold applies, before the period has passed, or while the schedule sets no period
-      for TMLU records: the record is kept. Closing the record of a member who leaves is a different
-      operation.
+      Never while a legal hold applies or before the period has passed: the record is kept. Never by the
+      record keeper for the keeper's own TMLU record: another member covers it (contract guarantee 12;
+      tech4-043). Closing the record of a member who leaves is a different operation.
     inputs:
       - fact: "How long a TMLU record is kept and when it is disposed of"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No period is recorded, and no context-map row carries the schedule to the team (contract open questions 1 and 2)."
+        note: "3 years after the member leaves or a new TMLU replaces it, then disposed of with the approval of the TMLU record keeper's role, unless a legal hold applies; the marked copy follows it (The Board, P-20, option A, fourth open register, as P-29 for the Management Team; P-44; marked 'needs evidence'). No context-map row carries the schedule to the team (contract open question 1)."
+      - fact: "That the holder of the Business Support TMLU record keeper's role approves the disposal"
+        from: "bss:role/bss-tmlu-record-keeper"
+        personal_data: false
+        required: always
+        note: "P-20. For the keeper's own record, the member who covers it (contract guarantee 12)."
       - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -340,12 +346,12 @@ operations:
         to: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 12]
     errors:
       - "bss.not-found.own-tmlu-record-not-found"
       - "bss.declined.records-under-legal-hold"
       - "bss.not-ready.retention-period-not-passed"
-      - "bss.undecided.own-tmlu-record-retention-period"
+      - "bss.not-permitted.own-tmlu-record-disposal-not-approved"
     permission: "bss:permission/tmlu-record-keeping/dispose-tmlu-record"
     callers:
       roles:
@@ -353,7 +359,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The retention schedule sets no period for TMLU records, so every call stops on bss.undecided.own-tmlu-record-retention-period until one is set (contract open question 2)."
+    open_note: "Settled: the period is 3 years after the member leaves or a new TMLU replaces the record, and disposal needs the approval of the TMLU record keeper's role, unless a legal hold applies (The Board, P-20, option A, fourth open register; marked 'needs evidence'); bss.undecided.own-tmlu-record-retention-period is no longer raised. The approval is an input fact from the role's holder, not an approval block, because the mode is deterministic. Still open: whether each revision 'replaces' the earlier version for this count (contract open question 2), and state or provincial law, which is not checked (E-02, parked)."
 
 events:
   - id: "mgmt:event/termination-decision/case-start-notified"
@@ -366,7 +372,7 @@ events:
 
 open_questions:
   - "The case notice is consumed on its contract (third open register, bss3-015). No other event is written: no context-map row links the team's own Responsibilities & TMLUs with Records management & retention, and no cross-domain contract carries the original to Governance (contract open question 1)."
-  - "The Business Support TMLU record keeper is held by a member the team chooses by consensus, rotating at the quarterly TMLU review; the keeper never keeps their own record alone (The Board, R-12, 10 December 2026; bss3-080)."
+  - "The Business Support TMLU record keeper is held by a member the team chooses by consensus, rotating at the quarterly TMLU review; the keeper never keeps their own record alone (The Board, R-12, 10 December 2026; bss3-080). Settled for every team (fourth open register, tech4-043, R-41): nobody keeps the record of their own TMLU; when the holder of the role keeping TMLU originals is the member concerned, the Corporate secretary covers, and if one person holds both roles, the team names another member by consensus (contract guarantee 12)."
   - "hand-over-tmlu-original was added for open register 2, CONFIRMATIONS point 2 (the team keeps its originals and hands one to Governance only when a termination case starts) and kept as a draft Proposal by The Board (C-05 A, 10 December 2026); bss.undecided.own-original-tmlu-custody is no longer raised. Governance's receiving side is mgmt:operation/tmlu-procedure-stewardship/record-original-custody (open register 2 confirm-apply, Q-038: bss:capability/tmlu-record-keeping precedes mgmt:capability/tmlu-procedure-stewardship, for the steward to draw)."
   - "Two operations were added by the open register (bss-092): read-commitment-facts (commitment facts to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). The commitment facts are settled by The Board, P-09 (capacity, availability and the names of the responsibilities held or covered)."
   - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."

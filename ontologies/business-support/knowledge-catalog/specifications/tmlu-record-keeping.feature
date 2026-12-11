@@ -22,7 +22,10 @@
 # Decided 10 December 2026 (The Board, open register 2 confirm-apply, BOARD-ANSWERS.md C-01 A with ROUND-3-OUTCOME.md
 #          Q-036; ROUND-2-OUTCOME.md Q-033, confirmed): Employment & separation tells the team a case has started,
 #          after the member, naming no grounds; the team keeps a marked copy of an original it hands over.
-# Not covered, because undecided: the retention period (of records and of a copy); who in the team may see a record;
+# Decided 11 December 2026 (The Board, open register 4, P-20 option A; FINAL-SET.md tech4-043): a TMLU record is
+#          kept 3 years after the member leaves or a new TMLU replaces it, then disposed of with the approval of the
+#          record keeper's role unless a legal hold applies; nobody keeps the record of their own TMLU.
+# Not covered, because undecided: whether each revision restarts the period for earlier versions; who in the team may see a record;
 # what closing a record does; producing records for a case. See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
@@ -76,10 +79,26 @@ Feature: TMLU record keeping
     Then the hold is recorded as applied to those records
     And no approval of the team or of a role in it is asked for
 
+  # The Board, P-20, option A (fourth open register, 11 December 2026; marked "needs evidence").
   Scenario: A TMLU record is not disposed of before the retention schedule allows it
-    Given the retention schedule sets no period for TMLU records, or the period has not passed
-    When disposal of a TMLU record is asked for
+    Given fewer than 3 years have passed since the member left the team or a new TMLU replaced the record
+    When disposal of the TMLU record is asked for
     Then the record is kept
+
+  # The Board, P-20, option A (fourth open register); P-44.
+  Scenario: A TMLU record is disposed of three years after the member leaves or it is replaced
+    Given 3 years have passed since the member left the team or a new TMLU replaced the record
+    And no legal hold covers the record
+    And the holder of the Business Support TMLU record keeper's role approves the disposal
+    When the record is disposed of
+    Then the record and any marked copy of its original are disposed of together
+
+  # Fourth open register, tech4-043 (R-41 applied to every team); The Board, R-12.
+  Scenario: Nobody keeps the record of their own TMLU
+    Given the holder of the Business Support TMLU record keeper's role is the member a TMLU record concerns
+    When that record is to be kept, held or disposed of
+    Then another member covers it
+    And the team still keeps the record in its own TMLU records
 
   # The Board, open register 2, CONFIRMATIONS point 2, and confirm-apply C-01 A with Q-036 (10 December 2026).
   Scenario: The original goes to Governance when a termination case starts

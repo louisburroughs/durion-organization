@@ -19,6 +19,7 @@ sources:
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/capability/corporate-purchasing
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 17)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-07, mgmt4-037)
 ---
 
 # Team spending decisions
@@ -49,7 +50,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Routine items within set limits can follow rules, but choosing what to spend on is the team's accountable judgement." No such limits are set (open question 1).
+Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Routine items within set limits can follow rules, but choosing what to spend on is the team's accountable judgement." The short list of P-07 now says which items need no collective decision (open question 1).
 
 ## Starts when
 
@@ -70,8 +71,9 @@ Settled by the sources:
 Open:
 
 - The item does not fit what is left of the operating budget.
-- Which items are routine and need no collective decision.
 - A member has a personal stake in the item.
+
+Settled: which items need no collective decision (fourth open register P-07; open question 1).
 
 ## Rules it depends on
 
@@ -103,7 +105,7 @@ None expected: a spending decision is about an item and its cost. A reimbursemen
 
 ## Open questions
 
-1. **Routine items and limits.** The mode reason speaks of "routine items within set limits". No limit is set for the Management Team's own operating spending, and no source says which items one member may decide and which need the team's consensus. The limit for outside buying sits in Governance and its value is not defined; whether it binds the corporation's own purchases is not recorded.
+1. *Settled (The Board, fourth open register P-07, mgmt4-067, 11 December 2026; draft):* an item needs no collective decision if it is in a line of the board-approved operating budget the team already agreed, and is (1) a renewal of an agreed commitment on unchanged or cheaper terms, (2) an expense under the corporation's published rules, or (3) a single item at or below 0.5% of the annual operating budget; and no member declared a personal stake, and it commits no money for over 12 months. The budget steward records it. Every other item is the team's consensus (contract guarantee 8). The 0.5% is a Proposal figure, not checked against anything. *Settled (fourth open register mgmt4-037):* P-31's team limits do not bind purchases for the corporation, which P-39 governs; a purchase the Management Team makes as a team from its own team budget is bound by P-31, as for every team (P-05) (contract guarantee 9).
 2. *Settled (steward survey decision, Team Management 17):* `pt:journey/budget-revision` stage 4 stops using this capability and uses only [capital allocation](capital-allocation.md) in Capital planning. Still open there: how a team asks for a change between planning rounds. The graph change needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
 3. **An item beyond the budget.** For a hire, a recorded decision says the vacancy cannot be opened until the hire fits the existing budget. No decision says the same for other spending.
 4. **One confirmation or two.** [Corporate purchasing](corporate-purchasing.md) lists "that the need and budget are confirmed" as an open input from this subdomain, and asks whether it and the Corporate buyer's approval are one approval or two. Needs agreement from `mgmt-shared-operations`.

@@ -2984,8 +2984,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record against one of the team's innovations the outcome, the credit and the adoption report the Technical Team sends back; it changes nothing that was handed over.
+  described: true
 - id: pt:permission/innovation-sharing/read-innovation-sharing
   capability: pt:capability/innovation-sharing
   kind: query
@@ -4624,8 +4624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a vendor failure notice from SRE against the vendor the product depends on and mark the continuity plan for review; it starts no exit and changes no budget.
+  described: true
 - id: pt:permission/product-continuity-planning/check-continuity-coverage
   capability: pt:capability/product-continuity-planning
   kind: query
@@ -4734,8 +4734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record, as the cover's Continuity steward, what changed while a product was in cover when it returns to a team; it may hold personal data only as the privacy policy allows. A person only.
+  described: true
 - id: pt:permission/product-handover/read-product-handover
   capability: pt:capability/product-handover
   kind: query

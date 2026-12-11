@@ -87,13 +87,12 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 4, 7, 8, 13]
+    guarantees: [1, 4, 7, 8, 13, 14]
     errors:
       - "mgmt.not-permitted.management-member-complaint-in-complaint-intake"
       - "mgmt.not-permitted.report-about-governance-taken-as-complaint"
       - "mgmt.not-permitted.complaint-received-by-ai-agent"
       - "mgmt.undecided.complaint-content"
-      - "mgmt.undecided.intake-recipient-named-in-complaint"
     permission: "mgmt:permission/complaint-intake/record-complaint"
     callers:
       roles:
@@ -101,7 +100,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what a complaint holds. A holder of the Employee relations investigator role who is named in the complaint never takes it (third open register, R-25, mgmt3-102); who takes it when every holder is named is still open (contract open question 3)."
+    open_note: "Contract open question 1: what a complaint holds. A holder of the Employee relations investigator role who is named in the complaint never takes it (third open register, R-25, mgmt3-102). When every holder is named, the complaint concerns Management Team members and is not recorded here: the Corporate secretary receives it through management-member-complaint-intake (contract guarantee 14; fourth open register, R-02). 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049)."
 
   - id: "mgmt:operation/complaint-intake/hand-over-complaint"
     purpose: "Pass a recorded complaint on for investigation in Employment & separation."

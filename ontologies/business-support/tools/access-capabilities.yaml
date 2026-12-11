@@ -94,12 +94,14 @@ access_capabilities:
   roles:
   - bss:role/profit-participation-calculator
 - id: bss:access/analytics-method-library
-  label: TODO
-  description: TODO
-  described: false
+  label: Reviewing and archiving the analytics methods
+  description: Propose and approve the keep, revise or retire marks for the shared analytics methods at the scheduled review, confirm the move of a retired method to the archive when its notice period ends, and read archived methods.
+  described: true
   permissions:
   - bss:permission/analytics-method-library/propose-review-outcome
   - bss:permission/analytics-method-library/approve-review-outcome
+  - bss:permission/analytics-method-library/withdraw-retired-method
+  - bss:permission/analytics-method-library/read-archived-method
   basis: owned_by
   roles:
   - bss:role/analytics-methods-steward
@@ -129,21 +131,24 @@ access_capabilities:
   roles:
   - bss:role/analytics-methods-steward
 - id: bss:access/analytics-training-delivery
-  label: TODO
-  description: TODO
-  described: false
+  label: Reviewing and archiving the analytics training offer
+  description: Propose and approve the keep, revise or retire marks for the analytics training offer at the scheduled review, confirm the move of a retired offer to the archive when its notice period ends, and read archived offers. The Analytics methods steward holds it (third open register, R-04); the trainer supplies the delivery evidence.
+  described: true
   permissions:
   - bss:permission/analytics-training-delivery/propose-review-outcome
   - bss:permission/analytics-training-delivery/approve-review-outcome
-  basis: owned_by
+  - bss:permission/analytics-training-delivery/withdraw-retired-training-offer
+  - bss:permission/analytics-training-delivery/read-archived-training-offer
+  basis: contributes
   roles:
-  - bss:role/marketing-analytics-trainer
+  - bss:role/analytics-methods-steward
 - id: bss:access/analytics-training-taker
   label: Analytics training taker
   description: Take approved analytics training for a team's own analysis, market intelligence or performance measures.
   described: true
   permissions:
   - bss:permission/analytics-training-delivery/read-approved-training
+  - bss:permission/analytics-training-delivery/read-archived-training-offer
   basis: cross-team-caller
   roles:
   - pt:role/business-analyst
@@ -1469,6 +1474,8 @@ access_capabilities:
   - bss:permission/analytics-training-delivery/propose-training-release
   - bss:permission/analytics-training-delivery/approve-training-release
   - bss:permission/analytics-training-delivery/record-training-delivered
+  - bss:permission/marketing-training-delivery/read-archived-training-offer
+  - bss:permission/analytics-training-delivery/read-archived-training-offer
   basis: owned_by
   roles:
   - bss:role/marketing-analytics-trainer
@@ -1498,17 +1505,17 @@ access_capabilities:
   - bss:role/marketing-methods-steward
 - id: bss:access/marketing-method-review-contribution
   label: Contribute to the marketing method review
-  description: Read the published marketing methods and propose review marks from training feedback and usage evidence, without approving them.
+  description: Read the published and archived marketing methods and give training feedback for the review; the trainer no longer proposes the marks (third open register, R-04).
   described: true
   permissions:
   - bss:permission/marketing-method-library/read-published-method
-  - bss:permission/marketing-method-library/propose-review-outcome
+  - bss:permission/marketing-method-library/read-archived-method
   basis: contributes
   roles:
   - bss:role/marketing-analytics-trainer
 - id: bss:access/marketing-method-stewardship
   label: Steward the marketing method library
-  description: Draft, approve and publish shared marketing methods, and run and approve the library's scheduled review.
+  description: Draft, approve and publish shared marketing methods, run and approve the library's scheduled review, confirm the move of a retired method to the archive when its notice period ends, and read archived methods.
   described: true
   permissions:
   - bss:permission/marketing-method-library/propose-method-release
@@ -1516,26 +1523,31 @@ access_capabilities:
   - bss:permission/marketing-method-library/read-published-method
   - bss:permission/marketing-method-library/propose-review-outcome
   - bss:permission/marketing-method-library/approve-review-outcome
+  - bss:permission/marketing-method-library/withdraw-retired-method
+  - bss:permission/marketing-method-library/read-archived-method
   basis: owned_by
   roles:
   - bss:role/marketing-methods-steward
 - id: bss:access/marketing-method-use
   label: Use the shared marketing methods
-  description: Pick up approved marketing methods to run the team's own marketing or corporate communications.
+  description: Pick up approved marketing methods to run the team's own marketing or corporate communications, and read archived methods for reference.
   described: true
   permissions:
   - bss:permission/marketing-method-library/read-published-method
+  - bss:permission/marketing-method-library/read-archived-method
   basis: cross-team-caller
   roles:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
 - id: bss:access/marketing-template-provision
-  label: TODO
-  description: TODO
-  described: false
+  label: Reviewing and archiving the marketing templates
+  description: Propose and approve the keep, revise or retire marks for the shared marketing templates at the scheduled review, confirm the move of a retired template to the archive when its notice period ends, and read archived templates.
+  described: true
   permissions:
   - bss:permission/marketing-template-provision/propose-review-outcome
   - bss:permission/marketing-template-provision/approve-review-outcome
+  - bss:permission/marketing-template-provision/withdraw-retired-template
+  - bss:permission/marketing-template-provision/read-archived-template
   basis: owned_by
   roles:
   - bss:role/marketing-methods-steward
@@ -1552,10 +1564,11 @@ access_capabilities:
   - bss:role/marketing-methods-steward
 - id: bss:access/marketing-template-use
   label: Use the marketing templates
-  description: Pick up published marketing templates, to adapt them for a team's product or to teach with them.
+  description: Pick up published marketing templates, to adapt them for a team's product or to teach with them, and read archived templates for reference.
   described: true
   permissions:
   - bss:permission/marketing-template-provision/read-published-template
+  - bss:permission/marketing-template-provision/read-archived-template
   basis: cross-team-caller
   roles:
   - pt:role/product-marketer
@@ -1571,21 +1584,24 @@ access_capabilities:
   roles:
   - bss:role/marketing-methods-steward
 - id: bss:access/marketing-training-delivery
-  label: TODO
-  description: TODO
-  described: false
+  label: Reviewing and archiving the marketing training offer
+  description: Propose and approve the keep, revise or retire marks for the marketing training offer at the scheduled review, confirm the move of a retired offer to the archive when its notice period ends, and read archived offers. The Marketing methods steward holds it (third open register, R-04); the trainer supplies the delivery evidence.
+  described: true
   permissions:
   - bss:permission/marketing-training-delivery/propose-review-outcome
   - bss:permission/marketing-training-delivery/approve-review-outcome
-  basis: owned_by
+  - bss:permission/marketing-training-delivery/withdraw-retired-training-offer
+  - bss:permission/marketing-training-delivery/read-archived-training-offer
+  basis: contributes
   roles:
-  - bss:role/marketing-analytics-trainer
+  - bss:role/marketing-methods-steward
 - id: bss:access/marketing-training-taker
   label: Marketing training taker
-  description: Take approved marketing training for a team's own marketing or corporate communications.
+  description: Take approved marketing training for a team's own marketing or corporate communications, and read archived training offers for reference.
   described: true
   permissions:
   - bss:permission/marketing-training-delivery/read-approved-training
+  - bss:permission/marketing-training-delivery/read-archived-training-offer
   basis: cross-team-caller
   roles:
   - pt:role/product-marketer
@@ -1606,6 +1622,7 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/analytics-method-library/read-published-method
+  - bss:permission/analytics-method-library/read-archived-method
   - bss:permission/goal-and-measure-setting-methods/read-method
   - bss:permission/market-and-competitor-research-methods/read-methods
   basis: cross-team-caller
@@ -1619,6 +1636,7 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/analytics-method-library/read-published-method
+  - bss:permission/analytics-method-library/read-archived-method
   - bss:permission/goal-and-measure-setting-methods/read-method
   - bss:permission/market-and-competitor-research-methods/read-methods
   basis: cross-team-caller
@@ -1631,6 +1649,7 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/analytics-method-library/read-published-method
+  - bss:permission/analytics-method-library/read-archived-method
   - bss:permission/goal-and-measure-setting-methods/read-method
   basis: contributes
   roles:

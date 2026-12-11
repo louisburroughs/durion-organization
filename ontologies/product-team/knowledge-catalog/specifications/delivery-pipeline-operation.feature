@@ -45,6 +45,14 @@ Feature: Delivery pipeline operation
     When the result is recorded
     Then Catalog stewardship & change control can read it
 
+  # Fourth open register tech4-056 (R-45): the Technical Team warns adopters; DevOps reads it as advice.
+  Scenario: A warning of faulty delivery tooling is advice and DevOps decides what to do
+    Given the team's pipeline uses a version of API contract tooling the team adopted
+    When the Technical Team warns the adopters that the version has a fault
+    Then DevOps decides whether to roll back or keep that tooling version
+    And any roll-back stands only once the Delivery engineer approves it as a pipeline change
+    And nothing in the team waits on the Technical Team
+
   # Product Team decisions-steward-survey.md, Product Development 3.
   Scenario: Tooling offered for a mandatory change is the team's to adopt
     Given the Technical Team offers tooling for a declared mandatory change

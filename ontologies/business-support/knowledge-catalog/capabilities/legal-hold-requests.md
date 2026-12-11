@@ -15,6 +15,7 @@ sources:
   - bss:catalog/contract/legal-hold-handling
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-048)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (R-01, C-06)
 ---
 
 # Legal hold requests
@@ -69,6 +70,7 @@ Settled by a recorded source:
 - **A request preserves nothing.** The hold is placed in Records management & retention and carried out by whoever holds the records ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **A request reaches anything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself (same policy).
 - **Lifting only its own holds.** Only the requester that placed a hold may ask for it to be lifted; the Legal domain asks only for the lifting of its own holds (Data Management & Security 13).
+- **A hold on finance records: the Compliance officer judges first** (The Board, R-01, mgmt4-073, fourth open register, 11 December 2026; draft). Before the Legal domain requests a hold on finance records, it asks the Compliance officer (`mgmt:role/compliance-officer`), who judges whether Accounting may be implicated and records the judgement in the hold request. Where it cannot be ruled out, the Records manager places the hold and the records-to-preserve contract goes to Records management & retention (C-06); otherwise the Financial controller approves and places it. The Legal domain does not judge it (contract, precondition 5 and guarantee 10).
 
 Not settled; each is an open question below:
 

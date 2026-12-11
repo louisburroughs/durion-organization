@@ -165,33 +165,40 @@ operations:
     open_note: "Contract open question 8: how a personal stake that every member has is handled (parked as open by The Board, open register 2, confirmation 19). A failed consensus goes to facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) (Team Management 3; The Board's escalation answers E-0 and E-2, open-register-3/REVISIT.md)."
 
   - id: "tech:operation/profit-share-allocation/hand-over-agreed-allocation"
-    purpose: "Pass the team's agreed allocation on to be paid out through payroll."
+    purpose: "Pass the team's allocation on to be paid out through payroll, stating its basis: the team's consensus, or the Management Team's binding decision."
     kind: command
     when_to_use: >-
-      Use it when the team has agreed its allocation by consensus and it is to be paid.
+      Use it when the team has agreed its allocation by consensus and it is to be paid; or when the team and
+      Business Support's facilitation both failed and the Management Team's binding decision on the
+      allocation has been recorded by the team's Consensus facilitator (K-03, K-06; tech4-044).
     when_not_to_use: >-
-      Never for a proposal the team has not agreed. It pays nothing and asks nobody to approve the team's
-      decision. Never by or for an AI agent.
+      Never for a proposal the team has not agreed and no binding Management Team decision has set. It pays
+      nothing and asks nobody to approve the team's decision. Never by or for an AI agent. It never records
+      the Management Team's decision as the team's own consensus.
     inputs:
       - fact: "The agreed allocation"
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: true
-        required: always
-        note: ""
+        required: conditional
+        note: "When the basis is the team's consensus."
       - fact: "The team's recorded decision on the allocation"
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
-        required: always
-        note: "Bonus payout takes every team's allocation by one route, with a recorded decision (Human Resources 13)."
+        required: conditional
+        note: "Basis 'team consensus'. Bonus payout takes every team's allocation by one route, with a recorded decision (Human Resources 13)."
+      - fact: "The Management Team's binding decision on the allocation, as recorded by the team's Consensus facilitator"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: conditional
+        note: "Basis 'Management Team decision, K-03, K-06': only after the team and facilitation both failed; recorded by tech:operation/escalation-to-management/record-escalation-outcome (E-3; tech4-044)."
     outputs:
-      - fact: "The agreed allocation, for payout"
+      - fact: "The allocation, for payout, with its stated basis"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
     preconditions: [3]
     guarantees: [2, 5, 6, 7]
     errors:
       - "tech.not-ready.profit-share-allocation-not-agreed"
-      - "tech.undecided.allocation-hand-over-to-payroll-not-defined"
       - "mgmt.withdrawn.bonus-allocation-withdrawn"
       - "tech.not-permitted.profit-share-allocation-by-ai-agent"
     permission: "tech:permission/profit-share-allocation/hand-over-agreed-allocation"
@@ -200,10 +207,17 @@ operations:
         - "tech:role/team-budget-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 5: the route is decided (one route to Bonus payout with a recorded decision; nothing while consensus fails; Human Resources 13), and the row to Payroll & benefits is drawn on both maps (third open register, tech3-040); no cross-domain contract or event (tech:event/profit-share-allocation/bonus-allocations-agreed, to be written) carries the Technical Team's allocation yet, so the code stays."
+    open: false
+    open_note: "Closed (fourth open register, tech4-044 and mgmt4-009): one route to Bonus payout with the stated basis (team consensus, or the Management Team's binding decision, K-03, K-06); nothing while neither exists. The cross-domain contract and the event bonus-allocations-agreed are written, so tech.undecided.allocation-hand-over-to-payroll-not-defined is no longer raised here."
 
 events:
+  - id: "tech:event/profit-share-allocation/bonus-allocations-agreed"
+    direction: emits
+    fact: "The Technical Team's allocation for a period, for payout: the person, the amount and the allocating team, with its stated basis"
+    personal_data: true
+    cross_domain_contract: "tech:catalog/contract/team-budget-profit-share-allocation-to-payroll-benefits-bonus-allocations"
+    counterpart: "mgmt:subdomain/payroll-benefits"
+    operation: "tech:operation/profit-share-allocation/hand-over-agreed-allocation"
   - id: "bss:event/profit-participation-calculation/profit-participation-issued"
     direction: consumes
     fact: "A team's profit participation, calculated under the profit participation rules in force (for the Technical Team: its share of total company profits for the period, one per period)"
@@ -213,7 +227,7 @@ events:
     operation: "tech:operation/profit-share-allocation/record-allocation-proposal"
 
 open_questions:
-  - "The calculated share is consumed on bss:event/profit-participation-calculation/profit-participation-issued (second confirmation cycle, Q-054; the cross-domain contract now exists). No event is written for the agreed allocation to Payroll & benefits: no cross-domain contract carries it (contract open question 5)."
+  - "The calculated share is consumed on bss:event/profit-participation-calculation/profit-participation-issued (second confirmation cycle, Q-054; the cross-domain contract now exists; Business Support adds the second emits entry with this subdomain as counterpart, bss4-044). Its base is company-wide distributable profit (P-12). The allocation to Payroll & benefits goes out on bonus-allocations-agreed (mgmt4-009); Bonus payout's consuming entry is mgmt-human-resources' to add."
   - "The mode's secondary mode is deterministic ('only the arithmetic is rule-based'), and no rule for the arithmetic is recorded; no check operation is written for it (contract open question 7)."
   - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it. Settled by R-53 (10 December 2026): the approval stays with the team; the recording role is the capability's accountable role in the role map; no new role."
   - "Who within the team may read a member's allocation is not recorded, so no operation reads one (contract open question 9)."

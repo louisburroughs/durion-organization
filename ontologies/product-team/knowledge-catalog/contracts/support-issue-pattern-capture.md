@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-062)
 ---
 
 # Support issue pattern capture: capability contract
@@ -41,7 +42,8 @@ Promises Customer feedback & discovery, the Customer insight steward and the Sup
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Support issue patterns | Each recurring question or complaint, how often it recurs and the requests it was seen in | Customer feedback & discovery; Customer insight steward (context map, section 1, "questions & complaints"; same domain) | Open (open question 2); held in Customer support |
-| Recurring questions not answered from the approved catalog | The patterns marked as questions support could not answer from the approved catalog | Customer feedback & discovery (as above). Also Catalog stewardship & change control, as support gaps for the pre-release report that it gathers for Release planning (steward survey, Product Ontology 11), on the row "Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer" (Product Ontology 11). No cross-domain contract or event is written for that row. Open: competency testing's use of them (open question 1) | Open (open question 2) |
+| Recurring questions not answered from the approved catalog | The patterns marked as questions support could not answer from the approved catalog | Customer feedback & discovery (as above). Also Catalog stewardship & change control, as support gaps for the pre-release report that it gathers for Release planning (steward survey, Product Ontology 11), on the row "Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer, and suspected catalog errors" (Product Ontology 11; widened, open register 4, pt4-062). No cross-domain contract or event is written for that row. Open: competency testing's use of them (open question 1) | Open (open question 2) |
+| Suspected catalog errors | A meaning support found wrong in the approved catalog, seen in recurring questions or complaints | Catalog stewardship & change control, on the same row, widened (open register 4, pt4-062); it starts *Correcting a wrong catalog entry* (`pt:capability/rule-correctness-review`) | Open (open question 2) |
 
 ## Preconditions
 
@@ -60,7 +62,7 @@ It promises nothing about how patterns reach competency testing, whether a patte
 
 ## Error behaviour
 
-`pt.not-found.support-issue-pattern-not-found`, `pt.undecided.pattern-form-not-agreed` and `pt.undecided.support-patterns-to-catalog-handover-not-agreed` are new with this contract and are proposed in the notes. The other codes exist. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-found.support-issue-pattern-not-found` and `pt.undecided.pattern-form-not-agreed` are new with this contract and are proposed in the notes. The other codes exist. `pt.undecided.support-patterns-to-catalog-handover-not-agreed` is no longer raised here: the row to Catalog stewardship & change control is widened to carry suspected catalog errors, and the code retires with no replacement (open register 4, pt4-062). No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -68,7 +70,6 @@ It promises nothing about how patterns reach competency testing, whether a patte
 | A pattern is asked for as a stated need for the roadmap | `pt.declined.feedback-is-not-a-stated-need` | It is not given as a need (guarantee 4) | Takes it to Customer need synthesis |
 | A pattern is asked for as a decision on the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 4) | Takes it to the team's consensus decision |
 | Patterns are to be recorded and no form has been agreed with the Customer insight steward | `pt.undecided.pattern-form-not-agreed` | Open: nothing is recorded in an assumed form | Stops and raises the open question (open question 4) |
-| A suspected catalog error is to pass from Customer support to Catalog stewardship & change control and no row carries it (narrowed, open register 3, pt3-046 code 82: recurring unanswered questions travel on the Product Ontology 11 row) | `pt.undecided.support-patterns-to-catalog-handover-not-agreed` | Nothing crosses on an unrecorded link; the patterns stay available to Customer feedback & discovery | Stops and raises the open question (open question 1) |
 | A pattern would carry a customer's or a customer contact's details | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is added to a pattern on an assumed rule | Stops and raises the open question (open questions 2 and 7) |
 | An unanswered question in a pattern that may carry a customer's details is to become a competency question | `pt.undecided.customer-details-in-competency-questions` | It is not offered on an assumption | Stops and raises the open question with Data Management & Security (open question 2) |
 
@@ -94,11 +95,11 @@ Edges within `pt:journey/pre-release-ontology-check` only.
 - Specification: [`../specifications/support-issue-pattern-capture.feature`](../specifications/support-issue-pattern-capture.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: none. The row "questions & complaints" runs inside the Customer Experience domain, which shares one model. The row to Catalog stewardship & change control (Product Ontology 11) carries recurring unanswered questions; no cross-domain contract is written for it.
+- Cross-domain contracts it relies on: none. The row "questions & complaints" runs inside the Customer Experience domain, which shares one model. The row to Catalog stewardship & change control (Product Ontology 11, widened by pt4-062) carries recurring unanswered questions and suspected catalog errors; no cross-domain contract is written for it.
 
 ## Open questions
 
-1. Settled as to what goes (steward survey, Product Ontology 11): a recurring unanswered question is sent to Catalog stewardship & change control as a gap for the pre-release report (guarantee 5). The row that carries it is drawn ("Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer"). Still open: how competency testing uses the questions, and how a suspected catalog error reaches that subdomain (*Correcting a wrong catalog entry*, stage 1); the code is narrowed to that case (open register 3, pt3-046 code 82). If the row is widened to "Recurring questions the approved catalog does not answer, and suspected catalog errors" (the option `pt-product-ontology` prefers, also accepted), the code retires.
+1. Settled as to what goes (steward survey, Product Ontology 11): a recurring unanswered question is sent to Catalog stewardship & change control as a gap for the pre-release report (guarantee 5). The row that carries it is drawn ("Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer"). Settled (open register 4, pt4-062, option b): the row is widened to "Recurring questions the approved catalog does not answer, and suspected catalog errors", so a suspected catalog error reaches that subdomain on it (*Correcting a wrong catalog entry*, stage 1), and `pt.undecided.support-patterns-to-catalog-handover-not-agreed` retires with no replacement. Still open: how competency testing uses the questions.
 2. Whether a pattern, or an unanswered question taken from it, may carry a customer's or a customer contact's details. No privacy requirement is published and no law is stated (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
 3. Which role reviews the recorded patterns in Customer feedback & discovery, and when; the mode reason names no role.
 4. The form of recorded patterns, which the Customer insight steward agrees; none is recorded.

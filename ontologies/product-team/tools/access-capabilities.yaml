@@ -1870,9 +1870,9 @@ access_capabilities:
   roles:
   - pt:role/product-engineer
 - id: pt:access/innovation-sharing
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording what comes back for a shared innovation
+  description: Recording against one of the team's innovations the outcome, the credit and the adoption report the Technical Team sends back after a hand-over.
+  described: true
   permissions:
   - pt:permission/innovation-sharing/record-innovation-outcome-and-adoption-report
   basis: owned_by
@@ -2840,9 +2840,9 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
 - id: pt:access/product-continuity-planning
-  label: TODO
-  description: TODO
-  described: false
+  label: Taking in a vendor failure notice for the continuity plan
+  description: Recording a vendor failure notice from SRE against the vendor the product depends on, so that the continuity plan is reviewed; no exit is started here.
+  described: true
   permissions:
   - pt:permission/product-continuity-planning/record-vendor-failure-notice
   basis: owned_by

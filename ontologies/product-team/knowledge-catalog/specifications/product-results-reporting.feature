@@ -3,12 +3,14 @@
 # steward: TBD
 # capability: pt:capability/product-results-reporting
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/operating-budget-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
-# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# Roles are candidates from the Product Team graph. No amounts are stated because none is recorded; the only periods are
+#          P-36's standing default review (two consecutive quarters; a milestone missed by more than one quarter).
 # The approval by the Roadmap steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # "Product results report" is a proposed name (shape only).
 # Not specified because undecided: which results are reported, how often and for which period;
 #          whether the team must agree a report by consensus before it is sent; how funding and capacity received reach
-#          Team budget & P&L and the roadmap; what is reported for a product with no results or not yet profitable;
+#          Team budget & P&L and the roadmap; what is reported for a product with no results (a product not yet
+#          profitable is reported against its own envelope: P-01, P-56, P-36);
 #          what the team does when it disagrees with a portfolio decision.
 Feature: Product results reporting
   Reporting product results to the Management Team and taking in its portfolio
@@ -53,3 +55,12 @@ Feature: Product results reporting
     When the team asks the Management Team for extra funding
     Then the request goes as a separate funding request to Product portfolio management, which decides with Capital planning
     And no product results report is sent or treated as the request
+
+  # Third open register P-01 and P-56; fourth open register P-36 and C-08 (The Board, 11 December 2026). pt4-032.
+  Scenario: A product not yet profitable is reported against its own envelope
+    Given the product is not yet profitable and has its own funding envelope, time box and milestones from its authorization
+    And its losses have exceeded the envelope for two consecutive quarters
+    When the Roadmap steward approves the product results report
+    Then the report shows the results against the venture's own envelope and milestones
+    And Product portfolio management may open a review on it, unless the authorization says otherwise
+    And the report itself opens no review and closes nothing

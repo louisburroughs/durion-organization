@@ -62,3 +62,17 @@ Feature: Legal hold requests
     When the Legal hold requester approves an urgent request
     Then the legal hold request goes to Records management & retention without the service's view
     And the hold is confirmed, or its cover corrected, once the service has given its view
+
+  # The Board, fourth open register, R-01 (mgmt4-073) and C-06, 11 December 2026; draft.
+  Scenario: A hold on finance records carries the Compliance officer's judgement
+    Given a matter the Legal domain advises on needs finance records preserved
+    When the Legal domain prepares its legal hold request
+    Then it first asks the Compliance officer whether Accounting may be implicated
+    And the Compliance officer's judgement is recorded in the hold request
+    And the Legal domain does not judge it itself
+
+  Scenario: A hold request on finance records without the Compliance officer's judgement does not go
+    Given a legal hold request on finance records with no Compliance officer's judgement recorded in it
+    When the Legal hold requester would approve it
+    Then nothing reaches Records management & retention
+    And the Legal domain asks the Compliance officer first

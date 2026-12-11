@@ -98,7 +98,7 @@ operations:
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "tech.not-ready.migration-method-draft-not-decided"
       - "tech.not-ready.ontology-check-missing"
@@ -132,7 +132,7 @@ operations:
         to: "tech:role/portability-method-steward"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 7]
     errors:
       - "tech.not-ready.migration-method-not-tried"
       - "tech.not-found.drafted-migration-method-not-found"

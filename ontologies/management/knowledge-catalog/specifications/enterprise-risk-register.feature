@@ -13,7 +13,8 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029, tech-068),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-076)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-076),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, bss4-060)
 # rules: none in the catalog; the context-map pattern and the decisions above
 # Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
 # what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
@@ -120,3 +121,17 @@ Feature: Enterprise risk register
     When the exception reaches its end date and is reviewed at lapse
     Then the risk entry is closed if the exception ends
     And the risk entry is reassessed if the exception is renewed or turned into a change to the standard
+
+  # Fourth open register, mgmt4-040 (option B) and bss4-060.
+  Scenario: A second report for the same quarter is declined and the first stands
+    Given a team's report for the quarter is recorded in the register
+    When a second periodic report from the same team for the same quarter arrives
+    Then it is declined with mgmt.declined.team-risk-report-already-received
+    And the first report stands and nothing is overwritten
+    And a correction is recorded only as a note on the first report
+
+  Scenario: A new risk between quarters waits for the next report unless it cannot wait
+    Given a team finds a new risk between two quarterly reports
+    When the risk can wait
+    Then it reaches the register in the next quarterly report, under "changes since the last report"
+    But when it cannot wait it reaches Enterprise risk as a referral of a possible emergency

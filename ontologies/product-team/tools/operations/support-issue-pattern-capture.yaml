@@ -114,7 +114,7 @@ operations:
       Use it in stage 5 of the pre-release check to find recurring customer questions the approved catalog did not answer.
     when_not_to_use: >-
       It does not make a question a competency question; approving one sits in Bundle indexing and competency testing.
-      It does not pass a suspected catalog error: no row carries one (pt.undecided.support-patterns-to-catalog-handover-not-agreed, narrowed, open register 3, pt3-046 code 82).
+      It does not pass a suspected catalog error. That travels on the same row, widened (open register 4, pt4-062), but no operation here is designed to send one yet.
     inputs:
       - fact: "Recurring questions not answered from the approved catalog"
         from: "pt:subdomain/customer-support"
@@ -138,7 +138,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The questions go to Catalog stewardship & change control as gaps for the pre-release report (steward survey, Product Ontology 11), on the row 'Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer'; no cross-domain contract or event is written for it. Whether a question may carry a customer's details is open (contract open question 2)."
+    open_note: "The questions go to Catalog stewardship & change control as gaps for the pre-release report (steward survey, Product Ontology 11), on the row 'Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer, and suspected catalog errors' (widened, open register 4, pt4-062); no cross-domain contract or event is written for it. Whether a question may carry a customer's details is open (contract open question 2)."
 
 open_questions:
   - "The mode's rule puts a review after the effect on recording; the graph's mode reason names no reviewing role, so the Customer insight steward is a Proposed reviewer."

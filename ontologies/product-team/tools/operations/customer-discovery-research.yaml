@@ -92,7 +92,7 @@ operations:
         to: "pt:subdomain/customer-feedback-discovery"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 7, 8]
+    guarantees: [1, 2, 3, 4, 7, 8, 9]
     errors:
       - "pt.not-ready.research-question-not-framed"
       - "pt.not-permitted.discovery-research-outside-safeguards"
@@ -106,7 +106,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The safeguards and the keeping of session material are set as draft policy content (open register 3, P-57 and P-52; contract guarantees 7 and 8). Open: whether findings may identify a customer or a person (the false flag on the output is Proposed), and whether anyone confirms the findings (contract open questions 4 and 6)."
+    open_note: "The safeguards and the keeping of session material are set as draft policy content (open register 3, P-57 and P-52; contract guarantees 7 and 8), with consent records kept as long as the material plus 12 months (open register 4, C-03) and use beyond the safeguards, or an approach to non-customers, only on the team's consensus (and, for a further use, the participant's fresh consent) (open register 4, P-42; guarantee 9). Open: whether findings may identify a customer or a person (the false flag on the output is Proposed), and whether anyone confirms the findings (contract open questions 4 and 6)."
 
   - id: "pt:operation/customer-discovery-research/read-discovery-findings"
     purpose: "Read the findings recorded on a customer problem or research question."
@@ -155,6 +155,6 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract exists for any hand-over of the findings, including the row to New product & ontology proposals (contract open question 2)."
   - "The Venture proposer is given no permission: the graph gives that role no edge to this capability; in a new product proposal the Customer insight steward supplies the findings to the opportunity assessment."
-  - "No operation recruits customers or records what a participant agreed to. The safeguards are now set as draft policy content (open register 3, P-57; contract guarantee 7); an operation for recording consent is not designed here."
+  - "No operation recruits customers or records what a participant agreed to. The safeguards are now set as draft policy content (open register 3, P-57; contract guarantee 7); an operation for recording consent is not designed here. Open register 4, P-42 (guarantee 9) needs a record of the team's consensus for a non-customer approach or a further use, and of the participant's fresh consent; no operation records them yet (the Customer insight steward keeps the record)."
   - "The personal-data flags assume findings state problems by kind and name no person; this is a proposal and has not been reviewed by Data Management & Security."
-  - "No operation disposes of research material. The periods are now set as draft policy content (open register 3, P-52: recordings deleted 90 days after findings are written, masked notes and transcripts kept 2 years, consent records as long as the material; contract guarantee 8); a disposal operation is not designed here."
+  - "No operation disposes of research material. The periods are now set as draft policy content (open register 3, P-52: recordings deleted 90 days after findings are written, masked notes and transcripts kept 2 years; consent records as long as the material plus 12 months, open register 4, C-03; contract guarantee 8); a disposal operation is not designed here."

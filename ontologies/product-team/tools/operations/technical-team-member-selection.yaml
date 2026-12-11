@@ -82,6 +82,16 @@ operations:
         personal_data: false
         required: open
         note: "Contract open question 1: whether a stated need is a condition is not recorded."
+      - fact: "The Management Team's input on an escalated selection"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: conditional
+        note: "Only when the selection was escalated. Selecting a Technical Team member is a hiring decision, so the Management Team's decision is input that returns the selection to the team; nothing is recorded as a selection until the team reaches consensus (pt4-037, fourth open register; K-03, K-04)."
+      - fact: "That the selected member has declined the move; no reasons"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "The selection then ends and the team may select someone else (tech4-071, fourth open register; C-29)."
     outputs:
       - fact: "The selected person's identity, and which team selected the person"
         to: "pt:subdomain/membership-hiring"
@@ -90,7 +100,7 @@ operations:
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 8, 9]
     errors:
       - "pt.not-ready.no-member-available-for-selection"
       - "pt.not-permitted.person-not-made-available-for-transfer"
@@ -103,7 +113,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1 (the transfer procedure is not defined) and open question 4 (whether a failed consensus on a transfer selection follows the order decided for hiring decisions)."
+    open_note: "Contract open question 1 (the transfer annex of P-48 is not written). Settled (pt4-037, fourth open register, 11 December 2026): a transfer selection is a hiring decision, so an escalated selection returns to the team with the Management Team's input (contract open question 4, guarantee 8). Settled (tech4-071): a member who declines ends the selection (guarantee 9)."
 
   - id: "pt:operation/technical-team-member-selection/hand-over-team-selection"
     purpose: "Tell the Technical Team which person the team has selected, so that the transfer hand-over can start."
@@ -124,7 +134,7 @@ operations:
         to: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 8]
     errors:
       - "pt.not-ready.transfer-member-not-selected"
       - "pt.undecided.transfer-selection-procedure"
@@ -135,7 +145,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: no context-map row carries the team's selection back to the Technical Team. Open question 1: whether the member selected must agree. Open question 5: role, pay and the record of the change of team."
+    open_note: "Contract open question 2: the two-way row is widened for the hand-over (tech4-070), but whether it carries the selection itself back is not stated. Settled (C-29; tech4-071): the member must agree, and may decline. Open question 5: role, pay and the record of the change of team."
 
 events:
   - id: "tech:event/transfer-candidate-availability/members-available-for-selection"
