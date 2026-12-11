@@ -61,7 +61,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What a team risk is, and how it is described, is open (contract open question 2)."
+    open_note: "Draft (The Board, P-22, fourth open register): a team risk is something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams; the team states it in its own words under P-32's headings and rates it low, medium or high for likelihood and for harm. tech.undecided.team-risk-not-defined is kept here until the steward retires it (contract open question 2)."
 
   - id: "tech:operation/team-risk-reporting/propose-team-risk-report"
     purpose: "Draft a report of the risks to the Technical Team's own work, commitments and budget, for the Work coordinator to approve."
@@ -88,15 +88,20 @@ operations:
         personal_data: false
         required: always
       - fact: "What a team risk is, and how it is described"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: nothing is defined (contract open question 2)."
-      - fact: "A reporting point"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "An input fact, not a request to approve. Open: when reporting happens (contract open question 3)."
+        required: always
+        note: "Draft definition (The Board, P-22, fourth open register), shared by every team: something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams; stated in the team's own words under P-32's headings, rated low, medium or high for likelihood and for harm. Where the policy entry is kept is not named (contract open question 2)."
+      - fact: "A reporting point"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Draft (P-32, open register 3; P-40, fourth open register): one report each quarter, sent within 15 working days of quarter end."
+      - fact: "Insight from Enterprise risk that concerns the team's reported risks"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "As recorded by receive-risk-insight, when there is any; for the team's own use."
     outputs:
       - fact: "A drafted team risk report, awaiting approval"
         to: "tech:role/work-coordinator"
@@ -107,8 +112,6 @@ operations:
       - "tech.not-found.no-team-risk-to-report"
       - "tech.declined.technical-risk-not-reported-as-team-risk"
       - "tech.not-permitted.member-named-in-team-risk-report"
-      - "tech.undecided.team-risk-not-defined"
-      - "tech.undecided.team-risk-reporting-point-not-defined"
       - "tech.undecided.team-risk-scope-not-defined"
     permission: "tech:permission/team-risk-reporting/propose-team-risk-report"
     callers:
@@ -123,7 +126,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted report, before anything in it reaches the Management Team."
     open: true
-    open_note: "What a team risk is, when reporting happens and which risks from other journeys are reported here are open (contract open questions 2, 3 and 5)."
+    open_note: "What a team risk is (P-22) and when reporting happens (quarterly, within 15 working days of quarter end; P-32, P-40) are drafts from The Board's answers, so tech.undecided.team-risk-not-defined and tech.undecided.team-risk-reporting-point-not-defined are no longer raised here (fourth open register). Which risks from other journeys are reported here is still open (contract open question 5)."
 
   - id: "tech:operation/team-risk-reporting/approve-team-risk-report"
     purpose: "Approve a drafted report, so that the team's risks in it are reported to the Management Team, in Enterprise risk."

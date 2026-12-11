@@ -65,7 +65,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "A research partnership needs the Management Team's agreement before anything is shared (Talent Development 11; checked at record-partner-exchange). What a partnership record holds is open. Strategy agrees, by Management Team consensus (Q-084)."
+    open_note: "A research partnership needs the Management Team's agreement before anything is shared (Talent Development 11; asked with request-partnership-agreement, checked at record-partner-exchange). What a partnership record holds is open. Strategy agrees, by Management Team consensus (Q-084)."
 
   - id: "tech:operation/research-partnership-coordination/record-partner-exchange"
     purpose: "Record what a person has shared with a research partner, or received from one, in the course of the joint work."
@@ -90,12 +90,12 @@ operations:
         from: "bss:subdomain/contract-support"
         personal_data: false
         required: always
-        note: "Must exist before anything is shared (Talent Development 11; contract precondition 3). A partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team, on the two-way row agreed in Q-084 (to be drawn). Open: what it must settle (contract open question 3)."
+        note: "Must exist before anything is shared (Talent Development 11; contract precondition 3). A partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team, on the two-way row of Q-084 (cross-domain contract tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement). What it must settle is The Board's P-14 (eight points, 11 December 2026)."
       - fact: "The Management Team's agreement to the partnership"
         from: "mgmt:subdomain/strategy"
         personal_data: false
         required: always
-        note: "Needed before anything is shared (Talent Development 11). Strategy agrees by Management Team consensus, recorded in mgmt:capability/strategic-partnership-planning, on the two-way row agreed in Q-084 (to be drawn; contract open question 2)."
+        note: "Needed before anything is shared (Talent Development 11). Strategy agrees by Management Team consensus, recorded in mgmt:capability/strategic-partnership-planning by the Chief technology officer (R-11), on the two-way row of Q-084 (cross-domain contract tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement)."
     outputs:
       - fact: "What is shared with the partner"
         to: "tech:subdomain/technology-research-experiments"
@@ -105,7 +105,6 @@ operations:
     errors:
       - "tech.not-found.research-partnership-not-found"
       - "tech.not-ready.research-partnership-not-agreed"
-      - "tech.undecided.research-agreement-terms-not-defined"
       - "tech.declined.not-a-research-partner"
       - "tech.declined.outside-research-partnership-coordination"
       - "tech.withdrawn.research-partner-withdrew"
@@ -116,7 +115,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Management agreement and a research agreement are needed before anything is shared (Talent Development 11); what may be shared and what the agreement must settle are not defined (contract open question 3). Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
+    open_note: "Management agreement and a research agreement are needed before anything is shared (Talent Development 11); what the agreement must settle is The Board's P-14, and what may be shared is what the signed agreement lets each side share. Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
 
   - id: "tech:operation/research-partnership-coordination/record-shared-results"
     purpose: "Record the shared results of the joint research when it is completed."
@@ -159,6 +158,87 @@ operations:
     open: true
     open_note: "Publication of results and their review, and what closes or renews a partnership, are not covered (contract open question 5)."
 
+  - id: "tech:operation/research-partnership-coordination/request-partnership-agreement"
+    purpose: "Ask Strategy for the Management Team's agreement to a recorded research partnership, and record the answer when it comes back."
+    kind: command
+    when_to_use: >-
+      Use it once a research partnership is recorded and before anything is shared with the partner.
+      A person holding the Technology researcher role sends the request; the Chief technology officer
+      puts it to the Management Team, whose consensus agrees or refuses it with a reason.
+    when_not_to_use: >-
+      Do not name a person at the partner in the request. The request is not an agreement, and nothing
+      is shared with the partner on the strength of it.
+    inputs:
+      - fact: "The recorded research partnership"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+        required: always
+        note: "Only the partner organisation, the research question and what would be shared go into the request; the counterpart at the partner stays here."
+      - fact: "The Management Team's agreement to the partnership"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: conditional
+        note: "The answer back: agreed by consensus, or refused with its reason (event mgmt:event/strategic-partnership-planning/research-partnership-decided, mgmt4-052)."
+    outputs:
+      - fact: "Request for the Management Team's agreement to a research partnership"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+        note: "The partner organisation (no person), the shared research question and the agenda item it serves, why a partner is needed, the kinds of material that would be shared, and that nothing runs in production (mgmt4-052, settled by consent, 11 December 2026)."
+    preconditions: [5]
+    guarantees: [2, 7]
+    errors:
+      - "tech.not-found.research-partnership-not-found"
+      - "tech.declined.not-a-research-partner"
+    permission: "tech:permission/research-partnership-coordination/request-partnership-agreement"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/research-partnership-coordination/request-research-agreement"
+    purpose: "Ask Contract support for a research agreement with the named partner of a recorded partnership, and record the signed agreement, or that none was made, when it comes back."
+    kind: command
+    when_to_use: >-
+      Use it once a research partnership is recorded and before anything is shared with the partner.
+      The Technology researcher gives Contract counsel the research question, the partner and what would
+      be shared (The Board, R-10); Contract counsel stays accountable for the agreement.
+    when_not_to_use: >-
+      It drafts, negotiates and signs nothing: Contract support does that, and signature follows the
+      delegated limit or goes to the Management Team. It does not decide whether the partnership goes
+      ahead (the Management Team's agreement, through Strategy).
+    inputs:
+      - fact: "The recorded research partnership"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: true
+        required: always
+      - fact: "The research agreement"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "The answer back: the signed agreement, or that none was made. Its terms follow The Board's P-14. The event back is Business Support's to name (bss4-034)."
+    outputs:
+      - fact: "Request for a research agreement with a named partner"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+        note: "The partner organisation, the research question and what would be shared. A signatory at the partner, if Contract support needs one, passes only under Business Support's privacy policy."
+    preconditions: [5]
+    guarantees: [2, 7]
+    errors:
+      - "tech.not-found.research-partnership-not-found"
+      - "tech.declined.not-a-research-partner"
+      - "tech.declined.outside-research-partnership-coordination"
+    permission: "tech:permission/research-partnership-coordination/request-research-agreement"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The event id for the request is Proposed here; the event for the agreement back is not yet named by Business Support (bss4-034)."
+
   - id: "tech:operation/research-partnership-coordination/list-research-partnerships"
     purpose: "List the recorded research partnerships with their shared research questions and whether shared results are recorded."
     kind: query
@@ -192,12 +272,33 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/research-partnership-coordination/partnership-agreement-requested"
+    direction: emits
+    fact: "Request for the Management Team's agreement to a research partnership"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "tech:operation/research-partnership-coordination/request-partnership-agreement"
+  - id: "mgmt:event/strategic-partnership-planning/research-partnership-decided"
+    direction: consumes
+    fact: "The Management Team's agreement to the partnership"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "tech:operation/research-partnership-coordination/request-partnership-agreement"
+  - id: "tech:event/research-partnership-coordination/research-agreement-requested"
+    direction: emits
+    fact: "Request for a research agreement with a named partner"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "tech:operation/research-partnership-coordination/request-research-agreement"
 
 open_questions:
-  - "No event is defined: no cross-domain contract exists for the external-party row 'research partnerships', and everything it carries is open (contract open question 4)."
+  - "No event is defined for the external-party row 'research partnerships': no cross-domain contract exists for it, and everything it carries is open (contract open question 4). The events for the two Q-084 rows are listed above (tech4-019; mgmt4-052); the event for the research agreement back is Business Support's to name (bss4-034)."
   - "The mode is human-only, so no AI agent may call an operation; the graph's secondary mode (AI-assisted preparation of material and follow-ups) has no operation here, and where that preparation happens is not recorded."
-  - "No operation asks Contract support for a research agreement or Strategy for the Management Team's agreement, though both are needed before anything is shared (Talent Development 11). The two rows are agreed (Q-084) but not yet drawn, and no cross-domain contract or event ids exist for them; a request command and its events are to be designed once the rows and contracts exist (contract open questions 2 and 3)."
+  - "request-partnership-agreement and request-research-agreement carry the two Q-084 rows (fourth open register, tech4-019). Both run before anything is shared and decide nothing themselves."
   - "No operation tells a university anything about graduates: a university graduates are hired from is a separate kind of party, handled in Talent Development (Experimentation & Innovation 11)."
   - "No operation closes or renews a partnership or handles a partner's withdrawal: nothing is recorded (contract open question 5)."
   - "No review of the personal-data flags by Data Management & Security has been done."

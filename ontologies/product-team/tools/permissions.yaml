@@ -485,7 +485,7 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Dispose of product records in production whose published period has passed, by P-53's method and after a fresh check that no legal hold covers them.
-  described: false
+  described: true
 - id: pt:permission/backup-and-restore-operation/read-backups
   capability: pt:capability/backup-and-restore-operation
   kind: query
@@ -505,7 +505,7 @@ permissions:
   approval: false
   ai_agent: unattended
   description: Apply and report back a stop or resumption of a customer's service that central billing has instructed.
-  described: false
+  described: true
 - id: pt:permission/billing-integration-operation/check-integration-status
   capability: pt:capability/billing-integration-operation
   kind: query
@@ -2685,7 +2685,7 @@ permissions:
   approval: true
   ai_agent: unattended
   description: Check that a recovery rehearsal is recorded as met and monitoring works, and draft the go-live for approval.
-  described: false
+  described: true
 - id: pt:permission/go-live-readiness-check/approve-go-live
   capability: pt:capability/go-live-readiness-check
   kind: command
@@ -2695,7 +2695,7 @@ permissions:
   approval: true
   ai_agent: none
   description: Approve a drafted go-live so that the product may serve its first customers.
-  described: false
+  described: true
 - id: pt:permission/go-live-readiness-check/decline-go-live
   capability: pt:capability/go-live-readiness-check
   kind: command
@@ -2705,7 +2705,7 @@ permissions:
   approval: true
   ai_agent: none
   description: Decline a drafted go-live so that the product does not serve its first customers.
-  described: false
+  described: true
 - id: pt:permission/go-live-readiness-check/read-go-live-check
   capability: pt:capability/go-live-readiness-check
   kind: query
@@ -2715,7 +2715,7 @@ permissions:
   approval: false
   ai_agent: unattended
   description: Read the result of the go-live check and whether the go-live is approved.
-  described: false
+  described: true
 - id: pt:permission/help-content-currency/check-content-currency
   capability: pt:capability/help-content-currency
   kind: query
@@ -5184,8 +5184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/read-agent-action-trail
   capability: pt:capability/production-ai-agent-oversight
   kind: query
@@ -5614,8 +5614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the deployment risk weighed across the period's releases to Project management for the team's risk report.
+  described: true
 - id: pt:permission/release-planning-and-rollback/read-release-plans
   capability: pt:capability/release-planning-and-rollback
   kind: query
@@ -7594,8 +7594,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the scripted export and transfer of the product's data from a leaving vendor, map it, and draft the result for approval.
+  described: true
 - id: pt:permission/vendor-data-recovery/approve-vendor-data-recovery
   capability: pt:capability/vendor-data-recovery
   kind: command
@@ -7604,8 +7604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted recovery result so that the vendor's data is taken as recovered.
+  described: true
 - id: pt:permission/vendor-data-recovery/decline-vendor-data-recovery
   capability: pt:capability/vendor-data-recovery
   kind: command
@@ -7614,8 +7614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted recovery result so that it does not stand.
+  described: true
 - id: pt:permission/vendor-data-recovery/read-vendor-data-recovery
   capability: pt:capability/vendor-data-recovery
   kind: query
@@ -7624,8 +7624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the drafted, approved and declined recovery results for a vendor exit.
+  described: true
 - id: pt:permission/work-planning/read-planned-work
   capability: pt:capability/work-planning
   kind: query

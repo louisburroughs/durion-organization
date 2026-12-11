@@ -196,7 +196,7 @@ operations:
         from: "tech:subdomain/project-management"
         personal_data: false
         required: always
-        note: "Kept in the plan for the researcher to use alone; when consensus on a new agenda fails, the previous agenda stands (Experimentation & Innovation 12). Its size is policy content, not recorded."
+        note: "Kept in the plan for the researcher to use alone; when consensus on a new agenda fails, the previous agenda stands (Experimentation & Innovation 12). Draft size (The Board, P-25, open register 4): up to 20% of the person-days the agreed research agenda plans for research in each agenda cycle, counted from this work plan."
     outputs:
       - fact: "The team's own work across experiments, methods and tooling, chosen and ordered"
         to: "tech:subdomain/project-management"
@@ -210,9 +210,10 @@ operations:
       - fact: "Work the plan counts on that cannot be met in time even after replanning"
         to: "tech:subdomain/project-management"
         personal_data: false
-      - fact: "That the team's method or tooling work for a declared mandatory change cannot be ready by the fixed date"
-        to: "mgmt:subdomain/shared-services-management"
+      - fact: "That the team's method or tooling work for a declared mandatory change cannot be planned to be ready by the fixed date"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
+        note: "For tooling. For a method it goes to tech:subdomain/technology-portability-migration-methods. That subdomain sends the notice to Shared services management at once on its own row and receives what gives way (open register 3, mgmt3-040 option B, C-16; open register 4, tech4-031)."
     preconditions: [1, 2, 3, 4]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
@@ -230,11 +231,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 5 and 6 (what the plan names, where it is recorded). Contract open question 1 is closed (open register tech-065): the cycle's plan needs whole-team consensus; a replanning within the cycle needs the agreement of the members whose commitments change. The consensus is taken in Consensus decision-making, so no approval block is written here. Method or tooling that cannot be ready by a mandatory change's fixed date is a notice to Shared services management (context-map row 'Notice that a method or tooling for a mandatory change cannot be ready by the fixed date'), not an error; tech.undecided.fixed-date-cannot-be-met is no longer raised (Team Management 14; open register 2, confirmation 16)."
+    open_note: "Contract open questions 5 and 6 (what the plan names, where it is recorded). Contract open question 1 is closed (open register tech-065): the cycle's plan needs whole-team consensus; a replanning within the cycle needs the agreement of the members whose commitments change. The consensus is taken in Consensus decision-making, so no approval block is written here. Method or tooling that cannot be ready by a mandatory change's fixed date is an output to the subdomain that sends the notice to Shared services management (CI/CD practices & pipeline tooling or Technology portability & migration methods; mgmt3-040 option B, tech4-031), not an error; tech.undecided.fixed-date-cannot-be-met is no longer raised (Team Management 14; open register 2, confirmation 16)."
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract carries the priorities, the declared mandatory change and its date, or the method and tooling work into Project management (contract open question 4); the hand-offs to Commitment matching and Staffing needs planning stay inside the Team Management domain."
   - "No operation takes the plan to the team's consensus decision: the cycle's plan needs it (Team Management 1) and it is taken in Consensus decision-making, in the same domain; a replanning within the cycle needs only the agreement of the members whose commitments change (open register tech-065)."
-  - "No operation tells Shared services management at once that the method or tooling for a mandatory change cannot be ready in time (Team Management 14): the context-map row is decided but not yet added and no cross-domain contract or event exists. An operation and an event wait on them."
+  - "Settled (open register 4, tech4-031, after mgmt3-040 option B): the notice to Shared services management that method or tooling for a mandatory change cannot be ready in time is sent by CI/CD practices & pipeline tooling (tooling) or Technology portability & migration methods (method), whose tool designs hold it; this file only passes them the fact. No event is written for that hand-off: it crosses domains inside the Technical Team and no context-map row or contract carries it yet."
   - "No operation replans mentor capacity: stage 5 of the membership-adjustment journey adds Mentor capacity monitoring (Team Management 6), which has its own tool design."
   - "Personal-data flags on the plan, the planned work and the workload view are set to false as a proposal; whether they name members is open (contract open question 5)."

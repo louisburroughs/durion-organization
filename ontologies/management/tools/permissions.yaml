@@ -654,8 +654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record a request from the team that depends on a registered critical account to use emergency access to it; it unlocks nothing.
+  described: true
 - id: mgmt:permission/break-glass-access-custody/approve-emergency-access-use
   capability: mgmt:capability/break-glass-access-custody
   kind: command
@@ -664,8 +664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person in a role other than the requester's and never an AI agent, authorise a requested use of emergency access before anything is recovered.
+  described: true
 - id: mgmt:permission/break-glass-access-custody/record-emergency-access-use
   capability: mgmt:capability/break-glass-access-custody
   kind: command
@@ -2105,8 +2105,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a performance or contract issue raised with a vendor of the corporation, and its outcome. No personal data.
+  described: true
 - id: mgmt:permission/corporate-vendor-management/propose-vendor-exit
   capability: mgmt:capability/corporate-vendor-management
   kind: command
@@ -2115,8 +2115,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare the exit from a vendor of the corporation, and the return of Durion's data, for the decision where it sits; it ends nothing.
+  described: true
 - id: mgmt:permission/corporate-vendor-management/record-vendor-exit
   capability: mgmt:capability/corporate-vendor-management
   kind: command
@@ -2125,8 +2125,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record a decided exit from a vendor of the corporation.
+  described: true
 - id: mgmt:permission/corporate-vendor-management/hand-over-contract-facts
   capability: mgmt:capability/corporate-vendor-management
   kind: command
@@ -2135,8 +2135,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand a vendor's contract, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim.
+  described: true
 - id: mgmt:permission/corrective-outcome-decisions/record-corrective-outcome
   capability: mgmt:capability/corrective-outcome-decisions
   kind: command
@@ -2415,8 +2415,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a leaver's device has come back and update the asset register; nothing is wiped until the legal hold check clears. Names the leaver.
+  described: true
 - id: mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
   capability: mgmt:capability/device-provisioning-and-lifecycle
   kind: command
@@ -2425,8 +2425,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record that a leaver's device was not returned and tell Employment & separation, which decides what follows with the person.
+  described: true
 - id: mgmt:permission/disclosure-policy/propose-policy-change
   capability: mgmt:capability/disclosure-policy
   kind: command
@@ -4323,8 +4323,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Start a corporate purchase for a licence a joiner's standard bundle needs and lacks, and hold the joiner's set-up until it is bought.
+  described: true
 - id: mgmt:permission/joiner-and-leaver-setup/request-leaver-access-revocation
   capability: mgmt:capability/joiner-and-leaver-setup
   kind: command
@@ -4333,8 +4333,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Ask for a person's access to be revoked on a departure, a move or a hire that does not go ahead, put accounts only that person held into emergency-access custody, and hold closing and wiping until the legal hold check clears.
+  described: true
 - id: mgmt:permission/joiner-and-leaver-setup/record-leaver-account-closure
   capability: mgmt:capability/joiner-and-leaver-setup
   kind: command
@@ -4343,8 +4343,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Close a leaver's accounts after revocation, preservation and the legal hold check, checking holds again when the closure takes effect; needs a person's approval.
+  described: true
 - id: mgmt:permission/joiner-and-leaver-setup/check-joiner-setup
   capability: mgmt:capability/joiner-and-leaver-setup
   kind: query
@@ -4583,8 +4583,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record, against a declared mandatory change, the method and tooling the Technical Team supplies for it.
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/record-readiness-notice
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: command
@@ -4593,8 +4593,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Technical Team's notice that the method or tooling a declared mandatory change counts on cannot be ready by the fixed date.
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/record-what-gives-way
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: command
@@ -4603,8 +4603,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record what the Management Team decided gives way when the Technical Team cannot be ready (a moved date, a narrower scope, or teams using their own method).
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: query
@@ -6586,8 +6586,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that a leaver's licence is released once the legal hold check has cleared, checking holds again when the release takes effect. Names the leaver.
+  described: true
 - id: mgmt:permission/renewal-and-licence-tracking/record-licence-need
   capability: mgmt:capability/renewal-and-licence-tracking
   kind: command
@@ -7157,8 +7157,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the first service agreement for a new service from the service levels the providing team drafted; it puts nothing in force.
+  described: true
 - id: mgmt:permission/service-agreement-management/record-service-agreement
   capability: mgmt:capability/service-agreement-management
   kind: command
@@ -7167,8 +7167,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record a first service agreement both parties have agreed, putting it in force for a fixed term.
+  described: true
 - id: mgmt:permission/service-agreement-management/record-agreement-renewal
   capability: mgmt:capability/service-agreement-management
   kind: command
@@ -7177,8 +7177,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record that a service agreement renewed at the end of its term, unchanged or with agreed changes, or carries on for a short time when its review was missed.
+  described: true
 - id: mgmt:permission/service-agreement-management/record-agreement-realignment
   capability: mgmt:capability/service-agreement-management
   kind: command
@@ -7187,8 +7187,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record at once the change a changed service standard makes to an existing service agreement.
+  described: true
 - id: mgmt:permission/service-performance-review/check-performance-against-agreement
   capability: mgmt:capability/service-performance-review
   kind: query
@@ -7287,8 +7287,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check a realigned service agreement as a follow-up and name any method it makes binding that Standards has not approved; it changes nothing.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -7317,8 +7317,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May record that the contract with a shared vendor has ended, once the exit is decided and, for a replacement, every product has switched or has an agreed fallback.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: query

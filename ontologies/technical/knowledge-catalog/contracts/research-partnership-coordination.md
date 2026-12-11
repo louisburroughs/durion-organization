@@ -54,8 +54,8 @@ Promises the Technical Team, and a university or member of the research communit
 1. A research question would benefit from an outside research partner, or a research partner has approached Durion (`tech:journey/research-partnership`, trigger; specification, first scenario).
 2. The other party is a university or a member of the research community (context-map row "Universities & research community"; entry, Exceptions). Open: what the research community includes (entry, open question 7).
 3. Before anything is shared with the partner, the Management Team has agreed to the partnership and a research agreement exists (Talent Development 11; `tech:journey/research-partnership` puts the agreement in stage 3, before the joint experiments in stage 4). Otherwise sharing stops on `tech.not-ready.research-partnership-not-agreed`. What the research agreement must settle is The Board's P-14 (eight points; bss4-068, 11 December 2026); Contract support writes it to those points, and this capability relies on the signed agreement.
-5. For asking the Management Team or Contract support: the partnership is recorded (guarantee 1).
 4. For recording shared results: joint experiments with the partner have produced results (`tech:journey/research-partnership`, stages 4 and 5; specification, fifth scenario).
+5. For asking the Management Team or Contract support: the partnership is recorded (guarantee 1).
 
 ## Guarantees
 

@@ -3096,7 +3096,7 @@ access_capabilities:
   - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/member-tmlu-record-keeping
   label: Keeping the Management Team members' TMLU records
-  description: Recording, checking and reading the TMLUs Management Team members agreed by consensus, closing a record, placing or lifting a legal hold, disposing of a record when its time is up, and handing over an original for a termination case.
+  description: Recording, checking and reading the TMLUs Management Team members agreed by consensus, closing a record, recording a legal hold on it, disposing of a record when its time is up, and handing over an original for a termination case.
   described: true
   permissions:
   - mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu
@@ -4885,9 +4885,9 @@ access_capabilities:
   roles:
   - mgmt:role/treasurer
 - id: mgmt:access/team-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
+  label: Reporting the Management Team's own risks
+  description: Gathering the inputs for the team's risk report, proposing the report, recording the team's agreement to it, handing it over to Enterprise risk and reading it afterwards.
+  described: true
   permissions:
   - mgmt:permission/team-risk-reporting/list-team-risk-inputs
   - mgmt:permission/team-risk-reporting/propose-team-risk-report

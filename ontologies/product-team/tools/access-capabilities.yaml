@@ -151,9 +151,9 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/backup-and-restore-operation
-  label: TODO
-  description: TODO
-  described: false
+  label: Dispose of product records held in production
+  description: Dispose of product records in production whose published period has passed, by P-53's method, after a fresh legal-hold check, leaving a content-free disposal record.
+  described: true
   permissions:
   - pt:permission/backup-and-restore-operation/dispose-product-held-records
   basis: owned_by
@@ -170,9 +170,9 @@ access_capabilities:
   roles:
   - pt:role/product-engineer
 - id: pt:access/billing-integration-operation
-  label: TODO
-  description: TODO
-  described: false
+  label: Apply billing's service stops and resumptions
+  description: Apply in the product a stop or resumption of a customer's service that central billing has instructed, and report it back.
+  described: true
   permissions:
   - pt:permission/billing-integration-operation/record-service-stop-or-resumption
   basis: owned_by
@@ -1662,9 +1662,9 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/education-content-author
 - id: pt:access/go-live-readiness-check
-  label: TODO
-  description: TODO
-  described: false
+  label: Check and decide a product's go-live
+  description: Check that recovery has been rehearsed and monitoring works before a product serves its first customers, draft the go-live, and see the result.
+  described: true
   permissions:
   - pt:permission/go-live-readiness-check/propose-go-live
   - pt:permission/go-live-readiness-check/approve-go-live
@@ -3227,9 +3227,9 @@ access_capabilities:
   roles:
   - pt:role/site-reliability-engineer
 - id: pt:access/production-ai-agent-oversight
-  label: TODO
-  description: TODO
-  described: false
+  label: Report the AI agent's risk to the team's risk report
+  description: Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report.
+  described: true
   permissions:
   - pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input
   basis: owned_by
@@ -3474,9 +3474,9 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/release-planning-and-rollback
-  label: TODO
-  description: TODO
-  described: false
+  label: Report delivery risk to the team's risk report
+  description: Send the deployment risk weighed across the period's releases to Project management for the team's risk report.
+  described: true
   permissions:
   - pt:permission/release-planning-and-rollback/issue-periodic-delivery-risk-input
   basis: owned_by
@@ -4790,9 +4790,9 @@ access_capabilities:
   - pt:role/site-reliability-engineer
   - pt:role/customer-success-partner
 - id: pt:access/vendor-data-recovery
-  label: TODO
-  description: TODO
-  described: false
+  label: Recover the product's data from a leaving vendor
+  description: Export, transfer and map the product's data from a leaving vendor, draft the result, approve or decline it, and see past results.
+  described: true
   permissions:
   - pt:permission/vendor-data-recovery/propose-vendor-data-recovery
   - pt:permission/vendor-data-recovery/approve-vendor-data-recovery
