@@ -12,7 +12,7 @@ This file gathers what the fourth open register settled. It has three parts: the
 
 ## 1. Team items settled by consent
 
-Rule used: an item is settled when every agent who answered can live with one wording or one option (`ROUND-2-OUTCOME.md`). Items marked "already settled" were settled by an earlier decision; the row names the work that is left. The full wording of each item is the row of that id in the source named.
+Rule used: an item is settled when every agent who answered can live with one wording or one option (`ROUND-2-OUTCOME.md`). Items marked "already settled" were settled by an earlier decision; the row names the work that is left. The full wording of each item is the row of that id in the source named. Where the answer is an option (A, B or C), the option is the one written for that id in `ROUND-2.md`.
 
 ### Management Team (25 items and conflict C39)
 
@@ -76,7 +76,7 @@ Rule used: an item is settled when every agent who answered can live with one wo
 | bss4-064 | Terms named by the four sending domains, from existing glossary entries only, as a `relates_to` edge from each of the ten new contract nodes to an existing term. Nothing is guessed. The terms for each contract are in ROUND-3-OUTCOME.md (section bss4-064). | ROUND-3-OUTCOME (Settled) | consent |
 | bss4-065 | A. Rename stage 3 to "Assessment of the effect on costs, product P&L and profit participation"; remove `bss:role/profit-participation-calculator` from stage 3 and keep it at stage 6. | ROUND-2-OUTCOME 2.1 | consent |
 
-### Technical Team (31 items)
+### Technical Team (31 items and tech4-074 in part)
 
 | Id | Agreed answer | Source | Result |
 | --- | --- | --- | --- |
@@ -241,8 +241,8 @@ The full text of each answer is in [`BOARD-ANSWERS.md`](BOARD-ANSWERS.md): the s
 
 | No. | Ids | Answer |
 | --- | --- | --- |
-| E-01 RAG notes | mgmt4-076 to pt4-096 (26 rows) | A. Add after licence check (recommendation) |
-| E-02 States list | bss4-090 to bss4-092 (7 rows) | A. Park it (recommendation) |
+| E-01 RAG notes | 26 rows (listed in CHOICES.md) | A. Add after licence check (recommendation) |
+| E-02 States list | 7 rows (listed in CHOICES.md) | A. Park it (recommendation) |
 | E-03 Hosts | mgmt4-076, mgmt4-077, mgmt4-079, bss4-093, pt4-091, pt4-096 | A. Keep listed, retry (recommendation) |
 | E-04 Positivity | mgmt4-080 | Currently undecided. It stays an open question in the Management domain map. |
 
