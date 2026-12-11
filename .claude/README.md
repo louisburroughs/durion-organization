@@ -110,7 +110,7 @@ Domain agents run at `inherit`, the main session's model. Model choice per run, 
 
 ## Network allow-list
 
-Every host the agents may research (117). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
+Every host the agents may research (118). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
 
 | Host | Source | Kind |
 | --- | --- | --- |
@@ -149,6 +149,7 @@ Every host the agents may research (117). Edit `research-sources.yaml`, then re-
 | `ofac.treasury.gov` | US OFAC sanctions | regulator |
 | `opensource.org` | Open Source Initiative (licences) | standards-body |
 | `opentelemetry.io` | OpenTelemetry | standards-body |
+| `owasp.github.io` | OWASP project pages (owasp.org redirects here; added by The Board 11 December 2026) | standards-body |
 | `owasp.org` | OWASP (ASVS, Top 10, LLM Top 10) | standards-body |
 | `protege.stanford.edu` | Protégé ontology editor | vendor-docs |
 | `reinventingorganizationswiki.com` | Reinventing Organizations wiki (self-managing organizations) | practitioner |

@@ -98,3 +98,7 @@ Flags are on policy rows in the four `decisions-steward-survey.md` files and the
 | P-10 (check whether flagged) | ending-a-leavers-access-nist-ps-4 | No law sets a time; NIST leaves the period to the organisation. |
 
 Flags the notes cannot support: P-04, P-06, P-09, P-20, P-21, P-24, P-26 to P-29, P-39, P-42, P-44 (no new source here; P-20 and P-39 have earlier notes).
+
+## The Board on the off-list reading (11 December 2026)
+
+The Board added `owasp.github.io` to `.claude/research-sources.yaml` for the Technical agents (`tech-ai-agent-engineering`, `tech-delivery-practices-tooling`), because `owasp.org` serves its project pages there. The least-privilege note stays as written. `genai.owasp.org` was not added; no result relies on it.
