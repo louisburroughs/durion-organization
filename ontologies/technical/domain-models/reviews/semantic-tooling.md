@@ -9,6 +9,10 @@ version: 0.1.0
 
 From `tech-knowledge-engineering`, subdomains *Ontology quality & validation tooling* and *Ontology engineering methods*. **Everything designed below is a Proposal**, not a decision. Facts about the repository are kept apart and cite their files. No outside research was used: where a library or standard is described, that is our understanding, **unverified**, and marked so. Nothing else in the repository was changed.
 
+## Decided since
+
+- 11 December 2026 (Technical domain map, Decisions from review): The Board accepted the recommendation on all five questions for the steward, (a) in each case, and reworded rule 25 as the reviewers suggested (see "Changes to the guidelines"). The guideline changes stay *Proposed* until the Standards subdomain approves them; the CI steps wait for a Governance decision. The other concerns in "Review by the ontology topic" are not decided.
+
 ## Answer
 
 Three of the four tools have a place; SWRL does not.
@@ -212,7 +216,7 @@ All **Proposed**, none Established. Each needs the Management Team's Standards s
 - **Guide 8, step 18:** point to the RDF mapping, and say the export is generated, never authored. *Proposed.*
 - **Guide 8, step 20, item 5:** competency questions are tested by query where their kind allows. *Proposed.*
 - **Guide 3 (knowledge authority):** a derived edge is not an authored fact. It lives in the export's inferred graph, and adopting one is a proposal. *Proposed.*
-- **One-page rules:** a new rule 25: "A product ontology's graph can be exported to RDF by a published mapping, and checks that span the graph are written as SHACL shapes or SPARQL queries, so that any stack can run them." *Proposed.* Pydantic is **not** named in the guidelines: it is this repository's tooling, and Product Teams choose their own.
+- **One-page rules:** a new rule 25 (reworded by The Board on 11 December 2026, as the reviewers suggested): "A product ontology's graph can be exported to RDF by a published mapping, and checks that span the graph can be written in a form any stack can run (for example SHACL shapes or SPARQL queries). The Technical Team supplies the mapping, shapes and query templates as a service; a Product Team may use its own tooling." *Proposed.* Pydantic is **not** named in the guidelines: it is this repository's tooling, and Product Teams choose their own.
 - **Not changed:** rule 8. MCP tools still come from OpenAPI and `permissions.yaml`.
 
 ## Questions for the steward
