@@ -8,7 +8,9 @@
 # for adequate anonymisation: both are open questions in the capability entry. What crosses the
 # wall follows the steward survey, Coaching & Advice 2, and what a pattern may hold Coaching &
 # Advice 11. No separate privacy check inside Business Support: The Board, P-16 (bss3-063),
-# 10 December 2026, marked "needs evidence".
+# 10 December 2026. The Canada federal test for personal information is sourced
+# (bss:rag/research-note-de-identification-standards); marked "needs evidence" on US state law,
+# Canadian provincial law and whether that test reaches these patterns.
 Feature: Anonymised pattern sharing
   Recurring themes from coaching are distilled into anonymised patterns
   that can cross the confidentiality wall without naming people.

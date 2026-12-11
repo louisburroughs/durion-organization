@@ -178,8 +178,11 @@ operations:
     when_not_to_use: >-
       It never returns or releases money before the 12 months have passed, and never attributes
       it to a team by assumption. Outside a wind-down no period is set, so it is not used. Where
-      the payer is not known and the state whose unclaimed-property law applies is not known, it
-      stops: it never reports or remits to a state by assumption.
+      neither Durion's records nor the billing service provider's records for the payment show the
+      payer's address, it holds the money for Delaware, the state where Durion is incorporated;
+      Delaware's claim yields to any state that later proves the payer's last known address from Durion's or the billing service provider's records (Texas v. New Jersey; Delaware v. New York). Where an
+      address is shown but no rule yet names the state that may claim, it stops. It never reports
+      or remits money to a state; that waits on the state's own law.
     inputs:
       - fact: "The collected revenue of a product"
         from: "mgmt:subdomain/revenue-collection-billing-operations"
@@ -198,6 +201,7 @@ operations:
       - fact: "Money held for unclaimed-property handling"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
+        note: "With the state that may claim it: the state of the payer's last known address, or Delaware where no address is shown (mgmt:rag/research-note-unclaimed-property-which-state-may-claim, finding 1; The Board, 11 December 2026)."
     preconditions: [1]
     guarantees: [5]
     errors:
@@ -211,7 +215,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added in the fourth open register apply (W row mgmt4-005) for the accepted P-38 (third open register, draft, needs evidence). Which US state's unclaimed-property law applies depends on where the payer is and is not researched (mgmt4-076; E-02 parked, E-03 keeps the hosts listed); until then an unknown payer's money stops on the proposed code, not yet in errors.md. Canada's provincial rules are not checked either. Where unclaimed money is held in the books is not decided. Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
+    open_note: "Added in the fourth open register apply (W row mgmt4-005) for the accepted P-38 (third open register, draft; the 12-month period needs evidence). Which state may claim: first the state of the payer's last known address; with no address, Delaware, where Durion is incorporated (US federal case law, mgmt:rag/research-note-unclaimed-property-which-state-may-claim, finding 1). Each state's own law, and which kind of unclaimed property suspense money counts as, are not researched (mgmt4-076; E-02 parked, E-03 keeps the hosts listed); An unknown payer's money is held for Delaware (The Board, unknown payer, 11 December 2026); Delaware's claim yields to any state that later proves the payer's last known address from Durion's or the billing service provider's records (Texas v. New Jersey; Delaware v. New York). The code mgmt.undecided.unclaimed-property-state-not-known now stops only money whose payer has an address that no rule yet places with a state. Whether the provider's records count as Durion's is open for bss-legal. Canada's provincial rules are not checked either. Where unclaimed money is held in the books is not decided. Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
 
 open_questions:
   - "No event is defined: both hand-overs stay inside Finance & Investor Relations, and on the row that brings billing data in the Product Team is the emitting side."

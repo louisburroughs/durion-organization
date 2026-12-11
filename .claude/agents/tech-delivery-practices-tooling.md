@@ -110,6 +110,7 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `www.conventionalcommits.org`: Conventional Commits
 - `semver.org`: Semantic Versioning
 - `owasp.org`: OWASP (ASVS, Top 10, LLM Top 10)
+- `owasp.github.io`: OWASP project pages (owasp.org redirects here; added by The Board 11 December 2026)
 - `docs.stripe.com`: Stripe documentation (billing, tax, revenue recognition)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.

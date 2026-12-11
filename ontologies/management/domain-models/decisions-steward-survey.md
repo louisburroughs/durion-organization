@@ -825,3 +825,13 @@ On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../..
 - **L-29, wording of the hiring decision.** The Board, word for word: "Hiring-decision implies a vacancy exists. The decision to create a vacancy is blocked by a "no decision". The decision to chose a candidate is also blocked by a "no-decision", but they are different decisions." Opening a vacancy and choosing a candidate are separate decisions, each blocked by its own lack of consensus. The word "direction" or "input" was not answered and stays as it is. `mgmt-team-management` carries this into the Management files; the meaning of `mgmt.undecided.no-consensus-after-direction` was reworded to separate the two decisions.
 - **L-53, the "provisional" label (P-29).** No, the label stays until in force. The method (direct costs only) is decided. The "provisional" label stays until Accounting & financial reporting issues it as accounting policy. `bss.not-ready.cost-allocation-method-not-in-force` stays.
 - **L-29a, opening a vacancy** (The Board, 11 December 2026). When the Management Team cannot agree on opening a vacancy, the answer of the board of directors (or of the CEO or the CTO) binds. On choosing a candidate for a vacancy that already exists (the hiring decision, L-29), it stays direction only, and the team must still agree. Source: [`CONFIRMATIONS-5.md`](reviews/open-register-5/CONFIRMATIONS-5.md).
+
+### Evidence review (11 December 2026)
+
+Results from `mgmt-team-management` (`management/domain-models/reviews/open-register-5/evidence-review/mgmt-team-management.md`). The recorded answers above are unchanged.
+
+| Flag | Result | Note cited |
+|---|---|---|
+| P-27 (mgmt3-071) | Keep | No new note covers whether a member counts in consent on their own TMLU. |
+| P-29 (mgmt3-073) | Keep | `bss:rag/research-note-hiring-and-eligibility-record-keeping`, finding 1, is carried and covers hiring records only; it does not say a TMLU is an employment record. |
+- **Unknown payer (The Board, 11 December 2026).** When neither Durion's records nor the billing provider's show the payer's address, `record-suspense-money-return` holds the money for Delaware, Durion's state of incorporation, and reports or pays out nothing yet. Delaware's claim yields to any state that later proves the payer's last known address from the records (*Texas v. New Jersey*; *Delaware v. New York*, read again by `bss-legal`). `mgmt.undecided.unclaimed-property-state-not-known` is narrowed, not retired. Still open for `bss-legal`: whether the billing provider's records count as Durion's. Source: [`evidence-review/mgmt-finance-investor-relations.md`](reviews/open-register-5/evidence-review/mgmt-finance-investor-relations.md).

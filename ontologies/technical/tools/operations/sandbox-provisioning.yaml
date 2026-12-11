@@ -80,7 +80,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "How the need arrives, what a definition holds and where infrastructure comes from are open (contract open questions 1, 4 and 5); which data may enter is decided (P-78, K-21, P-21, C-05; contract guarantee 6); public data that relates to an identifiable person counts as personal data and stays out (P-21, fifth open register); that rule needs evidence (tech4-093). The ready sandbox goes to the role that stated the need; to a role in another domain no context-map row carries it (contract open question 6)."
+    open_note: "How the need arrives, what a definition holds and where infrastructure comes from are open (contract open questions 1, 4 and 5); which data may enter is decided (P-78, K-21, P-21, C-05; contract guarantee 6); public data that relates to an identifiable person counts as personal data and stays out (P-21, fifth open register); Canada federal law supports that rule (tech:rag/research-note-public-data-about-people-california-and-canada, finding 2); it still needs evidence for US federal and state law (tech4-093; California known only from a search summary). The ready sandbox goes to the role that stated the need; to a role in another domain no context-map row carries it (contract open question 6)."
 
   - id: "tech:operation/sandbox-provisioning/record-lab-environment-ready"
     purpose: "Make the lab-access request for a person being onboarded into the Technical Team to join an existing tools-development sandbox, and record that the lab environment is ready once Identity & access management has granted the access."

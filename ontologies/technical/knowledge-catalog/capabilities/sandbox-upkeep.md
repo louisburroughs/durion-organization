@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-71, P-76, P-78)
+  - tech:rag/research-note-sandbox-records-retention
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-23, P-24; tech4-067)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-19, P-20; tech5-065, tech5-066)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)
@@ -100,4 +101,4 @@ Not settled by any recorded decision; each is an open question:
 5. Which contents of a sandbox count as records, and which may be discarded with the sandbox as working material. *Settled* (The Board, P-71 and P-24): write-ups and agent logs are records, with set periods; the recorded definition and change history, upkeep and isolation records, access and read logs and spending records are records too, with no period set yet; synthetic test data and build outputs are deleted at retirement. *Settled* (The Board, P-20, fifth open register): nothing of the kinds P-24 adds is disposed of until the research on spending records (tech5-077) returns. Open: one period for each kind, which The Board sets once that research returns (needs evidence, tech4-091, tech5-077).
 6. Whether a sandbox kept for agent tooling may be retired before migration help to adopters (stage 4) has ended, for example when an architecture demonstration still runs in it. The stages give an order; no source says retirement waits.
 7. What "current" means for a sandbox (updates to what, and how often). Not recorded; no time limit or frequency is stated.
-8. P-71 needs evidence. No outside evidence has been gathered on whether any US federal or state rule, or a Canadian federal or provincial one, bears on disposing of the contents of a non-production environment (see the run notes, `evidence_needed`).
+8. P-71 needs evidence. A research note finds no US federal or Canadian federal rule that sets a period for sandbox records (`tech:rag/research-note-sandbox-records-retention`), but its findings are carried from earlier files and were not read again, so the flag stays; US state and Canadian provincial rules are not covered (see the run notes, `evidence_needed`).

@@ -715,3 +715,19 @@ On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../..
 - **Points that concern this team:** L-01, L-04, L-05, L-11, L-16, L-18, L-24, L-27, L-32, L-36, L-41, L-51.
 - **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.
 - **L-53, the "provisional" label (P-29).** No, the label stays until in force. The method (direct costs only) is decided. The "provisional" label stays until Accounting & financial reporting issues it as accounting policy. `bss.not-ready.cost-allocation-method-not-in-force` stays.
+
+### Evidence review (11 December 2026)
+
+The owner, `bss-coaching-advice`, reviewed the flags in this file (`management/domain-models/reviews/open-register-5/evidence-review/bss-coaching-advice.md`). The recorded answers above are unchanged.
+
+| Flag | Result | Note cited |
+|---|---|---|
+| P-16 (bss3-063) | Narrow | `bss:rag/research-note-de-identification-standards`, findings 1 and 7: the Canada federal test is sourced. Needs evidence on US state law, Canadian provincial law, and whether the test reaches these patterns. |
+| R-12 (bss3-080) | Keep | No note covers how the TMLU record keeper and consensus steward are held. |
+| P-09 (bss3-056) | Keep | `EVIDENCE-PASS.md` section 6 lists P-09 among flags the notes cannot support. |
+| P-10 (bss3-057) | Keep | `bss:rag/research-note-ending-a-leavers-access-nist-ps-4`: every finding is a search summary only. |
+| P-11 (bss3-058) | Keep | `bss:rag/research-note-vendor-contracts-sanctions-screening-and-processor-terms`: search-summary and carried findings only. |
+| P-12 (bss3-059) | Keep | `bss:rag/research-note-using-customer-data-in-analysis`: findings carried or search summary only; nothing sources the 12-month figure. |
+| P-18 (bss3-065) | Keep | `bss:rag/research-note-hiring-and-eligibility-record-keeping`: the 2-year point rests on carried findings. |
+| P-18 failed setup (bss4-072) | Keep | No note covers failed customer setups. |
+| P-20 TMLU record (bss4-074) | Keep | Section 6 lists P-20 among flags the new notes cannot support. |

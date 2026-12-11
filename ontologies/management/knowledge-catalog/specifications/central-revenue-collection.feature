@@ -9,8 +9,10 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
 # Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
-# Not covered: the 12-month wait at a wind-down and what follows (P-38, third open register, draft,
-# "needs evidence"; no operation returns or escheats money yet). Not covered, because undecided: how
+# Not covered: the 12-month wait itself (P-38, third open register, draft; the 12 months "needs evidence")
+# and what a state's own law requires once money is held for it (E-03). The unknown-payer scenario:
+# The Board, unknown payer, 11 December 2026; mgmt:rag/research-note-unclaimed-property-which-state-may-claim,
+# finding 1. Not covered, because undecided: how
 # long a receipt waits in suspense outside a wind-down; how refunds, service
 # credits, chargebacks and sales tax enter what is attributed; how revenue passes from the billing
 # service to the finance system; what cash receipts contain and when they are supplied.
@@ -45,3 +47,11 @@ Feature: Central revenue collection
     Given a Product Team has set its prices and plans
     When revenue collected for its product is attributed to the team
     Then the team's prices, plans and budget are unchanged
+
+  Scenario: Money from an unknown payer is held for Delaware at a wind-down
+    Given unmatched money for a wound-down product has waited 12 months in the suspense account
+    And neither Durion's records nor the billing service provider's records show the payer's address
+    When the suspense money is returned or held
+    Then it is held for unclaimed-property handling, for Delaware
+    And Delaware's claim yields to any state that later proves the payer's last known address from those records
+    And nothing is reported or remitted to a state

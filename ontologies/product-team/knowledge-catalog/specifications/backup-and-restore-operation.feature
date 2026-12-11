@@ -7,7 +7,7 @@
 # That backups run on schedule and a role approves each restore rests on the graph's candidate mode (deterministic, with AI-led and human-approved as secondary) and its reason.
 # Not specified because undecided: what the approved backup and recovery requirements say; how long backups are kept;
 #          who approves a restore in an incident; what happens when the provider holding the backups is unavailable.
-# How deletion reaches backups is P-53's method (draft, needs evidence), stated here by pt4-059 option A (fourth open register).
+# How deletion reaches backups is P-53's method (draft; partly supported by pt:rag/research-note-retention-and-disposal-of-product-and-customer-records, finding 2; needs evidence on backups expiring normally and on proof of disposal), stated here by pt4-059 option A (fourth open register).
 Feature: Backup and restore operation
   Backing up the product's production data and configuration and restoring
   them when needed, to the approved backup and recovery requirements.
@@ -69,7 +69,7 @@ Feature: Backup and restore operation
     When the customer's data is to be disposed of
     Then it is disposed of in Customer environment closure
 
-  # P-53 (draft, needs evidence); fourth open register pt4-059 option A, with bss-data-management-security's condition.
+  # P-53 (draft; partly supported by pt:rag/research-note-retention-and-disposal-of-product-and-customer-records, finding 2; needs evidence on backups expiring normally and on proof of disposal); fourth open register pt4-059 option A, with bss-data-management-security's condition.
   Scenario: Disposal follows P-53's method and leaves a content-free record
     Given product records are to be disposed of, past their published period
     And the legal-hold check against Records management & retention's holds, made at the time of disposal, shows no hold covers them

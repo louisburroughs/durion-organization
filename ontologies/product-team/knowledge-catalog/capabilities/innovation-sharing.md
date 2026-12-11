@@ -72,7 +72,7 @@ Settled by the sources:
 - Sharing is asked to assign intellectual property: it does not. Assigning IP is reserved outside the Product Team (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, point 4).
 - The innovation is still in the team's own terms: it is handed over as it is. Generalizing happens at the Technical Team's boundary (Technical context map, design rule 3, "Generalize at the boundary").
 - No trial of the innovation has been run: it is shared all the same; a trial is optional (Experimentation & Innovation 14).
-- The innovation has not been recorded as Durion IP: it is shared inside Durion all the same, and the recording runs alongside. Recording must come before any disclosure outside Durion (open source, a partner, a customer or a publication), which this capability never makes (third open register P-65, pt3-069, 10 December 2026; draft; needs evidence).
+- The innovation has not been recorded as Durion IP: it is shared inside Durion all the same, and the recording runs alongside. Recording must come before any disclosure outside Durion (open source, a partner, a customer or a publication), which this capability never makes (third open register P-65, pt3-069, 10 December 2026; draft). Evidence in part: under US federal patent law, a public disclosure before a patent filing can bar the patent, which supports recording first; no rule was found that requires recording before sharing inside Durion (`mgmt:rag/research-note-valid-ip-assignments-us-federal`, finding 5, carried and not read again). Needs evidence: that finding checked against the source; US federal trade-secret law; Canadian law on disclosure.
 
 Not settled; each is an open question:
 

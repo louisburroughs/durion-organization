@@ -637,3 +637,18 @@ On 11 December 2026 The Board answered the 54 points of [`LEFT-OPEN-5.md`](../..
 
 - **Points that concern this team:** L-01, L-08, L-13, L-21, L-24, L-41, L-47, L-48, L-49.
 - **Points that concern every team (maps, graph, shared files):** L-23, L-26, L-28, L-30, L-42, L-43, L-44, L-45, L-46, L-54.
+
+### Evidence review (11 December 2026)
+
+Results from `pt-product-ontology` (`management/domain-models/reviews/open-register-5/evidence-review/pt-product-ontology.md`). The recorded answers above are unchanged.
+
+| Flag | Result | Note cited |
+|---|---|---|
+| P-69 (tech3-052) | Keep | No note named for it. |
+| P-71 (tech3-054) | Keep | `tech:rag/research-note-sandbox-records-retention`: no rule sets a period; every finding is carried only. |
+| P-72 (tech3-055) | Keep | `tech:rag/research-note-sharing-employee-and-graduate-information`: carried only; the 12 months has no source. |
+| P-74 (tech3-057) | Keep | Same note, finding 1: carried only. |
+| P-78 (tech3-061) | Narrow | `tech:rag/research-note-public-data-about-people-california-and-canada`, finding 2: Canada federal supported. California is a search summary only; US federal law is not covered; the check against conflict A6 is still open. |
+| P-24 (tech4-076) | Keep | No period source. |
+| P-27, P-28, P-29 (tech4-079, tech4-080) | Keep | Section 6 lists them as unsupported. |
+| P-21 (tech5-067) | Narrow | Same public-data note, finding 2: Canada federal supported. Still open: US federal and state law. |

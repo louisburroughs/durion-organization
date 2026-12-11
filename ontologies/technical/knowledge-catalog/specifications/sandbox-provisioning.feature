@@ -13,7 +13,8 @@
 # Not covered, because undecided: how a need for a sandbox reaches the capability; where sandbox
 # infrastructure comes from; what a sandbox definition holds; joint experiments with a Product Team or a
 # research partner; how personal data is masked (no method is named, C-05). Public data that relates to
-# an identifiable person stays out (The Board, P-21, fifth open register, 11 December 2026; needs evidence, tech4-093).
+# an identifiable person stays out (The Board, P-21, fifth open register, 11 December 2026; Canada federal: tech:rag/research-note-public-data-about-people-california-and-canada, finding 2;
+# US federal and state law still need evidence, tech4-093).
 # The first scenario rests on The Board's P-78 (open register 3, FINAL-SET.md, 10 December 2026) and K-21
 # (both lists allowed, 10 December 2026). The data scenarios after the last one rest on K-21 (tech4-033),
 # P-21 and C-05 (open register 4, FINAL-SET.md and BOARD-ANSWERS.md, 11 December 2026).

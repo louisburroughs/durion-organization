@@ -109,6 +109,7 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `huggingface.co`: Hugging Face (models, datasets, papers)
 - `www.nist.gov`: NIST (Cybersecurity Framework, AI RMF)
 - `owasp.org`: OWASP (ASVS, Top 10, LLM Top 10)
+- `owasp.github.io`: OWASP project pages (owasp.org redirects here; added by The Board 11 December 2026)
 - `eur-lex.europa.eu`: EUR-Lex (GDPR, EU AI Act and other EU law)
 - `commission.europa.eu`: European Commission (employment, data transfers, accessibility)
 

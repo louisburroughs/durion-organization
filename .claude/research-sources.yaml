@@ -92,6 +92,7 @@ hosts:
   # Data management and security
   www.dama.org:                  {name: "DAMA International (DMBOK)", kind: professional-body}
   owasp.org:                     {name: "OWASP (ASVS, Top 10, LLM Top 10)", kind: standards-body}
+  owasp.github.io:               {name: "OWASP project pages (owasp.org redirects here; added by The Board 11 December 2026)", kind: standards-body}
   www.cisecurity.org:            {name: "Center for Internet Security (CIS Controls)", kind: standards-body}
   www.cisa.gov:                  {name: "CISA (advisories, secure-by-design)", kind: regulator}
   nvd.nist.gov:                  {name: "National Vulnerability Database", kind: standards-body}
@@ -175,7 +176,7 @@ agents:
   # Business Support Team
   bss-service-management: [www.iso.org, sre.google, www.nngroup.com]
   bss-financial-advisory: [www.fasb.org, www.irs.gov, www.sba.gov, www.aicpa-cima.com, docs.stripe.com, www.ifrs.org, www.oecd.org, taxation-customs.ec.europa.eu]
-  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu, www.wipo.int, uncitral.un.org, iccwbo.org, unctad.org, iapp.org, www.gov.uk, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, delcode.delaware.gov, laws-lois.justice.gc.ca, www.ecfr.gov]
+  bss-legal: [www.law.cornell.edu, www.uspto.gov, www.copyright.gov, www.americanbar.org, opensource.org, spdx.org, choosealicense.com, www.ftc.gov, eur-lex.europa.eu, www.wipo.int, uncitral.un.org, iccwbo.org, unctad.org, iapp.org, www.gov.uk, www.sanctionsmap.eu, ofac.treasury.gov, www.bis.gov, delcode.delaware.gov, laws-lois.justice.gc.ca, www.ecfr.gov, www.canada.ca]
   bss-coaching-advice: [coachingfederation.org, www.adr.org, www.pon.harvard.edu, www.sociocracyforall.org, uncitral.un.org, iccwbo.org]
   bss-people-enablement: [www.td.org, www.shrm.org, www.eeoc.gov, www.consumerfinance.gov, www.ftc.gov, www.dol.gov, www.ilo.org, commission.europa.eu, www.gov.uk, ico.org.uk]
   bss-marketing-analytics-enablement: [www.ama.org, www.nngroup.com, www.census.gov, www.bls.gov, www.ftc.gov, eur-lex.europa.eu, iapp.org, ico.org.uk, www.worldbank.org, fightspam.gc.ca, crtc.gc.ca]
@@ -186,9 +187,9 @@ agents:
   # Technical Team
   tech-experimentation-innovation: [arxiv.org, dl.acm.org, research.google, huggingface.co, www.anthropic.com]
   tech-knowledge-engineering: [www.w3.org, schema.org, json-schema.org, yaml.org, protege.stanford.edu, neo4j.com, arxiv.org, cucumber.io, ethics.gc.ca]
-  tech-ai-agent-engineering: [modelcontextprotocol.io, docs.claude.com, www.anthropic.com, arxiv.org, huggingface.co, www.nist.gov, owasp.org, eur-lex.europa.eu, commission.europa.eu]
+  tech-ai-agent-engineering: [modelcontextprotocol.io, docs.claude.com, www.anthropic.com, arxiv.org, huggingface.co, www.nist.gov, owasp.org, owasp.github.io, eur-lex.europa.eu, commission.europa.eu]
   tech-architecture-standards: [c4model.com, adr.github.io, spec.openapis.org, 12factor.net, semver.org, www.iso.org, json-schema.org, www.bis.gov, www.gov.uk]
-  tech-delivery-practices-tooling: [dora.dev, sre.google, opentelemetry.io, cucumber.io, www.conventionalcommits.org, semver.org, owasp.org, docs.stripe.com]
+  tech-delivery-practices-tooling: [dora.dev, sre.google, opentelemetry.io, cucumber.io, www.conventionalcommits.org, semver.org, owasp.org, owasp.github.io, docs.stripe.com]
   tech-talent-development: [www.acm.org, www.td.org, www.bls.gov, www.ilo.org]
   tech-team-management: [www.sociocracyforall.org, www.holacracy.org, reinventingorganizationswiki.com, www.pmi.org, www.eeoc.gov, www.ilo.org]
 
