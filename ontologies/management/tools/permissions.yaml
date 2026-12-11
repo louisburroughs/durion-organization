@@ -1616,7 +1616,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Instruct the engaged outside investigator to investigate, once the investigator has been chosen and a legal hold covering the records has been requested.
+  described: true
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/record-investigation-findings
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1626,7 +1627,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Record the facts and the loss the outside investigator has established.
+  described: true
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/hand-over-investigation-findings
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1636,7 +1638,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Hand each reader of an outside investigation only what it must act on; Accounting & financial reporting receives only the loss amount and the control failures.
+  described: true
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/read-investigation
   capability: mgmt:capability/controller-fraud-outside-investigation
@@ -1646,7 +1649,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Read where an outside fraud investigation stands and what it found.
+  described: true
   described: false
 - id: mgmt:permission/corporate-bonus-rule-setting/propose-bonus-rules
   capability: mgmt:capability/corporate-bonus-rule-setting
@@ -2496,7 +2500,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Hand Governance a settlement, pursuit or agency penalty above the delegated limit for the CEO to decide and sign, or a material matter for the board. Decides nothing itself.
+  described: true
   described: false
 - id: mgmt:permission/dispute-settlement-and-resolution/request-service-credit-decision
   capability: mgmt:capability/dispute-settlement-and-resolution
