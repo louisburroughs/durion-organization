@@ -28,7 +28,7 @@
 #          disagreement.
 # Decided 10 December 2026 (The Board, E-0 to E-3, open-register-3/REVISIT.md): a team other than the Management Team
 #          that cannot reach consensus goes to Business Support for mediation, then to the Management Team for a
-#          decision, which binds the team except on a hiring decision, where it is direction and the team must still
+#          decision, which binds the team only on a decision that belongs to it after facilitation failed (K-03), and on a hiring decision is input that the team must still
 #          reach consensus. The team's Consensus facilitator sends the matter and records the decision. A team never
 #          sends a matter to The Board; The Board weighs in only when the Management Team cannot reach consensus. The
 #          Management Team's own route: Business Support coaching, then the CEO or the CTO, then The Board.

@@ -157,7 +157,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "For the Management Team's decision (kind a); it binds the team except on a hiring decision (E-2)."
+        note: "For the Management Team's decision (kind a); it binds the team only on a decision that belongs to the team, after the team and facilitation both failed, and on a hiring decision it is input (E-2, K-03)."
       - fact: "The Board's answer on a team's matter the Management Team could not agree"
         from: "mgmt:subdomain/governance"
         personal_data: true
