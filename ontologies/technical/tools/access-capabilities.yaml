@@ -2830,23 +2830,23 @@ access_capabilities:
   - tech:role/innovation-generalizer
   - tech:role/innovation-disseminator
 - id: tech:access/placed-person-admission
+  label: Decide on a placed person and read the status
+  description: Record that the team has decided by consensus to admit a placed person, and hand the person on to onboarding and first TMLU agreement, or to decline the placed person with a team-level reason that compares no people. See whether the admission is awaiting the team's decision, admitted or declined. Never with no person present.
+  described: true
+  permissions:
+  - tech:permission/placed-person-admission/record-admission
+  - tech:permission/placed-person-admission/record-decline
+  - tech:permission/placed-person-admission/read-admission-status
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
+- id: tech:access/placed-person-admission-decline-records
   label: Hold and dispose of a decline record
   description: Record that a legal hold is applied to, or lifted from, a decline record the team keeps. Dispose of a decline record when its keeping period has passed and no legal hold covers it.
   described: true
   permissions:
   - tech:permission/placed-person-admission/record-decline-record-legal-hold
   - tech:permission/placed-person-admission/dispose-decline-record
-  basis: owned_by
-  roles:
-  - tech:role/membership-coordinator
-- id: tech:access/placed-person-admission
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/placed-person-admission/record-admission
-  - tech:permission/placed-person-admission/record-decline
-  - tech:permission/placed-person-admission/read-admission-status
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
@@ -2937,6 +2937,15 @@ access_capabilities:
   roles:
   - tech:role/practitioner-research-methodologist
 - id: tech:access/product-team-innovation-intake
+  label: Hand an origin team the outcome of its innovation
+  description: Hand the origin team the outcome of generalization and validation of its innovation, with the credit back to Local innovation.
+  described: true
+  permissions:
+  - tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
+- id: tech:access/product-team-innovation-intake-origin-team-exchange
   label: Exchange findings and advice with the origin team of an innovation
   description: Hand the origin team the findings of an experiment on the innovation it shared, on the row to Local innovation. Hand the origin team the Innovation generalizer's question about what its innovation means, before a draft generalization is approved. Record the origin team's answer to a meaning query as advice, for Innovation generalization.
   described: true
@@ -2944,15 +2953,6 @@ access_capabilities:
   - tech:permission/product-team-innovation-intake/hand-over-experiment-findings
   - tech:permission/product-team-innovation-intake/hand-over-meaning-query
   - tech:permission/product-team-innovation-intake/record-origin-team-advice
-  basis: owned_by
-  roles:
-  - tech:role/technology-researcher
-- id: tech:access/product-team-innovation-intake
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit
   basis: owned_by
   roles:
   - tech:role/technology-researcher
@@ -3333,7 +3333,7 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
-- id: tech:access/research-partnership-coordination
+- id: tech:access/research-partnership-agreements
   label: Ask for the agreements a research partnership needs
   description: Ask Strategy for the Management Team's agreement to a recorded research partnership, and record the answer when it comes back. Ask Contract support for a research agreement with the named partner of a recorded partnership, and record the signed agreement, or that none was made, when it comes back.
   described: true
@@ -3344,9 +3344,9 @@ access_capabilities:
   roles:
   - tech:role/technology-researcher
 - id: tech:access/research-partnership-coordination
-  label: TODO
-  description: TODO
-  described: false
+  label: Coordinate research partnerships
+  description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'
+  described: true
   permissions:
   - tech:permission/research-partnership-coordination/record-research-partnership
   - tech:permission/research-partnership-coordination/record-partner-exchange

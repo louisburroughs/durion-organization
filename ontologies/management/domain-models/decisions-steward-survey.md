@@ -702,3 +702,5 @@ The items left unsettled after the third open register were gathered into a four
 - E-04, the Positivity IP: currently undecided (The Board, 11 December 2026). It stays Management domain map open question 10.
 - 19 conflicts are parked in the domain-map open questions and wording sweeps (C2, C4, C10, C11, C15, C16, C19, C20, C23, C25, C26, C27, C29, C30, C34, C43, C45, C51, C53; `FINAL-SET.md` section 2).
 - Figures that the accepted options fix later: P-01 (dollar figures, at the first operating budget), P-12 (the percentage, at the first audited yearly accounts).
+
+- Reading note (knowledge steward, apply of the fourth open register, 11 December 2026): rows D-02, E-2, Q-086 and Q-087 above and in earlier registers still say "direction" for an escalated hiring decision. They are decision records and are not edited. K-03 (The Board, 10 December 2026) reads that outcome as input to the team (mgmt4-014); the glossary and the error vocabulary now say "input".
