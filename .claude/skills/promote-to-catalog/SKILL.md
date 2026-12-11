@@ -12,7 +12,7 @@ Skills grant no invention. If a step needs a design choice that the repository, 
 1. **Catalog:** create entries from `ontologies/_templates/catalog-entry.md` in the right `knowledge-catalog/` folder (glossary, policies, invariants, state-models or specifications), with front matter (`id`, `status`, `steward`, `sources`). Cite the decision and any RAG ids.
 2. **Graph:** add nodes and edges to `knowledge-graph/graph.yaml`:
    - ids are `<prefix>:<kind>/<slug>` and never change;
-   - use only the types in `ontologies/_schemas/README.md`. A new type is first added there and to the JSON Schema;
+   - use only the types in `ontologies/_schemas/README.md`. A new type is first added there and to `scripts/models.py`, and the JSON Schema regenerated (`python3 scripts/generate_schema.py`);
    - link each node to its catalog entry with `sources`.
 3. **Validate:** `python3 scripts/validate_graphs.py` must report 0 errors.
 4. Update the "Known gaps" in `CLAUDE.md` and the team README if this closes one.

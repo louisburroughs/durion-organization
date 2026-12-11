@@ -379,6 +379,47 @@ Exit criteria, all met:
 
 Wave 2 (the JSON Schema generated from the models) can start. Adding its `--check` to CI waits for a Governance decision.
 
+### Wave 2 result (11 December 2026)
+
+`ontologies/_schemas/knowledge-graph.schema.json` is now **generated** from the models by `python3 scripts/generate_schema.py`, as decision 1 asked; `--check` fails if the file differs from what the models give. Nobody edits the schema by hand any more: a new type or key goes into `scripts/models.py` and the schema is regenerated. CLAUDE.md, the schema README, `ontologies/README.md` and the `promote-to-catalog` skill now say so.
+
+One change to the models came first. An optional key had been typed so that it also accepted `null`, which the hand-kept schema refused. The models now refuse `null` too: a key may be left out, but a key that is present needs a real value. The round trip is still equal and no file changed.
+
+Exit criteria:
+
+- **Every graph passes both schemas,** the old hand-kept one and the generated one (`jsonschema`, Draft 2020-12; the generated schema is itself a valid 2020-12 schema).
+- **No looser than the old one.** The same 22 faults were planted in a copy of the Management graph and checked against both. Every fault the old schema rejected, the new one rejects too. It also rejects four the old one let through, because it types the `props`. An unknown `props` key is still accepted by both, as M2 decided (the models report it as a warning).
+
+| Planted fault | Old schema | New schema |
+| --- | --- | --- |
+| top-level extra key | rejects | rejects |
+| prefix bad pattern | rejects | rejects |
+| version a number | rejects | rejects |
+| nodes not a list | rejects | rejects |
+| node without id | rejects | rejects |
+| node without label | rejects | rejects |
+| node id bad pattern | rejects | rejects |
+| node extra key | rejects | rejects |
+| unknown node type | rejects | rejects |
+| description a number | rejects | rejects |
+| description null | rejects | rejects |
+| sources a string | rejects | rejects |
+| props a list | rejects | rejects |
+| edge without to | rejects | rejects |
+| edge extra key | rejects | rejects |
+| unknown edge type | rejects | rejects |
+| edge from bad pattern | rejects | rejects |
+| mode outside the list | accepts | rejects |
+| stage as text | accepts | rejects |
+| journey kind outside the list | accepts | rejects |
+| stage without a name | accepts | rejects |
+| unknown props key | accepts | accepts |
+
+- **`--check` passes locally.** All eight existing checks give the baseline's output, line for line.
+- **Not done: adding `generate_schema.py --check` to CI.** That waits for a Governance decision (`mgmt-strategy-governance`), with `tech-delivery-practices-tooling` to add the step. Until then, a change to `models.py` without regenerating the schema is caught only by running the check by hand.
+
+Wave 3 (models for the catalog front matter) can start.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

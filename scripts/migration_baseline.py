@@ -137,6 +137,17 @@ def count_schema(c):
             for v in o:
                 walk(v)
     walk(s)
+    # A generated schema (wave 2) names each type in a discriminator mapping instead of an enum.
+    def mappings(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("discriminator"), dict):
+                enums.append(list(o["discriminator"].get("mapping", {})))
+            for v in o.values():
+                mappings(v)
+        elif isinstance(o, list):
+            for v in o:
+                mappings(v)
+    mappings(s)
     # The node-type enum contains "Capability"; the edge-type enum contains "part_of".
     c["schema.node_types"] = max((len(e) for e in enums if "Capability" in e), default=0)
     c["schema.edge_types"] = max((len(e) for e in enums if "part_of" in e), default=0)

@@ -19,7 +19,7 @@ The source document is [`ontologies/management/rag/sources/Durion_Organizational
 ```
 ontologies/
   README.md                 how the five layers fit together
-  _schemas/                 knowledge-graph format (README) and JSON Schema
+  _schemas/                 knowledge-graph format (README) and JSON Schema (generated from scripts/models.py)
   _templates/               domain-model.md, catalog-entry.md, contract.md, errors.md, tool-operations.yaml, tools-README.md
   <team>/                   management | business-support | technical | product-team
     README.md               team scope; domains, subdomains and domain agents from the domain map
@@ -43,6 +43,7 @@ guidelines/
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
 scripts/models.py           Pydantic models of the graph files (read only); run it to prove the data loads unchanged
+scripts/generate_schema.py  writes ontologies/_schemas/knowledge-graph.schema.json from the models (`--check` to compare; not yet in CI)
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
 scripts/generate_capability_maps.py  writes each team's capability-map.md, role-map.md and journey-map.md from its graph.yaml
 scripts/validate_catalog.py  checks every knowledge catalog against the graphs, the RAG manifests and itself
@@ -84,7 +85,7 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 **Jurisdiction: the US is primary, Canada secondary, global goals in the background.** Durion Software Solutions is a Delaware (USA) C corporation from 1 January 2027, registered to do business in South Carolina; its people work remotely across the US, and its customers are in the US to start, possibly Canada next. For legal, tax, employment, privacy or trade questions, apply US law first (Delaware for the entity; federal law plus the states involved for people and customers), then say where Canada differs. Always name the jurisdiction a rule comes from and never present one country's rule as universal. Durion still aims to act globally: note briefly where going beyond the US and Canada would change the answer, without researching it in depth unless asked. Which US state a rule depends on stays an open question when it isn't known. Published base pay for every role is benchmarked to the South Carolina market in the US, and to the market of the corporate headquarters in each other country or region; that is a pay benchmark, not a statement of where people work.
 
-**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>`, roles `<prefix>:role/<slug>` (type `Actor`) and journeys `<prefix>:journey/<slug>` (type `Journey`)). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
+**Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>`, roles `<prefix>:role/<slug>` (type `Actor`) and journeys `<prefix>:journey/<slug>` (type `Journey`)). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to `scripts/models.py`, then regenerate the JSON Schema with `python3 scripts/generate_schema.py`, before using it.
 
 **Plain writing:** write for readers who are not specialists, clearly and briefly: the point first, short sentences, everyday words, every term explained once. Reference specialist documents (laws, standards, contracts, schemas, research notes) instead of copying them, and say in a sentence what they mean for the reader. Machine-read formats keep their format. The `write-plainly` skill has the rules and a checklist; every skill and agent that writes prose follows it.
 
