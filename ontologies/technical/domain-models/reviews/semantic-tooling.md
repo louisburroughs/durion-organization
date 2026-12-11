@@ -328,6 +328,26 @@ Sizes are rough, our own estimate, in the units of this repository's earlier run
 
 What stays in Python, with the reason, is in "What stays in Python" above.
 
+### Wave 0 result (11 December 2026)
+
+Run with `python3 scripts/migration_baseline.py` on commit `f82c9f1`. It writes `build/migration-baseline/` (not committed): `counts.json` (145 counts, read with a YAML parser), the output and exit code of each of the eight checks, and `summary.md`, which sets the counts beside this plan's table. All eight checks pass; `validate_tools.py` gives the 83 warnings, as the plan expected. Later waves compare with this baseline.
+
+40 of the plan's 45 figures match. The five that differ, and why:
+
+| Count | Plan | Parser | Why |
+| --- | ---: | ---: | --- |
+| Branched `uses` edges (`branch` or `replaces`) | 11 | 8 | 8 edges carry `branch`; the 2 that carry `replaces` also carry `branch`. 11 is the number of `uses` edges marked `optional`, so the plan's figure is taken to be a mix-up. |
+| Glossary rows | about 1,757 | 1,809 | The plan's figure was an estimate; the parser counts every row of the four `Term` tables. |
+| Scenarios | 5,422 | 5,423 | One more `Scenario:` line is found by the parser's pattern. |
+| Permissions with a written description | 2,973 | 2,969 | The plan's search also counted the comment line ("set `described: true`") at the top of each of the four files. |
+| Access capabilities with a written description | 1,719 | 1,715 | The same comment line, in the four access files. |
+
+**Found while counting.** The 5,012 error codes match, but 68 of them sit below a blank line that cuts them off from their table's header: line 1547 of the Management `contracts/errors.md` and line 1261 of the Product Team's. `validate_catalog.py` reads them, because it reads lines, but in Markdown they do not show as a table. Removing the blank lines fixes it; that is a content edit, not part of wave 0.
+
+**Libraries.** `tech-architecture-standards` (Component sourcing) checked the licences on GitHub: Pydantic v2 MIT, rdflib BSD 3-Clause, pySHACL Apache-2.0 and its dependency owlrl the W3C Software Notice and Licence, neosemantics Apache-2.0, Neo4j GPLv3. Its **Proposal**: adopt Pydantic, rdflib and pySHACL (with owlrl) at pinned versions; keep Neo4j and neosemantics an optional local tool, never in CI, never bundled. Whether the GPL is acceptable for that local use is a legal judgement that needs `bss-legal`. Not decided.
+
+**Exit criterion:** "Baseline agreed; recounts match this table or the difference is explained." The differences are explained above; the baseline waits for the steward's agreement, and the library choice for a decision.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.
