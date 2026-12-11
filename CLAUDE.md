@@ -42,6 +42,7 @@ guidelines/
   product-ontology/         rules for every product ontology (README + guides 01–07 and 09), how-to guide 08 and appendix
 poster/                     v1 (original raster) and v2 (vector, current)
 scripts/validate_graphs.py  checks every graph.yaml
+scripts/models.py           Pydantic models of the graph files (read only); run it to prove the data loads unchanged
 scripts/generate_agents.py  writes the domain agents and .claude/README.md from the domain maps
 scripts/generate_capability_maps.py  writes each team's capability-map.md, role-map.md and journey-map.md from its graph.yaml
 scripts/validate_catalog.py  checks every knowledge catalog against the graphs, the RAG manifests and itself
@@ -134,7 +135,7 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 ## Checks
 
 ```sh
-python3 scripts/validate_graphs.py         # needs PyYAML; uses jsonschema if installed
+python3 scripts/validate_graphs.py         # needs PyYAML and Pydantic; uses jsonschema if installed
 python3 scripts/generate_agents.py --check # domain agents match the domain maps
 python3 scripts/generate_capability_maps.py --check # capability, role and journey maps match the graphs
 python3 scripts/validate_catalog.py        # catalog ids, links, sources, graph nodes and error codes resolve

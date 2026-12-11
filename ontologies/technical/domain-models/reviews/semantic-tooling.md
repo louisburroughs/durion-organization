@@ -348,6 +348,28 @@ Run with `python3 scripts/migration_baseline.py` on commit `f82c9f1`. It writes 
 
 **Exit criterion:** "Baseline agreed; recounts match this table or the difference is explained." **Met on 11 December 2026:** The Board agreed the baseline and accepted the library proposal above (Neo4j's GPL for local use is parked by The Board, not put to `bss-legal` for now). The same day the two blank lines were removed, so the 68 error-code rows are back in their tables; no code or text changed, so the baseline's counts stand (68 rows outside a table becomes 0). Wave 1 can start.
 
+### Wave 1 result (11 December 2026)
+
+`scripts/models.py` holds the graph models: one for the graph file, one per node type (11) with its typed props, one per edge type (11), and models for a journey's stages, stage variants, branches and deviations. They are strict: a value of the wrong type (a stage number written as text) or outside its listed values (a `mode` no one defined) is an error, and an unknown key on a node, an edge or the file is an error, as in the JSON Schema. A `props` key no model names still loads and is reported as a warning. The models only read; they never write a `graph.yaml`.
+
+`scripts/validate_graphs.py` now loads every file through the models and runs its checks on the data they loaded. CI installs Pydantic at the pinned version 2.13.5, as The Board's library decision asked; that adds a dependency, not a new check.
+
+Exit criteria, all met:
+
+- **5,096 nodes and 16,543 edges load** through the models (`python3 scripts/models.py`).
+- **Data equal:** for each of the four files, the data dumped from the models equals the data read directly.
+- **Same check output:** all eight checks give the same output as the wave 0 baseline, line for line. The only count that changed is the number of scripts (the new `models.py`).
+- **Unlisted keys published:** every key in use is listed in [`ontologies/_schemas/README.md`](../../../_schemas/README.md), "Property keys in use" (M2); eleven of them were not described there before. No key is unlisted, so the check gives no warning.
+- **Planted faults** are caught: a `mode` outside the list, a stage number as text, an unknown key on a node, an unknown edge type (errors), and a new `props` key (a warning).
+
+**Found while modelling** (the data was left as it is, as M2 decided):
+
+- `hands_to` and `hands_from` hold a journey id in most places but words in some (for example in the Technical graph), so the models take text there, not an id.
+- One role, `mgmt:role/outside-financing-counsel`, has a `basis` that names the decision that added it (open register 3, R-19) rather than `map` or `proposal`. The models accept text for a role's `basis`.
+- `rule_kind` takes the three values in use plus the two other kinds of rule in guide 3 (configurable policy, domain invariant), so a future rule of those kinds loads.
+
+Wave 2 (the JSON Schema generated from the models) can start. Adding its `--check` to CI waits for a Governance decision.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.
