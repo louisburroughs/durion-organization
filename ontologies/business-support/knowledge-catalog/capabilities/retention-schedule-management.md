@@ -30,7 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-18, P-20, P-24, P-27, P-28, P-29, C-03)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-15, P-17, P-20, P-24)
   - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-036, bss5-053, pt5-061, pt5-062, pt5-064)
-  - ontologies/management/domain-models/reviews/open-register-5/README.md (W: bss5-030)
+  - "ontologies/management/domain-models/reviews/open-register-5/README.md (W: bss5-030)"
 ---
 
 # Retention schedule management

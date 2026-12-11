@@ -121,7 +121,7 @@ for path, (kind, meta, text, p, slug) in files.items():
             err(path, f"graph_nodes names {n}, which is not a graph node")
     srcs = meta.get("sources") if isinstance(meta.get("sources"), list) else []
     for s in srcs:
-        s = cm.source_text(s)
+        s = str(s)
         tok = s.split()[0] if s.split() else ""
         if re.match(r"^[a-z]+:rag/", tok) and tok not in rag_ids:
             err(path, f"source {tok} is not in a RAG manifest")

@@ -8,7 +8,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy and Governance; Finance & Investor Relations, Accounting & financial reporting; open question 3)
   - ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance shared kernel; section 3, Business Support Team and Strategy)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)
+  - "ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)"
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/contract/board-reporting
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)

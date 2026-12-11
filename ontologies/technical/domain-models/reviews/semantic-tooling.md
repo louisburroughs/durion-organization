@@ -433,15 +433,17 @@ Exit criteria:
 - **1,779 front-matter files and 699 specification headers load**: 711 capability entries, 953 contracts, 105 policies, 2 invariants, 4 glossaries, 4 error vocabularies. The plan's 1,783 counted the four `log.md` files, which have no front matter, so they have no model.
 - **Same data:** every front matter dumped from its model equals the data YAML reads directly.
 - **Checks unchanged:** all eight checks of the baseline give its output line for line, and `generate_schema.py --check` passes. The one exception is a fix, below: three catalog indexes now count their glossaries correctly.
-- **Rows: 5,011 of 5,012 error codes and 1,808 of 1,809 glossary rows load** (1,809 is wave 0's count). Two rows do not (below).
+- **Rows: all 5,012 error codes and all 1,810 glossary rows load**, once the two faulty rows below were fixed (before the fix, 5,011 and 1,808 of wave 0's 1,809 rows).
 - **Planted faults:** twelve faults planted one at a time in Management entries. Every fault the old `validate_catalog.py` caught, the new one catches too; it also catches five it let through (a version as a number, a version not `x.y.z`, an unknown front-matter key, `graph_nodes` as text, a contract with no `supersedes`). Where the old script already reported a fault, the model's message is added beside it.
 
-**Found while modelling** (the data was left as it is):
+**Found while modelling, and fixed** (The Board asked for the three data faults to be fixed, 11 December 2026; no text changed, only the markup):
 
-- **58 sources read as a mapping.** Their text holds `: ` unquoted (for example `context-map.md (section 3, Other Durion teams: Product Teams ...)`), so YAML reads each as a one-key mapping, not as text. The models accept that, and `validate_catalog.py` now reads them back as text, so their paths are checked too; none is missing. Quoting them would be a content edit.
-- **One error-code row has six cells:** `mgmt.undecided.ip-record-holder` (Management `contracts/errors.md`, line 224) lacks the divider between *Retry* and *Rule or decision behind it*. The code is still counted and defined.
-- **One glossary line holds two rows:** in the Product Team glossary (line 20), *Membership need* runs on into *Candidate (person)*, with no line break. So the glossaries hold 1,810 terms in 1,809 rows, and *Candidate (person)* does not show as a row. The Product Team index's count is one short.
-- **Fixed: glossary counts in the catalog indexes.** `generate_catalog_index.py` skipped every row whose text began `| Term`, which drops the header but also eight terms that begin with the word (*Term sheet*, *Termination case* and six others). It now reads the rows through the model, and the Business Support, Management and Product Team indexes count 406, 557 and 465 terms (they said 405, 552 and 463).
+- **58 sources read as a mapping.** Their text held `: ` unquoted (for example `context-map.md (section 3, Other Durion teams: Product Teams ...)`), so YAML read each as a one-key mapping, not as text. They are now quoted, in 50 files, and read as the same text. The models now accept a source only as text, so an unquoted one is an error.
+- **One error-code row had six cells:** `mgmt.undecided.ip-record-holder` (Management `contracts/errors.md`, line 224) lacked the divider between *Retry* and *Rule or decision behind it*. The divider is added.
+- **One glossary line held two rows:** in the Product Team glossary (line 20), *Membership need* ran on into *Candidate (person)*, with no line break. It is now two rows, so *Candidate (person)* shows as a term.
+
+With these fixed, **all 5,012 error codes and all 1,810 glossary rows load.**
+- **Fixed: glossary counts in the catalog indexes.** `generate_catalog_index.py` skipped every row whose text began `| Term`, which drops the header but also eight terms that begin with the word (*Term sheet*, *Termination case* and six others). It now reads the rows through the model, and the Business Support, Management and Product Team indexes count 406, 557 and 466 terms (they said 405, 552 and 463; the Product Team's 466 includes *Candidate (person)*).
 
 Wave 4 (the tool-design models) can start; it depends only on wave 1.
 

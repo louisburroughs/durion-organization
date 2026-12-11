@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [tech:capability/technical-service-offering]
 sources:
   - ontologies/technical/domain-models/domain-map.md (purpose, "Practices and tooling, not execution" and "Demonstrate, don't police"; Experimentation & Innovation, Packaging & dissemination; scope decision "Production operations")
-  - ontologies/technical/domain-models/context-map.md (Business Support Team, "Packaging & dissemination | service catalog | Two-way"; Management Team, "Packaging & dissemination | service agreements: research, tools, methods | Two-way")
+  - "ontologies/technical/domain-models/context-map.md (Business Support Team, \"Packaging & dissemination | service catalog | Two-way\"; Management Team, \"Packaging & dissemination | service agreements: research, tools, methods | Two-way\")"
   - ontologies/management/domain-models/context-map.md (Technical Team, "Shared services management | Service agreements for research, tools and methods (the Technical Team runs nothing in production) | Two-way")
   - ontologies/business-support/domain-models/context-map.md (Technical Team, "Service catalog & service levels | service catalog | Two-way")
   - ontologies/management/domain-models/journey-map.md (Agreeing and renewing a shared-service agreement, stage 2)

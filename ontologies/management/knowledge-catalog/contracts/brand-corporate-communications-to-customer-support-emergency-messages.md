@@ -17,7 +17,7 @@ graph_nodes:
   - pt:subdomain/customer-support
   - mgmt:capability/emergency-communications-coordination
 sources:
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Brand & corporate communications; section 1, Enterprise risk to Brand & corporate communications)
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Brand & corporate communications; section 1, Enterprise risk to Brand & corporate communications)"
   - ontologies/product-team/domain-models/context-map.md (Management Team, Customer support row)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?")
   - mgmt:catalog/capability/corporate-communications

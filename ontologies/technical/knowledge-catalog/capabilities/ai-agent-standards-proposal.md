@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [tech:capability/ai-agent-standards-proposal]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Technical standards; Decisions from review "Who approves technical standards?" and "Who owns AI governance for product AI agents?")
-  - ontologies/management/domain-models/domain-map.md (Decisions from review "Who owns AI governance: how product AI agents behave, how much autonomy they have and how they are checked?")
+  - "ontologies/management/domain-models/domain-map.md (Decisions from review \"Who owns AI governance: how product AI agents behave, how much autonomy they have and how they are checked?\")"
   - ontologies/technical/domain-models/context-map.md (Management Team, "Technical standards | AI agent and backup-and-recovery requirements proposed for approval | Out to the team")
   - ontologies/management/domain-models/context-map.md (Technical Team, "Standards | AI agent and backup-and-recovery requirements proposed for approval | Into the Management Team")
   - ontologies/management/domain-models/journey-map.md (Approving a technical standard, stage 1)

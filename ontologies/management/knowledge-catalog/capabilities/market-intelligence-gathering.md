@@ -8,7 +8,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; open question 3)
-  - ontologies/management/domain-models/context-map.md (section 3, External parties: Large clients & key accounts, Industry analysts & associations; Business Support Team and Strategy; design rules on external parties and the disclosure gate)
+  - "ontologies/management/domain-models/context-map.md (section 3, External parties: Large clients & key accounts, Industry analysts & associations; Business Support Team and Strategy; design rules on external parties and the disclosure gate)"
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/strategic-theme-setting

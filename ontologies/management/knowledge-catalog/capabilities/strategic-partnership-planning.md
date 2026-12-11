@@ -8,7 +8,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, Strategy & Governance 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 11)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; Decisions from review, "Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed?", "How do the executives fit a Management Team that decides by consensus?", "Who owns trade compliance ...?"; open question 6)
-  - ontologies/management/domain-models/context-map.md (section 3, External parties: strategic partners; "Anything leaving the company passes the disclosure gate in Governance and Compliance")
+  - "ontologies/management/domain-models/context-map.md (section 3, External parties: strategic partners; \"Anything leaving the company passes the disclosure gate in Governance and Compliance\")"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/strategic-partnership-planning)
   - ontologies/technical/domain-models/journey-map.md (tech:journey/research-partnership, stage 2)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)

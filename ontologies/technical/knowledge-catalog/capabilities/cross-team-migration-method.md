@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [tech:capability/cross-team-migration-method]
 sources:
-  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-22, tech5-068: the method and the tooling do not wait for the vendor choice)
+  - "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-22, tech5-068: the method and the tooling do not wait for the vendor choice)"
   - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-014, tech5-032)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods; purpose "Practices and tooling, not execution"; Decisions from review "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?" and "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?")
   - ontologies/technical/domain-models/context-map.md (Management Team, "Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team"; Product Teams, "Technology portability & migration methods | technology transfer support | Two-way")

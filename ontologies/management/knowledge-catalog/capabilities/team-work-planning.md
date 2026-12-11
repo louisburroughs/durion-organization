@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/team-work-planning]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
-  - ontologies/management/domain-models/domain-map.md (Team Management, "Project management" and "Responsibilities & TMLUs"; Decisions from review: how the Management Team's own deadlocks are resolved; how the executives fit a team that decides by consensus; 5 December 2026, the outcome of an escalated hiring decision)
+  - "ontologies/management/domain-models/domain-map.md (Team Management, \"Project management\" and \"Responsibilities & TMLUs\"; Decisions from review: how the Management Team's own deadlocks are resolved; how the executives fit a team that decides by consensus; 5 December 2026, the outcome of an escalated hiring decision)"
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/capability/team-decision-recording
@@ -15,7 +15,7 @@ sources:
   - mgmt:catalog/contract/responsibility-deputy-cover
   - mgmt:catalog/contract/budget-spend-tracking
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11)
-  - ontologies/management/domain-models/domain-map.md (Decisions from review, 7 December 2026: when the Management Team cannot reach consensus on its own matter, whether the CEO's or the CTO's answer settles it)
+  - "ontologies/management/domain-models/domain-map.md (Decisions from review, 7 December 2026: when the Management Team cannot reach consensus on its own matter, whether the CEO's or the CTO's answer settles it)"
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
 ---

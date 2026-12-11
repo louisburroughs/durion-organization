@@ -17,8 +17,8 @@ graph_nodes:
   - tech:subdomain/responsibilities-tmlus
   - mgmt:capability/termination-decision
 sources:
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Technical Team and Employment & separation, case-start notice; Board answer C-01)
-  - ontologies/technical/domain-models/context-map.md (Management Team: Responsibilities & TMLUs, notice from Employment & separation, into the Technical Team)
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Technical Team and Employment & separation, case-start notice; Board answer C-01)"
+  - "ontologies/technical/domain-models/context-map.md (Management Team: Responsibilities & TMLUs, notice from Employment & separation, into the Technical Team)"
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01, D-05)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-015, tech3-015)
   - mgmt:catalog/capability/termination-decision

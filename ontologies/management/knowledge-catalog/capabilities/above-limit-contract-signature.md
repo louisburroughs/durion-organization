@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/above-limit-contract-signature]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it ...?")
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Business Support Team rows for Governance)
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Business Support Team rows for Governance)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/product-sale-or-spin-off, stage 4; mgmt:journey/above-limit-contract-signature)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance

@@ -6,7 +6,7 @@ version: 0.1.0
 graph_nodes: [mgmt:capability/corrective-outcome-decisions]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Governance; Decisions from review, "Who owns employee relations ...?", "Who decides the outcome of a complaint about a Management Team member?", "How do the executives fit a Management Team that decides by consensus?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?", "Who sets the code of conduct ...?")
-  - ontologies/management/domain-models/context-map.md (Governance to Employment & separation: code of conduct; complaints about Management Team members, for investigation)
+  - "ontologies/management/domain-models/context-map.md (Governance to Employment & separation: code of conduct; complaints about Management Team members, for investigation)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run; mgmt:journey/wage-complaint; mgmt:journey/conduct-complaint; mgmt:journey/termination; mgmt:journey/management-member-complaint; mgmt:journey/suspected-financial-fraud)
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/invariant/only-management-ends-employment

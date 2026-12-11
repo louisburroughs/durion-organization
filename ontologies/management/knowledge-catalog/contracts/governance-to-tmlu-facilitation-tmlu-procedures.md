@@ -17,8 +17,8 @@ graph_nodes:
   - bss:subdomain/tmlu-facilitation
   - mgmt:capability/tmlu-procedure-stewardship
 sources:
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Governance, "TMLU procedures")
-  - ontologies/business-support/domain-models/context-map.md (Management Team: TMLU facilitation, "TMLU procedures")
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Governance, \"TMLU procedures\")"
+  - "ontologies/business-support/domain-models/context-map.md (Management Team: TMLU facilitation, \"TMLU procedures\")"
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Who owns the TMLU procedures?")
   - mgmt:catalog/capability/tmlu-procedure-stewardship
   - mgmt:catalog/specification/tmlu-procedure-stewardship

@@ -17,7 +17,7 @@ graph_nodes:
   - bss:subdomain/responsibilities-tmlus
   - mgmt:capability/tmlu-procedure-stewardship
 sources:
-  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Governance, "TMLU procedures", out to the team)
+  - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Business Support Team and Governance, \"TMLU procedures\", out to the team)"
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-051, option B; W-21)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (round-2 and round-3 consent confirmed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, Strategy & Governance 4, Strategy & Governance other 18)

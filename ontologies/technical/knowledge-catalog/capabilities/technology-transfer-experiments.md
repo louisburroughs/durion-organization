@@ -20,7 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043; P-78)
-  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)
+  - "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)"
 ---
 
 # Technology transfer experiments

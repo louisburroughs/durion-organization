@@ -24,7 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-10, D-11)
   - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-52, tech3-075)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78, tech3-061; A6)
-  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)
+  - "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)"
 ---
 
 # Practical experimentation: capability contract

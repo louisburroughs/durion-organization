@@ -7,7 +7,7 @@ graph_nodes: [mgmt:capability/regulator-relationship-management]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance)
-  - ontologies/management/domain-models/context-map.md (section 3, External parties: Regulators & government agencies and Compliance; Tax authorities and Tax & statutory filings)
+  - "ontologies/management/domain-models/context-map.md (section 3, External parties: Regulators & government agencies and Compliance; Tax authorities and Tax & statutory filings)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stage 7; mgmt:journey/regulatory-filing, stage 5; mgmt:journey/regulatory-inspection, stage 6)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis proposal; roles and journeys; none agreed)
   - mgmt:catalog/contract/regulatory-filings-and-inspections

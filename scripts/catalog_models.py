@@ -18,7 +18,7 @@ Needs PyYAML and Pydantic v2.
 from __future__ import annotations
 
 import glob, os, pathlib, re, sys
-from typing import Annotated, Literal, Union
+from typing import Annotated, Literal
 
 import yaml
 from pydantic import Field, StrictStr, ValidationError
@@ -32,18 +32,10 @@ Status = Literal["draft", "proposed", "accepted", "retired"]
 RuleKind = Literal["external-constraint", "invariant", "application-policy", "configurable-policy"]
 CatalogId = Annotated[StrictStr, Field(pattern=r"^[a-z]+:catalog/[a-z0-9/-]+$")]
 Version = Annotated[StrictStr, Field(pattern=r"^\d+\.\d+\.\d+$")]
-# A source is text. 58 sources hold ": " unquoted, so YAML reads each as a one-key mapping; the
-# models accept that as it is (the data is not changed here) and `source_text()` gives it back as text.
-Source = Union[StrictStr, dict[StrictStr, StrictStr]]
+# A source is text. One that holds ": " must be quoted, or YAML reads it as a mapping and the model refuses it.
+Source = StrictStr
 FOLDERS = {"capabilities": "capability", "policies": "policy", "invariants": "invariant",
            "state-models": "state-model", "contracts": "contract", "specifications": "specification"}
-
-
-def source_text(s) -> str:
-    """A source as the text its author wrote, whether YAML read it as text or as a mapping."""
-    if isinstance(s, dict):
-        return "; ".join(f"{k}: {v}" for k, v in s.items())
-    return str(s)
 
 
 # Front matter ----------------------------------------------------------------------------------
@@ -231,7 +223,7 @@ def files():
 
 
 def main() -> int:
-    loaded, unequal, failed, row_faults, mapped = {}, [], [], [], 0
+    loaded, unequal, failed, row_faults = {}, [], [], []
     codes = terms = 0
     for path in files():
         kind = kind_of(path)
@@ -247,7 +239,6 @@ def main() -> int:
         loaded[kind] = loaded.get(kind, 0) + 1
         if kind != "specification" and dump(m) != raw_front_matter(text):
             unequal.append(str(rel))
-        mapped += sum(isinstance(s, dict) for s in getattr(m, "sources", None) or [] if kind != "specification")
         rows = (ErrorCodeRow, error_rows(text)) if kind == "errors" else (GlossaryRow, glossary_rows(text)) if kind == "glossary" else None
         if rows:
             for line in rows[1]:
@@ -263,12 +254,11 @@ def main() -> int:
     print(f"front matter equal to the data read directly: {'yes' if not unequal else 'NO, ' + str(len(unequal)) + ' file(s)'}")
     for u in unequal:
         print("  unequal:", u)
-    print(f"{mapped} source(s) read by YAML as a mapping (\": \" unquoted)")
     for f in failed:
         print("does not load:", f)
     for f in row_faults:
         print("row does not load:", f)
-    return 1 if unequal or failed else 0
+    return 1 if unequal or failed or row_faults else 0
 
 
 if __name__ == "__main__":

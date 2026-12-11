@@ -5,7 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/period-close]
 sources:
-  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Responsibilities confirmed in review, "The books: per-team and consolidated accounts, the period close and financial statements")
+  - "ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Responsibilities confirmed in review, \"The books: per-team and consolidated accounts, the period close and financial statements\")"
   - ontologies/management/domain-models/context-map.md (section 1, Accounting & financial reporting to Capital planning, the rows into Accounting & financial reporting; section 3, Business Support Team and Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (Financial wind-down of a retired, sold or transferred product, stage 5; Closing the books for a period, stage 5)
   - ontologies/management/knowledge-catalog/glossary.md (Closed period, Actuals, The books)

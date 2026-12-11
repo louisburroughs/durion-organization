@@ -20,7 +20,7 @@ sources:
   - tech:rag/research-note-sandbox-records-retention
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-23, P-24; tech4-067)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-19, P-20; tech5-065, tech5-066)
-  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)
+  - "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-21; tech5-067: public data that relates to a person stays out of a sandbox)"
 ---
 
 # Sandbox upkeep

@@ -9,7 +9,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Architecture decision practice (ADRs); Knowledge Engineering, Specification & contract methods; scope decision "Architecture & platform services"; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (design principles 1, 2 and 4; section 1, row "Architecture decision practice (ADRs) | Technical standards | decisions"; section 2, Architecture & Standards shared kernel "Pattern, decision, standard, component")
   - ontologies/technical/domain-models/journey-map.md (Recording an architecture decision, stages 1 to 4 and their gaps)
-  - guidelines/product-ontology/03-knowledge-authority.md (Human semantic stewardship, Established; Decision records: ADRs Established, DDRs Proposed)
+  - "guidelines/product-ontology/03-knowledge-authority.md (Human semantic stewardship, Established; Decision records: ADRs Established, DDRs Proposed)"
   - guidelines/product-ontology/01-structure.md (decisions/ holds DDRs, "business decisions")
   - guidelines/product-ontology/08-how-to-build.md (step 16, item 2)
   - guidelines/product-ontology/README.md (rules 10 and 12)
