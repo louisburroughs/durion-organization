@@ -7,6 +7,7 @@ digraph G {
     d_mgmt_domain_human_resources [label="Human Resources", fillcolor="#1c2e48", color="#1c2e48", fontcolor="#ffffff", fontsize=22];
     r_employee_relations_investigator [label="Employee relations\ninvestigator", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_employment_and_separation_officer [label="Employment and\nseparation officer", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
+    r_outside_employee_relations_investigator [label="Outside employee\nrelations investigator", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_payroll_and_benefits_administrator [label="Payroll and benefits\nadministrator", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_people_and_pay_framework_steward [label="People and pay\nframework steward", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_reward_and_retention_specialist [label="Reward and retention\nspecialist", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
@@ -82,6 +83,7 @@ digraph G {
   d_mgmt_domain_team_management -> r_management_responsibilities_steward [color="#158f83", penwidth=2.2, dir=none];
   d_mgmt_domain_team_management -> r_management_work_coordinator [color="#158f83", penwidth=2.2, dir=none];
   d_mgmt_domain_strategy_governance -> r_outside_auditor [color="#158f83", penwidth=2.2, dir=none];
+  d_mgmt_domain_human_resources -> r_outside_employee_relations_investigator [color="#158f83", penwidth=2.2, dir=none];
   d_mgmt_domain_finance_investor_relations -> r_payables_specialist [color="#158f83", penwidth=2.2, dir=none];
   d_mgmt_domain_human_resources -> r_payroll_and_benefits_administrator [color="#158f83", penwidth=2.2, dir=none];
   d_mgmt_domain_human_resources -> r_people_and_pay_framework_steward [color="#158f83", penwidth=2.2, dir=none];
@@ -120,6 +122,8 @@ digraph G {
   r_outside_auditor -> x_outside_auditor__mgmt_domain_finance_investor_relations [color="#8a909b", style=dashed, penwidth=1.6];
   x_outside_auditor__mgmt_domain_risk_compliance [label="Risk & Compliance", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   r_outside_auditor -> x_outside_auditor__mgmt_domain_risk_compliance [color="#8a909b", style=dashed, penwidth=1.6];
+  x_outside_employee_relations_investigator__mgmt_domain_strategy_governance [label="Strategy &\nGovernance", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
+  r_outside_employee_relations_investigator -> x_outside_employee_relations_investigator__mgmt_domain_strategy_governance [color="#8a909b", style=dashed, penwidth=1.6];
   x_portfolio_steward__mgmt_domain_finance_investor_relations [label="Finance & Investor\nRelations", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   r_portfolio_steward -> x_portfolio_steward__mgmt_domain_finance_investor_relations [color="#8a909b", style=dashed, penwidth=1.6];
   x_standards_steward__mgmt_domain_risk_compliance [label="Risk & Compliance", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];

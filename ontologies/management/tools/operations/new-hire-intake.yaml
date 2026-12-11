@@ -364,7 +364,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the withdrawal is recorded and the handing-over team is told the fact only."
     open: true
-    open_note: "The output goes to the Membership & hiring of the team that handed the person over (Product Team; Business Support, Technical or Management Team for its own hire; third open register, mgmt3-057, mgmt3-058, conflict A7). An agreement or eligibility record already started is closed 'withdrawn, not used' (guarantee 13; mgmt3-059) by mgmt:operation/employment-agreements/close-withdrawn-hire-records (fourth open register, mgmt4-045)."
+    open_note: "The output goes to the Membership & hiring of the team that handed the person over (Product Team; Business Support, Technical or Management Team for its own hire; third open register, mgmt3-057, mgmt3-058, conflict A7). An agreement or eligibility record already started is closed 'withdrawn, not used' (guarantee 13; mgmt3-059) by mgmt:operation/employment-agreements/record-withdrawn-hire-closure (fourth open register, mgmt4-045)."
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"

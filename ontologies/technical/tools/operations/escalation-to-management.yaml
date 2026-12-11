@@ -97,7 +97,7 @@ operations:
     open: false
     open_note: ""
 
-  - id: "tech:operation/escalation-to-management/close-facilitation-request"
+  - id: "tech:operation/escalation-to-management/record-facilitation-request-closed"
     purpose: "Close the team's record of a facilitation request when Business Support's notice that help has ended arrives."
     kind: command
     when_to_use: >-
@@ -125,7 +125,7 @@ operations:
     guarantees: [12]
     errors:
       - "tech.not-found.facilitation-request-not-recorded"
-    permission: "tech:permission/escalation-to-management/close-facilitation-request"
+    permission: "tech:permission/escalation-to-management/record-facilitation-request-closed"
     callers:
       roles:
         - "tech:role/consensus-facilitator"
@@ -311,7 +311,7 @@ events:
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-tech-consensus-decisions-escalation-consensus-facilitation"
     counterpart: "bss:subdomain/consensus-facilitation-escalation-support"
-    operation: "tech:operation/escalation-to-management/close-facilitation-request"
+    operation: "tech:operation/escalation-to-management/record-facilitation-request-closed"
 
 open_questions:
   - "Settled (fourth open register, tech4-045): record-facilitation-request and close-facilitation-request hold the team's record of a facilitation request; help-ended is consumed by close-facilitation-request and is never a precondition of the team's own decision (bss3-042)."

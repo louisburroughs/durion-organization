@@ -1520,7 +1520,7 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/escalation-to-management/record-facilitation-request
-  - tech:permission/escalation-to-management/close-facilitation-request
+  - tech:permission/escalation-to-management/record-facilitation-request-closed
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
@@ -1880,9 +1880,9 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/learning-effectiveness-review/record-member-feedback
-  - tech:permission/learning-effectiveness-review/write-feedback-summary
+  - tech:permission/learning-effectiveness-review/record-feedback-summary
   - tech:permission/learning-effectiveness-review/record-feedback-legal-hold
-  - tech:permission/learning-effectiveness-review/delete-raw-feedback
+  - tech:permission/learning-effectiveness-review/dispose-raw-feedback
   basis: owned_by
   roles:
   - tech:role/capability-assessor
@@ -4036,7 +4036,7 @@ access_capabilities:
   description: Take in the risk insight Enterprise risk shares back on the Technical Team's reported risks, for the team's own use.
   described: true
   permissions:
-  - tech:permission/team-risk-reporting/receive-risk-insight
+  - tech:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
   roles:
   - tech:role/work-coordinator

@@ -1718,7 +1718,7 @@ entries:
   - mgmt:operation/employment-agreements/propose-agreement-update
   - mgmt:operation/employment-agreements/approve-employment-agreement
   - mgmt:operation/employment-agreements/record-agreement-acceptance
-  - mgmt:operation/employment-agreements/close-withdrawn-hire-records
+  - mgmt:operation/employment-agreements/record-withdrawn-hire-closure
   documents: []
   related: []
 - key: mgmt:term/employment-eligibility-verification

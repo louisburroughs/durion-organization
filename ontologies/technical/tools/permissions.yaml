@@ -2226,11 +2226,11 @@ permissions:
   ai_agent: with_person
   description: Record that the team, or a member, asked Business Support for consensus facilitation on a matter, with the Service request intake reference.
   described: true
-- id: tech:permission/escalation-to-management/close-facilitation-request
+- id: tech:permission/escalation-to-management/record-facilitation-request-closed
   capability: tech:capability/escalation-to-management
   kind: command
   operations:
-  - tech:operation/escalation-to-management/close-facilitation-request
+  - tech:operation/escalation-to-management/record-facilitation-request-closed
   personal_data: false
   approval: false
   ai_agent: with_person
@@ -2846,11 +2846,11 @@ permissions:
   ai_agent: with_person
   description: Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices.
   described: true
-- id: tech:permission/learning-effectiveness-review/write-feedback-summary
+- id: tech:permission/learning-effectiveness-review/record-feedback-summary
   capability: tech:capability/learning-effectiveness-review
   kind: command
   operations:
-  - tech:operation/learning-effectiveness-review/write-feedback-summary
+  - tech:operation/learning-effectiveness-review/record-feedback-summary
   personal_data: true
   approval: false
   ai_agent: with_person
@@ -2866,11 +2866,11 @@ permissions:
   ai_agent: none
   description: Record that a legal hold placed through Records management & retention covers raw member feedback, or has been lifted.
   described: true
-- id: tech:permission/learning-effectiveness-review/delete-raw-feedback
+- id: tech:permission/learning-effectiveness-review/dispose-raw-feedback
   capability: tech:capability/learning-effectiveness-review
   kind: command
   operations:
-  - tech:operation/learning-effectiveness-review/delete-raw-feedback
+  - tech:operation/learning-effectiveness-review/dispose-raw-feedback
   personal_data: true
   approval: false
   ai_agent: none
@@ -6076,13 +6076,13 @@ permissions:
   ai_agent: with_person
   description: Read an approved report of the Technical Team's own risks; never a draft.
   described: true
-- id: tech:permission/team-risk-reporting/receive-risk-insight
+- id: tech:permission/team-risk-reporting/record-risk-insight
   capability: tech:capability/team-risk-reporting
   kind: command
   operations:
-  - tech:operation/team-risk-reporting/receive-risk-insight
+  - tech:operation/team-risk-reporting/record-risk-insight
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Take in the risk insight Enterprise risk shares back on the Technical Team's reported risks, for the team's own use.
   described: true

@@ -482,7 +482,7 @@ permissions:
   operations:
   - mgmt:operation/billing-service-configuration/issue-wind-down-notice
   personal_data: true
-  approval: false
+  approval: true
   ai_agent: with_person
   description: TODO
   described: false
@@ -2896,11 +2896,11 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that the person has signed and tell intake that an employment agreement is in force.
   described: true
-- id: mgmt:permission/employment-agreements/close-withdrawn-hire-records
+- id: mgmt:permission/employment-agreements/record-withdrawn-hire-closure
   capability: mgmt:capability/employment-agreements
   kind: command
   operations:
-  - mgmt:operation/employment-agreements/close-withdrawn-hire-records
+  - mgmt:operation/employment-agreements/record-withdrawn-hire-closure
   personal_data: true
   approval: true
   ai_agent: with_person

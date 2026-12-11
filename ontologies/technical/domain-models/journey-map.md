@@ -157,7 +157,7 @@ Works with a university or the research community on a shared research question,
 | --- | --- | --- | --- |
 | 1 | Identification of the partner and question | Research partnership coordination, Research agenda setting | Technology researcher |
 | 2 | Alignment with strategic partnerships | Strategic partnership planning (Management Team) | Chief technology officer (CTO) (Management Team) |
-| 3 | Research agreement<br>*Gap:* What the research agreement must settle (ownership of results, intellectual property, data sharing) is not defined. | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team) |
+| 3 | Research agreement | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team) | Contract counsel (Business Support Team), Delegated contract signatory (Business Support Team), Technology researcher |
 | 4 | Joint experiments | Practical experimentation, Sandbox provisioning, Non-production isolation | Technology researcher, Sandbox steward |
 | 5 | Recording of shared results<br>*Gap:* Publication of results and their review are not covered. | Research partnership coordination | Technology researcher |
 
@@ -628,7 +628,7 @@ Packages a published domain agent method as agent tooling that a Product Team ca
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Selection of the method to implement | Agent tooling from methods, Tooling needs gathering | Agent methods engineer, Innovation disseminator |
+| 1 | Selection of the method to implement | Agent tooling from methods, Tooling needs gathering | Agent methods engineer, Innovation disseminator, Agent tooling engineer |
 | 2 | Choice of the agent framework and model integration | Agent framework evaluation, Model integration | Agent tooling engineer, Model provider watcher |
 | 3 | Building and testing of the tooling in a sandbox | Agent tooling from methods, Sandbox provisioning, Non-production isolation | Agent tooling engineer, Agent methods engineer, Sandbox steward |
 | 4 | Validation beyond the originating team | Cross-context validation | Innovation generalizer, Agent tooling engineer |
@@ -1506,13 +1506,13 @@ Warns the teams that adopted a pipeline, monitoring or contract tool when it is 
 - **Trigger:** A fault is found in pipeline, monitoring or contract tooling the Technical Team provides
 - **Outcome:** Adopting teams are warned and have a corrected version
 - **Comes from:** Generator fault notification (AI & Agent Engineering) when the fault sits in the catalog refresh step
-- **Leads to:** Security incident response (Business Support) if the fault has a security effect
+- **Leads to:** Security operations & incident response (Business Support), for vulnerability tracking, if the fault has a security effect (Q-085, P-14; tech4-038)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Confirmation of the fault<br>*Gap:* A fault in delivery tooling is warned about by the subdomain that supplied it, through the one register, not through Adopter fault notification (Experimentation & Innovation 4) | – | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
 | 2 | Identification of adopters | Recommendation and adoption register | Component maintainer |
-| 3 | Warning of adopters | Pipeline tooling provision, Monitoring tooling provision | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
+| 3 | Warning of adopters | Pipeline tooling provision, Monitoring tooling provision, Contract compatibility checking, OpenAPI specification generation | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
 | 4 | Release of the corrected tooling | Pipeline tooling provision, Monitoring tooling provision | Pipeline tooling engineer, Observability tooling engineer |
 | 5 | Uptake by teams | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
 
@@ -1936,7 +1936,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 | --- | --- | --- | --- |
 | 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
 | 2 | Preparation of the escalation | Escalation to Management, Escalation process history (Business Support Team) | Consensus facilitator |
-| 3 | Decision by the Management Team<br>*Gap:* The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20); whether the Governance rules steward also takes part is not stated. Management consults Coaching & Advice on steps already taken before it decides. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team) |
+| 3 | Decision by the Management Team<br>*Gap:* The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20). The Management consensus facilitator receives and records the escalated matter and the Governance rules steward contributes the reserved-matter check (R-12, fourth open register, 11 December 2026). Management consults Coaching & Advice on steps already taken before it decides. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team), Management Team consensus facilitator (Management Team) |
 | 4 | Recording and carrying out of the Management Team's decision | Team decision record keeping, Team work planning, Escalation to Management | Consensus facilitator, Work coordinator |
 
 ### Handling a declared conflict of interest or conduct concern in a team decision

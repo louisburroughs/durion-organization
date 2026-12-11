@@ -168,7 +168,7 @@ operations:
     open: true
     open_note: "When the person does not accept, the records already started are closed by close-withdrawn-hire-records (contract guarantee 7; mgmt4-045)."
 
-  - id: "mgmt:operation/employment-agreements/close-withdrawn-hire-records"
+  - id: "mgmt:operation/employment-agreements/record-withdrawn-hire-closure"
     purpose: "Close the agreement and eligibility records already started for a selected person who withdrew, as 'withdrawn, not used'."
     kind: command
     when_to_use: >-
@@ -197,7 +197,7 @@ operations:
     guarantees: [7]
     errors:
       - "mgmt.withdrawn.selected-person-withdrew"
-    permission: "mgmt:permission/employment-agreements/close-withdrawn-hire-records"
+    permission: "mgmt:permission/employment-agreements/record-withdrawn-hire-closure"
     callers:
       roles:
         - "mgmt:role/employment-and-separation-officer"

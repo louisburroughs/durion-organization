@@ -3196,11 +3196,11 @@ permissions:
   ai_agent: with_person
   description: Read the feedback held on the people-practice materials and any stated training gap, for the quarterly review, alignment or revision; shows no individual's name.
   described: true
-- id: bss:permission/people-practice-materials-feedback/delete-expired-feedback
+- id: bss:permission/people-practice-materials-feedback/dispose-expired-feedback
   capability: bss:capability/people-practice-materials-feedback
   kind: command
   operations:
-  - bss:operation/people-practice-materials-feedback/delete-expired-feedback
+  - bss:operation/people-practice-materials-feedback/dispose-expired-feedback
   personal_data: false
   approval: false
   ai_agent: with_person
@@ -5186,13 +5186,13 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved report of the Business Support Team's own delivery and budget risks; drafts are never shown.
   described: true
-- id: bss:permission/team-risk-reporting/receive-risk-insight
+- id: bss:permission/team-risk-reporting/record-risk-insight
   capability: bss:capability/team-risk-reporting
   kind: command
   operations:
-  - bss:operation/team-risk-reporting/receive-risk-insight
+  - bss:operation/team-risk-reporting/record-risk-insight
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: TODO
   described: false

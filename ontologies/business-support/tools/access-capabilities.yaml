@@ -2361,7 +2361,7 @@ access_capabilities:
   - bss:permission/people-practice-materials-feedback/record-materials-feedback
   - bss:permission/people-practice-materials-feedback/record-training-gap
   - bss:permission/people-practice-materials-feedback/read-materials-feedback
-  - bss:permission/people-practice-materials-feedback/delete-expired-feedback
+  - bss:permission/people-practice-materials-feedback/dispose-expired-feedback
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
@@ -3517,7 +3517,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
-  - bss:permission/team-risk-reporting/receive-risk-insight
+  - bss:permission/team-risk-reporting/record-risk-insight
   basis: owned_by
   roles:
   - bss:role/bss-work-coordinator

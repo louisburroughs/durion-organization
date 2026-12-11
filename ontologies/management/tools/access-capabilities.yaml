@@ -1651,7 +1651,7 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
-  - mgmt:permission/employment-agreements/close-withdrawn-hire-records
+  - mgmt:permission/employment-agreements/record-withdrawn-hire-closure
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer

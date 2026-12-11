@@ -109,7 +109,7 @@ operations:
         from: "bss:subdomain/project-management"
         personal_data: false
         required: conditional
-        note: "As recorded by receive-risk-insight, when there is any; for the team's own use (contract guarantee 11)."
+        note: "As recorded by record-risk-insight, when there is any; for the team's own use (contract guarantee 11)."
     outputs:
       - fact: "A drafted risk list, awaiting approval, or a drafted 'no risk' report, each risk stated in the team's own words under P-32's headings and rated low, medium or high for likelihood and for harm (P-22)"
         to: "bss:role/bss-work-coordinator"
@@ -218,7 +218,7 @@ operations:
     open: false
     open_note: "Settled (third open register, bss3-044): the row Project management to Enterprise risk carries the report, so the Enterprise risk officer reads it."
 
-  - id: "bss:operation/team-risk-reporting/receive-risk-insight"
+  - id: "bss:operation/team-risk-reporting/record-risk-insight"
     purpose: "Take in the risk insight Enterprise risk shares back on the team's reported risks, for the team's own use."
     kind: command
     when_to_use: >-
@@ -240,12 +240,17 @@ operations:
     preconditions: []
     guarantees: [5, 6, 11]
     errors: []
-    permission: "bss:permission/team-risk-reporting/receive-risk-insight"
+    permission: "bss:permission/team-risk-reporting/record-risk-insight"
     callers:
       roles:
         - "bss:role/bss-work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the insight is recorded in the team's record; it approves nothing in the insight itself."
     open: true
     open_note: "Operation named by bss-team-management (a Proposal), because mgmt4-041 asks each team's team-risk-reporting tool design to name its consuming operation. The terms insight is given in are open on the Management side (risk insight sharing contract, open question 5)."
 
@@ -263,11 +268,11 @@ events:
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report"
     counterpart: "mgmt:subdomain/enterprise-risk"
-    operation: "bss:operation/team-risk-reporting/receive-risk-insight"
+    operation: "bss:operation/team-risk-reporting/record-risk-insight"
 
 open_questions:
   - "The report travels as bss:event/team-risk-reporting/team-risk-report-approved on mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report (third open register, bss3-044; event id proposed by mgmt-risk-compliance in that contract and adopted here). Enterprise risk adds the consumes entry in mgmt:operation/enterprise-risk-register/record-risk-report."
-  - "Risk insight comes back on the same contract's back direction as mgmt:event/risk-insight-sharing/risk-insight-issued, consumed by receive-risk-insight (fourth open register, mgmt4-041, bss4-061). mgmt-risk-compliance adds the emits entry on issue-risk-insight and the back direction to that contract."
+  - "Risk insight comes back on the same contract's back direction as mgmt:event/risk-insight-sharing/risk-insight-issued, consumed by record-risk-insight (fourth open register, mgmt4-041, bss4-061). mgmt-risk-compliance adds the emits entry on issue-risk-insight and the back direction to that contract."
   - "A new risk between quarters waits for the next quarterly report; one that cannot wait is referred as a possible emergency from escalation-to-management-team (bss4-060). No operation here sends a second report in a quarter."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making, Team decision log); it is an input fact here."
   - "No review of the personal-data flags by Data Management & Security has been done; the single-member dependency input is flagged true."

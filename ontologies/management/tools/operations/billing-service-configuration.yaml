@@ -238,6 +238,11 @@ operations:
         - "mgmt:role/billing-operations-specialist"
       ai_agent: with_person
       on_behalf_of: required
+    approval:
+      required: true
+      approver: "not named yet: no source names who approves a wind-down notice before it is sent (open point, fourth open register apply)"
+      moment: before_effect
+      what_is_approved: "The wind-down notice, before it is sent to the customer."
     open: true
     open_note: "Added in the fourth open register apply (W row mgmt4-004) for the accepted P-35 (third open register, draft, needs evidence). The Product Team's retirement files cite P-35 and P-36 by reference (pt4-048, option C). The notice's content and channel are not defined; the error code is proposed in the apply notes and not yet in errors.md. Whether a state's law asks for more notice is not checked (E-02 parked). Its permission is added with scripts/generate_tools.py. Personal-data and AI-agent flags await review by Data Management & Security (mgmt4-008)."
 
