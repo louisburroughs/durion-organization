@@ -9,9 +9,11 @@
 #          ontologies/management/domain-models/context-map.md (Governance to Employment & separation),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/management-member-complaint stages
 #          3 to 5; mgmt:journey/conduct-complaint stage 4),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 11)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 11),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
-# Not covered, because undecided: who steps in when the investigator is the subject; how findings reach the
+# "C-level executive" means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049).
+# Not covered, because undecided: how Procurement engages the outside investigator; how findings reach the
 # C-level executives; how employment rules reach the investigation from Compliance; a payroll administrator's
 # own work in question; what the people concerned are told; what an investigation must contain and how long
 # it takes. See Open questions in capabilities/complaint-investigation.md.

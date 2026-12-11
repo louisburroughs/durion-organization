@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 16)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-01, C-02, P-41)
 ---
 
 # Above-limit contract signature: capability contract
@@ -48,7 +49,7 @@ Promises a team whose contract exceeds its delegated signature limit that the co
 
 ## Preconditions
 
-1. The contract exceeds the delegated signature limit of the team that brings it, or is a corporate contract with no team limit (`mgmt:capability/delegated-limit-setting`; policy, points 1 to 3; "A corporate contract with no team limit is signed here"; Strategy & Governance 5). Open: the limits have no values.
+1. The contract exceeds the delegated signature limit of the team that brings it, or is a corporate contract with no team limit, or is a customer contract with non-standard terms (P-62, C-01), or involves no purchase (C-02) (`mgmt:capability/delegated-limit-setting`; policy, points 1 to 3; "A corporate contract with no team limit is signed here"; Strategy & Governance 5). The limits have draft values only (P-31, P-03), not yet published.
 2. The contract has been prepared and passed on for signature (context-map rows; "A contract above a team's delegated signature limit is signed for the corporation").
 3. For signature: the person who signs is on the list of who may sign for or bind the company (`mgmt:capability/signing-authority-register`; "Nobody signs who is not on the list of who may sign for the company").
 4. For signature: a person has decided to sign; a review is not a decision ("The review of a contract signs nothing").
@@ -63,6 +64,8 @@ Promises a team whose contract exceeds its delegated signature limit that the co
 5. The signature of a sale's transaction contracts does not by itself pass the product's intellectual property; that still needs an approved assignment ("The transaction contracts of a product sale are signed by someone who may bind the company"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
 6. The signature moves no ownership of the contract: what Durion owes a customer after signature stays with the Product Team (policy, point 5). No scenario.
 7. A company-level transaction or a product sale or spin-off is not signed without the board's resolution and any required vote, certified; a failed vote or signature ends it as abandoned, with reasons in the corporate records ("A transaction is not signed without the board's resolution"; "A failed vote ends the transaction as abandoned").
+8. A customer contract is not measured here by value: the delegated signature limit applies to purchases only (K-17). Signature routing checks that the team's own approval is on record, and a customer contract with terms outside the published standard terms comes to the Management Team whatever its value (P-62; The Board, C-01, 11 December 2026). Inside the team, a customer contract is approved by its terms, not its value (P-41). No scenario yet.
+9. A partner or other contract that involves no purchase (for example an NDA, a research agreement or a settlement) comes to the Management Team for signature, because no recorded limit covers a contract with no value; this holds until a rule says otherwise (The Board, C-02, 11 December 2026). No delegated authority for named standard forms is recorded. No scenario yet.
 
 ## Error behaviour
 

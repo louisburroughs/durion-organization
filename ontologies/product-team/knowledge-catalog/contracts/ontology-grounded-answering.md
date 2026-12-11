@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-062)
 ---
 
 # Ontology-grounded answering: capability contract
@@ -66,11 +67,11 @@ Promises the Support specialist, Customer support and, through them, the product
 
 7. Customers given a wrong answer are not told through this capability: Support request handling tells them, from the correction notice (steward survey, Product Ontology 13; `pt:catalog/contract/support-request-handling`, guarantee 10).
 
-It promises nothing about finding which customers received an answer resting on a given entry, or how a suspected wrong meaning reaches the catalog (entry, open questions 1, 2 and 4).
+It promises nothing about finding which customers received an answer resting on a given entry (entry, open questions 1 and 2). A suspected wrong meaning reaches the catalog on the row "Customer support → Catalog stewardship & change control", widened to carry suspected catalog errors (open register 4, pt4-062; open question 4).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. `pt.undecided.customers-told-of-wrong-answers` is no longer used here (open register 2, confirmation 16): Product Ontology 13 decides that Support request handling tells the affected customers (guarantee 7).
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. `pt.undecided.customers-told-of-wrong-answers` is no longer used here (open register 2, confirmation 16): Product Ontology 13 decides that Support request handling tells the affected customers (guarantee 7). `pt.undecided.support-patterns-to-catalog-handover-not-agreed` is no longer used here: the row carries suspected catalog errors, and the code retires with no replacement (open register 4, pt4-062).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -80,7 +81,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Reusable answers are to follow a correction the Catalog steward has not approved | `pt.not-ready.entry-correction-not-approved` | No answer changes; answers rest on the approved version (guarantee 5) | Wait for the correction to be approved |
 | A reusable answer is looked for and none is held | `pt.not-found.reusable-answer-not-found` (*new*) | Nothing is returned or changed | Check which answer or entry is meant |
 | Answering is asked to change or correct the meaning of a catalog entry | `pt.not-permitted.answering-changes-no-meaning` (*new*) | No meaning is changed (guarantee 6) | Take the finding to Catalog stewardship & change control |
-| A meaning found wrong (a suspected catalog error) is to pass from Customer support to Catalog stewardship & change control and no context-map row carries it (narrowed, open register 3, pt3-046 code 82; a missing meaning, as a recurring unanswered question, travels on the Product Ontology 11 row) | `pt.undecided.support-patterns-to-catalog-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (entry, open question 4) |
 | Customers given an answer resting on a corrected entry are to be found | `pt.undecided.answers-traced-to-customers` (*new*) | No customer is identified on an assumed trace | Stop and raise the open question (entry, open question 1) |
 | Answers are to be sampled and no role, frequency or follow-up is recorded | `pt.undecided.answer-sampling-not-defined` (*new*) | Answers are still given; none is presented as sampled | Stop and raise the open question (entry, open question 3) |
 | A question concerns an individual's personal data | `pt.undecided.privacy-request-routing-from-support` | It is not answered as an ordinary question on an assumed rule | Stop and raise the open question |
@@ -117,7 +117,7 @@ Outside this journey, answering requires Approved knowledge publishing (precondi
 1. How the customers who received an answer resting on a given entry are found. Settled (Product Ontology 13): customers given a wrong answer are told, by Support request handling (gap on stage 7 of `pt:journey/catalog-error-correction`; gap on stage 2 of `pt:journey/wrong-answer-correction`).
 2. *Settled (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13):* the correction notice, with what was wrong and since when, crosses on the row "grounded answers"; the cross-domain contract exposes it.
 3. Which role samples answers, how often, and what follows a wrong answer found in a sample.
-4. How Customer support reports a meaning it finds wrong. A missing meaning that recurs as an unanswered question travels on the row "Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer" (Product Ontology 11); a suspected catalog error has no row (open register 3, pt3-046 code 82). If that row is widened to carry suspected catalog errors too (`pt-product-ontology`'s preferred option, also accepted), the code retires.
+4. *Settled (open register 4, pt4-062, option b):* a missing meaning that recurs as an unanswered question, and a suspected catalog error, both travel on the row "Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer, and suspected catalog errors" (Product Ontology 11, widened); `pt.undecided.support-patterns-to-catalog-handover-not-agreed` retires. Still open: no operation here is designed to send a suspected error, and no cross-domain contract is written for the row (both ends are in the Product Team).
 5. Whether reusable answers are kept in Customer support or are help content in Customer onboarding & education.
 6. Whether the product's own AI agent answering customers is on this capability.
 7. What an answer record holds, whether it may name a person, and how long it is kept.

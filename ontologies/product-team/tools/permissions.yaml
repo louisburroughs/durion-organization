@@ -734,8 +734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that the team deferred or refused an unplanned need, with the date.
+  described: true
 - id: pt:permission/budget-tracking-and-variance/request-extra-funding
   capability: pt:capability/budget-tracking-and-variance
   kind: command
@@ -744,8 +744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder send the team's request for funding to cover a shortfall to Product portfolio management; it asks, and decides nothing.
+  described: true
 - id: pt:permission/budget-tracking-and-variance/record-funding-decision
   capability: pt:capability/budget-tracking-and-variance
   kind: command
@@ -754,8 +754,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder record the Management Team's decision on a funding request against the request it answers; it changes no budget.
+  described: true
 - id: pt:permission/bundle-indexing-and-competency-testing/publish-indexes
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: command
@@ -4094,8 +4094,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder send the budget the team agreed by consensus, or an agreed change to it, to the Management Team's books, after approval.
+  described: true
 - id: pt:permission/operating-budget-planning/request-extra-funding
   capability: pt:capability/operating-budget-planning
   kind: command
@@ -4104,8 +4104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder send a funding request for a new product's first budget to Product portfolio management, after approval; it decides nothing.
+  described: true
 - id: pt:permission/opportunity-assessment/propose-opportunity-assessment
   capability: pt:capability/opportunity-assessment
   kind: command
@@ -4944,8 +4944,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person pass an approved order to Procurement to place under a shared vendor's contract; it may name a supplier's contact person.
+  described: true
 - id: pt:permission/product-purchasing/decline-order
   capability: pt:capability/product-purchasing
   kind: command
@@ -7194,8 +7194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record, after approval, the summary of a security incident's outcome at a team vendor; never the incident record itself.
+  described: true
 - id: pt:permission/team-vendor-management/dispose-vendor-records
   capability: pt:capability/team-vendor-management
   kind: command
@@ -7214,8 +7214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record, after approval, the team's assessment of a team vendor's performance; it decides no renewal or exit.
+  described: true
 - id: pt:permission/team-vendor-management/record-vendor-renewal-decision
   capability: pt:capability/team-vendor-management
   kind: command
@@ -7224,8 +7224,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a decision to renew, renegotiate or leave a team vendor, on the coordinator's or the team's decision as the rule requires; it may name a vendor's contact person.
+  described: true
 - id: pt:permission/technical-team-member-selection/list-members-available
   capability: pt:capability/technical-team-member-selection
   kind: query

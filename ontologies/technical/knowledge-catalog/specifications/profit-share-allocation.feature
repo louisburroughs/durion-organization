@@ -15,8 +15,9 @@
 # Not specified because undecided: the basis for allocating among members; whether part of the share may go to
 # something other than the members; how a personal stake that
 # every member has is handled; whom the allocation covers when membership changed within the period; whether the
-# allocation must add up to the calculated share; how the agreed allocation crosses to Payroll & benefits (no
-# context-map row yet).
+# allocation must add up to the calculated share.
+# Fourth open register, 11 December 2026 (tech4-044, mgmt4-009, C52): the allocation crosses to Payroll & benefits
+# on one route with its stated basis (team consensus, or the Management Team's binding decision, K-03, K-06).
 # See Open questions in capabilities/profit-share-allocation.md.
 Feature: Profit-share allocation
   Allocating the Technical Team's agreed percentage of total company profits among its members.
@@ -40,8 +41,21 @@ Feature: Profit-share allocation
     Given the team's members cannot reach consensus on the allocation
     When the matter is taken further
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
-    And the Management Team's decision on the allocation binds the team
-    And nothing is passed on to be paid on the outcome of the escalation alone
+    And the Management Team's decision on the allocation binds the team once the team and facilitation have both failed
+    And the Consensus facilitator records it as the Management Team's decision, not as the team's consensus
+
+  Scenario: An allocation the Management Team set is passed on by the same route, with its basis
+    Given the team and Business Support's facilitation both failed to reach consensus on the allocation
+    And the team's Consensus facilitator has recorded the Management Team's binding decision on it
+    When the allocation is passed on to be paid
+    Then it goes to Bonus payout by the route every team's allocation takes
+    And it states its basis as "Management Team decision, K-03, K-06"
+
+  Scenario: Nothing is passed on while neither consensus nor a binding decision exists
+    Given the team has not reached consensus on the allocation
+    And no binding Management Team decision on it has been recorded
+    When the allocation is to be passed on to be paid
+    Then nothing is passed on
 
   Scenario: The team allocates the share it is given and does not set it
     Given the team's share has been calculated under the Management Team's profit participation rules
@@ -66,5 +80,5 @@ Feature: Profit-share allocation
     Given the team has agreed its allocation by consensus and recorded the decision
     When the allocation is passed on to be paid
     Then it goes to Bonus payout in Payroll & benefits by the route every team's allocation takes
-    And the team's recorded decision goes with it
+    And the team's recorded decision goes with it, with the basis "team consensus"
     And the allocation stays the team's

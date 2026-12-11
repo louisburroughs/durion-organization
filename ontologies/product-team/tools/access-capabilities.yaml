@@ -2919,9 +2919,9 @@ access_capabilities:
   roles:
   - pt:role/domain-modeler
 - id: pt:access/product-handover
-  label: TODO
-  description: TODO
-  described: false
+  label: Handing a product back from cover
+  description: Recording, as the Continuity steward the people arranged as cover hold, what changed while a product was in cover when it returns to a team (R-13, P-38).
+  described: true
   permissions:
   - pt:permission/product-handover/record-hand-back-from-cover
   basis: owned_by

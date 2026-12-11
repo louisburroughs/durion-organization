@@ -9,10 +9,12 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7),
 #          open-register-3/FINAL-SET.md (P-81: a mentor within 4 weeks; no mentor guides more than 3;
-#          persists if missed at two quarterly checks in a row; draft policy content)
+#          persists if missed at two quarterly checks in a row; draft policy content),
+#          open-register-4/BOARD-ANSWERS.md (P-30: when the 4 weeks start; P-31: experienced mentor;
+#          P-32: person in development; draft policy content)
 # rules: none in a catalog (see the entry, Rules it depends on)
-# Not covered, because undecided: who counts as an experienced mentor and as a person in development;
-# when the 4 weeks start; mentor load and availability that are missing or out of date; when the comparison is made; what closes or withdraws a raised shortfall; what a
+# Not covered, because undecided: when noted mentor load and availability are out of date; when the
+# comparison is made between quarterly checks; what closes or withdraws a raised shortfall; what a
 # shortfall means for a placement by the Management Team.
 # See Open questions in capabilities/mentor-capacity-monitoring.md.
 Feature: Mentor capacity monitoring

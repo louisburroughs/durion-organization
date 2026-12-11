@@ -93,7 +93,8 @@ operations:
       - "tech.not-ready.component-inventory-manifest-not-readable"
       - "tech.declined.register-is-not-the-shipped-component-record"
       - "tech.declined.inventory-is-the-teams-own-record"
-      - "pt.undecided.shipped-component-inventory-handover-not-agreed"
+    # pt.undecided.shipped-component-inventory-handover-not-agreed no longer cited: both rows are drawn
+    # (third open register, pt3-047; fourth open register, W row pt4-021).
     permission: "tech:permission/component-inventory-tooling/list-shipped-components"
     callers:
       roles:

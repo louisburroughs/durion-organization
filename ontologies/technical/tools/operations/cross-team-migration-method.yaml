@@ -43,7 +43,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "When the change replaces a vendor or component. Open: no row, and whether the method waits for it (contract open question 3)."
+        note: "When the change replaces a vendor or component. On the new two-way row with Component sourcing (fourth open register, tech4-073 link 2; to be drawn). Open: whether the method waits for it (contract open question 3)."
       - fact: "Early notice of a provider change"
         from: "tech:role/model-provider-watcher"
         personal_data: false
@@ -51,12 +51,16 @@ operations:
       - fact: "The tooling for the change"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
-        required: open
-        note: "Open: how method and tooling are matched (contract open question 3)."
+        required: conditional
+        note: "When the change needs tooling: the tooling matched to the method, or notice that it cannot be ready, on the new two-way row with CI/CD practices & pipeline tooling (tech4-073 link 3; tech4-060 part 3; to be drawn)."
     outputs:
       - fact: "The method for the change"
         to: "tech:role/portability-method-steward"
         personal_data: false
+      - fact: "A request for a replacement vendor or component"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        note: "When the change replaces a vendor or component (tech4-073 link 2). Vendor checks and the contract stay with Procurement."
       - fact: "Notice of a late method"
         to: "mgmt:subdomain/shared-services-management"
         personal_data: false
@@ -67,7 +71,6 @@ operations:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.declined.outside-cross-team-migration-method"
-      - "tech.undecided.migration-method-route-not-agreed"
     permission: "tech:permission/cross-team-migration-method/propose-migration-method"
     callers:
       roles:
@@ -75,7 +78,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The declaration reaches the Technical Team on the two-way row with Shared services management (tech3-043). Whether the method waits for the replacement or is matched with the tooling is open (contract open question 3); tech.undecided.migration-method-route-not-agreed, narrowed, covers only those routes and the method's route to the teams."
+    open_note: "The declaration reaches the Technical Team on the two-way row with Shared services management (tech3-043); the replacement vendor and the tooling have their own rows (tech4-073 links 2 and 3), so tech.undecided.migration-method-route-not-agreed is no longer raised. Whether the method waits for the replacement is open (contract open question 3)."
 
   - id: "tech:operation/cross-team-migration-method/issue-migration-method"
     purpose: "Supply the method the Portability method steward has decided to Shared services management, for the declared change and its fixed date."
@@ -103,10 +106,15 @@ operations:
         to: "mgmt:subdomain/shared-services-management"
         personal_data: false
       - fact: "The method to the teams"
-        to: "open"
+        to: "pt:subdomain/product-engineering"
         personal_data: false
+        note: "Offered as help to meet the change, on the widened row 'technology transfer support; the method for a mandatory change, as help to meet it' (fourth open register, tech4-073 link 1, option A); through Technology transfer support."
+      - fact: "The method, for matching the tooling"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        note: "When the change needs tooling (tech4-073 link 3; tech4-060 part 3)."
     preconditions: [1, 2, 4]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-ready.migration-method-not-decided"
@@ -115,7 +123,6 @@ operations:
       - "tech.declined.migration-method-offered-not-required"
       - "tech.not-ready.migration-method-late-for-fixed-date"
       - "mgmt.undecided.mandatory-change-team-scope"
-      - "tech.undecided.migration-method-route-not-agreed"
     permission: "tech:permission/cross-team-migration-method/issue-migration-method"
     callers:
       roles:
@@ -123,7 +130,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "That the method is offered and supplied only after a trial is settled (Experimentation & Innovation 8; codes tech.declined.migration-method-trial-declined and tech.declined.migration-method-offered-not-required, open register 2, tech2-035); a method that cannot be ready by the fixed date raises tech.not-ready.migration-method-late-for-fixed-date and Shared services management is told (guarantee 7; open register 2, tech2-034, Proposal). Which teams it reaches and by which route are open (contract open question 2)."
+    open_note: "That the method is offered and supplied only after a trial is settled (Experimentation & Innovation 8; codes tech.declined.migration-method-trial-declined and tech.declined.migration-method-offered-not-required, open register 2, tech2-035); a method that cannot be ready by the fixed date raises tech.not-ready.migration-method-late-for-fixed-date and Shared services management is told (guarantee 7; open register 2, tech2-034, Proposal). The method reaches the Product Teams as help on the widened technology transfer support row and CI/CD on its own row (tech4-073); whether 'every team' includes Business Support and the Technical Team stays open (mgmt.undecided.mandatory-change-team-scope)."
 
   - id: "tech:operation/cross-team-migration-method/read-migration-method"
     purpose: "Read the method supplied for a declared mandatory change, or learn that none has been supplied."
@@ -167,7 +174,7 @@ events:
     operation: "tech:operation/cross-team-migration-method/issue-migration-method"
 
 open_questions:
-  - "No operation publishes the method to the teams directly: whether Shared services management passes it on or the Technical Team publishes it is open (contract open question 2)."
+  - "The method reaches the Product Teams with issue-migration-method's output on the widened technology transfer support row (tech4-073 link 1); no event id is named for that output, for the request to Component sourcing or for the method to CI/CD (the last two are inside the Technical Team)."
   - "No operation receives the declaration as an event: no context-map row carries it to the Technical Team; it is named as an input fact only."
   - "No operation revises a supplied method or withdraws one: nothing recorded covers it."
   - "Other journeys use this capability; those uses are outside this design."

@@ -95,7 +95,6 @@ operations:
       - "pt.not-found.published-language-entry-not-found"
       - "pt.not-ready.entry-not-approved-for-publishing"
       - "pt.not-permitted.answering-changes-no-meaning"
-      - "pt.undecided.support-patterns-to-catalog-handover-not-agreed"
       - "pt.undecided.privacy-request-routing-from-support"
       - "pt.undecided.answer-sampling-not-defined"
     permission: "pt:permission/ontology-grounded-answering/issue-answer"

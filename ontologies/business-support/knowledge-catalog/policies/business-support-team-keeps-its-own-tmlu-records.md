@@ -13,6 +13,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-20)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-043)
 ---
 
 # The Business Support Team keeps its own TMLU records
@@ -54,7 +56,7 @@ Draft. A policy, not an invariant: a choice a recorded decision could change. It
 
 ## Open questions
 
-1. Settled; no longer open: an original passes to Governance when a termination case starts, and the team keeps a marked copy (point 2; open register 2, confirmation point 2; Q-033). Still not recorded: how long the copy is kept (policy content for Records management & retention).
+1. Settled; no longer open: an original passes to Governance when a termination case starts, and the team keeps a marked copy (point 2; open register 2, confirmation point 2; Q-033). Settled since: the copy is kept as long as the record (P-44), and the record 3 years after the member leaves or it is replaced (point 6; P-20).
 2. Who in the team may see the content of another member's TMLU is not recorded.
 3. Which law applies to a TMLU as an employment record (US federal and the states involved, which are not listed; Canada by province) is not in the RAG.
 4. Whether one entry for all four teams, held in the Management catalog, should replace the per-team entries.

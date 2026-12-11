@@ -41,8 +41,8 @@ operations:
       - fact: "Deployment-risk judgement and roll-back criteria"
         from: "tech:role/reliability-practice-engineer"
         personal_data: false
-        required: open
-        note: "Open: whether needed before acceptance (contract open question 1)."
+        required: always
+        note: "A required input before acceptance, given by a contributor that does not accept (The Board, R-09; fourth open register, tech4-087; contract precondition 2)."
       - fact: "Release health signals"
         from: "tech:role/observability-tooling-engineer"
         personal_data: false
@@ -76,8 +76,9 @@ operations:
         - "tech:role/observability-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The Reliability practice engineer's part is open (contract open question 1). Lessons from failed releases are settled (open register tech-075)."
+    open: false
+    open_note: ""
+    # The Reliability practice engineer's part is settled (The Board, R-09); lessons from failed releases are settled (open register tech-075).
 
   - id: "tech:operation/release-and-roll-back-practice/publish-release-practice"
     purpose: "Accept a drafted release and roll-back practice and offer it, with any roll-back tooling it carries, to every Product Team."
@@ -98,6 +99,11 @@ operations:
         from: "tech:role/pipeline-tooling-engineer"
         personal_data: false
         required: always
+      - fact: "Deployment-risk judgement and roll-back criteria"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: always
+        note: "Given before acceptance (The Board, R-09; contract precondition 2)."
     outputs:
       - fact: "An offered release and roll-back practice"
         to: "pt:subdomain/devops"
@@ -111,7 +117,6 @@ operations:
       - "tech.not-found.release-practice-draft-not-found"
       - "tech.not-ready.release-practice-not-accepted"
       - "tech.declined.release-practice-is-not-a-requirement"
-      - "tech.undecided.release-practice-checks-before-acceptance"
       - "tech.not-ready.pipeline-tooling-release-not-versioned"
       - "tech.declined.pipeline-tooling-release-approved-by-builder"
     permission: "tech:permission/release-and-roll-back-practice/publish-release-practice"
@@ -126,7 +131,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice, and any roll-back tooling it carries, is offered to every Product Team; for the tooling the approver is a Pipeline tooling engineer other than its builder, and the tooling is released directly, versioned with Semantic Versioning (decision, Delivery Practices & Tooling 4)."
     open: true
-    open_note: "The Reliability practice engineer's part is open (contract open question 1). The versioning of the tooling is settled (Delivery Practices & Tooling 4); the route of the practice to DevOps is settled (the widened row 'pipeline tooling, CI checks and release practice'; open register 2, Q-126)."
+    open_note: "No error code is defined for an acceptance attempted before the Reliability practice engineer's judgement and criteria are given (The Board, R-09, makes them a required input; fourth open register apply notes). The versioning of the tooling is settled (Delivery Practices & Tooling 4); the route of the practice to DevOps is settled (the widened row 'pipeline tooling, CI checks and release practice'; open register 2, Q-126)."
 
   - id: "tech:operation/release-and-roll-back-practice/decline-release-practice"
     purpose: "Decline a drafted release and roll-back practice, so that no team is offered it."

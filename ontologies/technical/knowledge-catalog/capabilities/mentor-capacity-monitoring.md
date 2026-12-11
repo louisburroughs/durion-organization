@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-81)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-30, P-31, P-32)
 ---
 
 # Mentor capacity monitoring
@@ -44,7 +46,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Comparing mentor numbers with people in development is a count against a set threshold, with shortfalls raised automatically."
 
-The team sets the measure (Talent Development 6). Its value is set by P-81 (The Board, third open register, 10 December 2026; draft policy content): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Who counts as an experienced mentor and as a person in development is still open (Open questions 1).
+The team sets the measure (Talent Development 6). Its value is set by P-81 (The Board, third open register, 10 December 2026; draft policy content): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Who counts as an experienced mentor and as a person in development, and when the 4 weeks start, are set by P-31, P-32 and P-30 (The Board, fourth open register, 11 December 2026; draft; Open questions 1).
 
 ## Starts when
 
@@ -70,7 +72,7 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- Who counts as an experienced mentor and as a person in development (the measure itself is set: P-81).
+- Who holds the Mentor role (a role question for the team's consensus; the definitions are set: P-30 to P-32).
 - Mentor load and availability are not noted, or are out of date.
 - The shortfall could be closed without a hire (`tech:journey/mentor-capacity`, stage 3, "Team decision on how to close the shortfall"; `tech:journey/mentor-development`). The choice is the team's, not this capability's.
 
@@ -110,7 +112,7 @@ The retention schedule and legal holds reach the records each team keeps itself 
 
 ## Open questions
 
-1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; decided that the team sets the measure, including when a shortfall persists (Talent Development 6), and its value is set by P-81 (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row; third open register, draft). No source says who counts as an experienced mentor and who counts as a person in development (new hires and developing employees are named in the domain map; a placed graduate, a member between levels and a member awaiting transfer are not addressed). The specification assumes a measure exists and says nothing about its value.
+1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; decided that the team sets the measure, including when a shortfall persists (Talent Development 6), and its value is set by P-81 (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row; third open register, draft). *Closed (P-30, P-31, P-32, The Board, fourth open register, 11 December 2026; draft):* the 4 weeks run from the day the person starts needing a mentor (the start of onboarding after admission, the day a mentoring pairing ends with no replacement, or the day a request for a mentor for a directly hired member of another team is received); an experienced mentor is a Technical Team member who holds the Mentor role (`tech:role/mentor`) by the team's consensus and is not themselves a person in development; a person in development is anyone with an agreed development plan in Talent Development that is not closed (placed persons and graduates after admission, members working toward advancement or transfer, and directly hired members of other teams for whom a mentor was asked). `tech.undecided.mentor-sufficiency-not-defined` is retired here. Who holds the Mentor role stays a role question.
 2. **Whether the safeguard becomes a catalog rule.** The operating model calls it proposed; the domain map repeats it as the purpose of Talent Development. No policy was written.
 3. **When the comparison is made:** persistence is judged at quarterly checks (P-81); whether the comparison is also made on each change in mentors or people in development, or only when asked, is not recorded.
 4. **No context-map row carries a raised shortfall** from Mentoring & skill growth (Talent Development) to Membership & hiring (Team Management). The graph and the journey maps show it; the link is not on the map, so no cross-domain contract was written.

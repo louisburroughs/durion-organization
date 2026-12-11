@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-038, mgmt3-041)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-039; mgmt4-056; R-06)
 ---
 
 # Break-glass access custody: capability contract
@@ -45,7 +46,8 @@ Promises a team whose member holds a critical account alone that emergency acces
 | --- | --- | --- | --- |
 | That emergency access is held | That a registered critical account has emergency access held in Workplace technology & support | The team that registered it. Open: whether the Privileged access register is told | no |
 | The recovered account | The critical account, handed to the authorised holder | The authorised holder. Open: how Business Support's Access provisioning takes part (entry, open question 7) | yes |
-| The record of the use | That emergency access was used for an account, and that it was reset afterwards | Kept in Workplace technology & support. Open: who else is told (entry, open question 9) | yes |
+| The record of the use | That emergency access was used for an account, and that it was reset afterwards | Kept in Workplace technology & support, and back to the requesting team on its two-way row (mgmt3-041). Open: who else is told (entry, open question 9) | yes |
+| Which critical accounts are held for emergency access | The accounts for which emergency access is held, never the credentials, for corporate continuity planning (fourth open register, mgmt4-056, row 2) | Enterprise risk (`mgmt:capability/corporate-continuity-planning`) | no (Proposal: no person is named) |
 
 ## Preconditions
 
@@ -99,7 +101,7 @@ Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the sa
 - Specification: [`../specifications/break-glass-access-custody.feature`](../specifications/break-glass-access-custody.feature)
 - Rules: [`../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md`](../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md); [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md)
 - Decisions: Management domain map, Decisions from review, "Who holds emergency (break-glass) access to critical accounts held by one person or one team?"; "Who holds the company-wide view of key-person dependency?". Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?".
-- Cross-domain contracts it relies on: none. The registration of a critical account (from a team), the hand-over with Identity & access management and the access policy each cross a team boundary, and no context-map row carries any of them, so no cross-domain contract was written.
+- Cross-domain contracts it relies on (fourth open register, mgmt4-018): [`workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access`](workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access.md), [`workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`](workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access.md), [`workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access`](workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access.md) (the request and the record of the use back, one per team). The registration of a critical account (from a team), the hand-over with Identity & access management and the access policy each cross a team boundary with no context-map row, so no cross-domain contract was written for them. The row to Enterprise risk (mgmt4-056, row 2) has no cross-domain contract yet.
 
 ## Open questions
 
@@ -107,5 +109,5 @@ Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the sa
 2. What the custody does in a resignation, where the holder is still available (entry, open question 2). On the departure itself the account goes into custody first (Shared Operations 14).
 3. What makes an account critical, and who registers a Technical Team account with what (entry, open questions 3 and 4).
 4. Who the authorised holder is and who names them (entry, open question 5).
-5. The hand-overs across a team boundary: the request and the record of the use back have one row per team (mgmt3-041; drawn by the cartographer), with no cross-domain contract yet. The registration, the hand-over with Identity & access management and the access policy have no row (see Links).
+5. The hand-overs across a team boundary: the request and the record of the use back have one row per team (mgmt3-041) and, since the fourth open register (mgmt4-018), one cross-domain contract per team (see Links). Only the Product Team's request event is named (pt4-039: `pt:event/responsibility-allocation/emergency-access-requested`); the Business Support request asker is `bss:role/bss-tmlu-record-keeper` (The Board, R-06). The registration, the hand-over with Identity & access management and the access policy have no row.
 6. What a reset consists of, and who is told of a use (entry, open question 9).
