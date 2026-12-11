@@ -170,7 +170,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted report is reported to the Management Team as it stands."
     open: true
-    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); no cross-domain contract is written yet (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written."
+    open_note: "The context-map row 'One approved risk report per cycle ...' carries the report (open register tech-068), so tech.undecided.team-risk-report-link-not-agreed is no longer raised (open register 2, confirmation 16); no cross-domain contract is written yet (contract open question 1). The team agrees the report by consensus first (open register tech-068; precondition 4), taken in Consensus decision-making, so no approval block of its own is written; the Consensus facilitator records that consensus and the Work coordinator sends the report (P-40; R-26, R-34)."
 
   - id: "tech:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read an approved report of the risks to the Technical Team's own work, commitments and budget."

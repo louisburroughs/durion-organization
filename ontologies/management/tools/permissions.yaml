@@ -7337,8 +7337,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: May hand a shared vendor's contract, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim; the contract can name a signatory.
+  described: true
 - id: mgmt:permission/shareholder-vote-administration/propose-voting-materials
   capability: mgmt:capability/shareholder-vote-administration
   kind: command
@@ -7567,8 +7567,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person and never an AI agent, record the review of a granted exception when it lapses; ended, renewed, or turned into a change to the standard.
+  described: true
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: command
