@@ -372,9 +372,9 @@
 <path fill="none" stroke="#a06a1a" d="M1149,-2974.5C1149,-2974.5 926,-2974.5 926,-2974.5 920,-2974.5 914,-2968.5 914,-2962.5 914,-2962.5 914,-2893.5 914,-2893.5 914,-2887.5 920,-2881.5 926,-2881.5 926,-2881.5 1149,-2881.5 1149,-2881.5 1155,-2881.5 1161,-2887.5 1161,-2893.5 1161,-2893.5 1161,-2962.5 1161,-2962.5 1161,-2968.5 1155,-2974.5 1149,-2974.5"/>
 <text text-anchor="middle" x="1037.5" y="-2958.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">limits, contract signature; a</text>
 <text text-anchor="middle" x="1037.5" y="-2941.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">matter the team still cannot</text>
-<text text-anchor="middle" x="1037.5" y="-2924.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">agree after mediation, for the</text>
-<text text-anchor="middle" x="1037.5" y="-2907.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">Management Team&#39;s decision</text>
-<text text-anchor="middle" x="1037.5" y="-2890.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">(binding, except on a hiring …</text>
+<text text-anchor="middle" x="1037.5" y="-2924.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">agree after Business Support&#39;s</text>
+<text text-anchor="middle" x="1037.5" y="-2907.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">facilitation, by a Coaching &amp;</text>
+<text text-anchor="middle" x="1037.5" y="-2890.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">Advice member outside the …</text>
 </g>
 <!-- s_consensus_decisions_escalation&#45;&gt;m20 -->
 <g id="edge39" class="edge">
@@ -418,10 +418,10 @@
 <path fill="none" stroke="#a06a1a" d="M1161,-2702C1161,-2702 914,-2702 914,-2702 908,-2702 902,-2696 902,-2690 902,-2690 902,-2604 902,-2604 902,-2598 908,-2592 914,-2592 914,-2592 1161,-2592 1161,-2592 1167,-2592 1173,-2598 1173,-2604 1173,-2604 1173,-2690 1173,-2690 1173,-2696 1167,-2702 1161,-2702"/>
 <text text-anchor="middle" x="1037.5" y="-2686" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">The Management Team&#39;s decision</text>
 <text text-anchor="middle" x="1037.5" y="-2669" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">on an escalated matter</text>
-<text text-anchor="middle" x="1037.5" y="-2652" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">(binding, except on a hiring</text>
-<text text-anchor="middle" x="1037.5" y="-2635" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">decision, where it is</text>
-<text text-anchor="middle" x="1037.5" y="-2618" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">direction and the team must</text>
-<text text-anchor="middle" x="1037.5" y="-2601" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">still reach …</text>
+<text text-anchor="middle" x="1037.5" y="-2652" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">(binding only on a decision</text>
+<text text-anchor="middle" x="1037.5" y="-2635" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">that belongs to the team, once</text>
+<text text-anchor="middle" x="1037.5" y="-2618" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">the team and Business</text>
+<text text-anchor="middle" x="1037.5" y="-2601" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#80540f">Support&#39;s …</text>
 </g>
 <!-- s_consensus_decisions_escalation&#45;&gt;m23 -->
 <g id="edge45" class="edge">

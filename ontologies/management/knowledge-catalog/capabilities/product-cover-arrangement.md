@@ -67,7 +67,7 @@ Not settled; each is an open question:
 - A person asked declines, or withdraws while covering.
 - A Technical Team member is the person available (whether Technical Team people may provide cover as individuals is not decided; gap at stage 3 of `mgmt:journey/product-cover-arrangement`).
 - The situation is, or becomes, a declared emergency (Enterprise risk decides that, stage 2 of the same journey; how cover joins the coordination is not recorded).
-- The product's critical accounts cannot be reached without emergency access. It is used only with an authorisation by a holder of a role different from the requester's (C-17); by case, the team's responsibilities role or the owning function requests, the team's consensus or the owning function authorises, and the Access administrator carries it out (The Board, R-32, 10 December 2026); without the authorisation, nothing is recovered (`mgmt.not-ready.emergency-access-not-authorised`, open register 3, mgmt3-045).
+- The product's critical accounts cannot be reached without emergency access. It is used only with an authorisation by a holder of a role different from the requester's (C-17); by case, the team's responsibilities role or the owning function requests, the team's consensus or the owning function authorises, and the Workplace technology administrator carries it out (The Board, R-32 and K-13, 10 December 2026); without the authorisation, nothing is recovered (`mgmt.not-ready.emergency-access-not-authorised`, open register 3, mgmt3-045).
 
 ## Rules it depends on
 

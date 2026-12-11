@@ -72,7 +72,7 @@ digraph G {
   m14 [label="the team's own failed\nconsensus on any matter, for\nconsensus facilitation", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_consensus_decisions_escalation__consensus_facilitation_escalation_support -> m14 [color="#2b4c78", penwidth=1.8, dir=none];
   m14 -> s_consensus_facilitation_escalation_support [color="#2b4c78", penwidth=1.8, dir=forward];
-  m15 [label="a first TMLU not agreed, for\nmediation by a member outside\nthe debate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m15 [label="a first TMLU not agreed, for\nfacilitation by a Coaching &\nAdvice member outside the\ndebate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_responsibilities_tmlus__consensus_facilitation_escalation_support -> m15 [color="#2b4c78", penwidth=1.8, dir=none];
   m15 -> s_consensus_facilitation_escalation_support [color="#2b4c78", penwidth=1.8, dir=forward];
   m16 [label="requests for TMLU facilitation", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

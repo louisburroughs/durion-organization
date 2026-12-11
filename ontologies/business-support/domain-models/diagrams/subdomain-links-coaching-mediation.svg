@@ -340,14 +340,14 @@
 <!-- m13 -->
 <g id="node34" class="node">
 <title>m13</title>
-<path fill="none" stroke="#2b4c78" d="M1448,-346C1448,-346 1282,-346 1282,-346 1276,-346 1270,-340 1270,-334 1270,-334 1270,-316 1270,-316 1270,-310 1276,-304 1282,-304 1282,-304 1448,-304 1448,-304 1454,-304 1460,-310 1460,-316 1460,-316 1460,-334 1460,-334 1460,-340 1454,-346 1448,-346"/>
-<text text-anchor="middle" x="1365" y="-330" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requests for consensus</text>
-<text text-anchor="middle" x="1365" y="-313" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">facilitation</text>
+<path fill="none" stroke="#2b4c78" d="M1448,-347C1448,-347 1282,-347 1282,-347 1276,-347 1270,-341 1270,-335 1270,-335 1270,-317 1270,-317 1270,-311 1276,-305 1282,-305 1282,-305 1448,-305 1448,-305 1454,-305 1460,-311 1460,-317 1460,-317 1460,-335 1460,-335 1460,-341 1454,-347 1448,-347"/>
+<text text-anchor="middle" x="1365" y="-331" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requests for consensus</text>
+<text text-anchor="middle" x="1365" y="-314" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">facilitation</text>
 </g>
 <!-- x_service_catalog_service_levels__consensus_facilitation_escalation_support&#45;&gt;m13 -->
 <g id="edge28" class="edge">
 <title>x_service_catalog_service_levels__consensus_facilitation_escalation_support&#45;&gt;m13</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M708.2,-290.71C858.78,-298.58 1127.64,-312.64 1269.84,-320.08"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M708.2,-290.85C858.78,-298.92 1127.64,-313.33 1269.84,-320.95"/>
 </g>
 <!-- x_consensus_decisions_escalation__consensus_facilitation_escalation_support -->
 <g id="node18" class="node">
@@ -360,15 +360,15 @@
 <!-- m14 -->
 <g id="node35" class="node">
 <title>m14</title>
-<path fill="none" stroke="#2b4c78" d="M1471,-281.5C1471,-281.5 1259,-281.5 1259,-281.5 1253,-281.5 1247,-275.5 1247,-269.5 1247,-269.5 1247,-234.5 1247,-234.5 1247,-228.5 1253,-222.5 1259,-222.5 1259,-222.5 1471,-222.5 1471,-222.5 1477,-222.5 1483,-228.5 1483,-234.5 1483,-234.5 1483,-269.5 1483,-269.5 1483,-275.5 1477,-281.5 1471,-281.5"/>
-<text text-anchor="middle" x="1365" y="-265.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the team&#39;s own failed</text>
-<text text-anchor="middle" x="1365" y="-248.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">consensus on any matter, for</text>
-<text text-anchor="middle" x="1365" y="-231.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">consensus facilitation</text>
+<path fill="none" stroke="#2b4c78" d="M1471,-284.5C1471,-284.5 1259,-284.5 1259,-284.5 1253,-284.5 1247,-278.5 1247,-272.5 1247,-272.5 1247,-237.5 1247,-237.5 1247,-231.5 1253,-225.5 1259,-225.5 1259,-225.5 1471,-225.5 1471,-225.5 1477,-225.5 1483,-231.5 1483,-237.5 1483,-237.5 1483,-272.5 1483,-272.5 1483,-278.5 1477,-284.5 1471,-284.5"/>
+<text text-anchor="middle" x="1365" y="-268.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the team&#39;s own failed</text>
+<text text-anchor="middle" x="1365" y="-251.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">consensus on any matter, for</text>
+<text text-anchor="middle" x="1365" y="-234.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">consensus facilitation</text>
 </g>
 <!-- x_consensus_decisions_escalation__consensus_facilitation_escalation_support&#45;&gt;m14 -->
 <g id="edge30" class="edge">
 <title>x_consensus_decisions_escalation__consensus_facilitation_escalation_support&#45;&gt;m14</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M709.01,-209.19C851.97,-218.53 1100.54,-234.78 1246.89,-244.35"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M709.01,-209.62C851.97,-219.53 1100.54,-236.75 1246.89,-246.89"/>
 </g>
 <!-- x_responsibilities_tmlus__consensus_facilitation_escalation_support -->
 <g id="node19" class="node">
@@ -381,15 +381,16 @@
 <!-- m15 -->
 <g id="node36" class="node">
 <title>m15</title>
-<path fill="none" stroke="#2b4c78" d="M1482,-188.5C1482,-188.5 1248,-188.5 1248,-188.5 1242,-188.5 1236,-182.5 1236,-176.5 1236,-176.5 1236,-141.5 1236,-141.5 1236,-135.5 1242,-129.5 1248,-129.5 1248,-129.5 1482,-129.5 1482,-129.5 1488,-129.5 1494,-135.5 1494,-141.5 1494,-141.5 1494,-176.5 1494,-176.5 1494,-182.5 1488,-188.5 1482,-188.5"/>
-<text text-anchor="middle" x="1365" y="-172.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">a first TMLU not agreed, for</text>
-<text text-anchor="middle" x="1365" y="-155.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">mediation by a member outside</text>
-<text text-anchor="middle" x="1365" y="-138.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the debate</text>
+<path fill="none" stroke="#2b4c78" d="M1466.5,-196C1466.5,-196 1263.5,-196 1263.5,-196 1257.5,-196 1251.5,-190 1251.5,-184 1251.5,-184 1251.5,-132 1251.5,-132 1251.5,-126 1257.5,-120 1263.5,-120 1263.5,-120 1466.5,-120 1466.5,-120 1472.5,-120 1478.5,-126 1478.5,-132 1478.5,-132 1478.5,-184 1478.5,-184 1478.5,-190 1472.5,-196 1466.5,-196"/>
+<text text-anchor="middle" x="1365" y="-180" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">a first TMLU not agreed, for</text>
+<text text-anchor="middle" x="1365" y="-163" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">facilitation by a Coaching &amp;</text>
+<text text-anchor="middle" x="1365" y="-146" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">Advice member outside the</text>
+<text text-anchor="middle" x="1365" y="-129" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">debate</text>
 </g>
 <!-- x_responsibilities_tmlus__consensus_facilitation_escalation_support&#45;&gt;m15 -->
 <g id="edge32" class="edge">
 <title>x_responsibilities_tmlus__consensus_facilitation_escalation_support&#45;&gt;m15</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M699.01,-124.23C836.71,-131.43 1084.78,-144.4 1235.9,-152.3"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M699.01,-124.1C841.47,-131.36 1102.05,-144.65 1251.21,-152.25"/>
 </g>
 <!-- x_service_catalog_service_levels__tmlu_facilitation -->
 <g id="node20" class="node">
@@ -402,13 +403,13 @@
 <!-- m16 -->
 <g id="node37" class="node">
 <title>m16</title>
-<path fill="none" stroke="#2b4c78" d="M1472,-73C1472,-73 1258,-73 1258,-73 1252,-73 1246,-67 1246,-61 1246,-61 1246,-49 1246,-49 1246,-43 1252,-37 1258,-37 1258,-37 1472,-37 1472,-37 1478,-37 1484,-43 1484,-49 1484,-49 1484,-61 1484,-61 1484,-67 1478,-73 1472,-73"/>
-<text text-anchor="middle" x="1365" y="-51.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requests for TMLU facilitation</text>
+<path fill="none" stroke="#2b4c78" d="M1472,-72C1472,-72 1258,-72 1258,-72 1252,-72 1246,-66 1246,-60 1246,-60 1246,-48 1246,-48 1246,-42 1252,-36 1258,-36 1258,-36 1472,-36 1472,-36 1478,-36 1484,-42 1484,-48 1484,-48 1484,-60 1484,-60 1484,-66 1478,-72 1472,-72"/>
+<text text-anchor="middle" x="1365" y="-50.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requests for TMLU facilitation</text>
 </g>
 <!-- x_service_catalog_service_levels__tmlu_facilitation&#45;&gt;m16 -->
 <g id="edge34" class="edge">
 <title>x_service_catalog_service_levels__tmlu_facilitation&#45;&gt;m16</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M708.2,-38.71C850.73,-42.25 1099.23,-48.42 1245.98,-52.07"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M708.2,-38.57C850.73,-41.92 1099.23,-47.77 1245.98,-51.22"/>
 </g>
 <!-- x_responsibilities_tmlus__tmlu_facilitation -->
 <g id="node21" class="node">
@@ -493,26 +494,26 @@
 <!-- m13&#45;&gt;s_consensus_facilitation_escalation_support -->
 <g id="edge29" class="edge">
 <title>m13&#45;&gt;s_consensus_facilitation_escalation_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1449.41,-346.1C1483.88,-354.67 1517.75,-362.85 1526,-364 1594.31,-373.52 1670.95,-377.09 1734.47,-378.15"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1734.7,-381.3 1743.75,-378.29 1734.79,-375 1734.7,-381.3"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1451.63,-347.09C1485.33,-355.25 1517.94,-362.9 1526,-364 1594.34,-373.32 1670.98,-376.87 1734.5,-377.97"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1734.72,-381.12 1743.77,-378.11 1734.82,-374.82 1734.72,-381.12"/>
 </g>
 <!-- m14&#45;&gt;s_consensus_facilitation_escalation_support -->
 <g id="edge31" class="edge">
 <title>m14&#45;&gt;s_consensus_facilitation_escalation_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1481.23,-281.58C1549.92,-299.1 1638.87,-321.6 1718,-341 1723.51,-342.35 1729.14,-343.72 1734.83,-345.11"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1734.32,-348.22 1743.81,-347.28 1735.8,-342.1 1734.32,-348.22"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1483.29,-283.85C1551.72,-300.64 1639.72,-322.14 1718,-341 1723.52,-342.33 1729.15,-343.68 1734.84,-345.05"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1734.34,-348.17 1743.83,-347.2 1735.81,-342.04 1734.34,-348.17"/>
 </g>
 <!-- m15&#45;&gt;s_consensus_facilitation_escalation_support -->
 <g id="edge33" class="edge">
 <title>m15&#45;&gt;s_consensus_facilitation_escalation_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1494.19,-176.13C1568.37,-192.88 1657.21,-225.92 1710,-291 1724.18,-308.48 1702.69,-324.5 1718,-341 1723.29,-346.7 1729.3,-351.57 1735.8,-355.73"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1734.29,-358.49 1743.65,-360.29 1737.45,-353.04 1734.29,-358.49"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1478.69,-172.56C1555.6,-188.6 1653.44,-222.14 1710,-292 1723.89,-309.15 1702.96,-324.85 1718,-341 1723.3,-346.69 1729.31,-351.55 1735.82,-355.71"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1734.31,-358.47 1743.68,-360.27 1737.47,-353.02 1734.31,-358.47"/>
 </g>
 <!-- m16&#45;&gt;s_tmlu_facilitation -->
 <g id="edge35" class="edge">
 <title>m16&#45;&gt;s_tmlu_facilitation</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1435.3,-73C1507.03,-93.34 1620.86,-130.45 1710,-182 1761.94,-212.04 1813.75,-259.23 1843.65,-288.57"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1841.44,-290.82 1850.05,-294.91 1845.88,-286.34 1841.44,-290.82"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1434.63,-72.05C1506.32,-92.59 1620.57,-130.12 1710,-182 1761.9,-212.11 1813.72,-259.27 1843.64,-288.6"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1841.43,-290.84 1850.04,-294.93 1845.86,-286.36 1841.43,-290.84"/>
 </g>
 <!-- m17&#45;&gt;x_responsibilities_tmlus__tmlu_facilitation -->
 <g id="edge37" class="edge">

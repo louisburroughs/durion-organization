@@ -68,7 +68,7 @@ Feature: Member selection and hiring
     Given the team has interviewed the candidates
     And the team has not reached consensus on any candidate
     And the selection has gone through consensus facilitation and escalation
-    When the escalation gives its direction
+    When the escalation gives the Management Team's input
     Then the matter returns to the team
     And no candidate is the team's selection on the outcome of the escalation alone
     And no hire is handed over to the Management Team until the team itself reaches consensus on a candidate

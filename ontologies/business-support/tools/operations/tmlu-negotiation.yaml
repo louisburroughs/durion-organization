@@ -182,14 +182,14 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed goes to mediation, then to the Management Team for a decision, which binds the team (The Board, E-0 to E-3, 10 December 2026, replacing 'then Governance, then back to the team'). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
+    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed goes to facilitation, then to the Management Team for a decision, which binds the team (The Board, E-0 to E-3, 10 December 2026, replacing 'then Governance, then back to the team'). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
 
   - id: "bss:operation/tmlu-negotiation/record-first-tmlu-pending"
     purpose: "Record that a transferred member's first TMLU is not yet agreed and is pending, so that the transfer can be reported with the TMLU marked pending."
     kind: command
     when_to_use: >-
       Use it when a member who has moved from the Technical Team and the rest of the Business Support Team cannot agree the
-      member's first TMLU (steward survey, Team Management 6). The transfer stands; the first TMLU goes to mediation by a
+      member's first TMLU (steward survey, Team Management 6). The transfer stands; the first TMLU goes to facilitation by a
       Coaching & Advice member who steps outside the debate, then to the Management Team for a decision, which binds the
       team (The Board, E-0 to E-3, 10 December 2026).
     when_not_to_use: >-

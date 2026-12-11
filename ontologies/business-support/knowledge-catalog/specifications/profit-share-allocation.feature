@@ -66,10 +66,10 @@ Feature: Profit-share allocation
 
   # Technical steward survey, Team Management 2; Coaching & Advice 1 (7 December 2026); changed by The Board,
   # E-0 to E-3 (10 December 2026): the Management Team decides, and its decision binds the team (not a hiring decision).
-  Scenario: A failed consensus on the allocation goes to mediation, then to the Management Team for a decision
+  Scenario: A failed consensus on the allocation goes to facilitation, then to the Management Team for a decision
     When the team cannot reach consensus on the allocation
     Then nothing is passed on for payout and nothing is paid
-    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate
+    And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate
     And a matter still unresolved is sent by the Business Support consensus steward to the Management Team for a decision
     And the Management Team's decision binds the team and is recorded as the Management Team's, not as the team's consensus
     And nothing is sent from the team to The Board

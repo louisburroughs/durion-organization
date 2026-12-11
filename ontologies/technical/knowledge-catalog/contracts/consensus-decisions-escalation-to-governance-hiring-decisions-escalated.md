@@ -49,7 +49,7 @@ This is an **agreed message** from the team to the Management Team, on the team'
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Consensus decisions & escalation (Technical Team) | Escalate a hiring decision on which consensus is still not reached after facilitation; take the direction back to the team's own consensus | Escalate a hiring decision before consensus facilitation has been tried; treat the outcome as the team's decision, open a vacancy on it or hand anybody over for employment on it (Management domain map, Decisions from review, 5 December 2026) |
-| Governance (Management Team) | Resolve the escalated deadlock by giving direction to the team | Make the team's decision to open the vacancy or its selection: the outcome "only returns the matter to the team" (same decision) |
+| Governance (Management Team) | Resolve the escalated deadlock by giving input to the team, which takes it back to its own consensus | Make the team's decision to open the vacancy or its selection: the outcome "only returns the matter to the team" (same decision) |
 
 The Management Team learns which earlier steps have been taken from Business Support, never the content of coaching (Business Support domain map, Decisions from review, "What is shared on escalation?"); that is a separate link, not this one.
 
@@ -60,7 +60,7 @@ The Management Team learns which earlier steps have been taken from Business Sup
 | Hiring decision | Management Team | Proposed term; not yet in a glossary. The decision's wording: "a hiring decision (to open the vacancy, or to select a candidate)" |
 | Escalation (to the Management Team) | Technical Team | Proposed term; not yet in a glossary |
 | Consensus facilitation | Business Support Team | Proposed term; not yet in a glossary. The service of `bss:capability/consensus-facilitation` |
-| Direction (outcome of an escalation) | Management Team | Proposed term; not yet in a glossary. The decision's wording: "The escalation gives direction" |
+| Direction (outcome of an escalation) | Management Team | Proposed term; not yet in a glossary. The decision's wording: "The escalation gives input" (K-03: input, then back to the team) |
 
 ## Error behaviour
 
@@ -83,6 +83,6 @@ The Management Team learns which earlier steps have been taken from Business Sup
 1. No context-map row carries the outcome back to the team: both maps show the link one way. The "Required" row rests on the decision of 5 December 2026 only.
 2. What an escalated hiring decision holds, and whether anything about a candidate crosses. Not recorded.
 3. *Narrowed (R-20):* the CEO is accountable for the Management Team's escalated deadlock resolution; the outcome stays the Management Team's. The Consensus facilitator sends the matter and records the decision (E-3; R-55).
-4. What happens when the team reaches consensus after escalating, and what happens when the team still cannot reach consensus after the Management Team's direction. The earlier answer to the second (open register tech-066: the team sends the matter to The Board with each member's position) is superseded by The Board's escalation answers of 10 December 2026 (`open-register-3/REVISIT.md`, E-0: a team never sends a matter to The Board); nothing replaces it yet. On a hiring decision the Management Team's decision stays direction (E-2), so this contract's Required row and permitted interactions are unchanged.
+4. What happens when the team reaches consensus after escalating, and what happens when the team still cannot reach consensus after the Management Team's direction. The earlier answer to the second (open register tech-066: the team sends the matter to The Board with each member's position) is superseded by The Board's escalation answers of 10 December 2026 (`open-register-3/REVISIT.md`, E-0: a team never sends a matter to The Board); nothing replaces it yet. On a hiring decision the Management Team gives input and the matter goes back to the team (E-2, K-03), so this contract's Required row and permitted interactions are unchanged.
 5. Whether the rows of the three teams (Product Team, Business Support, Technical) should be one contract written once. The other rows have no contract yet.
 6. Whether the escalation of matters that are not hiring decisions gets a row and a contract of its own, or this row is widened.

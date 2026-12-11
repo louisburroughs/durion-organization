@@ -104,7 +104,7 @@ operations:
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
       Never use it to record the outcome of consensus facilitation or the Management Team's decision on an escalation as the team's decision.
-      The Management Team's decision binds the team, except on a hiring decision, where it is direction and the team must then reach consensus itself (E-2, third open register); it is recorded by Deadlock escalation as the Management Team's decision, never here as what the team decided.
+      The Management Team's decision binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input and the team must then reach consensus itself (E-2, third open register); it is recorded by Deadlock escalation as the Management Team's decision, never here as what the team decided.
       Never use it to record a decision to open a vacancy for a planned hire whose budget check gave "does not fit".
       It is not the team's lasting decision record, which is a separate candidate capability.
     inputs:

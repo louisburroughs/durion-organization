@@ -54,7 +54,7 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "Consensus facilitation, then the Management Team for a decision (sent by the team's own Consensus facilitator; binding except on a hiring decision; The Board only when the Management Team cannot agree, never sent by a team), for every matter; other steps information only, and nothing beyond that route is required (steward survey, Coaching & Advice 1; Conflict 4; The Board, E-0 to E-3, 10 December 2026). No test of when a team is stuck applies (contract open question 1, closed; Q-045; The Board, P-17, bss3-064)."
+        note: "Consensus facilitation, then the Management Team for a decision (sent by the team's own Consensus facilitator; binding only on a decision that belongs to the team, after the team and facilitation have both failed (not on a hiring decision); The Board only when the Management Team cannot agree, never sent by a team), for every matter; other steps information only, and nothing beyond that route is required (steward survey, Coaching & Advice 1; Conflict 4; The Board, E-0 to E-3, 10 December 2026). No test of when a team is stuck applies (contract open question 1, closed; Q-045; The Board, P-17, bss3-064)."
     outputs:
       - fact: "The steps that remain"
         to: "pt:subdomain/consensus-decisions-escalation"

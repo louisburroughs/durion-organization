@@ -51,7 +51,7 @@ digraph G {
   m8 [label="an unmet commitment of the\nteam's own member, for\ncoaching by a member not party", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_responsibilities_tmlus -> m8 [color="#2b4c78", penwidth=1.8, dir=none];
   m8 -> x_mediation_conflict_resolution__responsibilities_tmlus [color="#2b4c78", penwidth=1.8, dir=forward];
-  m9 [label="a first TMLU not agreed, for\nmediation by a member outside\nthe debate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m9 [label="a first TMLU not agreed, for\nfacilitation by a Coaching &\nAdvice member outside the\ndebate", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_responsibilities_tmlus -> m9 [color="#2b4c78", penwidth=1.8, dir=none];
   m9 -> x_consensus_facilitation_escalation_support__responsibilities_tmlus [color="#2b4c78", penwidth=1.8, dir=forward];
   m10 [label="TMLU needs, negotiation and\nreviews for the team's own\nmembers, by a member not party", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

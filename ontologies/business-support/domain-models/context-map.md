@@ -88,7 +88,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Identity & access management | Records management & retention | access to restricted records | Restricted records need controlled access |
 | Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties |
 | Regulatory & compliance advisory | Records management & retention | Legal hold requests, and requests to lift a hold (by the requester that placed it) | Legal may request a hold directly |
-| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed consensus on any matter, for consensus facilitation | When Business Support cannot reach consensus on one of its own decisions, it follows the same route as a Product Team: consensus facilitation first, then escalation to the Management Team. Decided 7 December 2026: a Coaching & Advice member steps outside the debate and mediates |
+| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed consensus on any matter, for consensus facilitation | When Business Support cannot reach consensus on one of its own decisions, it follows the same route as a Product Team: consensus facilitation first, then, only if that fails too, the Management Team's decision (input only on a hiring decision, which goes back to the team). Decided 7 December 2026: a Coaching & Advice member steps outside the debate and helps the team reach consensus |
 | Service catalog & service levels | Consensus facilitation & escalation support | requests for consensus facilitation | Facilitation is requested through service request intake |
 | Service catalog & service levels | Conflict coaching & advice | requests for conflict coaching | Conflict coaching is requested through service request intake |
 | Service catalog & service levels | TMLU facilitation | requests for TMLU facilitation | TMLU facilitation is requested through service request intake |
@@ -130,7 +130,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Team & individual coaching | Consensus decisions & escalation | an outside provider that did not deliver, returned to the choice of remedy | The team chooses the remedy |
 | Regulatory & compliance advisory | Consensus decisions & escalation | an outside provider that did not deliver, returned to the choice of remedy | The team chooses the remedy |
 | TMLU facilitation | Responsibilities & TMLUs | TMLU needs, negotiation and reviews for the team's own members, by a member not party | Business Support's own TMLUs are facilitated as a Product Team's are |
-| Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for mediation by a member outside the debate | A first TMLU that cannot be agreed is mediated |
+| Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for facilitation by a Coaching & Advice member outside the debate | A first TMLU that cannot be agreed is facilitated |
 | Responsibilities & TMLUs | Conflict coaching & advice | an unmet commitment of the team's own member, for coaching by a member not party | Business Support's own commitments follow the same route |
 | Responsibilities & TMLUs | Identity & access management | the member's handover done | Access is revoked when the departure takes effect; the handover names sole-held access and shared secrets (Data Management & Security 9; Conflict 2) |
 | Team & individual coaching | Membership & hiring | coaching for a new member, on request | New members can ask for coaching |
@@ -212,11 +212,11 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Technical Team**
 
-<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 33 interfaces with 18 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 34 interfaces with 18 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 83 interfaces with 24 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 84 interfaces with 24 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -290,6 +290,7 @@ The Technical Team builds or sources components and runs nothing in production. 
 | --- | --- | --- |
 | Service catalog & service levels | service catalog, with Packaging & dissemination (Technical service offering) as the single contact point (open register 2, bss2-056) | Two-way |
 | Product economics & profit participation | profit participation | Out to the team |
+| Product economics & profit participation | A profit participation query (a question about the team's own share of company profits, not a product results explanation), from the team's Team budget & profit-share allocation; the answer back (The Board, K-29, 10 December 2026; open register 3, bss3-035 B) | Two-way |
 | Security policy & risk | security policies; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way |
 | Identity & access management | access requests | Two-way |
 | Data governance & stewardship | data assets by reference to the catalog, stewardship, and "data asset retired", with the Shared semantic model registry | Two-way |
@@ -331,6 +332,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Service catalog & service levels | service agreements | Two-way |
 | Product economics & profit participation | team books & actuals | Into Business Support |
 | Product economics & profit participation | profit rules ⇄ allocations; calculated figures for confirmation against the books, and the confirmation, or the decline with the reason, back; disputes on the rules passed on; a disputed figure where the books are wrong, passed on for correction at source | Two-way |
+| Product economics & profit participation | A profit participation query (a question about the team's own share of company profits, not a product results explanation), from the team's Team budget & profit-share allocation; the answer back (The Board, K-29, 10 December 2026; open register 3, bss3-035 B) | Two-way |
 | Consensus facilitation & escalation support | escalation: steps already taken, also on Governance's request, with consensus facilitation required and direct discussion not verified by Business Support | Two-way |
 | Consensus facilitation & escalation support | Coaching through the Management Team's own deadlocks; notice that help has ended, back | Two-way |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
@@ -354,7 +356,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Records management & retention | Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold | Into Business Support |
 | Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
 | Identity & access management | The joiner signal (the identity created at or before the accounts) and the accounts created in the Management Team's Workplace technology & support, its leaver, move and hire-not-going-ahead signal, and its request to revoke a leaver's access at once, so that access is granted, reviewed and revoked under the access policy | Into Business Support |
-| Consensus decisions & escalation | Business Support's own unresolved matters (hiring decisions and any other), sent on to Governance when consensus is still not reached after mediation, for the Management Team's decision (binding, except on a hiring decision, where it is direction and the team must still reach consensus); the decision back to the team (The Board, E-0 to E-3, 10 December 2026) | Two-way |
+| Consensus decisions & escalation | Business Support's own unresolved matters (hiring decisions and any other), sent on to Governance when consensus is still not reached after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, for the Management Team's decision (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus); the decision back to the team (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Team & individual coaching | The aggregate-only policy for anonymised patterns (the owning Management subdomain to be confirmed) | Into Business Support |
 | Team & individual coaching | Coaching offered for a peer disagreement, from Employment & separation | Into Business Support |
 | Team & individual coaching | Coaching patterns after a privacy check, to Organizational well-being | Out to the team |
@@ -387,7 +389,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Membership & hiring | Places offered to people affected by a collective measure, to Employment & separation | Out to the team |
 | Membership & hiring | An agreed move between teams, the member's agreement, or its withdrawal, to Talent retention | Out to the team |
 | Responsibilities & TMLUs | The fact of a long absence, of the return and of a non-return, from Payroll & benefits | Into Business Support |
-| Consensus decisions & escalation | A first TMLU still not agreed after mediation, to Governance for the Management Team's decision (binding, except on a hiring decision, where it is direction and the team must still reach consensus); the decision back to the team (The Board, E-0 to E-3, 10 December 2026) | Two-way |
+| Consensus decisions & escalation | A first TMLU still not agreed after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, to Governance for the Management Team's decision (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus); the decision back to the team (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Consensus decisions & escalation | Referral of a possible emergency, to Enterprise risk | Out to the team |
 | Team budget & profit-share allocation | The agreed operating budget, as a fact the team owns, to Accounting & financial reporting | Out to the team |
 | Team budget & profit-share allocation | All the team's actuals from the books (payroll cost, supplier, expense and card spend), from Accounting & financial reporting | Into Business Support |

@@ -67,10 +67,10 @@ operations:
     open_note: "What an escalation record holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 7); so is whether it and the process history are one report (open question 11)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-escalation"
-    purpose: "Send an issue the team cannot resolve by consensus, after mediation, to the Management Team (Governance) for a decision."
+    purpose: "Send an issue the team cannot resolve by consensus, after facilitation, to the Management Team (Governance) for a decision."
     kind: command
     when_to_use: >-
-      Use it when direct discussion and consensus facilitation (mediation) have been tried on the matter,
+      Use it when direct discussion and consensus facilitation have been tried on the matter,
       whatever it is, and consensus is still not reached; any member may call for escalation once
       facilitation has failed, on the team's own statement (Management Strategy & Governance 7; The Board,
       P-17), and the consensus steward sends it (The Board, E-3, 10 December 2026).
@@ -177,7 +177,7 @@ operations:
         required: always
         note: "The return row for a matter that is not a hiring decision is redrawn in the third open register's apply (contract open question 1). Personal data depends on the matter."
     outputs:
-      - fact: "The Management Team's decision, recorded as the Management Team's: binding on the team, except on a hiring decision, where it is direction for the team's own consensus"
+      - fact: "The Management Team's decision, recorded as the Management Team's: binding on the team, except on a hiring decision, where it is input and the matter goes back to the team"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []

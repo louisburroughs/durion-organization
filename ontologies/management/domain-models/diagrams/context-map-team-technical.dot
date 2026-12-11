@@ -27,6 +27,9 @@ digraph G {
     s_workplace_technology_support [label="Workplace technology &\nsupport", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     s_procurement [label="Procurement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
+  subgraph cluster_d_team_management { label="Team Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    s_membership_hiring [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
+  }
   o_talent_acquisition [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
   o_talent_retention [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
   o_payroll_benefits [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
@@ -41,6 +44,7 @@ digraph G {
   o_shared_services_management [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
   o_workplace_technology_support [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
   o_procurement [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
+  o_membership_hiring [label="Technical Team", fillcolor="#ffffff", color="#b0413e", fontcolor="#121213", fontsize=18, penwidth=2.5];
   m1 [label="New hires and developing\nemployees placed in the\nTechnical Team", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
   s_talent_acquisition -> m1 [color="#b0413e", penwidth=2.2, dir=none];
   m1 -> o_talent_acquisition [color="#b0413e", penwidth=2.2, dir=forward];
@@ -92,7 +96,7 @@ digraph G {
   m17 [label="Code of conduct and\nconflict-of-interest rule", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
   s_governance -> m17 [color="#b0413e", penwidth=2.2, dir=none];
   m17 -> o_governance [color="#b0413e", penwidth=2.2, dir=forward];
-  m18 [label="Any matter the Technical Team\nstill cannot agree after\nmediation (its hiring and\nresearch-agenda decisions\namong them), sent for the\nManagement …", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
+  m18 [label="Any matter the Technical Team\nstill cannot agree after\nBusiness Support's\nfacilitation, by a Coaching &\nAdvice member outside the\ndebate who helps …", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
   s_governance -> m18 [color="#b0413e", penwidth=2.2, dir=back];
   m18 -> o_governance [color="#b0413e", penwidth=2.2, dir=forward];
   m19 [label="TMLU procedures and their\nchanges", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
@@ -167,6 +171,9 @@ digraph G {
   m42 [label="A vendor that fails the\nsupplier risk assessment, the\nexit plan or the vendor\nsecurity and privacy check, or\npasses the checks but will not\nsign on …", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
   s_procurement -> m42 [color="#b0413e", penwidth=2.2, dir=none];
   m42 -> o_procurement [color="#b0413e", penwidth=2.2, dir=forward];
+  m43 [label="A Technical member who moves\ninto the Management Team,\nthrough Management's own\nhiring like any other\ncandidate, from Advancement &\ntransfer …", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
+  s_membership_hiring -> m43 [color="#b0413e", penwidth=2.2, dir=back];
+  m43 -> o_membership_hiring [color="#b0413e", penwidth=2.2, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#b0413e" point-size="18">━━  Interface with the Technical Team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Only the subdomains with an interface to this team are shown</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

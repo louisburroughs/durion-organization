@@ -27,7 +27,7 @@ The two maps word the link differently and agree in meaning. The front matter co
 
 ## Owner
 
-Consensus facilitation & escalation support (Business Support Team, Coaching & Advice) owns the meaning of the steps already taken. Governance (Management Team) is the other side; the decision on the escalated issue is the Management Team's, binding the team except on a hiring decision, where it is direction and the team must still reach consensus (The Board, E-0 to E-2, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+Consensus facilitation & escalation support (Business Support Team, Coaching & Advice) owns the meaning of the steps already taken. Governance (Management Team) is the other side; the decision on the escalated issue is the Management Team's, binding the team only on a decision that belongs to it, after the team and facilitation have both failed (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself) (The Board, E-0 to E-2, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 

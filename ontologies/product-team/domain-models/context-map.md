@@ -244,7 +244,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product engineering | approved standards | Into the Product Team |
 | Pricing & subscriptions | billing data | Out to the Management Team |
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
-| Consensus decisions & escalation | limits, contract signature; a matter the team still cannot agree after mediation, for the Management Team's decision (binding, except on a hiring decision, where it is direction and the team must still reach consensus), and the decision back (The Board, E-0 to E-3, 10 December 2026) | Two-way |
+| Consensus decisions & escalation | limits, contract signature; a matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, for the Management Team's decision (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), and the decision back (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Profit participation allocation | bonus allocations ⇄ failing bonus items, with reasons | Two-way |
 | Membership & hiring | hiring procedures & conditions ⇄ hires | Two-way |
 | Purchasing & outside services | purchases for payment | Out to the Management Team |
@@ -262,7 +262,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Membership & hiring | A team member's resignation, passed on for the employment side | Out to the Management Team |
 | Product engineering | Requests for an exception to an approved standard; the decision back | Two-way |
 | SRE | The risk from the team's own AI agents; risk insight back | Two-way |
-| Consensus decisions & escalation | The Management Team's decision on an escalated matter (binding, except on a hiring decision, where it is direction and the team must still reach consensus), and notice that the matter has stalled; direction on a risk treatment the team and Enterprise risk did not agree, returned to the team (Q-030) | Into the Product Team |
+| Consensus decisions & escalation | The Management Team's decision on an escalated matter (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), and notice that the matter has stalled; direction on a risk treatment the team and Enterprise risk did not agree, returned to the team (Q-030) | Into the Product Team |
 | Profit participation allocation | Corporate bonus rules | Into the Product Team |
 | Team budget & P&L | The team's agreed budget, registered | Out to the Management Team |
 | Team budget & P&L | Actuals from the books, including issued credits and refunds as costs | Into the Product Team |

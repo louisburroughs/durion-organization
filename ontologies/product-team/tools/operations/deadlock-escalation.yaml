@@ -182,7 +182,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7), and so is what follows when the team still cannot reach consensus after the Management Team's direction on a hiring decision (open question 13). Settled (E-0 to E-3, The Board, 10 December 2026): the Management Team's decision binds the team except on a hiring decision, where it is direction; a team never sends a matter to The Board. The decision is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
+    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7), and so is what follows when the team still cannot reach consensus after the Management Team's input on a hiring decision (open question 13). Settled (E-0 to E-3, The Board, 10 December 2026): the Management Team's decision binds the team except on a hiring decision, where it is direction; a team never sends a matter to The Board. The decision is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
 
   - id: "pt:operation/deadlock-escalation/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."
@@ -231,6 +231,6 @@ open_questions:
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: the request goes through pt:capability/facilitation-and-mediation-requests (steward survey, Management 11); that facilitation was tried is an input fact, carried on the row 'Requests for consensus facilitation on any matter ...'."
   - "Any member may decide to escalate (Strategy & Governance 7; P-17). No role is added for a team member as such (R-34, The Board's choice): the Consensus facilitator sends the matter and records the Management Team's decision (E-3; R-40, R-42)."
   - "Removed (third open register, E-0 to E-3, The Board, 10 December 2026): hand-over-unresolved-matter and the event pt:event/deadlock-escalation/unresolved-matter-handed-over, which sent a matter to Governance for the board (Q-087; C-06 item 2). A team never sends a matter to The Board; The Board weighs in only when the Management Team cannot reach consensus, and that referral is recorded on the Management side. The cross-domain contract pt:catalog/contract/consensus-decisions-escalation-to-governance-matters-for-the-board is retired."
-  - "What follows when the team still cannot reach consensus after the Management Team's direction on a hiring decision is not decided (E-2 keeps the hiring exception; the earlier route to the board is superseded)."
+  - "What follows when the team still cannot reach consensus after the Management Team's input on a hiring decision is not decided (E-2 keeps the hiring exception; the earlier route to the board is superseded)."
   - "Whether the event carries personal data depends on what an escalation holds, which is open (contract open question 5); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 7)."

@@ -172,11 +172,11 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 33 interfaces with 19 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 34 interfaces with 19 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 42 interfaces with 16 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 43 interfaces with 16 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -256,6 +256,7 @@ Business Support sets the security and privacy policies the Technical Team build
 | Reliability & observability practices | A security-relevant finding about recommended observability or monitoring tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; Q-085) | Out to the team |
 | Technology research & experiments | Request for a research agreement with a named partner, to Contract support; the signed agreement, or that none was made, back (Q-084) | Two-way |
 | Team budget & profit-share allocation | The team's calculated share of company profits for a period, from Profit participation calculation (Q-054) | Into the Technical Team |
+| Team budget & profit-share allocation | A profit participation query (a question about the team's own share of company profits, not a product results explanation), to Business Support's Product economics & profit participation; the answer back (The Board, K-29, 10 December 2026; open register 3, bss3-035 B) | Two-way |
 
 ### Management Team
 
@@ -282,7 +283,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Advancement & transfer pathways | Agreed advancement criteria (no member names), also sent to Talent acquisition's role and pay frameworks, and a request for a role missing from the published framework (Talent acquisition receives it and the Management Team decides) | Out to the team |
 | Technology portability & migration methods | A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date | Two-way |
 | CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team |
-| Consensus decisions & escalation | Any matter the team still cannot agree after mediation, sent to Governance for the Management Team's decision (binding, except on a hiring decision, where it is direction and the team must still reach consensus); the decision back (The Board, E-0 to E-3, 10 December 2026) | Two-way |
+| Consensus decisions & escalation | Any matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, sent to Governance for the Management Team's decision (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus); the decision back (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Membership & hiring | Places offered to people affected by a collective measure | Out to the team |
 | Membership & hiring | Exit feedback in aggregate | Into the Technical Team |
 | Membership & hiring | The selected hire, by the Product Team's route; approval, decline or the selected person's withdrawal back, from Talent acquisition (open register 3, mgmt3-057, conflict A7) | Two-way |
@@ -291,6 +292,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Onboarding & capability assessment | Role-changing outcomes, by name | Out to the team |
 | Onboarding & capability assessment | The technical skills framework, read to check its fit | Out to the team |
 | Advancement & transfer pathways | The published role and pay framework | Into the Technical Team |
+| Advancement & transfer pathways | A Technical member who moves into the Management Team, through Management's own hiring like any other candidate: the request, to Membership & hiring; approval, decline or the member's withdrawal back (The Board, K-26, 10 December 2026; open register 3, tech3-037) | Two-way |
 | Team budget & profit-share allocation | Bonus allocations | Out to the team |
 | Responsibilities & TMLUs | The fact of a long absence, of the return and of a non-return | Into the Technical Team |
 | Responsibilities & TMLUs | TMLU procedures and their changes | Into the Technical Team |

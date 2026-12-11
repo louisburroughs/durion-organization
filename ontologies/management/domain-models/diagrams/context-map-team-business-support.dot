@@ -139,13 +139,13 @@ digraph G {
   m24 [label="Code of conduct and\nconflict-of-interest rule", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_governance -> m24 [color="#6a4fa0", penwidth=2.2, dir=none];
   m24 -> o_governance [color="#6a4fa0", penwidth=2.2, dir=forward];
-  m25 [label="Business Support's own\nunresolved matters (hiring\ndecisions and any other), sent\non when consensus is still not\nreached after mediation, for\nthe …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  m25 [label="Business Support's own\nunresolved matters (hiring\ndecisions and any other), sent\non when consensus is still not\nreached after Business\nSupport's …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_governance -> m25 [color="#6a4fa0", penwidth=2.2, dir=back];
   m25 -> o_governance [color="#6a4fa0", penwidth=2.2, dir=forward];
   m26 [label="A service agreement change or\nwithdrawal the agreement owner\ndoes not accept, escalated;\nGovernance's perspective back\nto both sides", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_governance -> m26 [color="#6a4fa0", penwidth=2.2, dir=back];
   m26 -> o_governance [color="#6a4fa0", penwidth=2.2, dir=forward];
-  m27 [label="A first TMLU still not agreed\nafter mediation, sent for the\nManagement Team's decision\n(binding, except on a hiring\ndecision, where it is\ndirection …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  m27 [label="A first TMLU still not agreed\nafter Business Support's\nfacilitation, by a Coaching &\nAdvice member outside the\ndebate who helps the team\nreach …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_governance -> m27 [color="#6a4fa0", penwidth=2.2, dir=back];
   m27 -> o_governance [color="#6a4fa0", penwidth=2.2, dir=forward];
   m28 [label="Notice to suspend disposal and\nthe hold check at disposal for\nthe corporate records\nGovernance keeps (register of\ndirectors and officers, board\n…", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
@@ -307,9 +307,12 @@ digraph G {
   m80 [label="The effect of a profit-rule or\npricing-limit change,\nexplained before the effective\ndate", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_team_budget -> m80 [color="#6a4fa0", penwidth=2.2, dir=back];
   m80 -> o_team_budget [color="#6a4fa0", penwidth=2.2, dir=none];
-  m81 [label="Usage reports, from Service\nusage & demand reporting,\ncounted per team and per\nservice only (no named\nindividuals) (Team Management\nother 17 …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  m81 [label="A profit participation query\n(a question about the team's\nown share of company profits,\nnot a product results\nexplanation), to Business\nSupport's …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_team_budget -> m81 [color="#6a4fa0", penwidth=2.2, dir=back];
-  m81 -> o_team_budget [color="#6a4fa0", penwidth=2.2, dir=none];
+  m81 -> o_team_budget [color="#6a4fa0", penwidth=2.2, dir=forward];
+  m82 [label="Usage reports, from Service\nusage & demand reporting,\ncounted per team and per\nservice only (no named\nindividuals) (Team Management\nother 17 …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  s_team_budget -> m82 [color="#6a4fa0", penwidth=2.2, dir=back];
+  m82 -> o_team_budget [color="#6a4fa0", penwidth=2.2, dir=none];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#6a4fa0" point-size="18">━━  Interface with the Business Support Team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Only the subdomains with an interface to this team are shown</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr><tr><td align="left"><font color="#a33333" point-size="18">1 row(s) not drawn: the subdomain column names no single subdomain (see the table)</font></td></tr></table>>];
   }

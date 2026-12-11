@@ -14,7 +14,7 @@
 # Decided 7 December 2026 (steward survey): a first TMLU, of a new or transferred member, is negotiated after the first
 #          responsibilities are allocated by consensus, and is agreed by the team's consensus before it is recorded
 #          (Team Management 5); a transferred member's first TMLU that cannot be agreed leaves the transfer standing, goes
-#          to mediation by a Coaching & Advice member who steps outside the debate, then to Governance, and returns to the
+#          to facilitation by a Coaching & Advice member who steps outside the debate, then to Governance, and returns to the
 #          team, the transfer being reported with the TMLU marked pending (Team Management 6); a missed commitment is
 #          renegotiated only after a held TMLU review (Team Management 7); Business Support may facilitate its own
 #          team's negotiation by a member not party to the matter (Team Management 16).
@@ -23,9 +23,9 @@
 #          if they cannot agree, the route is the Team Management 6 route.
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
 # Settled, no scenario yet (open register 2, CONFIRMATIONS point 16; contract guarantee 12): a new hire's first TMLU
-#          that cannot be agreed is not recorded and follows the same route (mediation, then the Management Team for a
+#          that cannot be agreed is not recorded and follows the same route (facilitation, then the Management Team for a
 #          decision; E-0 to E-3).
-# Decided 10 December 2026 (The Board, E-0 to E-3; open-register-3/REVISIT.md): after mediation, a matter the team
+# Decided 10 December 2026 (The Board, E-0 to E-3; open-register-3/REVISIT.md): after facilitation, a matter the team
 #          cannot agree goes to the Management Team for a decision, which binds the team (direction only on a hiring
 #          decision); it no longer returns from Governance for the team to agree itself. This replaces the step
 #          "then to Governance, which returns the matter to the team" above. Whether a Management Team decision can
@@ -64,7 +64,7 @@ Feature: TMLU negotiation
     When the member and the team cannot agree the member's first TMLU
     Then the transfer stands
     And the transfer is reported with the member's first TMLU marked pending
-    And the first TMLU goes to mediation by a Coaching & Advice member who steps outside the debate
+    And the first TMLU goes to facilitation by a Coaching & Advice member who steps outside the debate
     And if it is still not agreed, the Business Support consensus steward sends it to the Management Team for a decision
     And the first TMLU is recorded when the team agrees it by consensus or the Management Team has decided it
 
@@ -88,7 +88,7 @@ Feature: TMLU negotiation
     When the member and the team cannot agree it by consensus
     Then nothing is passed on to be recorded as the renegotiated TMLU
     And the member's current TMLU stands
-    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate
+    And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate
     And if it is still not agreed, the Business Support consensus steward sends it to the Management Team for a decision
     And the renegotiated TMLU is recorded when the member and the team agree it by consensus or the Management Team has decided it
 

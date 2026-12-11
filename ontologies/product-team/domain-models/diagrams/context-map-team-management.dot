@@ -106,7 +106,7 @@ digraph G {
   m19 [label="Above-limit credit or refund:\nthe team's request, to\nGovernance; Governance's\nrecorded exception or decline\nback (Q-093)", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_customer_success_accounts -> m19 [color="#a06a1a", penwidth=2.2, dir=back];
   m19 -> o_customer_success_accounts [color="#a06a1a", penwidth=2.2, dir=forward];
-  m20 [label="limits, contract signature; a\nmatter the team still cannot\nagree after mediation, for the\nManagement Team's decision\n(binding, except on a hiring …", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
+  m20 [label="limits, contract signature; a\nmatter the team still cannot\nagree after Business Support's\nfacilitation, by a Coaching &\nAdvice member outside the …", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_consensus_decisions_escalation -> m20 [color="#a06a1a", penwidth=2.2, dir=back];
   m20 -> o_consensus_decisions_escalation [color="#a06a1a", penwidth=2.2, dir=forward];
   m21 [label="Emergency referrals to the\nManagement Team; its emergency\ndeclaration and coordination\nback; the notice that the\nemergency is closed (open\nregister …", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
@@ -115,7 +115,7 @@ digraph G {
   m22 [label="Code of conduct and\nconflict-of-interest rule", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_consensus_decisions_escalation -> m22 [color="#a06a1a", penwidth=2.2, dir=back];
   m22 -> o_consensus_decisions_escalation [color="#a06a1a", penwidth=2.2, dir=none];
-  m23 [label="The Management Team's decision\non an escalated matter\n(binding, except on a hiring\ndecision, where it is\ndirection and the team must\nstill reach …", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
+  m23 [label="The Management Team's decision\non an escalated matter\n(binding only on a decision\nthat belongs to the team, once\nthe team and Business\nSupport's …", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_consensus_decisions_escalation -> m23 [color="#a06a1a", penwidth=2.2, dir=back];
   m23 -> o_consensus_decisions_escalation [color="#a06a1a", penwidth=2.2, dir=none];
   m24 [label="hiring procedures & conditions\n⇄ hires", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];

@@ -67,9 +67,9 @@ Feature: Consensus decision-making
     Given the matter is opening a vacancy or the selection of a candidate
     And the team has not reached consensus on it
     And the matter has gone through consensus facilitation and escalation
-    When the escalation gives its direction
+    When the escalation gives the Management Team's input
     Then the matter returns to the team
-    And the direction is not a decision of the team
+    And the input is not a decision of the team
     And no vacancy is opened and no candidate is selected on the outcome of the escalation alone
     And the matter is a decision of the team only when the team itself reaches consensus on it
 

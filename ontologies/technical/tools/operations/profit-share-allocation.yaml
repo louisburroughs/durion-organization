@@ -162,7 +162,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 8: how a personal stake that every member has is handled (parked as open by The Board, open register 2, confirmation 19). A failed consensus goes to facilitation, then to the Management Team for a decision, which binds the team (Team Management 3; The Board's escalation answers E-0 and E-2, open-register-3/REVISIT.md)."
+    open_note: "Contract open question 8: how a personal stake that every member has is handled (parked as open by The Board, open register 2, confirmation 19). A failed consensus goes to facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) (Team Management 3; The Board's escalation answers E-0 and E-2, open-register-3/REVISIT.md)."
 
   - id: "tech:operation/profit-share-allocation/hand-over-agreed-allocation"
     purpose: "Pass the team's agreed allocation on to be paid out through payroll."

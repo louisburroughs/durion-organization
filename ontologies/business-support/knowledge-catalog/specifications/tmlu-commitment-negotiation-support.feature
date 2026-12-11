@@ -57,7 +57,7 @@ Feature: TMLU commitment negotiation support
     And a renegotiation of the member's commitments is facilitated
     When the member and the team do not reach consensus
     Then nothing is recorded in Responsibilities & TMLUs
-    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate, then to the Management Team for a decision
+    And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate, then to the Management Team for a decision
     And neither the facilitator nor AI decides the commitments
 
   Scenario: The Business Support Team's own negotiation is facilitated

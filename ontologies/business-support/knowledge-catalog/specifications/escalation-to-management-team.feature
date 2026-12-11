@@ -18,7 +18,7 @@
 #          once facilitation has failed, so no persistent-deadlock criteria are needed; open register 2,
 #          CONFIRMATIONS points 6 and 16),
 #          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (The Board, E-0 to E-3,
-#          10 December 2026: mediation, then the Management Team decides; its decision binds except on a hiring
+#          10 December 2026: facilitation, then the Management Team decides; its decision binds except on a hiring
 #          decision; the team's consensus steward sends and records; the team never goes to The Board itself.
 #          Replaces Strategy & Governance 6, pt2-039 and C-32 as far as they concern this.)
 # Not specified because undecided: by which link an emergency referral leaves this subdomain and what makes an

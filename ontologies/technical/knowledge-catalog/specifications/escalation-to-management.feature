@@ -12,7 +12,7 @@
 #          Experimentation & Innovation 12)
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
 # The Board's escalation answers, 10 December 2026 (ontologies/management/domain-models/reviews/open-register-3/REVISIT.md, E-0 to E-3):
-#          after mediation the matter goes to the Management Team for a decision, which binds the team except on a hiring decision,
+#          after mediation the matter goes to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) except on a hiring decision,
 #          where it is direction and the team must still reach consensus; a team never sends a matter to The Board; the Consensus
 #          facilitator sends the matter and records the decision (R-55). They supersede tech-066 and Q-086/Q-087 (the team sending
 #          a matter to The Board) and the outcome being direction on every matter (Team Management 3 as worded).
@@ -37,11 +37,11 @@ Feature: Escalation to Management
     Then it is not escalated
     And it goes to Business Support's consensus facilitation first
 
-  Scenario: The Management Team's decision on a hiring decision is direction
+  Scenario: The Management Team's input on a hiring decision goes back to the team
     Given a hiring decision of the Technical Team has been escalated to the Management Team
     When the Management Team decides
     Then the Consensus facilitator records the Management Team's decision, kept apart from the team's own consensus
-    And the decision is direction to the team
+    And the matter goes back to the team with the Management Team's input
     And the hiring decision is the team's only when the team itself has reached consensus on it
     And no vacancy is opened and nobody is handed over for employment on the outcome alone
 
@@ -58,8 +58,8 @@ Feature: Escalation to Management
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
     And the Management Team's decision binds the team
 
-  Scenario: The Management Team's decision on any other matter binds the team
-    Given a matter of the Technical Team that is not a hiring decision has been escalated to the Management Team
+  Scenario: The Management Team's decision on a decision that belongs to the team binds the team
+    Given a decision that belongs to the Technical Team, and is not a hiring decision, has been escalated after the team and Business Support's facilitation both failed to reach consensus
     When the Management Team decides
     Then the Consensus facilitator records the Management Team's decision, kept apart from the team's own consensus
     And the decision binds the team

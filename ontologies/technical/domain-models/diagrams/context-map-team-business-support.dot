@@ -154,6 +154,9 @@ digraph G {
   m33 [label="The team's calculated share of\ncompany profits for a period,\nfrom Profit participation\ncalculation (Q-054)", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_team_budget_profit_share_allocation -> m33 [color="#6a4fa0", penwidth=2.2, dir=back];
   m33 -> o_team_budget_profit_share_allocation [color="#6a4fa0", penwidth=2.2, dir=none];
+  m34 [label="A profit participation query\n(a question about the team's\nown share of company profits,\nnot a product results\nexplanation), to Business\nSupport's …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  s_team_budget_profit_share_allocation -> m34 [color="#6a4fa0", penwidth=2.2, dir=back];
+  m34 -> o_team_budget_profit_share_allocation [color="#6a4fa0", penwidth=2.2, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#6a4fa0" point-size="18">━━  Interface with the Business Support Team (published service, ACL at the team boundary)</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Only the subdomains with an interface to this team are shown</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

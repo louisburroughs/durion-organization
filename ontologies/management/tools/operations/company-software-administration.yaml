@@ -70,7 +70,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "A new employee gets the standard bundle with no per-joiner approval and set-up waits for a missing licence (Shared Operations 13; mgmt-081 confirmed the mode pair on 9 December 2026); what the bundle holds is open (contract open question 2). Approval stays only on changes to payroll, finance or billing access, which Business Support's Identity & access management approves, not here."
+    open_note: "A new employee gets the standard bundle with no per-joiner approval and set-up waits for a missing licence (Shared Operations 13; mgmt-081 confirmed the mode pair on 9 December 2026); what the bundle holds is open (contract open question 2). Approval stays only on changes to payroll, finance or billing access, which the owning function's role approves (The Board, K-08: R-16 replaces mgmt-081 on who approves), with Identity & access management checking and granting it as a separate step; not here."
 
   - id: "mgmt:operation/company-software-administration/approve-software-setup"
     purpose: "Approve a proposed set-up, so that the company software may be set up for the new employee."
@@ -81,8 +81,8 @@ operations:
       Never called by an AI agent. It approves no access, no purchase and no change to a
       system's configuration or data. Never use it for a change to payroll, finance or billing
       access: the Workplace technology administrator carries such a change out and never approves it
-      (A3; The Board, R-16: the owning function's role approves and Business Support's Access
-      administrator checks it against policy).
+      (A3; The Board, R-16: the owning function's role approves and Business Support's Identity &
+      access management checks and grants it as a separate step).
     inputs:
       - fact: "The proposed set-up"
         from: "mgmt:subdomain/workplace-technology-support"
@@ -109,7 +109,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this set-up is carried out for the new employee."
     open: true
-    open_note: "The standard bundle needs no per-joiner approval (Shared Operations 13; mgmt-081) and its content is set by kind (The Board, P-25). This operation remains only for software outside the bundle, which is open. A change to payroll, finance or billing access is not approved here (third open register, A3): the owning function's role approves and the Access administrator checks it against policy (The Board, R-16, against mgmt-081, which put the approval in Identity & access management; a point to confirm). The owning function's role for each system is not named by a role id."
+    open_note: "The standard bundle needs no per-joiner approval (Shared Operations 13; mgmt-081) and its content is set by kind (The Board, P-25). This operation remains only for software outside the bundle, which is open. A change to payroll, finance or billing access is not approved here (third open register, A3): the owning function's role approves and Identity & access management checks and grants it as a separate step (The Board, R-16, confirmed as K-08 on 10 December 2026, replacing mgmt-081, which put the approval in Identity & access management). The owning function's role for each system is not named by a role id."
 
   - id: "mgmt:operation/company-software-administration/decline-software-setup"
     purpose: "Decline a proposed set-up, so that it is not carried out."
@@ -224,5 +224,5 @@ events: []
 
 open_questions:
   - "Only the set-up for a new employee is designed. Day-to-day running, system changes, platform work on the HR/payroll, finance and billing systems, retention and legal holds on workplace mail and chat, and the leaver side have no contract yet."
-  - "mgmt-081 (9 December 2026) confirmed the mode pair: deterministic, with ai-led-human-approved as secondary. The standard bundle needs no per-joiner approval, so the approval blocks on propose-software-setup and record-software-setup are removed; only payroll, finance or billing access needs approval. Who approves (third open register): the owning function's role, checked against policy by Business Support's Access administrator (The Board, R-16); the Workplace technology administrator carries the change out and never approves it (A3). R-16 collides with mgmt-081 (approval in Identity & access management): a point to confirm."
+  - "mgmt-081 (9 December 2026) confirmed the mode pair: deterministic, with ai-led-human-approved as secondary. The standard bundle needs no per-joiner approval, so the approval blocks on propose-software-setup and record-software-setup are removed; only payroll, finance or billing access needs approval. Who approves (third open register): the owning function's role, with Business Support's Identity & access management checking and granting it as a separate step (The Board, R-16, K-08); the Workplace technology administrator carries the change out and never approves it (A3). R-16 replaced mgmt-081 (approval in Identity & access management) and The Board confirmed it (K-08, 10 December 2026); Identity & access management still checks and grants the change as a separate step."
   - "No event is defined: what passes to Joiner and leaver setup, the asset register and Procurement stays inside Shared Operations, and the security and access policies cross from Business Support with no context-map row. The three context-map rows to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations have no cross-domain contract."

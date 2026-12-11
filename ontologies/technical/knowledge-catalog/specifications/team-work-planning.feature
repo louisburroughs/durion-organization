@@ -109,4 +109,4 @@ Feature: Team work planning
     Given the team has not reached consensus on a new research agenda
     When the team's work is planned
     Then the plan goes on from the previous agenda
-    And the new agenda goes to Business Support's consensus facilitation, then to the Management Team, whose decision binds the team
+    And the new agenda goes to Business Support's consensus facilitation, then to the Management Team, whose decision binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03)

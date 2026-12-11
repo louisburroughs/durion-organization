@@ -5143,7 +5143,7 @@ nodes:
       basis: proposal
       kind: event
       trigger: The team cannot reach consensus on an issue after the steps available to it
-      outcome: "The Management Team has decided the matter and the Consensus facilitator has recorded its decision, which binds the team and has been carried out, except on a hiring decision, where it is direction and the team must still reach consensus (The Board, E-0 to E-3, 10 December 2026)"
+      outcome: "The Management Team has decided the matter and the Consensus facilitator has recorded its decision, which binds the team only on a decision that belongs to the team, after the team and facilitation have both failed to reach consensus, and has been carried out; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus (The Board, E-0 to E-3 and K-03, 10 December 2026)"
       hands_from:
       - Making a team decision by consensus (this domain)
       - Resolving a TMLU commitment shortfall (this domain)

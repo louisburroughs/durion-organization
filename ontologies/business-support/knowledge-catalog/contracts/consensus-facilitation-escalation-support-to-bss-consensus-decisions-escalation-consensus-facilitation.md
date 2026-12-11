@@ -1,5 +1,5 @@
 ---
-id: bss:catalog/contract/consensus-facilitation-escalation-support-to-bss-consensus-decisions-escalation-consensus-facilitation
+id: bss:catalog/contract/&-consensus-decisions-escalation-consensus-facilitation
 status: draft
 steward: TBD
 version: 0.1.0
@@ -16,7 +16,7 @@ sources: [ontologies/business-support/domain-models/context-map.md, ontologies/b
 
 # Consensus facilitation & escalation support to the Business Support Team's own Consensus decisions & escalation: cross-domain contract
 
-Promises the Business Support Team, when its own members cannot reach consensus, mediation by a Coaching & Advice member who is not party to the matter, steps outside the debate and takes no side, and a notice when that help has ended. Nothing said and no outcome crosses. The two subdomains sit in different domains of the same team (Coaching & Advice and Team Management), so only agreed messages cross. Written for the third open register (bss3-042).
+Promises the Business Support Team, when its own members cannot reach consensus, facilitation by a Coaching & Advice member who is not party to the matter, steps outside the debate and takes no side, and a notice when that help has ended. Nothing said and no outcome crosses. The two subdomains sit in different domains of the same team (Coaching & Advice and Team Management), so only agreed messages cross. Written for the third open register (bss3-042).
 
 ## Context-map link realized
 
@@ -24,20 +24,20 @@ Promises the Business Support Team, when its own members cannot reach consensus,
 
 ## Owner
 
-Consensus facilitation & escalation support (Coaching & Advice) owns the mediation service and the meaning of "help has ended". Consensus decisions & escalation (Team Management) owns the decision, its record and any escalation.
+Consensus facilitation & escalation support (Coaching & Advice) owns the facilitation service and the meaning of "help has ended". Consensus decisions & escalation (Team Management) owns the decision, its record and any escalation.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Mediation by a member outside the debate | A Coaching & Advice member not party to the matter steps outside the debate and mediates, taking no side (domain map, Decisions from review, 7 December 2026; steward survey, Coaching & Advice 6) | no | When the team asks |
+| Facilitation by a member outside the debate | A Coaching & Advice member not party to the matter steps outside the debate and helps the team reach consensus, taking no side (domain map, Decisions from review, 7 December 2026; steward survey, Coaching & Advice 6) | no | When the team asks |
 | That the help has ended | Event `bss:event/consensus-facilitation/help-ended`, emitted by `bss:operation/consensus-facilitation/record-help-ended`: the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When the help with the request has ended |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for mediation | That the team, or any one member, wants help reaching consensus | no | To start |
+| Request for facilitation | That the team, or any one member, wants help reaching consensus | no | To start |
 | The matter to decide | The question as the team words it; it stays the team's | depends on the matter | To start |
 
 ## Permitted interactions
@@ -46,22 +46,22 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Consensus decisions & escalation (Team Management) | Ask for mediation, or not; close its record of the request when "help has ended" arrives (its own `consumes`); if mediation does not bring consensus, send the matter to the Management Team for a decision (The Board, E-0 to E-3; which role sends it is listed as a point to confirm in `open-register-3/apply-3/bss-coaching-advice.md`) | Ask what was said; ask the mediating member to decide or to take a side |
-| Consensus facilitation & escalation support | Mediate through a member not party to the matter; report that help has ended | Mediate through a member who is party to the matter; decide; record an outcome; pass on what was said; test how stuck the team is before it escalates (The Board, P-17) |
+| Consensus decisions & escalation (Team Management) | Ask for facilitation, or not; close its record of the request when "help has ended" arrives (its own `consumes`); if facilitation does not bring consensus, send the matter to the Management Team for a decision (The Board, E-0 to E-3; the Business Support consensus steward sends it, not the Coaching & Advice facilitator: The Board, K-02) | Ask what was said; ask the facilitating member to decide or to take a side |
+| Consensus facilitation & escalation support | Help the team through a member not party to the matter, carrying no message between sides; report that help has ended | Help the team through a member who is party to the matter; decide; record an outcome; pass on what was said; test how stuck the team is before it escalates (The Board, P-17) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Help has ended | none yet | *Proposed* term; says nothing about the outcome |
-| Mediation (inside the Business Support Team) | none yet | The only case in which Business Support acts as a neutral go-between within a team (domain map, Decisions from review, 7 December 2026) |
+| Facilitation by a member outside the debate (inside the Business Support Team) | none yet | Help to reach consensus only; Business Support still carries no messages between sides (The Board, K-01, 10 December 2026; the 7 December 2026 wording "mediates" is replaced) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| "Help has ended" or mediation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without it |
-| The mediating member is asked to decide the matter | `bss.declined.facilitator-does-not-decide` | Goes on seeking consensus |
+| "Help has ended" or facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without it |
+| The facilitating member is asked to decide the matter | `bss.declined.facilitator-does-not-decide` | Goes on seeking consensus |
 | Anyone asks what was said or whether consensus was reached | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | On escalation, the Management Team asks for the steps already taken |
 
 ## Links
