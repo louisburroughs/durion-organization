@@ -16,6 +16,7 @@ sources:
   - tech:catalog/capability/graduate-intake
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-084)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-052; P-14; R-10; R-11; tech4-019)
 ---
 
 # Research partnership coordination
@@ -36,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Technology researcher (`tech:role/technology-researcher`).
 - **Contributing:** none recorded in the graph.
-- **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher.
+- **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher. Stage 2 (the Management Team's agreement): the Chief technology officer (`mgmt:role/chief-technology-officer`) puts the request to the Management Team and records its answer (The Board, R-11, 11 December 2026). Stage 3 (the research agreement): Contract counsel (`bss:role/contract-counsel`) accountable, with the Technology researcher contributing the research question, the partner and what would be shared (The Board, R-10, 11 December 2026; graph change listed in the run notes).
 - **In `tech:journey/graduate-intake`,** stage 4, "Feedback to the university or research partner": the Technology researcher, in the graph today. The capability leaves that stage unless a recorded research partnership exists (steward survey decision, Experimentation & Innovation 11; graph change proposed in the survey knock-on notes).
 
 ## How it is done

@@ -26,6 +26,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-01, mgmt4-073)
 ---
 
 # Government inquiry response: capability contract
@@ -42,6 +43,7 @@ Promises the corporation that an inquiry or audit a government agency opens, on 
 | A securities regulator's inquiry on an offering filing or periodic disclosure | That the securities regulator has raised an inquiry on a filing or disclosure that New or Existing investor relations submitted; Compliance takes it over and those subdomains supply the facts | New investor relations; Existing investor relations (steward survey Finance & Investor Relations 14). Open: no context-map row | no | when the securities regulator raises an inquiry |
 | The records handed over | The company records the inquiry calls for, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when records are called for |
 | The need for a legal hold | That a tax matter makes it necessary to preserve records | Tax & statutory filings (context-map row "The need for a legal hold") | no | when Tax & statutory filings needs a hold |
+| The Compliance officer's judgement on implication | Whether Accounting & financial reporting may be implicated, recorded in the hold request; if it cannot be ruled out the Records manager places the hold, otherwise the Financial controller approves and places it (fourth open register, R-01, mgmt4-073; R-27) | Compliance officer | no | for a hold on finance records |
 | Advice on the legal position | The legal constraints that apply to the response | Regulatory & compliance advisory (Business Support; `bss:capability/legal-constraint-explanation`); outside counsel, instructed for the inquiry in Disputes & claims (`mgmt:capability/outside-counsel-instruction`; steward survey Risk & Compliance 14) | no | Open |
 | The privacy review | That the Privacy officer has reviewed records found to hold personal data before they go to Compliance | Privacy & data protection (Business Support; steward survey Risk & Compliance 11). Open: no context-map row | no | only when personal data is found in the records |
 | A penalty or settlement decision | That a penalty or settlement with the agency has been decided in Disputes & claims, within delegated limits, by the CEO above a limit, or by the board for a material matter, and signed in Governance | Disputes & claims (`mgmt:capability/dispute-settlement-and-resolution`; same domain; steward survey Risk & Compliance 13) | no | when the outcome is a penalty or settlement |

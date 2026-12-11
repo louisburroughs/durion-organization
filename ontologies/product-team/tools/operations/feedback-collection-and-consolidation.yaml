@@ -113,8 +113,68 @@ operations:
     open: true
     open_note: "The Roadmap steward does not read the body of feedback here (open register 2, Q-140; kept removed, open register 3, pt3-023 A). The Business analyst was removed as a caller: an improvement review uses stated needs (open register 3, pt3-024 B). Whether the body of feedback may name a person is open (contract open question 3)."
 
+  # Open register 4, pt4-024: the Q-140 fallback accepted by open register 3, pt3-024. Operation and event ids are Proposed.
+  - id: "pt:operation/feedback-collection-and-consolidation/issue-improvement-feedback-evidence"
+    purpose: "Issue, for one improvement under review, what the body of feedback holds about it, aggregated and anonymised, to Improvement outcome review."
+    kind: command
+    when_to_use: >-
+      Use it when an improvement is under review in Improvement outcome review and the body of feedback holds feedback about it.
+    when_not_to_use: >-
+      Never use it to pass the body of feedback across on its own, or for anything but Improvement outcome review.
+      Never name a person in the evidence unless the privacy check has been done for that use.
+      What it issues is evidence, not a stated need and not a decision.
+    inputs:
+      - fact: "The body of feedback"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+        note: "Only the feedback about the improvement under review."
+      - fact: "The improvement under review"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "Which improvement Improvement outcome review is reviewing (precondition 2)."
+      - fact: "The privacy check result"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Only if the evidence would name a person (bss:capability/data-protection-impact-checks)."
+    outputs:
+      - fact: "Feedback evidence on a delivered improvement"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        note: "Aggregated and anonymised; names no person unless the privacy check is done (guarantee 6)."
+    preconditions: [2]
+    guarantees: [5, 6]
+    errors:
+      - "pt.not-found.consolidated-feedback-not-found"
+      - "pt.declined.feedback-is-not-a-stated-need"
+      - "pt.undecided.customer-feedback-personal-data"
+    permission: "pt:permission/feedback-collection-and-consolidation/issue-improvement-feedback-evidence"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: after_effect
+      what_is_approved: "That the evidence issued was aggregated and anonymised and concerned only the improvement under review."
+    open: true
+    open_note: "What 'aggregated' means (how many customers at least) is not set; pt-product-evolution has to add the consumes entry on Improvement outcome review (contract open question 7)."
+
+events:
+  - id: "pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued"
+    direction: emits
+    fact: "Feedback evidence on a delivered improvement"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs"
+    counterpart: "pt:subdomain/product-roadmap-improvement"
+    operation: "pt:operation/feedback-collection-and-consolidation/issue-improvement-feedback-evidence"
+
 open_questions:
-  - "No event is emitted: pt:event/feedback-collection-and-consolidation/feedback-consolidated was dropped, because consolidated feedback crosses to Product roadmap & improvement only through stated needs (Customer need synthesis emits need-stated). Accepted as an optional addition (open register 3, pt3-024): the Q-140 fallback event carrying feedback evidence on an improvement, aggregated and anonymised, naming no person unless the privacy check (bss:capability/data-protection-impact-checks) is done. Not written: no source names its id, the operation that emits it or the contract it travels on."
+  - "pt:event/feedback-collection-and-consolidation/feedback-consolidated stays dropped, because consolidated feedback crosses to Product roadmap & improvement only through stated needs (Customer need synthesis emits need-stated). The Q-140 fallback accepted as an optional addition (open register 3, pt3-024) is now written (open register 4, pt4-024): issue-improvement-feedback-evidence emits pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued on the 'feedback & needs' contract, aggregated and anonymised, naming no person unless the privacy check (bss:capability/data-protection-impact-checks) is done. Both ids are Proposed; Improvement outcome review does not yet consume the event."
   - "The mode's rule puts a review after the effect on the recording; the graph's mode reason names no reviewing role."
   - "The personal-data flags are set to true because feedback may name a customer contact; not reviewed by Data Management & Security."
   - "Settled (open register 3, pt3-024 B): the Business analyst no longer reads the body of feedback; stage 3 of Reviewing whether an improvement achieved its aim collects feedback as stated needs (pt3-022)."

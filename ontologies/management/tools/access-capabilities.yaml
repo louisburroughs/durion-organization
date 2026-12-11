@@ -427,9 +427,9 @@ access_capabilities:
   roles:
   - mgmt:role/portfolio-steward
 - id: mgmt:access/calculated-allocation-confirmation
-  label: TODO
-  description: TODO
-  described: false
+  label: Confirming calculated profit participation allocations
+  description: Check a profit participation allocation Business Support calculated against the books, and confirm it or return it.
+  described: true
   permissions:
   - mgmt:permission/calculated-allocation-confirmation/check-allocation-against-books
   - mgmt:permission/calculated-allocation-confirmation/approve-calculated-allocation
@@ -461,9 +461,9 @@ access_capabilities:
   - mgmt:role/chief-technology-officer
   - mgmt:role/portfolio-steward
 - id: mgmt:access/capital-allocation
-  label: TODO
-  description: TODO
-  described: false
+  label: Giving Capital planning's part on a funding request
+  description: Tell Product portfolio management whether, and how much, the funding envelopes allow for a team's funding request. Decides nothing.
+  described: true
   permissions:
   - mgmt:permission/capital-allocation/hand-over-funding-request-part
   basis: owned_by
@@ -1497,9 +1497,9 @@ access_capabilities:
   roles:
   - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/due-diligence-support
-  label: TODO
-  description: TODO
-  described: false
+  label: Financial diligence on a counterparty
+  description: Hand Strategy the approved financial findings of diligence on the counterparty to a company-level transaction or product sale.
+  described: true
   permissions:
   - mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings
   basis: owned_by
@@ -1879,9 +1879,9 @@ access_capabilities:
   roles:
   - mgmt:role/billing-operations-specialist
 - id: mgmt:access/finance-system-configuration
-  label: TODO
-  description: TODO
-  described: false
+  label: Testing, reversing and preserving in the finance system
+  description: Record the test of a configuration change, reverse a change in effect, and preserve the records Compliance names under a legal hold where Accounting is not implicated.
+  described: true
   permissions:
   - mgmt:permission/finance-system-configuration/record-configuration-change-test
   - mgmt:permission/finance-system-configuration/withdraw-configuration-change
@@ -1912,9 +1912,9 @@ access_capabilities:
   - mgmt:role/management-budget-steward
   - mgmt:role/payables-specialist
 - id: mgmt:access/financial-fraud-controls
-  label: TODO
-  description: TODO
-  described: false
+  label: Releasing a held transaction
+  description: Release a payment, claim or card spend a fraud control has held, by a role other than the one that requested it. For people only.
+  described: true
   permissions:
   - mgmt:permission/financial-fraud-controls/issue-held-transaction-release
   basis: owned_by
@@ -1953,9 +1953,9 @@ access_capabilities:
   - mgmt:role/investor-relations-officer
   - mgmt:role/treasurer
 - id: mgmt:access/financing-counsel-instruction
-  label: TODO
-  description: TODO
-  described: false
+  label: Instructing financing counsel
+  description: Compare firms and instruct outside financing counsel for a financing, and hand a financing that has become a dispute to Disputes & claims.
+  described: true
   permissions:
   - mgmt:permission/financing-counsel-instruction/propose-financing-counsel-instruction
   - mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction
@@ -3147,9 +3147,9 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/non-payment-service-stop
-  label: TODO
-  description: TODO
-  described: false
+  label: Ending a long-stopped subscription
+  description: Record the end of a subscription still unpaid 90 days after a stop for non-payment and pass it to the Product Team for off-boarding.
+  described: true
   permissions:
   - mgmt:permission/non-payment-service-stop/record-subscription-end
   basis: owned_by
@@ -3225,9 +3225,9 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
 - id: mgmt:access/offering-filings
-  label: TODO
-  description: TODO
-  described: false
+  label: Passing on a regulator's inquiry about an offering filing
+  description: Pass a securities regulator's inquiry about an offering filing to Compliance, unanswered.
+  described: true
   permissions:
   - mgmt:permission/offering-filings/hand-over-regulator-inquiry
   basis: owned_by
@@ -3656,9 +3656,9 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
 - id: mgmt:access/periodic-regulatory-disclosure
-  label: TODO
-  description: TODO
-  described: false
+  label: Passing on a regulator's inquiry about a periodic disclosure
+  description: Pass a regulator's inquiry about a periodic disclosure to Compliance, unanswered.
+  described: true
   permissions:
   - mgmt:permission/periodic-regulatory-disclosure/hand-over-regulator-inquiry
   basis: owned_by
@@ -4166,9 +4166,9 @@ access_capabilities:
   roles:
   - mgmt:role/billing-operations-specialist
 - id: mgmt:access/sales-tax-oversight
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording the decision on a sales tax difference
+  description: Record Tax & statutory filings' decision on a flagged sales tax difference, before the books or the billing configuration are corrected.
+  described: true
   permissions:
   - mgmt:permission/sales-tax-oversight/record-sales-tax-difference-decision
   basis: owned_by
@@ -4761,9 +4761,9 @@ access_capabilities:
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/team-and-consolidated-bookkeeping
-  label: TODO
-  description: TODO
-  described: false
+  label: Registering a team's agreed budget
+  description: Register a team's agreed operating budget once in its books, as a fact the team owns, for Payables and spend reports to read.
+  described: true
   permissions:
   - mgmt:permission/team-and-consolidated-bookkeeping/record-agreed-budget
   basis: owned_by
@@ -5155,9 +5155,9 @@ access_capabilities:
   roles:
   - mgmt:role/corporate-secretary
 - id: mgmt:access/treasury-controls-administration
-  label: TODO
-  description: TODO
-  described: false
+  label: Releasing a payment run
+  description: Release a planned payment run to the bank. For people only; the releaser holds no payables or scheduling duty (R-13).
+  described: true
   permissions:
   - mgmt:permission/treasury-controls-administration/issue-payment-run-release
   basis: owned_by

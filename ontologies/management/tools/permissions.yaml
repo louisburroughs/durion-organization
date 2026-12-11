@@ -3299,7 +3299,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: Release a transaction the fraud controls held, once a person has cleared the alert. Never done by an AI agent.
+  description: Release a payment, claim or card spend a fraud control has held, by a role other than the one that requested it. Never done by an AI agent.
   described: true
   described: false
 - id: mgmt:permission/financial-fraud-investigation/record-investigation
@@ -3400,7 +3400,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Draft an instruction to outside financing counsel for a raise, a shareholder matter, a credit facility or planned capital. Sends nothing.
+  description: Compare firms for a financing and draft the instruction to outside financing counsel, for a role holder to choose and confirm. Sends nothing.
   described: true
   described: false
 - id: mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction
@@ -3411,7 +3411,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Send an instruction to outside financing counsel, by the role that instructs for that kind of matter. Signs no financing document.
+  description: Instruct the financing counsel a role holder has chosen, record the engagement, and hand it to Procurement as a purchase. Signs no financing document.
   described: true
   described: false
 - id: mgmt:permission/financing-counsel-instruction/hand-over-financing-dispute

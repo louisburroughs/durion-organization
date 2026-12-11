@@ -186,6 +186,11 @@ operations:
         from: "mgmt:role/disputes-and-claims-coordinator"
         personal_data: false
         required: always
+      - fact: "The Compliance officer's judgement on implication"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: conditional
+        note: "For a hold on finance records only: before the hold is requested, Disputes & claims asks the Compliance officer whether Accounting & financial reporting may be implicated, and the judgement is recorded in the hold request. If it cannot be ruled out, the Records manager places the hold; otherwise the Financial controller approves and places it (fourth open register, R-01, mgmt4-073; R-27)."
     outputs:
       - fact: "The legal hold request"
         to: "bss:subdomain/records-management-retention"

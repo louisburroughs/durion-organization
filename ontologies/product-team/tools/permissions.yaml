@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that central billing configured a hand-over of agreed prices and plans, or returned it with reasons; sets nothing up itself.
+  described: true
 - id: pt:permission/billing-service-configuration/read-billing-setup
   capability: pt:capability/billing-service-configuration
   kind: query
@@ -1614,8 +1614,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send central billing evidence from confirmed register entries for its answer to a card chargeback; can touch customer data and needs approval.
+  described: true
 - id: pt:permission/customer-data-loss-handling/record-data-loss
   capability: pt:capability/customer-data-loss-handling
   kind: command
@@ -2114,8 +2114,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Send a blocked prospect the one fixed message that Durion cannot go ahead with the sale; says nothing about the screening.
+  described: true
 - id: pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
   capability: pt:capability/customer-terms-negotiation
   kind: query
@@ -4504,8 +4504,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a price the team prefers that is outside the team pricing limit to Governance as a request; it sets no price.
+  described: true
 - id: pt:permission/price-setting/publish-agreed-prices
   capability: pt:capability/price-setting
   kind: command
@@ -6124,8 +6124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that sales is, or is not, ready to sell a release, as the Account executive confirms; no AI agent may confirm it.
+  described: true
 - id: pt:permission/sales-readiness-confirmation/read-sales-readiness
   capability: pt:capability/sales-readiness-confirmation
   kind: query
@@ -6134,8 +6134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether sales has confirmed its readiness for a launch; changes nothing.
+  described: true
 - id: pt:permission/sales-target-setting/propose-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -6664,8 +6664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Activate a taken order in the billing service once payment and screening allow, or record that activation failed; can touch customer data.
+  described: true
 - id: pt:permission/subscription-order-handling/record-subscription-change
   capability: pt:capability/subscription-order-handling
   kind: command
@@ -7484,8 +7484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a usage insight before it informs a decision such as a price, a plan or positioning; no AI agent may approve.
+  described: true
 - id: pt:permission/usage-analysis/read-usage-insights
   capability: pt:capability/usage-analysis
   kind: query
