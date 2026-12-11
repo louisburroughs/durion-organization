@@ -39,7 +39,8 @@ Promises the Technical Team that each responsibility, piece of knowledge or tool
 | --- | --- | --- | --- |
 | The cover arrangement | Which member is able to cover which responsibility, knowledge or access | Responsibilities & TMLUs; Project management (Work coordinator, for the adjustment of planned work in a long absence) | yes; held in Responsibilities & TMLUs |
 | The cover gap that needs a new member | Which responsibility, knowledge or access no present member can cover; not the holder (*Proposed*) | Membership & hiring (Membership coordinator; graph, "destination of cover gaps that need a new member") | no |
-| Critical accounts with a single holder | Which critical accounts are held by one person or the team alone | Workplace technology & support, Management Team (graph, "break-glass access to critical accounts held by one person or one team"). No context-map row; what is passed is Open (open question 1) | Open |
+| Critical accounts with a single holder | Which critical accounts are held by one person or the team alone | Workplace technology & support, Management Team (graph, "break-glass access to critical accounts held by one person or one team"). What is passed is Open (open question 1) | Open |
+| A request to use emergency (break-glass) access | Which critical account, that its holder is unavailable, and that the team's consensus authorises the request (guarantee 7) | Workplace technology & support, Management Team, on the two-way row of mgmt3-041; the record of the use comes back. The row's cross-domain contract is mgmt4-018's (mgmt-shared-operations) | yes |
 
 ## Preconditions
 

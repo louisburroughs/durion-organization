@@ -1171,6 +1171,8 @@ The questions below are for the journey *Paying the bonuses a team allocates* (`
 
 ## `mgmt-profitpayout-01` What must be true before a bonus allocated from the Management Team's share of corporate profits is passed from stage 2 to the payout at stage 3?
 
+- **Retested 11 December 2026 (fourth open register, bss4-047, P-12 and mgmt4-001):** the calculated share now reaches this subdomain: it is calculated in Profit participation calculation, confirmed by Accounting & financial reporting and issued on `bss:event/profit-participation-calculation/profit-participation-issued` under Business Support's cross-domain contract, which `record-allocation-decision` consumes. Its base and timing are set (company-wide distributable profit, yearly after the close and the audit; contract guarantee 12). `mgmt.undecided.profit-share-allocation-route-to-payroll` was already no longer raised (second open register, Confirmation 16). Still open: the route to and from the board, no cross-domain contract for the bonuses to payroll, and the percentage itself. Result unchanged: partly.
+
 - **Kind:** dependency
 - **Asked by:** mgmt:role/management-budget-steward, mgmt:role/payroll-and-benefits-administrator (or an agent wiring stages 2 and 3)
 - **Answered today:** partly

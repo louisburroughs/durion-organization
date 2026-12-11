@@ -68,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted reply tells the customer rightly, from the agreed roadmap, what was and was not taken up."
     open: true
-    open_note: "The roadmap outcome has no context-map row back (contract open question 2; pt.undecided.roadmap-outcome-handover-not-agreed stays until the row 'Product roadmap & improvement to Customer feedback & discovery: the roadmap outcome' is drawn, open register 3, pt3-046 code 56). What may be said about timing or unconsidered feedback is settled (guarantees 8 and 9); a customer who has left stays open (contract open question 6)."
+    open_note: "The row 'Product roadmap & improvement to Customer feedback & discovery: the roadmap outcome' is drawn (open register 3, pt3-046 code 56), so pt.undecided.roadmap-outcome-handover-not-agreed is no longer raised (open register 4, pt4-020); no cross-domain contract or event carries the row yet (contract open question 2). What may be said about timing or unconsidered feedback is settled (guarantees 8 and 9); a customer who has left stays open (contract open question 6)."
 
   - id: "pt:operation/feedback-loop-closure/approve-feedback-reply"
     purpose: "Approve a drafted reply, so that it is given to the customer, through the Customer success partner for an account customer."
@@ -195,5 +195,5 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: the roadmap outcome has no context-map row into Customer feedback & discovery, and the reply goes to customers, an external party, or to the Customer success partner in the same domain."
+  - "No event is written: the roadmap outcome's row into Customer feedback & discovery is drawn but has no cross-domain contract yet (Product roadmap & improvement owns it), and the reply goes to customers, an external party, or to the Customer success partner in the same domain."
   - "The personal-data flags have not been reviewed by Data Management & Security."

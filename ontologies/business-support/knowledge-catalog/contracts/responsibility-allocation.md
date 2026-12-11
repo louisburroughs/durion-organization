@@ -58,12 +58,14 @@ Promises a Business Support Team member and the rest of the team that a responsi
 | The allocation | Which member has agreed to carry which responsibility | Responsibilities & TMLUs (Business Support TMLU record keeper; TMLU negotiation, `bss:capability/tmlu-negotiation`, its input "The member's allocated responsibilities") | yes; held in Responsibilities & TMLUs |
 | The allocation, for work planning | Which member carries which responsibility | Project management (Business Support work coordinator; graph, "Matching of allocated responsibilities to the team's planned work") | yes |
 | The responsibilities no member carries | Which responsibilities are not allocated | Business Support TMLU record keeper; Business Support work coordinator | no |
+| The request to use emergency access | Which registered critical account, that its holder is absent or has left and the cover plan needs it, and who asks (the holder of the Business Support TMLU record keeper's role) | Workplace technology & support, Management Team (`mgmt:capability/break-glass-access-custody`, `request-emergency-access-use`), on the row "Responsibilities & TMLUs | Request for emergency (break-glass) access ... | Two-way" and `mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`, as `bss:event/responsibility-allocation/emergency-access-requested` | yes |
 
 ## Preconditions
 
 1. The person to whom a responsibility is allocated is a member of the Business Support Team (specification, all scenarios, Given; for a new hire made true as `bss:catalog/contract/new-member-onboarding` precondition 1 records).
 2. For first responsibilities: the new member has been passed on from onboarding for the allocation of first responsibilities, or has arrived by transfer ("A new member's first responsibilities are allocated by the team's consensus", Given; `bss:catalog/contract/new-member-onboarding`, guarantee 1; steward survey, Team Management 5).
 3. The team has agreed the allocation by consensus: for first responsibilities ("First responsibilities are not allocated without the team's consensus"; steward survey, Team Management 5) and for any other allocation, which binds the team (steward survey, Team Management 4; Data Management & Security 8 for a departing member's responsibilities); made true by `bss:capability/consensus-decision-making`.
+4. For a break-glass request: a member who holds a critical account registered for emergency access is absent or has left, and the team's cover plan needs the account (The Board, R-06, fourth open register; mgmt3-041).
 
 ## Guarantees
 

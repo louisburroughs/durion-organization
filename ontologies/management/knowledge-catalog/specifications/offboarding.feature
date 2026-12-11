@@ -121,3 +121,13 @@ Feature: Offboarding
     When offboarding is asked for on the removal alone
     Then no offboarding starts
     And the person is still an employee of Durion
+
+  # The Board, P-05, mgmt4-065 and mgmt4-010, fourth open register (11 December 2026).
+  Scenario: A device left pending too long comes back for a decision
+    Given a leaver's device was recorded as not returned
+    And Employment & separation decided its asset status was still pending
+    When 30 calendar days have passed since it was recorded as not returned
+    Then Workplace technology & support flags the device as overdue and asks Employment & separation again
+    And the device stays locked remotely
+    And Employment & separation decides recovered or written off
+    And the asset status goes back as one fact carrying only the device id and the status
