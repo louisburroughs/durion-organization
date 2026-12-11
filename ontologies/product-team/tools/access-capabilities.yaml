@@ -287,9 +287,9 @@ access_capabilities:
   - pt:role/delivery-engineer
   - pt:role/contract-and-tool-curator
 - id: pt:access/bundle-indexing-and-competency-testing
-  label: TODO
-  description: TODO
-  described: false
+  label: Sharing ontology quality results
+  description: Share the team's ontology quality results and method experience with the Technical Team's validation tooling, only when the team chooses to.
+  described: true
   permissions:
   - pt:permission/bundle-indexing-and-competency-testing/hand-over-quality-results
   basis: owned_by
@@ -387,9 +387,9 @@ access_capabilities:
   roles:
   - pt:role/customer-success-partner
 - id: pt:access/catalog-change-control
-  label: TODO
-  description: TODO
-  described: false
+  label: Reporting before a release and recording rollbacks
+  description: Gather all findings before a release into one pre-release report for Release planning, and record a rollback of behaviour and whether its meaning is withdrawn.
+  described: true
   permissions:
   - pt:permission/catalog-change-control/issue-pre-release-report
   - pt:permission/catalog-change-control/record-rollback
@@ -410,9 +410,9 @@ access_capabilities:
   roles:
   - pt:role/catalog-steward
 - id: pt:access/catalog-error-correction
-  label: TODO
-  description: TODO
-  described: false
+  label: Handing a rule over for remodeling
+  description: Hand a wrong rule that cannot be put right without remodeling to Product roadmap & improvement, as a scope change.
+  described: true
   permissions:
   - pt:permission/catalog-error-correction/hand-over-scope-change
   basis: owned_by

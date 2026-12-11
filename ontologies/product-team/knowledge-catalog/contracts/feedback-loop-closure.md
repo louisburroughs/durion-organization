@@ -32,7 +32,7 @@ Promises customers who gave feedback that they are told what became of it, what 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The agreed roadmap | The order of improvements the team has agreed by consensus | Product roadmap & improvement; Roadmap steward (graph: "source of the roadmap outcome reported back to customers"; `pt:catalog/contract/roadmap-prioritization`, guarantee 1). Open: no context-map row carries it here (open question 2) | no | always |
+| The agreed roadmap | The order of improvements the team has agreed by consensus | Product roadmap & improvement; Roadmap steward (graph: "source of the roadmap outcome reported back to customers"; `pt:catalog/contract/roadmap-prioritization`, guarantee 1), on the row "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome, for closing the loop with the customers who gave the feedback" (open register 3, pt3-046 code 56) | no | always |
 | The feedback and stated needs the round considered | What customers raised, and the needs stated from it | Customer feedback & discovery (Feedback collection and consolidation; Customer need synthesis; same subdomain) | Open: as in those contracts | always |
 | Who gave the feedback | The customers, and their contacts, who raised it | Customer feedback & discovery, from the sources of the body of feedback (Customer support; Customer success & accounts) | yes; customer contacts; held where the feedback was recorded | always |
 | The approval of a reply | Approved or declined | Customer insight steward | no | before a reply is given |
@@ -77,7 +77,6 @@ It promises nothing about a customer who has left (open question 6), or about wh
 | A reply is to be given and the Customer insight steward has not approved it | `pt.not-ready.feedback-reply-not-approved` | It is not given (guarantee 2) | Has the Customer insight steward approve or decline it |
 | The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
 | A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
-| The roadmap outcome is to be taken from Product roadmap & improvement and no agreed message carries it | `pt.undecided.roadmap-outcome-handover-not-agreed` | Open: nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
 | A reply is for a customer who has left, and no rule says whether or what (narrowed, open register 3, pt3-046 code 52; the other cases are settled by guarantees 8 to 10) | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open question 6) |
 
 ## Rules enforced
@@ -104,7 +103,7 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 - Specification: [`../specifications/feedback-loop-closure.feature`](../specifications/feedback-loop-closure.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md)
 - Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: none. The roadmap outcome would cross from Product roadmap & improvement (Product Evolution) into Customer Experience, and no context-map row carries it; Product roadmap & improvement would own that link.
+- Cross-domain contracts it relies on: none written. The roadmap outcome crosses from Product roadmap & improvement (Product Evolution) into Customer Experience on the row drawn by open register 3 (pt3-046 code 56); Product roadmap & improvement owns that link and no cross-domain contract is written for it yet.
 
 ## Open questions
 

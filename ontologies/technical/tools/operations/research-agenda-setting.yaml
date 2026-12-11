@@ -189,7 +189,7 @@ operations:
         from: "tech:subdomain/technology-research-experiments"
         personal_data: false
         required: conditional
-        note: "For a scouted topic taken up alone (Experimentation & Innovation 12): 20% of the research capacity the agenda plans, reviewed at each agenda cycle (The Board, P-75, tech3-058)."
+        note: "For a scouted topic taken up alone (Experimentation & Innovation 12): 20% of the research capacity the agenda plans, reviewed at each agenda cycle (The Board, P-75, tech3-058), counted in the person-days the agreed agenda plans for research in the cycle, from the team's work plan in Project management (The Board, P-25, tech4-077)."
     outputs:
       - fact: "A chosen topic to investigate"
         to: "tech:subdomain/technology-research-experiments"
@@ -207,7 +207,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A scouted topic may go on alone within the reserved share (Experimentation & Innovation 12), which is 20% of planned research capacity (The Board, P-75); how capacity is measured is not recorded (contract open question 1). A used-up share, or a topic that is not scouted work, raises tech.not-ready.scouted-work-share-used-up (open register 2, tech2-035)."
+    open_note: "A scouted topic may go on alone within the reserved share (Experimentation & Innovation 12), which is 20% of planned research capacity (The Board, P-75), counted in planned person-days from the team's work plan (The Board, P-25); no context-map row carries the work plan here (contract open question 1). A used-up share, or a topic that is not scouted work, raises tech.not-ready.scouted-work-share-used-up (open register 2, tech2-035)."
 
   - id: "tech:operation/research-agenda-setting/read-research-agenda"
     purpose: "Read the agreed research agenda, or the agenda draft marked as a draft."

@@ -68,9 +68,8 @@ operations:
         to: "pt:role/work-coordinator"
         personal_data: false
     preconditions: []
-    guarantees: [3, 4, 5, 7]
-    errors:
-      - "pt.undecided.team-risk-not-defined"
+    guarantees: [3, 4, 5, 7, 9]
+    errors: []
     permission: "pt:permission/team-risk-reporting/list-team-risk-inputs"
     callers:
       roles:
@@ -79,8 +78,8 @@ operations:
         - "pt:role/team-purchasing-coordinator"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "What a team risk is, is open (contract open question 2)."
+    open: false
+    open_note: "Settled (P-22, The Board, 11 December 2026): what a team risk is (contract guarantee 9); pt.undecided.team-risk-not-defined is no longer raised."
 
   - id: "pt:operation/team-risk-reporting/propose-team-risk-report"
     purpose: "Draft the team's one risk report for the cycle from its inputs, saying no risk when there is none, for the team to agree."
@@ -121,17 +120,16 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "An input fact, not a request to approve. No context-map row carries it back yet."
+        note: "An input fact, not a request to approve. One report each quarter, within 15 working days of quarter end (P-32; P-40). Carried on the two-way row Project management to Enterprise risk."
     outputs:
-      - fact: "A drafted team risk report, awaiting the team's agreement"
+      - fact: "A drafted team risk report, awaiting the team's agreement: each risk in the team's own words under P-32's headings, rated low, medium or high for likelihood and for harm (P-22)"
         to: "pt:role/work-coordinator"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5, 7]
+    guarantees: [1, 2, 5, 7, 9, 10]
     errors:
       - "pt.not-permitted.member-named-in-team-risk-report"
       - "pt.declined.event-risk-not-carried-in-team-risk-report"
-      - "pt.undecided.team-risk-not-defined"
       - "pt.undecided.team-risk-reporting-cycle-not-defined"
     permission: "pt:permission/team-risk-reporting/propose-team-risk-report"
     callers:
