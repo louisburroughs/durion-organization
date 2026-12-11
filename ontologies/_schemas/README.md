@@ -99,6 +99,6 @@ A capability node lists its catalog entry and its contract in `sources`. Between
 | `requires`, `precedes`, `triggers`, `parallel_with` edges | `basis`, `note`, `condition` (*listed*: when the edge holds, in words), `branch` (*listed*, on one `precedes` edge) |
 | `owned_by`, `governed_by` edges | `basis` (*listed*) |
 
-Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here, and to [`knowledge-graph.schema.json`](knowledge-graph.schema.json), before using it.
+Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here and to [`scripts/models.py`](../../scripts/models.py), then regenerate [`knowledge-graph.schema.json`](knowledge-graph.schema.json) with `python3 scripts/generate_schema.py`, before using it. The JSON Schema is generated from the models (The Board, decision 1, 11 December 2026): never edit it by hand. It types every listed `props` key; a key that is not listed is still allowed.
 
 Validate every graph with `python3 scripts/validate_graphs.py` (needs PyYAML and Pydantic).

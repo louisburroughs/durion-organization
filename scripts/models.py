@@ -17,7 +17,7 @@ Needs PyYAML and Pydantic v2.
 from __future__ import annotations
 
 import glob, pathlib, sys
-from typing import Annotated, Any, Literal, Optional, Union
+from typing import Annotated, Any, Literal, Union
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, ValidationError
@@ -29,6 +29,10 @@ Status = Literal["candidate", "draft", "proposed", "accepted", "retired"]
 Basis = Literal["map", "proposal"]
 Mode = Literal["deterministic", "ai-autonomous", "ai-led-human-approved", "ai-assisted", "human-only"]
 NodeId = Annotated[StrictStr, Field(pattern=r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$")]
+
+
+# An optional key is written `name: T = None`, not `Optional[T]`: a key may be left out, but if it is
+# present its value must be a T. null is never accepted, as in the hand-kept JSON Schema before wave 2.
 
 
 class Record(BaseModel):
@@ -44,22 +48,22 @@ class Props(BaseModel):
 # Node props --------------------------------------------------------------------------------------
 
 class TeamProps(Props):
-    subtitle: Optional[StrictStr] = None
+    subtitle: StrictStr = None
 
 
 class CapabilityProps(Props):
-    status: Optional[Status] = None
-    basis: Optional[Basis] = None
-    mode: Optional[Mode] = None
-    mode_secondary: Optional[list[Mode]] = None
-    mode_reason: Optional[StrictStr] = None
-    provider: Optional[Literal["in-house", "third-party"]] = None
-    abstract: Optional[StrictBool] = None  # a slot of an abstract journey
+    status: Status = None
+    basis: Basis = None
+    mode: Mode = None
+    mode_secondary: list[Mode] = None
+    mode_reason: StrictStr = None
+    provider: Literal["in-house", "third-party"] = None
+    abstract: StrictBool = None  # a slot of an abstract journey
 
 
 class ActorProps(Props):
-    status: Optional[Status] = None
-    basis: Optional[StrictStr] = None     # map or proposal; one role names the decision that added it
+    status: Status = None
+    basis: StrictStr = None     # map or proposal; one role names the decision that added it
 
 
 class StageVariant(Props):
@@ -69,62 +73,62 @@ class StageVariant(Props):
 
 class Stage(Props):
     name: StrictStr
-    roles: Optional[list[NodeId]] = None
-    gap: Optional[StrictStr] = None
-    key: Optional[StrictStr] = None       # an abstract journey's stable stage key
-    of: Optional[StrictStr] = None        # the abstract stage key a concrete stage follows
-    note: Optional[StrictStr] = None
-    variants: Optional[list[StageVariant]] = None
+    roles: list[NodeId] = None
+    gap: StrictStr = None
+    key: StrictStr = None       # an abstract journey's stable stage key
+    of: StrictStr = None        # the abstract stage key a concrete stage follows
+    note: StrictStr = None
+    variants: list[StageVariant] = None
 
 
 class Branch(Props):
     key: StrictStr
     when: StrictStr
     from_stage: StrictInt
-    to_stage: Optional[StrictInt] = None  # defaults to the last stage
+    to_stage: StrictInt = None  # defaults to the last stage
     rejoins: Union[Literal[False], StrictInt]
-    omits: Optional[list[NodeId]] = None
+    omits: list[NodeId] = None
     decision: StrictStr
 
 
 class Deviation(Props):
     kind: Literal["add-capability", "omit-capability", "add-stage", "omit-stage", "move-stage", "slot-unfilled"]
     stage: StrictStr
-    name: Optional[StrictStr] = None      # the added stage's name, for add-stage
-    capability: Optional[NodeId] = None
+    name: StrictStr = None      # the added stage's name, for add-stage
+    capability: NodeId = None
     reason: StrictStr
     decision: StrictStr
 
 
 class JourneyProps(Props):
-    status: Optional[Status] = None
-    basis: Optional[Basis] = None
-    kind: Optional[Literal["lifecycle", "cycle", "event", "request"]] = None
-    trigger: Optional[StrictStr] = None
-    outcome: Optional[StrictStr] = None
-    stages: Optional[list[Stage]] = None
-    hands_to: Optional[list[StrictStr]] = None     # journeys or other work handed on, in words or by id
-    hands_from: Optional[list[StrictStr]] = None
-    abstract: Optional[StrictBool] = None
-    branches: Optional[list[Branch]] = None
-    deviations: Optional[list[Deviation]] = None
+    status: Status = None
+    basis: Basis = None
+    kind: Literal["lifecycle", "cycle", "event", "request"] = None
+    trigger: StrictStr = None
+    outcome: StrictStr = None
+    stages: list[Stage] = None
+    hands_to: list[StrictStr] = None     # journeys or other work handed on, in words or by id
+    hands_from: list[StrictStr] = None
+    abstract: StrictBool = None
+    branches: list[Branch] = None
+    deviations: list[Deviation] = None
 
 
 class RuleProps(Props):
-    status: Optional[Status] = None
-    kind: Optional[Literal["policy", "invariant"]] = None
-    rule_kind: Optional[Literal["application-policy", "configurable-policy", "external-constraint", "domain-invariant", "invariant"]] = None
+    status: Status = None
+    kind: Literal["policy", "invariant"] = None
+    rule_kind: Literal["application-policy", "configurable-policy", "external-constraint", "domain-invariant", "invariant"] = None
 
 
 class DocumentProps(Props):
-    status: Optional[Status] = None
-    kind: Optional[Literal["specification", "contract"]] = None
-    contract_kind: Optional[Literal["capability", "cross-domain"]] = None
+    status: Status = None
+    kind: Literal["specification", "contract"] = None
+    contract_kind: Literal["capability", "cross-domain"] = None
 
 
 class ConceptProps(Props):
-    status: Optional[Status] = None
-    glossary: Optional[StrictStr] = None
+    status: Status = None
+    glossary: StrictStr = None
 
 
 # Nodes -------------------------------------------------------------------------------------------
@@ -132,13 +136,13 @@ class ConceptProps(Props):
 class NodeBase(Record):
     id: NodeId
     label: StrictStr
-    description: Optional[StrictStr] = None
-    sources: Optional[list[StrictStr]] = None
+    description: StrictStr = None
+    sources: list[StrictStr] = None
 
 
 def node(type_name: str, props_model: type[Props]) -> type[NodeBase]:
     return type(f"{type_name}Node", (NodeBase,), {
-        "__annotations__": {"type": Literal[type_name], "props": Optional[props_model]},
+        "__annotations__": {"type": Literal[type_name], "props": props_model},
         "props": None,
     })
 
@@ -162,28 +166,28 @@ Node = Annotated[Union[tuple(NODE_MODELS)], Field(discriminator="type")]
 # Edge props --------------------------------------------------------------------------------------
 
 class EdgeProps(Props):
-    basis: Optional[StrictStr] = None     # on edges, where the edge came from, in words
-    note: Optional[StrictStr] = None
+    basis: StrictStr = None     # on edges, where the edge came from, in words
+    note: StrictStr = None
 
 
 class RelatesToProps(EdgeProps):
-    role: Optional[StrictStr] = None
-    home: Optional[StrictBool] = None
-    subdomains: Optional[list[StrictStr]] = None
+    role: StrictStr = None
+    home: StrictBool = None
+    subdomains: list[StrictStr] = None
 
 
 class UsesProps(EdgeProps):
-    stage: Optional[StrictInt] = None
-    optional: Optional[StrictBool] = None
-    branch: Optional[StrictStr] = None
-    replaces: Optional[NodeId] = None
-    adds: Optional[StrictBool] = None
+    stage: StrictInt = None
+    optional: StrictBool = None
+    branch: StrictStr = None
+    replaces: NodeId = None
+    adds: StrictBool = None
 
 
 class SequenceProps(EdgeProps):
     """requires, precedes, triggers and parallel_with, the typed edges between capabilities."""
-    condition: Optional[StrictStr] = None
-    branch: Optional[StrictStr] = None
+    condition: StrictStr = None
+    branch: StrictStr = None
 
 
 class EdgeBase(Record):
@@ -193,7 +197,7 @@ class EdgeBase(Record):
 
 def edge(type_name: str, props_model: type[Props]) -> type[EdgeBase]:
     return type(f"{type_name.title().replace('_', '')}Edge", (EdgeBase,), {
-        "__annotations__": {"type": Literal[type_name], "props": Optional[props_model]},
+        "__annotations__": {"type": Literal[type_name], "props": props_model},
         "props": None,
     })
 

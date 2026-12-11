@@ -28,5 +28,5 @@ The ontologies of Durion Software Solutions, one per team. Each team ontology ha
 
 ## Shared folders
 
-- [`_schemas/`](_schemas/): the knowledge-graph format and its JSON Schema.
+- [`_schemas/`](_schemas/): the knowledge-graph format and its JSON Schema, generated from `scripts/models.py`.
 - [`_templates/`](_templates/): starting points for a domain model and a catalog entry.
