@@ -43,3 +43,12 @@ Feature: Feedback collection and consolidation
     When it is asked for as a stated need or as a decision on the roadmap
     Then it is not given as either
     And it is taken to Customer need synthesis to be stated as a need, or to the team's consensus for the roadmap
+
+  # Open register 3, pt3-024 (the Q-140 fallback, accepted as an optional addition); written for open register 4, pt4-024.
+  Scenario: Feedback evidence on an improvement under review is aggregated and names no person
+    Given an improvement is under review in Improvement outcome review
+    And the body of feedback holds feedback about that improvement
+    When the Customer insight steward issues feedback evidence on it
+    Then the evidence goes to Improvement outcome review only, aggregated and anonymised
+    And it names no person unless the privacy check has been done for that use
+    And it is not given as a stated need or a decision

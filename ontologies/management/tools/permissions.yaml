@@ -4823,7 +4823,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Close the TMLU record of a member who leaves the Management Team or whose TMLU is replaced, starting its retention period. Its content passes to no other team.
+  description: Record that the TMLU record of a member who has left the Management Team is closed and no longer current. Its content passes to no other team.
   described: true
 - id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold
   capability: mgmt:capability/member-tmlu-record-keeping
@@ -4833,7 +4833,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Record that a legal hold covers a Management Team member's TMLU record, or that it has been lifted, so that the record is not disposed of while held.
+  description: Record that a legal hold is applied to, or lifted from, TMLU records the Management Team keeps, so that no held record is disposed of.
   described: true
 - id: mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record
   capability: mgmt:capability/member-tmlu-record-keeping
@@ -4843,7 +4843,7 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: Dispose of a closed TMLU record, and its marked copy, three years after it closed, once a person has approved and no legal hold applies.
+  description: Dispose of a TMLU record, from a list an AI agent may prepare, when the retention schedule allows it, no legal hold covers it and a person has approved. The marked copy of a handed-over original goes with it.
   described: true
 - id: mgmt:permission/member-tmlu-record-keeping/hand-over-member-tmlu-original
   capability: mgmt:capability/member-tmlu-record-keeping
@@ -8878,7 +8878,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Release a planned payment run to the bank, by a Financial controller who holds no payables or scheduling duty. Never done by an AI agent.
+  described: true
   described: false
 - id: mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers
   capability: mgmt:capability/vendor-sourcing-and-selection
