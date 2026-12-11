@@ -11,8 +11,10 @@ Skills grant no invention. Stewards list, sort, collate and apply; only domain a
 
 ## How to work with The Board
 
-- Ask one question at a time, in plain chat, in plain language (`write-plainly`): say what the question is about and what each option would mean in practice. No ids or jargon without a one-line explanation.
-- Give lettered options and a recommendation, and say who recommends it.
+- Ask every question that is ready at once, not one at a time, in a selectable form (the `AskUserQuestion` tool, at most four questions per form; send the forms one after another until all are asked). The Board picks an answer and can always type its own.
+- Each question must stand on its own, because the form may hide what was said before it: in plain language (`write-plainly`), say what the question is about and what each option would mean in practice. No ids or jargon without a one-line explanation.
+- Where a form cannot be shown, ask in plain chat, still all at once, numbered.
+- Give lettered options with the recommended one first, marked "(Recommended)", and say who recommends it. Use a multiple-choice question where the options are not exclusive (for example, which of several Proposals to adopt).
 - Don't treat silence as agreement. An answer is recorded only once The Board gives it.
 - Never put policy content (figures, limits, periods, lists, rule text) to the agent teams. It goes to The Board as an open item.
 - Use a smaller model for sub-agents doing mechanical work: stewards, collation, applying listed rows, running checks. Domain agents answer at their usual model.
@@ -48,7 +50,7 @@ Skills grant no invention. Stewards list, sort, collate and apply; only domain a
    After round 3, what is still open goes to The Board. Run at most three rounds.
 
 4. **The Board decides** (`CHOICES.md`, `BOARD-ANSWERS.md`, `FINAL-SET.md`).
-   - Put each item that ended with options to The Board, one at a time.
+   - Put every item that ended with options to The Board at once, in forms (see "How to work with The Board").
    - Then show the whole final set and ask The Board to confirm it.
    - Record the confirmed set in each team's `domain-models/decisions-steward-survey.md`, one section per cycle (`record-decision`).
    - The P, R and E items are not answered. List them, grouped and unanswered, as one open question in the Management domain map.
@@ -60,7 +62,7 @@ Skills grant no invention. Stewards list, sort, collate and apply; only domain a
      - One `knowledge-steward` per team applies the graph, error-code and domain-map rows, and that team's W rows that name no owner.
      - The `context-map-cartographer` applies the context-map rows, in both teams' maps.
      - Every row applied is marked `(applied)`. A row that cannot be applied is marked `(not applied: <reason>)`.
-   - **Finish:** run the generators and the seven checks in `CLAUDE.md` until they pass.
+   - **Finish:** run the generators and the eight checks in `CLAUDE.md` until they pass.
 
 6. **What the apply leaves open** (`LEFT-OPEN.md`). A steward lists everything the apply left open, could not carry through, or did by interpretation, in three groups:
    - **To confirm:** changes made by interpretation, and changes to checkers or generators.
@@ -70,7 +72,7 @@ Skills grant no invention. Stewards list, sort, collate and apply; only domain a
    Nothing in this file is answered.
 
 7. **Ask the points to confirm** (`CONFIRMATIONS.md`).
-   - Put each "to confirm" point to The Board, one at a time, as in "How to work with The Board".
+   - Put every "to confirm" point to The Board at once, in forms, as in "How to work with The Board".
    - Where an answer needs a proposal first, such as a role for a capability with no owner or a change of method, ask the owning domain agent for a Proposal. Then put that proposal to The Board as options.
    - Record the answers in `CONFIRMATIONS.md` and in each team's decisions file.
    - Carry the answers through: the graph, entries, tool designs and domain map, then the generators and checks.
