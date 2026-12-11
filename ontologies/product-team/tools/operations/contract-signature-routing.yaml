@@ -51,6 +51,10 @@ operations:
         required: always
         note: "Whether the team's approval is on record and whether any term lies outside the published standard terms; no value is tested (C-01)."
     outputs:
+      - fact: "The team's own approval, for the one check"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+        note: "Passed with the contract as the input Signature routing checks for a customer contract (C-01; bss:catalog/contract/signature-routing guarantee 15). No cross-domain contract or event names this hand-over yet."
       - fact: "The route"
         to: "pt:role/account-executive"
         personal_data: false

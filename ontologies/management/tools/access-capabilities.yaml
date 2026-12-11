@@ -4597,10 +4597,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
-- id: mgmt:access/supplier-risk-and-exit-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/dependent-vendor-return
+  label: Returning a vendor every product depends on
+  description: Record, for approval, that a vendor every product depends on goes back to the Technical Team because a check failed or it will not sign on acceptable terms.
+  described: true
   permissions:
   - mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return
   basis: owned_by
@@ -5460,10 +5460,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
-- id: mgmt:access/workplace-user-support
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/support-effect-approval
+  label: Approving a support resolution that cannot be undone
+  description: Confirm, as a person, a support resolution's effect that cannot be undone or reaches outside the corporation before it takes effect.
+  described: true
   permissions:
   - mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect
   basis: owned_by

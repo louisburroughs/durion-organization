@@ -1605,7 +1605,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
+  description: Hand Corporate purchasing the need to engage an outside investigator when a fraud suspicion implicates someone in Accounting & financial reporting. Engages no one itself.
+  described: true
   described: false
 - id: mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction
   capability: mgmt:capability/controller-fraud-outside-investigation
