@@ -163,14 +163,27 @@ The starting analysis proposed marking such edges `props.basis: inferred`. We di
 
 ## What stays in Python
 
-- **Id, prefix, duplicate and dangling-edge checks.** They are short, they read across files, and their messages name the file and line a person must fix.
-- **Abstract and concrete journeys, and branches.** They match each listed deviation to a real difference, check stage order and report "matches no real difference". SHACL could express parts of this only through SPARQL-based constraints over nested stage lists, harder to read than the Python that works today. We disagree with the starting analysis here.
-- **Everything that reads Markdown:** catalog links, front matter against paths, error codes, specifications present, and the missing check that a contract's "Related capabilities" table matches the graph's typed edges. SPARQL can supply the graph's side of that comparison, but parsing the table is Python.
-- **Approval rules per mode** in the tool designs, and every generator.
+*Changed by The Board, 11 December 2026.* Our first recommendation was that the existing graph checks stay in Python. The Board amended that: they move to SHACL in a later wave, after the export and the first shapes are validated, and after a period in which SHACL and Python give the same findings ("Migration plan", waves 8 and 9). Some checks still stay in Python, because SHACL never sees what they check. *Proposal*, our understanding of SHACL, unverified:
+
+| Stays in Python | Why SHACL cannot do it |
+| --- | --- |
+| Loading a file and checking its record format (YAML that parses; the Pydantic models and the generated JSON Schema) | SHACL runs on the RDF export, and the export can only be written once the file has loaded. A file that does not load never reaches SHACL. |
+| Anything about files and folders: an id against its path, a file in no known folder, a source path or link that does not exist | The export holds the graph's meaning, not the disk. Copying every path into it would make the shape a slower copy of a file test. |
+| Reading Markdown prose: a contract's numbered preconditions and guarantees, its "Related capabilities" table, the eight-sentence limit on `when_to_use` | These are parsed from text. SHACL can compare what the parser finds with the graph, and the graph side of these checks does move, but the parsing stays Python. |
+| RAG manifest ids named as sources | The RAG does not migrate (see "What does not migrate"), so its ids are not in the export. |
+| Whether a generated file is up to date (every `--check`) | This compares a file with what a script would write now. It is not a fact about the graph. |
+| Every generator, and `journey_apply.py`'s text edits to `graph.yaml` | They write files; SHACL only checks. |
+
+Two checks look impossible in RDF but are not, provided the exporter records extra facts, and they move with the rest:
+
+- **Duplicate ids across files.** In RDF two nodes with the same IRI become one, so the duplicate disappears. The exporter therefore writes one *definition record* per node occurrence (`dv:defines`, `dv:inGraph`), and a shape counts them.
+- **A node's id against its file's prefix.** The same definition record names the graph file, so a shape can compare them.
+
+The journey-shape checks (deviations that "match no real difference", stage order, slots filled) can be written only as SHACL-SPARQL constraints over the stage nodes. They will be harder to read than the Python. The Board's amendment settles that they move; the parallel run in wave 8 shows whether the SPARQL version finds the same things.
 
 ### Run SHACL and Python side by side?
 
-The starting analysis proposed running SHACL "alongside the Python checks until they agree", then moving across. Doubling every existing check doubles the upkeep and gains little. **Proposal:** SHACL takes only rules that are new. An existing Python check moves to SHACL only when it has to change anyway, and only if the shape is easier to read.
+*Changed by The Board, 11 December 2026.* We first advised against a parallel run. Under the amended decision there is one, but for a fixed purpose and a limited time: each ported check runs beside its Python original on the same content until both report the same findings, and only then is the Python check retired ("Migration plan", waves 8 and 9). New rules are still written in SHACL from the start.
 
 ## Order of work and a first slice
 
@@ -179,7 +192,7 @@ The starting analysis proposed running SHACL "alongside the Python checks until 
 1. **Decide the mapping** (questions 1 to 4).
 2. **Pydantic models for graph files** (`scripts/models.py`), used by `validate_graphs.py`. Models allow extra props at first and list the unknown keys as warnings, because today's graphs carry props the schema README doesn't list. Unknown keys become errors only once listed.
 3. **`export_rdf.py`.** Round-trip check: as many nodes and edges in the RDF as in the YAML, and every prop either mapped or listed.
-4. **`validate_shapes.py`**, a short shapes file in `ontologies/_schemas/shapes/`, run in CI as **warnings** until clean, then as errors.
+4. **`validate_shapes.py`**, a short shapes file in `ontologies/_schemas/shapes/`, run in CI as **warnings** until clean, then as errors. *Added by The Board's amendment, 11 December 2026:* once this step is validated, the existing Python graph checks are ported to shapes and run beside the Python until both agree ("Migration plan", waves 8 and 9).
 5. **`run_competency_queries.py`**, with queries beside the questions.
 6. **A local Neo4j loader**, documented and kept out of CI.
 7. **SWRL: none.** Revisit only if a needed inference can't be written as a SPARQL query or a SHACL rule. Our understanding is that SHACL Advanced Features (a W3C Working Group Note) has rules that pySHACL can run; unverified.
@@ -206,6 +219,160 @@ The journey already has competency questions with recorded answers, so a query h
   The expected answer is written as "must contain" sets taken from the recorded answers, not as an exact list, so that adding a candidate does not break a test.
 - **What it should show:** `pt-hiring-04` should reproduce the recorded gap. The query finds only Management nodes because the `governed_by` edge from `pt:capability/member-selection-and-hiring` is missing. That shows why the query needs the contract-table check beside it.
 - **Done when:** the round trip is exact, the six shapes run in CI as warnings, and the three queries give the recorded answers or a reported difference.
+
+## Migration plan
+
+Asked for by The Board on 11 December 2026. **Everything in this section is a Proposal** except the counts, which are facts about the repository. It plans within the decisions recorded in the Technical domain map on 11 December 2026 (see "Decided since") and reopens none of them. Nothing is built.
+
+**The plan in one paragraph.** Ten waves, each one a pull request or a short series of them, each able to stop safely. The first five only *read* today's files through typed models and prove that nothing is lost; no authored file changes. Waves 5 to 7 add the RDF export, the new shapes and the competency queries. Waves 8 and 9 move the existing Python graph checks to SHACL, as The Board's amendment asks, retiring each Python check only after both have reported the same findings. A local Neo4j loader can be added at any point after wave 1 and is never a gate.
+
+### What "all current content" is
+
+Counted on 11 December 2026 with searches over the files (line patterns, not a YAML parser, so a count may be off by a handful; wave 0 recounts them with the parser).
+
+| Content | Count | Notes |
+| --- | --- | --- |
+| Knowledge graphs, four `graph.yaml` files | **5,096 nodes**: 1,807 `Concept`, 1,640 `Document`, 711 `Capability` (705 candidates and 6 slots), 545 `Journey` (one of them abstract), 140 `Actor`, 106 `Rule`, 147 `Team`, `Domain` and `Subdomain`. No `Entity` or `Activity` nodes | 7 nodes carry `abstract: true` (the hiring shape and its 6 slots) |
+| | **16,543 edges**: 5,491 `uses`, 3,843 `relates_to`, 3,536 `governed_by` and `documented_by`, 2,093 `requires`, `triggers`, `precedes` and `parallel_with`, 1,552 `owned_by` and `part_of`, 28 `is_a` | **11,435 edges carry props.** 5,489 `uses` edges carry a `stage` (two in the Technical graph appear not to; wave 1 confirms). 3,294 edges carry a `role` prop |
+| | Journey structure: 4 journeys with `deviations` (the four teams' hiring journeys), 6 with `branches`, 7 `variants` lists, 11 branched `uses` edges (`branch` or `replaces`) | Stage `of:` keys link a concrete journey's stages to the shape's |
+| | 185 comment lines across the four files | Comments are part of the authored file and must survive |
+| The record format, `ontologies/_schemas/knowledge-graph.schema.json` | 11 node types, 11 edge types, `props` open | Becomes generated (decision 1) |
+| Catalog front matter | 711 capability entries, 953 contracts, 105 policies, 2 invariants, 4 error vocabularies, 4 glossaries, 4 logs (YAML front matter); 699 specifications (`.feature` files, whose header is in `#` comment lines, not YAML) | `index.md` files are generated and are not migrated as content |
+| Rows inside catalog files | 5,012 error codes (about 615 marked retired); about 1,757 glossary rows; 5,422 scenarios | Rows are read through a model; the text is not rewritten |
+| Tool designs | 695 `tools/operations/*.yaml` files with 3,006 operations | Authored |
+| Assembled tool files | 3,006 permissions (2,973 with a hand-written description, `described: true`), 1,735 access capabilities (1,719 described), 1,807 lexicon entries, across 4 × 3 files | Generated, but the described text is authored and must survive |
+| Competency questions, four `competency-questions.md` files | **1,294 questions**; recorded results 155 answered, 1,006 partly, 133 not | Kinds below. CLAUDE.md gives slightly different totals (151, 1,003, 140); the files are taken as current |
+| Scripts in `scripts/` | 11 files. Nine read graphs, catalog or tool files and would load through the models (`validate_graphs.py`, `validate_catalog.py`, `validate_tools.py`, `generate_tools.py`, `tools_common.py`, `generate_capability_maps.py`, `generate_diagrams.py`, `journey.py`, `journey_apply.py`); `generate_catalog_index.py` reads front matter; `generate_agents.py` reads only domain maps | `journey_apply.py` edits `graph.yaml` as text, to keep comments and layout |
+
+**Competency questions by kind** (counted from each question's *Kind* line):
+
+| Kind | Count | Testable by query? |
+| --- | --- | --- |
+| dependency, impact, placement | 576 (163 impact, 74 placement, the rest dependency; about 15 name a second kind) | **Yes, the graph part.** These are the kinds the note already named |
+| accountability | 116 | **Probably**, through `owned_by` and `relates_to` edges. An estimate, not tested |
+| exception and hand-over | 323 | No: answered from contract prose |
+| failure, boundary, precondition | 246 | Mostly no: answered from contracts and specifications. An estimate |
+| other kinds | 33 | Not looked at |
+
+So **at most 576 questions (45%) convert in the first pass**, perhaps 692 with accountability. That is an **estimate**: many dependency questions also say "confirm in the contract", and a query can test only the graph half. The rest stay tested by reading.
+
+### What does not migrate, and why
+
+| Stays as it is | Why |
+| --- | --- |
+| RAG documents and `rag/manifest.yaml` | Evidence, never policy (CLAUDE.md, layer 1). None of the settled decisions touches it, and no check over it would gain from typed models |
+| Prose: domain maps, context maps, review notes, guidelines, the bodies of catalog entries and contracts, Gherkin scenario text | Written for people. The models read only their front matter or table rows, and never rewrite text |
+| Generated views: capability, role and journey maps, diagrams, catalog `index.md`, domain agents, `.claude/README.md` | They are output. Their generators keep their `--check`; they may read through the models later, but what they write stays byte-for-byte the same |
+| The `graph.yaml` files as files | They stay the only authored source (guide 8, step 18). The models read them and never write them (see the risk below) |
+
+**A limit, not a choice: `graph.yaml` cannot round-trip byte-for-byte through the models.** It holds 185 comments and hand-kept layout, and `journey_apply.py` edits it as text to keep them. A YAML library that writes the data back loses both. So the proof for the graphs is **equal data**, not equal bytes, and no script may write a graph through a model. Byte-for-byte proof is possible, and required, only for files that are already written by a script (the assembled tool files).
+
+### How ids become IRIs
+
+The rule from "The RDF mapping", applied to every kind of id in the repository. `<BASE>` stays a placeholder (decision 4).
+
+| Id today | IRI |
+| --- | --- |
+| `pt:capability/member-selection-and-hiring` (every graph node) | `<BASE>/pt/capability/member-selection-and-hiring` |
+| `bss:catalog/specification/access-review` (catalog entries) | `<BASE>/bss/catalog/specification/access-review` |
+| `tech:operation/mentor-matching/list-suited-mentors` (two-level slugs) | `<BASE>/tech/operation/mentor-matching/list-suited-mentors`, written as a full IRI in Turtle, because a short prefixed name cannot hold the inner `/` (our understanding, unverified) |
+| `tech.not-ready.hand-over-not-approved` (error codes) | `<BASE>/tech/error/not-ready.hand-over-not-approved` |
+| A journey's stage 3 | `<journey IRI>#stage-3`, with `dvp:order 3` |
+| A shape's stage with key `need` | `<abstract journey IRI>#stage-need` |
+| A branch, a deviation, a variant | `#branch-<key>`, `#deviation-<n>`, `#stage-<n>-variant-<branch key>` |
+| A qualified edge node | `<BASE>/<prefix>/edge/<hash>`, the hash taken from source, type, target and props |
+
+The last row refines the note's earlier example, which used an unnamed node. A named, stable node lets a SHACL report and the parallel run in wave 8 point at the same edge each time. Two edges with the same hash would be exact duplicates, which the duplicate check reports.
+
+### How journey structure survives the qualified-edge mapping
+
+Every piece of a journey's structure keeps its meaning and its order.
+
+- **Stages.** Each item of `props.stages` becomes a stage node with its `name`, `dvp:order`, `gap` (text) and `roles` (links to the role IRIs). A `uses` edge's `stage: 3` becomes, on its qualified node, `dvp:stage 3` and also a link `dvp:atStage <journey>#stage-3`, so a query can go from an edge to its stage without arithmetic.
+- **Two uses at two stages.** Two qualified nodes, one triple (decision 2). The plain triple count will therefore be lower than the edge count; the difference is reported, not lost.
+- **Branches.** Each branch becomes a branch node with `when`, `from_stage`, `to_stage`, `rejoins`, `omits` (links) and `decision`. A branched `uses` edge's qualified node carries `dvp:branch <journey>#branch-<key>` and either `dvp:adds true` or `dvp:replaces <capability IRI>`. **Its plain triple is still written**, so a simple "which capabilities does this journey use" query still finds it; a query that must follow one route filters on `dvp:branch`.
+- **Variants.** A stage's variant becomes a node linked to its stage and its branch, with its own list of roles.
+- **Abstract and concrete journeys.** `abstract: true` becomes `dvp:abstract true` on the shape and on each slot. `is_a` stays a plain triple (no props). A concrete stage's `of: need` becomes `dvp:of <shape>#stage-need`, resolved through the journey's `is_a` edge, so it points at a real node.
+- **Deviations.** Each becomes a deviation node with `kind`, `dvp:stage` (the shape stage's IRI), `capability` (a link), `name`, `reason` and `decision`.
+- **Free text** (`hands_to`, `hands_from`, `trigger`, `outcome`, `gap`, `reason`, `basis`, `note`): literals. The export never guesses an id from text.
+
+### The waves
+
+Sizes are rough, our own estimate, in the units of this repository's earlier runs (one PR, a batch of agent runs).
+
+| Wave | What changes | Generated or authored | How we prove nothing was lost | Entry | Exit | Needs | Size |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **0. Baseline** | A script counts everything in the content table above, by parser, and saves the counts and the current output of every check (errors, warnings, coverage, the 83 tool warnings) as the baseline | Generated, kept in a build folder, not committed | The counts are the yardstick for every later wave | The settled decisions (recorded). Library choice and licences for Pydantic, rdflib and pySHACL | Baseline agreed; recounts match this table or the difference is explained | `tech-architecture-standards` (Component sourcing, licences) | Small: one script |
+| **1. Graph models** | `scripts/models.py`: one model for the graph file, one per node type with typed props (stages, branches, deviations, variants included), one per edge type. `validate_graphs.py` loads through them. Unknown prop keys are listed as warnings | Authored (models) | For each of the four files, the data loaded through the models and dumped back is **equal** to the data loaded directly, lists in the same order. `validate_graphs.py` gives the same output as the baseline, line for line | Wave 0 | 5,096 nodes and 16,543 edges load; data equal; same check output; the list of unlisted prop keys is published | Steward question M2 (what to do with unlisted keys) | Medium: about 30 model classes, one PR |
+| **2. Schema generated** | `knowledge-graph.schema.json` is written from the models and checked with `--check` (decision 1) | Generated | Every graph passes both the old and the new schema. The new schema is no looser than the old one: a review lists every difference | Wave 1 | `--check` passes locally. Adding it to CI waits for Governance | `mgmt-strategy-governance` for the CI step; `tech-delivery-practices-tooling` to add it | Small |
+| **3. Catalog models** | Models for each kind of front matter (capability, contract, policy, invariant, glossary, errors, log), for the specification header in comments, and for error-code and glossary rows. `validate_catalog.py` and `generate_catalog_index.py` read through them | Authored (models) | Every file's front matter loads to the same data as today. `validate_catalog.py` gives the same errors and the same coverage numbers as the baseline; `generate_catalog_index.py --check` passes | Wave 1 | 1,783 front-matter files and 699 specification headers load; 5,012 codes and the glossary rows load; checks unchanged | None beyond wave 0 | Medium |
+| **4. Tool design models** | One operations model shared by `validate_tools.py`, `generate_tools.py`, `tools_common.py` and `journey_apply.py`. The model stops at the design stage: no OpenAPI, no MCP schema | Models authored; assembled files stay generated | **Byte-for-byte**: `generate_tools.py --check` passes, so all 12 assembled files, and every one of the 2,973 + 1,719 described texts, are unchanged. `validate_tools.py` gives the baseline's 83 warnings and no new error | Wave 1 | 695 files and 3,006 operations load; byte-for-byte check passes | `tech-ai-agent-engineering` confirms the model stays at design (their condition) | Medium |
+| **5. RDF export** | `export_rdf.py` writes Turtle for all four graphs together (edges cross graphs), the definition records, and the journey structure above | Generated, never committed | Counts: 5,096 typed resources; 5,096 definition records; one qualified node per edge with props (11,435); plain triples equal to the number of distinct source-type-target triples, with the difference reported. **Reverse check:** the edges rebuilt from the RDF equal the YAML edges, props included. Every prop key is mapped or on the listed-keys warning | Waves 1 and M2 answered | Counts and reverse check exact on all four graphs | None | Medium |
+| **6. New shapes, warnings** | S1 to S6 ("First slice"), first for the hiring journey, then for all graphs. New rules only | Shapes authored; report generated | The report is checked by hand against the slice's capabilities; each finding is either real (listed for the owning agent) or a shape bug (fixed) | Wave 5 | Shapes run on all graphs; every finding sorted; no shape bug left. **This is the "initial validation" The Board's amendment refers to:** waves 5 and 6 both exited | Governance decision for a CI step and for when a warning becomes an error | Small to medium |
+| **7. Competency queries** | Query templates per kind, then one query and one expected answer per convertible question (see below) | Queries and expected answers authored; results generated | Each query's result is compared with the recorded answer. The recorded results are not changed by the run | Wave 5; steward question M1 | The pilot (the hiring journey's questions) matches or explains every difference; then batches by team until the 576 are done or set aside with a reason | Owning domain agents; `pt-product-ontology` (results never block a release) | Large: 576 questions, in batches of about 100 |
+| **8. Port existing checks, parallel run** | Each Python graph check gets a shape, grouped as below. Both run on the same content | Shapes authored; reports generated | **Same findings.** A comparison script matches every Python message with a SHACL result on the same node or edge. On top of real content, a set of *seeded faults* (copies of a graph with one deliberate error each, one per check) must be caught by both | **Waves 5 and 6 exited**, and a Governance decision allowing shapes to run in CI | Each group shows identical findings over the agreed run (question M3) and catches every seeded fault | `mgmt-strategy-governance`; `tech-delivery-practices-tooling` (CI); `tech-ai-agent-engineering` for the tool-design facts in the export | Large |
+| **9. Retire Python checks** | For each group that passed wave 8, the Python check is removed and the shape becomes the check | Authored (deletions) | The shape's report equals the last Python output for that group | Wave 8 exit for that group | The group's Python code is gone; CLAUDE.md "Checks" and `.github/workflows/checks.yml` updated | Governance decision to turn the shape's warnings into errors | Small per group |
+| **Side step: Neo4j loader** | A loader from `graph.yaml` through the models into a local Neo4j | Authored script; data is a copy | Node and relationship counts equal 5,096 and 16,543 | Wave 1 | Documented; not in CI | `tech-architecture-standards` (licence) | Small |
+
+**The check groups for waves 8 and 9** (from the scripts as they stand):
+
+| Group | Comes from | In SHACL as |
+| --- | --- | --- |
+| A. Ids: prefix of the file, duplicate ids, edges to missing nodes | `validate_graphs.py` | Core shapes over the definition records and the node types |
+| B. Abstract journeys and slots: keys, no roles, no home domain, `is_a`, slot not `part_of` and unowned | `validate_graphs.py` | Core shapes |
+| C. Concrete journeys and deviations: every shape stage present once, in order; slots filled or recorded; added or omitted capabilities recorded; a deviation that matches no real difference | `validate_graphs.py` | SHACL-SPARQL constraints. The hardest group; it goes last |
+| D. Branches and variants: keys, stage ranges, `rejoins`, `replaces` and `adds`, `omits`, variant roles, every branch used | `validate_graphs.py` | Mostly core shapes on the branch and qualified-edge nodes; ranges and "used" as SHACL-SPARQL |
+| E. Catalog to graph: `graph_nodes` resolve, a capability entry has a graph node, a contract's capability exists, a rule a contract enforces has a `governed_by` edge, a graph node's catalog sources exist | `validate_catalog.py` | Core shapes, once the export also writes the front-matter facts (a separate named graph, `<BASE>/catalog`) |
+| F. Tool design to graph: capability exists and is the team's, mode and provider equal the graph's, roles and inputs and outputs are graph nodes, approvals per mode, events' counterparts | `validate_tools.py` | Core shapes, once the export writes the operations' facts (named graph `<BASE>/tools`). Approval-per-mode is a set of conditional shapes |
+
+What stays in Python, with the reason, is in "What stays in Python" above.
+
+### Converting the competency questions
+
+- **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.
+- **The owning domain agent fills them in** for the questions in its domain: the starting node, the template, and the expected sets taken from the recorded *Answer*. Knowledge Engineering reviews each query. This is the recommendation in question M1.
+- **Where they live:** beside the questions, one folder per team, `domain-models/competency-queries/<question id>.rq` and `<question id>.expected.yaml`. The question file gets only a pointer line.
+- **The recorded results stay.** "Answered today: yes, partly, no" is the result of a reading test on a known date, and the query does not overwrite it. The run writes a generated report: for each question, whether the query matched its expected sets. A difference goes to the owning agent, who decides whether the graph, the expected answer or the recorded result is wrong, and records any change with a date.
+- **Retesting.** Questions already flagged for retest (about 170 mentions of "retest" across the four files) are run first. A match on the graph part does not by itself turn "partly" into "yes", because many "partly" results come from the contract side; that waits for the contract-table check.
+- **Order:** the hiring journey's questions as the pilot (they have the clearest recorded answers), then team by team.
+- **Never a release gate.** The report goes to the Product Team's Catalog stewardship for its pre-release report (`pt-product-ontology`'s concern, not decided).
+
+### Rollback
+
+- **Waves 0 to 4** change only scripts. The authored files are untouched, so rollback is reverting the PR. Wave 2 also restores the hand-kept schema from history.
+- **Waves 5 to 7** add files and outputs that nothing else depends on. Rollback is deleting them.
+- **Wave 8** runs beside the Python checks, which stay in force. Rollback is removing the shapes.
+- **Wave 9** is the only wave that removes something. Each group is retired in its own PR, so one group can be restored by reverting that PR, and the seeded faults show at once whether the restored check works.
+
+### Preconditions not decided (stated, not decided here)
+
+- Guideline changes need the Standards subdomain (`mgmt-shared-operations`).
+- Adding any check to CI, and turning a warning into an error, need a Governance decision (`mgmt-strategy-governance`). Waves 2, 6, 8 and 9 wait for it at their CI step.
+- Competency tests must not block a release (`pt-product-ontology`'s concern).
+- The operations model stops at the design stage (`tech-ai-agent-engineering`'s concern). Wave 8 group F exports operations' facts only to check them; that needs their agreement.
+- This repository is the Durion Product Team's product: the plan needs agreement from `pt-product-ontology` before wave 1 starts.
+
+### Questions for the steward about the migration
+
+Only questions whose answer changes the plan.
+
+- **M1. Who writes the competency queries and their expected answers?**
+  - (a) Knowledge Engineering writes the templates; each owning domain agent writes its questions' queries and expected answers; Knowledge Engineering reviews.
+  - (b) Knowledge Engineering writes all 576.
+  - (c) Only the questions a team chooses, as `pt-product-ontology` proposed for Product Teams.
+
+  **Recommendation: (a).** The owning agent knows what the answer must contain; (b) puts other domains' meaning in our hands; (c) leaves this repository's coverage unknown.
+- **M2. Prop keys the schema README does not list** (for example `hands_from`, and any others wave 1 finds).
+  - (a) List every key in use as it is, in the models and the schema README, with no change to the data.
+  - (b) Clean up or rename keys first, then migrate.
+
+  **Recommendation: (a).** It changes no file another team keeps, and makes wave 1's equal-data proof possible. Cleaning up can follow as ordinary proposals.
+- **M3. How long the parallel run lasts before a Python check is retired.**
+  - (a) Until the check group has given identical findings on every change merged to `main` over an agreed number of changes, and caught every seeded fault.
+  - (b) A fixed calendar period.
+  - (c) One run on today's content plus the seeded faults.
+
+  **Recommendation: (a)**, with the number of changes set by the Governance decision on CI. It measures agreement on real edits, not on time passing.
 
 ## Changes to the guidelines this would need
 
@@ -253,7 +420,7 @@ Only questions whose answer changes the design.
    - (b) Port every graph check to SHACL after a period running both.
    - (c) SHACL locally only.
 
-   **Recommendation: (a).**
+   **Recommendation: (a).** The Board chose (a) and then amended it on 11 December 2026: after the first step is validated, the existing checks move to SHACL as well (see "Decided since").
 
 ## Cross-team conflicts
 
@@ -273,6 +440,7 @@ None of these changes a journey's stages, a capability's owner or a specificatio
 - The props the schema README does not list (`hands_to`, `hands_from` and any others the models find) need listing or removing before unknown keys can become errors. That is a schema question for Knowledge Engineering, and it touches every team's graph.
 - Guide 8 step 18 proposes node and edge types (`Operation`, `Permission`, `Event`, `State`, and others) that differ from the representation the schema README uses (`Document` with `props.kind`). The vocabulary follows the README until one is chosen.
 - Competency questions flagged for retest (CLAUDE.md, known gaps) would be the natural next queries after the slice.
+- The migration plan's waves 8 and 9 would also change `scripts/validate_graphs.py`, `validate_catalog.py` and `validate_tools.py` (checks removed group by group), and add `competency-queries/` folders to the four teams' `domain-models/`.
 
 ## Review by the ontology topic (11 December 2026)
 
