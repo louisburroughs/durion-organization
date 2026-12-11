@@ -70,6 +70,8 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | An admission or a decline is to be recorded and no placement has been made | `tech.not-ready.placement-not-received` | Nothing is recorded | Wait for Talent acquisition's placement |
 | An admission or a decline is to be recorded and the team has not decided by consensus | `tech.not-ready.admission-consensus-not-reached` | Nothing is recorded and nobody is handed on | Reach the decision through Consensus decision-making first |
 | A decline is to be recorded without a team-level reason, or with a comparison of people | `tech.not-ready.decline-reason-not-team-level` | The decline is not recorded | State a team-level reason that compares no people |
+| A decline record is to be disposed of while a legal hold covers it | `tech.declined.decline-record-under-legal-hold` (Proposed, fourth open register; P-29) | The record is kept, unchanged (guarantee 8) | Wait until Records management & retention lifts the hold |
+| A decline record is to be disposed of before its keeping period has passed | `tech.not-ready.decline-record-retention-period-not-passed` (Proposed, fourth open register; P-74) | The record is kept (guarantee 8) | Dispose of it at the later of 2 years from the decline and 1 year after employment ends, or the hold's end |
 
 ## Rules enforced
 

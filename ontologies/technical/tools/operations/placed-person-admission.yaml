@@ -107,6 +107,77 @@ operations:
     open: true
     open_note: "Where a decline record is kept is open (contract open question 4). How long it is kept is decided (P-74: 2 years, or 1 year after employment ends if later); there is no waiting period before a further ask (P-73); for a person declined at placement the change a further ask states is never a readiness finding (tech4-068)."
 
+  # Proposal (fourth open register, tech4-036; designed by tech-talent-development, adopted by
+  # tech-team-management on the tmlu-record-keeping pattern). Rests on P-74 and P-29 (drafts).
+  - id: "tech:operation/placed-person-admission/record-decline-record-legal-hold"
+    purpose: "Record that a legal hold is applied to, or lifted from, a decline record the team keeps."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that a legal hold covers a decline record,
+      or that the hold is lifted, so that disposal is suspended or returns to its date (P-29).
+    when_not_to_use: >-
+      The team sets no hold of its own and lifts none by itself. It changes nothing in the record and gives
+      the record to nobody.
+    inputs:
+      - fact: "That a legal hold covers a decline record, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it to Membership & hiring; the same gap as for TMLU records (tmlu-record-keeping contract, open question 1)."
+    outputs:
+      - fact: "That a legal hold is applied or lifted on a decline record"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+    preconditions: []
+    guarantees: [8]
+    errors: []
+    permission: "tech:permission/placed-person-admission/record-decline-record-legal-hold"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "A Proposal. How the hold reaches the team and how the team confirms it is applied are not described. P-29 is a draft the agent flags as needing evidence."
+
+  - id: "tech:operation/placed-person-admission/dispose-decline-record"
+    purpose: "Dispose of a decline record when its keeping period has passed and no legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when 2 years have passed since the decline, or 1 year since the person's employment ended if
+      that is later (P-74), and no legal hold covers the record; after a hold, at the later of the hold's
+      end and that date (P-29).
+    when_not_to_use: >-
+      Never while a legal hold applies or before the period has passed: the record is kept, unchanged.
+    inputs:
+      - fact: "The date of the decline and, where it has ended, the date the person's employment ended"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "The decline date is in the record; the end of employment comes from the Management Team's records and no context-map row carries it to Membership & hiring (open)."
+      - fact: "That a legal hold covers a decline record, or no longer does"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "As recorded by record-decline-record-legal-hold."
+    outputs:
+      - fact: "That a decline record has been disposed of"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "tech.declined.decline-record-under-legal-hold"
+      - "tech.not-ready.decline-record-retention-period-not-passed"
+    permission: "tech:permission/placed-person-admission/dispose-decline-record"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "A Proposal. The two error codes are proposed for errors.md and the contract (listed in the fourth register's notes). Confirmation of a disposal to Records management & retention is not described. P-74 and P-29 are drafts; evidence still needed."
+
   - id: "tech:operation/placed-person-admission/read-admission-status"
     purpose: "Read whether a placed person's admission is awaiting a decision, admitted or declined."
     kind: query
@@ -145,5 +216,5 @@ events: []
 
 open_questions:
   - "No event is written for the decline's crossing to Talent acquisition: the context-map row exists, no cross-domain contract is written (contract open question 2)."
-  - "Where a decline record is kept is open (contract open question 4); how long it is kept is decided by P-74 (10 December 2026), a legal hold overrides disposal (P-29, fourth open register), and no operation yet disposes of it or applies a hold."
+  - "Where a decline record is kept is open (contract open question 4); how long it is kept is decided by P-74 (10 December 2026), a legal hold overrides disposal (P-29, fourth open register); record-decline-record-legal-hold and dispose-decline-record are Proposals (tech4-036)."
   - "Placements and declines are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
