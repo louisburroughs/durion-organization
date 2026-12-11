@@ -10,21 +10,21 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Access review](access-review.feature) | 4 scenarios. | draft |
 | [Access revocation](access-revocation.feature) | 14 scenarios. | draft |
 | [Analytics data-use guidance](analytics-data-use-guidance.feature) | 7 scenarios. | draft |
-| [Analytics method library](analytics-method-library.feature) | 9 scenarios. | draft |
-| [Analytics training delivery](analytics-training-delivery.feature) | 9 scenarios. | draft |
+| [Analytics method library](analytics-method-library.feature) | 11 scenarios. | draft |
+| [Analytics training delivery](analytics-training-delivery.feature) | 11 scenarios. | draft |
 | [Anonymised pattern sharing](anonymised-pattern-sharing.feature) | 7 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 8 scenarios. | draft |
 | [Application intake](application-intake.feature) | 4 scenarios. | draft |
 | [Breach notification](breach-notification.feature) | 12 scenarios. | draft |
-| [Budget and limit guidance](budget-and-limit-guidance.feature) | 7 scenarios. | draft |
+| [Budget and limit guidance](budget-and-limit-guidance.feature) | 8 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 9 scenarios. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 5 scenarios. | draft |
 | [Business data ownership assignment](business-data-ownership-assignment.feature) | 6 scenarios. | draft |
 | [Complaint route signposting](complaint-route-signposting.feature) | 4 scenarios. | draft |
-| [Compliant-path design](compliant-path-design.feature) | 7 scenarios. | draft |
+| [Compliant-path design](compliant-path-design.feature) | 8 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 9 scenarios. | draft |
 | [Consensus facilitation](consensus-facilitation.feature) | 13 scenarios. | draft |
-| [Contract drafting](contract-drafting.feature) | 11 scenarios. | draft |
+| [Contract drafting](contract-drafting.feature) | 12 scenarios. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 9 scenarios. | draft |
 | [Contract negotiation support](contract-negotiation-support.feature) | 5 scenarios. | draft |
 | [Contract obligation advice](contract-obligation-advice.feature) | 7 scenarios. | draft |
@@ -45,11 +45,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Dispute case support](dispute-case-support.feature) | 7 scenarios. | draft |
 | [Escalation process history](escalation-process-history.feature) | 9 scenarios. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.feature) | 10 scenarios. | draft |
-| [Escalation to Management Team](escalation-to-management-team.feature) | 9 scenarios. | draft |
+| [Escalation to Management Team](escalation-to-management-team.feature) | 11 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 8 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 9 scenarios. | draft |
 | [External training programme sourcing](external-training-programme-sourcing.feature) | 7 scenarios. | draft |
-| [Funding and phasing options](funding-and-phasing-options.feature) | 6 scenarios. | draft |
+| [Funding and phasing options](funding-and-phasing-options.feature) | 7 scenarios. | draft |
 | [Goal and measure-setting methods](goal-and-measure-setting-methods.feature) | 4 scenarios. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 9 scenarios. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 7 scenarios. | draft |
@@ -62,14 +62,14 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Legal awareness training](legal-awareness-training.feature) | 7 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 9 scenarios. | draft |
 | [Legal hold handling](legal-hold-handling.feature) | 12 scenarios. | draft |
-| [Legal hold requests](legal-hold-requests.feature) | 7 scenarios. | draft |
+| [Legal hold requests](legal-hold-requests.feature) | 9 scenarios. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.feature) | 6 scenarios. | draft |
 | [Licence clearance recording](licence-clearance-recording.feature) | 6 scenarios. | draft |
 | [Market and competitor research methods](market-and-competitor-research-methods.feature) | 4 scenarios. | draft |
 | [Marketing compliance guidance](marketing-compliance-guidance.feature) | 8 scenarios. | draft |
-| [Marketing method library](marketing-method-library.feature) | 12 scenarios. | draft |
-| [Marketing template provision](marketing-template-provision.feature) | 10 scenarios. | draft |
-| [Marketing training delivery](marketing-training-delivery.feature) | 10 scenarios. | draft |
+| [Marketing method library](marketing-method-library.feature) | 14 scenarios. | draft |
+| [Marketing template provision](marketing-template-provision.feature) | 12 scenarios. | draft |
+| [Marketing training delivery](marketing-training-delivery.feature) | 12 scenarios. | draft |
 | [Conflict coaching suitability check](mediation-suitability-screening.feature) | 8 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 6 scenarios. | draft |
 | [Member selection](member-selection.feature) | 8 scenarios. | draft |
@@ -97,16 +97,16 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Progress tracking](progress-tracking.feature) | 6 scenarios. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.feature) | 5 scenarios. | draft |
 | [Quarterly TMLU review facilitation](quarterly-tmlu-review-facilitation.feature) | 7 scenarios. | draft |
-| [Quote comparison](quote-comparison.feature) | 10 scenarios. | draft |
+| [Quote comparison](quote-comparison.feature) | 11 scenarios. | draft |
 | [Records disposal](records-disposal.feature) | 7 scenarios. | draft |
 | [Records production](records-production.feature) | 4 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 8 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 6 scenarios. | draft |
-| [Renewal and exit advice](renewal-and-exit-advice.feature) | 11 scenarios. | draft |
+| [Renewal and exit advice](renewal-and-exit-advice.feature) | 12 scenarios. | draft |
 | [Reporting standards definition](reporting-standards-definition.feature) | 7 scenarios. | draft |
 | [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
-| [Responsibility allocation](responsibility-allocation.feature) | 7 scenarios. | draft |
+| [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | draft |
 | [Restricted repository management](restricted-repository-management.feature) | 5 scenarios. | draft |
 | [Retention schedule management](retention-schedule-management.feature) | 5 scenarios. | draft |
@@ -114,33 +114,33 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Screening criteria definition](screening-criteria-definition.feature) | 6 scenarios. | draft |
 | [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
 | [Security incident escalation](security-incident-escalation.feature) | 6 scenarios. | draft |
-| [Security incident response](security-incident-response.feature) | 11 scenarios. | draft |
+| [Security incident response](security-incident-response.feature) | 13 scenarios. | draft |
 | [Security monitoring](security-monitoring.feature) | 6 scenarios. | draft |
 | [Security policy and standards](security-policy-and-standards.feature) | 9 scenarios. | draft |
 | [Security risk assessment](security-risk-assessment.feature) | 5 scenarios. | draft |
 | [Security testing](security-testing.feature) | 4 scenarios. | draft |
-| [Service catalog publication](service-catalog-publication.feature) | 7 scenarios. | draft |
+| [Service catalog publication](service-catalog-publication.feature) | 8 scenarios. | draft |
 | [Service level definition](service-level-definition.feature) | 11 scenarios. | draft |
 | [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | draft |
 | [Service request intake](service-request-intake.feature) | 10 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
-| [Service usage recording](service-usage-recording.feature) | 7 scenarios. | draft |
-| [Signature routing](signature-routing.feature) | 16 scenarios. | draft |
-| [Sourcing options advice](sourcing-options-advice.feature) | 8 scenarios. | draft |
+| [Service usage recording](service-usage-recording.feature) | 8 scenarios. | draft |
+| [Signature routing](signature-routing.feature) | 26 scenarios. | draft |
+| [Sourcing options advice](sourcing-options-advice.feature) | 10 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 6 scenarios. | draft |
 | [Subscription-end data handling](subscription-end-data-handling.feature) | 6 scenarios. | draft |
 | [Team capacity planning](team-capacity-planning.feature) | 6 scenarios. | draft |
 | [Team coaching](team-coaching.feature) | 6 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 5 scenarios. | draft |
 | [Team process improvement](team-process-improvement.feature) | 7 scenarios. | draft |
-| [Team risk reporting](team-risk-reporting.feature) | 6 scenarios. | draft |
-| [Team usage reporting](team-usage-reporting.feature) | 10 scenarios. | draft |
+| [Team risk reporting](team-risk-reporting.feature) | 8 scenarios. | draft |
+| [Team usage reporting](team-usage-reporting.feature) | 13 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 6 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 8 scenarios. | draft |
 | [TMLU needs identification](tmlu-needs-identification.feature) | 6 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 11 scenarios. | draft |
 | [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 6 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 11 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 13 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 8 scenarios. | draft |
 | [Trade compliance advice](trade-compliance-advice.feature) | 6 scenarios. | draft |
 | [Training provider review](training-provider-review.feature) | 5 scenarios. | draft |
@@ -149,7 +149,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Vendor dependency advice](vendor-dependency-advice.feature) | 7 scenarios. | draft |
 | [Vendor performance review guidance](vendor-performance-review-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 10 scenarios. | draft |
-| [Vendor security requirements](vendor-security-requirements.feature) | 8 scenarios. | draft |
+| [Vendor security requirements](vendor-security-requirements.feature) | 11 scenarios. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.feature) | 5 scenarios. | draft |
-| [Vulnerability tracking](vulnerability-tracking.feature) | 9 scenarios. | draft |
+| [Vulnerability tracking](vulnerability-tracking.feature) | 11 scenarios. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.feature) | 5 scenarios. | draft |
