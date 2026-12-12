@@ -1,0 +1,21 @@
+# Competency query mgmt-hiring-03 (template: impact)
+# If the policy 'Hire approval on published conditions only' changes, which capabilities,
+# specifications and contracts have to be reviewed?
+# Start: mgmt:policy/hire-approval-on-published-conditions, across all journeys (no journey block).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/hire-approval-on-published-conditions> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # A capability that fills a slot the rule governs.
+    ?answer dv:is_a ?slot .
+    ?slot dv:governed_by <https://ontology.durion.invalid/mgmt/policy/hire-approval-on-published-conditions> .
+    BIND("is_a slot" AS ?via)
+  }
+}

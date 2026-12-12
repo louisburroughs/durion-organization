@@ -1,0 +1,14 @@
+question: mgmt-hiring-04
+kind: impact
+template: custom
+start: mgmt:capability/role-and-pay-frameworks
+must_contain:
+  - mgmt:capability/offer-of-employment
+  - mgmt:capability/new-hire-intake
+  - mgmt:capability/employment-agreements
+  - bss:capability/role-and-pay-framework-alignment
+  - bss:capability/hiring-and-interviewing-training
+  - pt:capability/operating-budget-planning
+  - mgmt:capability/payroll-processing
+basis: Answer recorded 4 December 2026 (mgmt-hiring-04, answered yes)
+note: Custom because the impact template starts from a rule (governed_by) and this question starts from a capability and follows incoming requires and precedes. payroll-processing was kept to show the recorded Gap (no edge to role-and-pay-frameworks); the pilot run of 12 December 2026 matched, so that edge now exists and the graph gap is closed. Mapping the capabilities to journey stages and the governing policy are read separately; which rate applies to an offer already made is a specification question outside the graph test.

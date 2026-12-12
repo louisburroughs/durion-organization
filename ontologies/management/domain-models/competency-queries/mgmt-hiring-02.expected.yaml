@@ -1,0 +1,10 @@
+question: mgmt-hiring-02
+kind: dependency
+template: custom
+start: mgmt:capability/payroll-processing
+must_contain:
+  - mgmt:capability/employment-agreements
+  - mgmt:capability/employment-eligibility-verification
+  - mgmt:capability/employee-record-keeping
+basis: Answer recorded 4 December 2026 (mgmt-hiring-02, answered partly)
+note: Custom because the question starts from three capabilities of one stage (payroll-processing, payroll-tax-withholding, benefits-administration), not one; the dependency template is widened with VALUES. The recorded answer comes from stage order only (stages 4, 5, 6 before stage 7); the recorded Gap says no requires or precedes edge joins these capabilities, so all three expected nodes are kept to show that gap as a difference. Whether unverified eligibility blocks set-up is not stated, so it is not in must_contain as a precondition in its own right.

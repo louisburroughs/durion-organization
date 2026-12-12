@@ -1,0 +1,20 @@
+# Competency query pt-hiring-05 (template: placement)
+# Where does the check of a planned hire against the team's budget sit, which role is accountable
+# for it, and where does the cost of the planned hire come from?
+# Start: pt:capability/operating-budget-planning (the capability stage 2 of pt:journey/member-hiring
+# uses). Follows `part_of` up to the domain and `owned_by`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # Where it sits: subdomain, then domain.
+    <https://ontology.durion.invalid/pt/capability/operating-budget-planning> dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    <https://ontology.durion.invalid/pt/capability/operating-budget-planning> dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

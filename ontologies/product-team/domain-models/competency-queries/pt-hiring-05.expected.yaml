@@ -1,0 +1,10 @@
+question: pt-hiring-05
+kind: placement
+template: placement
+start: pt:capability/operating-budget-planning
+must_contain:
+  - pt:subdomain/team-budget-pl
+  - pt:domain/finance
+  - pt:role/team-finance-steward
+basis: Answer recorded 4 December 2026
+note: Contributors block removed; the stage-2 roles the answer lists (including bss:role/pricing-and-budget-advisor) are in the journey's props.stages, not relates_to edges. Where the cost of the planned hire comes from is contract text (Inputs) and a missing context-map row, not a graph edge, so it is not tested.

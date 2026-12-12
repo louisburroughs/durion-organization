@@ -1,0 +1,10 @@
+question: mgmt-hiring-05
+kind: placement
+template: placement
+start: mgmt:capability/offer-of-employment
+must_contain:
+  - mgmt:subdomain/talent-acquisition
+  - mgmt:role/people-and-pay-framework-steward
+  - mgmt:role/employment-and-separation-officer
+basis: Answer recorded 4 December 2026 (mgmt-hiring-05, answered partly)
+note: The third part (which role may make a binding offer) is not decided (Management domain map open question 7; error code mgmt.undecided.offer-authority-not-named), so no node is expected for it; the recorded Gap says no edge joins the capability to Governance or a signing-authority capability. The catalog-versus-graph disagreement is outside the graph test. All roles are candidates.

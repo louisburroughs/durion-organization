@@ -1,0 +1,14 @@
+question: mgmt-hiring-01
+kind: dependency
+template: dependency
+start: mgmt:capability/employment-agreements
+must_contain:
+  - mgmt:capability/new-hire-intake
+  - mgmt:capability/role-and-pay-frameworks
+  - pt:capability/member-selection-and-hiring
+  - mgmt:capability/conditions-of-employment-publication
+  - mgmt:capability/pre-employment-background-check
+  - mgmt:capability/offer-of-employment
+  - mgmt:capability/employment-eligibility-verification
+basis: Answer recorded 4 December 2026 (mgmt-hiring-01, answered yes), with the order decided in open-register/FINAL-SET.md mgmt-094 (9 December 2026)
+note: Uses dv:requires+ because the answer names intake's own preconditions (member selection, conditions publication). Changed 12 December 2026 after the pilot run - the 4 December answer put eligibility verification after the agreement, but mgmt-094 (9 December 2026) puts eligibility verification and the background check before hire approval and the agreement, so it moved from must_not_contain to must_contain. The contract check (new-hire-intake Guarantee 4) is not part of the graph test.

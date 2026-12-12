@@ -1,0 +1,14 @@
+question: mgmt-hiring-03
+kind: impact
+template: impact
+start: mgmt:policy/hire-approval-on-published-conditions
+must_contain:
+  - mgmt:capability/new-hire-intake
+  - mgmt:capability/conditions-of-employment-publication
+  - mgmt:capability/employment-eligibility-verification
+  - mgmt:capability/pre-employment-background-check
+  - mgmt:capability/offer-of-employment
+  - mgmt:subdomain/talent-acquisition
+  - mgmt:capability/employment-agreements
+basis: Answer recorded 4 December 2026 (mgmt-hiring-03, answered partly)
+note: The journey block is removed because the question covers every node the rule governs. employment-agreements was kept to show the recorded Gap (no governed_by edge to this policy); the pilot run of 12 December 2026 matched, so that edge now exists and the graph gap is closed. Specifications and contracts (documented_by), the glossary term and the Product Team's dependency through the cross-domain contract are not part of the graph test.

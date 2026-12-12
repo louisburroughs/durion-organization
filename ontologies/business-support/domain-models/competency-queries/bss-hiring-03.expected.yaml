@@ -1,0 +1,14 @@
+question: bss-hiring-03
+kind: impact
+template: impact
+start: mgmt:policy/published-roles-and-base-pay
+must_contain:
+  - bss:capability/role-and-pay-framework-alignment
+  - bss:capability/hiring-and-interviewing-training
+basis: Answer recorded 4 December 2026 (bss-hiring-03, competency-questions.md)
+note: >-
+  Graph half only: the two capabilities that must act, which the Answer finds both governed_by the
+  policy and requiring mgmt:capability/role-and-pay-frameworks (the query follows the first; the
+  result may also hold other teams' capabilities, which is not a failure). How People Enablement
+  learns of a change (Gap 1, no agreed message) and what happens to an open vacancy (Gap 2,
+  bss.undecided.framework-change-during-open-vacancy) are contract-side and not in the sets.

@@ -39,6 +39,9 @@ jobs:
         run: python scripts/generate_tools.py --check
       - name: Diagrams match the context maps and graphs
         run: python scripts/generate_diagrams.py --check
+      - name: Competency query files can run
+        # A query file that cannot run fails the main check (Governance, 11 December 2026). Fast: no export.
+        run: python scripts/run_competency_queries.py --check-files
       - name: RDF export matches the graphs (report only)
         # A report that does not fail CI, as Governance decided for a new check of this kind (11 December 2026).
         continue-on-error: true
@@ -48,3 +51,19 @@ jobs:
         # group becomes an error after five clean runs in a row on main.
         continue-on-error: true
         run: python scripts/validate_shapes.py
+
+  competency-queries:
+    # The results of the competency queries never fail CI and run in their own job (Governance, 11 December
+    # 2026). A difference goes to the question's owning agent; the recorded results are never changed by it.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML, Pydantic and rdflib
+        run: python -m pip install pyyaml "pydantic==2.13.5" "rdflib==7.6.0"
+      - name: Competency queries against the graphs (report only)
+        continue-on-error: true
+        run: python scripts/run_competency_queries.py

@@ -1,0 +1,20 @@
+# Competency query bss-hiring-02 (template: impact, journey block removed: the question covers every team)
+# If the policy 'screening is advisory' changes, which capabilities, subdomains, terms and contract
+# clauses, in any team, have to be looked at again?
+# Start: bss:policy/screening-is-advisory. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/bss/policy/screening-is-advisory> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # A capability that fills a slot the rule governs.
+    ?answer dv:is_a ?slot .
+    ?slot dv:governed_by <https://ontology.durion.invalid/bss/policy/screening-is-advisory> .
+    BIND("is_a slot" AS ?via)
+  }
+}

@@ -1,0 +1,25 @@
+# Competency query mgmt-hiring-02 (template: custom, from dependency)
+# What must be true before a new hire is set up on payroll, tax withholding and benefits?
+# Start: the three capabilities of the set-up stage (mgmt:journey/new-hire-employment stage 7),
+# not one capability, so the dependency template is widened with VALUES.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/payroll-processing>
+    <https://ontology.durion.invalid/mgmt/capability/payroll-tax-withholding>
+    <https://ontology.durion.invalid/mgmt/capability/benefits-administration>
+  }
+  {
+    # What a set-up capability requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before a set-up capability without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

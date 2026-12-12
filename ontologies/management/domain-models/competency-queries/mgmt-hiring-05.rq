@@ -1,0 +1,26 @@
+# Competency query mgmt-hiring-05 (template: placement)
+# Where does the offer of employment sit, which role is accountable for it, and which role may
+# make an offer that binds the corporation?
+# Start: mgmt:capability/offer-of-employment, with contributing roles.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # Where it sits: subdomain, then domain.
+    <https://ontology.durion.invalid/mgmt/capability/offer-of-employment> dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    <https://ontology.durion.invalid/mgmt/capability/offer-of-employment> dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to <https://ontology.durion.invalid/mgmt/capability/offer-of-employment> ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

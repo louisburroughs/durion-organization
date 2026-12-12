@@ -1,0 +1,14 @@
+# Competency query bss-hiring-03 (template: impact, slot and journey blocks removed: no slot is involved and the question is not about one journey)
+# When the Management Team changes a role or pay framework, which People Enablement capabilities
+# must act, how does People Enablement learn of the change, and what happens to a vacancy that is
+# already open?
+# Start: mgmt:policy/published-roles-and-base-pay. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/published-roles-and-base-pay> .
+    BIND("governed_by" AS ?via)
+  }
+}

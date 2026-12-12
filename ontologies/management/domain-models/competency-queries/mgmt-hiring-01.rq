@@ -1,0 +1,20 @@
+# Competency query mgmt-hiring-01 (template: dependency)
+# What must be true before an employment agreement is prepared for a person a team has selected?
+# Start: mgmt:capability/employment-agreements. `dv:requires+` follows the chain of preconditions,
+# because the recorded answer names intake's own preconditions too.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # What the start requires, directly or through a chain.
+    <https://ontology.durion.invalid/mgmt/capability/employment-agreements> dv:requires+ ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes <https://ontology.durion.invalid/mgmt/capability/employment-agreements> .
+    BIND("precedes" AS ?via)
+  }
+}

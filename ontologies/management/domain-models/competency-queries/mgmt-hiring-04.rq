@@ -1,0 +1,22 @@
+# Competency query mgmt-hiring-04 (template: custom)
+# If a published base pay rate changes, which steps of the hiring journey carry the rate and so
+# are affected?
+# Start: mgmt:capability/role-and-pay-frameworks (the rate is a capability's output, not a rule).
+# Answer: the capabilities that require it (incoming `requires`) or come before it (incoming
+# `precedes`), in any graph.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A capability that carries the rate because it requires the framework.
+    ?answer dv:requires <https://ontology.durion.invalid/mgmt/capability/role-and-pay-frameworks> .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A capability that comes before the framework.
+    ?answer dv:precedes <https://ontology.durion.invalid/mgmt/capability/role-and-pay-frameworks> .
+    BIND("precedes" AS ?via)
+  }
+}

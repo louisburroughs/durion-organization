@@ -1,0 +1,25 @@
+# Competency query bss-hiring-01 (template: dependency)
+# What must be true before preliminary candidate screening can start for a team's role, and which
+# of those conditions is produced by another capability?
+# Start: bss:capability/preliminary-candidate-screening. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # What the start requires.
+    <https://ontology.durion.invalid/bss/capability/preliminary-candidate-screening> dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes <https://ontology.durion.invalid/bss/capability/preliminary-candidate-screening> .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What sets the start off (the team's request for screening).
+    ?answer dv:triggers <https://ontology.durion.invalid/bss/capability/preliminary-candidate-screening> .
+    BIND("triggered by" AS ?via)
+  }
+}

@@ -1,0 +1,17 @@
+question: bss-hiring-02
+kind: impact
+template: impact
+start: bss:policy/screening-is-advisory
+must_contain:
+  - bss:subdomain/candidate-screening-support
+  - bss:capability/preliminary-candidate-screening
+  - bss:capability/hiring-and-interviewing-training
+  - mgmt:capability/hiring-procedures
+  - mgmt:capability/new-hire-intake
+  - pt:capability/member-selection-and-hiring
+basis: Answer recorded 4 December 2026 (bss-hiring-02, competency-questions.md)
+note: >-
+  Graph half only. The term bss:term/advice-as-opposed-to-approval (reached by relates_to from a
+  Concept, glossary side) and the contract clauses (precondition 2, guarantees 1, 3 and 4, the
+  cross-domain contract's Permitted interactions) are left out; the Gap records that clauses are
+  found only by reading each contract's 'Rules enforced' section.

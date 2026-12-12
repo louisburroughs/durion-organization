@@ -1,0 +1,20 @@
+# Competency query pt-hiring-01 (template: dependency)
+# What must be true before the team can select a candidate (stage 5), and which capability makes
+# each of those things true?
+# Start: pt:capability/member-selection-and-hiring. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # What the start requires.
+    <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring> dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring> .
+    BIND("precedes" AS ?via)
+  }
+}

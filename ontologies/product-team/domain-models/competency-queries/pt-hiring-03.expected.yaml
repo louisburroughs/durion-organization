@@ -1,0 +1,15 @@
+question: pt-hiring-03
+kind: impact
+template: impact
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - pt:capability/consensus-decision-making
+  - pt:capability/member-selection-and-hiring
+  - pt:capability/operating-budget-planning
+  - pt:capability/responsibility-allocation
+  - bss:capability/budget-planning-advice
+  - bss:capability/hiring-and-interviewing-training
+  - bss:capability/preliminary-candidate-screening
+  - mgmt:capability/hiring-procedures
+basis: Answer recorded 4 December 2026
+note: Journey pt:journey/member-hiring. The slot block is kept because fillers of the common hiring shape reach rules only through is_a. The answer also names pt:subdomain/consensus-decisions-escalation, which the journey does not use, so the journey filter drops it and it is left out. The guarantees and scenarios a rule shows in are contract text and are not tested.
