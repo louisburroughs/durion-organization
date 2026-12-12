@@ -679,7 +679,7 @@ What the work found:
 - **An rdflib limit.** When a nested group, such as a `UNION`, sits inside `FILTER NOT EXISTS`, rdflib loses the outer query's bindings, and every deviation was reported as matching nothing. C14 is therefore written as six constraints, one per kind of deviation, with the same name and message. The shapes are harder to read than the Python, as "What stays in Python" expected; the comments say what each query checks.
 - **Inner results.** A core shape that uses `sh:node` also returns the inner shape's results as details; `validate_shapes.py` now reports only the outer result.
 
-**Group F: AI & Agent Engineering's answer** (asked 12 December 2026; a *Proposal*, not yet confirmed by The Board). The agent agrees that the export writes the operations' facts into a separate named graph, only for the group F checks, and does not see this as breaking its wave 4 condition. It sets four conditions:
+**Group F: AI & Agent Engineering's answer** (asked 12 December 2026; confirmed by The Board the same day with the changes below). The agent agrees that the export writes the operations' facts into a separate named graph, only for the group F checks, and does not see this as breaking its wave 4 condition. It sets four conditions:
 
 1. only the fields `validate_tools.py` reads;
 2. no new vocabulary that looks like an interface: no terms such as `inputSchema`, `tool`, `parameters` or `paths`, and no JSON types or descriptions;
@@ -695,9 +695,17 @@ It lists the most the export may carry:
 
 Prose stays out. It also asks who decides that wave 9 may delete the group F Python checks.
 
+**Knowledge Engineering's review and The Board's decision** (12 December 2026). Asked by The Board for an independent view, Knowledge Engineering agreed with all four conditions and checked the field list against `validate_tools.py`. The list left out facts the approval-per-mode rule reads, and it carried two that no check reads. It proposed three changes, and AI & Agent Engineering agreed to all three:
+
+- **P1, the field list.** Add the approval's moment (before or after the action takes effect), each operation's own mode, whether an operation has an approval at all, and whether its approver is named only in words (a yes or no; the words stay out). Drop the per-file secondary mode and the roles on each permission, which no check reads (roles are checked on access capabilities, which keep them). Two more fields the script reads, `realization` and the action in an operation's id, feed checks that are not about the graph, so they stay in Python.
+- **P2, condition 4.** No operation becomes a node in any `graph.yaml`. Inside the private tools graph, operations are resources, because a shape needs something to check.
+- **P3, wave 9.** When wave 9 retires a group F check, Governance decides, as the wave 9 row says, and AI & Agent Engineering is consulted. Only the checks that test the graph move to shapes; the format, prose, contract-number and error-code checks stay in `validate_tools.py`.
+
+The Board confirmed the four conditions with P1 to P3 (option b), recorded in the Technical domain map's Decisions from review. Group F may now start.
+
 **Not done:**
 
-- **Groups E and F.** Both need the export to write the catalog's front-matter facts (E) or the operations' facts (F) into named graphs. F waits for The Board to confirm the conditions above.
+- **Groups E and F.** Both need the export to write the catalog's front-matter facts (E) or the operations' facts (F) into named graphs. F's conditions are now confirmed.
 - **Wave 8's exit.** This needs the five runs on `main` with the same findings, and every seeded fault caught in each.
 - **The six wave 6 findings.** They are unchanged and still with their owners.
 
