@@ -20,4 +20,9 @@ note: >-
   governs, requires and precedes. The answer gives a closed list of four governed_by edges; a rise
   in governs rows shows a new rule. Kind recorded as "change impact", written here as impact.
   Contract clauses, error codes and the one operation are contract and tool-design side and are not
-  tested; nor is how a change arrives, which rests on the context map and stage 2 (gap 2).
+  tested; nor is how a change arrives, which rests on the context map and stage 2 (gap 2). Retest
+  12 December 2026: the graph changed since the answer. Steward survey Financial Advisory 11 (7
+  December 2026) replaced the requires edge with calculation precedes explanation (a calculated
+  participation is needed only for a profit-rule change), so it is missing as "requires" and gap 3
+  is closed. The sets are kept as the recorded answer; the question's retest line records the
+  change.

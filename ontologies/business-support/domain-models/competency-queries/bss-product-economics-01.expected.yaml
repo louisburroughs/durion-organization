@@ -19,4 +19,8 @@ note: >-
   from the calculation, so it should show as missing. Stage 6 does not depend on the figure: the
   budget advice comes after (precedes) and must not require the calculation. The approvals, the
   error codes and the conditions on profit and the cost allocation method in force are
-  contract-side and are not tested.
+  contract-side and are not tested. Run of 12 December 2026: profit-participation-rule-setting
+  missing is the recorded gap 2. Retest 12 December 2026: budget-planning-advice missing as "comes
+  before" is a graph change since the answer. Steward survey Financial Advisory 10 (7 December
+  2026) removed the inclusion stage from bss:journey/new-product-economics and that precedes edge.
+  The sets are kept as the recorded answer; the question's retest line records the change.

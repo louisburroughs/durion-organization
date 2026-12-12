@@ -17,3 +17,8 @@ note: >-
   and licence tracking (stage 6). The capability is used by many journeys, so rows from other
   journeys are expected and are not a failure. Preconditions, the approval and the requesters are
   contract-side; the device wipe at stage 5 (Gap 2) is not named in the Answer.
+  Retest 12 December 2026: the graph now holds mgmt:capability/joiner-and-leaver-setup requires
+  bss:capability/legal-hold-handling (edge basis Management decisions-steward-survey.md, Shared
+  Operations 14: no account is closed, licence released or device wiped until the legal hold check
+  clears). The closing of accounts now waits on the answer, so the Answer's "nothing waits" is out
+  of date and its Gap 1 is settled; the sets are kept as recorded.
