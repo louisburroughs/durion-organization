@@ -1,0 +1,33 @@
+# Competency query pt-venture-02 (template: placement)
+# Where does each part of a venture proposal sit, which role is accountable for it, which roles
+# may draft, approve and submit, and what may an AI agent do without a person?
+# Start: the five capabilities of a venture proposal. Follows `part_of` up to the domain,
+# `owned_by`, and contributing roles (`relates_to` from an Actor). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/opportunity-assessment>
+    <https://ontology.durion.invalid/pt/capability/proposed-ontology-drafting>
+    <https://ontology.durion.invalid/pt/capability/product-business-model-outline>
+    <https://ontology.durion.invalid/pt/capability/new-venture-proposal>
+    <https://ontology.durion.invalid/pt/capability/authorized-venture-handover>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

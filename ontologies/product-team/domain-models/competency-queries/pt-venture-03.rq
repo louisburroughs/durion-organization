@@ -1,0 +1,31 @@
+# Competency query pt-venture-03 (template: custom)
+# If the Management Team's policy 'venture authorization reserved to the Management Team' changed,
+# or the invariant 'consensus, not voting', which of the Product Team's capabilities, contracts,
+# operations and error codes would have to be reviewed?
+# Start: mgmt:policy/venture-authorization-reserved-to-the-management-team (every node it governs,
+# and their documents) and pt:invariant/consensus-not-voting (only the nodes the journey
+# mgmt:journey/new-venture-to-running-team uses, since the invariant governs hundreds of nodes).
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the policy governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/venture-authorization-reserved-to-the-management-team> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # The documents of a node the policy governs.
+    ?governed dv:governed_by <https://ontology.durion.invalid/mgmt/policy/venture-authorization-reserved-to-the-management-team> ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    # A node the invariant governs, kept where the venture journey uses it.
+    ?answer dv:governed_by <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> .
+    <https://ontology.durion.invalid/mgmt/journey/new-venture-to-running-team> dv:uses ?answer .
+    BIND("governed_by" AS ?via)
+  }
+}

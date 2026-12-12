@@ -1,0 +1,18 @@
+question: pt-imposed-change-01
+kind: dependency
+template: dependency
+start: pt:capability/change-impact-tracing
+must_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: precedes}
+  - {node: mgmt:capability/standards-publication-and-versioning, via: precedes}
+  - {node: tech:capability/model-provider-watch, via: precedes}
+  - pt:capability/catalog-change-control
+must_not_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+  - {node: mgmt:capability/standards-publication-and-versioning, via: requires}
+  - {node: tech:capability/model-provider-watch, via: requires}
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: triggered by}
+  - {node: mgmt:capability/standards-publication-and-versioning, via: triggered by}
+  - {node: tech:capability/model-provider-watch, via: triggered by}
+basis: Answer recorded 6 December 2026
+note: The three stage-1 capabilities only come before tracing (order only); none requires or triggers it. Catalog change control is kept because the answer names it as what makes precondition 1 true; the recorded Gap says no capability in the journey makes it true, so if the graph has no edge from tracing to it the run shows that gap. Precondition 2 (graph and references readable), the operation's open input and the error code are contract and tool-design text and are not tested.

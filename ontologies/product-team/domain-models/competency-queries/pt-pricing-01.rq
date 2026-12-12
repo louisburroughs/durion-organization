@@ -1,0 +1,21 @@
+# Competency query pt-pricing-01 (template: dependency, triggers block removed)
+# What must be true before agreed prices and plans are set up in the billing service at stage 6,
+# and which capability makes each of those things true?
+# Start: pt:capability/billing-service-configuration. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/billing-service-configuration> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

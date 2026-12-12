@@ -1,0 +1,20 @@
+# Competency query pt-pricing-03 (template: impact, slot, documents, terms and journey blocks removed)
+# If the team pricing limit were given a value, or the policy 'the team sets its own prices and
+# plans, within the team pricing limit' changed, which capabilities would an impact check reach, in
+# every team?
+# Start: pt:policy/prices-and-plans-within-the-team-pricing-limit and
+# bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog. Follows
+# incoming `governed_by` in all graphs. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/policy/prices-and-plans-within-the-team-pricing-limit>
+    <https://ontology.durion.invalid/bss/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog>
+  }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

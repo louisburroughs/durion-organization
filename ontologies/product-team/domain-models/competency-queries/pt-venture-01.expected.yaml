@@ -1,0 +1,11 @@
+question: pt-venture-01
+kind: dependency
+template: dependency
+start: pt:capability/new-venture-proposal
+must_contain:
+  - {node: pt:capability/opportunity-assessment, via: requires}
+  - {node: pt:capability/product-business-model-outline, via: requires}
+  - {node: pt:capability/proposed-ontology-drafting, via: requires}
+  - pt:capability/consensus-decision-making
+basis: Answer recorded 5 December 2026
+note: Triggers block removed. The first three are the graph's requires edges named in the answer (all three rest on an open decision). Consensus decision-making makes precondition 2 true, but the recorded Gap says no edge joins it to New venture proposal (only relates_to a subdomain and governed_by the invariant), so it is kept to show the gap. The precedes edges among the three parts do not point at the start and are not tested. The approvals and AI-agent limits are tool-design text and are not tested.

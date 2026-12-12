@@ -1,0 +1,15 @@
+question: pt-bonus-02
+kind: placement
+template: placement
+start:
+  - pt:capability/bonus-structure-design
+  - pt:capability/team-decision-record
+must_contain:
+  - {node: pt:subdomain/profit-participation-allocation, via: part_of}
+  - {node: pt:domain/finance, via: part_of}
+  - {node: pt:role/profit-participation-steward, via: owned_by}
+  - {node: pt:subdomain/consensus-decisions-escalation, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/consensus-facilitator, via: owned_by}
+basis: Answer recorded 5 December 2026
+note: Two starts in one VALUES, so the result does not say which record each node belongs to; the answer pairs Profit participation allocation (Finance) and the Profit participation steward with bonus-structure-design, and Consensus decisions & escalation (Management) and the Consensus facilitator with team-decision-record. Contributors and stage-role blocks removed. Callers, access bundles, the approval of approve-decision-entry and which record hand-over-bonus-allocations reads from are tool-design text and are not tested.
