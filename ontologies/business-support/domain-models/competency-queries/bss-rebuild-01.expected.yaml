@@ -19,3 +19,7 @@ note: >-
   pt:capability/team-rebuild-cooperation) precede pt:capability/tmlu-negotiation, one step away, and
   are not followed. Triggers blocks removed: nothing in the Answer sets the facilitation off or is set
   off by it. Operations, error codes and guarantee 5 are tool-design and contract text, not tested.
+  Retest 12 December 2026: the run returns mgmt:capability/tmlu-procedure-stewardship by requires.
+  The graph holds that edge (basis: the contract's precondition 3), so condition 3 now has a maker in
+  the graph and the Answer's 'no capability makes it true' and Gap 1 no longer hold for the graph.
+  No decision naming the edge was found. The pair is left as recorded until the question is retested.

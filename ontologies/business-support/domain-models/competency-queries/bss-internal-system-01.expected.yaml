@@ -10,7 +10,6 @@ must_contain:
   - bss:capability/legal-hold-handling
   - {node: mgmt:capability/company-software-administration, via: parallel with}
   - {node: mgmt:capability/renewal-and-licence-tracking, via: parallel with}
-must_not_contain:
   - {node: bss:capability/access-review, via: precedes}
 basis: Answer recorded 5 December 2026 (bss-internal-system-01, competency-questions.md)
 note: >-

@@ -16,4 +16,8 @@ note: >-
   the run shows them missing, which is the gap. The graph's actual edges, recorded in the How and
   Gaps, are IP recording precedes the inventory (wrong way round for a condition) and parallel_with
   bundle setup. Condition 1 (the notice of the bundle) has no maker; the IP clauses rest on contract
-  text and are not tested.
+  text and are not tested. Retest 12 December 2026: all five pairs are missing. The three requires
+  pairs are the recorded gap. The comes-before and parallel pairs are missing because the graph
+  changed: after steward-survey decision Product Ontology 15 (7 December 2026), the inventory
+  precedes IP recording and bundle setup has no parallel_with edge. The sets are left as recorded,
+  and the question is flagged for retest.

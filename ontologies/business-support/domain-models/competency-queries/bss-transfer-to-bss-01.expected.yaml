@@ -13,6 +13,7 @@ note: >-
   Condition 2 (passed on from onboarding) arrives by precedes, held as not requires because it holds
   for a first TMLU only. Condition 1 is made true by member-selection (stage 3) and
   member-transfer-handover (stage 4); Gap 1 records that no typed edge joins either to this
-  capability, so both stay in must_contain and show as missing, which is the gap. The governing
+  capability, so both stay in must_contain and show as missing, which is the recorded gap (confirmed
+  by the run of 12 December 2026). The governing
   policy tech:policy/transfer-needs-selection-by-the-receiving-team, the open inputs and the error
   codes are contract and tool-design side.

@@ -8,7 +8,7 @@ must_contain:
 must_not_contain:
   - bss:capability/team-coaching
   - bss:capability/tmlu-needs-identification
-basis: Answer recorded in competency-questions.md, bss-onboarding-coaching-01 (December 2026 journey run; the file gives no exact date)
+basis: Answer recorded in competency-questions.md, bss-onboarding-coaching-01 (date not recorded)
 note: >-
   Journey bss:journey/new-member-onboarding. The Answer names the two requires edges as the only
   conditions and says neither Coaching & Advice capability is a condition of anything, hence the two

@@ -23,3 +23,7 @@ note: >-
   governed_by edges without naming their other ends, so those are not listed; later decisions may have
   added edges, so a longer result is expected. The glossary term has no edge to the capability, and
   clauses, scenarios, error codes and operations are catalog and tool-design side, so none is tested.
+  Retest 12 December 2026 (run of batch 2): pt:journey/team-vendor-exit via used by journey is missing
+  because decision Finance 15 (Product Team decisions-steward-survey.md) moved its stage 2 to renewal
+  and exit advice. The graph changed after the Answer, so the set is kept and the question carries a
+  retest note.

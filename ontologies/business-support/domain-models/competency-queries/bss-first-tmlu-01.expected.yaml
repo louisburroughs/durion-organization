@@ -10,7 +10,7 @@ must_not_contain:
   - {node: tech:capability/tmlu-negotiation, via: required by}
   - tech:capability/consensus-decision-making
   - tech:capability/tmlu-record-keeping
-basis: Answer recorded in competency-questions.md, bss-first-tmlu-01 (December 2026 journey run; the file gives no exact date)
+basis: Answer recorded in competency-questions.md, bss-first-tmlu-01 (date not recorded)
 note: >-
   Journey tech:journey/first-tmlu-agreement, guidance at stage 2. The Answer says nothing depends on
   the explanation: the negotiation is parallel only (so it must not appear as required by), and no

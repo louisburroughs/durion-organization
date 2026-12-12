@@ -26,4 +26,8 @@ note: >-
   is governed_by the register's policy, hence must_not_contain. The Answer counts 16 journeys that use
   the materials (ten Business Support and three Technical ones unnamed); only the three it names are
   listed. Operations, the Management contract's outputs and a content model of the materials (Gaps 3
-  to 5) are outside the graph.
+  to 5) are outside the graph. Retest 12 December 2026 (run of batch 2): screening-criteria-definition
+  is missing because decision People Enablement 3 (decisions-steward-survey.md) removed the precedes
+  edges from Legal's explanation; hiring training and the materials are now reached by triggers from
+  the register. The graph changed after the Answer, so the set is kept and the question carries a
+  retest note.

@@ -25,3 +25,7 @@ note: >-
   four preconditions themselves (the team asks, states the dependency, the vendor is not shared, the
   advisor approves) are contract and tool-design side and are not tested. Other journeys add precedes
   edges into the advice (for example from security incident response), so the result may be longer.
+  Retest 12 December 2026 (run of batch 2): key-dependency-tracking via precedes is missing because
+  decision Finance 15 (Product Team decisions-steward-survey.md) replaced this advice at stage 2 of
+  pt:journey/team-vendor-exit with renewal and exit advice, which that capability now precedes. The
+  graph changed after the Answer, so the set is kept and the question carries a retest note.
