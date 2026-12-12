@@ -1,0 +1,17 @@
+question: mgmt-placement-03
+kind: impact
+template: placement
+start: mgmt:capability/technical-team-placement
+must_contain:
+  - {node: mgmt:invariant/only-management-ends-employment, via: governs}
+  - {node: mgmt:policy/published-roles-and-base-pay, via: governs}
+basis: Answer recorded 5 December 2026 (mgmt-placement-03, answered partly)
+note: >-
+  The question's Kind is impact, but its graph half asks which rules govern the capability, which is
+  the placement template's rules block (the README declines a separate rules template); the
+  part_of and owned_by rows come with it and are not asked for. The Answer traces two rules fully.
+  The recorded Gap says the graph also holds governed_by edges to
+  mgmt:policy/hiring-within-corporate-procedures and tech:policy/transfer-needs-selection-by-the-receiving-team
+  that no guarantee, scenario or operation cites; the Answer does not count them, so they are in
+  neither set and their rows are expected. "Personal data stays inside this domain" has no Rule
+  node. Guarantees, scenarios and operations are contract and tool-design text.

@@ -1,0 +1,29 @@
+# Competency query mgmt-peoplerisk-03 (template: impact; documents and used-by-journey blocks)
+# If the policy 'People risk is reported in aggregate only' changes (for example a minimum group
+# size is decided, or a named role may appear), which capabilities, guarantees, contracts,
+# operations and journeys have to be reviewed?
+# Start: mgmt:policy/people-risk-reported-in-aggregate-only. No journey filter.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/people-risk-reported-in-aggregate-only> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

@@ -1,0 +1,18 @@
+question: mgmt-servicereview-01
+kind: dependency
+template: dependency
+start: mgmt:capability/service-performance-review
+must_contain:
+  - {node: mgmt:capability/service-agreement-management, via: requires}
+  - {node: bss:capability/service-level-performance-reporting, via: requires}
+  - {node: bss:capability/team-usage-reporting, via: precedes}
+  - {node: bss:capability/service-satisfaction-measurement, via: precedes}
+must_not_contain:
+  - {node: bss:capability/team-usage-reporting, via: requires}
+  - {node: bss:capability/service-satisfaction-measurement, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-servicereview-01, answered partly)
+note: >-
+  The recorded answer says the review requires an agreement in force and a service level performance
+  report, while team usage reporting and service satisfaction measurement only precede it, so
+  neither is a hard precondition. The trigger, the steward's approval of the draft and the undecided
+  codes are contract and tools-file text, outside the graph test.

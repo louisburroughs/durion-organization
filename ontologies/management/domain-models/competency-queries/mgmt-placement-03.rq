@@ -1,0 +1,32 @@
+# Competency query mgmt-placement-03 (template: placement; rules block)
+# Which rules govern a placement in the Technical Team, and if one of them changes, which
+# guarantees, scenarios and operations have to be reviewed?
+# Start: mgmt:capability/technical-team-placement.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/technical-team-placement> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+}

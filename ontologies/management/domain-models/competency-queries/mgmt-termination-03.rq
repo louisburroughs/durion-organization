@@ -1,0 +1,32 @@
+# Competency query mgmt-termination-03 (template: custom)
+# If the invariant 'Only Management ends employment' or the policy 'Team failure determination
+# reserved to the Management Team' changes, which capabilities, guarantees, operations and journeys
+# have to be reviewed on the determination's side?
+# Starts: mgmt:policy/team-failure-determination-reserved-to-the-management-team and
+# mgmt:invariant/only-management-ends-employment. Each start has its own governed_by label, so a row
+# says which rule reaches it; the journeys are those that use the determination itself, as the
+# Answer reads them, not every journey that uses any governed node.
+# Labels in ?via: policy governs, invariant governs, used by journey.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the policy governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/team-failure-determination-reserved-to-the-management-team> .
+    BIND("policy governs" AS ?via)
+  }
+  UNION
+  {
+    # A node the invariant governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/invariant/only-management-ends-employment> .
+    BIND("invariant governs" AS ?via)
+  }
+  UNION
+  {
+    # A journey that uses the determination.
+    ?answer dv:uses <https://ontology.durion.invalid/mgmt/capability/team-failure-determination> ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

@@ -16,8 +16,8 @@
 # names the whole chain: on this graph it returns many nodes, and a long result makes a match
 # easy and so weak.
 # Labels in ?via: requires, precedes, triggered by, parallel with, slot requires, slot precedes,
-# required by, comes before, triggers, requires two steps, owned_by. Spell them exactly so in an
-# expected file's pairs.
+# required by, comes before, triggers, requires two steps, owned_by, contributes, governs,
+# used by journey. Spell them exactly so in an expected file's pairs.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -100,9 +100,33 @@ WHERE {
     BIND("owned_by" AS ?via)
   }
   # END OPTIONAL BLOCK owner
+  # OPTIONAL BLOCK contributors: keep if the question also asks which roles contribute to the start
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  # END OPTIONAL BLOCK contributors
+  # OPTIONAL BLOCK rules: keep if the question also asks which rules govern the start
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  # END OPTIONAL BLOCK rules
+  # OPTIONAL BLOCK used by journey: keep if the question also asks which journeys use the start
+  UNION
+  {
+    ?answer dv:uses ?start ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+  # END OPTIONAL BLOCK used by journey
   # OPTIONAL BLOCK journey: keep if the question is about one journey; keeps only rows whose start
-  # and answer the journey both uses. {{journey}} is the journey's full IRI. It drops the owner
-  # block's role, which no journey uses, so do not keep both.
+  # and answer the journey both uses. {{journey}} is the journey's full IRI. It drops the rows of
+  # the owner, contributors, rules and used-by-journey blocks (roles, rules and journeys are not
+  # used by a journey), so do not keep it with any of them.
   {{journey}} dv:uses ?start .
   {{journey}} dv:uses ?answer .
   # END OPTIONAL BLOCK journey

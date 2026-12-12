@@ -1,0 +1,17 @@
+question: mgmt-transfer-01
+kind: dependency
+template: dependency
+start: mgmt:capability/profit-participation-rule-setting
+must_contain:
+  - {node: mgmt:capability/pay-and-reward-decisions, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/pay-and-reward-decisions, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-transfer-01), retested 11 December 2026 (fourth open register, mgmt4-001)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 left the result at partly. The Answer says the
+  role and pay update only comes before rule-setting (stage order only), so it is expected by
+  precedes and not by requires. The move agreed by two teams (precondition 4) and the rule in force
+  (precondition 1) have no graph node, and no requires edge reaches the capability from stages 1 or
+  2 (Gap), so they cannot be listed. Whether the stage can finish for the period of the move rests on
+  the contract and the tool design (error codes), outside the graph test. The edge-free
+  hr-payroll-system-configuration is not a precondition the Answer names, so it is left out.

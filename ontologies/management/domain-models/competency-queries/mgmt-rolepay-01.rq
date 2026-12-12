@@ -1,0 +1,31 @@
+# Competency query mgmt-rolepay-01 (template: dependency; parallel and owner blocks)
+# What must be true before the published base pay rates are loaded into the HR/payroll system,
+# which role is accountable, and who approves the load?
+# Start: mgmt:capability/hr-payroll-system-configuration.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/hr-payroll-system-configuration> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

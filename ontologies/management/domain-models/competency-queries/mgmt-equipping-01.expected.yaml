@@ -1,0 +1,15 @@
+question: mgmt-equipping-01
+kind: dependency
+template: dependency
+start: mgmt:capability/company-software-administration
+must_contain:
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: requires}
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-equipping-01, answered partly)
+note: >-
+  The answer's graph half is that the set-up requires joiner and leaver setup, and that the licence
+  tracking is parallel with it, "not requires" (the gap quotes the edge). That a piece of software
+  needing a licence waits for one, the approval of the set-up and the published security and access
+  policies are contract and tools-file text, outside the graph test.

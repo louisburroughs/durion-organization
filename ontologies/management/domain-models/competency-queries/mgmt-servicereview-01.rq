@@ -1,0 +1,24 @@
+# Competency query mgmt-servicereview-01 (template: dependency)
+# What must be true before a service performance review result exists for a Business Support
+# service, and which of the journey's stage 1 and 2 capabilities does it depend on?
+# Start: mgmt:capability/service-performance-review. Keeps the precedes block and the journey
+# filter (mgmt:journey/service-performance-review).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/service-performance-review> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/service-performance-review> dv:uses ?start .
+  <https://ontology.durion.invalid/mgmt/journey/service-performance-review> dv:uses ?answer .
+}

@@ -1,0 +1,29 @@
+# Competency query mgmt-certexception-01 (template: dependency)
+# What must be true before Standards assesses a certification finding as a shortfall against an
+# approved standard at stage 5, and where in this journey does the Technical Team's advice it needs
+# come from?
+# Start: mgmt:capability/standards-exception-and-non-conformance-handling. Keeps the precedes and
+# parallel blocks. No journey filter: the advice capability is not used by the journey (the recorded
+# gap), and a filter would hide it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/standards-exception-and-non-conformance-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

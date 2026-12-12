@@ -1,0 +1,33 @@
+# Competency query mgmt-limits-01 (template: dependency)
+# What must be true before a delegated limit is in force and passed on for publication, and does
+# the drafting of the limits wait for the risk and capital input of stage 2?
+# Start: mgmt:capability/delegated-limit-setting. Follows its outgoing `requires` and incoming
+# `precedes` (does the drafting wait), and onward the incoming `requires` and outgoing `precedes`
+# (what takes the limit on, and the decision the drafting comes before). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/delegated-limit-setting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

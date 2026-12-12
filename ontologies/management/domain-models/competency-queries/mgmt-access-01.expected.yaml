@@ -1,0 +1,23 @@
+question: mgmt-access-01
+kind: dependency
+template: dependency
+start: mgmt:capability/member-departure-handover
+must_contain:
+  - {node: mgmt:role/management-responsibilities-steward, via: owned_by}
+  - {node: mgmt:capability/member-resignation-intake, via: triggered by}
+  - {node: bss:capability/identity-lifecycle-management, via: parallel with}
+  - {node: bss:capability/privileged-access-register, via: parallel with}
+must_not_contain:
+  - bss:capability/access-revocation
+  - mgmt:capability/offboarding
+  - mgmt:capability/termination-execution
+  - mgmt:capability/joiner-and-leaver-setup
+basis: Answer recorded 5 December 2026 (mgmt-access-01, partly)
+note: >-
+  The answer says no edge joins the handover to the stage 5 capabilities of
+  bss:journey/person-access-lifecycle, so the removal of access is no condition; the query follows
+  every typed edge in and out of the start that could carry such a condition, so those four nodes are
+  in must_not_contain. Preconditions 1 and 2 (a known departure or long absence, an allocation of
+  responsibilities) and the error codes are contract text, not tested here. The answer also says the
+  resignation trigger is the only typed edge into the capability; a later edge would show as an extra
+  row, which is not a failure.

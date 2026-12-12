@@ -1,0 +1,31 @@
+# Competency query mgmt-outsideaudit-01 (template: dependency 0.5.0, blocks kept: precedes, onward required by, onward comes before)
+# What must be true before an outside auditor stands as arranged, and which capabilities cannot
+# proceed until it does?
+# Start: mgmt:capability/outside-auditor-arrangement.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/outside-auditor-arrangement> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

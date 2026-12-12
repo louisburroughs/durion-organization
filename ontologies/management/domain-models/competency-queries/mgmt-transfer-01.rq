@@ -1,0 +1,24 @@
+# Competency query mgmt-transfer-01 (template: dependency)
+# What must be true before the profit-share eligibility of an employee who has moved between teams
+# can be changed at stage 3, and can the stage finish for the period in which the move falls?
+# Start: mgmt:capability/profit-participation-rule-setting, kept to the journey
+# mgmt:journey/employee-transfer-between-teams.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/profit-participation-rule-setting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/employee-transfer-between-teams> dv:uses ?start .
+  <https://ontology.durion.invalid/mgmt/journey/employee-transfer-between-teams> dv:uses ?answer .
+}

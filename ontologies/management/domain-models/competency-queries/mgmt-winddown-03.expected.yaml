@@ -1,0 +1,19 @@
+question: mgmt-winddown-03
+kind: impact
+template: impact
+start:
+  - mgmt:policy/books-kept-per-team-and-consolidated
+  - mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+must_contain:
+  - mgmt:capability/refund-and-credit-issuance
+  - mgmt:capability/fixed-asset-accounting
+  - mgmt:capability/provision-and-liability-accounting
+  - mgmt:capability/period-close
+basis: Answer recorded 5 December 2026 (mgmt-winddown-03, answered partly)
+note: >-
+  Two starts, so a match proves only that one policy reaches each capability; the answer has all
+  four governed by the books policy and the period close also by the profit participation policy.
+  The answer's third policy (portfolio capital, on fixed-asset accounting) is not a start. The Gap
+  says bss:capability/profit-participation-calculation at stage 5 is not reached by the profit
+  participation rules; the answer does not name it, so it is left out of both sets. The guarantees
+  are in the contracts, not the graph.

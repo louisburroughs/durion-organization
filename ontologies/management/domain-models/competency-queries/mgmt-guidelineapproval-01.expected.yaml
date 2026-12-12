@@ -1,0 +1,17 @@
+question: mgmt-guidelineapproval-01
+kind: dependency
+template: dependency
+start: mgmt:capability/product-ontology-guideline-approval
+must_contain:
+  - {node: tech:capability/product-ontology-guideline-drafting, via: requires}
+  - {node: tech:capability/ontology-consistency-checking, via: parallel with}
+must_not_contain:
+  - {node: tech:capability/ontology-consistency-checking, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-guidelineapproval-01, answered partly)
+note: >-
+  The recorded answer says the decision requires guideline drafting (stage 1) and that ontology
+  consistency checking is only parallel with it (stage 2), so passing the checks is not a
+  precondition. The gap says the other two stage 1 capabilities (knowledge graph and catalog method,
+  ontology practice assessment) have no typed edge to the approval; the answer leaves open whether
+  they are needed, so they are in neither set. The review against existing guidelines (precondition
+  2) is contract and tools-file text, outside the graph test.

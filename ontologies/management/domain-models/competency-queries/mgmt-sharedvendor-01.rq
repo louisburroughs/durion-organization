@@ -1,0 +1,39 @@
+# Competency query mgmt-sharedvendor-01 (template: dependency)
+# What must be true before day-to-day work with the billing provider starts at stage 6, and does an
+# accepted supplier risk assessment have to stand before the contract is drafted or signed?
+# Starts: mgmt:capability/billing-provider-management (stage 6) and
+# mgmt:capability/supplier-risk-and-exit-planning (stage 2). Two starts because the question asks
+# about both; a row does not show which start reached it. The onward blocks show whether contract
+# drafting or contract ownership requires the assessment or only comes after it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/billing-provider-management> <https://ontology.durion.invalid/mgmt/capability/supplier-risk-and-exit-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

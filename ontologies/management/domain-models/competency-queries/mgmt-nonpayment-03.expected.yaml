@@ -1,0 +1,19 @@
+question: mgmt-nonpayment-03
+kind: impact
+template: impact
+start: mgmt:policy/non-payment-stops-service-in-central-billing
+must_contain:
+  - {node: mgmt:capability/non-payment-service-stop, via: governed_by}
+  - {node: mgmt:capability/overdue-payment-follow-up, via: governed_by}
+  - {node: mgmt:subdomain/revenue-collection-billing-operations, via: governed_by}
+  - {node: mgmt:specification/non-payment-service-stop, via: documented_by}
+  - {node: mgmt:contract/non-payment-service-stop, via: documented_by}
+  - {node: mgmt:specification/overdue-payment-follow-up, via: documented_by}
+  - {node: mgmt:contract/overdue-payment-follow-up, via: documented_by}
+basis: Answer recorded 6 December 2026 (mgmt-nonpayment-03, answered partly)
+note: >-
+  The answer gives a closed list of three governed nodes; the row count on a run was not reported
+  to me, so it is not recorded here. The tool designs, the cross-domain contract for the
+  stopped-service status and the guarantee-level narrowing are outside the graph test. The Gap
+  says the Product Team capabilities that restate the rule have no governed_by edge; the answer
+  does not name them as reached, so they are left out of both sets (parked in the Gap).

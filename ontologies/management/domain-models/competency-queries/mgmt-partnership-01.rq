@@ -1,0 +1,25 @@
+# Competency query mgmt-partnership-01 (template: dependency 0.5.0, blocks kept: onward required by, onward comes before)
+# What must be true before a partnership plan is taken forward to screening and negotiation of
+# terms, and which capabilities of the journey wait for it?
+# Start: mgmt:capability/strategic-partnership-planning.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/strategic-partnership-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

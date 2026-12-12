@@ -2,7 +2,7 @@
 id: tech:schema/competency-queries
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.5.0
+version: 0.6.0
 date: 2026-12-12
 sources:
   - ontologies/technical/domain-models/reviews/semantic-tooling.md
@@ -33,17 +33,30 @@ Start from one of the four templates in this folder. Each returns one node per r
 
 | Template | Asks | Follows | Fill in | `?via` labels |
 | --- | --- | --- | --- | --- |
-| [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally: incoming `triggers`; `parallel_with` either way; the same edges on the slot it fills (`is_a`); onward, incoming `requires`, outgoing `precedes` and outgoing `triggers`; `requires` one step further; the accountable role (`owned_by`); and a journey filter that keeps only rows whose start and answer the journey both `uses` | `{{start}}`: the capability; with the journey filter, `{{journey}}` | `requires`, `precedes`, `triggered by`, `parallel with`, `slot requires`, `slot precedes`, `required by`, `comes before`, `triggers`, `requires two steps`, `owned_by` |
-| [`reverse-dependency.rq`](reverse-dependency.rq) | What depends on a capability | incoming `requires`; its outgoing `precedes`; optionally its outgoing `triggers`; optionally kept where a journey `uses` it | `{{start}}`: the capability; `{{journey}}`: the journey | `required by`, `comes before`, `triggers` |
-| [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it, or only at given stages; optionally the governed nodes' documents (`documented_by`) the terms that relate to the rule (`relates_to` from a `Concept`) and the journeys that use a governed node | `{{start}}`: the rule; `{{journey}}`: the journey; with the stage block, `{{stage}}` | `governed_by`, `is_a slot`, `documented_by`, `term`, `used by journey` |
-| [`placement.rq`](placement.rq) | Where a capability sits, who is accountable, and which rules govern it | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`), the roles journey stages list, and the rules the start (or its slot) is `governed_by` | `{{start}}`: the capability; with stage roles, `{{journey}}` and `{{stage}}` | `part_of`, `owned_by`, `contributes`, `stage role`, `governs`, `slot governs` |
+| [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally: incoming `triggers`; `parallel_with` either way; the same edges on the slot it fills (`is_a`); onward, incoming `requires`, outgoing `precedes` and outgoing `triggers`; `requires` one step further; the accountable role (`owned_by`); contributing roles (`relates_to` from an `Actor`); the rules the start is `governed_by`; the journeys that `uses` the start; and a journey filter that keeps only rows whose start and answer the journey both `uses` | `{{start}}`: the capability; with the journey filter, `{{journey}}` | `requires`, `precedes`, `triggered by`, `parallel with`, `slot requires`, `slot precedes`, `required by`, `comes before`, `triggers`, `requires two steps`, `owned_by`, `contributes`, `governs`, `used by journey` |
+| [`reverse-dependency.rq`](reverse-dependency.rq) | What depends on a capability | incoming `requires`; its outgoing `precedes`; optionally its outgoing `triggers`, the journeys that `uses` the start, and a filter that keeps rows a journey `uses` | `{{start}}`: the capability; `{{journey}}`: the journey | `required by`, `comes before`, `triggers`, `used by journey` |
+| [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it, or only at given stages; optionally the governed nodes' documents (`documented_by`), also for the governed nodes a journey uses at given stages; the terms that relate to the rule (`relates_to` from a `Concept`); the journeys that use a governed node; and the capabilities that `requires` a governed node | `{{start}}`: the rule; `{{journey}}`: the journey; with the stage or stage-documents block, `{{stage}}` | `governed_by`, `is_a slot`, `documented_by`, `term`, `used by journey`, `requires governed` |
+| [`placement.rq`](placement.rq) | Where a capability sits, who is accountable, and which rules govern it | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`), the roles journey stages list, the rules the start (or its slot) is `governed_by`, and, when the start is a slot, the capabilities that fill it (incoming `is_a`) | `{{start}}`: the capability or slot; with stage roles, `{{journey}}` and `{{stage}}` | `part_of`, `owned_by`, `contributes`, `stage role`, `governs`, `slot governs`, `fills slot` |
 
 The dependency template's onward blocks are the reverse-dependency template's edges, with the same labels, so one query can ask what comes before a capability and what follows it. Use `reverse-dependency` when the question asks only what follows. A custom query sets its own labels; give them in the expected file's `note`.
 
-In dependency, the journey filter drops the owner block's role (no journey uses a role), so keep only one of them. In impact, the documents, terms and used-by-journey blocks find nodes no journey uses, so keep them only without the journey and stage blocks.
+In dependency, the journey filter drops the rows of the owner, contributors, rules and used-by-journey blocks (no journey uses a role, a rule or a journey), so keep it with none of them. In reverse-dependency, the same holds for the used-by-journey block. In impact, the documents, terms and used-by-journey blocks find nodes no journey uses, so keep them only without the journey and stage blocks. To get the documents of the nodes used at given stages, use the stage-documents block instead: it applies the stage filter to the governed node, not to the document, and leaves the `governed_by` rows unfiltered.
+
+**Adopted in version 0.6.0** (12 December 2026, batch 3 review):
+
+- "fills slot" in placement: a question that starts from a slot can list its fillers with one fixed label. The filler ids already show which slot each one fills.
+- "contributes" in dependency: some dependency questions also ask for the contributing roles. The label is the one placement already uses.
+- "used by journey" in dependency and reverse-dependency: some questions ask which journeys use the start. The label is the one impact already uses.
+- "governs" in dependency: some questions ask for a capability's preconditions and its rules together. The label is the one placement already uses.
+- "requires governed" in impact: some questions ask what rests on a node the rule governs.
+- "stage documents" in impact: the documents of governed nodes used at given stages. The stage block cannot return them, because no journey uses a document.
 
 **Not adopted** (12 December 2026):
 
+- Declined: a block in impact that returns a team's fillers of the slots the rule governs. The slot block already returns them, labelled `is_a slot`.
+- Declined: a `triggers` block in impact. What a governed capability sets off is a reverse-dependency question; ask it from that capability.
+- Declined: the start's name inside a label (for example "required by (backup)"). Labels must be fixed for the templates to stay shared. Use the `?start` column when it comes, and a custom query until then.
+- Later, needs a runner change: `--check-files` warns when a journey filter names a journey that does not use the start, because such a filter can drop every row without anyone noticing.
 - Declined: a block that follows `triggers` one step back from the start and then its preconditions. One question needs it, and a custom query serves it.
 - Declined: a rules-only mode for placement, or a separate "rules of a capability" template. Pairs with the label `governs` already pick out the rules from the other rows.
 - Later, needs a runner change: a `?start` column, which would say which start a row came from when a query has several. Until then, a match with several starts proves only that one of them reaches each node, so say so in the `note`.

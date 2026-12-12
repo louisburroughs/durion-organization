@@ -1,0 +1,18 @@
+question: mgmt-annualstatements-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/statutory-financial-filing
+  - mgmt:capability/tax-return-preparation
+must_contain:
+  - {node: mgmt:capability/period-close, via: requires}
+  - {node: mgmt:capability/board-reporting, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/board-reporting, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-annualstatements-01, answered partly)
+note: >-
+  Two starts, so a match proves only that one of them reaches each node; the answer has both
+  requiring the period close and both preceded by board reporting ("order only"). Whether stage 5
+  waits for the auditor's report and the board stage is undecided, so board reporting is excluded
+  as a precondition as the answer stands. The prepared version, the approval, the signatory and the
+  disclosure gate are contract preconditions, outside the graph test.

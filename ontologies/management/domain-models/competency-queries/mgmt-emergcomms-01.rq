@@ -1,0 +1,21 @@
+# Competency query mgmt-emergcomms-01 (template: dependency 0.5.0, blocks kept: requires two steps)
+# What must be true before a journalist is told anything about a declared emergency at stage 5, and
+# does the answer wait for the approval at stage 4 and for both halves of the disclosure gate at
+# stage 3?
+# Start: mgmt:capability/media-relations.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/media-relations> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

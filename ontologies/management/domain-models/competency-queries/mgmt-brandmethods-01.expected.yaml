@@ -1,0 +1,15 @@
+question: mgmt-brandmethods-01
+kind: dependency
+template: dependency
+start: mgmt:capability/corporate-brand-stewardship
+must_contain:
+  - {node: bss:capability/marketing-method-library, via: precedes}
+  - {node: bss:capability/marketing-training-delivery, via: precedes}
+must_not_contain:
+  - {node: bss:capability/marketing-method-library, via: requires}
+  - {node: bss:capability/marketing-training-delivery, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-brandmethods-01, competency-questions.md)
+note: >-
+  The Answer says using a method or training is never a condition: the two edges are precedes, not
+  requires, hence the pairs in both sets. The change need about the corporate brand and the approval
+  before publication are contract preconditions with no typed edge.

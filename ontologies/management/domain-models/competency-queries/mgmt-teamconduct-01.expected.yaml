@@ -1,0 +1,15 @@
+question: mgmt-teamconduct-01
+kind: dependency
+template: dependency
+start: mgmt:capability/code-of-conduct-application
+must_contain:
+  - {node: mgmt:capability/code-of-conduct-stewardship, via: requires}
+  - {node: mgmt:capability/management-member-complaint-intake, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/management-member-complaint-intake, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-teamconduct-01, partly)
+note: >-
+  The question's Kind is "dependency and boundary". The Answer has a code in force as a requires edge
+  and stage 1 before stage 2 as order only, hence the pair in must_not_contain. Preconditions 1 and 3
+  and the route (no context-map row; the referral stops on an undecided code) are contract and
+  context-map text, not tested here.

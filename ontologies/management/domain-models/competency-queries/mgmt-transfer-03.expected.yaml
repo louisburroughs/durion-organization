@@ -1,0 +1,24 @@
+question: mgmt-transfer-03
+kind: impact
+template: impact
+start: mgmt:policy/profit-sharing-follows-team-membership
+must_contain:
+  - {node: mgmt:capability/profit-participation-rule-setting, via: governed_by}
+  - {node: mgmt:subdomain/accounting-financial-reporting, via: governed_by}
+  - {node: mgmt:specification/profit-participation-rule-setting, via: documented_by}
+  - {node: mgmt:contract/profit-participation-rule-setting, via: documented_by}
+  - {node: mgmt:term/profit-share-eligibility, via: term}
+  - {node: mgmt:journey/employee-transfer-between-teams, via: used by journey}
+  - {node: bss:journey/profit-participation-calculation, via: used by journey}
+  - {node: pt:journey/profit-share-allocation, via: used by journey}
+  - {node: tech:journey/profit-share-allocation-cycle, via: used by journey}
+basis: Answer recorded 5 December 2026 (mgmt-transfer-03), retested 11 December 2026 (fourth open register, mgmt4-001)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 changed only an error code and left the result
+  at partly. The Answer says nothing in another team's graph is governed_by the rule, and names the
+  term "Profit-share eligibility" as citing the policy; the term node has no relates_to edge to the
+  policy, so it is kept in must_contain and shows that gap. The journeys are those the Answer names
+  as using rule-setting ("among them"); the result may hold more. The Gap says payroll system
+  configuration, payroll processing and Business Support's calculation should carry an edge, but the
+  Answer does not name them as reached, so they are not listed. Guarantees, scenarios, operations
+  and error codes are contract, catalog and tool-design side and are not tested.

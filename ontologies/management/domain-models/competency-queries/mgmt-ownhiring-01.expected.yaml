@@ -1,0 +1,20 @@
+question: mgmt-ownhiring-01
+kind: dependency
+template: dependency
+start: mgmt:capability/vacancy-definition
+must_contain:
+  - {node: mgmt:capability/common-need-identification, via: slot requires}
+  - {node: mgmt:capability/common-operating-budget-planning, via: slot requires}
+  - {node: mgmt:capability/hiring-procedures, via: slot requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: slot requires}
+  - {node: mgmt:capability/common-consensus-decision-making, via: slot precedes}
+must_not_contain:
+  - {node: mgmt:capability/common-consensus-decision-making, via: slot requires}
+basis: Answer recorded 5 December 2026 (mgmt-ownhiring-01, partly)
+note: >-
+  The answer names the slots and then the Management Team's fillers (membership-needs-assessment,
+  operating-budget-planning, consensus-decision-making), reached by a second hop over incoming is_a;
+  the template stops at the slots, so the fillers are not in the expected sets (the Gap says the filler
+  has no typed edge of its own). The consensus to open the vacancy is only an order in the graph (the
+  slot contract lists requires; the Gap), hence the must_not_contain pair. The approved role description
+  (contract guarantee 3) and the error codes are contract text, not tested here.

@@ -1,0 +1,27 @@
+# Competency query mgmt-billingsetup-01 (template: dependency)
+# What must be true before sales tax oversight records a check at stage 5, and does it wait for
+# the plan's revenue mapping at stage 4 or for billing provider management in the same stage?
+# Start: mgmt:capability/sales-tax-oversight. Keeps the precedes and parallel blocks. No journey
+# filter: mgmt:journey/product-billing-setup no longer uses the start at stage 5 (see the note).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/sales-tax-oversight> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

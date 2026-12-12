@@ -1,0 +1,28 @@
+# Competency query mgmt-bssbudget-03 (template: custom)
+# If the policy 'Spend reported back to each team' or the policy 'Books kept per team and
+# consolidated' changes, which capabilities of stages 3 and 4, and which guarantees, have to be
+# reviewed?
+# Starts: mgmt:policy/spend-reported-back-to-each-team and
+# mgmt:policy/books-kept-per-team-and-consolidated, kept to stages 3 and 4 of
+# bss:journey/operating-budget-cycle. Custom: the impact template with two starts cannot say which
+# policy governs a node, and the answer differs by policy, so ?via names the policy.
+# Labels in ?via: governed_by spend reported, governed_by books kept.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/spend-reported-back-to-each-team> .
+    BIND("governed_by spend reported" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/books-kept-per-team-and-consolidated> .
+    BIND("governed_by books kept" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/bss/journey/operating-budget-cycle> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 3 4 }
+}

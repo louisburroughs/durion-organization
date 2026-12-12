@@ -1,0 +1,28 @@
+# Competency query mgmt-techresignation-01 (template: dependency)
+# What must be true before emergency access is used to recover a critical account a resigning
+# Technical Team member holds alone, and can it be used while the member is still at work?
+# Start: mgmt:capability/break-glass-access-custody. Keeps the precedes and triggers blocks: the
+# answer turns on responsibility cover planning only preceding the custody, with nothing requiring
+# or triggering it from stage 3.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/break-glass-access-custody> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

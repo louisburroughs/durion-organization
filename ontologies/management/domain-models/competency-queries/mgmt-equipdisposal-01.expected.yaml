@@ -1,0 +1,16 @@
+question: mgmt-equipdisposal-01
+kind: dependency
+template: dependency
+start: mgmt:capability/equipment-disposal
+must_contain:
+  - {node: bss:capability/legal-hold-handling, via: requires}
+  - {node: bss:capability/security-policy-and-standards, via: requires}
+  - {node: bss:capability/records-disposal, via: parallel with}
+basis: Answer recorded 6 December 2026 (mgmt-equipdisposal-01, answered partly)
+note: >-
+  The recorded answer says the removal requires legal hold handling (stage 4 before stage 5) and
+  Business Support's security policy and standards, and runs parallel with Records management &
+  retention's own disposal. The gap says no edge joins stage 3 to equipment disposal; the answer
+  names no stage 3 capability, so none is listed. The equipment being due to leave use, in the asset
+  register and free of a hold, and any vendor arranged through Procurement, are contract text,
+  outside the graph test.

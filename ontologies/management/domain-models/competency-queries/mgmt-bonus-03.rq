@@ -1,0 +1,17 @@
+# Competency query mgmt-bonus-03 (template: impact; no journey filter)
+# Does a bonus a team allocates change what is owed for overtime, and how is tax withheld from it?
+# Start: the two external-constraint rules on a bonus.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/policy/bonus-and-the-regular-rate-of-pay>
+    <https://ontology.durion.invalid/mgmt/policy/tax-withholding-on-a-bonus>
+  }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

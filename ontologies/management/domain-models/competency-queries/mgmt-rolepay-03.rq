@@ -1,0 +1,21 @@
+# Competency query mgmt-rolepay-03 (template: impact; stage block)
+# If the policy 'Published roles and base pay' changes, which capabilities, contracts,
+# specifications and operations of stages 6 and 7 have to be reviewed?
+# Start: mgmt:policy/published-roles-and-base-pay; journey mgmt:journey/role-and-pay-framework-publication,
+# stages 6 and 7.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/published-roles-and-base-pay> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/role-and-pay-framework-publication> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 6 7 }
+}

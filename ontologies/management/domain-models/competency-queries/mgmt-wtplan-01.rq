@@ -1,0 +1,33 @@
+# Competency query mgmt-wtplan-01 (template: dependency)
+# What must be true before the stage 2 review receives the performance and cost of workplace
+# technology support, and can the review go on without it?
+# Start: mgmt:capability/workplace-service-management. Keeps the precedes, parallel and onward
+# "required by" blocks: the answer turns on the summary running beside workplace technology
+# planning, with no requires edge making the review wait for it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/workplace-service-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

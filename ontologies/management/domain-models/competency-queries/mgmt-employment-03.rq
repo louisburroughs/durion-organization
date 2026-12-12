@@ -1,0 +1,21 @@
+# Competency query mgmt-employment-03 (template: impact; documents block, no journey filter)
+# If the federal rule on withholding for a new employee changes, which capabilities, contracts,
+# specifications and tool designs have to be reviewed?
+# Start: mgmt:policy/payroll-tax-withholding-for-a-new-employee.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/payroll-tax-withholding-for-a-new-employee> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

@@ -1,0 +1,36 @@
+# Competency query mgmt-access-01 (template: dependency)
+# Which role is accountable for the Management Team's part of stage 6, and what must be true before a
+# departing member's handover starts there: must the member's access already have been removed at stage 5?
+# Start: mgmt:capability/member-departure-handover. Keeps the precedes, triggers, parallel and owner blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/member-departure-handover> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

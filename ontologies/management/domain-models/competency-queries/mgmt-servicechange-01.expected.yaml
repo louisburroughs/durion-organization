@@ -1,0 +1,13 @@
+question: mgmt-servicechange-01
+kind: dependency
+template: dependency
+start: mgmt:capability/service-agreement-management
+must_contain:
+  - {node: bss:capability/consensus-decision-making, via: precedes}
+  - {node: bss:capability/team-decision-log, via: precedes}
+basis: Answer recorded 6 December 2026 (mgmt-servicechange-01, answered yes)
+note: >-
+  The recorded answer rests "Business Support has decided the change by consensus and recorded it"
+  on the precedes edges from consensus decision making and the team decision log (stages 2, then
+  3). An agreement already in force and the agreement of both sides are contract and tools-file
+  text, outside the graph test.

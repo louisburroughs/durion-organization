@@ -1,0 +1,18 @@
+question: mgmt-departurehandover-03
+kind: impact
+template: impact
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - {node: mgmt:capability/member-departure-handover, via: governed_by}
+  - {node: mgmt:capability/key-person-dependency-management, via: governed_by}
+  - {node: mgmt:capability/responsibility-allocation, via: governed_by}
+  - {node: mgmt:capability/team-work-planning, via: governed_by}
+  - {node: mgmt:capability/commitment-matching, via: governed_by}
+basis: Answer recorded 6 December 2026 (mgmt-departurehandover-03, partly)
+note: >-
+  Journey mgmt:journey/mgmt-member-departure-handover, stages 3 4 5. The Answer gives a closed list of
+  five; a row count above five on the run means a new governed capability in those stages. The
+  documented_by specifications and contracts the Answer also names cannot be found with the stage block
+  (the documents block is kept only without it), so they are not tested here; nor are the contract
+  points and error codes. The Gap (commitment matching is governed_by the invariant in the graph while
+  its entry and contract deny it) is a graph-catalog disagreement the query cannot see.

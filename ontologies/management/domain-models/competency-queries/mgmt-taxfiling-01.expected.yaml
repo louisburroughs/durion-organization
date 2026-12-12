@@ -1,0 +1,19 @@
+question: mgmt-taxfiling-01
+kind: dependency
+template: dependency
+start: mgmt:capability/tax-planning
+must_contain:
+  - {node: mgmt:capability/obligations-register-publication, via: requires}
+  - {node: mgmt:capability/sales-tax-oversight, via: comes before}
+  - {node: mgmt:capability/tax-return-preparation, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/sales-tax-oversight, via: required by}
+  - {node: mgmt:capability/tax-return-preparation, via: required by}
+  - mgmt:capability/statutory-financial-filing
+basis: Answer recorded 6 December 2026 (mgmt-taxfiling-01, answered partly)
+note: >-
+  The obligations register is the only requires edge; tax planning only comes before the sales tax
+  check and return preparation ("order only"), and the Gap says nothing downstream takes the plan
+  and no edge joins tax planning to statutory financial filing, so those are in must_not_contain.
+  The known locations and the Financial controller's decision are contract preconditions, outside
+  the graph test.

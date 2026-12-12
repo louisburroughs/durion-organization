@@ -1,0 +1,30 @@
+# Competency query: common-hiring-04 (from template impact)
+# Question: If the rule 'consensus, not voting' changes, which slots, specifications, contracts and
+# team capabilities have to be reviewed?
+# Answer: the nodes the rule governs (incoming `governed_by`), the capabilities that fill a slot it
+# governs (`is_a`), and the specifications and contracts of the governed nodes (`documented_by`).
+# One node per row, in ?answer.
+# Labels in ?via: governed_by, is_a slot, documented_by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:is_a ?slot .
+    ?slot dv:governed_by ?start .
+    BIND("is_a slot" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

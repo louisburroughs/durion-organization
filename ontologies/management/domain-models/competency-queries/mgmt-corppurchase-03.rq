@@ -1,0 +1,21 @@
+# Competency query mgmt-corppurchase-03 (template: custom)
+# If the policy 'Buying for the corporation sits in Procurement and is paid through Payables'
+# changes, or the policy that keeps portfolio capital apart from the corporation's own spending,
+# which guarantees and operations of these two capabilities have to be reviewed?
+# Built on the impact template's governed_by block, with one branch per policy so that ?via names
+# the policy that reached the node (the runner has no ?start column for two starts).
+# Labels in ?via: "governed by buying policy", "governed by capital policy".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/corporate-buying-sits-in-procurement> .
+    BIND("governed by buying policy" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/portfolio-capital-apart-from-corporate-own-spending> .
+    BIND("governed by capital policy" AS ?via)
+  }
+}

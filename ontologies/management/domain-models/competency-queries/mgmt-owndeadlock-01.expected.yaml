@@ -1,0 +1,18 @@
+question: mgmt-owndeadlock-01
+kind: dependency
+template: dependency
+start: mgmt:capability/team-work-planning
+must_contain:
+  - {node: mgmt:capability/progress-tracking, via: required by}
+  - {node: mgmt:capability/team-decision-recording, via: precedes}
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+must_not_contain:
+  - {node: mgmt:capability/team-decision-recording, via: requires}
+  - mgmt:capability/own-deadlock-handling
+basis: Answer recorded 6 December 2026 (mgmt-owndeadlock-01, partly)
+note: >-
+  Real precondition for tracking - the approved plan (progress-tracking requires team-work-planning).
+  Only order - recording precedes planning; Own-deadlock handling reaches planning only through
+  recording, so it must not appear on a direct edge. Consensus decision-making makes precondition 3
+  true but the Gap says no edge joined planning to it; it stays in must_contain as a recorded gap. The
+  other preconditions (work set out, a draft before approval, status sources) are contract text.

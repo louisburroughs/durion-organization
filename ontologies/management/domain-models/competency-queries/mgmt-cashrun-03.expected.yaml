@@ -1,0 +1,14 @@
+question: mgmt-cashrun-03
+kind: impact
+template: impact
+start: mgmt:policy/books-kept-per-team-and-consolidated
+must_contain:
+  - {node: mgmt:capability/central-revenue-collection, via: governed_by}
+  - {node: mgmt:capability/supplier-payment, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-cashrun-03)
+note: >-
+  The Answer says the policy governs central revenue collection and supplier payment, and that both
+  trigger team and consolidated bookkeeping, where the change lands next; that triggers step is not
+  part of the impact template and is not tested. The rule "Payments are made within the cash plan"
+  has no catalog entry and no Rule node (Gap), so that half cannot be queried. Guarantees and
+  operations are contract and tool-design side.

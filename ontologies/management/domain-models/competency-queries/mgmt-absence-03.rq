@@ -1,0 +1,18 @@
+# Competency query mgmt-absence-03 (template: impact; journey block)
+# If the policy 'Obligations published once for every domain' changes, which capabilities,
+# guarantees, error codes and operations of stages 1, 2 and 6 have to be reviewed, and does the
+# change reach the cover at stage 3?
+# Start: mgmt:policy/obligations-published-once-for-every-domain; journey mgmt:journey/long-absence.
+# The journey block, not the stage block, so that stage 3 can be reached and shown not to be.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/obligations-published-once-for-every-domain> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/long-absence> dv:uses ?answer .
+}

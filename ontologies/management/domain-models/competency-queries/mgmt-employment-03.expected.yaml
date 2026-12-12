@@ -1,0 +1,18 @@
+question: mgmt-employment-03
+kind: impact
+template: impact
+start: mgmt:policy/payroll-tax-withholding-for-a-new-employee
+must_contain:
+  - {node: mgmt:capability/payroll-tax-withholding, via: governed_by}
+  - {node: mgmt:capability/payroll-processing, via: governed_by}
+  - {node: mgmt:specification/payroll-tax-withholding, via: documented_by}
+  - {node: mgmt:contract/payroll-tax-withholding, via: documented_by}
+  - {node: mgmt:specification/payroll-processing, via: documented_by}
+  - {node: mgmt:contract/payroll-processing, via: documented_by}
+basis: Answer recorded 4 December 2026 (mgmt-employment-03, answered partly)
+note: >-
+  Slot, terms, used-by-journey and journey blocks removed. The recorded Answer was read from the
+  rule's catalog graph_nodes, and its Gap says the graph had no Rule node and no governed_by edge;
+  the Rule node exists now, so the two capabilities are kept in must_contain and the run shows
+  whether the edges were added. The tool designs, the RAG sources and the cited preconditions are
+  catalog and tool-design text, not tested.

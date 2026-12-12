@@ -1,0 +1,23 @@
+question: mgmt-peoplerisk-01
+kind: dependency
+template: dependency
+start: mgmt:capability/aggregate-people-risk-reporting
+must_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: triggers}
+  - {node: mgmt:capability/workplace-health-and-safety, via: requires}
+  - {node: mgmt:capability/engagement-measurement, via: requires}
+must_not_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: required by}
+  - mgmt:capability/risk-assessment-and-treatment
+  - mgmt:capability/risk-appetite-reporting
+basis: Answer recorded 5 December 2026 (mgmt-peoplerisk-01, answered partly)
+note: >-
+  Triggered-by, parallel, slot, two-step and owner blocks removed; no journey filter, because the
+  input capabilities are not used by mgmt:journey/enterprise-risk-reporting-cycle. The approved
+  report triggers the register (the translation at stage 2). The Answer says nothing later in the
+  cycle waits for people risk (no outgoing requires or precedes to the journey's capabilities), so
+  the register is not a dependant by requires and the assessment (stage 4) and risk appetite report
+  (stage 5) are not reached at all. The recorded Gap says precondition 2 has no requires edge to the
+  capabilities that produce the inputs; workplace health and safety and engagement measurement are
+  kept as requires pairs to show that gap. The Answer also says the capability has no incoming
+  typed edge; an incoming edge added since shows as an extra row and is not a failure. Approval and the taxonomy are contract text.

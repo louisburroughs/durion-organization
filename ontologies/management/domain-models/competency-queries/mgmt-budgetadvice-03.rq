@@ -1,0 +1,23 @@
+# Competency query mgmt-budgetadvice-03 (template: impact)
+# If the policy 'Spend is reported back to each team against its budget' changes, which guarantees,
+# scenarios, operations and contracts have to be reviewed, and does the change reach the budget
+# advice?
+# Start: mgmt:policy/spend-reported-back-to-each-team. No journey block: the question asks for every
+# node the rule governs and their documents.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/spend-reported-back-to-each-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

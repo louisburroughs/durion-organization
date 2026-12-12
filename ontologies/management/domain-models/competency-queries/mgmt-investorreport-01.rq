@@ -1,0 +1,26 @@
+# Competency query mgmt-investorreport-01 (template: dependency)
+# What must be true before a periodic disclosure is submitted at stage 5, and can the clearance at
+# stage 4 cover a disclosure the outside securities service prepares only at stage 5?
+# Start: mgmt:capability/periodic-regulatory-disclosure. Keeps the precedes and parallel blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/periodic-regulatory-disclosure> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

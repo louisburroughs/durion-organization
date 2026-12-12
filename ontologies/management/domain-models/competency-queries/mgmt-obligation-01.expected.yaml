@@ -1,0 +1,14 @@
+question: mgmt-obligation-01
+kind: dependency
+template: dependency
+start: mgmt:capability/regulatory-requirements-translation
+must_contain:
+  - {node: mgmt:capability/obligations-register-publication, via: requires}
+basis: Answer recorded 6 December 2026, retested 11 December 2026 (mgmt-obligation-01)
+note: >-
+  Flagged for retest on 10 December 2026 and retested on 11 December 2026 (answered): Standards
+  translates only once Compliance has published the obligation in versioned form. Both the recorded
+  answer and the retest rest the order on the requires edge to obligations register publication.
+  That the requirement must be the published version (guarantee 8, the not-ready code) is contract
+  text, outside the graph test; the journey's stage numbers (register at 3 and 5, translation at 4)
+  are not tested here.

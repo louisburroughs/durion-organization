@@ -1,0 +1,33 @@
+# Competency query mgmt-ownhiring-01 (template: dependency)
+# What must be true before a vacancy in the Management Team's own membership is opened?
+# Start: mgmt:capability/vacancy-definition, which fills the slot mgmt:capability/common-vacancy-definition
+# (`is_a`). The filler has no typed edge of its own, so the slot block carries the answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/vacancy-definition> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:requires ?answer .
+    BIND("slot requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?answer dv:precedes ?slot .
+    BIND("slot precedes" AS ?via)
+  }
+}

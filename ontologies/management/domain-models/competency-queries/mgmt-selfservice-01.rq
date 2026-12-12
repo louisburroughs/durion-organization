@@ -1,0 +1,36 @@
+# Competency query mgmt-selfservice-01 (template: dependency)
+# What must be true before the first fee of a self-service subscription is invoiced and collected
+# at stage 3, and does billing wait for trade screening or the subscription for the first
+# collected fee?
+# Start: mgmt:capability/billing-operations; kept where pt:journey/self-service-subscription uses
+# both the start and the answer. Keeps the precedes, onward "required by" and onward
+# "comes before" blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/billing-operations> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/self-service-subscription> dv:uses ?start .
+  <https://ontology.durion.invalid/pt/journey/self-service-subscription> dv:uses ?answer .
+}

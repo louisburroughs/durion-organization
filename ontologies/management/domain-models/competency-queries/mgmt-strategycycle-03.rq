@@ -1,0 +1,17 @@
+# Competency query mgmt-strategycycle-03 (template: impact)
+# If the disclosure policy or the disclosure gate changes, which capabilities and guarantees of the
+# strategy cycle have to be reviewed?
+# Start: mgmt:policy/disclosure-gate-for-what-leaves-the-company; kept where
+# mgmt:journey/corporate-strategy-cycle uses the node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/disclosure-gate-for-what-leaves-the-company> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/corporate-strategy-cycle> dv:uses ?answer .
+}

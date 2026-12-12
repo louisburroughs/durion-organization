@@ -1,0 +1,19 @@
+question: mgmt-regfiling-01
+kind: dependency
+template: dependency
+start: mgmt:capability/health-and-safety-obligation-tracking
+must_contain:
+  - {node: mgmt:capability/obligations-register-publication, via: requires}
+  - {node: mgmt:capability/regulatory-filings-and-inspections, via: comes before}
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: comes before}
+  - {node: mgmt:capability/employee-record-keeping, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/regulatory-filings-and-inspections, via: required by}
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: required by}
+basis: Answer recorded 6 December 2026
+note: >-
+  The content precedes the filing and the disclosure check, order only and not a precondition,
+  hence the required-by pairs in must_not_contain; the filing waits for the content through its
+  own contract precondition 2, which is not a graph edge. The incident facts from Organizational
+  well-being and the Compliance officer's approval rest on contract and tool-design text and are
+  not tested.

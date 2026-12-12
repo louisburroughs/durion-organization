@@ -1,0 +1,19 @@
+# Competency query mgmt-cashrun-03 (template: impact)
+# If the policy 'Books kept per team and consolidated' changes, or the rule that payments are made
+# within the cash plan, which capabilities, guarantees and operations of this journey have to be
+# reviewed?
+# Start: mgmt:policy/books-kept-per-team-and-consolidated, kept to the capabilities
+# mgmt:journey/cash-and-payment-run-cycle uses. The cash-plan rule has no Rule node, so it cannot be
+# a start.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/books-kept-per-team-and-consolidated> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/cash-and-payment-run-cycle> dv:uses ?answer .
+}

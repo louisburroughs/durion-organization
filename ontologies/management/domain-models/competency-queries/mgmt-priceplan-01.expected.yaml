@@ -1,0 +1,16 @@
+question: mgmt-priceplan-01
+kind: dependency
+template: dependency
+start: mgmt:capability/billing-service-configuration
+must_contain:
+  - {node: pt:capability/team-decision-record, via: precedes}
+  - {node: mgmt:role/billing-operations-specialist, via: owned_by}
+must_not_contain:
+  - {node: pt:capability/team-decision-record, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-priceplan-01)
+note: >-
+  The Answer says the team's recorded agreement at stage 5 only precedes configuration (order, not a
+  precondition), so it is expected by precedes and not by requires, and that the capability is
+  owned_by the billing operations specialist, who is also the approver in the tool design. The
+  stated need, the approval, the provider's confirmation and what an AI agent may do are contract
+  and tool-design side and are not tested.

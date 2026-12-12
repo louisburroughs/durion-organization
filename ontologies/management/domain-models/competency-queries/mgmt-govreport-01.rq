@@ -1,0 +1,20 @@
+# Competency query mgmt-govreport-01 (template: dependency; triggers block)
+# What must be true before a report about Governance is investigated at stage 4, and which
+# capability carries each step from receipt to findings?
+# Start: mgmt:capability/complaint-investigation (stage 4 of mgmt:journey/governance-report-handling).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/complaint-investigation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

@@ -1,0 +1,25 @@
+# Competency query mgmt-businessmodel-01 (template: dependency 0.5.0, blocks kept: onward comes before, owner)
+# What must be true before a drafted revision of the corporate business model is recorded as the
+# model in force, and who may record it?
+# Start: mgmt:capability/business-model-development.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/business-model-development> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

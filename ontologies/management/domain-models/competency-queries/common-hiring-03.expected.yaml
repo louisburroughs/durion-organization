@@ -1,0 +1,26 @@
+question: common-hiring-03
+kind: dependency
+template: dependency
+start: mgmt:capability/common-hiring-within-corporate-procedures
+must_contain:
+  - {node: mgmt:capability/common-member-selection, via: requires}
+  - {node: mgmt:capability/common-vacancy-definition, via: requires}
+  - {node: mgmt:capability/hiring-procedures, via: requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: mgmt:capability/common-consensus-decision-making, via: requires two steps}
+must_not_contain:
+  - {node: mgmt:capability/common-operating-budget-planning, via: requires}
+basis: Answer recorded 5 December 2026 (common-hiring-03, answered partly)
+note: >-
+  Asks the slot, so the answer holds for every team that fills it. Uses requires two steps because
+  the Answer names one precondition of a precondition (member selection requires consensus
+  decision-making) and goes no further. The must_not_contain pair rests on the Answer's "No budget
+  confirmation is a precondition" (decision of 5 December 2026), read as the budget slot not being a
+  direct precondition of the hand-over; it may still appear two steps away, through vacancy
+  definition's need for the budget check's result, which is allowed. The error codes, the
+  contract's preconditions and the per-team reachability of vacancy definition (the Gap) are
+  contract and tool-design side and not tested; the later filling of every slot may close that part
+  of the Gap. Knowledge Engineering review (batch 3, 12 December 2026): at the next retest, add
+  mgmt:capability/common-operating-budget-planning with via requires two steps to must_contain, so
+  the 5 December 2026 decision (vacancy definition requires the budget check's result) is tested
+  positively; the sets stay unchanged until then.

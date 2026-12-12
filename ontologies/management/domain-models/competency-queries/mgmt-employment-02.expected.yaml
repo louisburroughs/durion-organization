@@ -1,0 +1,26 @@
+question: mgmt-employment-02
+kind: placement
+template: placement
+start:
+  - mgmt:capability/employee-record-keeping
+  - mgmt:capability/payroll-processing
+  - mgmt:capability/payroll-tax-withholding
+  - mgmt:capability/benefits-administration
+  - mgmt:capability/joiner-and-leaver-setup
+  - mgmt:capability/device-provisioning-and-lifecycle
+must_contain:
+  - {node: mgmt:subdomain/employment-separation, via: part_of}
+  - {node: mgmt:subdomain/payroll-benefits, via: part_of}
+  - {node: mgmt:subdomain/workplace-technology-support, via: part_of}
+  - {node: mgmt:role/employment-and-separation-officer, via: owned_by}
+  - {node: mgmt:role/payroll-and-benefits-administrator, via: owned_by}
+  - {node: mgmt:role/workplace-technology-administrator, via: owned_by}
+  - {node: mgmt:role/payroll-and-benefits-administrator, via: contributes}
+  - {node: mgmt:role/reward-and-retention-specialist, via: contributes}
+  - {node: mgmt:role/well-being-and-safety-coordinator, via: contributes}
+basis: Answer recorded 4 December 2026 (mgmt-employment-02, answered yes)
+note: >-
+  Six starts, so a match proves only that one of them reaches each node, not which capability sits
+  where; the Answer pairs each capability with its subdomain and owner. Stage roles and rules blocks
+  removed. bss:capability/access-provisioning is named only as Business Support's and is not a
+  placement answer, so it is not tested. The tool designs' callers are tool-design text.

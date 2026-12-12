@@ -1,0 +1,18 @@
+question: mgmt-standardapproval-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/ai-agent-standards-approval
+  - mgmt:capability/backup-and-recovery-requirements-approval
+must_contain:
+  - {node: tech:capability/ai-agent-standards-proposal, via: requires}
+  - {node: tech:capability/backup-and-recovery-requirements-proposal, via: requires}
+  - {node: tech:capability/security-policy-incorporation, via: precedes}
+basis: Answer recorded 6 December 2026 (mgmt-standardapproval-01, answered partly)
+note: >-
+  With two starts, a match proves only that one of them reaches each node; the recorded answer says
+  security policy incorporation precedes both. The two stage 3 capabilities
+  (bss:capability/security-policy-and-standards, mgmt:capability/obligations-register-publication)
+  have no edge to either approval; the answer leaves whether the check comes first undecided, so they
+  are in neither set. The steward's decision and the published standard for a revision are contract
+  text, outside the graph test.

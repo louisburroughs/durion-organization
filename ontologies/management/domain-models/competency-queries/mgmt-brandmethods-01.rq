@@ -1,0 +1,21 @@
+# Competency query mgmt-brandmethods-01 (template: dependency 0.5.0, blocks kept: precedes)
+# What must be true before the Management Team uses Business Support's marketing methods and
+# training to update the corporate brand at stage 4, and does the update wait for stages 2 and 3?
+# Start: mgmt:capability/corporate-brand-stewardship.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/corporate-brand-stewardship> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

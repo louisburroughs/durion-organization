@@ -1,0 +1,28 @@
+# Competency query mgmt-corppurchase-01 (template: dependency)
+# What must be true before a supplier's invoice for a purchase of the corporation counts as matched
+# at stage 6, and does the match wait for receipt of what was bought or for the capital item's
+# approval at stage 1?
+# Start: mgmt:capability/supplier-invoice-processing. Keeps the precedes block and the onward
+# "required by" block (supplier payment requires the match).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/supplier-invoice-processing> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

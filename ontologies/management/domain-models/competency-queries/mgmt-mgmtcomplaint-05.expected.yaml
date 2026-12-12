@@ -1,0 +1,14 @@
+question: mgmt-mgmtcomplaint-05
+kind: impact
+template: impact
+start: mgmt:policy/people-risk-reported-in-aggregate-only
+must_contain:
+  - {node: mgmt:capability/complainant-protection-and-support, via: governed_by}
+  - {node: mgmt:capability/complaint-investigation, via: governed_by}
+basis: Answer recorded 6 December 2026 (mgmt-mgmtcomplaint-05, answered partly)
+note: >-
+  Stage block (stages 2 and 4) kept, so slot, documents, terms and used-by-journey blocks are
+  removed; the two capabilities' specifications and contracts (documented_by), which the Answer also
+  names, are not tested here. The Gap's point that intake (stages 1 and 3) and corporate records
+  keeping (stage 6) are missed lies outside the stages asked about, so neither set names them. The
+  guarantees, error codes and operations are contract and tool-design text.

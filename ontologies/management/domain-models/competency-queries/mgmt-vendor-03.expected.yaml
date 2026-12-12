@@ -1,0 +1,15 @@
+question: mgmt-vendor-03
+kind: impact
+template: impact
+start: mgmt:policy/corporate-buying-sits-in-procurement
+must_contain:
+  - {node: mgmt:capability/vendor-sourcing-and-selection, via: governed_by}
+  - {node: mgmt:capability/sourcing-strategy-and-spend-overview, via: governed_by}
+  - {node: mgmt:capability/corporate-vendor-management, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-vendor-03, answered partly)
+note: >-
+  The recorded answer gives a closed list for this journey: of the fifteen capabilities the policy
+  governs, three are used by it. Count the rows on the first run, so a later rise shows. The spend
+  overview's specification and contract (reached by documented_by), its guarantees, scenario and
+  five operations are catalog and tools-file text, outside the graph test; the documents block is
+  left out because it cannot be combined with the journey block.

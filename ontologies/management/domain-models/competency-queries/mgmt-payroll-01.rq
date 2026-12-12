@@ -1,0 +1,21 @@
+# Competency query mgmt-payroll-01 (template: dependency)
+# What must be true before a calculated payroll is funded and paid at stage 4, and who may release
+# the payment?
+# Start: mgmt:capability/payment-run-planning.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/payment-run-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

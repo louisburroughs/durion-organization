@@ -1,0 +1,15 @@
+# Competency query mgmt-readiness-03 (template: impact 0.5.0, no optional blocks)
+# If the policy 'First members and rebuilding sit in Product portfolio management' changes, which
+# capabilities, contracts, specifications, operations and error codes have to be reviewed?
+# Start: mgmt:policy/first-members-and-rebuilding-in-portfolio. Every node it governs, in any team.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/first-members-and-rebuilding-in-portfolio> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

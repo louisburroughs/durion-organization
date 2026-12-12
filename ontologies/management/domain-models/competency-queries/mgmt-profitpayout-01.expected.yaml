@@ -1,0 +1,14 @@
+question: mgmt-profitpayout-01
+kind: dependency
+template: dependency
+start: mgmt:capability/profit-share-allocation
+must_contain:
+  - {node: bss:capability/profit-participation-calculation, via: requires}
+  - {node: mgmt:capability/bonus-payout, via: comes before}
+basis: Answer recorded 5 December 2026 (mgmt-profitpayout-01, partly), retested 11 December 2026 with the result unchanged
+note: >-
+  Retest flag (fourth open register, bss4-047, P-12, mgmt4-001) - the sets come from the recorded
+  Answer; the retest changed nothing the graph carries. The team's consensus and the board's approval
+  have no edge (the Gap - board reporting is not a capability of the journey and the route to the board
+  is not modelled), so they are not in the expected sets; the error codes and guarantees are contract
+  text, not tested here.

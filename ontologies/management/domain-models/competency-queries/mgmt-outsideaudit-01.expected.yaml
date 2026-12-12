@@ -1,0 +1,19 @@
+question: mgmt-outsideaudit-01
+kind: dependency
+template: dependency
+start: mgmt:capability/outside-auditor-arrangement
+must_contain:
+  - {node: mgmt:capability/financial-statement-preparation, via: required by}
+  - {node: mgmt:capability/control-testing, via: required by}
+  - {node: mgmt:capability/board-reporting, via: comes before}
+basis: Answer recorded 6 December 2026 (mgmt-outsideaudit-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. The Answer's preconditions (an audit due, a selection by the role holder, the auditor
+  taking the engagement) name no capability, so the graph half is what waits for the arrangement.
+  Rows with the labels requires or precedes would be new since the Answer (the Gap records no edge to
+  vendor sourcing or corporate purchasing). Retest 12 December 2026: the graph changed after the
+  Answer. Strategy & Governance 8 (decisions-steward-survey.md) gives the arrangement requires edges to
+  board reporting (the outside auditor reports to the board) and to corporate purchasing, so board
+  reporting no longer comes after it by precedes. The sets still state the recorded Answer; the Answer
+  needs a retest by the owning agent.

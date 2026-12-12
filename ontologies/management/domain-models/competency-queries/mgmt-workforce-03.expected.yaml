@@ -1,0 +1,17 @@
+question: mgmt-workforce-03
+kind: impact
+template: impact
+start: mgmt:policy/advance-notice-of-a-collective-separation
+must_contain:
+  - {node: mgmt:capability/collective-separation-measures, via: governed_by}
+  - {node: mgmt:specification/collective-separation-measures, via: documented_by}
+  - {node: mgmt:contract/collective-separation-measures, via: documented_by}
+basis: Answer recorded 5 December 2026 (mgmt-workforce-03, answered partly)
+note: >-
+  Slot, terms, used-by-journey and journey blocks removed. The recorded Answer was read from the
+  rule's catalog graph_nodes, and its Gap says the graph had no Rule node and no governed_by edge;
+  the Rule node exists now, so the capability is kept in must_contain and the run shows whether the
+  edge was added. A longer result is not a failure (mgmt-separation-03, recorded the same day,
+  reports four more capabilities governed by the rule). Durion's headcount is recorded nowhere, so
+  the threshold half of the question has no node; the operations and RAG sources are tool-design
+  and catalog text. Not tested.

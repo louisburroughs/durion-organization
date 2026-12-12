@@ -1,0 +1,16 @@
+question: mgmt-emergcomms-01
+kind: dependency
+template: dependency
+start: mgmt:capability/media-relations
+must_contain:
+  - {node: mgmt:capability/emergency-communications-coordination, via: requires}
+  - {node: mgmt:capability/disclosure-policy, via: requires}
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: requires two steps}
+must_not_contain:
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-emergcomms-01, competency-questions.md)
+note: >-
+  The Answer says media relations requires the approved message (Emergency communications
+  coordination) and the Governance half (Disclosure policy) directly, and reaches the Compliance half
+  only through the approved message; hence the requires-two-steps pair and the direct pair in
+  must_not_contain. The operations' stop codes are tool-design side.

@@ -1,0 +1,33 @@
+# Competency query mgmt-lawsuit-01 (template: dependency)
+# What must be true before direction of the defence reaches outside counsel at stage 6, and does
+# anything wait for the insurer's answer or for Business Support's first legal reading?
+# Start: mgmt:capability/defence-direction. Follows its outgoing `requires`, incoming `precedes`,
+# `parallel_with` either way, and `requires` one step further (counsel instruction's own
+# precondition). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/defence-direction> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

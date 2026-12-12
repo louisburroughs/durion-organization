@@ -1,0 +1,18 @@
+question: mgmt-bonus-03
+kind: impact
+template: impact
+start:
+  - mgmt:policy/bonus-and-the-regular-rate-of-pay
+  - mgmt:policy/tax-withholding-on-a-bonus
+must_contain:
+  - {node: mgmt:capability/bonus-payout, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-bonus-03, answered partly)
+note: >-
+  The question's Kind is impact, but its Answer is mostly the content of the two rules (US federal
+  and Canada federal), which a query cannot test. The graph half is only whether the rules reach
+  the payout: the Answer reads them from the "Rules it depends on" of bonus payout, and the recorded
+  Gap says there was no Rule node and no governed_by edge, so bonus payout is kept in must_contain to
+  show that gap. Two starts, so a match does not show which rule reaches it. The Gap also names
+  payroll tax withholding and pt:capability/bonus-structure-design as unreached; the Answer does not
+  name them as part of the answer, so they are left out of both sets. Slot, documents, terms,
+  used-by-journey and journey blocks removed.

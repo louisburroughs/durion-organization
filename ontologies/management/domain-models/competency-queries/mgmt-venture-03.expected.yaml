@@ -1,0 +1,18 @@
+question: mgmt-venture-03
+kind: impact
+template: custom
+start: mgmt:policy/venture-authorization-reserved-to-the-management-team
+must_contain:
+  - {node: mgmt:capability/new-venture-authorization, via: governed_by}
+  - {node: mgmt:subdomain/product-portfolio-management, via: governed_by}
+  - {node: pt:subdomain/new-product-ontology-proposals, via: governed_by}
+  - {node: mgmt:capability/venture-establishment, via: required by}
+  - {node: pt:capability/authorized-venture-handover, via: required by}
+basis: Answer recorded 5 December 2026 (mgmt-venture-03, competency-questions.md)
+note: >-
+  Custom because the Answer names both what the rule governs and what rests on the decision it
+  reserves (incoming requires of the authorization), which no single template follows; the second
+  block is anchored on new venture authorization, the capability the Answer names. The governed list
+  may be longer than the Answer's three (reserved authority definition is also governed by the
+  policy). Contract clauses, error codes and operations are catalog and tool-design side. The Gap's
+  missing governed_by edges from the two Product Team capabilities are not tested.

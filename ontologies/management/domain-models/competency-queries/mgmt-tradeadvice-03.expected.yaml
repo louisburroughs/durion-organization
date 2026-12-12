@@ -1,0 +1,17 @@
+question: mgmt-tradeadvice-03
+kind: impact
+template: dependency
+start: mgmt:capability/trade-compliance-programme
+must_contain:
+  - {node: mgmt:role/trade-compliance-officer, via: owned_by}
+  - {node: mgmt:capability/sanctions-and-export-screening, via: required by}
+  - {node: pt:capability/product-trade-classification, via: required by}
+basis: Answer recorded 6 December 2026
+note: >-
+  The question's kind is impact, but its graph half is a walk of the programme's incoming requires
+  and its accountable role, so the dependency template with the onward required-by and owner
+  blocks fits. The Compliance officer's contributing relates_to edge is not followed by this
+  template and is not tested. The Gap says no edge reaches contract drafting or template
+  maintenance; whether a contract must reflect the programme is undecided (mgmt-tradeadvice-02),
+  so those capabilities are in neither set. What an AI agent may do and the publish event are
+  tool-design text and are not tested.

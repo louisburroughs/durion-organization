@@ -1,0 +1,22 @@
+# Competency query mgmt-deadlock-03 (template: impact 0.5.0, blocks kept: documents)
+# If the policy 'Escalated deadlocks are resolved in Governance' changes, which capabilities,
+# guarantees, scenarios, operations and error codes have to be reviewed?
+# Start: mgmt:policy/escalated-deadlocks-resolved-in-governance. Every node it governs, and their
+# specifications and contracts.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/escalated-deadlocks-resolved-in-governance> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

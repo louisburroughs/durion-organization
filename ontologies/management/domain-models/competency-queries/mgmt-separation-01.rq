@@ -1,0 +1,26 @@
+# Competency query mgmt-separation-01 (template: dependency)
+# What must be true before a person affected by a collective separation is told that the employment
+# ends, and before the employment is recorded as closed out?
+# Start: the decision and its carrying out (stage 5, where the person is told) and offboarding (the
+# close-out) of mgmt:journey/collective-separation.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/termination-decision>
+    <https://ontology.durion.invalid/mgmt/capability/termination-execution>
+    <https://ontology.durion.invalid/mgmt/capability/offboarding>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

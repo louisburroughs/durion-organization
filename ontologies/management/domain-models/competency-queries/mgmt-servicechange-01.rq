@@ -1,0 +1,24 @@
+# Competency query mgmt-servicechange-01 (template: dependency)
+# What must be true before a changed service agreement for a Business Support service becomes the
+# agreement in force at stage 3?
+# Start: mgmt:capability/service-agreement-management. Keeps the precedes block and the journey
+# filter (bss:journey/service-change-or-retirement), since the start has many edges outside it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/service-agreement-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/service-change-or-retirement> dv:uses ?start .
+  <https://ontology.durion.invalid/bss/journey/service-change-or-retirement> dv:uses ?answer .
+}

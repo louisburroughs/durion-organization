@@ -1,0 +1,26 @@
+# Competency query mgmt-profitpayout-01 (template: dependency)
+# What must be true before a bonus allocated from the Management Team's share of corporate profits is
+# passed from stage 2 to the payout at stage 3?
+# Start: mgmt:capability/profit-share-allocation. Keeps the onward "comes before" block for the payout.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/profit-share-allocation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

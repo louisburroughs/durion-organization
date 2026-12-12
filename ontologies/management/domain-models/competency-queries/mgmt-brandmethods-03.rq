@@ -1,0 +1,16 @@
+# Competency query mgmt-brandmethods-03 (template: impact 0.5.0, no optional blocks)
+# If Business Support's policy "Marketing and analytics: methods and training only" changes, which
+# of Corporate brand stewardship's guarantees, scenarios and operations have to be reviewed, and can
+# that be found from the policy?
+# Start: bss:policy/marketing-and-analytics-methods-and-training-only. Every node it governs.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/marketing-and-analytics-methods-and-training-only> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

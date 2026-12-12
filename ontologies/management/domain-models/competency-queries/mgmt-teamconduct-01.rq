@@ -1,0 +1,27 @@
+# Competency query mgmt-teamconduct-01 (template: dependency)
+# What must be true before a conduct concern in the Management Team's own work is referred to Governance
+# as a complaint about a member, and by which route does it reach intake?
+# Start: mgmt:capability/code-of-conduct-application. Keeps the precedes block and the onward
+# "comes before" block, which reaches complaint intake.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/code-of-conduct-application> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

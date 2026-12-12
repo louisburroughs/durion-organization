@@ -1,0 +1,16 @@
+question: mgmt-breachcomms-01
+kind: dependency
+template: dependency
+start: mgmt:capability/emergency-communications-coordination
+must_contain:
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: requires}
+  - {node: bss:capability/breach-notification, via: precedes}
+must_not_contain:
+  - {node: bss:capability/breach-notification, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-breachcomms-01, competency-questions.md)
+note: >-
+  The Answer says the only requires edge is to the Compliance half of the disclosure gate, and the
+  Privacy officer's decision to notify (Breach notification) only precedes the approval, deliberately;
+  hence the pair in must_not_contain. The Governance half has no capability and no edge (Gap), so it
+  names no node to test. The declared emergency and the role holder's approval are contract and
+  tool-design side.

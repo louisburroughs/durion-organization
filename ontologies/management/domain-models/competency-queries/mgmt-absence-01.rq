@@ -1,0 +1,29 @@
+# Competency query mgmt-absence-01 (template: dependency; parallel block)
+# What must be true before cover is planned from the named deputies for a Management Team member on
+# a long absence, and before an employee's return from a long absence is followed up?
+# Start: the cover (stage 3) and the follow-up (stage 6) of mgmt:journey/long-absence.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/responsibility-deputy-cover>
+    <https://ontology.durion.invalid/mgmt/capability/workplace-health-and-safety>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

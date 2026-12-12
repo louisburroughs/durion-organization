@@ -1,0 +1,14 @@
+question: mgmt-kaizenwalk-01
+kind: dependency
+template: dependency
+start: mgmt:capability/team-process-improvement
+must_contain:
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/cross-team-improvement-sharing, via: comes before}
+  - {node: bss:capability/kaizen-and-gemba-walk-organization, via: parallel with}
+basis: Answer recorded 6 December 2026 (mgmt-kaizenwalk-01, partly)
+note: >-
+  The question's Kind is "dependency and boundary". The graph half - adoption by consensus (requires),
+  the change then available to Cross-team improvement sharing (comes before), the walk organized beside
+  it (parallel with). The route the walk host receives it by (the cross-domain contract, and the second
+  route through list-process-changes in the tool design) is contract and tool-design text, not tested.

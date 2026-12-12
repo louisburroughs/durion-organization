@@ -1,0 +1,24 @@
+question: mgmt-limits-01
+kind: dependency
+template: dependency
+start: mgmt:capability/delegated-limit-setting
+must_contain:
+  - {node: bss:capability/delegated-limits-publication, via: required by}
+  - {node: mgmt:capability/operating-procedure-documentation, via: required by}
+  - {node: mgmt:capability/risk-assessment-and-treatment, via: precedes}
+  - {node: mgmt:capability/capital-allocation, via: precedes}
+  - {node: mgmt:capability/consensus-decision-making, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/risk-assessment-and-treatment, via: requires}
+  - {node: mgmt:capability/capital-allocation, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  The recorded answer says the drafting does not wait for stage 2 (risk assessment and capital
+  allocation each only precede it), hence the requires pairs in must_not_contain. Its Gap says the
+  edge to consensus decision-making runs from the drafting as precedes, so the graph does not state
+  that a limit in force requires the decision; that is kept as the comes-before pair the answer
+  names, since the graph has one node for drafting and setting. Precondition 1 (who decides), the
+  limits-set event and the undecided risk input rest on contract and tool-design text and are not
+  tested. Retest 12 December 2026: the run returns risk assessment and treatment by requires, not
+  precedes; the graph's edge rests on steward survey Risk & Compliance 3, recorded after the
+  answer. The sets are left as recorded, so the difference shows the change.

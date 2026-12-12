@@ -1,0 +1,37 @@
+# Competency query mgmt-chargebackref-01 (template: dependency)
+# What must be true before a card chargeback stands as a legal claim in Disputes & claims at
+# stage 2, and does Dispute settlement and resolution at stage 5 then take it up?
+# Start: mgmt:capability/escalated-chargeback-takeover. Keeps the precedes, triggers, onward
+# "required by" and onward "comes before" blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/escalated-chargeback-takeover> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

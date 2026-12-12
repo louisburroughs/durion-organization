@@ -1,0 +1,22 @@
+# Competency query mgmt-insclaim-01 (template: dependency)
+# What must be true before a loss from a declared emergency reaches Insurance programme
+# management at stage 2, and does that capability's precondition for notifying the insurer then
+# hold?
+# Start: mgmt:capability/insurance-programme-management. Follows its outgoing `requires` and
+# incoming `triggers` (what sets it off). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/insurance-programme-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

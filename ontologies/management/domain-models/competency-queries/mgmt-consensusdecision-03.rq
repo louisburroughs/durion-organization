@@ -1,0 +1,22 @@
+# Competency query mgmt-consensusdecision-03 (template: impact 0.5.0, blocks kept: used by journey)
+# If an entry is added to or removed from the executive decision list, or the list changes while a
+# matter is under way, which capabilities, contracts and journeys have to be reviewed?
+# Start: mgmt:policy/consensus-unless-on-the-executive-decision-list.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/consensus-unless-on-the-executive-decision-list> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

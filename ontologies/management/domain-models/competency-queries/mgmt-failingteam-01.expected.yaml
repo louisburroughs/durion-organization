@@ -1,0 +1,14 @@
+question: mgmt-failingteam-01
+kind: dependency
+template: dependency
+start: mgmt:capability/product-cover-arrangement
+must_contain:
+  - {node: mgmt:capability/team-failure-determination, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/team-failure-determination, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-failingteam-01, competency-questions.md)
+note: >-
+  The Answer says the determination only precedes cover (order only) and the Gap that no requires edge
+  separates a real precondition from stage order, hence the pair in must_not_contain. The two contract
+  preconditions (the team cannot run its product; each person has agreed) and the open input "the
+  response chosen" are contract and tool-design side.

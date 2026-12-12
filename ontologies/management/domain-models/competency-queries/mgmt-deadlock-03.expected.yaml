@@ -1,0 +1,16 @@
+question: mgmt-deadlock-03
+kind: impact
+template: impact
+start: mgmt:policy/escalated-deadlocks-resolved-in-governance
+must_contain:
+  - {node: mgmt:subdomain/governance, via: governed_by}
+  - {node: mgmt:capability/escalated-deadlock-resolution, via: governed_by}
+  - {node: mgmt:specification/escalated-deadlock-resolution, via: documented_by}
+  - {node: mgmt:contract/escalated-deadlock-resolution, via: documented_by}
+basis: Answer recorded 5 December 2026 (mgmt-deadlock-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of two governed nodes (the subdomain and one capability); a longer
+  result shows a node governed since. Narrowing by the policy's points to guarantees, scenarios,
+  operations and error codes is in the contract and tool designs only. The Gap says own-deadlock
+  handling and the other teams' escalation capabilities are not reached; that is not tested, since
+  the question does not ask what a traversal misses.

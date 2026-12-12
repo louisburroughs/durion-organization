@@ -1,0 +1,15 @@
+question: mgmt-departurehandover-01
+kind: dependency
+template: dependency
+start: mgmt:capability/commitment-matching
+must_contain:
+  - {node: mgmt:capability/team-work-planning, via: requires}
+  - {node: mgmt:capability/responsibility-allocation, via: requires}
+  - {node: mgmt:capability/consensus-decision-making, via: requires two steps}
+basis: Answer recorded 6 December 2026 (mgmt-departurehandover-01, partly)
+note: >-
+  The Answer reaches consensus from matching through the allocation (responsibility-allocation requires
+  consensus-decision-making). The handover only precedes the allocation and, per the Gap, a walk from
+  matching never reaches it; this query does not follow that edge, so the handover is not listed. The
+  confirmation and approval of a match (preconditions 3 and 4) and the error codes are contract text.
+  Consensus may also arrive two steps away through team-work-planning; the label is the same.

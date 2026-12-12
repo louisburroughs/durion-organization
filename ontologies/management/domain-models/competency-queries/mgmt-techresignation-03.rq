@@ -1,0 +1,25 @@
+# Competency query mgmt-techresignation-03 (template: impact)
+# If the decision that emergency access is held in Workplace technology & support, and not in
+# Identity & access management, changes, which guarantees, scenarios, operations and journeys have
+# to be reviewed?
+# Start: bss:policy/emergency-access-not-held-in-identity-access-management, the only rule that
+# states the decision. Keeps the used-by-journey block (the question asks for journeys, not one
+# journey's capabilities), without the journey and stage blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/emergency-access-not-held-in-identity-access-management> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

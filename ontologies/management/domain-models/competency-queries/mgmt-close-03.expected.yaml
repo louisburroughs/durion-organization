@@ -1,0 +1,11 @@
+question: mgmt-close-03
+kind: impact
+template: impact
+start: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+must_contain:
+  - mgmt:capability/financial-fraud-controls
+basis: Answer recorded 5 December 2026 (mgmt-close-03, answered partly)
+note: >-
+  Tests only the strategy half. A published accounting policy is not a node (the Gap), so the
+  accounting-policy half, the guarantees and the closed periods are outside the graph test; the
+  route through finance system configuration is in the contract text only.

@@ -1,0 +1,27 @@
+# Competency query mgmt-priceplan-01 (template: dependency)
+# What must be true before a change to a plan or a price is in effect in the standard billing
+# service, which role approves it, and what may an AI agent do?
+# Start: mgmt:capability/billing-service-configuration. The owner block answers the role part; the
+# journey filter is left out because it would drop the role.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/billing-service-configuration> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

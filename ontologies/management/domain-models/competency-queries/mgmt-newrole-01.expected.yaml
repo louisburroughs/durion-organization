@@ -1,0 +1,20 @@
+question: mgmt-newrole-01
+kind: dependency
+template: dependency
+start: mgmt:capability/role-competency-definition
+must_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: comes before}
+  - {node: mgmt:capability/workforce-planning, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-newrole-01, answered partly)
+note: >-
+  Triggers, parallel, slot, required-by, triggers-onward, two-step and owner blocks removed. The
+  Answer says pricing and publication are done in the frameworks, which the capability precedes.
+  Its precondition 1 names workforce planning, and the recorded Gap says no typed edge joins the two,
+  so workforce planning is kept as a requires pair to show that gap. Whether a role may be published
+  before its competencies are approved is with the steward, so no requires pair is set either way
+  for the frameworks. The published and approved conditions and the error codes are contract text.
+  Retest 12 December 2026 (batch 3 run). workforce-planning missing is the recorded gap.
+  role-and-pay-frameworks via "comes before" is missing because the graph changed: the frameworks
+  now require role competency definition (decisions-steward-survey.md, Human Resources 12), which
+  closes the Gap's point that the edge was precedes, not requires. Sets left as recorded; this query
+  has no required-by block, so the new edge is not shown. See the retest line on the question.

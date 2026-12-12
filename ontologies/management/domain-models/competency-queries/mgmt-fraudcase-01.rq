@@ -1,0 +1,33 @@
+# Competency query mgmt-fraudcase-01 (template: dependency)
+# What must be true before the fraud-prevention strategy is revised at stage 6, and do the
+# correction of the controls and the booking of the loss in the same stage wait for the revision?
+# Start: mgmt:capability/fraud-prevention-strategy. Follows its outgoing `requires`, incoming
+# `precedes`, `parallel_with` either way, and onward the incoming `requires` (what waits for the
+# strategy). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/fraud-prevention-strategy> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

@@ -1,0 +1,23 @@
+# Competency query mgmt-transaction-01 (template: dependency)
+# What must be true before the other party's due diligence request is answered at stage 3, and
+# before a company-level transaction is put to a shareholder vote at stage 5?
+# Starts: mgmt:capability/due-diligence-support (stage 3) and
+# mgmt:capability/shareholder-vote-administration (stage 5). Two starts because the question asks
+# about both stages; a row does not show which start reached it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/due-diligence-support> <https://ontology.durion.invalid/mgmt/capability/shareholder-vote-administration> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

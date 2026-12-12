@@ -1,0 +1,13 @@
+question: mgmt-emergency-01
+kind: dependency
+template: dependency
+start: mgmt:capability/continuity-plan-exercising
+must_contain:
+  - {node: mgmt:capability/corporate-continuity-planning, via: requires}
+  - {node: mgmt:capability/emergency-declaration-and-coordination, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Flagged for retest 10 December 2026 (second open register, mgmt2-070); the sets are the
+  recorded answer's. Whether the review waits for closure turns on an undecided code and on the
+  closure being an input from Enterprise risk (contract and tool-design text); the graph orders
+  stage 6 before stage 7 only by stage numbers, so closure is not tested.

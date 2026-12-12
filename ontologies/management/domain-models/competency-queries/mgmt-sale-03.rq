@@ -1,0 +1,15 @@
+# Competency query mgmt-sale-03 (template: impact 0.5.0, no optional blocks)
+# If the policy 'What leaves the company passes the disclosure gate' changes, which capabilities,
+# guarantees, scenarios, operations and error codes have to be reviewed?
+# Start: mgmt:policy/disclosure-gate-for-what-leaves-the-company. Every node it governs.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/disclosure-gate-for-what-leaves-the-company> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

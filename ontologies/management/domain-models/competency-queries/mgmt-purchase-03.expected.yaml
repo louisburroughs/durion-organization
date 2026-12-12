@@ -1,0 +1,16 @@
+question: mgmt-purchase-03
+kind: impact
+template: impact
+start: mgmt:policy/spend-reported-back-to-each-team
+must_contain:
+  - {node: mgmt:capability/budget-spend-tracking, via: governed_by}
+  - {node: mgmt:specification/budget-spend-tracking, via: documented_by}
+  - {node: mgmt:contract/budget-spend-tracking, via: documented_by}
+basis: Answer recorded 5 December 2026 (mgmt-purchase-03, not answered)
+note: >-
+  Tests only the half the Answer calls reachable, from the policy. The policy also governs other
+  capabilities (Procurement's among them), so the documents block returns their documents too; the
+  match is weak beyond the three nodes named. The buying-limit half has no edge (the Answer) and no
+  node to list. Which contract points rest on the policy, and the capability's own governed_by
+  pt:invariant/consensus-not-voting, are contract text or reached from the capability, not from this
+  start, so they are not tested.

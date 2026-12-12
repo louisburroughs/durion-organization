@@ -1,0 +1,17 @@
+question: mgmt-strategycycle-03
+kind: impact
+template: impact
+start: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+must_contain:
+  - mgmt:capability/investor-feedback-handling
+  - mgmt:capability/investor-feedback-intake
+  - mgmt:capability/market-intelligence-gathering
+  - mgmt:capability/corporate-performance-measurement
+must_not_contain:
+  - mgmt:capability/vision-and-mission-stewardship
+basis: Answer recorded 5 December 2026 (mgmt-strategycycle-03, answered partly)
+note: >-
+  The answer says four of the five capabilities are governed by the disclosure gate and vision and
+  mission stewardship is governed by another policy instead, so it is in must_not_contain (the
+  journey uses it, so the query could reach it). The disclosure policy reaches the cycle on a
+  cross-domain contract, not a graph edge; the policy points and guarantees are in the contracts.

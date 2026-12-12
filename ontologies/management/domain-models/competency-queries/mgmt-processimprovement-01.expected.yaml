@@ -1,0 +1,24 @@
+question: mgmt-processimprovement-01
+kind: dependency
+template: custom
+start: mgmt:capability/cross-team-improvement-sharing
+must_contain:
+  - {node: bss:capability/kaizen-and-gemba-walk-organization, via: requires}
+  - {node: bss:capability/cross-team-improvement-sharing, via: parallel with}
+  - {node: mgmt:capability/team-process-improvement, via: precedes}
+  - {node: mgmt:capability/consensus-decision-making, via: precedes then requires}
+must_not_contain:
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/team-process-improvement, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-processimprovement-01, partly)
+note: >-
+  Custom because the Answer turns on reaching consensus through a precedes edge and then a requires
+  edge, which no template block follows; the README declined a similar "one step back, then
+  preconditions" block in favour of a custom query. Labels - requires, precedes, parallel with,
+  precedes then requires. Per the Answer and Gap, the team's agreement is only order (precedes) in the
+  graph and consensus is not a direct requires of the sharing, hence the must_not_contain pairs. Which
+  improvements may be shown and the error codes are contract text.
+  Retest 12 December 2026 - the run showed the walk organisation missing as requires and consensus
+  returned as requires; the graph changed after the Answer (steward survey knock-on, 9 December 2026,
+  TM 4 added sharing requires consensus; CA 9 to 11 changed the edge to the walk organisation from
+  requires to triggers). Sets left as recorded until the question is retested.

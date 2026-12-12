@@ -1,0 +1,21 @@
+# Competency query mgmt-mgmtcomplaint-05 (template: impact; stage block)
+# If the policy "people risk reported in aggregate only" changes, which parts of stages 2 and 4 have
+# to be reviewed, and can they be found from the rule?
+# Start: mgmt:policy/people-risk-reported-in-aggregate-only; journey
+# mgmt:journey/management-member-complaint, stages 2 and 4.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/people-risk-reported-in-aggregate-only> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/management-member-complaint> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 2 4 }
+}

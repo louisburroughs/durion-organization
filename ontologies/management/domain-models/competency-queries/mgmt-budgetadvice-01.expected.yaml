@@ -1,0 +1,14 @@
+question: mgmt-budgetadvice-01
+kind: dependency
+template: dependency
+start: mgmt:capability/team-spend-reporting
+must_contain:
+  - {node: mgmt:capability/team-and-consolidated-bookkeeping, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-budgetadvice-01), retested 10 December 2026 (third open register, mgmt3-021)
+note: >-
+  Flagged for retest; the retest of 10 December 2026 left the result at partly and the missing edge
+  open. The Answer's first condition (the team's accounts and its recorded spend are in the books)
+  is made true by team and consolidated bookkeeping, which is also where each team's budget is
+  registered once (conflict 6). The Gap says no typed edge joins team spend reporting to it, so it is
+  kept in must_contain as requires and shows that gap. The issued report, the period and the
+  comparison with the budget rest on the contract and tool design and are not tested.

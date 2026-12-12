@@ -1,0 +1,23 @@
+question: mgmt-lawsuit-01
+kind: dependency
+template: dependency
+start: mgmt:capability/defence-direction
+must_contain:
+  - {node: mgmt:capability/lawsuit-and-claim-intake, via: requires}
+  - {node: mgmt:capability/outside-counsel-instruction, via: requires}
+  - {node: mgmt:capability/lawsuit-and-claim-intake, via: requires two steps}
+  - {node: mgmt:capability/insurance-programme-management, via: parallel with}
+  - {node: bss:capability/dispute-case-support, via: parallel with}
+  - {node: bss:capability/records-production, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/insurance-programme-management, via: requires}
+  - {node: bss:capability/dispute-case-support, via: requires}
+  - {node: bss:capability/records-production, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Nothing waits for the insurer (insurance only runs beside defence direction) and Business
+  Support's case support and records production only run beside it, hence the requires pairs in
+  must_not_contain. The requires-two-steps pair is counsel instruction requiring intake. Insurance
+  preceding counsel instruction is not reached from this start. The coordinator's decision on the
+  direction, the error codes and the insurer's undecided control rest on contract and tool-design
+  text and are not tested.

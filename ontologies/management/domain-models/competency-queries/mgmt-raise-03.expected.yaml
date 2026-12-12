@@ -1,0 +1,25 @@
+question: mgmt-raise-03
+kind: impact
+template: impact
+start: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+must_contain:
+  - mgmt:capability/disclosure-policy
+  - mgmt:capability/outbound-disclosure-compliance-check
+  - mgmt:capability/investor-pitching
+  - mgmt:capability/financial-statement-preparation
+  - mgmt:capability/term-sheet-negotiation
+  - mgmt:capability/offering-filings
+  - mgmt:capability/regulatory-filings-and-inspections
+must_not_contain:
+  - mgmt:capability/due-diligence-support
+basis: Answer recorded 5 December 2026 (mgmt-raise-03)
+note: >-
+  The Answer says the policy reaches seven capabilities the journey uses, a closed list; the row
+  count on a run was not reported to me, so it is not recorded here. The Gap says due diligence
+  support, at stage 4, is not governed_by the policy, so it is in must_not_contain. Corporate
+  communications and the subdomains Governance and Compliance are outside the journey and are
+  dropped by the journey block. Preconditions and guarantees are contract side and are not tested.
+  Retest 12 December 2026 (run of batch 3) - regulatory filings and inspections is still governed_by
+  the policy but the journey no longer uses it; stage 6 dropped it (open register items mgmt-058 and
+  L5, 9 December 2026, as recorded under mgmt-raise-02). The graph changed after the Answer, so the
+  set is kept and the question carries a retest note.

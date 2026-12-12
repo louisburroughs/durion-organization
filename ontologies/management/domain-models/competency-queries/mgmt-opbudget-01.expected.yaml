@@ -1,0 +1,16 @@
+question: mgmt-opbudget-01
+kind: dependency
+template: dependency
+start: mgmt:capability/team-and-consolidated-bookkeeping
+must_contain:
+  - {node: mgmt:role/financial-controller, via: owned_by}
+  - {node: pt:capability/consensus-decision-making, via: precedes}
+  - {node: pt:capability/team-decision-record, via: precedes}
+basis: Answer recorded 5 December 2026 (mgmt-opbudget-01), retested 10 December 2026 (second open register, mgmt2-070, pt2-027)
+note: >-
+  Flagged for retest; the retest of 10 December 2026 says the Answer is superseded (the budget is
+  registered by record-agreed-budget once the team has agreed it and recorded the decision) but left
+  the result at partly. The Answer names the financial controller as owner and the two stage 5
+  capabilities as coming before bookkeeping (order). No must_not_contain on requires is set, because
+  the retest makes the team's agreement a contract precondition and a requires edge may since have
+  been added. The operation and the event are tool-design side; the graph holds no operation nodes.

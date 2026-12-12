@@ -1,0 +1,27 @@
+question: mgmt-separation-03
+kind: impact
+template: impact
+start: mgmt:invariant/only-management-ends-employment
+must_contain:
+  - {node: mgmt:capability/termination-decision, via: governed_by}
+  - {node: mgmt:capability/termination-execution, via: governed_by}
+  - {node: mgmt:capability/offboarding, via: governed_by}
+  - {node: mgmt:capability/outplacement-support, via: governed_by}
+  - {node: mgmt:capability/well-being-programmes, via: governed_by}
+  - {node: mgmt:capability/product-succession-and-retirement, via: governed_by}
+  - {node: mgmt:capability/product-sale-and-spin-off, via: governed_by}
+  - {node: mgmt:capability/corporate-restructuring-and-transactions, via: governed_by}
+  - {node: mgmt:capability/collective-separation-measures, via: governed_by}
+  - {node: mgmt:capability/technical-team-placement, via: governed_by}
+  - {node: tech:capability/member-transfer-handover, via: governed_by}
+must_not_contain:
+  - mgmt:capability/corporate-purchasing
+basis: Answer recorded 5 December 2026 (mgmt-separation-03, answered partly)
+note: >-
+  Slot, documents, terms, used-by-journey and journey blocks removed; the result is every node the
+  invariant governs, so a longer result is not a failure. The Answer names eight capabilities of the
+  journey, says the measure's contract enforces it too (mgmt-workforce-03 records the measure as
+  governed by it), and names technical-team-placement and member-transfer-handover outside the
+  journey. "Corporate purchasing carries no edge to it", hence must_not_contain. Payroll processing
+  and benefits administration are named only in the Gap, not as part of the answer, so they are in
+  neither set. Guarantees and error codes are contract text, not tested.

@@ -1,0 +1,20 @@
+question: mgmt-rolepay-01
+kind: dependency
+template: dependency
+start: mgmt:capability/hr-payroll-system-configuration
+must_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: mgmt:capability/internal-corporate-announcements, via: precedes}
+  - {node: bss:capability/role-and-pay-framework-alignment, via: parallel with}
+  - {node: mgmt:role/payroll-and-benefits-administrator, via: owned_by}
+must_not_contain:
+  - {node: mgmt:capability/internal-corporate-announcements, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-rolepay-01, answered partly)
+note: >-
+  Flagged for retest 10 December 2026 (mgmt2-070, a retired error code); the expected sets still
+  follow the recorded Answer, and the code change is contract text the query does not see. Triggers,
+  slot, onward, two-step and journey blocks removed. The Answer says the announcement only precedes
+  the load ("mere order, nothing is handed over"), hence the must_not_contain pair. Preconditions 2
+  and 3 (configuration, not platform; platform work done by Workplace technology & support) name no
+  capability and are contract text, and the approver and the AI-agent limits come from the tool
+  design. Not tested.

@@ -1,0 +1,16 @@
+question: mgmt-equipping-03
+kind: impact
+template: impact
+start: mgmt:policy/workplace-technology-within-security-and-access-policies
+must_contain:
+  - {node: mgmt:capability/company-software-administration, via: governed_by}
+  - {node: mgmt:capability/workplace-user-support, via: governed_by}
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-equipping-03, answered partly)
+note: >-
+  The recorded answer says all three capabilities of stages 4 and 6 are governed by the policy;
+  the gap adds that renewal and licence tracking is governed by it in the graph although its contract
+  names another rule, so it stays in must_contain. Guarantees, scenarios and operations are contract,
+  specification and tools-file text, outside the graph test. Break-glass access custody and joiner
+  and leaver setup carry the policy outside these two stages; the stage filter cannot reach them, so
+  they are not in must_not_contain.

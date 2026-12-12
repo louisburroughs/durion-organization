@@ -1,0 +1,20 @@
+question: mgmt-opbudget-03
+kind: impact
+template: impact
+start: mgmt:policy/books-kept-per-team-and-consolidated
+must_contain:
+  - {node: mgmt:capability/team-and-consolidated-bookkeeping, via: governed_by}
+  - {node: mgmt:subdomain/accounting-financial-reporting, via: governed_by}
+  - {node: pt:journey/operating-budget-setting, via: used by journey}
+must_not_contain:
+  - {node: pt:journey/operating-budget-setting, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-opbudget-03)
+note: >-
+  The Answer names two governed nodes; later answers (mgmt-bssbudget-03, mgmt-cashrun-03) name more,
+  so a longer governed_by list is expected. The Gap says no journey is governed_by the policy and
+  pt:journey/operating-budget-setting is found only by the capability's incoming uses edge, so it is
+  expected by used by journey and not by governed_by. Guarantees, scenarios and operations are
+  contract and tool-design side and are not tested.
+  Run of batch 3 (12 December 2026) - the query returned 96 rows against 3 expected entries, so a
+  match proves little; a later rise in the row count should be examined. Every entry is already a
+  node-and-via pair.

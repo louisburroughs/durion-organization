@@ -1,0 +1,28 @@
+# Competency query mgmt-equipping-01 (template: dependency)
+# What must be true before the company software is set up for a new employee at stage 4, and does
+# the set-up wait for a licence?
+# Start: mgmt:capability/company-software-administration. Keeps the precedes and parallel blocks:
+# the answer turns on the set-up requiring joiner and leaver setup and running beside renewal and
+# licence tracking, not requiring it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/company-software-administration> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

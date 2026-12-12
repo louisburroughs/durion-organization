@@ -1,0 +1,19 @@
+question: mgmt-reportingstd-01
+kind: dependency
+template: dependency
+start: mgmt:capability/standards-publication-and-versioning
+must_contain:
+  - {node: bss:capability/reporting-standards-definition, via: precedes}
+  - {node: bss:capability/analytics-method-library, via: comes before}
+must_not_contain:
+  - {node: bss:capability/reporting-standards-definition, via: required by}
+  - {node: bss:capability/reporting-standards-definition, via: comes before}
+basis: Answer recorded 6 December 2026 (mgmt-reportingstd-01, answered partly)
+note: >-
+  The recorded answer says drafting (reporting standards definition, stage 3) precedes Standards'
+  publication, which precedes the analytics method library at stage 5; both edges apply only where
+  a reporting standard is ruled a Management-approved standard. The gap says no edge joins Standards'
+  publication to reporting standards definition as the stage 5 publisher, so nothing makes Business
+  Support's publication wait for Standards: hence the two must_not_contain pairs. The same
+  capability is used at stages 2, 3 and 5, so a pair cannot tell the stages apart. Precondition 1
+  and the undecided agreement route are contract text, outside the graph test.

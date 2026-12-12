@@ -1,0 +1,21 @@
+# Competency query mgmt-mgmtcomplaint-01 (template: dependency; triggers block)
+# What must be true before an investigation is opened at stage 4 on a complaint about a Management
+# Team member below C-level, and does the complaint that crosses from Governance carry everything
+# the investigation needs?
+# Start: mgmt:capability/complaint-investigation.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/complaint-investigation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

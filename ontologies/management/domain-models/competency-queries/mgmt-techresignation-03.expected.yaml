@@ -1,0 +1,21 @@
+question: mgmt-techresignation-03
+kind: impact
+template: impact
+start: bss:policy/emergency-access-not-held-in-identity-access-management
+must_contain:
+  - {node: mgmt:capability/break-glass-access-custody, via: governed_by}
+  - {node: tech:journey/member-resignation, via: used by journey}
+  - {node: tech:journey/long-absence-cover, via: used by journey}
+  - {node: tech:journey/single-holder-cover-review, via: used by journey}
+  - {node: mgmt:journey/break-glass-access, via: used by journey}
+  - {node: mgmt:journey/workplace-leaver-recovery, via: used by journey}
+  - {node: bss:journey/access-review-cycle, via: used by journey}
+  - {node: pt:journey/production-access, via: used by journey}
+basis: Answer recorded 5 December 2026 (mgmt-techresignation-03, answered no)
+note: >-
+  The question's Kind is "impact". The recorded answer says the trace runs only from the Business
+  Support rule, since no Management rule states the decision; the query starts there. Of the eight
+  Management journeys the answer counts, only the two it names are listed. Guarantee 1, the scenario
+  and the two operations that cite it are contract, specification and tools-file text, outside the
+  graph test. If the rule governs other nodes, the used-by-journey block also returns their journeys,
+  so the result may be longer than the answer.

@@ -1,0 +1,22 @@
+# Competency query mgmt-purchase-03 (template: impact)
+# If the policy 'Spend is reported back to each team against its budget' changes, or the buying limit
+# checked at stage 1 is set or changed, what of budget spend tracking has to be reviewed?
+# Start: mgmt:policy/spend-reported-back-to-each-team. Keeps the documents block; no journey or stage
+# block, because the question is about the capability, not one journey's stages.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/spend-reported-back-to-each-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

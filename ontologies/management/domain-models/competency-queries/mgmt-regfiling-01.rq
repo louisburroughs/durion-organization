@@ -1,0 +1,32 @@
+# Competency query mgmt-regfiling-01 (template: dependency)
+# What must be true before the health and safety content of a routine filing is supplied at
+# stage 2, and does the submission at stage 4 or the disclosure gate at stage 3 wait for it?
+# Start: mgmt:capability/health-and-safety-obligation-tracking. Follows its outgoing `requires`,
+# `parallel_with` either way, and onward the incoming `requires` and outgoing `precedes` (does a
+# later stage wait for it). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/health-and-safety-obligation-tracking> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

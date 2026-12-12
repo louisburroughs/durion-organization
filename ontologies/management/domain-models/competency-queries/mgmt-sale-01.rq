@@ -1,0 +1,25 @@
+# Competency query mgmt-sale-01 (template: dependency 0.5.0, blocks kept: precedes)
+# What must be true before the transaction contracts of a product's sale or spin-off are signed at
+# stage 4, and before the sale is announced at stage 7?
+# Start: mgmt:capability/above-limit-contract-signature (stage 4) and
+# mgmt:capability/corporate-communications (stage 7).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/above-limit-contract-signature>
+    <https://ontology.durion.invalid/mgmt/capability/corporate-communications>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

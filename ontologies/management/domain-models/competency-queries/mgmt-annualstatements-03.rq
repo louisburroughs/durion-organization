@@ -1,0 +1,23 @@
+# Competency query mgmt-annualstatements-03 (template: reverse-dependency)
+# If it is decided that a return or filing drawing on the year's results must wait for the outside
+# auditor's report and the board stage, which edges, specifications, contracts and operations have
+# to change?
+# Start: mgmt:capability/board-reporting; the edges that would change are its outgoing precedes
+# edges to the two filing capabilities. Keeps the precedes block, with no journey block.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/board-reporting> }
+  {
+    # A capability that requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A capability the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

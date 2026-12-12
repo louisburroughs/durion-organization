@@ -1,0 +1,17 @@
+question: mgmt-internalsystem-01
+kind: dependency
+template: dependency
+start: mgmt:capability/workplace-technology-planning
+must_contain:
+  - {node: mgmt:capability/vendor-sourcing-and-selection, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/vendor-sourcing-and-selection, via: required by}
+basis: Answer recorded 5 December 2026 (mgmt-internalsystem-01, answered partly)
+note: >-
+  The recorded answer says sourcing does not wait for the requirements: the only typed edge to
+  vendor sourcing and selection is precedes, order only. The four preconditions of the requirements
+  (the plan calls for the system, the owning function's needs, published security policies, the
+  planner's approval) are contract and tools-file text, outside the graph test.
+  Retest 12 December 2026: following decision Shared Operations 12, vendor sourcing and selection
+  now requires workplace technology planning, so sourcing waits for the requirements and the
+  recorded answer is out of date. Sets left as the recorded answer states them.

@@ -1,0 +1,27 @@
+# Competency query mgmt-owndeadlock-01 (template: dependency)
+# What must be true before the work that carries out a deadlock's outcome is planned at stage 6 and its
+# progress tracked, and which of it is a real precondition and which only stage order?
+# Start: mgmt:capability/team-work-planning. Keeps the precedes block and the onward "required by" block,
+# which reaches progress tracking.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/team-work-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

@@ -1,0 +1,20 @@
+question: mgmt-budgetadvice-03
+kind: impact
+template: impact
+start: mgmt:policy/spend-reported-back-to-each-team
+must_contain:
+  - {node: mgmt:capability/team-spend-reporting, via: governed_by}
+  - {node: mgmt:subdomain/payables, via: governed_by}
+  - {node: mgmt:specification/team-spend-reporting, via: documented_by}
+  - {node: mgmt:contract/team-spend-reporting, via: documented_by}
+must_not_contain:
+  - bss:capability/budget-planning-advice
+basis: Answer recorded 5 December 2026 (mgmt-budgetadvice-03)
+note: >-
+  The Answer says the graph leads from the policy to the capability and Payables, and from the
+  capability to its specification and contract; the Gap says the change reaches no stage 3
+  capability, so Business Support's budget planning advice is in must_not_contain (it could be
+  reached by governed_by or documented_by if an edge existed). Other capabilities governed by the
+  policy (later answers name expense reimbursement, card administration, bookkeeping and others) may
+  also be returned; that is not a failure. Guarantees, scenarios, operations and the cross-domain
+  contract's clauses are catalog and tool-design side and are not tested.

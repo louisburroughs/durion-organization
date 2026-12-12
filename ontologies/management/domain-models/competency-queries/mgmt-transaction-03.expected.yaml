@@ -1,0 +1,20 @@
+question: mgmt-transaction-03
+kind: impact
+template: impact
+start: mgmt:policy/product-level-and-company-level-moves
+must_contain:
+  - mgmt:capability/due-diligence-support
+  - mgmt:capability/shareholder-vote-administration
+  - mgmt:capability/internal-capability-assessment
+  - mgmt:capability/signing-authority-register
+must_not_contain:
+  - mgmt:capability/investor-reporting
+  - mgmt:capability/corporate-records-keeping
+basis: Answer recorded 5 December 2026 (mgmt-transaction-03)
+note: >-
+  The Answer says four of the six capabilities are governed_by the policy, while investor reporting
+  and corporate records keeping are governed by other rules only, so those two are in
+  must_not_contain. Other nodes outside the six may be returned. The Gap says the disclosure policy
+  had no Rule node; mgmt:policy/disclosure-gate-for-what-leaves-the-company now exists (see
+  mgmt-raise-03), but the recorded Answer gives no set for it, so that half is not queried. Guarantees and operations are contract
+  and tool-design side and are not tested.

@@ -1,0 +1,15 @@
+question: mgmt-govreport-01
+kind: dependency
+template: dependency
+start: mgmt:capability/complaint-investigation
+must_contain:
+  - {node: mgmt:capability/governance-report-handling, via: triggered by}
+  - {node: mgmt:capability/code-of-conduct-stewardship, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-govreport-01, answered partly)
+note: >-
+  Precedes, parallel, slot, onward, two-step and owner blocks removed. The Answer says governance
+  report handling's hand-over triggers the investigation and, for a conduct report, the
+  investigation requires the code of conduct made known in Governance. The investigation has other
+  triggers, so a longer result is not a failure. Governance report handling's own trigger of
+  complainant protection starts from another node and is not tested; which operation carries each
+  step (receipt, route check, hand-overs) is tool-design text.

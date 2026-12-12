@@ -1,0 +1,25 @@
+question: mgmt-transaction-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/due-diligence-support
+  - mgmt:capability/shareholder-vote-administration
+must_contain:
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: precedes}
+  - {node: mgmt:capability/capital-allocation, via: precedes}
+  - {node: mgmt:capability/board-reporting, via: precedes}
+  - {node: mgmt:capability/corporate-records-keeping, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: requires}
+  - {node: mgmt:capability/capital-allocation, via: requires}
+  - {node: mgmt:capability/board-reporting, via: requires}
+  - {node: mgmt:capability/corporate-records-keeping, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-transaction-01), retested 10 and 11 December 2026 (third, fourth and fifth open registers)
+note: >-
+  Flagged for retest; the retests changed error codes and a context-map row and left the result at
+  partly. The Gap says the edges are order only - cash flow and treasury management and capital
+  allocation precede due diligence, board reporting and corporate records keeping precede the vote,
+  and nothing makes the board's approval a condition of the vote - so all four are expected by
+  precedes and not by requires. With two starts a match proves only that one of them reaches each
+  node. The disclosure gate, the approvals and the vote's rules are contract and tool-design side
+  and are not tested.

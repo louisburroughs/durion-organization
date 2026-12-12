@@ -1,0 +1,16 @@
+question: mgmt-tradeadvice-01
+kind: dependency
+template: dependency
+start: mgmt:capability/sanctions-and-export-screening
+must_contain:
+  - {node: mgmt:capability/trade-compliance-programme, via: requires}
+must_not_contain:
+  - {node: pt:capability/product-trade-classification, via: requires}
+  - {node: bss:capability/trade-compliance-advice, via: requires two steps}
+basis: Answer recorded 6 December 2026
+note: >-
+  Screening requires the programme. The Gap says holding a team's classification is not a
+  precondition of screening and the programme does not wait for Business Support's advice (no
+  edge), hence the two pairs in must_not_contain. Whether a version can be published today
+  (outside counsel's identification, the officer's decision, the undecided screening scope) rests
+  on contract and tool-design text and is not tested.
