@@ -1,0 +1,15 @@
+question: tech-shortfall-01
+kind: dependency
+template: dependency
+start: tech:capability/progress-tracking
+must_contain:
+  - {node: tech:capability/team-work-planning, via: requires}
+  - {node: tech:capability/commitment-matching, via: requires}
+  - {node: tech:capability/tmlu-review, via: comes before}
+basis: Answer recorded 6 December 2026
+note: >-
+  Team work planning (precondition 1) and commitment matching (precondition 2) make the conditions
+  true, but the graph has no requires edge to either (recorded Gap), kept so the run shows them as
+  missing. The only edge to the rest of the journey is precedes tech:capability/tmlu-review. Team
+  membership, readable work systems and the error codes are contract and tool-design text and are
+  not tested.

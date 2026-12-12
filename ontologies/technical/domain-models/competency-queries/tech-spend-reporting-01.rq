@@ -1,0 +1,15 @@
+# Competency query tech-spend-reporting-01 (template: dependency)
+# What must be true before the Technical Team compares its spend with its operating budget at stage
+# 4, and which capability makes each condition true?
+# Start: tech:capability/budget-tracking. Follows its outgoing `requires` only: the question asks
+# for preconditions. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/budget-tracking> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+}

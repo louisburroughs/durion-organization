@@ -1,0 +1,27 @@
+# Competency query tech-pipeline-tooling-01 (template: dependency)
+# What must be true before a release of pipeline tooling is made available to the Product Teams at
+# stage 3, and which capability makes each condition true?
+# Start: tech:capability/pipeline-tooling-provision. Blocks kept: precedes, owner.
+# Labels in ?via: requires, precedes, owned_by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/pipeline-tooling-provision> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

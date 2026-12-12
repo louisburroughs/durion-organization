@@ -1,0 +1,20 @@
+question: tech-method-supply-01
+kind: dependency
+template: dependency
+start: tech:capability/portability-pattern-capture
+must_contain:
+  - {node: tech:capability/technology-transfer-experiments, via: precedes}
+  - {node: tech:capability/technology-transfer-support, via: precedes}
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: precedes}
+must_not_contain:
+  - {node: tech:capability/technology-transfer-experiments, via: requires}
+  - {node: tech:capability/technology-transfer-support, via: requires}
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+basis: Answer recorded 6 December 2026 (tech-method-supply-01, answered partly), retested 11 December 2026
+note: >-
+  The answer and its Gap say all three incoming edges are precedes and none is requires, because
+  either kind of transfer record meets precondition 1, and the Management edge is order only. The
+  steward's approval and the event to Reference architectures & patterns are contract and
+  tool-design text and are not tested. Flagged for retest twice (open register 2, 10 December 2026,
+  retired error codes); the retest of 11 December 2026 records decisions on generalization and
+  ontology preservation that change no edge named here.

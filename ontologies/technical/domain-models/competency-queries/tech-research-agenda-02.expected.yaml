@@ -1,0 +1,20 @@
+question: tech-research-agenda-02
+kind: placement
+template: custom
+start:
+  - tech:capability/tooling-needs-gathering
+  - tech:capability/team-decision-record-keeping
+must_contain:
+  - {node: tech:subdomain/packaging-dissemination, via: tooling-needs-gathering part_of}
+  - {node: tech:role/innovation-disseminator, via: tooling-needs-gathering owned_by}
+  - {node: tech:role/technology-researcher, via: tooling-needs-gathering contributes}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: team-decision-record-keeping part_of}
+  - {node: tech:role/consensus-facilitator, via: team-decision-record-keeping owned_by}
+  - {node: tech:role/tmlu-steward, via: team-decision-record-keeping contributes}
+basis: Answer recorded 6 December 2026 (tech-research-agenda-02, answered partly)
+note: >-
+  Custom because the question starts from two capabilities, and a template label cannot say which
+  start reached a node (README, the ?start column). Each label is the capability's slug, a space,
+  then the placement template's label. Whether an AI-recorded entry stands before review turns on
+  the graph's mode prop, the tool design's approval and the contract's guarantee 7, and is not
+  tested.

@@ -1,0 +1,29 @@
+question: tech-billing-integration-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/component-maintenance-and-release
+  - tech:capability/standard-billing-integration
+  - tech:capability/recommendation-and-adoption-register
+must_contain:
+  - {node: tech:capability/component-intake, via: release requires}
+  - {node: pt:capability/billing-integration-operation, via: release comes before}
+  - {node: tech:capability/shared-vendor-selection, via: integration requires}
+  - {node: pt:capability/billing-integration-operation, via: integration required by}
+  - {node: tech:capability/component-maintenance-and-release, via: register precedes}
+  - {node: tech:capability/standard-billing-integration, via: register precedes}
+  - {node: pt:capability/billing-integration-operation, via: register parallel with}
+must_not_contain:
+  - {node: pt:capability/billing-integration-operation, via: release required by}
+  - {node: tech:capability/component-maintenance-and-release, via: register requires}
+  - {node: tech:capability/standard-billing-integration, via: register requires}
+  - {node: pt:capability/billing-integration-operation, via: register requires}
+basis: Answer recorded 6 December 2026 (tech-billing-integration-01, answered partly)
+note: >-
+  Custom because the question has three starts and the answer gives different links for each; the
+  labels are listed in the query's header. Component intake is kept with "release requires" though
+  the recorded Gap says no edge joins it to the release, so a miss shows that gap. The answer says
+  the edges into the register are precedes from both stage-5 capabilities and parallel_with from
+  Billing integration operation, and none is requires. Flagged for retest (10 December 2026,
+  adoption-confirmation code retired); the expected sets still follow the recorded answer. The
+  drafting, approval, register entry and adoption conditions are contract and tool-design text.

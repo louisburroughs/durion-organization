@@ -1,0 +1,21 @@
+# Competency query tech-agent-incident-01 (template: dependency; precedes block)
+# What must be true before an agent tooling fault notice reaches the adopting teams at stage 4, and
+# which capability makes each condition true?
+# Start: tech:capability/agent-tooling-fault-notification (stage 4 of tech:journey/agent-incident-learning).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/agent-tooling-fault-notification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

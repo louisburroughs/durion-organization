@@ -1,0 +1,23 @@
+question: tech-employment-06
+kind: dependency
+template: dependency
+start: tech:capability/new-hire-onboarding
+must_contain:
+  - {node: mgmt:capability/new-hire-intake, via: requires}
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: precedes}
+  - {node: mgmt:capability/device-provisioning-and-lifecycle, via: precedes}
+  - {node: bss:capability/access-provisioning, via: precedes}
+  - mgmt:capability/technical-team-placement
+  - tech:capability/sandbox-provisioning
+must_not_contain:
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: requires}
+  - {node: mgmt:capability/device-provisioning-and-lifecycle, via: requires}
+  - {node: bss:capability/access-provisioning, via: requires}
+basis: Answer recorded 4 December 2026
+note: >-
+  The question predates the common hiring shape's alignment (5 December 2026); the sets are taken
+  from the recorded Answer anyway. Devices and accounts come before onboarding in order only, hence
+  the pairs in must_not_contain. mgmt:capability/technical-team-placement (precondition 2, the
+  placement) and tech:capability/sandbox-provisioning (precondition 3, the lab environment) are a
+  recorded gap (no edge joins them to onboarding), kept so the run shows them as missing. The
+  error codes that stop onboarding are contract and tool-design text and are not tested.

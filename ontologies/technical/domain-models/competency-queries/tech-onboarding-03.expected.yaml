@@ -1,0 +1,24 @@
+question: tech-onboarding-03
+kind: impact
+template: impact
+start: tech:policy/tools-development-sandboxes-are-non-production
+must_contain:
+  - {node: tech:subdomain/tools-development-sandboxes, via: governed_by}
+  - {node: tech:capability/sandbox-provisioning, via: governed_by}
+  - {node: tech:specification/sandbox-provisioning, via: documented_by}
+  - {node: tech:contract/sandbox-provisioning, via: documented_by}
+  - {node: tech:capability/new-hire-onboarding, via: requires governed}
+  - {node: tech:journey/new-hire-onboarding-and-assessment, via: used by journey}
+  - {node: tech:journey/sandbox-lifecycle, via: used by journey}
+  - {node: tech:journey/mentoring-and-skill-growth, via: used by journey}
+basis: Answer recorded 5 December 2026 (tech-onboarding-03, answered partly)
+note: >-
+  The journey and stage blocks are removed because the question covers the policy's reach beyond
+  the journey. The answer counts twenty journeys using Sandbox provisioning but names only three, so
+  only those three are listed; the policy now governs other capabilities too (for example Research
+  partnership coordination and Non-production isolation), so the used-by-journey rows will be many
+  more than twenty and a match on them proves little. The Gap says New-hire onboarding has no
+  governed_by edge to the policy and is reached only through its requires edge, which the
+  "requires governed" pair tests. The operations, the error code and onboarding's guarantee 4 are
+  contract and tool-design text and are not tested; so is the bss:policy/access-follows-access-policy
+  edge, which is outside a query that starts from this policy.

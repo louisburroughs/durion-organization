@@ -1,0 +1,24 @@
+# Competency query tech-agent-tooling-retirement-01 (template: dependency)
+# What must be true before a sandbox kept for retired agent tooling is retired at stage 5, and which
+# capability of the journey makes each condition true?
+# Start: tech:capability/sandbox-upkeep. Its preconditions and what comes before it, kept where
+# tech:journey/agent-tooling-retirement uses both. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/sandbox-upkeep> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/tech/journey/agent-tooling-retirement> dv:uses ?start .
+  <https://ontology.durion.invalid/tech/journey/agent-tooling-retirement> dv:uses ?answer .
+}

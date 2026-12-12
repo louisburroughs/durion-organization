@@ -1,0 +1,25 @@
+question: tech-agent-tooling-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/agent-tooling-from-methods
+  - tech:capability/cross-context-validation
+must_contain:
+  - {node: tech:capability/sandbox-provisioning, via: requires agent-tooling-from-methods}
+  - {node: tech:capability/model-integration, via: precedes agent-tooling-from-methods}
+  - {node: tech:role/agent-methods-engineer, via: owned_by agent-tooling-from-methods}
+  - {node: tech:capability/sandbox-provisioning, via: requires cross-context-validation}
+  - {node: tech:capability/non-production-isolation, via: requires cross-context-validation}
+  - {node: tech:capability/agent-tooling-from-methods, via: precedes cross-context-validation}
+must_not_contain:
+  - {node: tech:capability/model-integration, via: requires agent-tooling-from-methods}
+  - {node: tech:capability/agent-tooling-from-methods, via: requires cross-context-validation}
+basis: Answer recorded 6 December 2026 (tech-agent-tooling-01, answered partly)
+note: >-
+  Custom because the dependency template's fixed labels cannot show which of the two starts reached
+  a node (both require Sandbox provisioning); labels are "<edge> <capability slug>". Flagged for
+  retest (fourth open register, 11 December 2026); the sets come from the recorded Answer. Model
+  integration only precedes the building side (the condition is conditional), and the hand-over to
+  validation is only precedes (Gap). The published method reaches the capability only through a
+  relates_to edge to a subdomain, with no capability that publishes it, so no node is listed for it.
+  The selection rule, the approval and the data rules are contract and tools-file text.

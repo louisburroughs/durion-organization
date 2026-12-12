@@ -1,0 +1,36 @@
+# Competency query tech-pt-transfer-02 (template: placement; contributors and stage-roles blocks)
+# Where do Readiness review and TMLU record keeping sit, which role is accountable for each, which
+# roles contribute, and what may an AI agent do in each?
+# Starts: tech:capability/readiness-review and tech:capability/tmlu-record-keeping; journey
+# tech:journey/transfer-to-product-team, stage 1.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/readiness-review> <https://ontology.durion.invalid/tech/capability/tmlu-record-keeping> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/tech/journey/transfer-to-product-team> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

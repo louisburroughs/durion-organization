@@ -1,0 +1,26 @@
+question: tech-transfer-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/member-transfer-handover
+  - tech:capability/membership-change-handling
+must_contain:
+  - {node: pt:capability/technical-team-member-selection, via: membership requires}
+  - {node: pt:capability/technical-team-member-selection, via: handover precedes}
+  - {node: tech:policy/transfer-needs-selection-by-the-receiving-team, via: handover governs}
+  - {node: tech:policy/transfer-needs-selection-by-the-receiving-team, via: membership governs}
+  - {node: tech:capability/membership-change-handling, via: handover parallel with}
+  - {node: tech:capability/member-transfer-handover, via: membership parallel with}
+must_not_contain:
+  - {node: pt:capability/technical-team-member-selection, via: handover requires}
+  - {node: tech:capability/membership-change-handling, via: handover requires}
+  - {node: tech:capability/member-transfer-handover, via: membership requires}
+basis: Answer recorded 5 December 2026 (tech-transfer-01, answered partly)
+note: >-
+  Custom because the question has two starts and the answer differs by start; a dependency template
+  with two starts could not show which one reaches the Product Team's selection by requires and
+  which by precedes. Labels are "handover" or "membership" followed by requires, precedes, parallel
+  with or governs. The must_not_contain pairs come from the Answer and Gap (the selection reaches the
+  hand-over only as precedes; neither capability is a precondition of the other). The hand-over's
+  preconditions 2 and 3, the membership preconditions, the move date and every error code are
+  contract and tool-design text, not tested.

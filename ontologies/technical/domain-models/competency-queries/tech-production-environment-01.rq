@@ -1,0 +1,33 @@
+# Competency query tech-production-environment-01 (template: dependency)
+# What must be true before a Product Team's Site reliability engineer can set up monitoring at
+# stage 3 with an observability practice the Technical Team offers, and which capability makes each
+# condition true?
+# Start: tech:capability/observability-pattern-adoption. Blocks kept: precedes, parallel, owner.
+# Labels in ?via: requires, precedes, parallel with, owned_by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/observability-pattern-adoption> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

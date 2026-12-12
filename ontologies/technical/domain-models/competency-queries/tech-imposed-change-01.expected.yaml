@@ -1,0 +1,14 @@
+question: tech-imposed-change-01
+kind: dependency
+template: dependency
+start: mgmt:capability/standards-exception-and-non-conformance-handling
+must_contain:
+  - {node: tech:capability/standards-exception-advice, via: requires}
+  - mgmt:capability/standards-publication-and-versioning
+basis: Answer recorded 6 December 2026 (tech-imposed-change-01, answered partly)
+note: >-
+  The recorded answer says the Technical advice is a precondition through the requires edge, and
+  that the published standard is made true by Standards publication and versioning, used at stage
+  1; it does not say by which link, so that node is listed by any path. If the run misses it, no
+  requires or precedes edge joins it to the decision. The team's request has no maker (Gap), and
+  the advice's own conditions are contract and tool-design text, which a query does not see.

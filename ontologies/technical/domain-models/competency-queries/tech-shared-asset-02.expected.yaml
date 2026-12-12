@@ -1,0 +1,27 @@
+question: tech-shared-asset-02
+kind: placement
+template: custom
+start:
+  - tech:capability/shared-model-fault-notification
+  - tech:capability/mcp-catalog-refresh
+must_contain:
+  - {node: tech:subdomain/shared-semantic-model-registry, via: notification part_of}
+  - {node: tech:role/semantic-registry-curator, via: notification owned_by}
+  - {node: tech:subdomain/ci-cd-practices-pipeline-tooling, via: refresh part_of}
+  - {node: tech:role/pipeline-tooling-engineer, via: refresh owned_by}
+  - {node: tech:role/mcp-generator-maintainer, via: refresh contributes}
+  - {node: tech:role/api-contract-steward, via: refresh contributes}
+  - {node: tech:role/semantic-registry-curator, via: stage 1 role}
+  - {node: tech:role/mcp-generator-maintainer, via: stage 1 role}
+must_not_contain:
+  - {node: tech:role/pipeline-tooling-engineer, via: stage 4 role}
+  - {node: tech:role/agent-tooling-engineer, via: stage 1 role}
+basis: Answer recorded 6 December 2026 (tech-shared-asset-02, answered yes)
+note: >-
+  Custom because two starts and two stages each need their own label (notification and refresh,
+  each with part_of, owned_by and contributes; stage 1 role and stage 4 role). The question asks
+  whether the roles are named in the stages, so the roles the recorded Answer and Gap say a stage
+  does not name are in must_not_contain: the Pipeline tooling engineer is not in stage 4 and the
+  Agent tooling engineer is not in stage 1. The modes and what an AI agent may do are capability
+  props and tool-design text, not tested; nor is pt:role/delivery-engineer, which the Gap names
+  only as a caller.

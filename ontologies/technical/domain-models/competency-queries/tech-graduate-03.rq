@@ -1,0 +1,35 @@
+# Competency query tech-graduate-03 (template: custom)
+# If the policy 'Tools-development sandboxes are non-production and are for the Technical Team's
+# tools development' changes, what in Research partnership coordination has to be reviewed, and does
+# the change reach stage 4 of this journey?
+# Start: tech:policy/tools-development-sandboxes-are-non-production, narrowed to the one capability
+# tech:capability/research-partnership-coordination. Every row needs the capability's governed_by
+# edge to the policy. One node per row, in ?answer.
+# Labels: "governed_by", "documented_by", "used by journey" (the impact template's labels).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/tools-development-sandboxes-are-non-production> }
+  VALUES ?capability { <https://ontology.durion.invalid/tech/capability/research-partnership-coordination> }
+  ?capability dv:governed_by ?start .
+  {
+    # The capability the rule governs.
+    ?capability dv:governed_by ?start .
+    BIND(?capability AS ?answer)
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # Its specification and contract.
+    ?capability dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    # The journeys that use it.
+    ?answer dv:uses ?capability ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

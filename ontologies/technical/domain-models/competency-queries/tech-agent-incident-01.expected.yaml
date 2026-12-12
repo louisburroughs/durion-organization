@@ -1,0 +1,23 @@
+question: tech-agent-incident-01
+kind: dependency
+template: dependency
+start: tech:capability/agent-tooling-fault-notification
+must_contain:
+  - {node: tech:capability/agent-evaluation-tooling, via: precedes}
+  - {node: tech:capability/agent-led-domain-research, via: precedes}
+  - {node: tech:capability/model-integration, via: precedes}
+  - {node: tech:capability/sandbox-provisioning, via: requires}
+  - {node: tech:capability/recommendation-and-adoption-register, via: requires}
+must_not_contain:
+  - {node: tech:capability/agent-evaluation-tooling, via: requires}
+  - {node: tech:capability/agent-led-domain-research, via: requires}
+  - {node: tech:capability/model-integration, via: requires}
+basis: Answer recorded 6 December 2026 (tech-agent-incident-01, answered partly)
+note: >-
+  The Answer says the three stage 3 capabilities only precede the notification, hence the
+  must_not_contain pairs. The ready sandbox and the register of adopting teams are conditions the
+  Answer names, and the recorded Gap says no requires edge traces them to Sandbox provisioning or to
+  the Recommendation and adoption register, so both are kept as requires pairs to show that gap.
+  Triggers, parallel, slot, onward, two-step, owner, contributors, rules, used-by-journey and
+  journey blocks removed. The recommended-tooling, stated-fault and approval conditions and the
+  error codes are contract and tool-design text, outside the graph test.

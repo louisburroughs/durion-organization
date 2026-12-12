@@ -1,0 +1,35 @@
+# Competency query tech-venture-03 (template: impact; documents, used-by-journey and
+# requires-governed blocks)
+# If the policy 'A transfer needs selection by the receiving team' changes, or a decision is recorded
+# on who selects for a Product Team that does not exist yet, what has to be reviewed?
+# Start: tech:policy/transfer-needs-selection-by-the-receiving-team; every node it governs.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/transfer-needs-selection-by-the-receiving-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+  UNION
+  {
+    ?governedNode dv:governed_by ?start .
+    ?answer dv:requires ?governedNode .
+    BIND("requires governed" AS ?via)
+  }
+}

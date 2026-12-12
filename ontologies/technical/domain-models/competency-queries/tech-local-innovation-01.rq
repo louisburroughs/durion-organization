@@ -1,0 +1,30 @@
+# Competency query tech-local-innovation-01 (template: custom)
+# What must be true before an innovation a Product Team shared at stage 5 can be judged ready for
+# reuse at stage 6, and which capability makes each condition true?
+# Start: tech:capability/reuse-readiness-assessment. Finds what it requires, what comes before it,
+# and what a capability that comes before it requires. One node per row, in ?answer.
+# Labels: "requires", "precedes", "predecessor requires".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/reuse-readiness-assessment> }
+  {
+    # What the readiness judgement requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the readiness judgement.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What a capability that comes before the judgement requires.
+    ?predecessor dv:precedes ?start ;
+                 dv:requires ?answer .
+    BIND("predecessor requires" AS ?via)
+  }
+}

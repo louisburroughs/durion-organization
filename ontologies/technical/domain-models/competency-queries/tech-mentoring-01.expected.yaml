@@ -1,0 +1,20 @@
+question: tech-mentoring-01
+kind: dependency
+template: dependency
+start: tech:capability/experiment-based-learning
+must_contain:
+  - {node: tech:capability/development-planning, via: requires}
+  - {node: tech:capability/practical-experimentation, via: requires}
+  - {node: tech:capability/mentor-matching, via: requires}
+  - {node: tech:capability/research-agenda-setting, via: parallel with}
+  - {node: tech:capability/sandbox-provisioning, via: parallel with}
+must_not_contain:
+  - {node: tech:capability/research-agenda-setting, via: requires}
+basis: Answer recorded 6 December 2026 (tech-mentoring-01, answered partly)
+note: >-
+  The Answer names Mentor matching as what makes the pairing condition true, and the Gap says it has
+  no requires edge; the pair is kept so the run shows that gap. Research agenda setting is in the
+  same stage but is not a condition, hence the must_not_contain pair. Flagged for retest
+  (10 December 2026, two retired error codes, replaced by not-ready codes); codes are contract text,
+  so the expected sets are unchanged. The Mentor's choice of experiment and the member's agreement
+  are contract and tool-design text, not tested. Precedes, triggers, slot and onward blocks removed.

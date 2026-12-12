@@ -1,0 +1,22 @@
+question: tech-privacy-requirements-03
+kind: impact
+template: custom
+start:
+  - bss:policy/privacy-requirements-published-once-for-every-team
+  - bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - {node: tech:capability/practitioner-research-safeguards, via: governed_by privacy}
+  - {node: tech:capability/practitioner-research-safeguards, via: governed_by retention}
+  - {node: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention, via: co-governs}
+  - {node: tech:journey/practitioner-safeguard-update, via: used by journey}
+basis: Answer recorded 6 December 2026 (tech-privacy-requirements-03, answered yes)
+note: >-
+  Custom because the question has two starting rules and the answer says the capability is
+  governed by both, which the impact template cannot show (with two starts a row does not say
+  which start reached it), and because the answer also names the capability's own Technical rule,
+  which the impact template does not reach. Labels are "governed_by privacy", "governed_by
+  retention", "co-governs" and "used by journey". Governed nodes are filtered to the Technical
+  namespace, as the question asks only for Technical Team capabilities. The retention rule also
+  governs other Technical capabilities (tech-agent-identity-03 names two), so more
+  "governed_by retention" rows are expected and are not a failure. The operations and error codes
+  the answer lists are tools-file and contract text, outside the graph test.

@@ -1,0 +1,49 @@
+# Competency query tech-vendor-exit-01 (template: dependency)
+# What must be true before a model provider's change or end of support counts as notice of a
+# vendor's service end at stage 1, and can it be followed into Team vendor exit planning at stage 2?
+# Start: tech:capability/model-provider-watch. Keeps the precedes, triggers, parallel and onward
+# (required by, comes before, triggers) blocks and the journey block (pt:journey/team-vendor-exit).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/model-provider-watch> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/team-vendor-exit> dv:uses ?start .
+  <https://ontology.durion.invalid/pt/journey/team-vendor-exit> dv:uses ?answer .
+}

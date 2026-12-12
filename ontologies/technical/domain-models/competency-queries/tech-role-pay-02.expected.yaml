@@ -1,0 +1,16 @@
+question: tech-role-pay-02
+kind: impact
+template: impact
+start: mgmt:policy/published-roles-and-base-pay
+must_contain:
+  - {node: tech:capability/technical-skills-framework, via: governed_by}
+  - {node: tech:specification/technical-skills-framework, via: documented_by}
+  - {node: tech:contract/technical-skills-framework, via: documented_by}
+basis: Answer recorded 5 December 2026 (tech-role-pay-02, answered yes)
+note: >-
+  No journey or stage block: the question is about the capability wherever it is used. The policy
+  governs many Management capabilities and their documents, so the result is long; the pairs name
+  only the Technical framework's nodes. The entry's sections, the scenario, guarantee 5, the 'Rules
+  enforced' row and the two operations the Answer lists are catalog, contract and tool-design text,
+  not tested. The Answer's statement that no other rule governs the capability is not reachable
+  from this start.

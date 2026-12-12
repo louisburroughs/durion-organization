@@ -1,0 +1,59 @@
+# Competency query tech-shared-asset-02 (template: custom)
+# Which roles are accountable for the Technical Team's two capabilities in this journey, which
+# contribute, what may an AI agent do in each, and are those roles named in the journey's stages?
+# Starts: tech:capability/shared-model-fault-notification (stage 1) and
+# tech:capability/mcp-catalog-refresh (stage 4), with the roles pt:journey/shared-asset-change-response
+# lists at stages 1 and 4. The placement template with two starts and two stages cannot say which
+# start or stage a row came from, so each gets its own label.
+# Labels in ?via: notification part_of, notification owned_by, notification contributes,
+# refresh part_of, refresh owned_by, refresh contributes, stage 1 role, stage 4 role.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    <https://ontology.durion.invalid/tech/capability/shared-model-fault-notification> dv:part_of ?answer .
+    BIND("notification part_of" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/shared-model-fault-notification> dv:owned_by ?answer .
+    BIND("notification owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/shared-model-fault-notification> ;
+            a dv:Actor .
+    BIND("notification contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/mcp-catalog-refresh> dv:part_of ?answer .
+    BIND("refresh part_of" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/mcp-catalog-refresh> dv:owned_by ?answer .
+    BIND("refresh owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/mcp-catalog-refresh> ;
+            a dv:Actor .
+    BIND("refresh contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/pt/journey/shared-asset-change-response> dvp:stage ?stageNode .
+    ?stageNode dvp:order 1 ;
+               dvp:roles ?answer .
+    BIND("stage 1 role" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/pt/journey/shared-asset-change-response> dvp:stage ?stageNode .
+    ?stageNode dvp:order 4 ;
+               dvp:roles ?answer .
+    BIND("stage 4 role" AS ?via)
+  }
+}

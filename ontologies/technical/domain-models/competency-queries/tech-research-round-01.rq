@@ -1,0 +1,26 @@
+# Competency query tech-research-round-01 (template: custom; dependency with a label per start)
+# What must be true before a Product Team's Practitioner researcher can choose the agent-conducted
+# interview method or the observation method at stage 2, and which capability makes each true?
+# Starts: tech:capability/agent-conducted-practitioner-interviews ("agent-conducted") and
+# tech:capability/practitioner-observation-method ("observation"), stage 2 of pt:journey/practitioner-research-round.
+# Each start carries its own tag in ?via, because the runner has no ?start column yet.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES (?start ?tag) {
+    (<https://ontology.durion.invalid/tech/capability/agent-conducted-practitioner-interviews> "agent-conducted")
+    (<https://ontology.durion.invalid/tech/capability/practitioner-observation-method> "observation")
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND(CONCAT("requires (", ?tag, ")") AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND(CONCAT("precedes (", ?tag, ")") AS ?via)
+  }
+}

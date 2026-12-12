@@ -1,0 +1,26 @@
+question: tech-data-asset-onboarding-02
+kind: placement
+template: custom
+start:
+  - tech:capability/semantic-model-registration
+  - tech:capability/registry-and-data-catalog-alignment
+must_contain:
+  - {node: tech:subdomain/shared-semantic-model-registry, via: registration part_of}
+  - {node: tech:subdomain/shared-semantic-model-registry, via: alignment part_of}
+  - {node: tech:role/semantic-registry-curator, via: registration owned_by}
+  - {node: tech:role/semantic-registry-curator, via: alignment owned_by}
+  - {node: tech:role/ontology-methodologist, via: registration contributes}
+  - {node: tech:role/ontology-methodologist, via: alignment contributes}
+  - {node: bss:role/data-steward, via: stage role}
+must_not_contain:
+  - {node: bss:role/data-steward, via: registration contributes}
+  - {node: bss:role/data-steward, via: alignment contributes}
+basis: Answer recorded 6 December 2026 (tech-data-asset-onboarding-02, answered partly)
+note: >-
+  Custom because the answer says both capabilities sit in the same subdomain with the same owner
+  and contributor, and the placement template with two starts cannot show that each start reaches
+  them; here each start has its own labels ("registration ..." and "alignment ..."), plus "stage
+  role" for stage 4 of bss:journey/business-data-asset-onboarding. The Gap says the stage names the
+  Data steward but no relates_to edge joins that role to either capability, so it is expected as a
+  stage role only. Modes, callers, ai_agent and approval settings are node props and tools-file
+  text, outside the graph test.

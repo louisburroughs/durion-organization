@@ -1,0 +1,17 @@
+question: tech-employment-01
+kind: dependency
+template: dependency
+start: tech:capability/hiring-within-corporate-procedures
+must_contain:
+  - {node: tech:capability/member-selection, via: requires}
+  - {node: tech:capability/operating-budget-planning, via: requires}
+  - {node: mgmt:capability/hiring-procedures, via: requires}
+  - {node: tech:capability/staffing-needs-planning, via: precedes}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+basis: Answer recorded 4 December 2026
+note: >-
+  The question predates the common hiring shape's alignment (5 December 2026); the sets are taken
+  from the recorded Answer anyway. mgmt:capability/role-and-pay-frameworks is a recorded gap (the
+  published role has no requires edge), kept so the run shows it as missing. The budget
+  confirmation, the Membership coordinator's approval and the error codes are contract and
+  tool-design text and are not tested.

@@ -1,0 +1,18 @@
+question: tech-catalog-first-03
+kind: impact
+template: impact
+start: pt:policy/catalog-updated-before-behavior-changes
+must_contain:
+  - {node: tech:capability/contract-compatibility-checking, via: governed_by}
+must_not_contain:
+  - {node: tech:capability/tool-catalog-refresh-in-pipelines, via: governed_by}
+  - {node: pt:capability/mcp-catalog-generation, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-catalog-first-03, answered partly)
+note: >-
+  Slot, documents, terms, used-by-journey, requires-governed and stage blocks removed; the journey
+  block keeps the rows the journey uses. The result also holds the Product Team capabilities of the
+  journey the policy governs; the question asks only for the Technical ones, and the Answer names
+  one. The Answer says the stage 6 refresh step and the team's MCP catalog generation are not
+  governed by the policy, hence the must_not_contain pairs (the Gap calls that a weakness of the
+  graph, not a missing edge the Answer relies on). Contract clauses, operations and error codes are
+  contract and tool-design text, outside the graph test.

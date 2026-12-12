@@ -1,0 +1,22 @@
+# Competency query tech-employment-03 (template: impact)
+# If the policy 'Hiring within corporate procedures' changes, which Technical Team capabilities,
+# specifications, contracts, error codes and tool operations have to be reviewed?
+# Start: mgmt:policy/hiring-within-corporate-procedures. Follows incoming `governed_by` and, from
+# each governed node, `documented_by`. No journey filter: the question is about every node the
+# policy governs. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/hiring-within-corporate-procedures> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

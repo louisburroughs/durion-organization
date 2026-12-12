@@ -1,0 +1,37 @@
+# Competency query tech-correction-01 (template: dependency 0.6.0; parallel, onward required by,
+# onward comes before and owner blocks kept)
+# What must be true before a Product Team can take up the ontology rule correction method at stage
+# 2, and which capability of the journey depends on it having done so?
+# Start: tech:capability/ontology-rule-correction-method. No journey filter: it would drop the
+# owner row. Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by
+# scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ontology-rule-correction-method> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

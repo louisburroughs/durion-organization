@@ -1,0 +1,17 @@
+question: tech-mandatory-change-01
+kind: dependency
+template: dependency
+start: tech:capability/migration-method-development
+must_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+basis: Answer recorded 6 December 2026 (tech-mandatory-change-01, answered partly), retested 11 December 2026
+note: >-
+  The answer says the declaration in Shared services management comes before Migration method
+  development in order only, not as a precondition. Flagged for retest (second confirmation cycle,
+  10 December 2026, Q-126 and C-30 - Cross-team migration method now drafts the method of a declared
+  change); the retests of 11 December 2026 leave the edge as it was and record that the Technical
+  graph still has no typed edge between Migration method development and Cross-team migration
+  method, a gap the query does not test (no node to name). The need stated, the steward's decision
+  and the trial status are contract preconditions and guarantees and are not tested.

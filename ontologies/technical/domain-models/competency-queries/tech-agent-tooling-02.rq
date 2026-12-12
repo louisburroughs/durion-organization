@@ -1,0 +1,33 @@
+# Competency query tech-agent-tooling-02 (template: custom, from placement)
+# Where do the three capabilities of stages 1 to 5 sit, which role is accountable for each, who
+# approves at each step, and what may an AI agent do without a person?
+# Starts: tech:capability/agent-tooling-from-methods, tech:capability/cross-context-validation and
+# tech:capability/innovation-packaging (tech:journey/domain-agent-tooling-release). Follows
+# `part_of` up to the domain, `owned_by` and contributing roles (`relates_to` from an Actor), as
+# the placement template does, but each label carries the start's slug ("part_of <slug>",
+# "owned_by <slug>", "contributes <slug>"), so a row shows which start reached the node.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/agent-tooling-from-methods>
+    <https://ontology.durion.invalid/tech/capability/cross-context-validation>
+    <https://ontology.durion.invalid/tech/capability/innovation-packaging>
+  }
+  {
+    ?start dv:part_of+ ?answer .
+    BIND(CONCAT("part_of ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND(CONCAT("owned_by ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND(CONCAT("contributes ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+}

@@ -1,0 +1,21 @@
+# Competency query tech-evaltool-01 (template: dependency; precedes block)
+# What must be true before a release of automation that runs agent evaluation tooling is handed to
+# CI/CD practices & pipeline tooling at stage 4?
+# Start: tech:capability/pipeline-automation (stage 4 of tech:journey/agent-evaluation-tooling-release).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/pipeline-automation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

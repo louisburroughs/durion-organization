@@ -1,0 +1,23 @@
+# Competency query tech-component-upkeep-01 (template: reverse-dependency)
+# What must be true before a build lists the components a release ships at stage 1 of
+# pt:journey/component-and-dependency-upkeep, so that the team can record its shipped component
+# inventory and the dependency watch of stage 2 can run, and which capability makes each condition
+# true?
+# Start: tech:capability/component-inventory-tooling. Follows incoming `requires` and its outgoing
+# `precedes`: what rests on the tooling and what it only comes before. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/component-inventory-tooling> }
+  {
+    # A capability that requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A capability the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

@@ -1,0 +1,17 @@
+# Competency query tech-existing-product-agents-03 (template: impact)
+# If the Technical Team's policy on tools-development sandboxes changes, which Technical Team
+# capabilities of this journey, contract clauses, operations and error codes have to be reviewed?
+# Start: tech:policy/tools-development-sandboxes-are-non-production. Keeps the journey block
+# (pt:journey/existing-product-ontology-build).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/tools-development-sandboxes-are-non-production> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/existing-product-ontology-build> dv:uses ?answer .
+}

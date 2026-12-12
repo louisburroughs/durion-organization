@@ -1,0 +1,21 @@
+question: tech-help-content-accessibility-02
+kind: placement
+template: custom
+start:
+  - tech:capability/accessibility-practice-guidance
+  - pt:capability/accessibility-design
+must_contain:
+  - {node: tech:subdomain/design-systems-ux-practices, via: part_of (practice)}
+  - {node: tech:role/design-system-steward, via: owned_by (practice)}
+  - {node: tech:role/standards-proposer, via: contributes (practice)}
+  - {node: pt:role/product-designer, via: owned_by (design)}
+  - {node: pt:role/education-content-author, via: stage role}
+  - {node: pt:role/product-designer, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-help-content-accessibility-02, answered partly)
+note: >-
+  Custom because the answer names the Technical capability's place and roles and the owner of the
+  Product Team's Accessibility design, and no start column is available yet; the labels carry the
+  start, "owned_by (practice)", "owned_by (design)" and so on, and "stage role" for the roles stage 4
+  lists. The recorded Gap says no capability, and so no accountable role, covers the accessibility
+  of help content; that absence cannot be tested as a node. That the Technical Team makes no check
+  and binds no team, and what an AI agent may do, are contract and tool-design text, not tested.

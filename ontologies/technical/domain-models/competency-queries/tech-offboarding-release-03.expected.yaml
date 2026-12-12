@@ -1,0 +1,22 @@
+question: tech-offboarding-release-03
+kind: impact
+template: reverse-dependency
+start: tech:capability/non-production-isolation
+must_contain:
+  - {node: tech:journey/off-boarding-automation-release, via: used by journey}
+  - {node: tech:journey/sandbox-lifecycle, via: used by journey}
+  - {node: tech:journey/sandbox-isolation-breach, via: used by journey}
+  - {node: tech:journey/innovation-intake-and-experiment, via: used by journey}
+  - {node: tech:journey/technology-scouting-to-experiment, via: used by journey}
+  - {node: tech:journey/research-partnership, via: used by journey}
+basis: Answer recorded 6 December 2026 (tech-offboarding-release-03, answered partly), retested 11 December 2026
+note: >-
+  The question's kind is impact, but the change has no Rule node (the Gap says no Business Support
+  node states sandbox data rules), so the query starts from Non-production isolation and uses the
+  reverse-dependency template with the used-by-journey block; the precedes block is removed. Of the
+  nine journeys beyond this one, the answer names five; the off-boarding journey itself uses the
+  capability at stage 3. The rest of the answer turns on the error code
+  tech.undecided.sandbox-data-rules-not-stated in three contracts and their tool designs, which is
+  not a graph node and is not tested. Flagged for retest (third open register, 10 December 2026,
+  P-78); the retest of 11 December 2026 records the data rules as now stated and leaves the
+  journeys unchanged.

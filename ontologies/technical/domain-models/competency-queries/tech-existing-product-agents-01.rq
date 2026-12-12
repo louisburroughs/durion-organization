@@ -1,0 +1,22 @@
+# Competency query tech-existing-product-agents-01 (template: dependency)
+# What must be true before a Product Team can generate its MCP tool catalog at stage 20 with a
+# Technical Team generator, and which capability makes each condition true?
+# Start: pt:capability/mcp-catalog-generation (stage 20 of pt:journey/existing-product-ontology-build).
+# Keeps only the base requires and the requires-two-steps block: the generator's own preconditions
+# are one step further, through tech:capability/mcp-tool-catalog-generation.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/mcp-catalog-generation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

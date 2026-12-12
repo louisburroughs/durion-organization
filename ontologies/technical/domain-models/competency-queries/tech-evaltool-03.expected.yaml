@@ -1,0 +1,19 @@
+question: tech-evaltool-03
+kind: impact
+template: custom
+start: tech:capability/agent-requirements-drafting
+must_contain:
+  - {node: tech:capability/agent-evaluation-tooling, via: comes before}
+  - {node: tech:capability/pipeline-automation, via: required by (step 2)}
+  - {node: tech:capability/ontology-check-integration, via: required by (step 3)}
+  - {node: pt:capability/automated-testing, via: comes before (step 3)}
+basis: Answer recorded 6 December 2026 (tech-evaltool-03, answered partly), as retested 11 December 2026
+note: >-
+  Custom because the Answer traces a chain of three mixed steps (precedes, then requires, then
+  requires or precedes) from a capability, which no template follows. Labels are "comes before",
+  "required by (step 2)", "required by (step 3)" and "comes before (step 3)". The question's Kind
+  is "impact" though it starts from a capability, not a rule. Marked for retest in this batch; the
+  retest of 11 December 2026 (fourth open register, tech4-018) keeps the chain and says only
+  Standards approving the requirements changes a criterion. The approvals at each link, the missing
+  event and the absence of any rule marking tooling due for review are contract and tool-design
+  text, outside the graph test.

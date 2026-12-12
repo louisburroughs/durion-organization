@@ -1,0 +1,33 @@
+# Competency query tech-contract-change-01 (template: custom)
+# What must be true before a Product Team's API documentation at stage 4 is held to the API
+# documentation standards, and which capability makes each condition true?
+# Start: tech:capability/api-documentation-standards. The answer names the standards' own
+# preconditions and owner, the edge between the standards and the team's API documentation, and the
+# team documentation's own preconditions; the last needs a second capability with its own label,
+# which no template gives.
+# Labels in ?via: standards requires, parallel with, owned_by, documentation requires.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/api-documentation-standards> }
+  {
+    ?start dv:requires ?answer .
+    BIND("standards requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/pt/capability/api-documentation> dv:requires ?answer .
+    BIND("documentation requires" AS ?via)
+  }
+}

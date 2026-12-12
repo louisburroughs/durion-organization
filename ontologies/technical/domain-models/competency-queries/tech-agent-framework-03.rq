@@ -1,0 +1,16 @@
+# Competency query tech-agent-framework-03 (template: impact)
+# If the policy 'One register of recommendations and adoptions' changes (for example in what counts
+# as a recommendation), what has to be reviewed in this journey and beyond it?
+# Start: tech:policy/one-register-of-recommendations-and-adoptions. No journey or stage block: the
+# question asks about the journey and beyond it.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/one-register-of-recommendations-and-adoptions> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

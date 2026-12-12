@@ -1,0 +1,18 @@
+question: tech-venture-01
+kind: dependency
+template: dependency
+start: tech:capability/transfer-candidate-availability
+must_contain:
+  - {node: tech:capability/readiness-review, via: requires}
+  - {node: tech:policy/transfer-needs-selection-by-the-receiving-team, via: governs}
+  - {node: pt:policy/team-selects-its-own-members, via: governs}
+  - {node: mgmt:journey/new-venture-to-running-team, via: used by journey}
+basis: Answer recorded 5 December 2026, retested 11 December 2026 (tech-venture-01, answered partly)
+note: >-
+  Flagged for retest (10 December 2026, a retired error code); retested partly on 11 December 2026.
+  Precondition 1 (a readiness review has found the member ready) is the readiness-review requires
+  pair: the first Gap said no such edge existed, the retest says the capability now requires it, so
+  the pair is kept either way and a miss shows the gap. Preconditions 2 and 3 (the member's
+  confirmation, the steward's approval of the listing) and every error code are contract and
+  tool-design text, not tested. The journey's use at stage 5 is tested without its stage number.
+  Parallel, slot, onward and the other blocks removed.

@@ -1,0 +1,18 @@
+question: tech-technology-transfer-01
+kind: dependency
+template: dependency
+start: tech:capability/ontology-consistency-checking
+must_contain:
+  - {node: tech:capability/technology-transfer-support, via: precedes}
+  - {node: tech:policy/product-teams-stay-accountable-for-their-ontologies, via: governs}
+  - {node: tech:policy/tools-development-sandboxes-are-non-production, via: governs}
+must_not_contain:
+  - {node: tech:capability/technology-transfer-support, via: requires}
+basis: Answer and Gap recorded 6 December 2026 (tech-technology-transfer-01, answered partly)
+note: >-
+  The recorded answer names the two governing policies, and its Gap says the only edge from an
+  earlier stage is Technology transfer support preceding the check, so no precondition is that the
+  transfer was carried out (it is not requires). The Gap also says none of the three stage 3
+  capabilities is joined to the check; they are left out of both sets, since an edge added later
+  would close the gap. Preconditions 1 to 5 (the published release, the ontology to check, the
+  agreed schema) and the error codes are contract and tools-file text, outside the graph test.

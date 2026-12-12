@@ -1,0 +1,17 @@
+question: tech-feature-delivery-01
+kind: dependency
+template: dependency
+start: tech:capability/pipeline-ontology-checks
+must_contain:
+  - {node: pt:capability/feature-implementation, via: precedes}
+  - {node: pt:capability/automated-testing, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/feature-implementation, via: requires}
+basis: Answer recorded 6 December 2026 (tech-feature-delivery-01, answered partly)
+note: >-
+  The graph half is thin - the recorded answer's four conditions (a validated release, a sandbox,
+  the release taken into the team's pipeline, the ontology given) are contract and tool-design
+  text, which a query does not see. What the graph can show is that Feature implementation only
+  precedes the checks (nothing of stage 5 is a precondition) and that the checks run beside
+  Automated testing. Flagged for retest (10 December 2026, coverage-meaning code retired); the
+  expected sets still follow the recorded answer.

@@ -1,0 +1,46 @@
+# Competency query tech-agent-identity-02 (template: custom; placement with a label per start)
+# Which role is accountable for each of the three Technical Team capabilities in this journey,
+# which roles contribute, and which roles do stages 3 and 5 name?
+# Starts: tech:capability/agent-action-trail-tooling ("trail"), tech:capability/agent-confirmation-and-halt-controls
+# ("controls") and tech:capability/agent-action-observability ("observability");
+# stages 3 and 5 of bss:journey/agent-and-service-identity-lifecycle.
+# Each start and stage carries its own tag in ?via, because the runner has no ?start column yet.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    VALUES (?start ?tag) {
+      (<https://ontology.durion.invalid/tech/capability/agent-action-trail-tooling> "trail")
+      (<https://ontology.durion.invalid/tech/capability/agent-confirmation-and-halt-controls> "controls")
+      (<https://ontology.durion.invalid/tech/capability/agent-action-observability> "observability")
+    }
+    {
+      # Where it sits: subdomain, then domain.
+      ?start dv:part_of+ ?answer .
+      BIND(CONCAT("part_of (", ?tag, ")") AS ?via)
+    }
+    UNION
+    {
+      # The accountable role.
+      ?start dv:owned_by ?answer .
+      BIND(CONCAT("owned_by (", ?tag, ")") AS ?via)
+    }
+    UNION
+    {
+      # Contributing roles.
+      ?answer dv:relates_to ?start ;
+              a dv:Actor .
+      BIND(CONCAT("contributes (", ?tag, ")") AS ?via)
+    }
+  }
+  UNION
+  {
+    # The roles stages 3 and 5 of the journey list.
+    VALUES ?stageNo { 3 5 }
+    <https://ontology.durion.invalid/bss/journey/agent-and-service-identity-lifecycle> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND(CONCAT("stage role (stage ", STR(?stageNo), ")") AS ?via)
+  }
+}

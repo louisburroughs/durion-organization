@@ -1,0 +1,18 @@
+question: tech-mcp-change-uptake-01
+kind: dependency
+template: dependency
+start: tech:capability/generator-validation-for-other-languages
+must_contain:
+  - {node: tech:capability/mcp-tool-catalog-generation, via: requires}
+  - {node: tech:capability/mcp-specification-tracking, via: precedes}
+must_not_contain:
+  - {node: tech:capability/mcp-specification-tracking, via: requires}
+basis: Answer recorded 6 December 2026 (tech-mcp-change-uptake-01, answered partly), as rechecked 11 December 2026
+note: >-
+  Marked for retest in this batch; the fifth open register (tech5-012, 11 December 2026) checked
+  the answer against the contract and left it unchanged. The Gap says MCP specification tracking
+  only precedes validation, hence the must_not_contain pair. Triggers, parallel, slot, onward,
+  two-step, owner, contributors, rules, used-by-journey and journey blocks removed. The identified
+  generator, the sandbox (a subdomain, not a capability, with no typed edge), the approvals of test
+  suites and findings, and the open reference inputs and equivalence criterion are contract and
+  tool-design text, outside the graph test.

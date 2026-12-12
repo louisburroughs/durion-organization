@@ -1,0 +1,14 @@
+question: tech-profit-share-01
+kind: dependency
+template: dependency
+start: tech:capability/profit-share-allocation
+must_contain:
+  - {node: bss:capability/profit-participation-calculation, via: requires}
+  - tech:capability/consensus-decision-making
+basis: Answer recorded 5 December 2026
+note: >-
+  Profit participation calculation (stage 1) is the capability's only requires edge (precondition
+  1). tech:capability/consensus-decision-making makes precondition 3 true but no typed edge joins
+  it to the allocation (recorded Gap), kept so the run shows it as missing. The prepared proposal
+  (precondition 2), who may call which operation and the error codes are contract and tool-design
+  text and are not tested.

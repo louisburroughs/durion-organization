@@ -1,0 +1,19 @@
+question: tech-method-development-agents-01
+kind: dependency
+template: dependency
+start: tech:capability/agent-led-domain-research
+must_contain:
+  - {node: tech:capability/domain-modeling-and-context-mapping-method, via: precedes}
+  - {node: tech:capability/knowledge-graph-and-catalog-method, via: precedes}
+must_not_contain:
+  - {node: tech:capability/domain-modeling-and-context-mapping-method, via: requires}
+  - {node: tech:capability/knowledge-graph-and-catalog-method, via: requires}
+basis: Answer recorded 6 December 2026 (tech-method-development-agents-01, answered partly), as retested 11 December 2026
+note: >-
+  Marked for retest in this batch. The retest of 11 December 2026 (fourth open register, tech4-018)
+  keeps the edges as precedes, so the Answer's "deliberately not requires" gives the
+  must_not_contain pairs. Triggers, parallel, slot, onward, two-step, owner, contributors, rules,
+  used-by-journey and journey blocks removed. The conditions themselves (the method available on
+  the row, the "method revised" message, the Agent methods engineer's approval) are contract and
+  tool-design text, outside the graph test; reverse-engineer-existing-product and Rule proposal for
+  stewards appear only in the Gap and are not listed.

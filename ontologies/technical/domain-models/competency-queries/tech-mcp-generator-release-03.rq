@@ -1,0 +1,30 @@
+# Competency query tech-mcp-generator-release-03 (template: placement; stage roles block)
+# Which of the roles named at stage 3 can call an operation of the two stage-3 capabilities, which
+# is accountable, and what may an AI agent do there without a person?
+# Start: tech:capability/security-policy-incorporation. Follows `part_of` up to the domain,
+# `owned_by`, and the roles stage 3 of tech:journey/mcp-generator-release lists.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/security-policy-incorporation> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 3 }
+    <https://ontology.durion.invalid/tech/journey/mcp-generator-release> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

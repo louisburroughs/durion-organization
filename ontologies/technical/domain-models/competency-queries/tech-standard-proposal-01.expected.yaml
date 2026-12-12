@@ -1,0 +1,15 @@
+question: tech-standard-proposal-01
+kind: dependency
+template: dependency
+start: tech:capability/standards-publication-and-guidance
+must_contain:
+  - {node: mgmt:capability/technical-standards-approval, via: requires}
+  - mgmt:capability/standards-publication-and-versioning
+basis: Answer recorded 6 December 2026 (tech-standard-proposal-01, answered partly)
+note: >-
+  Guidance requires Standards' approval (a requires pair). The Answer also needs the standard
+  published, and the recorded Gap says no edge joined guidance to Standards publication and
+  versioning, so that node is kept by any path to show the gap; it disappears when an edge exists.
+  Triggers, parallel, slot, onward, two-step, owner, contributors, rules and used-by-journey blocks
+  removed. The rule that guidance adds no requirement, the review after the effect and the
+  undecided codes are contract and tool-design text, not tested.

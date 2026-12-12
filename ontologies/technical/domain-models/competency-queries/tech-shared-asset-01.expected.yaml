@@ -1,0 +1,18 @@
+question: tech-shared-asset-01
+kind: dependency
+template: dependency
+start: tech:capability/mcp-catalog-refresh
+must_contain:
+  - {node: tech:capability/tool-catalog-refresh-in-pipelines, via: requires}
+  - {node: pt:capability/mcp-catalog-generation, via: parallel with}
+  - {node: pt:capability/catalog-change-control, via: comes before}
+must_not_contain:
+  - {node: pt:capability/mcp-catalog-generation, via: requires}
+basis: Answer recorded 6 December 2026 (tech-shared-asset-01, partly)
+note: >-
+  Per the recorded Answer, the only typed edges are parallel_with MCP catalog generation and
+  precedes Catalog change control, and nothing at stages 1 to 3 is a precondition. Tool-catalog
+  refresh in pipelines makes precondition 1 true, but the recorded Gap says it has no requires
+  edge; it is kept so the run shows that gap. MCP catalog generation makes the team's precondition
+  3 true through its own preconditions, not by an edge to this capability. Packaging, the error
+  codes and the callers are contract and tool-design text, not tested.

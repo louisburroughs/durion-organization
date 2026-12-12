@@ -1,0 +1,22 @@
+question: tech-mentor-capacity-03
+kind: impact
+template: dependency
+start: tech:capability/escalation-to-management
+must_contain:
+  - {node: pt:invariant/consensus-not-voting, via: governs}
+  - {node: tech:journey/mentor-capacity, via: used by journey}
+  - {node: tech:journey/unresolved-issue-escalation, via: used by journey}
+  - {node: tech:journey/tmlu-commitment-shortfall, via: used by journey}
+  - {node: bss:journey/escalation-support, via: used by journey}
+  - {node: mgmt:journey/escalated-deadlock-resolution, via: used by journey}
+basis: Answer recorded 5 December 2026, retested 11 December 2026 (tech-mentor-capacity-03, answered partly)
+note: >-
+  Kind "impact" in the question. The impact template starts from a rule, and the Gap says no policy
+  or invariant states the two decisions, so the query starts from the capability they shape and uses
+  the dependency template's rules and used-by-journey blocks; the requires block stays because the
+  template requires it, and its rows are not expected. The Answer gives one governing rule, which
+  the decisions do not rest on; the run should return exactly one "governs" row (a rise shows a new
+  rule). Flagged for retest (10 December 2026, retired error codes); the retest did not recheck the
+  edges. The contract clauses, scenarios, operations and the event are text, not tested, and the
+  Answer's statement that Advancement and transfer reporting is not touched is not reachable from
+  this start.

@@ -1,0 +1,31 @@
+question: tech-venture-03
+kind: impact
+template: impact
+start: tech:policy/transfer-needs-selection-by-the-receiving-team
+must_contain:
+  - {node: tech:capability/transfer-candidate-availability, via: governed_by}
+  - {node: tech:subdomain/advancement-transfer-pathways, via: governed_by}
+  - {node: tech:specification/transfer-candidate-availability, via: documented_by}
+  - {node: tech:contract/transfer-candidate-availability, via: documented_by}
+  - {node: tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection, via: documented_by}
+  - {node: pt:capability/technical-team-member-selection, via: requires governed}
+  - {node: mgmt:journey/new-venture-to-running-team, via: used by journey}
+  - {node: mgmt:journey/collective-separation, via: used by journey}
+  - {node: mgmt:journey/product-cover-arrangement, via: used by journey}
+  - {node: mgmt:journey/product-team-rebuild, via: used by journey}
+  - {node: mgmt:journey/product-succession-or-retirement, via: used by journey}
+must_not_contain:
+  - {node: pt:capability/technical-team-member-selection, via: governed_by}
+  - {node: mgmt:capability/venture-establishment, via: governed_by}
+basis: Answer recorded 5 December 2026, retested 11 December 2026 (tech-venture-03, answered partly)
+note: >-
+  Flagged for retest (10 December 2026, a retired error code); retested partly on 11 December 2026,
+  and the retest adds the cross-domain contract to Product portfolio management and a parallel_with
+  edge to Product team rebuilding, which this template does not follow. The must_not_contain pairs
+  come from the Gap: the policy governs nothing outside the Technical graph, and the Product Team
+  and Management capabilities are governed by their own rules. The parallel_with edge to Venture
+  establishment, the error codes, the operation and the contract's open question are not tested.
+  The Answer counts eleven journeys but names only the five Management ones listed here; the
+  used-by-journey rows also come from the other governed nodes, so the label does not show which
+  governed node a journey uses. The other capabilities the policy governs (named in other questions)
+  make the result longer; that is not a failure.

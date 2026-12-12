@@ -1,0 +1,20 @@
+question: tech-vendor-exit-01
+kind: dependency
+template: dependency
+start: tech:capability/model-provider-watch
+must_contain:
+  - {node: pt:capability/team-vendor-exit-planning, via: comes before}
+  - {node: pt:capability/reliability-monitoring, via: parallel with}
+  - {node: pt:capability/key-dependency-tracking, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/team-vendor-exit-planning, via: requires}
+  - {node: pt:capability/team-vendor-exit-planning, via: required by}
+  - {node: pt:capability/team-vendor-exit-planning, via: triggers}
+basis: Answer recorded 6 December 2026 (tech-vendor-exit-01, answered partly)
+note: >-
+  Flagged for retest (fourth open register, 11 December 2026); the expected sets come from the
+  recorded Answer. The answer says the edge to the plan is precedes (stage order only), not requires
+  or triggers, and that the watch is parallel with Reliability monitoring and Key dependency
+  tracking, so it is one of three possible sources of stage 1. The two Technical preconditions (an
+  announcement, a team known to depend on the model), the guarantees, the error codes and the
+  missing Product Team consumes entry are contract and tools-file text, outside the graph test.

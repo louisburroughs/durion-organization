@@ -1,0 +1,29 @@
+# Competency query tech-shared-vendor-03 (template: impact)
+# If the policy 'There is one standard billing service for every product' changes, what has to be
+# reviewed, in mgmt:journey/shared-vendor-contracting and beyond it?
+# Start: tech:policy/one-standard-billing-service-for-every-product. Follows incoming `governed_by`,
+# the governed nodes' documents (`documented_by`) and the journeys that use a governed node. No
+# journey filter: the question asks beyond the one journey. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/one-standard-billing-service-for-every-product> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

@@ -1,0 +1,41 @@
+# Competency query tech-reference-architecture-02 (template: custom)
+# Which role is accountable for stages 3 and 4, which roles contribute, and what may an AI agent do
+# at each?
+# Starts: tech:capability/observability-pattern-design ("pattern", stage 3) and
+# tech:capability/reference-architecture-publication ("publication", stage 4). Custom: the
+# placement template with two starts cannot say which start a contributing role belongs to, so each
+# ?via label names its start: "part_of (pattern)", "contributes (publication)" and so on. The roles
+# stages 3 and 4 of tech:journey/reference-architecture-lifecycle list are labelled "stage role".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES (?start ?which) {
+    (<https://ontology.durion.invalid/tech/capability/observability-pattern-design> "pattern")
+    (<https://ontology.durion.invalid/tech/capability/reference-architecture-publication> "publication")
+  }
+  {
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?edge)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?edge)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?edge)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 3 4 }
+    <https://ontology.durion.invalid/tech/journey/reference-architecture-lifecycle> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?edge)
+  }
+  BIND(IF(?edge = "stage role", ?edge, CONCAT(?edge, " (", ?which, ")")) AS ?via)
+}

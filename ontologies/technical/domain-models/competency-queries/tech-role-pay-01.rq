@@ -1,0 +1,25 @@
+# Competency query tech-role-pay-01 (template: dependency; parallel and onward required-by blocks)
+# What must be true before the technical skills framework can be read at stage 2, when the
+# competencies of a technical role are defined, and what does the reader get when it is not?
+# Start: tech:capability/technical-skills-framework.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/technical-skills-framework> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

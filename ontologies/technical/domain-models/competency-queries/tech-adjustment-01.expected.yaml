@@ -1,0 +1,18 @@
+question: tech-adjustment-01
+kind: dependency
+template: dependency
+start: tech:capability/team-work-planning
+must_contain:
+  - {node: tech:capability/responsibility-allocation, via: precedes}
+must_not_contain:
+  - {node: tech:capability/responsibility-allocation, via: requires}
+  - {node: tech:capability/tmlu-record-keeping, via: requires}
+  - {node: tech:capability/membership-change-handling, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  Journey filter tech:journey/membership-adjustment-after-transfer. Responsibility allocation
+  (stage 3) comes before the replanning in order only. The Answer says no selection, move date,
+  closed TMLU record or approval is a precondition, hence the requires pairs for TMLU record
+  keeping (stage 4) and membership change handling (stage 2). The precondition of something to
+  plan from, the Work coordinator taking the draft up and the error codes are contract and
+  tool-design text and are not tested.

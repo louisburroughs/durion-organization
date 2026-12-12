@@ -1,0 +1,31 @@
+# Competency query tech-shared-vendor-01 (template: custom)
+# What must be true before the one standard billing service is made known as sourced at stage 1 of
+# mgmt:journey/shared-vendor-contracting, and before a release of the standard billing integration
+# is published at stage 6, and which capability makes each condition true?
+# Two starts, each with its own labels so a row shows which start it came from:
+#   tech:capability/billing-service-sourcing      -> "sourcing requires", "sourcing precedes"
+#   tech:capability/standard-billing-integration  -> "integration requires", "integration precedes"
+# Follows each start's outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    <https://ontology.durion.invalid/tech/capability/billing-service-sourcing> dv:requires ?answer .
+    BIND("sourcing requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/billing-service-sourcing> .
+    BIND("sourcing precedes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/standard-billing-integration> dv:requires ?answer .
+    BIND("integration requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/standard-billing-integration> .
+    BIND("integration precedes" AS ?via)
+  }
+}

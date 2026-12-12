@@ -1,0 +1,22 @@
+question: tech-quality-tool-release-02
+kind: placement
+template: custom
+start:
+  - tech:capability/ontology-freshness-measurement
+  - tech:capability/ontology-check-integration
+  - tech:capability/innovation-adoption-register
+must_contain:
+  - {node: tech:subdomain/ontology-quality-validation-tooling, via: freshness part_of}
+  - {node: tech:role/ontology-quality-toolsmith, via: freshness owned_by}
+  - {node: tech:subdomain/ci-cd-practices-pipeline-tooling, via: integration part_of}
+  - {node: tech:role/pipeline-tooling-engineer, via: integration owned_by}
+  - {node: tech:subdomain/packaging-dissemination, via: register part_of}
+  - {node: tech:role/innovation-disseminator, via: register owned_by}
+basis: Answer recorded 6 December 2026 (tech-quality-tool-release-02, answered yes)
+note: >-
+  Custom because the placement template with three starts cannot say which start reached a row;
+  each start gets its own labels (freshness, integration, register, each with part_of and
+  owned_by). The recorded answer gives a closed list of six pairs, so a longer result shows a new
+  subdomain or owner (row count not yet run).
+  The modes are capability props, not nodes, and what an AI agent may do is tool-design text
+  (callers, ai_agent, approval); neither is tested.

@@ -1,0 +1,21 @@
+question: tech-quality-tool-release-01
+kind: dependency
+template: custom
+start: tech:capability/ontology-check-integration
+must_contain:
+  - {node: tech:capability/pipeline-ontology-checks, via: requires}
+  - {node: tech:role/pipeline-tooling-engineer, via: owned_by}
+  - {node: tech:capability/sandbox-provisioning, via: measurement requires}
+  - {node: tech:capability/knowledge-graph-and-catalog-method, via: measurement precedes}
+  - {node: tech:capability/cross-context-validation, via: checks requires}
+must_not_contain:
+  - {node: tech:capability/knowledge-graph-and-catalog-method, via: measurement requires}
+basis: Answer recorded 6 December 2026 (tech-quality-tool-release-01, partly)
+note: >-
+  Custom because the answer is a chain over three capabilities (integration, Pipeline ontology
+  checks, Ontology freshness measurement) and each link needs its own label; labels are requires,
+  owned_by, checks requires, measurement requires and measurement precedes. Cross-context
+  validation (condition 3) is kept with "checks requires" although the recorded Gap says no
+  requires edge joins it to Pipeline ontology checks, so the run shows that gap. The knowledge
+  graph and catalog method only precedes the measurement. The freshness criteria, the approval and
+  the undecided route to teams are contract and tool-design text, not tested.

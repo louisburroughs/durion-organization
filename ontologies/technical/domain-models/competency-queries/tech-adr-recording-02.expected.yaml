@@ -1,0 +1,16 @@
+question: tech-adr-recording-02
+kind: placement
+template: placement
+start: tech:capability/business-decision-traceability
+must_contain:
+  - {node: tech:subdomain/architecture-decision-practice-adrs, via: part_of}
+  - {node: tech:domain/architecture-standards, via: part_of}
+  - {node: tech:role/reference-architect, via: owned_by}
+  - {node: tech:role/specification-practice-coach, via: contributes}
+  - {node: tech:role/reference-architect, via: stage role}
+  - {node: tech:role/specification-practice-coach, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-adr-recording-02, answered yes)
+note: >-
+  Stage 3 names the same two roles as the graph's owner and contributor. Who reviews the links
+  (the Reference architect, after the effect, by sample), the mode and what an AI agent may do are
+  graph props, catalog and tool-design text, not tested.

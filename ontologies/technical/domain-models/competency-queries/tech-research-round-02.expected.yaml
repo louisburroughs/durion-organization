@@ -1,0 +1,26 @@
+question: tech-research-round-02
+kind: placement
+template: custom
+start:
+  - tech:capability/agent-conducted-practitioner-interviews
+  - tech:capability/practitioner-observation-method
+must_contain:
+  - {node: tech:subdomain/domain-agent-methods, via: part_of (agent-conducted)}
+  - {node: tech:role/agent-methods-engineer, via: owned_by (agent-conducted)}
+  - {node: tech:role/ontology-methodologist, via: contributes (agent-conducted)}
+  - {node: tech:subdomain/practitioner-research-methods, via: part_of (observation)}
+  - {node: tech:role/practitioner-research-methodologist, via: owned_by (observation)}
+  - {node: tech:role/ontology-methodologist, via: contributes (observation)}
+  - {node: tech:role/agent-methods-engineer, via: contributes (observation)}
+must_not_contain:
+  - {node: tech:role/practitioner-research-methodologist, via: owned_by (agent-conducted)}
+  - {node: tech:role/practitioner-research-methodologist, via: contributes (agent-conducted)}
+basis: Answer recorded 6 December 2026 (tech-research-round-02, answered partly)
+note: >-
+  Custom because the question has two starts and the runner has no ?start column, so each start
+  carries its own tag in the labels, which are "part_of", "owned_by" and "contributes", each followed
+  by "(agent-conducted)" or "(observation)". The Agent methods engineer owns one method and
+  contributes to the other, which only the tags can tell apart. The Gap says the Practitioner
+  research methodologist named at stage 2 has no graph relation to the agent-conducted method, hence
+  the must_not_contain pairs. Modes and what an AI agent may do are graph props and tool-design
+  text, outside the graph test.

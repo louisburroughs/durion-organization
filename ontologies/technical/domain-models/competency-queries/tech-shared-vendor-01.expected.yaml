@@ -1,0 +1,26 @@
+question: tech-shared-vendor-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/billing-service-sourcing
+  - tech:capability/standard-billing-integration
+must_contain:
+  - {node: tech:capability/shared-vendor-selection, via: sourcing requires}
+  - {node: tech:capability/shared-vendor-selection, via: integration requires}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: integration precedes}
+must_not_contain:
+  - {node: tech:capability/vendor-and-licence-assessment, via: sourcing requires}
+  - {node: tech:capability/vendor-and-licence-assessment, via: integration requires}
+  - {node: tech:capability/build-or-buy-evaluation, via: sourcing requires}
+  - {node: tech:capability/build-or-buy-evaluation, via: integration requires}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: integration requires}
+basis: Answer recorded 5 December 2026 (tech-shared-vendor-01, answered partly)
+note: >-
+  Custom because the question has two starts and the answer gives a different chain for each; the
+  labels are "sourcing requires", "sourcing precedes", "integration requires" and "integration
+  precedes". Expected sets from the recorded answer - both starts require Shared vendor selection,
+  Shared vendor contract ownership only precedes the integration (order only), and Vendor and
+  licence assessment and Build-or-buy evaluation are in neither chain. Flagged for retest
+  (10 December 2026): the release is now published by Component maintenance and release; the
+  expected sets still follow the recorded answer. The billing requirements, the drafting and the
+  approvals are contract and tool-design text, which a query does not see.

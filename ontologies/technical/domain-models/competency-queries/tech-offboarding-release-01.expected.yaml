@@ -1,0 +1,23 @@
+question: tech-offboarding-release-01
+kind: dependency
+template: dependency
+start: tech:capability/adoption-documentation
+must_contain:
+  - tech:capability/customer-off-boarding-automation-tooling
+  - {node: bss:capability/privacy-requirements-publication, via: precedes}
+  - {node: tech:capability/component-maintenance-and-release, via: parallel with}
+  - {node: pt:capability/customer-off-boarding, via: comes before}
+must_not_contain:
+  - {node: bss:capability/privacy-requirements-publication, via: requires}
+  - {node: tech:capability/component-maintenance-and-release, via: requires}
+  - {node: pt:capability/customer-off-boarding, via: required by}
+basis: Answer recorded 6 December 2026 (tech-offboarding-release-01, answered partly)
+note: >-
+  Blocks kept: precedes, parallel, onward required by and onward comes before. The answer says the
+  privacy check comes before in order only, Component maintenance and release runs beside, and the
+  documentation binds no team, so the edge to Customer off-boarding is precedes and not a
+  precondition of it. Customer off-boarding automation tooling makes condition 1 true, but the Gap
+  says no edge into Adoption documentation is requires and the answer names no edge for it, so it
+  is listed by any path; if the graph holds no edge between the two, the run shows it missing, which
+  is the gap. Conditions 2 and 3 are made true by the capability itself (contract text), and the
+  error codes and operations are not tested.

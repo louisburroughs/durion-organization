@@ -1,0 +1,23 @@
+question: tech-component-upkeep-02
+kind: placement
+template: placement
+start:
+  - tech:capability/component-inventory-tooling
+  - tech:capability/component-adoption-support
+must_contain:
+  - {node: tech:subdomain/ci-cd-practices-pipeline-tooling, via: part_of}
+  - {node: tech:role/pipeline-tooling-engineer, via: owned_by}
+  - {node: tech:subdomain/reusable-frameworks-components, via: part_of}
+  - {node: tech:role/component-maintainer, via: owned_by}
+  - {node: pt:role/product-engineer, via: stage role}
+  - {node: pt:role/delivery-engineer, via: stage role}
+must_not_contain:
+  - {node: tech:role/pipeline-tooling-engineer, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-component-upkeep-02, answered partly)
+note: >-
+  Two starts; a match cannot show which start reached a node, but the recorded answer places the
+  inventory tooling in CI/CD practices & pipeline tooling (Pipeline tooling engineer) and adoption
+  support in Reusable frameworks & components (Component maintainer), and the four nodes are
+  distinct. The Gap says stage 1 names only the Product engineer and the Delivery engineer, not the
+  Pipeline tooling engineer. Modes, callers and approvals are tool-design text, which a query does
+  not see.

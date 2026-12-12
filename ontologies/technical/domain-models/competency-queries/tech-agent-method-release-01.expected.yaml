@@ -1,0 +1,20 @@
+question: tech-agent-method-release-01
+kind: dependency
+template: dependency
+start: tech:capability/ambiguity-detection
+must_contain:
+  - {node: tech:capability/domain-modeling-and-context-mapping-method, via: requires}
+  - {node: tech:capability/ambiguity-criteria-writing, via: requires}
+  - {node: tech:role/ontology-methodologist, via: contributes}
+  - {node: tech:role/agent-methods-engineer, via: owned_by}
+  - {node: tech:capability/practical-experimentation, via: comes before}
+basis: >-
+  Answer recorded 6 December 2026 (tech-agent-method-release-01, answered partly), with the
+  Retested line of 11 December 2026 for Ambiguity criteria writing
+note: >-
+  Flagged for retest (fourth open register, 11 December 2026). The method requires the
+  knowledge-engineering method (stage 2); the Ontology methodologist writes the criteria, which the
+  retest records as the capability Ambiguity criteria writing, required; the Agent methods engineer
+  is accountable and approves. The original Gap records that the method only precedes Practical
+  experimentation (the trial). The trial and missed-ambiguity test, the approval and the error codes
+  are contract and tools-file text, outside the graph test.

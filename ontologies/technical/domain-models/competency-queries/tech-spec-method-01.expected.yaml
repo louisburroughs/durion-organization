@@ -1,0 +1,23 @@
+question: tech-spec-method-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/adr-method-and-templates
+  - tech:capability/adr-and-ddr-practice
+must_contain:
+  - {node: tech:capability/adr-and-ddr-practice, via: parallel with (method)}
+  - {node: tech:capability/adr-method-and-templates, via: parallel with (practice)}
+  - {node: tech:role/reference-architect, via: owned_by (method)}
+  - {node: tech:role/specification-practice-coach, via: owned_by (practice)}
+must_not_contain:
+  - {node: tech:capability/adr-and-ddr-practice, via: requires (method)}
+  - {node: tech:capability/adr-method-and-templates, via: requires (practice)}
+basis: Answer recorded 6 December 2026 (tech-spec-method-01, answered partly)
+note: >-
+  Custom because the answer turns on each start's own accountable role and no start column is
+  available yet; the labels carry the start, "parallel with (method)", "owned_by (practice)" and so
+  on. Flagged for retest (open register 2, confirmation 16, 10 December 2026); the sets still follow
+  the recorded Answer and Gap, which say the two capabilities are only parallel at stage 3, with
+  different accountable roles (the Reference architect adopts the method, the Specification
+  practice coach approves the practice), and neither requires the other. Modes, callers, ai_agent
+  flags and the error codes are graph props, contract and tool-design text, not tested.

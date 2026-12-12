@@ -1,0 +1,26 @@
+question: tech-standard-approval-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/ai-agent-standards-proposal
+  - tech:capability/backup-and-recovery-requirements-proposal
+must_contain:
+  - {node: tech:capability/security-policy-incorporation, via: precedes (ai agent)}
+  - {node: tech:capability/security-policy-incorporation, via: precedes (backup)}
+  - {node: mgmt:capability/ai-agent-standards-approval, via: required by (ai agent)}
+  - {node: mgmt:capability/backup-and-recovery-requirements-approval, via: required by (backup)}
+must_not_contain:
+  - {node: tech:capability/security-policy-incorporation, via: requires (ai agent)}
+  - {node: tech:capability/security-policy-incorporation, via: requires (backup)}
+  - {node: mgmt:capability/technical-standards-approval, via: required by (ai agent)}
+  - {node: mgmt:capability/technical-standards-approval, via: required by (backup)}
+basis: Answer recorded 6 December 2026 (tech-standard-approval-01, answered partly)
+note: >-
+  Custom because the answer pairs each proposal with its own approval and no start column is
+  available yet; the labels carry the start, "precedes (ai agent)", "required by (backup)" and so
+  on. Flagged for retest twice (second confirmation cycle and open register 2, both 10 December
+  2026); the sets still follow the recorded Answer and Gap. Security policy incorporation comes
+  before each proposal but is not a precondition; each Management approval requires its proposal;
+  the Gap says Technical standards approval requires neither proposal, hence those pairs in
+  must_not_contain. The draft, the Standards proposer's approval, the published requirements in
+  force and the undecided codes are contract and tool-design text, not tested.

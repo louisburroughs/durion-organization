@@ -1,0 +1,18 @@
+question: tech-pt-transfer-01
+kind: dependency
+template: dependency
+start: tech:capability/readiness-review
+must_contain:
+  - {node: tech:capability/advancement-criteria-definition, via: requires}
+  - {node: tech:capability/transfer-candidate-availability, via: required by}
+  - {node: tech:role/mentor, via: contributes}
+  - {node: tech:policy/transfer-needs-selection-by-the-receiving-team, via: governs}
+basis: Answer recorded 5 December 2026 (tech-pt-transfer-01, answered partly)
+note: >-
+  Precondition 1 (published advancement and transfer criteria) is made true by Advancement criteria
+  definition, and the Gap says no typed edge joins it to Readiness review; the requires pair is kept
+  so the run shows that gap. What stage 2 needs is the required-by pair (Transfer candidate
+  availability requires the review). The Mentor's evidence (precondition 2) is tested only as the
+  Mentor's contributing-role edge; the assessor's judgement, precondition 3, the guarantees and the
+  error codes are contract and tool-design text. Precedes, parallel, slot and the other blocks
+  removed.

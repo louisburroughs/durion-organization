@@ -1,0 +1,27 @@
+# Competency query tech-migration-method-01 (template: dependency)
+# What must be true before a portability pattern drawn from trial transfers enters the pattern
+# catalog at stage 5 of tech:journey/migration-method-development, and which capability makes each
+# condition true?
+# Start: tech:capability/pattern-catalog-curation. Follows its outgoing `requires`, incoming
+# `precedes` and `requires` one step further. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/pattern-catalog-curation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

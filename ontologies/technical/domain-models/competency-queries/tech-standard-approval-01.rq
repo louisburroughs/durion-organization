@@ -1,0 +1,35 @@
+# Competency query tech-standard-approval-01 (template: custom)
+# What must be true before proposed AI agent requirements or proposed backup and recovery
+# requirements reach Standards for a decision, and which capability makes each condition true?
+# Starts: tech:capability/ai-agent-standards-proposal ("ai agent") and
+# tech:capability/backup-and-recovery-requirements-proposal ("backup"). Custom: the dependency
+# template with two starts cannot say which start a row came from, and the answer pairs each
+# proposal with its own approval, so each ?via label names its start: "requires (ai agent)",
+# "precedes (backup)", "required by (ai agent)" and so on.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES (?start ?which) {
+    (<https://ontology.durion.invalid/tech/capability/ai-agent-standards-proposal> "ai agent")
+    (<https://ontology.durion.invalid/tech/capability/backup-and-recovery-requirements-proposal> "backup")
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?edge)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?edge)
+  }
+  UNION
+  {
+    # What requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?edge)
+  }
+  BIND(CONCAT(?edge, " (", ?which, ")") AS ?via)
+}

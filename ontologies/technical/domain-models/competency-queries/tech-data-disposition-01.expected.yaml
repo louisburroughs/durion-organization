@@ -1,0 +1,19 @@
+question: tech-data-disposition-01
+kind: dependency
+template: dependency
+start: tech:capability/customer-off-boarding-automation-tooling
+must_contain:
+  - {node: bss:capability/off-boarding-process-development, via: precedes}
+  - {node: tech:policy/tools-development-sandboxes-are-non-production, via: governs}
+  - {node: tech:role/off-boarding-automation-engineer, via: owned_by}
+must_not_contain:
+  - bss:capability/subscription-end-data-handling
+basis: Answer recorded 6 December 2026 (tech-data-disposition-01, answered partly)
+note: >-
+  The answer says Off-boarding process development at stage 1 makes precondition 1 true; its Gap
+  says the graph holds only a precedes edge from it (the contract claims requires), so the pair uses
+  precedes. The sandbox condition rests on the sandbox policy; the approval is held by the
+  accountable role. "Nothing joins" Subscription end data handling "to the tooling directly", so it
+  must not appear by any of the followed edges. Preconditions, error codes, the cross-domain
+  contract's event and the tools-file inputs are outside the graph test; the ready sandbox comes
+  from a subdomain, not a capability, so no node stands for it.

@@ -1,0 +1,19 @@
+question: tech-production-environment-01
+kind: dependency
+template: dependency
+start: tech:capability/observability-pattern-adoption
+must_contain:
+  - tech:capability/observability-pattern-design
+  - {node: tech:role/observability-tooling-engineer, via: owned_by}
+  - {node: pt:capability/reliability-monitoring, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/reliability-monitoring, via: requires}
+basis: Answer recorded 6 December 2026, retested 11 December 2026 (fifth open register, tech5-013; still partly)
+note: >-
+  Retest flag noted (fifth open register, 11 December 2026): the retest changed only the tooling
+  half, which is contract and tool-design text. Per the recorded Answer, Observability pattern
+  design makes precondition 1 true but was "joined to the capability by no typed edge", so it is
+  listed by any path; a later requires edge, if present, would match it. The edge to Reliability
+  monitoring is parallel_with, not requires (an offered practice is not a condition of setting up
+  monitoring). The approval condition is held by the Observability tooling engineer; the approval
+  itself, the error codes and the operations are contract and tool-design text, not tested.

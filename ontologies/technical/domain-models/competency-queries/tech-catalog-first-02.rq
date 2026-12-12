@@ -1,0 +1,43 @@
+# Competency query tech-catalog-first-02 (template: custom, from placement)
+# Which roles are accountable for the two Technical Team capabilities at stages 5 and 6, which roles
+# act there, and what may an AI agent do in each?
+# Starts: tech:capability/contract-compatibility-checking (stage 5) and
+# tech:capability/tool-catalog-refresh-in-pipelines (stage 6) of pt:journey/catalog-first-behavior-change.
+# Follows `part_of` up to the domain, `owned_by` and contributing roles (`relates_to` from an Actor),
+# as the placement template does, but each label carries the start's slug ("part_of <slug>",
+# "owned_by <slug>", "contributes <slug>"), so a row shows which start reached the node; adds the
+# roles each stage lists, labelled by stage ("stage role 5", "stage role 6").
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    VALUES ?start {
+      <https://ontology.durion.invalid/tech/capability/contract-compatibility-checking>
+      <https://ontology.durion.invalid/tech/capability/tool-catalog-refresh-in-pipelines>
+    }
+    {
+      ?start dv:part_of+ ?answer .
+      BIND(CONCAT("part_of ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+    }
+    UNION
+    {
+      ?start dv:owned_by ?answer .
+      BIND(CONCAT("owned_by ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+    }
+    UNION
+    {
+      ?answer dv:relates_to ?start ;
+              a dv:Actor .
+      BIND(CONCAT("contributes ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+    }
+  }
+  UNION
+  {
+    VALUES ?stageNo { 5 6 }
+    <https://ontology.durion.invalid/pt/journey/catalog-first-behavior-change> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND(CONCAT("stage role ", STR(?stageNo)) AS ?via)
+  }
+}

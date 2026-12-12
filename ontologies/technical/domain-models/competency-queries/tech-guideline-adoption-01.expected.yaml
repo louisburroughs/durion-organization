@@ -1,0 +1,17 @@
+question: tech-guideline-adoption-01
+kind: dependency
+template: dependency
+start: tech:capability/product-ontology-guideline-drafting
+must_contain:
+  - {node: mgmt:capability/product-ontology-guideline-approval, via: required by}
+  - {node: mgmt:capability/standards-publication-and-versioning, via: comes before}
+basis: Answer recorded 6 December 2026 (tech-guideline-adoption-01, answered partly)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 (tech4-018) settled the route to Standards
+  (through Technical standards) and names tech:capability/standards-proposal-drafting, but states
+  no edge to it, so the sets come from the answer of 6 December 2026. The answer says
+  Product-ontology guideline approval requires drafting and drafting precedes Standards
+  publication. The Gap says the journey's stage 1 does not use the approval; there is no journey
+  filter, so the run tests the edge itself. The case for change, cited sources, the
+  methodologist's approval and the error codes are contract and tools-file text, outside the graph
+  test.

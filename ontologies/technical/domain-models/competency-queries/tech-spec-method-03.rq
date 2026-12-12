@@ -1,0 +1,28 @@
+# Competency query tech-spec-method-03 (template: impact; stage documents block)
+# If the rule that Product Teams stay accountable for their own ontologies changes, what in the ADR
+# method has to be reviewed, and how are teams told that the method changed?
+# Start: tech:policy/product-teams-stay-accountable-for-their-ontologies. Follows incoming
+# `governed_by` (every node the rule governs, not filtered by stage), and the documents
+# (`documented_by`) of the governed nodes tech:journey/specification-method-release uses at stage 3.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/product-teams-stay-accountable-for-their-ontologies> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?docStageNo { 3 }
+    ?stagedNode dv:governed_by ?start ;
+                dv:documented_by ?answer .
+    ?docUseEdge dv:from <https://ontology.durion.invalid/tech/journey/specification-method-release> ;
+                dv:edgeType dv:uses ;
+                dv:to ?stagedNode ;
+                dvp:stage ?docStageNo .
+    BIND("documented_by" AS ?via)
+  }
+}

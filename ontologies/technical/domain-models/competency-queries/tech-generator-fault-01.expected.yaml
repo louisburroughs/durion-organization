@@ -1,0 +1,16 @@
+question: tech-generator-fault-01
+kind: dependency
+template: dependency
+start: tech:capability/generator-fault-notification
+must_contain:
+  - {node: tech:capability/recommendation-and-adoption-register, via: requires}
+basis: Answer recorded 6 December 2026 (tech-generator-fault-01, answered partly), as retested 11 December 2026
+note: >-
+  Marked for retest in this batch; the retest of 11 December 2026 (fourth open register, tech4-018)
+  settles only the order of warning and corrected release, which is contract text. The How says the
+  start has no incoming typed edge other than the journey's uses, so the precedes and triggers
+  blocks are kept and, on the recorded answer, return nothing; any row they return is a change since
+  6 December. Parallel, slot, onward, two-step, owner, contributors, rules, used-by-journey and
+  journey blocks removed. The released-generator, stated-fault and approval conditions are contract
+  and tool-design text; the ready sandbox is needed for the fix, not the warning, so no sandbox
+  capability is listed.

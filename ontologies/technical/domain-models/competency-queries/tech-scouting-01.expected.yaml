@@ -1,0 +1,24 @@
+question: tech-scouting-01
+kind: dependency
+template: dependency
+start: tech:capability/research-agenda-setting
+must_contain:
+  - tech:capability/technology-scouting
+  - tech:capability/product-team-innovation-intake
+  - tech:capability/tooling-needs-gathering
+  - tech:capability/consensus-decision-making
+  - {node: tech:role/technology-researcher, via: owned_by}
+  - {node: tech:capability/vendor-and-licence-assessment, via: comes before}
+  - {node: tech:capability/practical-experimentation, via: comes before}
+must_not_contain:
+  - {node: tech:capability/vendor-and-licence-assessment, via: required by}
+  - {node: tech:capability/practical-experimentation, via: required by}
+basis: Answer recorded 6 December 2026 (tech-scouting-01, answered partly)
+note: >-
+  Flagged for retest (fourth open register, 11 December 2026); the sets come from the recorded
+  Answer. A candidate topic comes from Technology scouting, Product Team innovation intake or
+  Tooling needs gathering (by any followed edge); the choice is the accountable Technology
+  researcher's; consensus is reached through Consensus decision-making, which the Gap records has no
+  requires edge (it shows as missing). Every edge from stage 2 onward is precedes, so the licence
+  check and the experiment come after but do not require the agenda. The 20% scouted-work share in
+  the retest and the error codes are contract text, outside the graph test.

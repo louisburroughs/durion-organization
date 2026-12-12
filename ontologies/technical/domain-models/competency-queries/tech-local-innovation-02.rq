@@ -1,0 +1,35 @@
+# Competency query tech-local-innovation-02 (template: custom)
+# Which role is accountable for generalization and for the readiness judgement, which roles
+# contribute, and what may an AI agent do in each without a person?
+# Starts: tech:capability/innovation-generalization and tech:capability/reuse-readiness-assessment.
+# The placement template's part_of, owned_by and contributors blocks, with each row's label
+# prefixed by the slug of the capability it came from. One node per row, in ?answer.
+# Labels: "<capability slug> part_of", "<capability slug> owned_by", "<capability slug> contributes".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/innovation-generalization>
+    <https://ontology.durion.invalid/tech/capability/reuse-readiness-assessment>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?kind)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?kind)
+  }
+  UNION
+  {
+    # Contributing roles.
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?kind)
+  }
+  BIND(CONCAT(STRAFTER(STR(?start), "/capability/"), " ", ?kind) AS ?via)
+}

@@ -1,0 +1,37 @@
+# Competency query tech-adr-recording-02 (template: placement; contributors and stage roles blocks)
+# Where does Business decision traceability sit, which role is accountable, which contributes, who
+# reviews the links, and what may an AI agent do without a person?
+# Start: tech:capability/business-decision-traceability. Follows `part_of` up to the domain,
+# `owned_by`, contributing roles and the roles stage 3 of tech:journey/architecture-decision-recording
+# lists.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/business-decision-traceability> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 3 }
+    <https://ontology.durion.invalid/tech/journey/architecture-decision-recording> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

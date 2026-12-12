@@ -1,0 +1,26 @@
+# Competency query tech-research-agenda-01 (template: dependency)
+# What must be true before a team's tooling need is a candidate topic at stage 1 and can be put on
+# the agenda draft at stage 3, and which capability makes each condition true?
+# Start: tech:capability/tooling-needs-gathering. Its preconditions and, onward, what requires it
+# and what it comes before. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/tooling-needs-gathering> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

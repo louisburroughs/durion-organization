@@ -1,0 +1,34 @@
+# Competency query tech-component-upkeep-02 (template: placement)
+# Which roles are accountable for the Technical Team's two capabilities of stages 1 and 3 of
+# pt:journey/component-and-dependency-upkeep, which roles take part, and what may an AI agent do in
+# each with no person present?
+# Starts: tech:capability/component-inventory-tooling (stage 1) and
+# tech:capability/component-adoption-support (stage 3). Follows `part_of` up to the domain,
+# `owned_by`, and the roles the journey lists for stage 1. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/component-inventory-tooling>
+    <https://ontology.durion.invalid/tech/capability/component-adoption-support>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/pt/journey/component-and-dependency-upkeep> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

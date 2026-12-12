@@ -1,0 +1,17 @@
+question: tech-research-agenda-01
+kind: dependency
+template: dependency
+start: tech:capability/tooling-needs-gathering
+must_contain:
+  - {node: tech:capability/research-agenda-setting, via: comes before}
+must_not_contain:
+  - {node: tech:capability/research-agenda-setting, via: required by}
+basis: Answer recorded 6 December 2026 (tech-research-agenda-01, answered partly)
+note: >-
+  Blocks kept: onward required by and onward comes before; precedes into the start is removed
+  because the answer names nothing that comes before it. The answer says the edge to Research
+  agenda setting is precedes, not requires, because scouting and received innovations are other
+  kinds of candidate topic. The two parallel_with edges the How mentions are not named in the
+  answer and are not tested. That a team states the need and the Innovation disseminator records
+  it, and that the Technology researcher chooses it, are contract preconditions and tool-design text
+  and are not tested; the Gap says no context-map row carries a Product Team's need in.

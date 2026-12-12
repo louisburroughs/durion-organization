@@ -1,0 +1,27 @@
+# Competency query tech-production-release-01 (template: dependency)
+# What must be true before a Product Team planning a release at stage 1 can use a release and
+# roll-back practice the Technical Team offers, and does using it condition the team's release plan?
+# Start: tech:capability/release-and-roll-back-practice. Blocks kept: parallel, onward required by
+# (the second half asks whether the team's plan rests on the practice).
+# Labels in ?via: requires, parallel with, required by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/release-and-roll-back-practice> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

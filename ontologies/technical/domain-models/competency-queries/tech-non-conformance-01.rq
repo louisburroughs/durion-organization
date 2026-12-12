@@ -1,0 +1,21 @@
+# Competency query tech-non-conformance-01 (template: dependency)
+# What must be true before a pipeline check can find a shortfall against an approved standard at
+# stage 1 of mgmt:journey/standard-non-conformance, and which capability makes each condition true?
+# Start: tech:capability/standards-check-definition. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/standards-check-definition> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

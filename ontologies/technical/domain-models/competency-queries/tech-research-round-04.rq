@@ -1,0 +1,21 @@
+# Competency query tech-research-round-04 (template: impact; stage block)
+# If the practitioner research safeguards are revised, which research methods have to be reviewed,
+# and where are they revised?
+# Start: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention;
+# stage 3 of tech:journey/practitioner-safeguard-update.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/practitioner-research-safeguards-consent-minimal-data-access-retention> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/tech/journey/practitioner-safeguard-update> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 3 }
+}

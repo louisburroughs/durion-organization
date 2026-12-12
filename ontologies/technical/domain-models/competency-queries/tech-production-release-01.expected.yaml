@@ -1,0 +1,16 @@
+question: tech-production-release-01
+kind: dependency
+template: dependency
+start: tech:capability/release-and-roll-back-practice
+must_contain:
+  - {node: pt:capability/release-planning-and-rollback, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/release-planning-and-rollback, via: required by}
+  - {node: pt:capability/release-planning-and-rollback, via: requires}
+basis: Answer recorded 6 December 2026, retested 11 December 2026 (fifth open register, tech5-012 and tech5-013; now yes)
+note: >-
+  Retest flag noted: the fifth open register retested the question (now yes) and kept the graph
+  half unchanged; using a practice still does not condition the plan. The edge to Release planning
+  and rollback is parallel_with, not requires in either direction. The drafted practice, the
+  acceptance by the Pipeline tooling engineer, the reliability input, the sandbox and the error
+  codes are contract and tool-design text, not tested.

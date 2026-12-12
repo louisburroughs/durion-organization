@@ -1,0 +1,42 @@
+# Competency query tech-standard-proposal-02 (template: custom)
+# Which role is accountable for Decision input to standards and for Standards publication and
+# guidance, which roles contribute, and what may an AI agent do in each without a person?
+# Starts: tech:capability/decision-input-to-standards ("input") and
+# tech:capability/standards-publication-and-guidance ("guidance"). Custom: the placement template
+# with two starts cannot say which start a role belongs to, and the Reference architect and the
+# Standards proposer each own one and contribute to the other, so each ?via label names its start:
+# "part_of (input)", "owned_by (guidance)", "contributes (guidance)" and so on. The roles stages 6
+# and 8 of tech:journey/technical-standard-proposal list are labelled "stage role".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES (?start ?which) {
+    (<https://ontology.durion.invalid/tech/capability/decision-input-to-standards> "input")
+    (<https://ontology.durion.invalid/tech/capability/standards-publication-and-guidance> "guidance")
+  }
+  {
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?edge)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?edge)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?edge)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 6 8 }
+    <https://ontology.durion.invalid/tech/journey/technical-standard-proposal> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?edge)
+  }
+  BIND(IF(?edge = "stage role", ?edge, CONCAT(?edge, " (", ?which, ")")) AS ?via)
+}

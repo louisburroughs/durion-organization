@@ -1,0 +1,37 @@
+# Competency query tech-innovation-adoption-02 (template: placement; contributors and stage roles blocks)
+# Which role is accountable for Architecture demonstration, which roles contribute, and what may an
+# AI agent do in it without a person?
+# Start: tech:capability/architecture-demonstration. Follows `part_of` up to the domain,
+# `owned_by`, contributing roles and the roles stage 1 of tech:journey/innovation-adoption-by-a-team
+# lists.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/architecture-demonstration> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/tech/journey/innovation-adoption-by-a-team> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

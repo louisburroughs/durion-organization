@@ -1,0 +1,17 @@
+question: tech-advancement-criteria-01
+kind: dependency
+template: dependency
+start: tech:capability/advancement-criteria-definition
+must_contain:
+  - {node: tech:capability/technical-skills-framework, via: requires}
+  - {node: tech:capability/consensus-decision-making, via: requires}
+  - {node: tech:capability/team-decision-record-keeping, via: precedes}
+must_not_contain:
+  - {node: tech:capability/team-decision-record-keeping, via: requires}
+basis: Answer recorded 6 December 2026 (tech-advancement-criteria-01, answered partly)
+note: >-
+  The Answer says the agreement is recorded before publication but publication rests on the
+  consensus, not the record, hence the must_not_contain pair. Precondition 2 (a drafted set of
+  criteria), who may publish, the declined draft that states a role or pay, and the three undecided
+  points that stop publication today are contract and tool-design text, not tested. Triggers,
+  parallel, slot and onward blocks removed.

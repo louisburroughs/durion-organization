@@ -1,0 +1,30 @@
+# Competency query tech-agent-tooling-01 (template: custom, from dependency)
+# What must be true before agent tooling built from a domain agent method can be validated beyond
+# the originating team at stage 4, and which capability makes each condition true?
+# Starts: tech:capability/agent-tooling-from-methods (building side, stages 1 and 3) and
+# tech:capability/cross-context-validation (validating side, stage 4). Follows the dependency
+# template's requires, precedes and owner edges, but each label carries the start's slug
+# ("requires <slug>", "precedes <slug>", "owned_by <slug>"), so a row shows which start reached the
+# node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/agent-tooling-from-methods>
+    <https://ontology.durion.invalid/tech/capability/cross-context-validation>
+  }
+  {
+    ?start dv:requires ?answer .
+    BIND(CONCAT("requires ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes ?start .
+    BIND(CONCAT("precedes ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND(CONCAT("owned_by ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+}

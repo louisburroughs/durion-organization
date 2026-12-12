@@ -1,0 +1,22 @@
+question: tech-existing-product-agents-02
+kind: placement
+template: custom
+start:
+  - tech:capability/openapi-specification-generation
+  - tech:capability/permissions-file-tooling
+  - tech:capability/mcp-tool-catalog-generation
+must_contain:
+  - {node: tech:role/api-contract-steward, via: owned_by openapi-specification-generation}
+  - {node: tech:role/mcp-generator-maintainer, via: contributes openapi-specification-generation}
+  - {node: tech:role/api-contract-steward, via: owned_by permissions-file-tooling}
+  - {node: tech:role/mcp-generator-maintainer, via: contributes permissions-file-tooling}
+  - {node: tech:role/mcp-generator-maintainer, via: owned_by mcp-tool-catalog-generation}
+  - {node: tech:role/mcp-generator-maintainer, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-existing-product-agents-02, answered partly)
+note: >-
+  Custom because the placement template's fixed labels cannot show which of three starts reached a
+  node, and the MCP generator maintainer is a contributor to two starts and the owner of the third;
+  labels are "<edge> <capability slug>", plus "stage role" for the roles stage 20 lists (the Gap
+  says stage 20 names the maintainer and stage 19 no Technical role). The Product Team roles that
+  call the operations, the approvals and what an AI agent may do are tools-file text; each mode is
+  a node property. Neither is tested.

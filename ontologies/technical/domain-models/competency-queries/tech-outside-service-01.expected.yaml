@@ -1,0 +1,12 @@
+question: tech-outside-service-01
+kind: dependency
+template: dependency
+start: mgmt:capability/shared-vendor-contract-ownership
+must_contain:
+  - {node: tech:capability/shared-vendor-selection, via: requires}
+basis: Answer recorded 5 December 2026 (tech-outside-service-01, answered yes)
+note: >-
+  Tests the one graph link of the recorded chain: the contract held in Procurement requires the
+  selection made in Shared vendor selection. The other conditions (requirements stated, the
+  Sourcing analyst's decision, the hand-over, the team's read of the contract) rest on the contract
+  and tool designs, which a query does not see.

@@ -1,0 +1,39 @@
+# Competency query tech-quality-tool-release-01 (template: custom)
+# What must be true before approved pipeline steps for ontology checks can be offered to Product
+# Teams at stage 4, and which capability of the journey makes each condition true?
+# Start: tech:capability/ontology-check-integration. The recorded answer is a chain over three of
+# the journey's capabilities, so each link gets its own label: the start's own preconditions and
+# owner, the preconditions of Pipeline ontology checks (which the start requires), and what Ontology
+# freshness measurement requires or follows. No template gives each capability of the chain its own
+# label.
+# Labels in ?via: requires, owned_by, checks requires, measurement requires, measurement precedes.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ontology-check-integration> }
+  {
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/pipeline-ontology-checks> dv:requires ?answer .
+    BIND("checks requires" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> dv:requires ?answer .
+    BIND("measurement requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> .
+    BIND("measurement precedes" AS ?via)
+  }
+}

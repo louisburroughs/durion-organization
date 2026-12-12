@@ -1,0 +1,24 @@
+# Competency query tech-standard-proposal-01 (template: dependency; precedes and journey blocks)
+# What must be true before guidance to meet a new standard is published to the Product Teams at
+# stage 6 or 8?
+# Start: tech:capability/standards-publication-and-guidance, kept to rows of
+# tech:journey/technical-standard-proposal.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/standards-publication-and-guidance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/tech/journey/technical-standard-proposal> dv:uses ?start .
+  <https://ontology.durion.invalid/tech/journey/technical-standard-proposal> dv:uses ?answer .
+}

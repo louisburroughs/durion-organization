@@ -1,0 +1,40 @@
+# Competency query tech-evaltool-03 (template: custom; a bounded chain onward from the start)
+# If the AI agent requirements change, which capabilities of this journey have to be reviewed?
+# Start: tech:capability/agent-requirements-drafting (stage 1 of tech:journey/agent-evaluation-tooling-release).
+# The chain the recorded answer traces: the start precedes Agent evaluation tooling; that is
+# required by Pipeline automation; that is required by Ontology check integration and precedes the
+# Product Team's Automated testing. Each step has its own label, and no path is open-ended.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/agent-requirements-drafting> }
+  {
+    # Step 1: what the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    # Step 2: what requires a step 1 node.
+    ?start dv:precedes ?step1 .
+    ?answer dv:requires ?step1 .
+    BIND("required by (step 2)" AS ?via)
+  }
+  UNION
+  {
+    # Step 3: what requires a step 2 node.
+    ?start dv:precedes ?step1 .
+    ?step2 dv:requires ?step1 .
+    ?answer dv:requires ?step2 .
+    BIND("required by (step 3)" AS ?via)
+  }
+  UNION
+  {
+    # Step 3: what a step 2 node comes before.
+    ?start dv:precedes ?step1 .
+    ?step2 dv:requires ?step1 .
+    ?step2 dv:precedes ?answer .
+    BIND("comes before (step 3)" AS ?via)
+  }
+}

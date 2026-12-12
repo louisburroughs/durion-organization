@@ -1,0 +1,26 @@
+# Competency query tech-advancement-criteria-03 (template: reverse-dependency; one extra step back
+# and used-by-journey block)
+# If the advancement and transfer criteria are revised and a new version is published, which
+# capabilities, journeys and findings are affected, and what happens to a readiness finding made
+# against the earlier version?
+# Start: tech:capability/advancement-criteria-definition.
+# The required-by pattern follows one extra step (`dv:requires/dv:requires?`, as the template's
+# comment suggests), because the Answer reaches Transfer candidate availability through Readiness
+# review.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/advancement-criteria-definition> }
+  {
+    # A capability that requires the start, or requires one that does.
+    ?answer dv:requires/dv:requires? ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:uses ?start ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

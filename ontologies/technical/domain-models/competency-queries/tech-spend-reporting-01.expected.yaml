@@ -1,0 +1,13 @@
+question: tech-spend-reporting-01
+kind: dependency
+template: dependency
+start: tech:capability/budget-tracking
+must_contain:
+  - {node: mgmt:capability/team-spend-reporting, via: requires}
+  - {node: tech:capability/operating-budget-planning, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Two conditions, both preconditions. tech:capability/operating-budget-planning (precondition 1)
+  has no requires edge in the graph (recorded Gap, parked until
+  tech:journey/budget-tracking-and-adjustment is run), kept so the run shows it as missing. The
+  reporting period and the error codes are contract and tool-design text and are not tested.

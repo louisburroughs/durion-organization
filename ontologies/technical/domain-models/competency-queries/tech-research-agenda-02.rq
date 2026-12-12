@@ -1,0 +1,36 @@
+# Competency query tech-research-agenda-02 (template: custom)
+# Which roles are accountable for the two capabilities of stages 1 and 4, which roles contribute,
+# and may an entry an AI agent records about the agreed agenda stand before a person has looked at
+# it?
+# Starts: the two capabilities of stages 1 and 4 of tech:journey/research-agenda-cycle. The placement
+# template's part_of, owned_by and contributors blocks, with each row's label prefixed by the slug
+# of the capability it came from. One node per row, in ?answer.
+# Labels: "<capability slug> part_of", "<capability slug> owned_by", "<capability slug> contributes".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/tooling-needs-gathering>
+    <https://ontology.durion.invalid/tech/capability/team-decision-record-keeping>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?kind)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?kind)
+  }
+  UNION
+  {
+    # Contributing roles.
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?kind)
+  }
+  BIND(CONCAT(STRAFTER(STR(?start), "/capability/"), " ", ?kind) AS ?via)
+}

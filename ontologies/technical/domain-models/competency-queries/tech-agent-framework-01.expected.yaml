@@ -1,0 +1,26 @@
+question: tech-agent-framework-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/agent-framework-evaluation
+  - tech:capability/practical-experimentation
+must_contain:
+  - tech:capability/sandbox-provisioning
+  - {node: tech:capability/vendor-and-licence-assessment, via: precedes practical-experimentation}
+  - {node: tech:capability/practical-experimentation, via: parallel with agent-framework-evaluation}
+  - {node: tech:capability/agent-framework-evaluation, via: parallel with practical-experimentation}
+  - {node: tech:role/agent-tooling-engineer, via: owned_by agent-framework-evaluation}
+  - {node: tech:role/technology-researcher, via: owned_by practical-experimentation}
+must_not_contain:
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires agent-framework-evaluation}
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires practical-experimentation}
+basis: Answer recorded 6 December 2026 (tech-agent-framework-01, answered partly)
+note: >-
+  Custom because the dependency template's fixed labels cannot show which of the two starts reached
+  a node; labels are "<edge> <capability slug>". Flagged for retest (open register 2, confirmation
+  16; retested 11 December 2026); the sets come from the recorded Answer. The answer says a trial
+  needs a sandbox, made true by Sandbox provisioning, but no edge reaches it (a recorded gap that
+  shows as missing), that the stage 2 checks are order only (precedes, not requires), that the two
+  stage 3 capabilities are parallel, and that the evaluation stands on the Agent tooling engineer's
+  judgement while an experiment's purpose is stated by the Technology researcher. Error codes,
+  licence clearance and the data rules are contract and tools-file text, outside the graph test.

@@ -1,0 +1,42 @@
+# Competency query tech-transfer-02 (template: custom; placement edges with a label per start)
+# Where do the Technical Team's two capabilities of stage 1 sit, which role is accountable for each,
+# which roles contribute, and what may an AI agent do in each?
+# Starts: tech:capability/member-transfer-handover (labels "handover ...") and
+# tech:capability/membership-change-handling (labels "membership ..."). Each start has its own labels
+# because one role contributes to both.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:part_of+ ?answer .
+    BIND("handover part_of" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:owned_by ?answer .
+    BIND("handover owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/member-transfer-handover> ;
+            a dv:Actor .
+    BIND("handover contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:part_of+ ?answer .
+    BIND("membership part_of" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:owned_by ?answer .
+    BIND("membership owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/membership-change-handling> ;
+            a dv:Actor .
+    BIND("membership contributes" AS ?via)
+  }
+}

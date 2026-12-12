@@ -1,0 +1,33 @@
+# Competency query tech-hiring-02 (template: custom, from placement)
+# Where does each of the Technical Team's nine capabilities of this journey sit, which role is
+# accountable for it, and how is it done?
+# Starts: the nine Technical Team capabilities tech:journey/member-hiring uses at stages 1 to 3, 6
+# and 7. Follows `part_of` up to the domain and `owned_by`, as the placement template does, but
+# each label carries the start's slug ("part_of <slug>", "owned_by <slug>"), so a row shows which
+# start reached the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/staffing-needs-planning>
+    <https://ontology.durion.invalid/tech/capability/mentor-capacity-monitoring>
+    <https://ontology.durion.invalid/tech/capability/responsibility-cover-planning>
+    <https://ontology.durion.invalid/tech/capability/operating-budget-planning>
+    <https://ontology.durion.invalid/tech/capability/consensus-decision-making>
+    <https://ontology.durion.invalid/tech/capability/vacancy-definition>
+    <https://ontology.durion.invalid/tech/capability/member-selection>
+    <https://ontology.durion.invalid/tech/capability/conduct-and-conflict-of-interest-application>
+    <https://ontology.durion.invalid/tech/capability/hiring-within-corporate-procedures>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND(CONCAT("part_of ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND(CONCAT("owned_by ", STRAFTER(STR(?start), "/capability/")) AS ?via)
+  }
+}

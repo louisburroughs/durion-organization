@@ -1,0 +1,24 @@
+question: tech-employment-02
+kind: placement
+template: placement
+start:
+  - tech:capability/hiring-within-corporate-procedures
+  - tech:capability/new-hire-onboarding
+must_contain:
+  - {node: tech:subdomain/membership-hiring, via: part_of}
+  - {node: tech:subdomain/onboarding-capability-assessment, via: part_of}
+  - {node: tech:role/membership-coordinator, via: owned_by}
+  - {node: tech:role/onboarding-guide, via: owned_by}
+  - {node: tech:role/team-budget-steward, via: contributes}
+  - {node: tech:role/capability-assessor, via: contributes}
+  - {node: tech:role/talent-pathway-steward, via: contributes}
+  - {node: tech:role/membership-coordinator, via: stage role}
+  - {node: tech:role/onboarding-guide, via: stage role}
+basis: Answer recorded 4 December 2026
+note: >-
+  The question predates the common hiring shape's alignment (5 December 2026); the sets are taken
+  from the recorded Answer anyway. Two starts, so a match cannot show which start reached a node;
+  the subdomains and owners of the two starts are all different nodes, which limits the doubt.
+  Stage roles are those of stages 1 and 9 together, so the Gap (the Membership coordinator is
+  named at stage 1 only) is not tested. Modes, callers, approvals and what an AI agent may do are
+  tool-design text and are not tested.

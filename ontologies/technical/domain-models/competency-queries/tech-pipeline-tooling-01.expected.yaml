@@ -1,0 +1,19 @@
+question: tech-pipeline-tooling-01
+kind: dependency
+template: dependency
+start: tech:capability/pipeline-tooling-provision
+must_contain:
+  - {node: tech:capability/tooling-needs-gathering, via: precedes}
+  - {node: tech:capability/practical-experimentation, via: precedes}
+  - {node: tech:capability/sandbox-provisioning, via: requires}
+  - {node: tech:capability/non-production-isolation, via: requires}
+  - {node: tech:role/pipeline-tooling-engineer, via: owned_by}
+must_not_contain:
+  - {node: tech:capability/tooling-needs-gathering, via: requires}
+  - {node: tech:capability/practical-experimentation, via: requires}
+basis: Answer recorded 6 December 2026 (tech-pipeline-tooling-01, partly)
+note: >-
+  Per the recorded Answer and Gap, the two sources of precondition 1 are joined to the capability
+  only by precedes, not requires; the sandbox and its separation from production are requires. The
+  approval is held by the Pipeline tooling engineer (owned_by). The drafted release, the approval
+  and the error codes are contract and tool-design text, not tested.

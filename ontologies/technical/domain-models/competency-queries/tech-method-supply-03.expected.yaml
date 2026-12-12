@@ -1,0 +1,21 @@
+question: tech-method-supply-03
+kind: impact
+template: impact
+start: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+must_contain:
+  - {node: tech:capability/technology-transfer-experiments, via: governed_by}
+  - {node: tech:capability/technology-transfer-support, via: governed_by}
+  - {node: tech:specification/technology-transfer-experiments, via: documented_by}
+  - {node: tech:contract/technology-transfer-experiments, via: documented_by}
+  - {node: tech:specification/technology-transfer-support, via: documented_by}
+  - {node: tech:contract/technology-transfer-support, via: documented_by}
+must_not_contain:
+  - {node: tech:capability/portability-pattern-capture, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-method-supply-03, answered partly)
+note: >-
+  The stage-documents block (stages 3, 7 and 9, the Technical Team's capabilities of the journey)
+  returns the specifications and contracts; the governed_by rows are not filtered by stage, so they
+  include whatever else the Management policy governs. The answer says Portability pattern capture
+  is not governed by the policy. Error codes, operations and the cross-domain contract to Product
+  engineering are text and are not tested; the Gap's missing edge from Technology transfer
+  experiments to Mandatory cross-team change coordination is outside an impact query.

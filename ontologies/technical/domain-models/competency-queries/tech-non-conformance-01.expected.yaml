@@ -1,0 +1,14 @@
+question: tech-non-conformance-01
+kind: dependency
+template: dependency
+start: tech:capability/standards-check-definition
+must_contain:
+  - mgmt:capability/standards-publication-and-versioning
+basis: Answer recorded 6 December 2026 (tech-non-conformance-01, answered partly)
+note: >-
+  The recorded answer says the approved, published standard (precondition 1) is made true by
+  Standards publication and versioning; it does not say by which link, so the node is listed by
+  any path, and a miss means no requires or precedes edge joins them. The drafted rules and the
+  Standards proposer's confirmation are made true by the capability itself, and the crossing to
+  CI/CD practices & pipeline tooling is a context-map row; these are contract and tool-design
+  text, which a query does not see.

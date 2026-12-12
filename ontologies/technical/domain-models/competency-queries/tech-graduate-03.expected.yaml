@@ -1,0 +1,20 @@
+question: tech-graduate-03
+kind: impact
+template: custom
+start: tech:policy/tools-development-sandboxes-are-non-production
+must_contain:
+  - {node: tech:capability/research-partnership-coordination, via: governed_by}
+  - {node: tech:specification/research-partnership-coordination, via: documented_by}
+  - {node: tech:contract/research-partnership-coordination, via: documented_by}
+  - {node: tech:journey/research-partnership, via: used by journey}
+  - {node: tech:journey/graduate-intake, via: used by journey}
+basis: Answer recorded 5 December 2026 (tech-graduate-03, answered partly)
+note: >-
+  Custom because the question asks about one capability the policy governs, and the impact
+  template from the policy returns every node it governs, so a match would prove little. The query
+  keeps the impact template's labels and needs the capability's governed_by edge on every row; the
+  Gap says the contract's 'Rules enforced' does not list the policy though the graph holds the edge,
+  so a match tests the graph side only. Graduate intake uses the capability at stage 4 in the graph;
+  that the change does not reach stage 4 in substance (no guarantee or operation about the feedback)
+  is contract and tool-design text and is not tested, nor are the guarantees, the error code and
+  the operations.

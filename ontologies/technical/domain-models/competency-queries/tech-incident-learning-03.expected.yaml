@@ -1,0 +1,18 @@
+question: tech-incident-learning-03
+kind: placement
+template: custom
+start: tech:capability/reliability-practice-guidance
+must_contain:
+  - {node: tech:subdomain/reliability-observability-practices, via: part_of}
+  - {node: tech:role/reliability-practice-engineer, via: owned_by}
+  - {node: tech:capability/incident-practice-guidance, via: parallel with}
+  - {node: tech:subdomain/reliability-observability-practices, via: parallel part_of}
+  - {node: tech:role/reliability-practice-engineer, via: parallel owned_by}
+basis: Answer recorded 6 December 2026 (tech-incident-learning-03, partly)
+note: >-
+  Custom because the answer compares the start with the capability it is parallel_with, and the
+  placement template does not follow parallel_with; labels are part_of, owned_by, parallel with,
+  parallel part_of and parallel owned_by. Retest flag noted (open register 2, confirmation 16, 10
+  December 2026): the Answer cites a retired code for the runbook line, which is tool-design text,
+  so the sets stay as recorded. Which capability takes a runbook revision is the open part and is
+  not in the graph; what an AI agent may do is tool-design text, not tested.

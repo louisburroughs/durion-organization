@@ -1,0 +1,41 @@
+# Competency query tech-help-content-accessibility-02 (template: custom)
+# Who is accountable for the accessibility check of help content at stage 4, what part does the
+# Technical Team play in it, and what may an AI agent do on the Technical Team's side?
+# Starts: tech:capability/accessibility-practice-guidance ("practice") and
+# pt:capability/accessibility-design ("design"). Custom: the placement template with two starts
+# cannot say which start a role belongs to, so each ?via label names its start: "part_of
+# (practice)", "owned_by (design)" and so on. The roles stage 4 of pt:journey/help-content-update
+# lists are labelled "stage role".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES (?start ?which) {
+    (<https://ontology.durion.invalid/tech/capability/accessibility-practice-guidance> "practice")
+    (<https://ontology.durion.invalid/pt/capability/accessibility-design> "design")
+  }
+  {
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?edge)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?edge)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?edge)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 4 }
+    <https://ontology.durion.invalid/pt/journey/help-content-update> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?edge)
+  }
+  BIND(IF(?edge = "stage role", ?edge, CONCAT(?edge, " (", ?which, ")")) AS ?via)
+}

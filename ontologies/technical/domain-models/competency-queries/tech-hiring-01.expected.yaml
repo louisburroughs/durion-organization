@@ -1,0 +1,25 @@
+question: tech-hiring-01
+kind: dependency
+template: dependency
+start: tech:capability/vacancy-definition
+must_contain:
+  - {node: mgmt:capability/common-need-identification, via: slot requires}
+  - {node: mgmt:capability/common-operating-budget-planning, via: slot requires}
+  - {node: mgmt:capability/hiring-procedures, via: slot requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: slot requires}
+  - mgmt:capability/common-consensus-decision-making
+  - tech:capability/staffing-needs-planning
+  - tech:capability/operating-budget-planning
+  - tech:capability/consensus-decision-making
+must_not_contain:
+  - {node: tech:capability/mentor-capacity-monitoring, via: requires}
+  - {node: tech:capability/responsibility-cover-planning, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  The answer is reached through the slot, so the slot's edges carry the labels. Consensus is a
+  plain id: the Answer calls it precondition 1 while the Gap records the slot edge as precedes,
+  so either link counts. The three Technical fillers are a recorded gap (no requires or precedes
+  edge joins them to vacancy-definition; the query does not map slots back by is_a), kept so the
+  run shows them as missing. A mentor shortfall or cover gap only triggers the staffing need, hence
+  must_not_contain. The approved role description and the error codes are contract text and are
+  not tested.

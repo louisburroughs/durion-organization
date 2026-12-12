@@ -1,0 +1,18 @@
+# Competency query tech-data-disposition-03 (template: impact)
+# If Records management & retention revises the data rules, or a legal hold applies to a departing
+# customer's data at stage 2, what in the off-boarding tools has to be reviewed, and what happens to
+# a team that is running an older version?
+# Start: bss:policy/retention-schedule-and-legal-holds-reach-everything. Keeps the journey block
+# (bss:journey/subscription-end-data-disposition).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/subscription-end-data-disposition> dv:uses ?answer .
+}

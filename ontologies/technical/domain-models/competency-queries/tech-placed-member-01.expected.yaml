@@ -1,0 +1,17 @@
+question: tech-placed-member-01
+kind: dependency
+template: dependency
+start: tech:capability/commitment-matching
+must_contain:
+  - {node: tech:capability/responsibility-allocation, via: precedes}
+  - tech:capability/team-work-planning
+must_not_contain:
+  - {node: tech:capability/responsibility-allocation, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  Flagged for retest (open register 2, confirmation 16, 10 December 2026); the sets are still
+  taken from the recorded Answer. Responsibility allocation comes before the matching in order
+  only, hence the pair in must_not_contain. tech:capability/team-work-planning, the source of the
+  planned work the contract names, is a recorded gap (no typed edge joins it), kept so the run
+  shows it as missing. The member's confirmation, the TMLU records and the error codes are
+  contract and tool-design text and are not tested.

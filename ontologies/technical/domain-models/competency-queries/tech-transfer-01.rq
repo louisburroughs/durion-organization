@@ -1,0 +1,54 @@
+# Competency query tech-transfer-01 (template: custom; dependency edges with a label per start)
+# What must be true at stage 1 before a selected member's skills and development needs are handed
+# over to the receiving team, and before the Technical Team's membership is adjusted for the move?
+# Starts: tech:capability/member-transfer-handover (labels "handover ...") and
+# tech:capability/membership-change-handling (labels "membership ..."). Each start has its own labels
+# so a match shows which start reached a node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:requires ?answer .
+    BIND("handover requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/member-transfer-handover> .
+    BIND("handover precedes" AS ?via)
+  }
+  UNION
+  {
+    { <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:parallel_with ?answer . }
+    UNION
+    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/member-transfer-handover> . }
+    BIND("handover parallel with" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:governed_by ?answer .
+    BIND("handover governs" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:requires ?answer .
+    BIND("membership requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/membership-change-handling> .
+    BIND("membership precedes" AS ?via)
+  }
+  UNION
+  {
+    { <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:parallel_with ?answer . }
+    UNION
+    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/membership-change-handling> . }
+    BIND("membership parallel with" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:governed_by ?answer .
+    BIND("membership governs" AS ?via)
+  }
+}

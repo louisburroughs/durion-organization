@@ -1,0 +1,24 @@
+question: tech-build-or-buy-01
+kind: dependency
+template: custom
+start:
+  - tech:capability/licence-clearance-record-keeping
+  - tech:capability/component-intake
+must_contain:
+  - {node: tech:capability/vendor-and-licence-assessment, via: record requires}
+  - {node: bss:capability/open-source-licence-advice, via: record precedes}
+  - {node: tech:capability/build-or-buy-evaluation, via: intake precedes}
+  - {node: tech:capability/licence-clearance-record-keeping, via: intake precedes}
+must_not_contain:
+  - {node: bss:capability/open-source-licence-advice, via: record requires}
+  - {node: tech:capability/build-or-buy-evaluation, via: intake requires}
+  - {node: tech:capability/licence-clearance-record-keeping, via: intake requires}
+basis: Answer recorded 6 December 2026 (tech-build-or-buy-01, answered partly)
+note: >-
+  Custom because the question has two starts and the answer gives a different chain for each; the
+  labels are "record requires", "record precedes", "intake requires" and "intake precedes". The
+  recorded answer says the licence record requires Vendor and licence assessment, Business
+  Support's licence advice only precedes it, and every edge from earlier stages into intake is
+  precedes (neither the build-or-buy outcome nor the licence record is a condition). Flagged for
+  retest (10 December 2026, intake-licence-basis code retired); the expected sets still follow the
+  recorded answer. The hand-over, intake check and acceptance are contract and tool-design text.

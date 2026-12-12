@@ -1,0 +1,40 @@
+# Competency query tech-employment-02 (template: placement)
+# Which roles are accountable for the Technical Team's two steps of this journey, which roles
+# contribute, and what may an AI agent do in each?
+# Starts: tech:capability/hiring-within-corporate-procedures (stage 1) and
+# tech:capability/new-hire-onboarding (stage 9). Follows `part_of` up to the domain, `owned_by`,
+# contributing roles (`relates_to` from an Actor) and the roles stages 1 and 9 of
+# mgmt:journey/new-hire-employment list. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/hiring-within-corporate-procedures>
+    <https://ontology.durion.invalid/tech/capability/new-hire-onboarding>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 1 9 }
+    <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

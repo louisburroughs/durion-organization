@@ -1,0 +1,24 @@
+question: tech-pt-transfer-02
+kind: placement
+template: placement
+start:
+  - tech:capability/readiness-review
+  - tech:capability/tmlu-record-keeping
+must_contain:
+  - {node: tech:subdomain/advancement-transfer-pathways, via: part_of}
+  - {node: tech:domain/talent-development, via: part_of}
+  - {node: tech:role/capability-assessor, via: owned_by}
+  - {node: tech:role/mentor, via: contributes}
+  - {node: tech:subdomain/responsibilities-tmlus, via: part_of}
+  - {node: tech:domain/team-management, via: part_of}
+  - {node: tech:role/tmlu-steward, via: owned_by}
+  - {node: tech:role/capability-assessor, via: stage role}
+  - {node: tech:role/mentor, via: stage role}
+basis: Answer recorded 5 December 2026 (tech-pt-transfer-02, answered yes)
+note: >-
+  Two starts with the template: the Answer gives each capability a different subdomain, domain and
+  accountable role, and TMLU record keeping has no contributing role, so the one contributes pair
+  can only come from Readiness review; the runner still cannot prove which start reached each node.
+  The stage-roles block (stage 1) tests the Answer's statement that the assessor and the Mentor are
+  the two roles of stage 1; stage 5's roles are not stated in the Answer. Modes, callers and
+  AI-agent limits are props and tool-design text, not tested.

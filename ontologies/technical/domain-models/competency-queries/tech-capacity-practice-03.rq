@@ -1,0 +1,31 @@
+# Competency query tech-capacity-practice-03 (template: impact)
+# If the Product Team decides what a capacity plan's approval commits, which periods a plan covers
+# or where tracked cost comes from, which Technical Team specifications, contract rows and tool
+# operations have to be reviewed?
+# Start: pt:invariant/consensus-not-voting. Stage-documents block kept for
+# tech:journey/capacity-planning-practice-adoption, stage 1 (the documents of the governed capability
+# the journey uses there); the slot, documents, terms, used-by-journey, requires-governed, journey and
+# stage blocks are removed. The governed_by rows are not filtered by journey or stage.
+# Labels in ?via: governed_by, documented_by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?docStageNo { 1 }
+    ?stagedNode dv:governed_by ?start ;
+                dv:documented_by ?answer .
+    ?docUseEdge dv:from <https://ontology.durion.invalid/tech/journey/capacity-planning-practice-adoption> ;
+                dv:edgeType dv:uses ;
+                dv:to ?stagedNode ;
+                dvp:stage ?docStageNo .
+    BIND("documented_by" AS ?via)
+  }
+}

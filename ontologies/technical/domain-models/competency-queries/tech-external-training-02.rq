@@ -1,0 +1,22 @@
+# Competency query tech-external-training-02 (template: impact; documents block)
+# If the policy 'Buying for the corporation sits in Procurement' changes to say what the Technical
+# Team buys for itself, which Technical Team capabilities, specifications, contracts, error codes and
+# tool operations have to be reviewed?
+# Start: mgmt:policy/corporate-buying-sits-in-procurement; every node it governs, not one journey's.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/corporate-buying-sits-in-procurement> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

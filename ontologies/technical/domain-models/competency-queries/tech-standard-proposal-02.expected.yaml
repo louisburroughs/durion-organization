@@ -1,0 +1,25 @@
+question: tech-standard-proposal-02
+kind: placement
+template: custom
+start:
+  - tech:capability/decision-input-to-standards
+  - tech:capability/standards-publication-and-guidance
+must_contain:
+  - {node: tech:subdomain/architecture-decision-practice-adrs, via: part_of (input)}
+  - {node: tech:role/reference-architect, via: owned_by (input)}
+  - {node: tech:role/standards-proposer, via: contributes (input)}
+  - {node: tech:subdomain/technical-standards, via: part_of (guidance)}
+  - {node: tech:role/standards-proposer, via: owned_by (guidance)}
+  - {node: tech:role/reference-architect, via: contributes (guidance)}
+  - {node: tech:role/design-system-steward, via: contributes (guidance)}
+must_not_contain:
+  - {node: tech:role/design-system-steward, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-standard-proposal-02, answered yes)
+note: >-
+  Custom because the two starts swap owner and contributor and no start column is available yet;
+  the labels carry the start, "part_of (input)", "contributes (guidance)" and so on, and "stage
+  role" for the roles stages 6 and 8 list. The recorded Gap says the Design system steward
+  contributes to guidance but is named in neither stage 6 nor stage 8, hence the pair in
+  must_not_contain. Decision input's relates_to Technical standards (a subdomain, not a role) is
+  not followed. Modes, callers and what an AI agent may do are graph props and tool-design text,
+  not tested.

@@ -1,0 +1,19 @@
+question: tech-local-innovation-02
+kind: placement
+template: custom
+start:
+  - tech:capability/innovation-generalization
+  - tech:capability/reuse-readiness-assessment
+must_contain:
+  - {node: tech:subdomain/generalization-validation, via: innovation-generalization part_of}
+  - {node: tech:role/innovation-generalizer, via: innovation-generalization owned_by}
+  - {node: tech:role/technology-researcher, via: innovation-generalization contributes}
+  - {node: tech:subdomain/generalization-validation, via: reuse-readiness-assessment part_of}
+  - {node: tech:role/innovation-generalizer, via: reuse-readiness-assessment owned_by}
+  - {node: tech:role/innovation-disseminator, via: reuse-readiness-assessment contributes}
+basis: Answer recorded 6 December 2026 (tech-local-innovation-02, answered yes)
+note: >-
+  Custom because the question starts from two capabilities, and a template label cannot say which
+  start reached a node (README, the ?start column). Each label is the capability's slug, a space,
+  then the placement template's label. Modes and what an AI agent may do are graph props and
+  tool-design text (callers, ai_agent, approval) and are not tested.

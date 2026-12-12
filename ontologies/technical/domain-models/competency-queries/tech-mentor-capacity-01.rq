@@ -1,0 +1,47 @@
+# Competency query tech-mentor-capacity-01 (template: custom; dependency edges with a label per start)
+# What must be true before a persistent mentor shortfall reaches the Management Team at stage 5,
+# through Advancement and transfer reporting or through Escalation to Management?
+# Starts: tech:capability/advancement-and-transfer-reporting (labels "reporting ...") and
+# tech:capability/escalation-to-management (labels "escalation ..."). Each start has its own labels
+# so a match shows which start reached a node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> dv:requires ?answer .
+    BIND("reporting requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> .
+    BIND("reporting precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> .
+    BIND("reporting triggered by" AS ?via)
+  }
+  UNION
+  {
+    { <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> dv:parallel_with ?answer . }
+    UNION
+    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> . }
+    BIND("reporting parallel with" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/tech/capability/escalation-to-management> dv:requires ?answer .
+    BIND("escalation requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/escalation-to-management> .
+    BIND("escalation precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers <https://ontology.durion.invalid/tech/capability/escalation-to-management> .
+    BIND("escalation triggered by" AS ?via)
+  }
+}

@@ -1,0 +1,18 @@
+question: tech-local-innovation-01
+kind: dependency
+template: custom
+start: tech:capability/reuse-readiness-assessment
+must_contain:
+  - {node: tech:capability/innovation-generalization, via: precedes}
+  - {node: tech:capability/product-team-innovation-intake, via: predecessor requires}
+  - {node: tech:capability/cross-context-validation, via: requires}
+basis: Answer recorded 6 December 2026 (tech-local-innovation-01, answered partly)
+note: >-
+  Custom because the chain runs through Innovation generalization, which comes before the start
+  by precedes, to its own precondition (intake); the dependency template follows requires one step
+  further but not precedes then requires. Labels are "requires", "precedes" and "predecessor
+  requires". The Gap says there is no requires edge from readiness to Cross-context validation,
+  which makes the fourth condition true; it is kept in must_contain so the run shows the gap. Being
+  put forward, the approved draft and the person's judgement are contract preconditions and
+  tool-design text and are not tested; the open question on IP recording (stage 4) has no edge and
+  is not tested.

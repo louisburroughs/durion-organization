@@ -1,0 +1,22 @@
+question: tech-model-integration-01
+kind: dependency
+template: dependency
+start: tech:capability/model-integration
+must_contain:
+  - {node: bss:capability/access-provisioning, via: requires}
+  - {node: bss:capability/vendor-security-requirements, via: precedes}
+  - {node: bss:capability/data-protection-impact-checks, via: precedes}
+  - {node: tech:role/agent-tooling-engineer, via: owned_by}
+must_not_contain:
+  - {node: bss:capability/vendor-security-requirements, via: requires}
+  - {node: bss:capability/data-protection-impact-checks, via: requires}
+  - {node: tech:capability/component-maintenance-and-release, via: required by}
+  - {node: tech:capability/recommendation-and-adoption-register, via: required by}
+basis: Answer recorded 6 December 2026 (tech-model-integration-01, answered partly)
+note: >-
+  Flagged for retest (fourth open register, 11 December 2026); the sets come from the recorded
+  Answer. Sandbox access is made true by Access provisioning, which the integration requires;
+  Business Support's stage 2 checks are order only (precedes, not requires); the approval is the
+  accountable Agent tooling engineer's. The Gap records that neither stage 5 capability requires
+  the integration, so they must not appear as "required by". The stated need, the provider and model
+  selection (no maker) and the error codes are contract and tools-file text, outside the graph test.

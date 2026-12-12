@@ -1,0 +1,22 @@
+question: tech-build-or-buy-03
+kind: impact
+template: dependency
+start: tech:capability/licence-clearance-record-keeping
+must_contain:
+  - {node: bss:capability/licence-clearance-recording, via: parallel with}
+  - {node: tech:journey/build-or-buy-decision, via: used by journey}
+  - {node: bss:journey/open-source-licence-clearance, via: used by journey}
+  - {node: tech:journey/agent-framework-recommendation, via: used by journey}
+  - {node: tech:journey/recommended-component-watch, via: used by journey}
+  - {node: tech:journey/technology-scouting-to-experiment, via: used by journey}
+  - {node: tech:journey/innovation-packaging-and-release, via: used by journey}
+basis: Answer recorded 6 December 2026 (tech-build-or-buy-03, answered partly)
+note: >-
+  The question's Kind is "impact" but it starts from a capability, not a rule, so the dependency
+  template with its parallel and used-by-journey blocks fits. The recorded answer names the
+  parallel_with edge to Business Support's record and six journeys that use the Technical record (a
+  closed list); a count of used-by-journey rows other than six shows a change. The entries,
+  specifications, contracts, tool designs, error codes and the design-only inputs from Intellectual
+  property support and Records management & retention are catalog and tool-design text, which a
+  query does not see. Flagged for retest (10 December 2026, licence-record-authority code retired);
+  the expected sets still follow the recorded answer.

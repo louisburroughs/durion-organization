@@ -1,0 +1,24 @@
+question: tech-mentoring-02
+kind: placement
+template: custom
+start:
+  - tech:capability/experiment-based-learning
+  - tech:capability/learning-effectiveness-review
+must_contain:
+  - {node: tech:subdomain/mentoring-skill-growth, via: learning part_of}
+  - {node: tech:role/mentor, via: learning owned_by}
+  - {node: tech:subdomain/mentoring-skill-growth, via: review part_of}
+  - {node: tech:role/capability-assessor, via: review owned_by}
+  - {node: tech:role/mentor, via: review contributes}
+  - {node: tech:role/talent-pathway-steward, via: review contributes}
+must_not_contain:
+  - {node: tech:role/technology-researcher, via: learning contributes}
+  - {node: tech:role/sandbox-steward, via: learning contributes}
+basis: Answer recorded 6 December 2026 (tech-mentoring-02, answered partly)
+note: >-
+  Custom because the question has two starts that share a subdomain and the Mentor has a different
+  part in each (accountable for one, contributing to the other); labels are "learning" or "review"
+  followed by part_of, owned_by or contributes. The must_not_contain pairs come from the Gap: the
+  journey names the Technology researcher and the Sandbox steward at stages 1 and 2, but neither
+  has a relates_to edge to Experiment-based learning. The approver of an adjustment, the modes and
+  what an AI agent may do are tool-design and props text, not tested.

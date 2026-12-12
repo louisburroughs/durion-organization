@@ -1,0 +1,16 @@
+question: tech-research-round-04
+kind: impact
+template: impact
+start: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+must_contain:
+  - {node: tech:capability/agent-conducted-practitioner-interviews, via: governed_by}
+  - {node: tech:capability/practitioner-observation-method, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-research-round-04, answered no)
+note: >-
+  The stage block keeps the governed nodes stage 3 of tech:journey/practitioner-safeguard-update
+  uses, where the Answer says both methods are revised. Slot, documents, terms, used-by-journey,
+  requires-governed, stage-documents and journey blocks removed. The question was answered "no"
+  because a round already under way, notice to the team and which teams use which method are
+  contract text or not recorded at all; only the graph half (both methods governed and revised at
+  stage 3) is tested here. A new version of either method standing until the next one is contract
+  text, outside the graph test.

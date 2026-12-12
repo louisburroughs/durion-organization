@@ -1,0 +1,17 @@
+question: tech-agent-trail-release-01
+kind: dependency
+template: dependency
+start: tech:capability/monitoring-tooling-provision
+must_contain:
+  - {node: tech:capability/agent-action-trail-tooling, via: precedes}
+  - {node: tech:role/observability-tooling-engineer, via: owned_by}
+  - {node: tech:policy/tools-development-sandboxes-are-non-production, via: governs}
+  - {node: bss:policy/retention-schedule-and-legal-holds-reach-everything, via: governs}
+basis: Answer recorded 6 December 2026 (tech-agent-trail-release-01, partly)
+note: >-
+  Retest flag noted (open register 2, confirmation 16, 10 December 2026): the Answer cites a
+  retired undecided code; the flag concerns contract text, so the sets stay as recorded. Per the
+  recorded Answer, Agent action trail tooling (stage 2) precedes the capability, the Observability
+  tooling engineer approves (owned_by), and two rules govern it without adding a precondition. The
+  call, the build with AI, the approval and the error codes are contract and tool-design text, not
+  tested.

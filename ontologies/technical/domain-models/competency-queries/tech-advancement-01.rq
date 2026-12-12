@@ -1,0 +1,21 @@
+# Competency query tech-advancement-01 (template: dependency)
+# What must be true before the TMLU of a member whose advancement has been recognised is reviewed
+# at stage 5, and which capability of the journey makes each condition true?
+# Start: tech:capability/tmlu-review. Follows its outgoing `requires` and incoming `precedes`.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/tmlu-review> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

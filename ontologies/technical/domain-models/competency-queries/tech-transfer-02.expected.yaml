@@ -1,0 +1,24 @@
+question: tech-transfer-02
+kind: placement
+template: custom
+start:
+  - tech:capability/member-transfer-handover
+  - tech:capability/membership-change-handling
+must_contain:
+  - {node: tech:subdomain/advancement-transfer-pathways, via: handover part_of}
+  - {node: tech:domain/talent-development, via: handover part_of}
+  - {node: tech:role/mentor, via: handover owned_by}
+  - {node: tech:role/capability-assessor, via: handover contributes}
+  - {node: tech:role/talent-pathway-steward, via: handover contributes}
+  - {node: tech:subdomain/membership-hiring, via: membership part_of}
+  - {node: tech:domain/team-management, via: membership part_of}
+  - {node: tech:role/membership-coordinator, via: membership owned_by}
+  - {node: tech:role/tmlu-steward, via: membership contributes}
+  - {node: tech:role/talent-pathway-steward, via: membership contributes}
+basis: Answer recorded 5 December 2026 (tech-transfer-02, answered partly)
+note: >-
+  Custom because the question has two starts and tech:role/talent-pathway-steward contributes to
+  both; the placement template with two starts could not show that. Labels are "handover" or
+  "membership" followed by part_of, owned_by or contributes. Modes and what an AI agent may do come
+  from props and the tool designs, and the stage 1 roles the Gap cites (which leave out the Mentor)
+  are not asked by this query; neither is tested.

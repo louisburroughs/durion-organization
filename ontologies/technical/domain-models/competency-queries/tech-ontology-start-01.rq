@@ -1,0 +1,36 @@
+# Competency query tech-ontology-start-01 (template: custom)
+# What must be true before a newly authorized Product Team can hold its first practitioner
+# interviews with the AI-assisted interview method at stage 5, and which capability of this journey
+# makes each condition true?
+# Starts: tech:capability/ai-assisted-interview-method (the method) and
+# pt:capability/practitioner-interviews-and-observation (the interviews), each with its own labels.
+# Labels in ?via: requires, comes before, required by (from the method); interviews require (from
+# the interviews). No journey filter: the answer names a precondition no stage of the journey uses.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # What the method requires.
+    <https://ontology.durion.invalid/tech/capability/ai-assisted-interview-method> dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What the method comes before.
+    <https://ontology.durion.invalid/tech/capability/ai-assisted-interview-method> dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    # What requires the method.
+    ?answer dv:requires <https://ontology.durion.invalid/tech/capability/ai-assisted-interview-method> .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # What the interviews require.
+    <https://ontology.durion.invalid/pt/capability/practitioner-interviews-and-observation> dv:requires ?answer .
+    BIND("interviews require" AS ?via)
+  }
+}

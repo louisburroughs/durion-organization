@@ -1,0 +1,22 @@
+# Competency query tech-outside-service-01 (template: dependency)
+# What must be true before a Product Team's check at stage 1 of pt:journey/outside-service-contracting
+# can find a contract with a vendor every product depends on, and which capability makes each
+# condition true?
+# Start: mgmt:capability/shared-vendor-contract-ownership (the contract the team's check finds).
+# Follows its outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/shared-vendor-contract-ownership> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

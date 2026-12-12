@@ -1,0 +1,35 @@
+# Competency query tech-evaltool-02 (template: placement; contributors and stage-roles blocks)
+# Where does drafting the AI agent requirements to evaluate against sit, which role is accountable,
+# which roles contribute, and which roles does stage 1 name?
+# Start: tech:capability/agent-requirements-drafting; stage 1 of tech:journey/agent-evaluation-tooling-release.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/agent-requirements-drafting> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/tech/journey/agent-evaluation-tooling-release> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

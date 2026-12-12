@@ -1,0 +1,33 @@
+# Competency query tech-spec-method-01 (template: custom)
+# What must be true before a revised ADR template drafted at stage 3 is offered, who must adopt or
+# approve it, and what may an AI agent do?
+# Starts: tech:capability/adr-method-and-templates ("method") and
+# tech:capability/adr-and-ddr-practice ("practice"). Custom: the dependency template with two starts
+# cannot say which start a row came from, and the answer turns on each start's own accountable role
+# and on the two being only parallel, so each ?via label names its start: "requires (method)",
+# "parallel with (practice)", "owned_by (method)" and so on.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES (?start ?which) {
+    (<https://ontology.durion.invalid/tech/capability/adr-method-and-templates> "method")
+    (<https://ontology.durion.invalid/tech/capability/adr-and-ddr-practice> "practice")
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?edge)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?edge)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?edge)
+  }
+  BIND(CONCAT(?edge, " (", ?which, ")") AS ?via)
+}

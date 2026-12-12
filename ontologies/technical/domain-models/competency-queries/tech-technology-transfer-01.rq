@@ -1,0 +1,27 @@
+# Competency query tech-technology-transfer-01 (template: dependency 0.6.0; precedes and rules
+# blocks kept)
+# What must be true before a Product Team's ontology is checked at stage 5, after its move to
+# another technology, and which capability of the journey makes each condition true?
+# Start: tech:capability/ontology-consistency-checking. No journey filter: it would drop the rules
+# rows. Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ontology-consistency-checking> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+}

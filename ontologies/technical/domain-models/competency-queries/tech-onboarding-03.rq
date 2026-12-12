@@ -1,0 +1,39 @@
+# Competency query tech-onboarding-03 (template: impact)
+# If the policy 'Tools-development sandboxes are non-production and are for the Technical Team's
+# tools development' changes, what has to be reviewed, in this journey and beyond it?
+# Start: tech:policy/tools-development-sandboxes-are-non-production, across all journeys (no journey
+# or stage block), with the governed nodes' documents, the journeys that use them and the
+# capabilities that require them.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/policy/tools-development-sandboxes-are-non-production> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # The specifications and contracts of the governed nodes.
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    # The journeys that use a governed node.
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+  UNION
+  {
+    # The capabilities that rest on a governed node.
+    ?governedNode dv:governed_by ?start .
+    ?answer dv:requires ?governedNode .
+    BIND("requires governed" AS ?via)
+  }
+}

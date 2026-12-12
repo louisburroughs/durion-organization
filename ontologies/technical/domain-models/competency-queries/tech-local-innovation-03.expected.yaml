@@ -1,0 +1,27 @@
+question: tech-local-innovation-03
+kind: impact
+template: custom
+start:
+  - tech:policy/tools-development-sandboxes-are-non-production
+  - bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - {node: tech:capability/product-team-innovation-intake, via: governed_by tools-development-sandboxes-are-non-production}
+  - {node: tech:capability/innovation-generalization, via: governed_by tools-development-sandboxes-are-non-production}
+  - {node: tech:capability/reuse-readiness-assessment, via: governed_by tools-development-sandboxes-are-non-production}
+  - {node: tech:capability/innovation-packaging, via: governed_by tools-development-sandboxes-are-non-production}
+  - {node: tech:capability/product-team-innovation-intake, via: governed_by retention-schedule-and-legal-holds-reach-everything}
+  - {node: tech:capability/innovation-generalization, via: governed_by retention-schedule-and-legal-holds-reach-everything}
+  - {node: tech:capability/reuse-readiness-assessment, via: governed_by retention-schedule-and-legal-holds-reach-everything}
+must_not_contain:
+  - {node: tech:capability/innovation-adoption-register, via: governed_by tools-development-sandboxes-are-non-production}
+  - {node: tech:capability/innovation-adoption-register, via: governed_by retention-schedule-and-legal-holds-reach-everything}
+  - {node: tech:capability/innovation-packaging, via: governed_by retention-schedule-and-legal-holds-reach-everything}
+basis: Answer recorded 6 December 2026 (tech-local-innovation-03, answered partly)
+note: >-
+  Custom because the question starts from two rules and needs to know which rule governs each
+  capability; the impact template's label cannot say so. The query is narrowed to the five
+  Technical Team capabilities the question names (intake, generalization, readiness, packaging,
+  adoption register) by a VALUES list rather than a journey filter, because the question is about
+  those five. The answer says the adoption register is governed by neither rule and the retention
+  rule does not govern packaging. The documents, error codes and operations are not tested; the Gap
+  is that the contracts do not follow the graph, which a graph query cannot show.

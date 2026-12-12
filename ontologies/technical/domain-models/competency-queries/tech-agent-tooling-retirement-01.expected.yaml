@@ -1,0 +1,22 @@
+question: tech-agent-tooling-retirement-01
+kind: dependency
+template: dependency
+start: tech:capability/sandbox-upkeep
+must_contain:
+  - {node: tech:capability/recommendation-and-adoption-register, via: precedes}
+  - {node: tech:capability/technology-transfer-support, via: precedes}
+  - {node: tech:capability/adoption-support, via: precedes}
+  - tech:capability/consensus-decision-making
+must_not_contain:
+  - {node: tech:capability/recommendation-and-adoption-register, via: requires}
+  - {node: tech:capability/technology-transfer-support, via: requires}
+  - {node: tech:capability/adoption-support, via: requires}
+basis: Answer recorded 6 December 2026 (tech-agent-tooling-retirement-01, answered partly)
+note: >-
+  Blocks kept: precedes and the journey filter (tech:journey/agent-tooling-retirement). The answer
+  says the register, Technology transfer support and Adoption support each come before Sandbox upkeep
+  in order only. It also names Consensus decision-making (stage 2) as making the notice condition
+  true, but the Gap says it has no edge to Sandbox upkeep at all; it is kept in must_contain by any
+  path so the run shows the gap. That the sandbox is a tools-development sandbox and that the limits
+  of unattended upkeep are set are contract preconditions with no capability behind them and are
+  not tested.

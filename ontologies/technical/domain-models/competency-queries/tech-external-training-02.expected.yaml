@@ -1,0 +1,19 @@
+question: tech-external-training-02
+kind: impact
+template: impact
+start: mgmt:policy/corporate-buying-sits-in-procurement
+must_contain:
+  - {node: tech:capability/external-training-and-certification, via: governed_by}
+  - {node: tech:capability/shared-vendor-selection, via: governed_by}
+  - {node: tech:capability/build-or-buy-evaluation, via: governed_by}
+  - {node: tech:specification/external-training-and-certification, via: documented_by}
+  - {node: tech:contract/external-training-and-certification, via: documented_by}
+basis: Answer recorded 6 December 2026 (tech-external-training-02, answered yes)
+note: >-
+  No journey or stage block: the question is about every Technical capability the policy governs.
+  The policy also governs Management and Business Support nodes, so the result is long; the pairs
+  name only the Technical nodes. The Answer's closed list is three Technical capabilities: a
+  fourth Technical capability with a governed_by row would be a change to look at. The entry
+  sections, error code, open questions and operations are catalog, contract and tool-design text,
+  not tested. mgmt:capability/team-purchase-payment is named as reviewed with it, but the Answer
+  gives no edge to the policy, so it is not expected.
