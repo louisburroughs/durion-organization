@@ -315,7 +315,7 @@ def key(e):
 def main() -> int:
     graphs, raw_edges = [], []
     for path in models.graph_paths():
-        raw = yaml.safe_load(path.read_text())
+        raw = models.read_yaml(path)
         graphs.append((raw["prefix"], models.load(raw)))
         raw_edges += raw["edges"]
     ex = Exporter()

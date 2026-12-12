@@ -8,9 +8,15 @@ on:
 permissions:
   contents: read
 
+# Where the jobs run. With the repository variable CI_RUNNER unset, every job runs on GitHub's
+# ubuntu-latest. Set CI_RUNNER to a self-hosted runner's label (for example "self-hosted") to run them on
+# that machine instead. This repository is public, so only pushes and pull requests from branches of this
+# repository go to the self-hosted runner; a pull request from a fork always runs on GitHub's machines, so
+# no outside code runs on the runner.
+
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,7 +67,7 @@ jobs:
   seeded-faults:
     # Wave 8: each graph check and its shape must both catch every seeded fault (a copy of the graphs with one
     # deliberate error). Its own job, because it takes several minutes; a report that never fails CI.
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -77,7 +83,7 @@ jobs:
   competency-queries:
     # The results of the competency queries never fail CI and run in their own job (Governance, 11 December
     # 2026). A difference goes to the question's owning agent; the recorded results are never changed by it.
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4

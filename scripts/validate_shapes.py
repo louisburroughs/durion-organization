@@ -35,7 +35,7 @@ SH = Namespace("http://www.w3.org/ns/shacl#")
 def export(paths=None) -> Graph:
     graphs = []
     for path in paths or models.graph_paths():
-        raw = yaml.safe_load(path.read_text())
+        raw = models.read_yaml(path)
         graphs.append((raw["prefix"], models.load(raw)))
     e = ex.Exporter()
     e.run(graphs)

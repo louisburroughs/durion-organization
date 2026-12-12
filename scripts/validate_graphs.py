@@ -29,7 +29,7 @@ except ImportError:
 errors, warnings, ids, graphs = [], [], {}, []
 for path in sorted(glob.glob(str(root / "*/knowledge-graph/*.yaml"))):
     rel = pathlib.Path(path).relative_to(root.parent)
-    data = yaml.safe_load(open(path)) or {}
+    data = models.read_yaml(path) or {}
     try:
         model = models.load(data)
         data = models.dump(model)

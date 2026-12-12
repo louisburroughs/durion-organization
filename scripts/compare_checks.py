@@ -80,12 +80,11 @@ def python_findings(root: pathlib.Path):
 
 # The SHACL side ----------------------------------------------------------------------------------------
 
-def shacl_findings(paths, shapes: Graph):
-    """(level, node, text) and the check's code for every finding of the graph-checks shapes; None if a
-    graph does not load through the models (then only Python can see it)."""
+def shacl_findings(raws, shapes: Graph):
+    """(level, node, text) and the check's code for every finding of the graph-checks shapes, given each
+    graph file's data; None if a graph does not load through the models (then only Python can see it)."""
     graphs = []
-    for path in paths:
-        raw = yaml.safe_load(path.read_text())
+    for raw in raws:
         try:
             graphs.append((raw["prefix"], models.load(raw)))
         except ValidationError:
@@ -271,13 +270,15 @@ def run_fault(i):
         paths = sorted(tmp.glob("ontologies/*/knowledge-graph/*.yaml"))
         g = {}
         for p in paths:
-            g[yaml.safe_load(p.read_text())["prefix"]] = (p, yaml.safe_load(p.read_text()))
+            raw = models.read_yaml(p)
+            g[raw["prefix"]] = (p, raw)
         data = {k: v[1] for k, v in g.items()}
         plant(data)
         for k, (p, _) in g.items():
-            p.write_text(yaml.safe_dump(data[k], sort_keys=False, allow_unicode=True))
+            # Read back what was written, so SHACL sees exactly the file that Python checks.
+            p.write_text(models.write_yaml(data[k]))
         py, format_only = python_findings(tmp)
-        sh = shacl_findings(paths, shapes)
+        sh = shacl_findings([models.read_yaml(p) for p in paths], shapes)
     return code, what, py, format_only, sh
 
 
@@ -294,7 +295,7 @@ def main() -> int:
     fails = 0
 
     py, format_only = python_findings(ROOT)
-    sh = shacl_findings(models.graph_paths(), shapes)
+    sh = shacl_findings([models.read_yaml(p) for p in models.graph_paths()], shapes)
     if sh is None:
         print("real graphs: a graph does not load through the models; nothing to compare")
         return 1
