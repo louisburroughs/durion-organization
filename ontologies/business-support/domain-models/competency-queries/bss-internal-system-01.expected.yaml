@@ -16,7 +16,9 @@ note: >-
   Two starts, one per stage the question asks about; a match proves only that one of them reaches
   each node (access provisioning is the review's one requires edge, retention schedule management
   disposal's). legal-hold-handling makes disposal precondition 3 true, and Gap 5 records that no typed
-  edge joins it to disposal: it is kept in must_contain and is expected to show as missing. The Answer
-  says the access review precedes disposal "by stage order only", so no precedes edge is expected.
+  edge joins it to disposal: it is kept in must_contain and is the recorded gap. The Answer says the
+  access review precedes disposal "by stage order only", that is a precedes edge (order, not a
+  precondition); 12 December 2026, first run: an earlier version wrongly listed it in must_not_contain
+  (query-file fix, not a graph change).
   The other conditions (access policy content, a period passed, an approved method, who holds the
   records) are contract-side and left out.

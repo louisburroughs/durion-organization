@@ -20,4 +20,7 @@ note: >-
   "requires" here covers both steps of dv:requires/dv:requires?. The stage-2 capabilities of other
   teams only precede the advice and are not conditions. Conditions with no capability (the team
   asked, the expense stated, books and actuals received, report definitions) are contract-side and
-  not tested.
+  not tested. Retest 12 December 2026: the graph changed since the answer. Steward survey Financial
+  Advisory 5 (7 December 2026) made Product P&L reporting precede Expense advice instead of being
+  required by it, so it is missing as "requires" and Cost allocation is not reached either. The
+  sets are kept as the recorded answer; the question's retest line records the change.

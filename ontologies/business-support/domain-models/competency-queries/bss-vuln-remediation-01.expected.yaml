@@ -13,4 +13,10 @@ note: >-
   with that label (adding a requires edge would close the gap and change the label). The Answer says
   the edge to Security risk assessment is parallel_with and whether the notice waits for its rating is
   open. Preconditions 1, 3 and 4 are made true by operations of the capability itself or by no
-  capability, and are left out.
+  capability, and are left out. Retest 12 December 2026: the run does not return shipped component
+  inventory or security risk assessment as parallel with. Data Management & Security 6 (steward
+  survey, carried through 9 December 2026) added vulnerability tracking requires shipped component
+  inventory, which closes Gap 1 for it; Data Management & Security 11 replaced the edge to security
+  risk assessment with precedes ("a single notice goes at once within severity rules; the rating
+  follows"), which settles the Answer's open point. The recommendation and adoption register stays
+  parallel_with. Flagged in the question.

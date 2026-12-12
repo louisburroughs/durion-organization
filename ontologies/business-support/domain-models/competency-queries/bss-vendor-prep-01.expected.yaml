@@ -14,3 +14,7 @@ note: >-
   the journey is parallel_with Contract drafting, "which says nothing passes between them"; the query
   checks that and that no requires edge joins them either way. Edges to capabilities outside the
   journey (for example the triggers edge from the Product Team's loss handling) are not followed.
+  Retest 12 December 2026: the run returns no edge to contract drafting. Procurement Advisory 8
+  (steward survey, carried through 9 December 2026; survey-knock-on/bss-procurement-advisory.md)
+  removed the parallel_with edge, so no edge now joins Data loss recovery support to another
+  capability of the journey; flagged in the question.

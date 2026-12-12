@@ -18,3 +18,5 @@ note: >-
   needs them; they stay in must_contain and show as missing, which is the gap. Preconditions 1 and 3
   are made true by the start itself at earlier stages, which one node per pair cannot show (Gap 3).
   Inputs, error codes and the provider's adaptation rights are contract side and are not tested.
+  Run of batch 2, 12 December 2026: the three stage-4 capabilities are missing, exactly the recorded
+  Gap 1; intended.

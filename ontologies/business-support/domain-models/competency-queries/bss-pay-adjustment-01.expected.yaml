@@ -17,4 +17,7 @@ note: >-
   capability runs in parallel. The two conditions (an agreed method, made true by the journey
   bss:journey/cost-allocation-method-upkeep, and costs received as the books record them) have no
   capability behind them and are contract-side, so they are not tested. The query has no journey
-  filter; edges from other journeys may add rows without failing the match.
+  filter; edges from other journeys may add rows without failing the match. Retest 12 December
+  2026: the graph changed since the answer. Steward survey Financial Advisory 1 (7 December 2026)
+  took cost allocation out of the yearly pay adjustment and removed both edges, so both nodes are
+  missing. The sets are kept as the recorded answer; the question's retest line records the change.
