@@ -6,29 +6,35 @@
 #
 # To fill in: replace the start placeholder with the capability's full IRI, e.g.
 #   <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring>
+# If the question starts from several capabilities (for example every capability of one stage),
+# list their IRIs inside the VALUES braces, separated by spaces; the template stays `dependency`.
 # Remove any OPTIONAL BLOCK the question does not need, comment and all.
-# To follow chains of preconditions, not one step, write `dv:requires+` for `dv:requires`.
+# To follow preconditions of preconditions, prefer a bounded path that matches the recorded answer:
+# `dv:requires/dv:requires?` for one extra step. Use `dv:requires+` only when the answer really
+# names the whole chain: on this graph it returns many nodes, and a long result makes a match
+# easy and so weak.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
+  VALUES ?start { {{start}} }
   {
     # What the start requires.
-    {{start}} dv:requires ?answer .
+    ?start dv:requires ?answer .
     BIND("requires" AS ?via)
   }
   # OPTIONAL BLOCK precedes: remove if the question asks only for preconditions
   UNION
   {
     # What comes before the start without being a precondition.
-    ?answer dv:precedes {{start}} .
+    ?answer dv:precedes ?start .
     BIND("precedes" AS ?via)
   }
   # END OPTIONAL BLOCK precedes
   # OPTIONAL BLOCK triggers: keep if the question asks what sets the start off
   UNION
   {
-    ?answer dv:triggers {{start}} .
+    ?answer dv:triggers ?start .
     BIND("triggered by" AS ?via)
   }
   # END OPTIONAL BLOCK triggers

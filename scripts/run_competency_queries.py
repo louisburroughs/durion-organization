@@ -51,7 +51,7 @@ class Expected(BaseModel):
     question: str
     kind: str
     template: Lit["dependency", "impact", "placement", "custom"]
-    start: models.NodeId
+    start: models.NodeId | list[models.NodeId]
     must_contain: list[models.NodeId] = Field(min_length=1)
     must_not_contain: list[models.NodeId] = []
     basis: str = Field(min_length=1)
@@ -123,7 +123,8 @@ def load_pairs(only: set[str]):
                 problems.append(f"{where}.expected.yaml: question is {expected.question}, not {stem}")
             if stem not in known:
                 problems.append(f"{where}: no question {stem} in competency-questions.md")
-            for node in [expected.start, *expected.must_contain, *expected.must_not_contain]:
+            starts = expected.start if isinstance(expected.start, list) else [expected.start]
+            for node in [*starts, *expected.must_contain, *expected.must_not_contain]:
                 if node not in ids:
                     problems.append(f"{where}.expected.yaml: no graph node {node}")
             pairs.append((stem, where, query, expected))
