@@ -24,3 +24,9 @@ note: >-
   records that no typed edge to them was found: they stay in must_contain as requires pairs, so the
   run shows the gap. Sourcing options advice only precedes; stage 4 does not wait. The team's plan,
   the vendor's evidence and the error codes are contract-side.
+  Run 12 December 2026: Privacy requirements publication and Vendor security requirements are
+  missing as requires pairs, which is the recorded Gap 3. Recruiting partner search is missing too.
+  Retest 12 December 2026: that requires edge was never in the graph (the Answer read it from the
+  contract), and decision bss5-040 (fifth open register, 11 December 2026) dropped the contract row,
+  keeping precondition 3 as stage order only. The Answer's "the one requires edge" is out of date;
+  the sets are kept as recorded.

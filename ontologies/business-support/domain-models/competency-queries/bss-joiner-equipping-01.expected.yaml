@@ -13,7 +13,7 @@ basis: Answer recorded 5 December 2026 (bss-joiner-equipping-01, competency-ques
 note: >-
   Security policy and standards makes condition 2 true in the Answer, and Gap 3 records that it has
   no typed edge to this capability: it stays in must_contain as a requires pair, so the run shows
-  the gap. The Answer says nothing waits on the guidance and no requires or precedes edge joins it
+  the gap (run 12 December 2026: missing, as expected, the recorded Gap 3). The Answer says nothing waits on the guidance and no requires or precedes edge joins it
   with Access provisioning, Identity lifecycle management or Joiner and leaver setup, so the
   onward blocks must not reach them. Conditions 1 and 3 name no capability; the approval and error
   codes are contract and tool-design text.
