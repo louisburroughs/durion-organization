@@ -1,0 +1,860 @@
+# The graph checks of scripts/validate_graphs.py, written as SHACL shapes over the RDF export
+# (scripts/export_rdf.py). Wave 8 of the semantic-tooling migration: groups A to D of "The check groups
+# for waves 8 and 9" in ontologies/technical/domain-models/reviews/semantic-tooling.md.
+#
+# The Python checks stay in force: these shapes run beside them (the parallel run), and
+# scripts/compare_checks.py shows that both report the same findings, on the real graphs and on a set
+# of seeded faults. Each shape's name is its check's code (A1 ... D17); each message is the Python
+# message, word for word, without the node id in front of it, so the comparison can match the text.
+#
+# Severity: a Python error is sh:Warning here, as Governance decided for new shapes (11 December 2026);
+# a group becomes an error only after five clean runs in a row on main. A Python warning is sh:Info.
+# Run with: python3 scripts/validate_shapes.py
+#
+# Not here, because the file never reaches the export: a value of the wrong type or outside its listed
+# values (an unknown deviation kind, a missing `when`, `reason` or `decision` key) fails when the models
+# in scripts/models.py load the file, and stays in Python ("What stays in Python"). The shapes check what
+# the models let through: an empty `when`, `reason` or `decision`.
+#
+# Draft: a Technical Team proposal, not an approved standard. The base IRI is the export's placeholder.
+
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dv:  <https://ontology.durion.invalid/vocab#> .
+@prefix dvp: <https://ontology.durion.invalid/vocab/prop#> .
+@prefix dvs: <https://ontology.durion.invalid/shapes#> .
+
+dvs:prefixes sh:declare
+    [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+    [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+# A core shape's own sh:severity and sh:message are on its property shapes, because a property shape's
+# result takes the property shape's severity and message, not the node shape's.
+#
+# Two helpers recur in the queries below:
+#   an id from an IRI:   REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:")
+#   a node's team part:  REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1")
+#
+# Speed: where a check would otherwise run once per node, a SPARQL target picks out in one pass only the
+# nodes that can fail it (as S6 does); the constraint then writes the message for those nodes alone.
+# The queries leave out `?e dv:edgeType dv:uses` wherever another fact already says the edge is a uses
+# edge: only uses edges have `dvp:atStage`, a branch IRI or a stage number. rdflib starts a pattern from
+# its most selective-looking triple, and `?e dv:edgeType dv:uses` looks selective but matches every one
+# of some 11,000 edge nodes: with it, one check took 15 seconds; without it, a fraction of one.
+
+
+# Group A. Ids ===========================================================================================
+
+# A1: a node's id uses the prefix of the graph file that defines it.
+dvs:A1 a sh:NodeShape ;
+    sh:name "A1" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?d a dv:Definition ; dv:defines ?this ; dv:inGraph ?g .
+                FILTER (STRBEFORE(STRAFTER(STR(?this), "invalid/"), "/") != STRBEFORE(STRAFTER(STR(?g), "invalid/"), "/"))
+            }""" ] ;
+    sh:sparql [ sh:name "A1" ; sh:prefixes dvs:prefixes ;
+        sh:message "node {?id} does not use prefix '{?p}:'" ;
+        sh:select """
+            SELECT $this ?id ?p WHERE {
+                ?d dv:defines $this ; dv:inGraph ?g .
+                BIND (STRBEFORE(STRAFTER(STR(?g), "invalid/"), "/") AS ?p)
+                FILTER (STRBEFORE(STRAFTER(STR($this), "invalid/"), "/") != ?p)
+                BIND (REPLACE(STR($this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?id)
+            }""" ] .
+
+# A2: no two nodes share an id. In RDF two nodes with one id become one node, so the shape counts the
+# definition records: one per node in a graph file.
+dvs:A2 a sh:NodeShape ;
+    sh:name "A2" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?d1 dv:defines ?this . ?d2 dv:defines ?this . FILTER (?d1 != ?d2)
+            }""" ] ;
+    sh:property [ sh:path [ sh:inversePath dv:defines ] ; sh:maxCount 1 ; sh:severity sh:Warning ;
+        sh:message "duplicate node id" ] .
+
+# A3: both ends of every edge are nodes defined in some graph. The finding is on the edge's from node.
+dvs:A3 a sh:NodeShape ;
+    sh:name "A3" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?p a rdf:Property . ?this ?p ?o .
+                FILTER (NOT EXISTS { ?d1 dv:defines ?this } || NOT EXISTS { ?d2 dv:defines ?o })
+            }""" ] ;
+    sh:sparql [ sh:name "A3" ; sh:prefixes dvs:prefixes ;
+        sh:message "edge {?f} -[{?t}]-> {?to}: unknown {?end} node" ;
+        sh:select """
+            SELECT $this ?f ?t ?to ?end WHERE {
+                ?p a rdf:Property . $this ?p ?o .
+                { FILTER NOT EXISTS { ?d1 dv:defines $this } BIND ("from" AS ?end) }
+                UNION
+                { FILTER NOT EXISTS { ?d2 dv:defines ?o } BIND ("to" AS ?end) }
+                BIND (REPLACE(STR($this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?f)
+                BIND (STRAFTER(STR(?p), "#") AS ?t)
+                BIND (REPLACE(STR(?o), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?to)
+            }""" ] .
+
+
+# Group B. Abstract journeys and slots ===================================================================
+
+dvs:Slots a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+    sh:select "SELECT ?this WHERE { ?this a dv:Capability ; dvp:abstract true }" .
+dvs:AbstractJourneys a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+    sh:select "SELECT ?this WHERE { ?this a dv:Journey ; dvp:abstract true }" .
+
+# B1: a slot is not part_of a subdomain and has no owner.
+dvs:B1 a sh:NodeShape ;
+    sh:name "B1" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:Slots ;
+    sh:property dvs:B1-message-part_of , dvs:B1-message-owned_by .
+dvs:B1-message-part_of sh:path dv:part_of ; sh:maxCount 0 ; sh:severity sh:Warning ;
+    sh:message "a slot (abstract capability) is not part_of a subdomain and has no owner" .
+dvs:B1-message-owned_by sh:path dv:owned_by ; sh:maxCount 0 ; sh:severity sh:Warning ;
+    sh:message "a slot (abstract capability) is not part_of a subdomain and has no owner" .
+
+# B2 (a Python warning): a slot is filled by at least two capabilities.
+dvs:B2 a sh:NodeShape ;
+    sh:name "B2" ;
+    sh:severity sh:Info ;
+    sh:target dvs:Slots ;
+    sh:sparql [ sh:name "B2" ; sh:prefixes dvs:prefixes ;
+        sh:message "slot filled by {?n} capability(ies)" ;
+        sh:select """
+            SELECT $this (COUNT(DISTINCT ?f) AS ?n) WHERE {
+                $this a dv:Capability . OPTIONAL { ?f dv:is_a $this }
+            } GROUP BY $this HAVING (COUNT(DISTINCT ?f) < 2)""" ] .
+
+# B3: every stage of an abstract journey has a key, and no two share one (two stages with one key
+# become one stage node with two orders).
+dvs:B3 a sh:NodeShape ;
+    sh:name "B3" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:AbstractJourneys ;
+    sh:property [ sh:path dvp:stage ; sh:severity sh:Warning ;
+        sh:node [ sh:property [ sh:path dvp:key ; sh:minCount 1 ] , [ sh:path dvp:order ; sh:maxCount 1 ] ] ;
+        sh:message "every stage of an abstract journey needs a unique key" ] .
+
+# B4: an abstract journey's stages carry no roles.
+dvs:B4 a sh:NodeShape ;
+    sh:name "B4" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:AbstractJourneys ;
+    sh:property [ sh:path ( dvp:stage dvp:roles ) ; sh:maxCount 0 ; sh:severity sh:Warning ;
+        sh:message "an abstract journey's stages carry no roles" ] .
+
+# B5: an abstract journey has no home domain.
+dvs:B5 a sh:NodeShape ;
+    sh:name "B5" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:AbstractJourneys ;
+    sh:sparql [ sh:name "B5" ; sh:prefixes dvs:prefixes ;
+        sh:message "an abstract journey has no home domain" ;
+        sh:select """
+            SELECT DISTINCT $this WHERE { ?e dv:from $this ; dv:edgeType dv:relates_to ; dvp:home true }""" ] .
+
+# B6: an abstract journey is_a nothing.
+dvs:B6 a sh:NodeShape ;
+    sh:name "B6" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:AbstractJourneys ;
+    sh:property [ sh:path dv:is_a ; sh:maxCount 0 ; sh:severity sh:Warning ;
+        sh:message "an abstract journey is_a nothing" ] .
+
+
+# Group C. Concrete journeys and deviations ==============================================================
+
+# A concrete journey: not abstract, is_a exactly one journey, and that journey is abstract. Only these
+# reach the checks C3 to C14, as in the Python.
+dvs:ConcreteJourneys a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+    sh:select """
+        SELECT ?this WHERE {
+            ?this a dv:Journey ; dv:is_a ?shape . ?shape a dv:Journey ; dvp:abstract true .
+            FILTER NOT EXISTS { ?this dvp:abstract true }
+            FILTER NOT EXISTS { ?this dv:is_a ?other . ?other a dv:Journey . FILTER (?other != ?shape) }
+        }""" .
+
+# C1: a journey with deviations or stage `of` keys is_a an abstract journey.
+dvs:C1 a sh:NodeShape ;
+    sh:name "C1" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this a dv:Journey . { ?this dvp:deviation ?d } UNION { ?this dvp:stage ?s . ?s dvp:of ?k }
+            }""" ] ;
+    sh:sparql [ sh:name "C1" ; sh:prefixes dvs:prefixes ;
+        sh:message "has deviations or stage 'of' keys but is_a no abstract journey" ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a dv:Journey .
+                FILTER NOT EXISTS { $this dvp:abstract true }
+                FILTER NOT EXISTS { $this dv:is_a ?p . ?p a dv:Journey }
+            }""" ] .
+
+# C2: a journey is_a at most one journey, and that journey is abstract.
+dvs:C2 a sh:NodeShape ;
+    sh:name "C2" ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf dv:is_a ;
+    sh:sparql [ sh:name "C2" ; sh:prefixes dvs:prefixes ;
+        sh:message "a journey is_a at most one journey, and that journey is abstract" ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a dv:Journey ; dv:is_a ?p . ?p a dv:Journey .
+                FILTER NOT EXISTS { $this dvp:abstract true }
+                { $this dv:is_a ?q . ?q a dv:Journey . FILTER (?q != ?p) }
+                UNION
+                { FILTER NOT EXISTS { ?p dvp:abstract true } }
+            }""" ] .
+
+# C3: every deviation gives a reason.
+dvs:C3 a sh:NodeShape ;
+    sh:name "C3" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C3" ; sh:prefixes dvs:prefixes ;
+        sh:message "deviation {?i}: no reason" ;
+        sh:select """
+            SELECT $this ?i WHERE {
+                $this dvp:deviation ?d . ?d dvp:order ?i .
+                FILTER NOT EXISTS { ?d dvp:reason ?r . FILTER (STRLEN(?r) > 0) }
+            }""" ] .
+
+# C4 (a Python warning): a deviation other than slot-unfilled names its decision.
+dvs:C4 a sh:NodeShape ;
+    sh:name "C4" ;
+    sh:severity sh:Info ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C4" ; sh:prefixes dvs:prefixes ;
+        sh:message "{?kind} at '{?stage}' ({?what}) is proposed, no decision yet" ;
+        sh:select """
+            SELECT $this ?kind ?stage ?what WHERE {
+                $this dvp:deviation ?d . ?d dvp:kind ?kind ; dvp:stage ?ds .
+                FILTER (?kind != "slot-unfilled")
+                FILTER NOT EXISTS { ?d dvp:decision ?x . FILTER (STRLEN(?x) > 0) }
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                OPTIONAL { ?d dvp:capability ?c }
+                OPTIONAL { ?d dvp:name ?n }
+                BIND (COALESCE(REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), ?n, "") AS ?what)
+            }""" ] .
+
+# C5: no stage of the shape appears twice.
+dvs:C5 a sh:NodeShape ;
+    sh:name "C5" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C5" ; sh:prefixes dvs:prefixes ;
+        sh:message "abstract stage '{?k}' appears {?n} times" ;
+        sh:select """
+            SELECT $this ?k (COUNT(DISTINCT ?s) AS ?n) WHERE {
+                $this dvp:stage ?s . ?s dvp:of ?as . ?as dvp:key ?k .
+            } GROUP BY $this ?k HAVING (COUNT(DISTINCT ?s) > 1)""" ] .
+
+# C6: every stage of the shape is present, or an omit-stage deviation records it.
+dvs:C6 a sh:NodeShape ;
+    sh:name "C6" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C6" ; sh:prefixes dvs:prefixes ;
+        sh:message "abstract stage '{?k}' is neither present nor in an omit-stage deviation" ;
+        sh:select """
+            SELECT $this ?k WHERE {
+                $this dv:is_a ?shape . ?shape a dv:Journey ; dvp:stage ?as . ?as dvp:key ?k .
+                FILTER NOT EXISTS { $this dvp:stage ?s . ?s dvp:of ?as }
+                FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "omit-stage" ; dvp:stage ?as }
+            }""" ] .
+
+# C7: the stages follow the shape's order, apart from those a move-stage deviation records. As in the
+# Python, a stage of the shape that appears twice is out of order too, and so is a stage following a key
+# the shape itself gives twice (B3).
+dvs:C7 a sh:NodeShape ;
+    sh:name "C7" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C7" ; sh:prefixes dvs:prefixes ;
+        sh:message "stages are not in the abstract order (record a move-stage deviation)" ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                {
+                    $this dvp:stage ?s1 , ?s2 .
+                    ?s1 dvp:order ?o1 ; dvp:of ?a1 . ?s2 dvp:order ?o2 ; dvp:of ?a2 .
+                    ?a1 dvp:order ?p1 . ?a2 dvp:order ?p2 .
+                    FILTER (?o1 < ?o2 && ?p1 >= ?p2)
+                    FILTER NOT EXISTS { $this dvp:deviation ?d1 . ?d1 dvp:kind "move-stage" ; dvp:stage ?a1 }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d2 . ?d2 dvp:kind "move-stage" ; dvp:stage ?a2 }
+                } UNION {   # the journey follows a shape stage whose key the shape gives twice
+                    $this dvp:stage ?s . ?s dvp:of ?a . ?a dvp:order ?x , ?y . FILTER (?x != ?y)
+                    FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "move-stage" ; dvp:stage ?a }
+                }
+            }""" ] .
+
+# C8: a stage with no `of` is recorded by an add-stage deviation of the same name.
+dvs:C8 a sh:NodeShape ;
+    sh:name "C8" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C8" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num} '{?name}' has no 'of' and no add-stage deviation" ;
+        sh:select """
+            SELECT $this ?num ?name WHERE {
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:name ?name .
+                FILTER NOT EXISTS { ?s dvp:of ?k }
+                FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "add-stage" ; dvp:name ?name }
+            }""" ] .
+
+# C9: a stage's `of` is a stage of the shape (the export links it to the shape's stage only then).
+dvs:C9 a sh:NodeShape ;
+    sh:name "C9" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C9" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num}: 'of: {?k}' is not a stage of {?shapeid}" ;
+        sh:select """
+            SELECT $this ?num ?k ?shapeid WHERE {
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:of ?k . FILTER (isLiteral(?k))
+                BIND (REPLACE(STR(?shape), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?shapeid)
+            }""" ] .
+
+# C10: a slot the shape uses at a stage is filled there by a capability of this journey's team, or a
+# slot-unfilled deviation records it.
+dvs:C10 a sh:NodeShape ;
+    sh:name "C10" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C10" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num} ({?k}): slot {?slot} is not filled by a capability of this team and no slot-unfilled deviation records it" ;
+        sh:select """
+            SELECT $this ?num ?k ?slot WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:of ?as . ?as dvp:key ?k .
+                ?e dvp:atStage ?as ; dv:to ?to . FILTER NOT EXISTS { ?e dvp:branch ?b }
+                ?to dvp:abstract true .
+                FILTER NOT EXISTS {
+                    ?ce dvp:atStage ?s ; dv:from $this ; dv:to ?c .
+                    FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+                    ?c dv:is_a ?to . FILTER (STRSTARTS(STR(?c), ?team))
+                }
+                FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "slot-unfilled" ; dvp:stage ?as ; dvp:capability ?to }
+                BIND (REPLACE(STR(?to), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?slot)
+            }""" ] .
+
+# C11: a slot-unfilled deviation does not list a slot that is filled.
+dvs:C11 a sh:NodeShape ;
+    sh:name "C11" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C11" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num} ({?k}): slot {?slot} is filled, but a slot-unfilled deviation still lists it" ;
+        sh:select """
+            SELECT DISTINCT $this ?num ?k ?slot WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:of ?as . ?as dvp:key ?k .
+                ?e dvp:atStage ?as ; dv:to ?to . FILTER NOT EXISTS { ?e dvp:branch ?b }
+                ?to dvp:abstract true .
+                ?ce dvp:atStage ?s ; dv:from $this ; dv:to ?c .
+                FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+                ?c dv:is_a ?to . FILTER (STRSTARTS(STR(?c), ?team))
+                $this dvp:deviation ?d . ?d dvp:kind "slot-unfilled" ; dvp:stage ?as ; dvp:capability ?to .
+                BIND (REPLACE(STR(?to), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?slot)
+            }""" ] .
+
+# C12: a capability the shape uses at a stage (not a slot, not optional) is used there, or an
+# omit-capability deviation records it.
+dvs:C12 a sh:NodeShape ;
+    sh:name "C12" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C12" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num} ({?k}): shared capability {?cap} is not used and no omit-capability deviation records it" ;
+        sh:select """
+            SELECT $this ?num ?k ?cap WHERE {
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:of ?as . ?as dvp:key ?k .
+                ?e dvp:atStage ?as ; dv:to ?to . FILTER NOT EXISTS { ?e dvp:branch ?b }
+                FILTER NOT EXISTS { ?to dvp:abstract true }
+                FILTER NOT EXISTS { ?e dvp:optional true }
+                FILTER NOT EXISTS {
+                    ?ce dvp:atStage ?s ; dv:from $this ; dv:to ?to .
+                    FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+                }
+                FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "omit-capability" ; dvp:stage ?as ; dvp:capability ?to }
+                BIND (REPLACE(STR(?to), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+# C13: a capability the journey uses at a stage is one the shape uses there, or fills a slot the shape
+# uses there, or an add-capability deviation records it.
+dvs:C13 a sh:NodeShape ;
+    sh:name "C13" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C13" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num} ({?k}): {?cap} is not in the shape and no add-capability deviation records it" ;
+        sh:select """
+            SELECT $this ?num ?k ?cap WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:of ?as . ?as dvp:key ?k .
+                ?ce dvp:atStage ?s ; dv:from $this ; dv:to ?c .
+                FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+                FILTER NOT EXISTS {
+                    ?e dvp:atStage ?as ; dv:to ?c . FILTER NOT EXISTS { ?e dvp:branch ?b }
+                    FILTER NOT EXISTS { ?c dvp:abstract true }
+                }
+                FILTER NOT EXISTS {
+                    ?e2 dvp:atStage ?as ; dv:to ?slot . FILTER NOT EXISTS { ?e2 dvp:branch ?b2 }
+                    ?slot dvp:abstract true . ?c dv:is_a ?slot . FILTER (STRSTARTS(STR(?c), ?team))
+                }
+                FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "add-capability" ; dvp:stage ?as ; dvp:capability ?c }
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+# C14: every deviation matches a real difference. As in the Python, a difference is matched by the
+# first deviation that records it, so a second deviation recording the same difference matches nothing.
+# One constraint per kind of deviation: rdflib drops the outer bindings when a nested group (such as a
+# UNION) sits inside FILTER NOT EXISTS, so the kinds cannot share one query.
+dvs:C14 a sh:NodeShape ;
+    sh:name "C14" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:ConcreteJourneys ;
+    sh:sparql [ sh:name "C14" ; sh:prefixes dvs:prefixes ;   # omit-stage: the shape's stage is absent
+        sh:message "deviation {?i} ({?kind} at '{?stage}') matches no real difference" ;
+        sh:select """
+            SELECT $this ?i ?kind ?stage WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:deviation ?d . ?d dvp:order ?i ; dvp:kind ?kind ; dvp:stage ?ds . FILTER (?kind = "omit-stage")
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                FILTER NOT EXISTS {
+                    ?d dvp:kind "omit-stage" . ?shape dvp:stage ?ds .
+                    FILTER NOT EXISTS { $this dvp:stage ?s0 . ?s0 dvp:of ?ds }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d0 . ?d0 dvp:kind "omit-stage" ; dvp:stage ?ds ; dvp:order ?i0 . FILTER (?i0 < ?i) }
+                }
+            }""" ] ;
+    sh:sparql [ sh:name "C14" ; sh:prefixes dvs:prefixes ;   # move-stage: the shape's stage is present
+        sh:message "deviation {?i} ({?kind} at '{?stage}') matches no real difference" ;
+        sh:select """
+            SELECT $this ?i ?kind ?stage WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:deviation ?d . ?d dvp:order ?i ; dvp:kind ?kind ; dvp:stage ?ds . FILTER (?kind = "move-stage")
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                FILTER NOT EXISTS {
+                    ?d dvp:kind "move-stage" . ?shape dvp:stage ?ds . $this dvp:stage ?s0 . ?s0 dvp:of ?ds .
+                    FILTER NOT EXISTS { $this dvp:deviation ?d0 . ?d0 dvp:kind "move-stage" ; dvp:stage ?ds ; dvp:order ?i0 . FILTER (?i0 < ?i) }
+                }
+            }""" ] ;
+    sh:sparql [ sh:name "C14" ; sh:prefixes dvs:prefixes ;   # add-stage: a stage with no `of` has its name
+        sh:message "deviation {?i} ({?kind} at '{?stage}') matches no real difference" ;
+        sh:select """
+            SELECT $this ?i ?kind ?stage WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:deviation ?d . ?d dvp:order ?i ; dvp:kind ?kind ; dvp:stage ?ds . FILTER (?kind = "add-stage")
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                FILTER NOT EXISTS {
+                    ?d dvp:kind "add-stage" ; dvp:name ?n . $this dvp:stage ?s0 . ?s0 dvp:name ?n .
+                    FILTER NOT EXISTS { ?s0 dvp:of ?x }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d0 . ?d0 dvp:kind "add-stage" ; dvp:name ?n ; dvp:order ?i0 . FILTER (?i0 < ?i) }
+                }
+            }""" ] ;
+    sh:sparql [ sh:name "C14" ; sh:prefixes dvs:prefixes ;   # slot-unfilled: the shape uses the slot at that stage, and nothing fills it
+        sh:message "deviation {?i} ({?kind} at '{?stage}') matches no real difference" ;
+        sh:select """
+            SELECT $this ?i ?kind ?stage WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:deviation ?d . ?d dvp:order ?i ; dvp:kind ?kind ; dvp:stage ?ds . FILTER (?kind = "slot-unfilled")
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                FILTER NOT EXISTS {
+                    ?d dvp:kind "slot-unfilled" ; dvp:capability ?to .
+                    $this dvp:stage ?s0 . ?s0 dvp:of ?ds .
+                    ?e dvp:atStage ?ds ; dv:to ?to . FILTER NOT EXISTS { ?e dvp:branch ?b }
+                    ?to dvp:abstract true .
+                    FILTER NOT EXISTS {
+        ?ce dvp:atStage ?s0 ; dv:from $this ; dv:to ?c .
+        FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+        ?c dv:is_a ?to . FILTER (STRSTARTS(STR(?c), ?team))
+                    }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d0 . ?d0 dvp:kind "slot-unfilled" ; dvp:stage ?ds ; dvp:capability ?to ; dvp:order ?i0 . FILTER (?i0 < ?i) }
+                }
+            }""" ] ;
+    sh:sparql [ sh:name "C14" ; sh:prefixes dvs:prefixes ;   # omit-capability: the shape uses it there (not optional), the journey does not
+        sh:message "deviation {?i} ({?kind} at '{?stage}') matches no real difference" ;
+        sh:select """
+            SELECT $this ?i ?kind ?stage WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:deviation ?d . ?d dvp:order ?i ; dvp:kind ?kind ; dvp:stage ?ds . FILTER (?kind = "omit-capability")
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                FILTER NOT EXISTS {
+                    ?d dvp:kind "omit-capability" ; dvp:capability ?to .
+                    $this dvp:stage ?s0 . ?s0 dvp:of ?ds .
+                    ?e dvp:atStage ?ds ; dv:to ?to . FILTER NOT EXISTS { ?e dvp:branch ?b }
+                    FILTER NOT EXISTS { ?to dvp:abstract true }
+                    FILTER NOT EXISTS { ?e dvp:optional true }
+                    FILTER NOT EXISTS {
+        ?ce dvp:atStage ?s0 ; dv:from $this ; dv:to ?to .
+        FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+                    }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d0 . ?d0 dvp:kind "omit-capability" ; dvp:stage ?ds ; dvp:capability ?to ; dvp:order ?i0 . FILTER (?i0 < ?i) }
+                }
+            }""" ] ;
+    sh:sparql [ sh:name "C14" ; sh:prefixes dvs:prefixes ;   # add-capability: the journey uses it there, and the shape does not allow it
+        sh:message "deviation {?i} ({?kind} at '{?stage}') matches no real difference" ;
+        sh:select """
+            SELECT $this ?i ?kind ?stage WHERE {
+                BIND (REPLACE(STR($this), "^(https://ontology[.]durion[.]invalid/[^/]+/).*$", "$1") AS ?team)
+                $this dv:is_a ?shape . ?shape a dv:Journey .
+                $this dvp:deviation ?d . ?d dvp:order ?i ; dvp:kind ?kind ; dvp:stage ?ds . FILTER (?kind = "add-capability")
+                OPTIONAL { ?ds dvp:key ?dk }
+                BIND (STR(COALESCE(?dk, ?ds)) AS ?stage)
+                FILTER NOT EXISTS {
+                    ?d dvp:kind "add-capability" ; dvp:capability ?c .
+                    $this dvp:stage ?s0 . ?s0 dvp:of ?ds .
+                    ?ce dvp:atStage ?s0 ; dv:from $this ; dv:to ?c .
+                    FILTER NOT EXISTS { ?ce dvp:branch ?cb }
+                    FILTER NOT EXISTS {
+        ?e dvp:atStage ?ds ; dv:to ?c . FILTER NOT EXISTS { ?e dvp:branch ?b }
+        FILTER NOT EXISTS { ?c dvp:abstract true }
+                    }
+                    FILTER NOT EXISTS {
+        ?e2 dvp:atStage ?ds ; dv:to ?slot . FILTER NOT EXISTS { ?e2 dvp:branch ?b2 }
+        ?slot dvp:abstract true . ?c dv:is_a ?slot . FILTER (STRSTARTS(STR(?c), ?team))
+                    }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d0 . ?d0 dvp:kind "add-capability" ; dvp:stage ?ds ; dvp:capability ?c ; dvp:order ?i0 . FILTER (?i0 < ?i) }
+                }
+            }""" ] .
+
+
+# Group D. Branches and variants =========================================================================
+
+# A journey with a branch, a branched uses edge or a stage variant. Only these can fail D1 to D17.
+dvs:BranchedJourneys a sh:SPARQLTarget ; sh:prefixes dvs:prefixes ;
+    sh:select """
+        SELECT DISTINCT ?this WHERE {
+            ?this a dv:Journey .
+            { ?this dvp:branch ?b }
+            UNION { ?e dvp:branch ?b . FILTER (isIRI(?b)) ?e dv:from ?this }
+            UNION { ?this dvp:stage ?s . ?s dvp:variant ?v }
+        }""" .
+
+# In the queries below, a branch is *declared* (the Python's `branches`) when its key is a slug and its
+# stages fit the journey: 1 <= from_stage <= to_stage (or the last stage) <= the number of stages.
+#   ?b dvp:key ?bk ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+#   FILTER (REGEX(?bk, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+# with ?n the journey's number of stages.
+
+# D1: a branch key is a slug, and unique in its journey.
+dvs:D1 a sh:NodeShape ;
+    sh:name "D1" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D1" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch key '{?k}' is not a unique slug" ;
+        sh:select """
+            SELECT DISTINCT $this ?k WHERE {
+                $this dvp:branch ?b . ?b dvp:key ?k .
+                { FILTER (!REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$")) }
+                UNION
+                { ?b dvp:order ?o1 , ?o2 . FILTER (?o1 != ?o2) }
+            }""" ] .
+
+# D2: a branch says when it is taken.
+dvs:D2 a sh:NodeShape ;
+    sh:name "D2" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D2" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch {?k} has no 'when'" ;
+        sh:select """
+            SELECT $this ?k WHERE {
+                $this dvp:branch ?b . ?b dvp:key ?k . FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$"))
+                FILTER NOT EXISTS { ?b dvp:when ?w . FILTER (STRLEN(?w) > 0) }
+            }""" ] .
+
+# D3: a branch's stages fit the journey.
+dvs:D3 a sh:NodeShape ;
+    sh:name "D3" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D3" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch {?k}: stages {?lo} to {?hi} do not fit the journey's {?n} stages" ;
+        sh:select """
+            SELECT $this ?k ?lo ?hi ?n WHERE {
+                { SELECT $this (COUNT(DISTINCT ?st) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?st } } GROUP BY $this }
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$"))
+                OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (!(1 <= ?lo && ?lo <= ?hi && ?hi <= ?n))
+            }""" ] .
+
+# D4: a branch rejoins at no stage (false) or at a stage after its last one.
+dvs:D4 a sh:NodeShape ;
+    sh:name "D4" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D4" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch {?k}: rejoins must be false or a stage after {?hi}" ;
+        sh:select """
+            SELECT $this ?k ?hi WHERE {
+                { SELECT $this (COUNT(DISTINCT ?st) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?st } } GROUP BY $this }
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo ; dvp:rejoins ?rj .
+                OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER (!(DATATYPE(?rj) = xsd:boolean && ?rj = false) && !(DATATYPE(?rj) = xsd:integer && ?hi < ?rj && ?rj <= ?n))
+            }""" ] .
+
+# D5 (a Python warning): a branch names its decision.
+dvs:D5 a sh:NodeShape ;
+    sh:name "D5" ;
+    sh:severity sh:Info ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D5" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch {?k} is proposed, no decision yet" ;
+        sh:select """
+            SELECT $this ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?st) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?st } } GROUP BY $this }
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo .
+                OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER NOT EXISTS { ?b dvp:decision ?x . FILTER (STRLEN(?x) > 0) }
+            }""" ] .
+
+# D6 (a Python warning): a branched uses edge is in a journey that declares a branch.
+dvs:D6 a sh:NodeShape ;
+    sh:name "D6" ;
+    sh:severity sh:Info ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D6" ; sh:prefixes dvs:prefixes ;
+        sh:message "uses {?cap} with branch text but the journey declares no branches" ;
+        sh:select """
+            SELECT DISTINCT $this ?cap WHERE {
+                { SELECT $this (COUNT(DISTINCT ?st) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?st } } GROUP BY $this }
+                ?e dv:from $this ; dv:to ?c ; dvp:branch ?bi . FILTER (isIRI(?bi))   # a uses edge's branch
+                FILTER NOT EXISTS {
+                    $this dvp:branch ?b . ?b dvp:key ?bk ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ }
+                    FILTER (REGEX(?bk, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= COALESCE(?to_, ?n) && COALESCE(?to_, ?n) <= ?n)
+                }
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+# D7: a branched uses edge names a declared branch.
+dvs:D7 a sh:NodeShape ;
+    sh:name "D7" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D7" ; sh:prefixes dvs:prefixes ;
+        sh:message "uses {?cap}: branch '{?k}' is not declared" ;
+        sh:select """
+            SELECT DISTINCT $this ?cap ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?st) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?st } } GROUP BY $this }
+                ?e dv:from $this ; dv:to ?c ; dvp:branch ?bi . FILTER (isIRI(?bi))   # a uses edge's branch
+                FILTER EXISTS {
+                    $this dvp:branch ?b . ?b dvp:key ?bk ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ }
+                    FILTER (REGEX(?bk, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= COALESCE(?to_, ?n) && COALESCE(?to_, ?n) <= ?n)
+                }
+                FILTER NOT EXISTS {
+                    $this dvp:branch ?bi . ?bi dvp:key ?bk2 ; dvp:from_stage ?lo2 . OPTIONAL { ?bi dvp:to_stage ?to2 }
+                    FILTER (REGEX(?bk2, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo2 && ?lo2 <= COALESCE(?to2, ?n) && COALESCE(?to2, ?n) <= ?n)
+                }
+                BIND (STRAFTER(STR(?bi), "#branch-") AS ?k)
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+# D8 to D10: a branched uses edge on a declared branch.
+#   D8: its stage is inside the branch's stages.
+#   D9: it has exactly one of `replaces` and `adds: true`.
+#   D10: what it replaces is used unbranched at the same stage.
+dvs:D8 a sh:NodeShape ;
+    sh:name "D8" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D8" ; sh:prefixes dvs:prefixes ;
+        sh:message "uses {?cap}: stage {?st} is outside branch {?k} ({?lo} to {?hi})" ;
+        sh:select """
+            SELECT DISTINCT $this ?cap ?st ?k ?lo ?hi WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                ?e dv:from $this ; dv:to ?c ; dvp:branch ?b .
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                OPTIONAL { ?e dvp:stage ?es }
+                FILTER (!BOUND(?es) || ?es < ?lo || ?es > ?hi)
+                BIND (COALESCE(STR(?es), "None") AS ?st)
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+dvs:D9 a sh:NodeShape ;
+    sh:name "D9" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D9" ; sh:prefixes dvs:prefixes ;
+        sh:message "uses {?cap} on branch {?k}: needs exactly one of 'replaces' or 'adds: true'" ;
+        sh:select """
+            SELECT DISTINCT $this ?cap ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                ?e dv:from $this ; dv:to ?c ; dvp:branch ?b .
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                BIND (EXISTS { ?e dvp:replaces ?r } AS ?rep)
+                BIND (EXISTS { ?e dvp:adds true } AS ?add)
+                FILTER (?rep = ?add)
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+dvs:D10 a sh:NodeShape ;
+    sh:name "D10" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D10" ; sh:prefixes dvs:prefixes ;
+        sh:message "uses {?cap} on branch {?k}: replaces {?rid}, which is not used unbranched at stage {?st}" ;
+        sh:select """
+            SELECT DISTINCT $this ?cap ?k ?rid ?st WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                ?e dv:from $this ; dv:to ?c ; dvp:branch ?b ; dvp:replaces ?r .
+                FILTER NOT EXISTS { ?e dvp:adds true }
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                OPTIONAL { ?e dvp:stage ?es }
+                FILTER NOT EXISTS {
+                    ?pe dv:from $this ; dv:to ?r ; dvp:stage ?es .
+                    FILTER NOT EXISTS { ?pe dvp:branch ?pb }
+                }
+                BIND (COALESCE(STR(?es), "None") AS ?st)
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+                BIND (REPLACE(STR(?r), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?rid)
+            }""" ] .
+
+# D11: what a declared branch omits is used unbranched in its stages.
+dvs:D11 a sh:NodeShape ;
+    sh:name "D11" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D11" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch {?k} omits {?cap}, which is not used unbranched in its stages" ;
+        sh:select """
+            SELECT DISTINCT $this ?k ?cap WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo ; dvp:omits ?c .
+                OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER NOT EXISTS {
+                    ?pe dv:from $this ; dv:to ?c ; dvp:stage ?es .
+                    FILTER NOT EXISTS { ?pe dvp:branch ?pb }
+                    FILTER (?lo <= ?es && ?es <= ?hi)
+                }
+                BIND (REPLACE(STR(?c), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?cap)
+            }""" ] .
+
+# D12 to D16: a stage's variants.
+#   D12: a variant is for a declared branch.
+#   D13: a stage has one variant per branch (two variants for one branch are one node with two orders).
+#   D14: a variant's stage is inside its branch's stages.
+#   D15: a variant's roles are Actor nodes.
+#   D16 (a Python warning): a variant changes the stage's roles.
+dvs:D12 a sh:NodeShape ;
+    sh:name "D12" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D12" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num}: variant for undeclared branch '{?k}'" ;
+        sh:select """
+            SELECT DISTINCT $this ?num ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:variant ?v . ?v dvp:branch ?bi .
+                FILTER NOT EXISTS {
+                    $this dvp:branch ?bi . ?bi dvp:key ?bk ; dvp:from_stage ?lo . OPTIONAL { ?bi dvp:to_stage ?to_ }
+                    FILTER (REGEX(?bk, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= COALESCE(?to_, ?n) && COALESCE(?to_, ?n) <= ?n)
+                }
+                BIND (STRAFTER(STR(?bi), "#branch-") AS ?k)
+            }""" ] .
+
+dvs:D13 a sh:NodeShape ;
+    sh:name "D13" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D13" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num}: two variants for branch {?k}" ;
+        sh:select """
+            SELECT DISTINCT $this ?num ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:variant ?v . ?v dvp:branch ?b ; dvp:order ?o1 , ?o2 . FILTER (?o1 != ?o2)
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+            }""" ] .
+
+dvs:D14 a sh:NodeShape ;
+    sh:name "D14" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D14" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num}: variant for branch {?k} is outside its stages" ;
+        sh:select """
+            SELECT DISTINCT $this ?num ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:variant ?v . ?v dvp:branch ?b .
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER (?num < ?lo || ?num > ?hi)
+            }""" ] .
+
+dvs:D15 a sh:NodeShape ;
+    sh:name "D15" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D15" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num}: variant role {?rid} is not an Actor node" ;
+        sh:select """
+            SELECT DISTINCT $this ?num ?rid WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:variant ?v . ?v dvp:branch ?b ; dvp:roles ?r .
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER NOT EXISTS { ?r a dv:Actor }
+                BIND (REPLACE(STR(?r), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?rid)
+            }""" ] .
+
+dvs:D16 a sh:NodeShape ;
+    sh:name "D16" ;
+    sh:severity sh:Info ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D16" ; sh:prefixes dvs:prefixes ;
+        sh:message "stage {?num}: variant for branch {?k} changes nothing" ;
+        sh:select """
+            SELECT DISTINCT $this ?num ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:stage ?s . ?s dvp:order ?num ; dvp:variant ?v . ?v dvp:branch ?b .
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER NOT EXISTS { ?v dvp:roles ?r1 . FILTER NOT EXISTS { ?s dvp:roles ?r1 } }
+                FILTER NOT EXISTS { ?s dvp:roles ?r2 . FILTER NOT EXISTS { ?v dvp:roles ?r2 } }
+            }""" ] .
+
+# D17: every declared branch is used by an edge, a variant or its omits.
+dvs:D17 a sh:NodeShape ;
+    sh:name "D17" ;
+    sh:severity sh:Warning ;
+    sh:target dvs:BranchedJourneys ;
+    sh:sparql [ sh:name "D17" ; sh:prefixes dvs:prefixes ;
+        sh:message "branch {?k} is used by no edge, variant or omits" ;
+        sh:select """
+            SELECT DISTINCT $this ?k WHERE {
+                { SELECT $this (COUNT(DISTINCT ?x) AS ?n) WHERE { $this a dv:Journey . OPTIONAL { $this dvp:stage ?x } } GROUP BY $this }
+                $this dvp:branch ?b . ?b dvp:key ?k ; dvp:from_stage ?lo . OPTIONAL { ?b dvp:to_stage ?to_ } BIND (COALESCE(?to_, ?n) AS ?hi)
+                FILTER (REGEX(?k, "^[a-z0-9]+(-[a-z0-9]+)*$") && 1 <= ?lo && ?lo <= ?hi && ?hi <= ?n)
+                FILTER NOT EXISTS { ?e dv:from $this ; dvp:branch ?b }
+                FILTER NOT EXISTS { $this dvp:stage ?s . ?s dvp:variant ?v . ?v dvp:branch ?b }
+                FILTER NOT EXISTS { ?b dvp:omits ?c }
+            }""" ] .

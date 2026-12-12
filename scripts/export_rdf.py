@@ -15,7 +15,9 @@ mapping" in ontologies/technical/domain-models/reviews/semantic-tooling.md:
 - a journey's stages, branches, variants and deviations are nodes of their own
   (`<journey>#stage-3`, `#stage-need`, `#branch-<key>`, `#deviation-1`, `#stage-3-variant-<key>`);
   a `uses` edge's stage also links to its stage node (`dvp:atStage`), and a concrete stage's `of`
-  and a deviation's stage link to the abstract journey's stage.
+  and a deviation's stage link to the abstract journey's stage. Stages, branches, variants and
+  deviations carry their place in their list (`dvp:order`), so two that share a key, and so an IRI,
+  show as one node with two orders (the wave 8 shapes count them).
 
 The base IRI is a placeholder under .invalid, a top-level domain reserved never to resolve, as
 decision 4 asked; it changes in one line (BASE).
@@ -138,10 +140,11 @@ class Exporter:
             for key in s.model_fields_set:
                 v = getattr(s, key)
                 if key == "variants":
-                    for var in v:
+                    for vi, var in enumerate(v, 1):
                         v_iri = URIRef(f"{s_iri}-variant-{var.branch}")
                         self.g.add((s_iri, DVP.variant, v_iri))
                         self.g.add((v_iri, RDF.type, DV.Variant))
+                        self.g.add((v_iri, DVP.order, literal(vi)))   # two variants for one branch show as two orders
                         self.g.add((v_iri, DVP.branch, URIRef(f"{j}#branch-{var.branch}")))
                         for r in var.roles:
                             self.g.add((v_iri, DVP.roles, iri(r)))
@@ -152,10 +155,11 @@ class Exporter:
                     self.g.add((s_iri, DVP.of, self.stage_by_key[(shape, v)]))
                 else:
                     self.g.add((s_iri, DVP[key], literal(v)))
-        for b in p.branches or []:
+        for bi, b in enumerate(p.branches or [], 1):
             b_iri = URIRef(f"{j}#branch-{b.key}")
             self.g.add((j, DVP.branch, b_iri))
             self.g.add((b_iri, RDF.type, DV.Branch))
+            self.g.add((b_iri, DVP.order, literal(bi)))   # two branches with one key show as two orders
             for key in b.model_fields_set:
                 v = getattr(b, key)
                 for x in (v if key == "omits" else [v]):

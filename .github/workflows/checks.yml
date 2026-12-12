@@ -51,6 +51,28 @@ jobs:
         # group becomes an error after five clean runs in a row on main.
         continue-on-error: true
         run: python scripts/validate_shapes.py
+      - name: Graph checks and their shapes give the same findings (report only)
+        # Wave 8 of the semantic-tooling migration: the parallel run. The Python graph checks stay in force;
+        # this compares them with their SHACL versions on the graphs and does not fail CI. The Board set the
+        # parallel run at five runs at most (M3, 11 December 2026).
+        continue-on-error: true
+        run: python scripts/compare_checks.py
+
+  seeded-faults:
+    # Wave 8: each graph check and its shape must both catch every seeded fault (a copy of the graphs with one
+    # deliberate error). Its own job, because it takes several minutes; a report that never fails CI.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
+        run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
+      - name: Seeded faults caught by both (report only)
+        continue-on-error: true
+        run: python scripts/compare_checks.py --seeded
 
   competency-queries:
     # The results of the competency queries never fail CI and run in their own job (Governance, 11 December
