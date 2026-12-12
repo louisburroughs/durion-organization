@@ -1,6 +1,6 @@
 question: bss-unfulfilled-01
 kind: dependency
-template: custom
+template: dependency
 start: bss:capability/tmlu-review
 must_contain:
   - bss:capability/tmlu-record-keeping
@@ -10,12 +10,11 @@ must_not_contain:
   - {node: bss:capability/tmlu-negotiation, via: required by}
 basis: Answer recorded 6 December 2026 (bss-unfulfilled-01, competency-questions.md)
 note: >-
-  Custom because the question asks for preconditions and the accountable role together: the
-  dependency template with the placement template's owned_by block added (labels requires, precedes,
-  required by, comes before, owned_by). Precondition 1 is made true by tmlu-record-keeping, read from
-  the contract; the How names only owned_by and two precedes edges out of the start, so if no edge
-  joins it the node shows as missing. Stage 2 follows by precedes and does not depend on the result
-  ('Mere order'), hence the pair in must_not_contain. Preconditions 2 and 3 name no capability.
+  Dependency template 0.5.0 with the owner block, since the question also asks who is accountable.
+  Precondition 1 is made true by tmlu-record-keeping, read from the contract; the How names only
+  owned_by and two precedes edges out of the start, so if no edge joins it the node shows as missing.
+  Stage 2 follows by precedes and does not depend on the result ('Mere order'), hence the pair in
+  must_not_contain. Preconditions 2 and 3 name no capability.
   Retest 12 December 2026: the run returns tmlu-negotiation as required by, not comes before. The graph
   now holds tmlu-negotiation requires tmlu-review (steward survey, Team Management 7, decided after the
   Answer), so the Answer's last sentence is out of date; the sets are left as the Answer states them.

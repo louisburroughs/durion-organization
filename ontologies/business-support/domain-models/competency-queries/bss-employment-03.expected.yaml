@@ -17,3 +17,5 @@ note: >-
   tested; the three glossary terms have no edge (Gap 2) and are left out. Contract clauses and
   operations are contract and tool-design text. Gap 1 (no Management node governed) is not put in
   either set, as the Answer names no Management node that should be.
+  The batch 2 run (12 December 2026) returned 88 rows against these 5, so the match proves only
+  that the five named nodes are reached, not that the Answer's closed list still holds.

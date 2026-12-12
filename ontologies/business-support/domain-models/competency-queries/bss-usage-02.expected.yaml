@@ -1,6 +1,6 @@
 question: bss-usage-02
 kind: impact
-template: custom
+template: impact
 start: bss:policy/usage-is-not-a-basis-for-charging
 must_contain:
   - {node: bss:subdomain/service-usage-demand-reporting, via: governed_by}
@@ -16,9 +16,10 @@ must_contain:
   - {node: pt:journey/budget-tracking-and-variance, via: used by journey}
 basis: Answer recorded 5 December 2026 (bss-usage-02, competency-questions.md)
 note: >-
-  Custom because the question asks for journeys in any team, and the impact template keeps a
-  journey only as a filter, never as an answer row; this query adds one block (journeys that use
-  a governed node, label 'used by journey'). The answer gives a closed list of six governed nodes;
+  Impact template 0.5.0 with its used-by-journey block (adopted 12 December 2026 from this
+  question's earlier custom query), because the question asks for journeys in any team. Batch 2
+  run, 12 December 2026: 88 rows against 11 expected, so a match proves only the named nodes, not
+  that the list is complete. The answer gives a closed list of six governed nodes;
   a later rise in governed_by rows shows nodes added since 5 December 2026. The answer names the
   journeys only for team usage reporting ('five more in the Business Support graph' are not named,
   so they are not listed); this query reaches journeys of every governed capability, so expect more

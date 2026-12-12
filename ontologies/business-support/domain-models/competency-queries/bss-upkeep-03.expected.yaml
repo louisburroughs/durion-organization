@@ -15,3 +15,5 @@ note: >-
   capabilities governed by the policy, so a longer result is expected and is not a failure. The
   capability's precedes and parallel_with edges, the ten journeys that use it and the event are
   beyond the impact template and are not tested; Gap 1 names no node that should be governed.
+  The batch 2 run (12 December 2026) returned 139 rows against these 5, so the match proves only
+  that the five named nodes are reached, not that the Answer's closed list still holds.

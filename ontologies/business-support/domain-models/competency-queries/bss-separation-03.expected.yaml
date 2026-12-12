@@ -3,13 +3,15 @@ kind: impact
 template: impact
 start: bss:policy/retention-schedule-and-legal-holds-reach-everything
 must_contain:
-  - bss:subdomain/records-management-retention
-  - bss:capability/retention-schedule-management
-  - bss:capability/identity-lifecycle-management
+  - {node: bss:subdomain/records-management-retention, via: governed_by}
+  - {node: bss:capability/retention-schedule-management, via: governed_by}
+  - {node: bss:capability/identity-lifecycle-management, via: governed_by}
 basis: Answer recorded 5 December 2026 (bss-separation-03, competency-questions.md)
 note: >-
-  The Answer gives a closed list of three governed nodes, none outside Business Support; a longer
-  result should be checked. The 32 journeys that use Retention schedule management and its
+  The Answer gives a closed list of three governed nodes, none outside Business Support. The batch 2
+  run (12 December 2026) returned 75 rows against these 3, so the match proves only that the three
+  named nodes are governed by the policy, not that the list is closed; the rise since the Answer
+  should be read by the owning agent. The 32 journeys that use Retention schedule management and its
   relates_to edges are beyond the impact template and are not tested. Gap 2 says no record holder
   (Employee record keeping, Resignation receipt) is governed; the Answer does not name either as
   part of the impact, so they are in neither set. Clauses and operations are contract and

@@ -1,9 +1,9 @@
-# Competency query bss-usage-02 (template: custom, built on impact 0.4.0 with no journey or stage
-# block; one block added: the journeys, in any team, that use a node the policy governs)
+# Competency query bss-usage-02 (template: impact 0.5.0; used-by-journey block kept; slot,
+# documents, terms, journey and stage blocks removed: the question covers every team, and contract
+# clauses are not graph nodes)
 # If the policy 'usage is not a basis for charging' changes, which capabilities, contract clauses,
 # operations and journeys, in any team, have to be looked at again?
 # Start: bss:policy/usage-is-not-a-basis-for-charging. Prefixes are declared by the runner.
-# Labels in ?via: governed_by, used by journey.
 
 SELECT DISTINCT ?answer ?via
 WHERE {

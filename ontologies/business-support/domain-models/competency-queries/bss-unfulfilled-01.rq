@@ -1,9 +1,8 @@
-# Competency query bss-unfulfilled-01 (template: custom; the dependency template 0.4.0 with blocks
-# precedes, onward required by and onward comes before, plus the placement template's owned_by block)
+# Competency query bss-unfulfilled-01 (template: dependency 0.5.0, blocks kept: precedes, onward
+# required by, onward comes before, owner)
 # What must be true before the direct discussion at stage 1 gives a result, who is accountable for
 # it, and does the renegotiation at stage 2 depend on that result?
 # Start: bss:capability/tmlu-review. Prefixes are declared by the runner.
-# Labels in ?via: requires, precedes, required by, comes before, owned_by.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
@@ -31,7 +30,6 @@ WHERE {
   }
   UNION
   {
-    # The accountable role.
     ?start dv:owned_by ?answer .
     BIND("owned_by" AS ?via)
   }
