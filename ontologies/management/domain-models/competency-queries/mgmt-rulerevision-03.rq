@@ -1,0 +1,38 @@
+# Competency query mgmt-rulerevision-03 (template: custom)
+# If the policy 'Code of conduct and conflict-of-interest rule set in Governance' changes, or the
+# list of decisions reserved to the Management Team changes, which capabilities, contracts and
+# journeys have to be reviewed?
+# Starts: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance (the policy)
+# and mgmt:capability/reserved-authority-definition (the reserved list). Follows what the policy
+# governs, the rules that govern the reserved list, and the journeys in the Management graph that use
+# one of the journey's four capabilities, as the question's How says.
+# Labels in ?via: governed_by, governs, used by journey.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the policy governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # A rule that governs the reserved authority definition.
+    <https://ontology.durion.invalid/mgmt/capability/reserved-authority-definition> dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    # A journey that uses one of the four capabilities.
+    VALUES ?cap {
+      <https://ontology.durion.invalid/mgmt/capability/code-of-conduct-stewardship>
+      <https://ontology.durion.invalid/mgmt/capability/conflict-of-interest-rule-setting>
+      <https://ontology.durion.invalid/mgmt/capability/reserved-authority-definition>
+      <https://ontology.durion.invalid/mgmt/capability/operating-procedure-documentation>
+    }
+    ?answer dv:uses ?cap ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

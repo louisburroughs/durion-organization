@@ -1,0 +1,28 @@
+# Competency query mgmt-workforce-01 (template: dependency)
+# What must be true before the people strategy and the workforce plan are carried into the role
+# frameworks, pay, benefits and collective measures?
+# Start: the two plan capabilities and the three stage 6 capabilities of
+# mgmt:journey/people-strategy-and-workforce-planning.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/people-strategy>
+    <https://ontology.durion.invalid/mgmt/capability/workforce-planning>
+    <https://ontology.durion.invalid/mgmt/capability/pay-and-reward-decisions>
+    <https://ontology.durion.invalid/mgmt/capability/benefits-programme-design>
+    <https://ontology.durion.invalid/mgmt/capability/collective-separation-measures>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

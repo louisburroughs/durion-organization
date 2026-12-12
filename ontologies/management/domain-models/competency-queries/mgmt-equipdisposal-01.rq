@@ -1,0 +1,27 @@
+# Competency query mgmt-equipdisposal-01 (template: dependency)
+# What must be true before company data is removed from a piece of workplace equipment at stage 5 of
+# the retention cycle, and does the removal wait for the identification of records due (stage 3) and
+# the hold check (stage 4)?
+# Start: mgmt:capability/equipment-disposal. Keeps the precedes and parallel blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/equipment-disposal> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

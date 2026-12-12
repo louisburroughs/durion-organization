@@ -1,0 +1,27 @@
+# Competency query mgmt-cashrun-01 (template: dependency)
+# What must be true before a supplier is paid for a purchase of the corporation, and before the
+# payment run that pays it can be scheduled?
+# Start: mgmt:capability/supplier-payment. The onward required-by block finds payment run planning,
+# which requires supplier payment (the run is scheduled once the payments due are supplied).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/supplier-payment> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

@@ -1,0 +1,36 @@
+# Competency query mgmt-newservice-01 (template: dependency)
+# What must be true before an alignment amendment for a new Business Support service passes to
+# Service agreement management at stage 5, and must the check be finished before the agreement is
+# agreed?
+# Start: mgmt:capability/service-standards-alignment. Keeps the precedes and parallel blocks, the
+# onward "comes before" block (whether the check must come before the agreement) and the journey
+# filter (bss:journey/new-service-introduction).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/service-standards-alignment> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/new-service-introduction> dv:uses ?start .
+  <https://ontology.durion.invalid/bss/journey/new-service-introduction> dv:uses ?answer .
+}

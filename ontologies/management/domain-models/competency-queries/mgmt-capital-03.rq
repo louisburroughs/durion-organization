@@ -1,0 +1,22 @@
+# Competency query mgmt-capital-03 (template: impact)
+# If the policy 'Portfolio capital is planned apart from the corporation's own capital spending'
+# changes, which of the capabilities of stages 2, 5 and 6 have to be reviewed, and does each
+# contract say what it enforces of it?
+# Start: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending, kept to stages 2, 5 and 6
+# of mgmt:journey/portfolio-capital-allocation.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/portfolio-capital-apart-from-corporate-own-spending> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/portfolio-capital-allocation> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 2 5 6 }
+}

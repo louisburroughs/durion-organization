@@ -1,0 +1,17 @@
+# Competency query mgmt-transaction-03 (template: impact)
+# If the policy 'Product-level and company-level moves' changes, which of the six capabilities, and
+# which of their guarantees and operations, have to be reviewed, and can a change to the disclosure
+# policy be traced in the same way?
+# Start: mgmt:policy/product-level-and-company-level-moves. No journey block: the question names six
+# capabilities, not stages.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/product-level-and-company-level-moves> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

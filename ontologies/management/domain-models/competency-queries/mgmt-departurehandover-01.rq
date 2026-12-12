@@ -1,0 +1,28 @@
+# Competency query mgmt-departurehandover-01 (template: dependency)
+# What must be true before a departing member's open commitments are matched to the remaining members at
+# stage 5, and must the reallocation of the member's responsibilities at stage 4 have stood by consensus
+# first?
+# Start: mgmt:capability/commitment-matching. Keeps the "requires two steps" block, which reaches the
+# consensus through the allocation.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/commitment-matching> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

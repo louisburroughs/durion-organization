@@ -1,0 +1,36 @@
+# Competency query mgmt-peoplerisk-01 (template: dependency; onward blocks)
+# What must be true before a people-risk report reaches Enterprise risk at stage 1, and do the
+# translation, the assessment and the risk appetite report wait for it?
+# Start: mgmt:capability/aggregate-people-risk-reporting.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/aggregate-people-risk-reporting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

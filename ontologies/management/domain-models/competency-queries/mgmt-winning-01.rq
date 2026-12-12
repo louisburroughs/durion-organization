@@ -1,0 +1,16 @@
+# Competency query mgmt-winning-01 (template: dependency)
+# What must be true before a prospective customer a Product Team has referred is recorded as
+# cleared, and can it be true today?
+# Start: mgmt:capability/sanctions-and-export-screening. Follows its outgoing `requires` only: the
+# question asks for preconditions. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/sanctions-and-export-screening> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+}

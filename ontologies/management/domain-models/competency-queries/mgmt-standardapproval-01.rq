@@ -1,0 +1,26 @@
+# Competency query mgmt-standardapproval-01 (template: dependency)
+# What must be true before Standards may approve proposed AI agent requirements or backup and
+# recovery requirements, and does the stage 3 check against security policies and obligations have
+# to come first?
+# Starts: mgmt:capability/ai-agent-standards-approval and
+# mgmt:capability/backup-and-recovery-requirements-approval. Keeps the precedes block.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/ai-agent-standards-approval>
+    <https://ontology.durion.invalid/mgmt/capability/backup-and-recovery-requirements-approval>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

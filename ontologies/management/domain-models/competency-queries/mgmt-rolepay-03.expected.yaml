@@ -1,0 +1,15 @@
+question: mgmt-rolepay-03
+kind: impact
+template: impact
+start: mgmt:policy/published-roles-and-base-pay
+must_contain:
+  - {node: mgmt:capability/hr-payroll-system-configuration, via: governed_by}
+  - {node: mgmt:capability/internal-corporate-announcements, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-rolepay-03, answered yes)
+note: >-
+  Stage block (stages 6 and 7) kept, so the slot, documents, terms and used-by-journey blocks are
+  removed; the capabilities' specifications and contracts (documented_by) are therefore not
+  tested here. Stage 6 also uses role-and-pay-frameworks and stage 7 Business Support's alignment;
+  the Answer names neither (the alignment "was not tested here"), so a longer result is not a
+  failure. The contract clauses, scenarios, error codes and operations the Answer lists are contract
+  and tool-design text.

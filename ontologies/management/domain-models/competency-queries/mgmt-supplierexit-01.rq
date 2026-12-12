@@ -1,0 +1,39 @@
+# Competency query mgmt-supplierexit-01 (template: dependency)
+# What must be true before the loss of a critical vendor is put to the corporate continuity plan
+# at stage 2, and do the exit decision at stage 4 or the mandatory change at stage 5 wait for the
+# plan?
+# Start: mgmt:capability/corporate-continuity-planning. Follows its outgoing `requires`, incoming
+# `precedes`, `parallel_with` either way, and onward the incoming `requires` and outgoing
+# `precedes` (does a later stage wait for the plan). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/corporate-continuity-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

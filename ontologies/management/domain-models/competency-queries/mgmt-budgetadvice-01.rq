@@ -1,0 +1,21 @@
+# Competency query mgmt-budgetadvice-01 (template: dependency)
+# What must be true before a team that is drafting its budget can read its recorded spend at
+# stage 2, and can the report show that spend against the team's budget?
+# Start: mgmt:capability/team-spend-reporting.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/team-spend-reporting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

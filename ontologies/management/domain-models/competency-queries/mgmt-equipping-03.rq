@@ -1,0 +1,22 @@
+# Competency query mgmt-equipping-03 (template: impact)
+# If the policy 'Workplace technology stays within Business Support's security and access policies'
+# changes, which capabilities, guarantees, scenarios and operations of stages 4 and 6 have to be
+# reviewed?
+# Start: mgmt:policy/workplace-technology-within-security-and-access-policies. Keeps the stage block
+# (mgmt:journey/workplace-joiner-equipping, stages 4 and 6) instead of the journey block.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/workplace-technology-within-security-and-access-policies> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/workplace-joiner-equipping> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 4 6 }
+}

@@ -1,0 +1,25 @@
+question: mgmt-deadlock-01
+kind: dependency
+template: dependency
+start: mgmt:capability/escalated-deadlock-resolution
+must_contain:
+  - {node: pt:capability/deadlock-escalation, via: triggered by}
+  - {node: tech:capability/escalation-to-management, via: triggered by}
+  - {node: bss:capability/escalation-to-management-team, via: precedes}
+  - {node: bss:capability/escalation-process-history, via: precedes}
+  - {node: bss:capability/consensus-facilitation, via: precedes}
+  - {node: mgmt:capability/decision-conflict-handling, via: precedes}
+must_not_contain:
+  - {node: bss:capability/escalation-to-management-team, via: requires}
+  - {node: bss:capability/escalation-process-history, via: requires}
+  - {node: bss:capability/consensus-facilitation, via: requires}
+  - {node: mgmt:capability/decision-conflict-handling, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-deadlock-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. The question asks which links are real preconditions and which only order, so the four
+  "only precedes" capabilities are pairs in both sets. The Gap records that the contract gives the
+  resolution a requires on escalation process history and Business Support's escalation a triggers,
+  while the graph holds precedes; if the graph is brought into line with the contract, the
+  must_not_contain pairs show it and this file goes back to the owning agent. The three contract
+  preconditions name no node beyond these.

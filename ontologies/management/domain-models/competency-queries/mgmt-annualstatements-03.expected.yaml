@@ -1,0 +1,16 @@
+question: mgmt-annualstatements-03
+kind: impact
+template: reverse-dependency
+start: mgmt:capability/board-reporting
+must_contain:
+  - {node: mgmt:capability/statutory-financial-filing, via: comes before}
+  - {node: mgmt:capability/tax-return-preparation, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/statutory-financial-filing, via: required by}
+  - {node: mgmt:capability/tax-return-preparation, via: required by}
+basis: Answer recorded 6 December 2026 (mgmt-annualstatements-03, answered yes)
+note: >-
+  The question's kind is "impact" of a decision, not of a rule, so no rule start exists; the graph
+  half is the two precedes edges from board reporting that would become requires. The test shows
+  they are still precedes (not yet requires); after such a decision the pairs would swap. The
+  specifications, contracts, error rows and operations the answer names are outside the graph test.

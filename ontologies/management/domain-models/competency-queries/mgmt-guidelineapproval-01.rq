@@ -1,0 +1,29 @@
+# Competency query mgmt-guidelineapproval-01 (template: dependency)
+# What must be true before the Standards steward decides on a proposed product-ontology guideline at
+# stage 3, and which of the journey's stage 1 and 2 capabilities does the decision depend on?
+# Start: mgmt:capability/product-ontology-guideline-approval. Keeps the precedes and parallel blocks
+# and the journey filter (mgmt:journey/product-ontology-guideline-approval).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/product-ontology-guideline-approval> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/product-ontology-guideline-approval> dv:uses ?start .
+  <https://ontology.durion.invalid/mgmt/journey/product-ontology-guideline-approval> dv:uses ?answer .
+}

@@ -1,0 +1,26 @@
+question: mgmt-bssbudget-03
+kind: impact
+template: custom
+start:
+  - mgmt:policy/spend-reported-back-to-each-team
+  - mgmt:policy/books-kept-per-team-and-consolidated
+must_contain:
+  - {node: mgmt:capability/employee-expense-reimbursement, via: governed_by spend reported}
+  - {node: mgmt:capability/company-card-administration, via: governed_by spend reported}
+  - {node: mgmt:capability/team-spend-reporting, via: governed_by spend reported}
+  - {node: mgmt:capability/team-and-consolidated-bookkeeping, via: governed_by spend reported}
+  - {node: bss:capability/budget-to-actuals-tracking, via: governed_by spend reported}
+  - {node: mgmt:capability/team-purchase-payment, via: governed_by books kept}
+  - {node: mgmt:capability/employee-expense-reimbursement, via: governed_by books kept}
+  - {node: mgmt:capability/company-card-administration, via: governed_by books kept}
+  - {node: mgmt:capability/team-and-consolidated-bookkeeping, via: governed_by books kept}
+must_not_contain:
+  - {node: mgmt:capability/team-purchase-payment, via: governed_by spend reported}
+basis: Answer recorded 5 December 2026 (mgmt-bssbudget-03)
+note: >-
+  Custom because the impact template with two starts cannot show which policy governs a node, and
+  the Answer differs by policy; the labels are "governed_by spend reported" and "governed_by books
+  kept". The Gap says team purchase payment is not governed_by 'Spend reported back to each team',
+  so that pair is in must_not_contain. Nodes outside stages 3 and 4 (team spending decisions,
+  financial statement preparation, the subdomains) are dropped by the stage filter. The cash-plan
+  rule has no Rule node, and guarantees are contract side, so neither is tested.

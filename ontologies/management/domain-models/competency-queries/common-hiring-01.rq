@@ -1,0 +1,22 @@
+# Competency query: common-hiring-01 (custom)
+# Question: Which capability fills each slot of the hiring shape in each team, and which slots does
+# a team not fill?
+# Answer: every capability that fills one of the six slots of mgmt:journey/common-member-hiring
+# (incoming `is_a`), one per row in ?answer. ?via names the slot it fills, as the slot's slug
+# (for example common-member-selection), so a filler of two slots gives two rows.
+# Custom because no template follows incoming `is_a` to a slot and labels each row with the slot.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/common-need-identification>
+    <https://ontology.durion.invalid/mgmt/capability/common-operating-budget-planning>
+    <https://ontology.durion.invalid/mgmt/capability/common-consensus-decision-making>
+    <https://ontology.durion.invalid/mgmt/capability/common-vacancy-definition>
+    <https://ontology.durion.invalid/mgmt/capability/common-member-selection>
+    <https://ontology.durion.invalid/mgmt/capability/common-hiring-within-corporate-procedures>
+  }
+  ?answer dv:is_a ?start .
+  BIND(STRAFTER(STR(?start), "/capability/") AS ?via)
+}

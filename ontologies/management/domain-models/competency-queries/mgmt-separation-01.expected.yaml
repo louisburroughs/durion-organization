@@ -1,0 +1,25 @@
+question: mgmt-separation-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/termination-decision
+  - mgmt:capability/termination-execution
+  - mgmt:capability/offboarding
+must_contain:
+  - {node: mgmt:capability/termination-decision, via: requires}
+  - {node: mgmt:capability/collective-separation-measures, via: precedes}
+  - {node: mgmt:capability/termination-execution, via: precedes}
+  - {node: mgmt:capability/payroll-processing, via: precedes}
+  - {node: mgmt:capability/benefits-administration, via: precedes}
+  - {node: mgmt:capability/outplacement-support, via: precedes}
+  - {node: mgmt:capability/collective-separation-measures, via: requires}
+  - {node: mgmt:capability/termination-execution, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-separation-01, answered partly)
+note: >-
+  Three starts, so a match proves only that one of them reaches each node. Optional blocks removed.
+  The Answer's one traversable condition is termination execution requires termination decision;
+  the measure precedes the decision, and execution, payroll, benefits and outplacement precede
+  offboarding. The recorded Gap says the chain is a condition in the contracts and mere order in the
+  graph, so the measure (before the decision) and execution (before the close-out) are kept as
+  requires pairs to show that gap. The employment record, Compliance's obligations, the notices and
+  the approvals are contract text and name no further node.

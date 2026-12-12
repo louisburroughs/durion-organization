@@ -1,0 +1,27 @@
+# Competency query mgmt-bssbudget-01 (template: dependency)
+# What must be true before a purchase the Business Support Team has made from its operating budget
+# is paid to the supplier at stage 3?
+# Start: mgmt:capability/team-purchase-payment. No journey filter: payment run planning, which the
+# answer needs, is not a capability of bss:journey/operating-budget-cycle.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/team-purchase-payment> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

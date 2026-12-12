@@ -1,0 +1,16 @@
+question: mgmt-payroll-04
+kind: impact
+template: impact
+start: mgmt:policy/obligations-published-once-for-every-domain
+must_contain:
+  - {node: mgmt:capability/time-recording, via: governed_by}
+must_not_contain:
+  - mgmt:capability/corrective-outcome-decisions
+  - mgmt:capability/payment-run-planning
+basis: Answer recorded 5 December 2026 (mgmt-payroll-04)
+note: >-
+  The Answer says time recording is governed_by the published-obligations policy, while corrective
+  outcome decisions is governed by another rule alone and payment run planning has no governed_by
+  edge, so a change does not reach either by traversal; both are in must_not_contain. The rule
+  "Payments are made within the cash plan" has no catalog entry and no Rule node (Gap), so that half
+  of the question cannot be queried. Guarantees and operations are contract and tool-design side.

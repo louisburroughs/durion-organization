@@ -1,0 +1,53 @@
+question: common-hiring-04
+kind: impact
+template: impact
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - {node: mgmt:capability/common-need-identification, via: governed_by}
+  - {node: mgmt:capability/common-operating-budget-planning, via: governed_by}
+  - {node: mgmt:capability/common-consensus-decision-making, via: governed_by}
+  - {node: mgmt:capability/common-vacancy-definition, via: governed_by}
+  - {node: mgmt:capability/common-member-selection, via: governed_by}
+  - {node: mgmt:capability/common-hiring-within-corporate-procedures, via: governed_by}
+  - {node: mgmt:specification/common-need-identification, via: documented_by}
+  - {node: mgmt:specification/common-operating-budget-planning, via: documented_by}
+  - {node: mgmt:specification/common-consensus-decision-making, via: documented_by}
+  - {node: mgmt:specification/common-vacancy-definition, via: documented_by}
+  - {node: mgmt:specification/common-member-selection, via: documented_by}
+  - {node: mgmt:specification/common-hiring-within-corporate-procedures, via: documented_by}
+  - {node: mgmt:contract/common-need-identification, via: documented_by}
+  - {node: mgmt:contract/common-operating-budget-planning, via: documented_by}
+  - {node: mgmt:contract/common-consensus-decision-making, via: documented_by}
+  - {node: mgmt:contract/common-vacancy-definition, via: documented_by}
+  - {node: mgmt:contract/common-member-selection, via: documented_by}
+  - {node: mgmt:contract/common-hiring-within-corporate-procedures, via: documented_by}
+  - {node: bss:capability/staffing-needs-identification, via: is_a slot}
+  - {node: tech:capability/staffing-needs-planning, via: is_a slot}
+  - {node: mgmt:capability/membership-needs-assessment, via: is_a slot}
+  - {node: pt:capability/operating-budget-planning, via: is_a slot}
+  - {node: tech:capability/operating-budget-planning, via: is_a slot}
+  - {node: mgmt:capability/operating-budget-planning, via: is_a slot}
+  - {node: bss:capability/operating-budget-management, via: is_a slot}
+  - {node: pt:capability/consensus-decision-making, via: is_a slot}
+  - {node: bss:capability/consensus-decision-making, via: is_a slot}
+  - {node: tech:capability/consensus-decision-making, via: is_a slot}
+  - {node: mgmt:capability/consensus-decision-making, via: is_a slot}
+  - {node: bss:capability/vacancy-definition, via: is_a slot}
+  - {node: pt:capability/member-selection-and-hiring, via: is_a slot}
+  - {node: bss:capability/member-selection, via: is_a slot}
+  - {node: tech:capability/member-selection, via: is_a slot}
+  - {node: mgmt:capability/member-selection, via: is_a slot}
+  - {node: bss:capability/hiring-under-corporate-procedures, via: is_a slot}
+  - {node: tech:capability/hiring-within-corporate-procedures, via: is_a slot}
+  - {node: mgmt:capability/team-hiring-within-procedures, via: is_a slot}
+basis: Answer recorded 5 December 2026 (common-hiring-04, answered partly)
+note: >-
+  The Answer names the six slots (governed_by), their twelve documents (documented_by) and the 19
+  fillers of common-hiring-01 (is_a slot; the Product Team's member-selection-and-hiring counted
+  once). The rule also governs many capabilities outside the shape, so the result is long and a
+  match proves only that these pairs are there; the documents block likewise returns the
+  documents of every node the rule governs. No journey filter is used, because it would drop the
+  documents and the fillers. The later decision that every team fills every slot added four
+  fillers, which the result may hold beyond the Answer. Which preconditions, guarantees and error
+  rows of each slot contract rest on the rule ("Rules enforced") is contract text and not tested;
+  no edge joins a Rule to a contract (the Gap).

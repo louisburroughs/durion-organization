@@ -1,0 +1,18 @@
+question: mgmt-mktlifecycle-01
+kind: dependency
+template: dependency
+start: mgmt:capability/brand-usage-rules
+must_contain:
+  - {node: bss:capability/marketing-compliance-guidance, via: precedes}
+  - {node: bss:capability/marketing-template-provision, via: precedes}
+  - {node: bss:capability/marketing-method-library, via: comes before}
+must_not_contain:
+  - {node: bss:capability/marketing-compliance-guidance, via: requires}
+  - {node: bss:capability/marketing-template-provision, via: requires}
+  - {node: bss:capability/marketing-method-library, via: required by}
+basis: Answer recorded 6 December 2026 (mgmt-mktlifecycle-01, competency-questions.md)
+note: >-
+  The Answer says stages 2 and 3 come first in order only (both incoming edges precedes) and that
+  publication in the Marketing method library does not wait for the finding (the edge to it is
+  precedes, order only); hence the pairs in both sets. The two contract preconditions (current usage
+  rules; a use of the corporate brand) have no typed edge.

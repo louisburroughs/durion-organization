@@ -1,0 +1,36 @@
+# Competency query mgmt-transfer-03 (template: impact)
+# If the policy 'Which profits a member shares in follows the team the member belongs to' changes,
+# which capabilities, contracts, specifications, operations, error codes and terms have to be
+# reviewed?
+# Start: mgmt:policy/profit-sharing-follows-team-membership. No journey or stage block: the question
+# covers every node the rule governs, its documents, its terms and the journeys that use them.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/profit-sharing-follows-team-membership> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Concept .
+    BIND("term" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

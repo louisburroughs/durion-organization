@@ -1,0 +1,35 @@
+# Competency query mgmt-reportingstd-01 (template: dependency)
+# What must be true before a reporting standard is published to the teams at stage 5, and does
+# Business Support's publication wait for Standards at stage 4?
+# Start: mgmt:capability/standards-publication-and-versioning (stage 4). Keeps the precedes block,
+# the onward "required by" and "comes before" blocks, and the journey filter
+# (bss:journey/reporting-standard-lifecycle), since the start has many edges outside this journey.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/standards-publication-and-versioning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/reporting-standard-lifecycle> dv:uses ?start .
+  <https://ontology.durion.invalid/bss/journey/reporting-standard-lifecycle> dv:uses ?answer .
+}

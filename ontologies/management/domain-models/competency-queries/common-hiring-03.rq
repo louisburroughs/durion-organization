@@ -1,0 +1,22 @@
+# Competency query: common-hiring-03 (from template dependency)
+# Question: What must be true, in every team, before the selected hire is handed over for
+# employment at stage 7?
+# Answer: what the slot Hiring within corporate procedures (common) requires, and what those
+# preconditions require one step further. One node per row, in ?answer.
+# Labels in ?via: requires, requires two steps.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/common-hiring-within-corporate-procedures> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

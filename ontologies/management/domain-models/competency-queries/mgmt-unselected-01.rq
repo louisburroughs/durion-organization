@@ -1,0 +1,26 @@
+# Competency query mgmt-unselected-01 (template: dependency; triggers block)
+# What must be true before the Technical Team's report of ready members long unselected starts a
+# retention-risk review at stage 5, what crosses into Talent retention, and is it personal data?
+# Start: mgmt:capability/retention-risk-review.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/retention-risk-review> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

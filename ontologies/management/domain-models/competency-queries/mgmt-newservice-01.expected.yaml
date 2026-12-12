@@ -1,0 +1,17 @@
+question: mgmt-newservice-01
+kind: dependency
+template: dependency
+start: mgmt:capability/service-standards-alignment
+must_contain:
+  - {node: bss:capability/team-decision-log, via: precedes}
+  - {node: bss:capability/service-catalog-publication, via: precedes}
+  - {node: bss:capability/service-level-definition, via: precedes}
+  - {node: mgmt:capability/service-agreement-management, via: parallel with}
+basis: Answer recorded 6 December 2026 (mgmt-newservice-01, answered partly)
+note: >-
+  The recorded answer says stages 2 to 4 come first in order only (precedes from the team decision
+  log, service catalog publication and service level definition) and the gap says whether the check
+  must finish first cannot be read, because the edge to service agreement management is
+  parallel_with. The onward "comes before" block is kept so the run shows whether that has changed.
+  The four preconditions, guarantees 4 and 5 and the missing governed_by edge to "Only approved
+  standards bind teams" (no Rule node) are outside the graph test.

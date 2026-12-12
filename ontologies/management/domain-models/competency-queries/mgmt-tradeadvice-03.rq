@@ -1,0 +1,27 @@
+# Competency query mgmt-tradeadvice-03 (template: dependency)
+# When a new version of the programme is published, who is accountable, what may an AI agent do,
+# and what downstream must be revisited: classifications, screening results, contract terms?
+# Start: mgmt:capability/trade-compliance-programme. Keeps the template's outgoing `requires`, and
+# adds the onward incoming `requires` (what a change reaches) and the accountable role
+# (`owned_by`). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/trade-compliance-programme> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

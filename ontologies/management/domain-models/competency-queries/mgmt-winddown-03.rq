@@ -1,0 +1,19 @@
+# Competency query mgmt-winddown-03 (template: impact)
+# If the policy 'Books kept per team and consolidated' or the profit participation rules change,
+# which capabilities and guarantees of the wind-down have to be reviewed?
+# Starts: the two policies; kept where mgmt:journey/product-financial-wind-down uses the node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/policy/books-kept-per-team-and-consolidated>
+    <https://ontology.durion.invalid/mgmt/policy/profit-participation-rules-set-by-management-applied-by-business-support>
+  }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/product-financial-wind-down> dv:uses ?answer .
+}

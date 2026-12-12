@@ -1,0 +1,17 @@
+question: mgmt-venture-01
+kind: dependency
+template: dependency
+start: mgmt:capability/new-venture-authorization
+must_contain:
+  - {node: pt:capability/new-venture-proposal, via: requires}
+  - {node: mgmt:capability/strategic-theme-setting, via: requires}
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/investment-case-management, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/investment-case-management, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-venture-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. The Answer says the investment case only precedes the decision (order only), hence the
+  pair in must_not_contain. Who records the decision (the Portfolio steward, never an AI agent) is
+  read from the tool design, not tested here.

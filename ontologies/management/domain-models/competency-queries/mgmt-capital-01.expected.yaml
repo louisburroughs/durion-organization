@@ -1,0 +1,19 @@
+question: mgmt-capital-01
+kind: dependency
+template: dependency
+start: mgmt:capability/capital-allocation
+must_contain:
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: requires}
+  - {node: mgmt:capability/credit-facility-management, via: precedes}
+  - {node: mgmt:capability/investment-case-management, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/credit-facility-management, via: requires}
+  - {node: mgmt:capability/investment-case-management, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-capital-01)
+note: >-
+  The Answer says capital allocation requires cash flow and treasury management; the Gap says credit
+  facility management merely precedes it and stage 1 (investment case management) only precedes
+  stage 2, so both are expected by precedes and not by requires. Whether the forecast includes
+  borrowing capacity, and the forecast's own conditions (receipts, actuals, approval), rest on the
+  contract and tool design and are not tested; the parallel_with edge between the two stage 2
+  capabilities does not touch the start.

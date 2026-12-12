@@ -1,0 +1,21 @@
+# Competency query mgmt-workforce-03 (template: impact; documents block, no journey filter)
+# If the US federal rule on advance notice of a mass layoff changes, or Durion's headcount crosses
+# its threshold, which capabilities, contracts, specifications and operations have to be reviewed?
+# Start: mgmt:policy/advance-notice-of-a-collective-separation.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/advance-notice-of-a-collective-separation> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

@@ -1,0 +1,16 @@
+# Competency query mgmt-close-03 (template: impact)
+# If Compliance's fraud-prevention strategy changes, or a published accounting policy changes,
+# which capabilities, guarantees and closed periods are affected?
+# Start: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy, across all
+# journeys (no journey block); only the governed_by block. An accounting policy is not a node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/fraud-controls-operated-in-finance-under-compliance-strategy> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

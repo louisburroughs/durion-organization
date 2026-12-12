@@ -1,0 +1,17 @@
+question: mgmt-placement-01
+kind: dependency
+template: dependency
+start: mgmt:capability/technical-team-placement
+must_contain:
+  - {node: mgmt:capability/new-hire-intake, via: requires}
+  - {node: tech:capability/new-hire-onboarding, via: required by}
+  - {node: mgmt:role/people-and-pay-framework-steward, via: owned_by}
+  - {node: mgmt:capability/employee-record-keeping, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-placement-01, answered partly)
+note: >-
+  Triggers, parallel, slot, comes-before, triggers-onward, two-step and journey blocks removed. The
+  Answer names the role holder who decides the placement, hence the owner pair. For a developing
+  employee the fact of employment is held in employee record keeping, and the recorded Gap says no
+  typed edge joins the placement to it, so it is kept as a requires pair to show that gap. The
+  Technical Team's own agreement, the order of intake and placement inside stage 1 and the stage 2
+  capabilities are open, so they are in neither set. Error codes are contract text.

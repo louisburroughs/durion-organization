@@ -1,0 +1,17 @@
+# Competency query mgmt-raise-03 (template: impact)
+# If the policy 'Disclosure gate for what leaves the company' changes, which capabilities of the
+# capital raise, and which preconditions and guarantees, have to be reviewed?
+# Start: mgmt:policy/disclosure-gate-for-what-leaves-the-company, kept to the capabilities
+# mgmt:journey/capital-raise uses.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/disclosure-gate-for-what-leaves-the-company> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/capital-raise> dv:uses ?answer .
+}

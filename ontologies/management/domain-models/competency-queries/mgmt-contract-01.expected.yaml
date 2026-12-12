@@ -1,0 +1,18 @@
+question: mgmt-contract-01
+kind: dependency
+template: dependency
+start: mgmt:capability/shared-vendor-contract-ownership
+must_contain:
+  - {node: mgmt:capability/above-limit-contract-signature, via: precedes}
+  - {node: bss:capability/signature-routing, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/above-limit-contract-signature, via: requires}
+  - {node: bss:capability/signature-routing, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-contract-01, answered partly)
+note: >-
+  The recorded answer says signature routing and above-limit contract signature each precede the
+  filing, as order only, because either may have produced the signature, so neither is a requires.
+  The two preconditions (a vendor every product depends on, selected in Component sourcing; a
+  signed contract) rest on the contract and the tools file and are outside the graph test; the gap
+  says no typed edge leads from a Technical Team selection capability, and the answer names none,
+  so it is in neither set.

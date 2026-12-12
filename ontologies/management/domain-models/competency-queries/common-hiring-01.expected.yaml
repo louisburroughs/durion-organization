@@ -1,0 +1,43 @@
+question: common-hiring-01
+kind: placement
+template: custom
+start:
+  - mgmt:capability/common-need-identification
+  - mgmt:capability/common-operating-budget-planning
+  - mgmt:capability/common-consensus-decision-making
+  - mgmt:capability/common-vacancy-definition
+  - mgmt:capability/common-member-selection
+  - mgmt:capability/common-hiring-within-corporate-procedures
+must_contain:
+  - {node: bss:capability/staffing-needs-identification, via: common-need-identification}
+  - {node: tech:capability/staffing-needs-planning, via: common-need-identification}
+  - {node: mgmt:capability/membership-needs-assessment, via: common-need-identification}
+  - {node: pt:capability/operating-budget-planning, via: common-operating-budget-planning}
+  - {node: tech:capability/operating-budget-planning, via: common-operating-budget-planning}
+  - {node: mgmt:capability/operating-budget-planning, via: common-operating-budget-planning}
+  - {node: bss:capability/operating-budget-management, via: common-operating-budget-planning}
+  - {node: pt:capability/consensus-decision-making, via: common-consensus-decision-making}
+  - {node: bss:capability/consensus-decision-making, via: common-consensus-decision-making}
+  - {node: tech:capability/consensus-decision-making, via: common-consensus-decision-making}
+  - {node: mgmt:capability/consensus-decision-making, via: common-consensus-decision-making}
+  - {node: bss:capability/vacancy-definition, via: common-vacancy-definition}
+  - {node: pt:capability/member-selection-and-hiring, via: common-member-selection}
+  - {node: bss:capability/member-selection, via: common-member-selection}
+  - {node: tech:capability/member-selection, via: common-member-selection}
+  - {node: mgmt:capability/member-selection, via: common-member-selection}
+  - {node: pt:capability/member-selection-and-hiring, via: common-hiring-within-corporate-procedures}
+  - {node: bss:capability/hiring-under-corporate-procedures, via: common-hiring-within-corporate-procedures}
+  - {node: tech:capability/hiring-within-corporate-procedures, via: common-hiring-within-corporate-procedures}
+  - {node: mgmt:capability/team-hiring-within-procedures, via: common-hiring-within-corporate-procedures}
+basis: Answer recorded 5 December 2026 (common-hiring-01, answered yes)
+note: >-
+  Custom because no template follows incoming is_a to a slot; ?via holds the slug of the slot the
+  row's capability fills (common-need-identification, common-operating-budget-planning,
+  common-consensus-decision-making, common-vacancy-definition, common-member-selection,
+  common-hiring-within-corporate-procedures). The 20 pairs are the Answer's 20 is_a edges (19
+  capabilities; the Product Team's member-selection-and-hiring fills two slots). The Answer's
+  unfilled slots (need identification in the Product Team; vacancy definition in the Product,
+  Technical and Management Teams) name no node, so they are not tested; the later decision of 5
+  December 2026 that every team fills every slot added four fillers, so the result is expected to
+  hold four more pairs than the Answer names. The slot-unfilled deviations are journey props, not
+  edges, and are not tested.

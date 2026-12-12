@@ -1,0 +1,35 @@
+# Competency query mgmt-portfolio-01 (template: dependency)
+# What must be true before risk signals about a product can be collected at stage 2, and does the
+# update of investment cases at stage 3 wait for them or for a benchmark comparison?
+# Starts: mgmt:capability/enterprise-risk-register (stage 2) and
+# mgmt:capability/investment-case-management (stage 3). Follows outgoing `requires`, incoming
+# `precedes` and `triggers`, and `parallel_with` either way. With two starts a row does not say
+# which start reached it; the labels are chosen so that each pair in the expected file can come
+# from one start only. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/enterprise-risk-register> <https://ontology.durion.invalid/mgmt/capability/investment-case-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

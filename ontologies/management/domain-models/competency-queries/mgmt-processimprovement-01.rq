@@ -1,0 +1,33 @@
+# Competency query mgmt-processimprovement-01 (template: custom)
+# What must be true before the Management Team shows one of its improvements at a kaizen and gemba walk
+# at stage 4, and does a walk through the graph from the sharing reach the team's consensus?
+# Start: mgmt:capability/cross-team-improvement-sharing. The dependency template's requires, precedes and
+# parallel blocks, plus one block no template has: what a capability that precedes the start requires
+# (label "precedes then requires"), which is how the recorded answer reaches the team's consensus.
+# Labels in ?via: requires, precedes, parallel with, precedes then requires.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/cross-team-improvement-sharing> }
+  {
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?before dv:precedes ?start .
+    ?before dv:requires ?answer .
+    BIND("precedes then requires" AS ?via)
+  }
+}

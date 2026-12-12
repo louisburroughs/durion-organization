@@ -1,0 +1,23 @@
+question: mgmt-voluntary-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/leave-administration
+  - mgmt:capability/exit-feedback-collection
+  - mgmt:capability/workplace-asset-register
+  - mgmt:capability/offboarding
+must_contain:
+  - {node: mgmt:capability/employee-record-keeping, via: requires}
+  - {node: mgmt:capability/offboarding, via: requires}
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: requires}
+  - {node: mgmt:capability/offboarding, via: precedes}
+  - {node: mgmt:capability/member-resignation-intake, via: triggered by}
+basis: Answer recorded 5 December 2026 (mgmt-voluntary-01, answered partly)
+note: >-
+  Four starts, so a match proves only that one of them reaches each node. Offboarding is a start so
+  that the resignation that sets it off (member-resignation-intake triggers offboarding) is reached;
+  its requires edges to the Product Team's and Business Support's resignation capabilities, named
+  in the Gap, will also appear and are not a failure. Leave administration requires the record and
+  offboarding, exit feedback requires offboarding, the register requires joiner and leaver setup,
+  and offboarding only precedes the register. Parallel, slot, onward, two-step and owner blocks
+  removed. The leaver signal, the approvals and the error codes are contract and tool-design text.

@@ -1,0 +1,18 @@
+question: mgmt-govinquiry-01
+kind: dependency
+template: dependency
+start: mgmt:capability/tax-assessment-handling
+must_contain:
+  - {node: mgmt:capability/government-inquiry-response, via: requires}
+  - {node: bss:capability/legal-hold-handling, via: precedes}
+  - {node: bss:capability/records-production, via: parallel with}
+  - {node: mgmt:capability/employee-record-keeping, via: parallel with}
+  - {node: mgmt:capability/provision-and-liability-accounting, via: comes before}
+  - {node: mgmt:capability/government-inquiry-response, via: required by}
+basis: Answer recorded 6 December 2026 (mgmt-govinquiry-01, answered partly)
+note: >-
+  The government-inquiry-response pair with via "required by" is the recorded Gap - the response
+  waits for the facts and records by the inquiry contract's precondition 3 only, and the graph
+  holds no requires edge from it to tax assessment handling, so that pair shows as missing. The
+  assembled records and the Financial controller's approval are contract preconditions, outside
+  the graph test.

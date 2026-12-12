@@ -1,0 +1,18 @@
+question: mgmt-newmembertmlu-01
+kind: dependency
+template: dependency
+start: mgmt:capability/member-tmlu-agreement
+must_contain:
+  - {node: bss:capability/tmlu-needs-identification, via: precedes}
+  - {node: bss:capability/tmlu-procedure-guidance, via: precedes}
+  - {node: bss:capability/tmlu-commitment-negotiation-support, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/tmlu-needs-identification, via: requires}
+  - {node: bss:capability/tmlu-procedure-guidance, via: requires}
+  - {node: bss:capability/tmlu-commitment-negotiation-support, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-newmembertmlu-01, partly)
+note: >-
+  The two real preconditions (the proposal that Management Team members have TMLUs is ratified; the
+  person is a member) are contract text with no graph node, so they are not tested; the Gap says the
+  capability has no requires edge at all. The answer says the Business Support capabilities are order
+  or run beside it and the facilitation is never a condition, hence the must_not_contain pairs.

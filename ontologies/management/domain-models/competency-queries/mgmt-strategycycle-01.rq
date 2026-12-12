@@ -1,0 +1,22 @@
+# Competency query mgmt-strategycycle-01 (template: dependency)
+# What must be true before investor feedback informs the drafting of the themes and goals at
+# stage 5, and does the drafting wait for it, for market intelligence or for the vision and mission?
+# Start: mgmt:capability/strategic-theme-setting (the drafting). Keeps the requires and precedes
+# blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/strategic-theme-setting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

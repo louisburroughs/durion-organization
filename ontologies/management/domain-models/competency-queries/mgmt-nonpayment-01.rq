@@ -1,0 +1,26 @@
+# Competency query mgmt-nonpayment-01 (template: dependency)
+# What must be true before a customer's service is stopped for non-payment, and what must be true
+# before it is resumed?
+# Start: mgmt:capability/non-payment-service-stop (stop and resumption). Keeps the parallel and
+# "requires two steps" blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/non-payment-service-stop> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

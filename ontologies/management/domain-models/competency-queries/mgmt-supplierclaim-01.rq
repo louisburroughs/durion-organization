@@ -1,0 +1,27 @@
+# Competency query mgmt-supplierclaim-01 (template: dependency)
+# What must be true before a fraud finding that another party owes the corporation is taken in as
+# a claim at stage 2, and can Claim pursuit start from the finding?
+# Start: mgmt:capability/lawsuit-and-claim-intake (taking the finding in as a claim). Keeps the
+# precedes and onward "required by" blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/lawsuit-and-claim-intake> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

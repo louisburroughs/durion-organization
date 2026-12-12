@@ -1,0 +1,17 @@
+question: mgmt-close-01
+kind: dependency
+template: dependency
+start: mgmt:capability/period-close
+must_contain:
+  - {node: mgmt:capability/financial-fraud-controls, via: requires}
+  - {node: mgmt:capability/accounting-policy-maintenance, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/accounting-policy-maintenance, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-close-01), as retested 9 December 2026 (open register item mgmt-045, answered partly)
+note: >-
+  Flagged for retest. The 5 December Answer had the fraud controls only parallel with the close;
+  the retest of 9 December 2026 records a requires edge from the period close to the fraud
+  controls, so that edge is expected. Accounting policy maintenance still only precedes the close;
+  the retest puts the policy dependency on fixed-asset and provision accounting, not on the close,
+  so a requires edge from the close to it is excluded. Close readiness, the period definition and
+  the accounting standards are outside the graph test.

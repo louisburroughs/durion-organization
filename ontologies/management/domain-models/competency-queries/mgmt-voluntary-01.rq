@@ -1,0 +1,33 @@
+# Competency query mgmt-voluntary-01 (template: dependency; triggers block)
+# What must be true before a resigning person's remaining leave balance is stated for final pay,
+# before the person is asked for exit feedback, and before the register shows the person's devices
+# as no longer held?
+# Start: the three capabilities of stages 4 to 6 of mgmt:journey/voluntary-separation, and
+# offboarding, on which all three rest.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/leave-administration>
+    <https://ontology.durion.invalid/mgmt/capability/exit-feedback-collection>
+    <https://ontology.durion.invalid/mgmt/capability/workplace-asset-register>
+    <https://ontology.durion.invalid/mgmt/capability/offboarding>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

@@ -1,0 +1,23 @@
+question: mgmt-workforce-02
+kind: placement
+template: placement
+start:
+  - mgmt:capability/people-strategy
+  - mgmt:capability/workforce-planning
+  - mgmt:capability/pay-and-reward-decisions
+  - mgmt:capability/benefits-programme-design
+  - mgmt:capability/collective-separation-measures
+must_contain:
+  - {node: mgmt:subdomain/talent-acquisition, via: part_of}
+  - {node: mgmt:subdomain/talent-retention, via: part_of}
+  - {node: mgmt:subdomain/organizational-well-being, via: part_of}
+  - {node: mgmt:subdomain/employment-separation, via: part_of}
+  - {node: mgmt:role/people-and-pay-framework-steward, via: owned_by}
+  - {node: mgmt:role/reward-and-retention-specialist, via: owned_by}
+  - {node: mgmt:role/well-being-and-safety-coordinator, via: owned_by}
+  - {node: mgmt:role/employment-and-separation-officer, via: owned_by}
+basis: Answer recorded 5 December 2026 (mgmt-workforce-02, answered yes)
+note: >-
+  Five starts, so a match proves only that one of them reaches each node, not which capability sits
+  where. All optional blocks removed. Who approves, the modes, the provider and which operations are
+  closed to AI agents come from the tool designs and are not tested.

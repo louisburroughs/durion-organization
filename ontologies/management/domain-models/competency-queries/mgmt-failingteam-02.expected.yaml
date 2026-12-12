@@ -1,0 +1,14 @@
+question: mgmt-failingteam-02
+kind: impact
+template: impact
+start: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+must_contain:
+  - {node: mgmt:capability/product-cover-arrangement, via: governed_by}
+  - {node: mgmt:specification/product-cover-arrangement, via: documented_by}
+  - {node: mgmt:contract/product-cover-arrangement, via: documented_by}
+basis: Answer recorded 6 December 2026 (mgmt-failingteam-02, competency-questions.md)
+note: >-
+  The question is about Product cover arrangement only; the query also returns the policy's other
+  governed nodes and their documents, which is not a failure. The Gap (the contract's "Rules enforced"
+  and the specification's rules header do not name the policy, so no precondition, guarantee,
+  scenario or operation can be traced) is catalog side and not tested.

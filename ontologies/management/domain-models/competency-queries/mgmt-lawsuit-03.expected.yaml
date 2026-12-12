@@ -1,0 +1,33 @@
+question: mgmt-lawsuit-03
+kind: impact
+template: impact
+start: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+must_contain:
+  - {node: mgmt:subdomain/disputes-claims, via: governed_by}
+  - {node: mgmt:capability/lawsuit-and-claim-intake, via: governed_by}
+  - {node: mgmt:capability/defence-direction, via: governed_by}
+  - {node: mgmt:capability/outside-counsel-instruction, via: governed_by}
+  - {node: mgmt:capability/dispute-settlement-and-resolution, via: governed_by}
+  - {node: mgmt:capability/insurance-programme-management, via: governed_by}
+  - {node: mgmt:capability/supplier-claim-pursuit, via: governed_by}
+  - {node: mgmt:capability/escalated-chargeback-takeover, via: governed_by}
+  - {node: mgmt:specification/lawsuit-and-claim-intake, via: documented_by}
+  - {node: mgmt:contract/lawsuit-and-claim-intake, via: documented_by}
+  - {node: mgmt:specification/defence-direction, via: documented_by}
+  - {node: mgmt:contract/defence-direction, via: documented_by}
+  - {node: mgmt:specification/outside-counsel-instruction, via: documented_by}
+  - {node: mgmt:contract/outside-counsel-instruction, via: documented_by}
+  - {node: mgmt:specification/dispute-settlement-and-resolution, via: documented_by}
+  - {node: mgmt:contract/dispute-settlement-and-resolution, via: documented_by}
+  - {node: mgmt:specification/insurance-programme-management, via: documented_by}
+  - {node: mgmt:contract/insurance-programme-management, via: documented_by}
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer names the subdomain and five governed capabilities, each documented by a
+  specification and a contract. The recorded Gap says points 1 and 4 of the policy cover claim
+  pursuit and chargebacks, but supplier claim pursuit and escalated chargeback takeover have no
+  governed_by edge; they stay in must_contain so the run shows that gap. The answer's list of
+  governed nodes is closed (six with the subdomain, eight with the two gap nodes); the documents
+  block also returns other documents of the governed nodes, such as cross-domain contracts, so a
+  rise in rows is not itself a failure. Tool designs, the points each contract enforces and the
+  error codes are not graph nodes and are not tested.

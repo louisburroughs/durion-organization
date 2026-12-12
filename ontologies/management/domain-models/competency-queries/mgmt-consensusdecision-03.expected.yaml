@@ -1,0 +1,20 @@
+question: mgmt-consensusdecision-03
+kind: impact
+template: impact
+start: mgmt:policy/consensus-unless-on-the-executive-decision-list
+must_contain:
+  - {node: mgmt:capability/executive-decision-list, via: governed_by}
+  - {node: mgmt:subdomain/governance, via: governed_by}
+  - {node: mgmt:subdomain/consensus-decisions-escalation, via: governed_by}
+  - {node: mgmt:journey/mgmt-consensus-decision, via: used by journey}
+  - {node: mgmt:journey/executive-decision-list-change, via: used by journey}
+  - {node: mgmt:journey/c-level-role-change, via: used by journey}
+  - {node: mgmt:journey/management-member-complaint, via: used by journey}
+  - {node: mgmt:journey/management-member-complaint-investigation, via: used by journey}
+basis: Answer recorded 6 December 2026 (mgmt-consensusdecision-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of three governed nodes and five journeys that use the executive
+  decision list; the used-by-journey block returns journeys that use any governed node, so a longer
+  journey list is not a failure. What happens to a matter in progress, and the stops in team decision
+  recording and team work planning, are contract side; the Gap says neither of those is governed by
+  the policy, which is not tested, since the question does not ask what a traversal misses.

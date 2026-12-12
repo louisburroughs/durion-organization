@@ -1,0 +1,25 @@
+question: mgmt-sale-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/above-limit-contract-signature
+  - mgmt:capability/corporate-communications
+must_contain:
+  - {node: bss:capability/contract-drafting, via: precedes}
+  - {node: bss:capability/contract-negotiation-support, via: precedes}
+  - {node: bss:capability/contract-ending-and-transfer-support, via: precedes}
+  - {node: mgmt:capability/signing-authority-register, via: requires}
+  - {node: mgmt:capability/disclosure-policy, via: requires}
+  - {node: mgmt:capability/above-limit-contract-signature, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/above-limit-contract-signature, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-sale-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. Strategy & Governance 9 settled the announcement timing, so the run may now show the
+  announcement requiring the signature; that difference goes back to this agent. Two starts, so a
+  match shows only that one of them reaches each node; the three Business Support capabilities and the
+  signing list belong to the signature, the disclosure gate and the signature-before-announcement order
+  to the announcement. The Answer names no node for "the decision" of the sale, so it is not tested.
+  The outbound disclosure compliance check (not required by corporate communications, per the Gap) and
+  board reporting (no edge) are not in the Answer's sets.

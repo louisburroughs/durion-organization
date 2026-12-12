@@ -1,0 +1,28 @@
+# Competency query mgmt-raise-01 (template: dependency)
+# What must be true before the case for investment is presented to a prospective investor at
+# stage 3, and before a term sheet is agreed at stage 5?
+# Starts: mgmt:capability/investor-pitching (stage 3) and mgmt:capability/term-sheet-negotiation
+# (stage 5). Two starts because the question asks about both stages; a row does not show which start
+# reached it. The onward triggers block finds the disclosure check the pitch sets off.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/investor-pitching> <https://ontology.durion.invalid/mgmt/capability/term-sheet-negotiation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

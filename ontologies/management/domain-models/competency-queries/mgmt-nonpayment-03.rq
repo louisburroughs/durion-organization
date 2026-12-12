@@ -1,0 +1,23 @@
+# Competency query mgmt-nonpayment-03 (template: impact)
+# If the policy 'Non-payment stops service in central billing' changes, which capabilities,
+# specifications, contracts and tool designs have to be reviewed?
+# Start: mgmt:policy/non-payment-stops-service-in-central-billing, across all journeys (no journey
+# block), with the governed nodes' documents.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/non-payment-stops-service-in-central-billing> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # The specifications and contracts of the governed nodes.
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

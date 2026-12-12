@@ -1,0 +1,23 @@
+# Competency query mgmt-lawsuit-03 (template: impact)
+# If the policy 'Disputes and claims of the corporation are handled in Disputes & claims' changes,
+# which capabilities, specifications, contracts and tool designs have to be reviewed?
+# Start: mgmt:policy/disputes-and-claims-handled-in-disputes-claims. Follows incoming
+# `governed_by` and the governed nodes' `documented_by`. No journey or stage filter: the question
+# is about every node the policy governs. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/disputes-and-claims-handled-in-disputes-claims> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

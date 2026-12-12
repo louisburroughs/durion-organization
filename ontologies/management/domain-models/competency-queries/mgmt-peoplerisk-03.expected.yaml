@@ -1,0 +1,31 @@
+question: mgmt-peoplerisk-03
+kind: impact
+template: impact
+start: mgmt:policy/people-risk-reported-in-aggregate-only
+must_contain:
+  - {node: mgmt:capability/aggregate-people-risk-reporting, via: governed_by}
+  - {node: mgmt:subdomain/organizational-well-being, via: governed_by}
+  - {node: mgmt:subdomain/enterprise-risk, via: governed_by}
+  - {node: mgmt:specification/aggregate-people-risk-reporting, via: documented_by}
+  - {node: mgmt:contract/aggregate-people-risk-reporting, via: documented_by}
+  - {node: mgmt:journey/enterprise-risk-reporting-cycle, via: used by journey}
+  - {node: mgmt:journey/people-risk-reporting, via: used by journey}
+  - {node: mgmt:journey/well-being-programme-cycle, via: used by journey}
+  - {node: mgmt:journey/health-and-safety-report, via: used by journey}
+  - {node: mgmt:journey/health-and-safety-reporting, via: used by journey}
+  - {node: mgmt:journey/mgmt-key-person-dependency, via: used by journey}
+  - {node: tech:journey/advancement-and-transfer-reporting, via: used by journey}
+  - {node: mgmt:capability/enterprise-risk-register, via: governed_by}
+  - {node: mgmt:capability/risk-assessment-and-treatment, via: governed_by}
+  - {node: mgmt:capability/risk-appetite-reporting, via: governed_by}
+  - {node: mgmt:capability/risk-insight-sharing, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-peoplerisk-03, answered partly)
+note: >-
+  Slot, terms, journey and stage blocks removed. The Answer names three governed nodes, the
+  capability's specification and contract, and seven journeys that use it (the two health and
+  safety reporting journeys are mgmt:journey/health-and-safety-report and
+  mgmt:journey/health-and-safety-reporting). The recorded Gap says the register, risk assessment and
+  treatment, risk appetite reporting and risk insight sharing uphold the same rule but are not
+  governed by it, so they are kept to show that gap. Later answers (mgmt-mgmtcomplaint-05) record
+  more capabilities governed by the policy, so a longer result is not a failure. The cross-domain
+  contract, guarantees, operations and error codes are catalog and tool-design text.

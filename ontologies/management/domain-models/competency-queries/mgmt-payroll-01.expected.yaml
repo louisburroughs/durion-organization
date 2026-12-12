@@ -1,0 +1,16 @@
+question: mgmt-payroll-01
+kind: dependency
+template: dependency
+start: mgmt:capability/payment-run-planning
+must_contain:
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: requires}
+  - {node: mgmt:capability/payroll-processing, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/payroll-processing, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-payroll-01)
+note: >-
+  The Answer says payment run planning requires cash flow and treasury management (the approved cash
+  forecast); the Gap says payroll processing only precedes it, so it is expected by precedes and not
+  by requires. The payments due, the approval and who may release are contract and tool-design side
+  (release has no capability in the Answer), so they are not tested; the owner block is left out
+  because the question asks who releases, not who is accountable.

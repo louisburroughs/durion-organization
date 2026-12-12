@@ -1,0 +1,17 @@
+question: mgmt-capital-03
+kind: impact
+template: impact
+start: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+must_contain:
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: governed_by}
+  - {node: mgmt:capability/finance-system-configuration, via: governed_by}
+  - {node: mgmt:capability/board-reporting, via: governed_by}
+must_not_contain:
+  - {node: mgmt:capability/credit-facility-management, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-capital-03)
+note: >-
+  The Answer says the policy reaches three of the four capabilities of stages 2, 5 and 6, and that
+  credit facility management has no edge to it (its one governed_by edge is to another policy), so
+  it is in must_not_contain. Capital allocation and the other capabilities the Answer names outside
+  this run are not listed; they appear only if the journey uses them at these stages. Whether each contract
+  says what it enforces is contract side and is not tested.

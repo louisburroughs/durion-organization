@@ -1,0 +1,24 @@
+question: mgmt-portfolio-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/enterprise-risk-register
+  - mgmt:capability/investment-case-management
+must_contain:
+  - {node: mgmt:capability/revenue-concentration-monitoring, via: triggered by}
+  - {node: tech:capability/technical-risk-reporting, via: triggered by}
+  - {node: pt:capability/financial-risk-reporting, via: precedes}
+  - {node: mgmt:capability/enterprise-risk-register, via: precedes}
+  - {node: mgmt:capability/company-benchmarking, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/financial-risk-reporting, via: triggered by}
+  - {node: mgmt:capability/enterprise-risk-register, via: requires}
+  - {node: mgmt:capability/company-benchmarking, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  Flagged for retest (the question's own retest line, 11 December 2026, and the brief); the sets
+  are the recorded answer's, and later decisions on the financial risk report (leftovers L3) may
+  change what the run shows. Two starts, so a match proves only that one start reaches each node;
+  the register can be "precedes" or "requires" only from the investment-case start, and the three
+  reporting capabilities only from the register start. The register's own preconditions
+  (taxonomy, thresholds, revenue data) are contract text and are not tested.

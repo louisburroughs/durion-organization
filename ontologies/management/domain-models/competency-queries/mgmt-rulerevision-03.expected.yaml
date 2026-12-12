@@ -1,0 +1,36 @@
+question: mgmt-rulerevision-03
+kind: impact
+template: custom
+start:
+  - mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+  - mgmt:capability/reserved-authority-definition
+must_contain:
+  - {node: mgmt:capability/code-of-conduct-stewardship, via: governed_by}
+  - {node: mgmt:capability/conflict-of-interest-rule-setting, via: governed_by}
+  - {node: mgmt:subdomain/governance, via: governed_by}
+  - {node: mgmt:invariant/only-management-ends-employment, via: governs}
+  - {node: mgmt:policy/venture-authorization-reserved-to-the-management-team, via: governs}
+  - {node: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team, via: governs}
+  - {node: mgmt:policy/ip-assignment-reserved-to-the-management-team, via: governs}
+  - {node: mgmt:policy/contracts-above-delegated-limits-signed-in-governance, via: governs}
+  - {node: mgmt:policy/signing-authority-kept-in-governance, via: governs}
+  - {node: mgmt:policy/team-failure-determination-reserved-to-the-management-team, via: governs}
+  - {node: mgmt:journey/operating-rule-revision, via: used by journey}
+  - {node: mgmt:journey/conduct-complaint, via: used by journey}
+  - {node: mgmt:journey/management-member-complaint, via: used by journey}
+  - {node: mgmt:journey/management-member-complaint-investigation, via: used by journey}
+  - {node: mgmt:journey/mgmt-consensus-decision, via: used by journey}
+  - {node: mgmt:journey/mgmt-code-of-conduct-in-team, via: used by journey}
+  - {node: mgmt:journey/escalated-deadlock-resolution, via: used by journey}
+  - {node: mgmt:journey/board-membership-change, via: used by journey}
+  - {node: mgmt:journey/business-model-revision, via: used by journey}
+  - {node: mgmt:journey/delegated-limit-setting, via: used by journey}
+  - {node: mgmt:journey/executive-decision-list-change, via: used by journey}
+basis: Answer recorded 5 December 2026 (mgmt-rulerevision-03, competency-questions.md)
+note: >-
+  Custom because the question starts from a policy and from the capability that holds the reserved
+  list, and the Answer follows governed_by into the policy, the capability's own governed_by, and the
+  incoming uses of the journey's four capabilities (the How), which no single template combines. The
+  uses block is not limited to the Management graph, so other teams' journeys may also appear (the
+  Answer did not traverse them). Contract clauses and cross-domain contracts are catalog side; the
+  residual rule resting on a context-map design rule has no node to test.

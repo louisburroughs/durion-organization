@@ -1,0 +1,36 @@
+# Competency query mgmt-firsttmlu-02 (template: custom)
+# If the TMLU procedures change, or the policy 'TMLU procedures and originals sit in Governance'
+# changes, which capabilities, contracts and journeys have to be reviewed, and who is told?
+# Starts: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance (the policy) and
+# mgmt:capability/tmlu-procedure-stewardship (the procedures). Follows what the policy governs, the
+# other rules that govern the capability, what requires the capability, and the journeys that use it.
+# Labels in ?via: governed_by, governs, required by, used by journey.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the policy governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/tmlu-procedures-and-originals-sit-in-governance> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # Every rule that governs the capability.
+    <https://ontology.durion.invalid/mgmt/capability/tmlu-procedure-stewardship> dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    # A capability that requires the procedures.
+    ?answer dv:requires <https://ontology.durion.invalid/mgmt/capability/tmlu-procedure-stewardship> .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A journey that uses the capability, in any team.
+    ?answer dv:uses <https://ontology.durion.invalid/mgmt/capability/tmlu-procedure-stewardship> ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

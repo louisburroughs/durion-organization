@@ -1,0 +1,20 @@
+question: mgmt-strategycycle-01
+kind: dependency
+template: dependency
+start: mgmt:capability/strategic-theme-setting
+must_contain:
+  - {node: mgmt:capability/investor-feedback-handling, via: precedes}
+  - {node: mgmt:capability/investor-feedback-intake, via: precedes}
+  - {node: mgmt:capability/market-intelligence-gathering, via: precedes}
+  - {node: mgmt:capability/vision-and-mission-stewardship, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/investor-feedback-handling, via: requires}
+  - {node: mgmt:capability/investor-feedback-intake, via: requires}
+  - {node: mgmt:capability/market-intelligence-gathering, via: requires}
+  - {node: mgmt:capability/vision-and-mission-stewardship, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-strategycycle-01, answered partly)
+note: >-
+  The answer says the drafting waits for none of the four (each only precedes it). The chain
+  before the feedback reaches the drafting (intake requires handling, handling triggers intake) is
+  between other capabilities and is not tested from this start; the handling preconditions are in
+  the contract.

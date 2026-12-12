@@ -1,0 +1,23 @@
+# Competency query mgmt-secpolicy-01 (template: dependency)
+# What must be true before Standards approves a proposed standard that carries a published security
+# policy at stage 4, and does the approval wait for the policy's publication at stage 3 and for the
+# Standards proposer's confirmation of the incorporation?
+# Start: mgmt:capability/technical-standards-approval. Keeps the precedes block: the answer turns on
+# incorporation and publication only preceding the approval.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/technical-standards-approval> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

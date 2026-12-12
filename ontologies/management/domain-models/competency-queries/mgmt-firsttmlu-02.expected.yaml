@@ -1,0 +1,26 @@
+question: mgmt-firsttmlu-02
+kind: impact
+template: custom
+start:
+  - mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+  - mgmt:capability/tmlu-procedure-stewardship
+must_contain:
+  - {node: mgmt:capability/tmlu-procedure-stewardship, via: governed_by}
+  - {node: mgmt:subdomain/governance, via: governed_by}
+  - {node: mgmt:subdomain/employment-separation, via: governed_by}
+  - {node: pt:policy/team-keeps-its-own-tmlu-records, via: governs}
+  - {node: bss:policy/tmlu-facilitation-holds-no-tmlu-record, via: governs}
+  - {node: mgmt:invariant/only-management-ends-employment, via: governs}
+  - {node: bss:capability/tmlu-procedure-guidance, via: required by}
+  - {node: bss:capability/tmlu-commitment-negotiation-support, via: required by}
+  - {node: tech:journey/first-tmlu-agreement, via: used by journey}
+  - {node: bss:journey/tmlu-procedure-change-rollout, via: used by journey}
+  - {node: bss:journey/new-team-self-management-start, via: used by journey}
+basis: Answer recorded 5 December 2026 (mgmt-firsttmlu-02, competency-questions.md)
+note: >-
+  Custom because the question starts from both the policy and the capability, and the Answer follows
+  four edges (governed_by into the policy, the capability's own governed_by, incoming requires,
+  incoming uses), which no single template combines. The governs rows also return the policy itself;
+  the Answer's journeys are named "among them", so the list is not closed. Who is told (the event to
+  TMLU facilitation under a cross-domain contract) is tool-design and contract side; the Gap's missing
+  route to the Technical Team's TMLU capabilities names no edge to test.

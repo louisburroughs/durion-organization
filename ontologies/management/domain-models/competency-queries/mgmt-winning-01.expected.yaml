@@ -1,0 +1,14 @@
+question: mgmt-winning-01
+kind: dependency
+template: dependency
+start: mgmt:capability/sanctions-and-export-screening
+must_contain:
+  - {node: pt:capability/customer-screening-referral, via: requires}
+  - {node: mgmt:capability/trade-compliance-programme, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  The referral is precondition 1 by a requires edge. Precondition 2 rests on the trade-compliance
+  programme, and the recorded Gap says the graph had no typed edge from the screening to it, so the
+  programme stays in must_contain to show that gap (mgmt-tradeadvice-01 later records the edge as
+  present). Precondition 3, the Trade compliance officer's decision on a match, and "can it be true
+  today" (the undecided screening scope) rest on contract and tool-design text and are not tested.

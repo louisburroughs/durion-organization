@@ -1,0 +1,18 @@
+question: mgmt-supplierexit-01
+kind: dependency
+template: dependency
+start: mgmt:capability/corporate-continuity-planning
+must_contain:
+  - {node: mgmt:capability/supplier-risk-and-exit-planning, via: precedes}
+  - {node: mgmt:capability/enterprise-risk-register, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/supplier-risk-and-exit-planning, via: requires}
+  - mgmt:capability/consensus-decision-making
+  - mgmt:capability/mandatory-cross-team-change-coordination
+basis: Answer recorded 6 December 2026
+note: >-
+  Supplier risk and exit planning only precedes the plan (no context-map row carries the
+  assessment), hence the requires pair in must_not_contain. The answer says no edge joins the plan
+  to consensus decision-making (stage 4) or to mandatory cross-team change coordination (stage 5),
+  so neither may appear by any of the five links the query follows. The gathered inputs on people,
+  systems, suppliers and cash are contract text and are not tested.

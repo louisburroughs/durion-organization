@@ -1,0 +1,18 @@
+question: mgmt-purchase-01
+kind: dependency
+template: custom
+start: pt:journey/product-purchase-to-payment
+must_contain:
+  - {node: pt:capability/budget-tracking-and-variance, via: stage 7}
+  - {node: mgmt:capability/budget-spend-tracking, via: stage 7}
+must_not_contain:
+  - mgmt:capability/team-spend-reporting
+basis: Answer recorded 5 December 2026 (mgmt-purchase-01, partly)
+note: >-
+  Custom because the answer turns on which capabilities stage 7 uses, and budget spend tracking has no
+  typed edge for a dependency template to follow (the Gap); label "stage 7". Per the recorded Answer,
+  stage 7 uses budget spend tracking (which does nothing for a Product Team) and Budget tracking and
+  variance (which sets the spend against the team's budget), and does not use Team spend reporting.
+  Later decisions may have changed stage 7 (whether it should use Team spend reporting instead was with
+  the steward), so a difference on the last two nodes is a retest signal, not necessarily a graph error.
+  The two preconditions (an operating budget, a spend report issued) are contract text, not tested.

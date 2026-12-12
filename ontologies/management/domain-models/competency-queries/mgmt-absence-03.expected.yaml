@@ -1,0 +1,18 @@
+question: mgmt-absence-03
+kind: impact
+template: impact
+start: mgmt:policy/obligations-published-once-for-every-domain
+must_contain:
+  - {node: mgmt:capability/obligations-register-publication, via: governed_by}
+  - {node: mgmt:capability/leave-administration, via: governed_by}
+  - {node: mgmt:capability/employee-hr-enquiries, via: governed_by}
+  - {node: mgmt:capability/workplace-health-and-safety, via: governed_by}
+must_not_contain:
+  - mgmt:capability/responsibility-deputy-cover
+basis: Answer recorded 5 December 2026 (mgmt-absence-03, answered partly)
+note: >-
+  Journey block kept instead of the stage block, so every stage is in reach and the cover at stage 3
+  could appear; the Answer says "The change does not reach stage 3" (deputy cover is governed by
+  two other rules only), hence must_not_contain. The Answer's closed list is four capabilities.
+  Slot, documents, terms and used-by-journey blocks removed. Guarantees, error codes and operations
+  are contract and tool-design text, not tested.

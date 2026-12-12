@@ -1,0 +1,12 @@
+question: mgmt-brandmethods-03
+kind: impact
+template: impact
+start: bss:policy/marketing-and-analytics-methods-and-training-only
+must_contain:
+  - {node: mgmt:capability/corporate-brand-stewardship, via: governed_by}
+basis: Answer recorded 6 December 2026 (mgmt-brandmethods-03, competency-questions.md)
+note: >-
+  The question's Kind is "change impact". The Answer and Gap say that from the policy the Management
+  side is reached only through the graph's incoming governed_by edge, not from the policy entry's
+  graph_nodes; this query tests that edge. Guarantee 4, the scenario and propose-brand-change are
+  contract and tool-design side; Business Support's own governed nodes may also appear.

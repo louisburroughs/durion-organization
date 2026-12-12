@@ -1,0 +1,17 @@
+question: mgmt-secpolicy-01
+kind: dependency
+template: dependency
+start: mgmt:capability/technical-standards-approval
+must_contain:
+  - {node: tech:capability/standards-proposal-drafting, via: requires}
+  - {node: tech:capability/security-policy-incorporation, via: precedes}
+  - {node: bss:capability/security-policy-and-standards, via: precedes}
+must_not_contain:
+  - {node: tech:capability/security-policy-incorporation, via: requires}
+  - {node: bss:capability/security-policy-and-standards, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-secpolicy-01, answered partly)
+note: >-
+  The recorded answer says the approval requires standards proposal drafting, while incorporation
+  and the policy's publication only precede it, and both edges' notes say why they are not requires.
+  The approval waits for both by way of the proposal (incorporation guarantees 1 and 3), which is
+  Technical contract text, outside the graph test, as are preconditions 2 and 3.

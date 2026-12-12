@@ -1,0 +1,25 @@
+# Competency query mgmt-contract-01 (template: dependency)
+# What must be true before a signed contract with a vendor every product depends on is filed in
+# Procurement at stage 8, and which earlier capabilities of the journey does the filing wait for?
+# Start: mgmt:capability/shared-vendor-contract-ownership. Keeps the precedes block and the journey
+# filter (bss:journey/contract-request-to-signature): the question asks for the journey's earlier
+# capabilities.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/shared-vendor-contract-ownership> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/contract-request-to-signature> dv:uses ?start .
+  <https://ontology.durion.invalid/bss/journey/contract-request-to-signature> dv:uses ?answer .
+}

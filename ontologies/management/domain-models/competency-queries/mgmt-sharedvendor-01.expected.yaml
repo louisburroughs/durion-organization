@@ -1,0 +1,27 @@
+question: mgmt-sharedvendor-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/billing-provider-management
+  - mgmt:capability/supplier-risk-and-exit-planning
+must_contain:
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: requires}
+  - {node: mgmt:capability/billing-service-configuration, via: parallel with}
+  - {node: mgmt:capability/company-software-administration, via: parallel with}
+  - {node: tech:capability/standard-billing-integration, via: parallel with}
+  - {node: pt:capability/billing-integration-operation, via: parallel with}
+  - {node: tech:capability/shared-vendor-selection, via: requires}
+  - {node: bss:capability/contract-drafting, via: comes before}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: comes before}
+must_not_contain:
+  - {node: bss:capability/contract-drafting, via: required by}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: required by}
+basis: Answer recorded 5 December 2026 (mgmt-sharedvendor-01)
+note: >-
+  The Answer says billing provider management requires shared vendor contract ownership and runs
+  parallel with four capabilities, and that supplier risk and exit planning requires only shared
+  vendor selection and merely precedes contract drafting and contract ownership, so neither requires
+  the assessment (must_not_contain, via required by). Contract ownership appears twice, by requires
+  from the first start and by comes before from the second. With two starts a match proves only that
+  one of them reaches each node. Whether the missing edge is intended is with the steward
+  (mgmt.undecided.supplier-risk-before-contract).

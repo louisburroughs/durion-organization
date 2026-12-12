@@ -1,0 +1,17 @@
+question: mgmt-techresignation-01
+kind: dependency
+template: dependency
+start: mgmt:capability/break-glass-access-custody
+must_contain:
+  - {node: tech:capability/responsibility-cover-planning, via: precedes}
+must_not_contain:
+  - {node: tech:capability/responsibility-cover-planning, via: requires}
+  - {node: tech:capability/responsibility-cover-planning, via: triggered by}
+basis: Answer recorded 5 December 2026 (mgmt-techresignation-01, answered partly)
+note: >-
+  The recorded answer and gap give one typed edge: responsibility cover planning precedes the
+  custody, as order only; nothing requires or triggers it from stage 3. The four preconditions
+  (account registered, holder unavailable, authorised holder named, access policy published), the
+  stop for a departing holder and the AI-agent limit rest on the contract and the tools file and are
+  outside the graph test. The gap also says no edge relates the custody to joiner and leaver setup;
+  the answer does not name that capability, so it is in neither set.

@@ -1,0 +1,15 @@
+question: mgmt-readiness-03
+kind: impact
+template: impact
+start: mgmt:policy/first-members-and-rebuilding-in-portfolio
+must_contain:
+  - {node: mgmt:capability/venture-establishment, via: governed_by}
+  - {node: mgmt:capability/product-team-rebuilding, via: governed_by}
+  - {node: mgmt:subdomain/product-portfolio-management, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-readiness-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of three governed nodes, all in the Management Team; a longer result
+  shows a node governed since (mgmt-termination-03 already records team failure determination as
+  governed by this policy). The Gap says no node of another team is reached; that is not tested here,
+  since the question does not ask what a traversal misses. Contracts, specifications, operations and
+  error codes are catalog and tool-design side.

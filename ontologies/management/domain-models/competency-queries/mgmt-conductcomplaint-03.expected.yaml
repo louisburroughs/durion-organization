@@ -1,0 +1,20 @@
+question: mgmt-conductcomplaint-03
+kind: impact
+template: impact
+start: mgmt:policy/complaints-about-management-team-members-received-in-governance
+must_contain:
+  - {node: mgmt:capability/complaint-intake, via: governed_by}
+must_not_contain:
+  - bss:capability/complaint-route-signposting
+  - bss:capability/mediation-suitability-screening
+basis: Answer recorded 6 December 2026 (mgmt-conductcomplaint-03, answered partly)
+note: >-
+  Stage block (stages 1 and 2) kept, so slot, documents, terms and used-by-journey blocks are
+  removed; intake's specification and contract (documented_by) are not tested here. The question
+  asks whether the parts can be found from the rule, and the recorded Gap says a walk from the rule
+  misses stage 1: the two Business Support capabilities there rest on the route but are not
+  governed by the policy. This is the README's exception for questions about what a traversal
+  misses, so they are in must_not_contain; when the edges are added the difference shows. The
+  governed nodes outside the journey (management-member-complaint intake, code of conduct
+  application, governance report handling, the two subdomains) are dropped by the stage filter.
+  Preconditions, guarantees, codes and operations are contract and tool-design text.

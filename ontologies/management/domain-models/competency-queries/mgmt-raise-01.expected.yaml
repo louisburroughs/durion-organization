@@ -1,0 +1,24 @@
+question: mgmt-raise-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/investor-pitching
+  - mgmt:capability/term-sheet-negotiation
+must_contain:
+  - {node: mgmt:capability/capital-allocation, via: requires}
+  - {node: mgmt:capability/disclosure-policy, via: requires}
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: triggers}
+  - {node: mgmt:capability/due-diligence-support, via: precedes}
+  - mgmt:capability/signing-authority-register
+must_not_contain:
+  - {node: mgmt:capability/due-diligence-support, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-raise-01)
+note: >-
+  The Answer says investor pitching requires capital allocation and the disclosure policy and
+  triggers the outbound disclosure compliance check, term sheet negotiation requires capital
+  allocation, and due diligence support only precedes the term sheet (so it is expected by precedes
+  and not by requires). The signing authority register is a precondition of agreeing the terms, but
+  the Gap says no typed edge joins it to term sheet negotiation, so it is kept in must_contain and
+  shows that gap. With two starts a match proves only that one of them reaches each node. The
+  decision to raise has no capability (Gap), and the Treasurer's assessment of the terms rests on the
+  contract, so neither is listed.

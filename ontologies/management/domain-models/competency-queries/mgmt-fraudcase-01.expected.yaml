@@ -1,0 +1,20 @@
+question: mgmt-fraudcase-01
+kind: dependency
+template: dependency
+start: mgmt:capability/fraud-prevention-strategy
+must_contain:
+  - {node: mgmt:capability/financial-fraud-investigation, via: precedes}
+  - {node: mgmt:capability/financial-fraud-controls, via: required by}
+  - {node: mgmt:capability/provision-and-liability-accounting, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/financial-fraud-investigation, via: requires}
+  - {node: mgmt:capability/provision-and-liability-accounting, via: required by}
+basis: Answer recorded 6 December 2026
+note: >-
+  The investigation only precedes the strategy (no context-map row carries findings to
+  Compliance), and the booking of the loss runs beside the revision and waits for nothing, hence
+  the two pairs in must_not_contain. The fraud controls require the strategy, but the recorded Gap
+  says that edge holds for any version that has reached Finance, so the graph does not order the
+  revision before the correction; the query cannot tell versions apart. The event the controls do
+  not consume and the undecided control-change authority are tool-design and contract text and
+  are not tested.

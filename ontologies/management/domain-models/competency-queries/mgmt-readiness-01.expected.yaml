@@ -1,0 +1,17 @@
+question: mgmt-readiness-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/venture-establishment
+  - mgmt:capability/product-team-rebuilding
+must_contain:
+  - {node: mgmt:capability/new-venture-authorization, via: requires}
+  - {node: mgmt:role/portfolio-steward, via: owned_by}
+basis: Answer recorded 5 December 2026 (mgmt-readiness-01, competency-questions.md)
+note: >-
+  Two starts, so a match shows only that one of them reaches each node; the Answer gives both
+  capabilities the same accountable role and only the venture a typed precondition. The funding
+  envelope, the first members not yet formed and the rebuild's two tests are contract preconditions
+  with no typed edge, and the Gap records that the envelope has no edge to capital allocation, so they
+  are not tested. The Chief technology officer's contributing part and the callers of the choice
+  operations are tool-design side.

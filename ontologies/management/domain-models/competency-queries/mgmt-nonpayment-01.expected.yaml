@@ -1,0 +1,16 @@
+question: mgmt-nonpayment-01
+kind: dependency
+template: dependency
+start: mgmt:capability/non-payment-service-stop
+must_contain:
+  - {node: mgmt:capability/overdue-payment-follow-up, via: requires}
+  - {node: mgmt:capability/billing-operations, via: requires two steps}
+  - {node: mgmt:capability/central-revenue-collection, via: parallel with}
+  - pt:capability/billing-integration-operation
+basis: Answer recorded 6 December 2026 (mgmt-nonpayment-01, answered partly)
+note: >-
+  The stop requires follow-up, and follow-up requires billing operations (two steps). The
+  resumption's dependency on the collected payment has no typed edge (the Gap) - central revenue
+  collection is only parallel with the stop, so it is expected as parallel and no requires pair is
+  set. pt:capability/billing-integration-operation is kept as the recorded Gap (precondition 3, the
+  embedded billing integration, has no edge to it), so it shows as missing until one is added.

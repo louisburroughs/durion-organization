@@ -1,0 +1,18 @@
+# Competency query mgmt-vendor-03 (template: impact)
+# If the policy 'Buying for the corporation sits in Procurement and is paid through Payables'
+# changes, which capabilities of this journey, and which guarantees, scenarios and operations of
+# the spend overview, have to be reviewed?
+# Start: mgmt:policy/corporate-buying-sits-in-procurement. Keeps the journey block
+# (mgmt:journey/corporate-vendor-lifecycle).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/corporate-buying-sits-in-procurement> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/corporate-vendor-lifecycle> dv:uses ?answer .
+}

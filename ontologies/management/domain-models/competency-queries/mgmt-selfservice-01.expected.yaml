@@ -1,0 +1,21 @@
+question: mgmt-selfservice-01
+kind: dependency
+template: dependency
+start: mgmt:capability/billing-operations
+must_contain:
+  - {node: pt:capability/subscription-order-handling, via: requires}
+  - {node: pt:capability/payment-terms-and-service-suspension, via: requires}
+  - {node: pt:capability/billing-service-configuration, via: requires}
+  - {node: mgmt:capability/sanctions-and-export-screening, via: precedes}
+  - {node: pt:capability/customer-contract-register, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/sanctions-and-export-screening, via: requires}
+  - {node: pt:capability/subscription-order-handling, via: required by}
+basis: Answer recorded 5 December 2026 (mgmt-selfservice-01, answered partly)
+note: >-
+  The journey filter keeps only rows of the self-service journey. "Trade screening" is taken to be
+  mgmt:capability/sanctions-and-export-screening, the journey's stage 2 Compliance capability. The
+  answer gives a one-way requires from billing to order handling; the Gap says that would be wrong
+  if the subscription waits for the first collected fee (undecided), so order handling requiring
+  billing is excluded as the answer stands. The contract preconditions (a fee due, payment method)
+  are outside the graph test.

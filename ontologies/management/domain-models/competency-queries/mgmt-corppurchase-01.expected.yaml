@@ -1,0 +1,19 @@
+question: mgmt-corppurchase-01
+kind: dependency
+template: dependency
+start: mgmt:capability/supplier-invoice-processing
+must_contain:
+  - {node: mgmt:capability/corporate-purchasing, via: requires}
+  - {node: mgmt:capability/workplace-asset-register, via: precedes}
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: precedes}
+  - {node: mgmt:capability/supplier-payment, via: required by}
+must_not_contain:
+  - {node: mgmt:capability/workplace-asset-register, via: requires}
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: requires}
+  - mgmt:capability/corporate-capital-spending-planning
+basis: Answer recorded 5 December 2026 (mgmt-corppurchase-01, answered partly)
+note: >-
+  The answer says the match does not wait for receipt (the asset register and renewal tracking
+  only precede it) nor for stage 1 (capital spending planning reaches invoice processing by no
+  edge), so those appear in must_not_contain. The contract preconditions (invoice received, purchase
+  passed on for payment) and the undecided match tolerance are outside the graph test.

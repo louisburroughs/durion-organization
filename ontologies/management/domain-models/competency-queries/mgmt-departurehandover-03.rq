@@ -1,0 +1,21 @@
+# Competency query mgmt-departurehandover-03 (template: impact)
+# If the rule "consensus, never voting" changes or is replaced by a Management Team rule, which parts of
+# stages 3 to 5 have to be reviewed, and can they be found from the rule?
+# Start: pt:invariant/consensus-not-voting; journey mgmt:journey/mgmt-member-departure-handover, stages
+# 3 to 5 (stage block).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/mgmt-member-departure-handover> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 3 4 5 }
+}

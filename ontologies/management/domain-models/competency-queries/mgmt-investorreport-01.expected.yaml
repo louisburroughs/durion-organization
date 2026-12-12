@@ -1,0 +1,19 @@
+question: mgmt-investorreport-01
+kind: dependency
+template: dependency
+start: mgmt:capability/periodic-regulatory-disclosure
+must_contain:
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: requires}
+  - {node: mgmt:capability/disclosure-policy, via: requires}
+  - {node: mgmt:capability/financial-statement-preparation, via: precedes}
+  - {node: mgmt:capability/investor-reporting, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/financial-statement-preparation, via: requires}
+  - {node: mgmt:capability/investor-reporting, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-investorreport-01, answered partly)
+note: >-
+  The two halves of the disclosure gate are the requires edges; financial statement preparation
+  only precedes the disclosure and it does not wait for investor reporting. The stage-order
+  mismatch in the Gap (the gate at stage 4, the disclosure prepared at stage 5) and the contract
+  preconditions (a disclosure due, the outside service's preparation, the approval) are outside the
+  graph test.

@@ -1,0 +1,26 @@
+# Competency query mgmt-deadlock-01 (template: dependency 0.5.0, blocks kept: precedes, triggers)
+# What must be true before a decision a team escalated is resolved at stage 6, and which of it is a
+# real precondition and which only stage order?
+# Start: mgmt:capability/escalated-deadlock-resolution.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/escalated-deadlock-resolution> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

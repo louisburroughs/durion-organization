@@ -1,0 +1,21 @@
+# Competency query mgmt-close-01 (template: dependency)
+# What must be true before a period is locked at stage 5: must the accounting policies behind the
+# stage 3 entries be published, and must the fraud alerts for the period be reviewed?
+# Start: mgmt:capability/period-close. Keeps only the requires and precedes blocks.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/period-close> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

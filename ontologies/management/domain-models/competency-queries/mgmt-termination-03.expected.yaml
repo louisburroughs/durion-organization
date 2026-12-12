@@ -1,0 +1,23 @@
+question: mgmt-termination-03
+kind: impact
+template: impact
+start:
+  - mgmt:invariant/only-management-ends-employment
+  - mgmt:policy/team-failure-determination-reserved-to-the-management-team
+must_contain:
+  - {node: mgmt:capability/team-failure-determination, via: governed_by}
+  - {node: mgmt:subdomain/product-portfolio-management, via: governed_by}
+  - {node: mgmt:capability/reserved-authority-definition, via: governed_by}
+  - {node: mgmt:capability/termination-decision, via: governed_by}
+  - {node: mgmt:journey/termination, via: used by journey}
+  - {node: mgmt:journey/failing-team-response, via: used by journey}
+  - {node: mgmt:journey/portfolio-review-cycle, via: used by journey}
+  - {node: mgmt:journey/enterprise-risk-reporting-cycle, via: used by journey}
+basis: Answer recorded 5 December 2026 (mgmt-termination-03, competency-questions.md)
+note: >-
+  Two starts, so a match shows only that one of them reaches each node; the Answer has the policy
+  govern the determination, its subdomain and reserved authority definition, and the invariant govern
+  the termination decision and reserved authority definition. The used-by-journey block returns every
+  journey that uses any node either rule governs, in any team, so the result is longer than the
+  Answer's four journeys (those that use the determination) and a match is weak there. Guarantees and
+  operations are contract and tool-design side.

@@ -1,0 +1,21 @@
+# Competency query mgmt-obligation-01 (template: dependency)
+# What must be true before Standards translates a regulatory requirement into a working standard at
+# stage 4, and must the obligation already be published in versioned form?
+# Start: mgmt:capability/regulatory-requirements-translation. Keeps the precedes block.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/regulatory-requirements-translation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,17 @@
+question: mgmt-wtplan-01
+kind: dependency
+template: dependency
+start: mgmt:capability/workplace-service-management
+must_contain:
+  - {node: mgmt:capability/workplace-technology-planning, via: parallel with}
+  - mgmt:capability/workplace-user-support
+must_not_contain:
+  - {node: mgmt:capability/workplace-technology-planning, via: required by}
+basis: Answer recorded 6 December 2026 (mgmt-wtplan-01, answered partly)
+note: >-
+  The recorded answer says the review can go on: the capability is only parallel with workplace
+  technology planning and no requires edge makes stage 2 wait for it. Workplace user support stays
+  in must_contain as a recorded gap: the support requests the measure rests on come from it, but no
+  typed edge joins the two, so the run shows it missing. The three preconditions (a planning point,
+  an approved support offering, defined measures and period) and the cost source are contract and
+  tools-file text, outside the graph test.

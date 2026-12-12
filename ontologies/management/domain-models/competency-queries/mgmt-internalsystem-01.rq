@@ -1,0 +1,26 @@
+# Competency query mgmt-internalsystem-01 (template: dependency)
+# What must be true before the requirements for a new or replacement internal system stand, and
+# does sourcing at stage 2 wait for them?
+# Start: mgmt:capability/workplace-technology-planning. Keeps the onward "required by" and "comes
+# before" blocks: the answer turns on sourcing only following the requirements, not requiring them.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/workplace-technology-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

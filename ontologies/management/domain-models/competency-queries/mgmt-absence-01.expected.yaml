@@ -1,0 +1,22 @@
+question: mgmt-absence-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/responsibility-deputy-cover
+  - mgmt:capability/workplace-health-and-safety
+must_contain:
+  - {node: mgmt:capability/obligations-register-publication, via: requires}
+  - {node: mgmt:capability/leave-administration, via: precedes}
+  - {node: mgmt:capability/leave-administration, via: parallel with}
+  - {node: mgmt:capability/responsibility-allocation, via: requires}
+must_not_contain:
+  - {node: mgmt:capability/leave-administration, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-absence-01, answered partly)
+note: >-
+  Two starts, so a match proves only that one of them reaches each node (the follow-up requires the
+  obligations register; leave administration precedes the cover and runs beside the follow-up).
+  Triggers, slot, onward, two-step and owner blocks removed. The cover contract's first
+  precondition names responsibility allocation, and the recorded Gap says no requires edge holds it,
+  so it is kept as a requires pair to show that gap. The Gap says leave administration "only"
+  precedes and runs beside, hence the must_not_contain pair. The "is known" conditions, the work
+  location and the error codes are contract text.

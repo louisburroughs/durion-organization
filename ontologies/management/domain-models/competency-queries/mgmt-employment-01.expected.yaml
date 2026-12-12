@@ -1,0 +1,29 @@
+question: mgmt-employment-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/payroll-processing
+  - mgmt:capability/payroll-tax-withholding
+  - mgmt:capability/benefits-administration
+must_contain:
+  - {node: mgmt:capability/employee-record-keeping, via: requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: mgmt:capability/new-hire-intake, via: requires two steps}
+  - {node: mgmt:capability/payroll-processing, via: parallel with}
+  - {node: mgmt:capability/payroll-tax-withholding, via: parallel with}
+  - {node: mgmt:capability/benefits-administration, via: parallel with}
+  - {node: mgmt:capability/obligations-register-publication, via: requires}
+  - {node: mgmt:capability/benefits-programme-design, via: requires}
+must_not_contain:
+  - {node: mgmt:capability/employment-agreements, via: requires two steps}
+  - {node: mgmt:capability/employment-eligibility-verification, via: requires two steps}
+basis: Answer recorded 4 December 2026 (mgmt-employment-01, answered partly)
+note: >-
+  Three starts, so a match proves only that one of them reaches each node. Onward, triggers, slot
+  and owner blocks removed. The record requires intake, so intake is expected one step further
+  ("requires two steps"). Obligations register publication and benefits programme design are the
+  two contract preconditions the recorded Gap says have no edge; they are kept in must_contain to
+  show that gap. The Answer says the agreement and the eligibility verification only precede the
+  record ("no source says the record needs" either), so they must not appear as preconditions of
+  the record. The employer-level conditions (EIN, Canadian payroll account) and the state payroll
+  tax registration gap are contract and journey text, not tested.

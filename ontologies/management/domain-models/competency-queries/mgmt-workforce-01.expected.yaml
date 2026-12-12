@@ -1,0 +1,27 @@
+question: mgmt-workforce-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/people-strategy
+  - mgmt:capability/workforce-planning
+  - mgmt:capability/pay-and-reward-decisions
+  - mgmt:capability/benefits-programme-design
+  - mgmt:capability/collective-separation-measures
+must_contain:
+  - {node: mgmt:capability/strategic-theme-setting, via: requires}
+  - {node: mgmt:capability/capital-allocation, via: requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: mgmt:capability/consensus-decision-making, via: precedes}
+  - {node: mgmt:capability/team-decision-recording, via: precedes}
+  - {node: mgmt:capability/workforce-planning, via: precedes}
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-workforce-01, answered partly)
+note: >-
+  Five starts, so a match proves only that one of them reaches each node (people strategy requires
+  theme setting, workforce planning requires capital allocation, pay and reward decisions require
+  the frameworks; workforce planning precedes collective separation measures). Optional blocks
+  removed. The Answer says, from the contracts, that the Management Team's agreement by consensus is
+  a condition; the recorded Gap says the graph holds it only as order (precedes, and a triggers edge
+  from workforce planning), so consensus decision-making is kept as a requires pair to show that
+  gap. The accountable role's approval, the error codes and the recorded cause of a measure are
+  contract text, not tested.

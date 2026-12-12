@@ -1,0 +1,16 @@
+question: mgmt-supplierclaim-01
+kind: dependency
+template: dependency
+start: mgmt:capability/lawsuit-and-claim-intake
+must_contain:
+  - {node: mgmt:capability/financial-fraud-investigation, via: precedes}
+  - {node: mgmt:capability/supplier-claim-pursuit, via: required by}
+must_not_contain:
+  - {node: mgmt:capability/financial-fraud-investigation, via: requires}
+basis: Answer recorded 6 December 2026 (mgmt-supplierclaim-01, answered partly), retested 10 and 11 December 2026
+note: >-
+  Flagged for retest (third and fourth open registers); the retests changed the hand-over row and
+  contract, not the edges, so the sets follow the recorded Answer. The investigation only precedes
+  intake (order, not dependency), and claim pursuit requires intake, so it cannot start from the
+  finding. The established findings and the hand-over contract and event are outside the graph
+  test.

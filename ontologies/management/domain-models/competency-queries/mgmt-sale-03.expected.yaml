@@ -1,0 +1,15 @@
+question: mgmt-sale-03
+kind: impact
+template: impact
+start: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+must_contain:
+  - {node: mgmt:capability/disclosure-policy, via: governed_by}
+  - {node: mgmt:capability/corporate-communications, via: governed_by}
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: governed_by}
+  - {node: mgmt:subdomain/governance, via: governed_by}
+  - {node: mgmt:subdomain/compliance, via: governed_by}
+basis: Answer recorded 5 December 2026 (mgmt-sale-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of five governed nodes (three capabilities, two subdomains); a longer
+  result shows a node governed since. Guarantees, scenarios, operations, error codes and the policy
+  entry's graph_nodes (the second half of the question) are catalog and tool-design side.

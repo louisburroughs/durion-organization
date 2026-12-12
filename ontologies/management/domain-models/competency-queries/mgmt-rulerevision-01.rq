@@ -1,0 +1,15 @@
+# Competency query mgmt-rulerevision-01 (template: dependency 0.5.0, no optional blocks)
+# What must be true before a revised operating rule is published at stage 5, and is that the same
+# moment as the rule coming into force for the teams?
+# Start: mgmt:capability/operating-procedure-documentation. Preconditions only.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/operating-procedure-documentation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+}

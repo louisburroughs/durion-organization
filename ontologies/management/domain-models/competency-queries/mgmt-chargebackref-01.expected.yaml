@@ -1,0 +1,17 @@
+question: mgmt-chargebackref-01
+kind: dependency
+template: dependency
+start: mgmt:capability/escalated-chargeback-takeover
+must_contain:
+  - {node: mgmt:capability/payment-dispute-handling, via: triggered by}
+  - {node: mgmt:capability/dispute-settlement-and-resolution, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/dispute-settlement-and-resolution, via: required by}
+basis: Answer recorded 6 December 2026 (mgmt-chargebackref-01, answered partly)
+note: >-
+  Payment dispute handling triggers the takeover, and the takeover only comes before dispute
+  settlement, whose precondition needs a claim recorded by intake (the Gap), so settlement does
+  not require the takeover. The takeover contract reports a requires edge to payment dispute
+  handling that the graph does not hold; which side is right is open, so no requires pair is set
+  either way. The hand-back, the evidence and the acceptance are contract preconditions, outside
+  the graph test.

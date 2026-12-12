@@ -1,0 +1,19 @@
+question: mgmt-partnership-01
+kind: dependency
+template: dependency
+start: mgmt:capability/strategic-partnership-planning
+must_contain:
+  - {node: mgmt:capability/strategic-theme-setting, via: requires}
+  - {node: mgmt:capability/sanctions-and-export-screening, via: comes before}
+  - {node: mgmt:capability/enterprise-risk-register, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/sanctions-and-export-screening, via: required by}
+  - {node: mgmt:capability/enterprise-risk-register, via: required by}
+basis: Answer recorded 6 December 2026 (mgmt-partnership-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. The Answer and Gap say both stage 2 edges are precedes (journey order only), so the two
+  capabilities come after the plan but do not wait for it as a precondition. The other preconditions
+  (a partner identified, the decision to pursue, the disclosure gate for what the partner is given)
+  are contract preconditions with no typed edge; the Gap's missing edges to stages 3 and 4 name no
+  node the Answer needs.

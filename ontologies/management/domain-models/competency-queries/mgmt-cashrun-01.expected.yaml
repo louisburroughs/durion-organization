@@ -1,0 +1,16 @@
+question: mgmt-cashrun-01
+kind: dependency
+template: dependency
+start: mgmt:capability/supplier-payment
+must_contain:
+  - {node: mgmt:capability/payment-run-planning, via: required by}
+  - {node: mgmt:capability/payment-run-planning, via: requires}
+  - mgmt:capability/supplier-invoice-processing
+basis: Answer recorded 5 December 2026 (mgmt-cashrun-01)
+note: >-
+  The Answer says payment run planning requires supplier payment (the run is scheduled once the
+  payments due are supplied), and that paying needs an approved run. The Gap says the graph holds the
+  first direction only, so the pair with via requires is kept in must_contain and shows that gap.
+  Matching the invoice is a precondition whose capability, supplier invoice processing, has no typed
+  edge to supplier payment (Gap), so it is also kept and shows as missing. Procurement passing the
+  purchase on, the bank's confirmation and the release are contract and tool-design side.

@@ -1,0 +1,19 @@
+question: mgmt-rulerevision-01
+kind: dependency
+template: dependency
+start: mgmt:capability/operating-procedure-documentation
+must_contain:
+  - {node: mgmt:capability/reserved-authority-definition, via: requires}
+  - {node: mgmt:capability/code-of-conduct-stewardship, via: requires}
+  - {node: mgmt:capability/conflict-of-interest-rule-setting, via: requires}
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/disclosure-policy, via: requires}
+  - {node: mgmt:capability/tmlu-procedure-stewardship, via: requires}
+basis: Answer recorded 5 December 2026 (mgmt-rulerevision-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. The first four are the Answer's requires edges. Disclosure policy and TMLU procedure
+  stewardship are the other two rule-setting capabilities of stage 2, whose requires edges the Gap
+  records as missing; they stay here and show as missing until the edges are added. The second half
+  of the question (publication and coming into force are two acts with no edge ordering them) and the
+  owner preconditions are contract and tool-design side.

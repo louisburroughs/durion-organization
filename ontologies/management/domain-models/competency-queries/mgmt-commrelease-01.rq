@@ -1,0 +1,36 @@
+# Competency query mgmt-commrelease-01 (template: dependency 0.5.0, blocks kept: triggers, onward required by, onward comes before, onward triggers)
+# What must be true before a briefing prepared at stage 1 for industry analysts or an industry group
+# is given, and does a walk through the graph from the briefing reach the disclosure gate at stage 2
+# and the approval and release at stages 3 and 4?
+# Start: mgmt:capability/industry-and-analyst-relations. One step in each direction.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/industry-and-analyst-relations> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

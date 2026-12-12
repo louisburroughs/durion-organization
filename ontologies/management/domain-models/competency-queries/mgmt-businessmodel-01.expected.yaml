@@ -1,0 +1,15 @@
+question: mgmt-businessmodel-01
+kind: dependency
+template: dependency
+start: mgmt:capability/business-model-development
+must_contain:
+  - {node: mgmt:capability/reserved-authority-definition, via: requires}
+  - {node: mgmt:capability/consensus-decision-making, via: comes before}
+  - {node: mgmt:role/chief-executive-officer, via: owned_by}
+basis: Answer recorded 5 December 2026 (mgmt-businessmodel-01, competency-questions.md)
+note: >-
+  Flagged for retest; retested 11 December 2026 for the cited codes only (mgmt5-068), result left as
+  recorded. The Answer has drafting (stage 3) come before the consensus decision (stage 4) by an
+  outgoing precedes, hence the onward block. The two contract preconditions (evidence, approval by
+  those with the right to change the model) and who may call the recording operation are contract and
+  tool-design side; the Gap's missing edge to board reporting is not part of the Answer's sets.

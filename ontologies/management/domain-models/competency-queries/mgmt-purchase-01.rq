@@ -1,0 +1,19 @@
+# Competency query mgmt-purchase-01 (template: custom)
+# What must be true before the spend on a Product Team's purchase is set against a budget at stage 7,
+# and which capability does that?
+# Start: pt:journey/product-purchase-to-payment. Returns the capabilities the journey uses at stage 7,
+# the only part of the answer the graph carries: the capability the stage names has no typed edge, so
+# no dependency template finds a precondition.
+# Label in ?via: stage 7.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/journey/product-purchase-to-payment> }
+  VALUES ?stageNo { 7 }
+  ?useEdge dv:from ?start ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  BIND("stage 7" AS ?via)
+}

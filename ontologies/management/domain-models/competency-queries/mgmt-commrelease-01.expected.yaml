@@ -1,0 +1,17 @@
+question: mgmt-commrelease-01
+kind: dependency
+template: dependency
+start: mgmt:capability/industry-and-analyst-relations
+must_contain:
+  - {node: mgmt:capability/disclosure-policy, via: requires}
+  - {node: mgmt:capability/outbound-disclosure-compliance-check, via: requires}
+must_not_contain:
+  - mgmt:capability/corporate-communications
+  - mgmt:capability/media-relations
+basis: Answer recorded 6 December 2026 (mgmt-commrelease-01, competency-questions.md)
+note: >-
+  The question asks what a walk from the briefing misses: the Answer says it reaches stage 2 (both
+  requires edges) and stops there, with no edge to Corporate communications or Media relations, so
+  those two are in must_not_contain (the README's exception). The onward blocks are kept so the query
+  could reach them by one edge in either direction; the walk is one step, as the Answer reads it. The
+  contract preconditions (corporate name, no internal plan exposed) are contract side.

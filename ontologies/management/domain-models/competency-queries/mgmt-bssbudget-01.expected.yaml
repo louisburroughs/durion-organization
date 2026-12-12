@@ -1,0 +1,16 @@
+question: mgmt-bssbudget-01
+kind: dependency
+template: dependency
+start: mgmt:capability/team-purchase-payment
+must_contain:
+  - {node: mgmt:capability/payment-run-planning, via: requires}
+  - bss:capability/operating-budget-management
+basis: Answer recorded 5 December 2026 (mgmt-bssbudget-01), retested 11 December 2026 (fifth open register, mgmt5-068)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 changed only error codes. The Answer's
+  preconditions are an approved payment run (precondition 2, resting on payment run planning) and a
+  purchase the team made within its limits and passed on (in this journey, Business Support's
+  operating budget management at the same stage). The Gap says no typed edge joins team purchase
+  payment to either, so both are kept in must_contain and show that gap. The team's accounts in the
+  books, the Product-Team-only scope and the error codes are contract and tool-design side and are
+  not tested.

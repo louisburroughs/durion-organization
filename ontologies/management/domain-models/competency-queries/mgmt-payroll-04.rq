@@ -1,0 +1,23 @@
+# Competency query mgmt-payroll-04 (template: impact)
+# If the wage and hour rules published for a place where an employee works change, or the rule
+# 'Payments are made within the cash plan' changes, which capabilities, guarantees and operations of
+# stages 1, 2 and 4 have to be reviewed?
+# Start: mgmt:policy/obligations-published-once-for-every-domain (the rule behind published wage and
+# hour rules), kept to stages 1, 2 and 4 of mgmt:journey/payroll-run. The cash-plan rule has no
+# Rule node, so it cannot be a start.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/obligations-published-once-for-every-domain> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/payroll-run> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 1 2 4 }
+}

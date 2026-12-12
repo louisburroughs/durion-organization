@@ -1,0 +1,22 @@
+# Competency query mgmt-tradeadvice-01 (template: dependency)
+# What must be true before a trade question that has reached stage 4 can be screened under the
+# programme, and can it be true today?
+# Start: mgmt:capability/sanctions-and-export-screening. Follows its outgoing `requires` and
+# `requires` one step further (whether the programme itself waits for anything, such as Business
+# Support's advice). One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/sanctions-and-export-screening> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

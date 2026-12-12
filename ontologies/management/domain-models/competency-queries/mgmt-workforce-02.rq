@@ -1,0 +1,28 @@
+# Competency query mgmt-workforce-02 (template: placement)
+# Where do the people strategy, the workforce plan, pay and reward decisions, benefits programme
+# design and collective separation measures sit, which role is accountable for each, and who
+# approves?
+# Start: the five Human Resources capabilities of mgmt:journey/people-strategy-and-workforce-planning.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/people-strategy>
+    <https://ontology.durion.invalid/mgmt/capability/workforce-planning>
+    <https://ontology.durion.invalid/mgmt/capability/pay-and-reward-decisions>
+    <https://ontology.durion.invalid/mgmt/capability/benefits-programme-design>
+    <https://ontology.durion.invalid/mgmt/capability/collective-separation-measures>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

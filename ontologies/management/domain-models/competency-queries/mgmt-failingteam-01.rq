@@ -1,0 +1,21 @@
+# Competency query mgmt-failingteam-01 (template: dependency 0.5.0, blocks kept: precedes)
+# What must be true before cover is arranged as the response to a team determined to be failing at
+# stage 4, and does it wait for the determination at stage 3?
+# Start: mgmt:capability/product-cover-arrangement.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/product-cover-arrangement> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

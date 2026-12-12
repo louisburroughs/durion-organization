@@ -1,0 +1,23 @@
+# Competency query mgmt-readiness-01 (template: dependency 0.5.0, blocks kept: owner)
+# What must be true before a member is chosen in Product portfolio management for a new Product
+# Team or for one being rebuilt, and which role is accountable for the choice?
+# Start: mgmt:capability/venture-establishment and mgmt:capability/product-team-rebuilding.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/venture-establishment>
+    <https://ontology.durion.invalid/mgmt/capability/product-team-rebuilding>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

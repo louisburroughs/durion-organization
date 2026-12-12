@@ -1,0 +1,16 @@
+question: mgmt-corppurchase-03
+kind: impact
+template: impact
+start:
+  - mgmt:policy/corporate-buying-sits-in-procurement
+  - mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+must_contain:
+  - mgmt:capability/supplier-invoice-processing
+  - mgmt:capability/corporate-capital-spending-planning
+basis: Answer recorded 5 December 2026 (mgmt-corppurchase-03, answered partly)
+note: >-
+  Two starts, so a match proves only that one of the policies reaches each capability; the answer
+  has invoice processing governed by the buying policy and capital spending planning by both. The
+  guarantees and operations the question asks for are in the contracts and tools files, not the
+  graph, and the graph holds no nodes for them. The graph-contract disagreement in the Gap (invoice
+  processing also governed by the books policy) does not touch these starts.

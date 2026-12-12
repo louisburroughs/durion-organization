@@ -1,0 +1,24 @@
+# Competency query mgmt-opbudget-03 (template: impact)
+# If the policy 'Books kept per team and consolidated' changes, which guarantees, scenarios and
+# operations have to be reviewed, and does the change reach the team's budget or the journey's
+# stage 6?
+# Start: mgmt:policy/books-kept-per-team-and-consolidated. No journey block: the used-by-journey
+# block shows how pt:journey/operating-budget-setting is reached.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/books-kept-per-team-and-consolidated> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

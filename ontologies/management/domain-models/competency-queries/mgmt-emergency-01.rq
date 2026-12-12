@@ -1,0 +1,16 @@
+# Competency query mgmt-emergency-01 (template: dependency)
+# What must be true before what a declared emergency showed is recorded against the corporate
+# continuity plan at stage 7, and does that wait for the emergency's closure at stage 6?
+# Start: mgmt:capability/continuity-plan-exercising. Follows its outgoing `requires` only: the
+# question asks for preconditions. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/continuity-plan-exercising> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+}

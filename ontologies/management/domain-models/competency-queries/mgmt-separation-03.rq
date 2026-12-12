@@ -1,0 +1,17 @@
+# Competency query mgmt-separation-03 (template: impact; no journey filter)
+# If the invariant 'Only the Management Team ends employment' changes, which capabilities,
+# contracts, guarantees and error codes of this journey have to be reviewed?
+# Start: mgmt:invariant/only-management-ends-employment. The journey block is left out because the
+# Answer names a capability the journey's uses edges may not hold (well-being programmes) and nodes
+# outside the journey.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/invariant/only-management-ends-employment> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

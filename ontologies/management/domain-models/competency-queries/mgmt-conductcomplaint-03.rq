@@ -1,0 +1,21 @@
+# Competency query mgmt-conductcomplaint-03 (template: impact; stage block)
+# If the policy "Complaints about Management Team members are received in Governance" changes, what
+# at stages 1 and 2 has to be reviewed, and can it be found from the rule?
+# Start: mgmt:policy/complaints-about-management-team-members-received-in-governance; journey
+# mgmt:journey/conduct-complaint, stages 1 and 2.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/complaints-about-management-team-members-received-in-governance> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/conduct-complaint> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 1 2 }
+}
