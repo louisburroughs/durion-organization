@@ -1,0 +1,10 @@
+question: pt-health-03
+kind: impact
+template: impact
+start: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+must_contain:
+  - pt:capability/account-health-monitoring
+must_not_contain:
+  - pt:capability/product-p-l-review
+basis: Answer recorded 6 December 2026
+note: The Answer is a closed list of one capability; expect 1 row. Product P&L review is in the journey and is not governed by the policy (Gap). The capabilities the same check reaches outside this journey are dropped by the journey block and are not tested; guarantee 4, the not-permitted row and the operations are contract and tool-design text.

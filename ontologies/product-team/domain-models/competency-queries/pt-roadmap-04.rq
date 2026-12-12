@@ -1,0 +1,13 @@
+# Competency query pt-roadmap-04 (template: impact, slot, documents and terms blocks removed)
+# If the invariant 'consensus, not voting' changed, which capabilities used by
+# pt:journey/roadmap-cycle would an impact check reach?
+# Start: pt:invariant/consensus-not-voting. Follows incoming `governed_by`, kept where the journey
+# `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
+  ?answer dv:governed_by ?start .
+  BIND("governed_by" AS ?via)
+  <https://ontology.durion.invalid/pt/journey/roadmap-cycle> dv:uses ?answer .
+}

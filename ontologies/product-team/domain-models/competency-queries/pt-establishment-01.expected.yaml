@@ -1,0 +1,10 @@
+question: pt-establishment-01
+kind: dependency
+template: dependency
+start: pt:capability/tmlu-record-keeping
+must_contain:
+  - {node: pt:capability/tmlu-negotiation, via: precedes}
+must_not_contain:
+  - {node: pt:capability/tmlu-negotiation, via: requires}
+basis: Answer recorded 5 December 2026
+note: The recorded Gap says the edge is precedes, not requires, because holds and disposal need no negotiation, hence the pairs. The first half of precondition 1 (the person is a member) names no capability and has no edge, so nothing is expected for it. The graph also holds consensus-decision-making precedes tmlu-record-keeping from another journey; the answer does not count it, so it is neither required nor excluded. Business Support's facilitation at stages 1 to 3 has no edge here. Inputs, error codes and events are tool-design text, not tested.

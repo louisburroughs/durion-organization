@@ -1,0 +1,39 @@
+# Competency query pt-rebuild-02 (template: placement)
+# Where do the team's three capabilities in a rebuild sit, which role is accountable for each, which
+# roles may call each operation, what may an AI agent do, and do the journey's stage roles match?
+# Start: pt:capability/key-dependency-tracking, pt:capability/product-handover and
+# pt:capability/tmlu-negotiation. Follows `part_of` up to the domain, `owned_by`, contributing roles
+# and the roles stage 5 of mgmt:journey/product-team-rebuild lists. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/key-dependency-tracking>
+    <https://ontology.durion.invalid/pt/capability/product-handover>
+    <https://ontology.durion.invalid/pt/capability/tmlu-negotiation>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/mgmt/journey/product-team-rebuild> dvp:stage ?stageNode .
+    ?stageNode dvp:order 5 ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

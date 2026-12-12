@@ -1,0 +1,22 @@
+question: pt-rebuild-02
+kind: placement
+template: placement
+start:
+  - pt:capability/key-dependency-tracking
+  - pt:capability/product-handover
+  - pt:capability/tmlu-negotiation
+must_contain:
+  - {node: pt:subdomain/product-succession-continuity, via: part_of}
+  - {node: pt:domain/product-evolution, via: part_of}
+  - {node: pt:subdomain/responsibilities-tmlus, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/continuity-steward, via: owned_by}
+  - {node: pt:role/tmlu-steward, via: owned_by}
+  - {node: pt:role/profit-participation-steward, via: contributes}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+  - {node: bss:role/tmlu-facilitator, via: stage role}
+  - {node: pt:role/tmlu-steward, via: stage role}
+must_not_contain:
+  - {node: pt:role/consensus-facilitator, via: stage role}
+basis: Answer recorded 5 December 2026
+note: Three starts, so the merged result does not say which capability each row belongs to (the first subdomain and the continuity steward are Key dependency tracking's and Product handover's; the rest TMLU negotiation's). The stage-roles block covers stage 5 only, where the recorded Gap says the consensus facilitator, who may ask for the facilitation, is not named; stage 1 (mgmt:role/portfolio-steward) is not tested, as the template takes one stage. Callers, modes, AI-agent flags and bundles are tool-design text and are not tested.

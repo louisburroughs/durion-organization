@@ -1,0 +1,12 @@
+question: pt-access-02
+kind: placement
+template: placement
+start: pt:capability/member-departure-handling
+must_contain:
+  - {node: pt:subdomain/membership-hiring, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/membership-coordinator, via: owned_by}
+  - {node: pt:role/tmlu-steward, via: contributes}
+  - {node: pt:role/continuity-steward, via: contributes}
+basis: Answer recorded 5 December 2026
+note: Stage-roles block removed, as the question does not ask for them (the recorded Gap notes that stage 5 of bss:journey/person-access-lifecycle names no Product Team role). Callers, AI-agent flags, on_behalf_of and guarantee 8 are tool-design and contract text; the mode is a node property the template does not return. Neither is tested.

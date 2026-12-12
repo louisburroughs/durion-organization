@@ -1,0 +1,21 @@
+# Competency query pt-agreement-01 (template: dependency)
+# What must be true about members' personal stakes before the team agrees a TMLU by consensus at
+# stage 3, which capability makes it true, and does the consensus decision depend on it?
+# Start: pt:capability/consensus-decision-making (the decision the question asks about). Follows its
+# outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/consensus-decision-making> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

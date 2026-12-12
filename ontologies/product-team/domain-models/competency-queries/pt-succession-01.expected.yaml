@@ -1,0 +1,14 @@
+question: pt-succession-01
+kind: dependency
+template: dependency
+start: pt:capability/customer-off-boarding
+must_contain:
+  - {node: mgmt:capability/product-succession-and-retirement, via: precedes}
+  - {node: bss:capability/contract-ending-and-transfer-support, via: precedes}
+  - {node: bss:capability/subscription-end-data-handling, via: requires}
+  - bss:capability/off-boarding-process-development
+  - pt:capability/customer-contract-register
+must_not_contain:
+  - {node: mgmt:capability/product-succession-and-retirement, via: requires}
+basis: Answer recorded 5 December 2026
+note: The decided retirement is precedes and not requires (Answer). The recorded Gap says three dependencies are not held as the contract states them, and each is kept to show it. Subscription-end data handling is held only as precedes where precondition 3 makes it a precondition, so the requires pair fails until the edge changes. Off-boarding process development (precondition 2) and the customer contract register have no typed edge at all. The case approval by the Customer success partner is an input from a role and is not tested.

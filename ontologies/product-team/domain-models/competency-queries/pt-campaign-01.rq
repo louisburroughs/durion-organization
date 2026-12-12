@@ -1,0 +1,34 @@
+# Competency query pt-campaign-01 (template: custom)
+# What must be true before the committed marketing fund reaches campaign planning at stage 2, and
+# which capability makes each of those things true?
+# Start: pt:capability/marketing-fund-allocation. Union of the dependency template (outgoing
+# `requires`, incoming `precedes`) and the reverse-dependency template (incoming `requires`,
+# outgoing `precedes`), with both templates' ?via labels. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/marketing-fund-allocation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # A capability that requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A capability the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

@@ -1,0 +1,30 @@
+# Competency query pt-secincident-01 (template: reverse-dependency, journey block removed)
+# From a customer's report confirmed in Customer support at stage 1, does a graph traversal carry
+# it to Security incident response at stage 2?
+# Start: pt:capability/incident-intake-and-reporting and pt:capability/incident-response (the two
+# steps of the path the tool designs give). Follows incoming `requires`, outgoing `precedes` and
+# outgoing `triggers` in all graphs. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/incident-intake-and-reporting>
+    <https://ontology.durion.invalid/pt/capability/incident-response>
+  }
+  {
+    # A capability that requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A capability the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

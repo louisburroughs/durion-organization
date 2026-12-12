@@ -1,0 +1,36 @@
+# Competency query pt-absence-02 (template: placement)
+# Where does the team's part of stage 3 sit, which role is accountable for it, which roles may call
+# each of its operations, what may an AI agent do without a person, and does the journey's stage
+# name the same role?
+# Start: pt:capability/long-absence-cover. Follows `part_of` up to the domain, `owned_by`,
+# contributing roles and the roles stage 3 of mgmt:journey/long-absence lists. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/long-absence-cover> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/mgmt/journey/long-absence> dvp:stage ?stageNode .
+    ?stageNode dvp:order 3 ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

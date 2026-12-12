@@ -1,0 +1,14 @@
+question: pt-tooling-01
+kind: dependency
+template: dependency
+start: pt:capability/delivery-pipeline-operation
+must_contain:
+  - {node: pt:capability/feature-implementation, via: precedes}
+  - {node: pt:capability/mandatory-change-planning, via: requires}
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+  - {node: tech:capability/mandatory-change-tooling, via: precedes}
+  - pt:capability/release-deployment
+must_not_contain:
+  - {node: tech:capability/mandatory-change-tooling, via: requires}
+basis: Answer recorded 6 December 2026
+note: The declaration is reached in two requires steps, through Mandatory change planning; the built change and the Technical Team's tooling only come before. Release deployment makes precondition 4 true, but the recorded Gap says no typed edge joins it to Delivery pipeline operation, so it is kept here and the run shows the gap. The Delivery engineer's approval is within the capability and is not tested.

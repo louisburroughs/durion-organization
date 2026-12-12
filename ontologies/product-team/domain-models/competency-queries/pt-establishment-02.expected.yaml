@@ -1,0 +1,15 @@
+question: pt-establishment-02
+kind: placement
+template: placement
+start: pt:capability/tmlu-record-keeping
+must_contain:
+  - {node: pt:subdomain/responsibilities-tmlus, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/tmlu-steward, via: owned_by}
+  - {node: pt:role/tmlu-steward, via: stage role}
+must_not_contain:
+  - {node: pt:role/work-coordinator, via: contributes}
+  - {node: pt:role/membership-coordinator, via: contributes}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+basis: Answer recorded 5 December 2026
+note: The recorded answer says no other role relates_to the capability; the three roles in must_not_contain may call check-tmlu-record (a tool-design fact) and are the ones a later contributing edge would most likely add. Stage 4 of bss:journey/tmlu-establishment-for-new-member. The governing rules are in the answer but outside the placement template. Callers, modes and AI-agent flags are tool-design text, not tested.

@@ -1,0 +1,11 @@
+question: pt-tradeadv-01
+kind: dependency
+template: dependency
+start: pt:capability/product-trade-classification
+must_contain:
+  - {node: mgmt:capability/trade-compliance-programme, via: requires}
+  - {node: bss:capability/trade-compliance-advice, via: precedes}
+must_not_contain:
+  - {node: bss:capability/trade-compliance-advice, via: requires}
+basis: Answer recorded 6 December 2026
+note: The programme's published guidance is a precondition; advice only comes before, and the team classifies with or without it. The trigger, the product's characteristics and the Product engineer's approval have no producing capability and are not tested; the stage-order clash in the recorded Gap is about props.stage, not edges.

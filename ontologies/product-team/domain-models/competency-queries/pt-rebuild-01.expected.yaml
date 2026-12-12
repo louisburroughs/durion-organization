@@ -1,0 +1,15 @@
+question: pt-rebuild-01
+kind: dependency
+template: dependency
+start: pt:capability/tmlu-negotiation
+must_contain:
+  - {node: pt:capability/new-member-onboarding, via: precedes}
+  - {node: pt:capability/team-rebuild-cooperation, via: precedes}
+  - {node: pt:capability/product-handover, via: precedes}
+  - pt:capability/bonus-structure-design
+must_not_contain:
+  - {node: pt:capability/new-member-onboarding, via: requires}
+  - {node: pt:capability/team-rebuild-cooperation, via: requires}
+  - {node: pt:capability/product-handover, via: requires}
+basis: Answer recorded 5 December 2026
+note: The recorded answer gives onboarding and rebuild cooperation as precedes ('Not requires') and product handover as mere order, hence the pairs. It names pt:capability/bonus-structure-design as making precondition 4 true, while the recorded Gap says TMLU negotiation has no outgoing requires edge; it is kept, by any path, so the run shows whether any edge joins them. Facilitation runs beside it (parallel_with), which the template does not follow. Preconditions 2 and 3, the error codes and who holds the team's side in a rebuilt team are contract and tool-design text, not tested.

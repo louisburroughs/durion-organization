@@ -1,0 +1,23 @@
+# Competency query pt-rebuild-03 (template: impact)
+# If the Management Team's policy 'first members and rebuilding sit in Product portfolio management'
+# changed, which of the Product Team's capabilities in this journey would an impact check reach, and
+# which would it miss?
+# Start: mgmt:policy/first-members-and-rebuilding-in-portfolio. Follows incoming `governed_by` in all
+# graphs and the governed nodes' documents (`documented_by`); no journey filter, as the recorded
+# answer counts nodes the journey does not use. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/first-members-and-rebuilding-in-portfolio> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

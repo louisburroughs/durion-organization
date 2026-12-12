@@ -1,0 +1,11 @@
+question: pt-campaign-02
+kind: impact
+template: impact
+start: pt:policy/team-allocates-its-own-profit-participation
+must_contain:
+  - pt:capability/profit-share-allocation
+  - pt:capability/marketing-fund-allocation
+must_not_contain:
+  - pt:capability/campaign-management
+basis: Answer recorded 5 December 2026
+note: Journey pt:journey/marketing-campaign. The question asks what the check would miss, and the answer says it misses Campaign management (used at stages 2 and 5, not governed_by the policy), hence must_not_contain. The recorded Gap calls that a missing edge; if the edge is added this entry fails and the recorded answer should be revisited, not the query. pt:subdomain/profit-participation-allocation, which the answer also names, is not used by the journey, so the journey block drops it; it is left out. Slot, documents and terms blocks removed. Which points of the policy each guarantee rests on is contract text and is not tested.

@@ -1,0 +1,22 @@
+# Competency query pt-tooling-01 (template: dependency, triggers block removed)
+# What must be true before the team's pipeline runs a declared mandatory change at stage 5, and
+# does a traversal of `requires` from Delivery pipeline operation reach all of it?
+# Start: pt:capability/delivery-pipeline-operation. Follows outgoing `requires` and one more
+# `requires` step (the recorded How follows on through Mandatory change planning), and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/delivery-pipeline-operation> }
+  {
+    # What the start requires, and what that requires.
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

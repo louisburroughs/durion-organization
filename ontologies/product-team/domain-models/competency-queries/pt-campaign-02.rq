@@ -1,0 +1,17 @@
+# Competency query pt-campaign-02 (template: impact)
+# If the Product Team's policy 'The team allocates its own profit participation' changed, which
+# capabilities used by this journey would an impact check reach, and which that rely on it would it
+# miss?
+# Start: pt:policy/team-allocates-its-own-profit-participation. Follows incoming `governed_by`, kept
+# where pt:journey/marketing-campaign `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/team-allocates-its-own-profit-participation> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/marketing-campaign> dv:uses ?answer .
+}

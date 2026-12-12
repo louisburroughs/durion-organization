@@ -1,0 +1,16 @@
+question: pt-succession-03
+kind: impact
+template: impact
+start: pt:policy/team-carries-out-customer-off-boarding
+must_contain:
+  - pt:capability/customer-off-boarding
+  - pt:subdomain/customer-success-accounts
+must_not_contain:
+  - pt:capability/customer-environment-closure
+  - pt:capability/subscription-order-handling
+  - bss:capability/off-boarding-process-development
+  - bss:capability/subscription-end-data-handling
+  - tech:capability/customer-off-boarding-automation-tooling
+  - pt:capability/product-retirement-execution
+basis: Answer recorded 5 December 2026
+note: Journey block removed because the question asks about every team. The Answer is a closed list of two nodes; expect 2 rows. The question also asks which it would miss, and the recorded Answer and Gap name the six in must_not_contain as not reached although the rule's statements name their work; if a governed_by edge is added to any of them, the owning agent revisits this file. The comparison with the retention rule is not tested.
