@@ -21,4 +21,7 @@ note: >-
   change what the run shows. Two starts, so a match proves only that one start reaches each node;
   the register can be "precedes" or "requires" only from the investment-case start, and the three
   reporting capabilities only from the register start. The register's own preconditions
-  (taxonomy, thresholds, revenue data) are contract text and are not tested.
+  (taxonomy, thresholds, revenue data) are contract text and are not tested. Retest 12 December
+  2026: the financial risk report no longer precedes the register; it precedes the team's risk
+  report (pt:capability/team-risk-reporting, leftovers L3). The sets are left as recorded, so the
+  difference shows the change.

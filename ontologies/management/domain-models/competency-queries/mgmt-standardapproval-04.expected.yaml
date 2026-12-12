@@ -26,3 +26,7 @@ note: >-
   transition rules for a new version and what happens to earlier checks stop at an undecided code
   in the contracts, outside the graph test; the capabilities that rely on the requirements have no
   edge to the approvals (parked), so none is listed.
+  Retest 12 December 2026: the missing "comes before (ai agent)" pair is the recorded gap. The two
+  missing Technical journeys are a graph change: following decision Shared Operations 1 (carried
+  through 9 December 2026), they use technical standards approval for the decision instead. Sets
+  left as the recorded answer states them.

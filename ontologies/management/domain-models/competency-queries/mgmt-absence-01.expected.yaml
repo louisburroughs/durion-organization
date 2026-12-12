@@ -20,3 +20,8 @@ note: >-
   so it is kept as a requires pair to show that gap. The Gap says leave administration "only"
   precedes and runs beside, hence the must_not_contain pair. The "is known" conditions, the work
   location and the error codes are contract text.
+  Retest 12 December 2026 (batch 3 run). responsibility-allocation missing is the recorded gap.
+  leave-administration via precedes is missing because the graph changed: leave administration
+  now triggers deputy cover, replacing precedes (open-register-2 confirm-apply, Q-048 and W-24,
+  10 December 2026), so the Answer's "only precedes"
+  no longer holds. Sets left as recorded; see the retest line on the question.

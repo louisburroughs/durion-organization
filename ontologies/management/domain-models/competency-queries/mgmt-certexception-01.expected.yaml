@@ -13,3 +13,7 @@ note: >-
   its subdomain, which this template does not follow, so it is listed as a plain id and stays as a
   recorded gap until a typed edge carries it. The journey does not use it (also a recorded gap).
   Precondition 1 and guarantee 4 are contract text, outside the graph test.
+  Retest 12 December 2026: decision Shared Operations 3 (carried through 9 December 2026) sends
+  certification findings to Compliance and removed the precedes edge from certification and
+  external audits, so that pair is missing; the advice is now reached by requires, closing that gap.
+  Sets left as the recorded answer states them.

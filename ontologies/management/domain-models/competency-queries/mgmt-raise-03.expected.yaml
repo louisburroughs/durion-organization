@@ -19,3 +19,7 @@ note: >-
   support, at stage 4, is not governed_by the policy, so it is in must_not_contain. Corporate
   communications and the subdomains Governance and Compliance are outside the journey and are
   dropped by the journey block. Preconditions and guarantees are contract side and are not tested.
+  Retest 12 December 2026 (run of batch 3) - regulatory filings and inspections is still governed_by
+  the policy but the journey no longer uses it; stage 6 dropped it (open register items mgmt-058 and
+  L5, 9 December 2026, as recorded under mgmt-raise-02). The graph changed after the Answer, so the
+  set is kept and the question carries a retest note.

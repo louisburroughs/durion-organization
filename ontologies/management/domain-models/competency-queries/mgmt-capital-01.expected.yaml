@@ -17,3 +17,8 @@ note: >-
   borrowing capacity, and the forecast's own conditions (receipts, actuals, approval), rest on the
   contract and tool design and are not tested; the parallel_with edge between the two stage 2
   capabilities does not touch the start.
+  Retest 12 December 2026 (run of batch 3) - investment case management is now returned by requires
+  and not by precedes. The graph's requires edge cites the context map (Product portfolio management
+  to Capital planning) and capital allocation's contract precondition 2; no dated decision for it was
+  found. The graph changed after the Answer, so the sets are kept and the question carries a retest
+  note.

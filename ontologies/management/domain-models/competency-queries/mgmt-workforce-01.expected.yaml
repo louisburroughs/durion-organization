@@ -25,3 +25,7 @@ note: >-
   from workforce planning), so consensus decision-making is kept as a requires pair to show that
   gap. The accountable role's approval, the error codes and the recorded cause of a measure are
   contract text, not tested.
+  Retest 12 December 2026 (batch 3 run). consensus-decision-making via requires is missing; that is
+  the recorded gap. capital-allocation via requires is missing because the graph changed: the edge
+  was removed (decisions-steward-survey.md, Human Resources 15; stage 1 dropped the funding
+  envelopes). Sets left as recorded; see the retest line on the question.

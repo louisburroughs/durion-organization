@@ -25,3 +25,9 @@ note: >-
   from the first start and by comes before from the second. With two starts a match proves only that
   one of them reaches each node. Whether the missing edge is intended is with the steward
   (mgmt.undecided.supplier-risk-before-contract).
+  Retest 12 December 2026 (run of batch 3) - shared vendor contract ownership now requires supplier
+  risk and exit planning (Shared Operations 5 and 6, steward survey decisions, 7 December 2026), so
+  it is returned by required by and not by comes before, and the Answer's "no" for signing no longer
+  holds. No parallel_with edge now joins billing provider management and billing service
+  configuration; no decision for its removal was found. The graph changed after the Answer, so the
+  sets are kept and the question carries a retest note.

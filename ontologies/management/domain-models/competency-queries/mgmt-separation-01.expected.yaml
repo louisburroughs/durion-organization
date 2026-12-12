@@ -23,3 +23,8 @@ note: >-
   graph, so the measure (before the decision) and execution (before the close-out) are kept as
   requires pairs to show that gap. The employment record, Compliance's obligations, the notices and
   the approvals are contract text and name no further node.
+  Retest 12 December 2026 (batch 3 run). collective-separation-measures and termination-execution
+  via requires are missing; that is the recorded gap. payroll-processing and benefits-administration
+  via precedes are missing because the graph changed: offboarding now triggers payroll processing
+  (decisions-steward-survey.md, Human Resources 2), so pay comes after offboarding, not before.
+  Sets left as recorded; see the retest line on the question.

@@ -16,3 +16,6 @@ note: >-
   Later decisions may have changed stage 7 (whether it should use Team spend reporting instead was with
   the steward), so a difference on the last two nodes is a retest signal, not necessarily a graph error.
   The two preconditions (an operating budget, a spend report issued) are contract text, not tested.
+  Retest 12 December 2026 - the run showed budget spend tracking missing and Team spend reporting
+  returned at stage 7; the graph changed after the Answer (steward survey knock-on, 9 December 2026,
+  TM 17). Sets left as recorded until the question is retested.

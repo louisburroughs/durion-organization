@@ -15,3 +15,6 @@ note: >-
   parallel_with. The onward "comes before" block is kept so the run shows whether that has changed.
   The four preconditions, guarantees 4 and 5 and the missing governed_by edge to "Only approved
   standards bind teams" (no Rule node) are outside the graph test.
+  Retest 12 December 2026: following decision Service Management 5, the edge to service agreement
+  management is now precedes ("comes before"), not parallel_with, so the recorded gap is closed.
+  Sets left as the recorded answer states them.

@@ -18,3 +18,7 @@ note: >-
   precedes then requires. Per the Answer and Gap, the team's agreement is only order (precedes) in the
   graph and consensus is not a direct requires of the sharing, hence the must_not_contain pairs. Which
   improvements may be shown and the error codes are contract text.
+  Retest 12 December 2026 - the run showed the walk organisation missing as requires and consensus
+  returned as requires; the graph changed after the Answer (steward survey knock-on, 9 December 2026,
+  TM 4 added sharing requires consensus; CA 9 to 11 changed the edge to the walk organisation from
+  requires to triggers). Sets left as recorded until the question is retested.
