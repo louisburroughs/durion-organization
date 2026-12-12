@@ -1,40 +1,33 @@
 #!/usr/bin/env python3
-"""Compare the graph checks of validate_graphs.py with the same checks written as SHACL shapes
-(wave 8 of the semantic-tooling migration: the parallel run).
+"""The seeded faults for the graph checks (groups A to D, A1 to D17, in
+ontologies/_schemas/shapes/graph-checks.ttl).
 
-The shapes are in ontologies/_schemas/shapes/graph-checks.ttl (A1 to D17). Each shape's message is
-the Python message without the node id in front, so a finding is matched by its level, its node and its
-text. A Python error is a shape of severity Warning, a Python warning one of severity Info.
+The graph checks were Python in scripts/validate_graphs.py until wave 9 of the semantic-tooling migration
+retired them (The Board, for Governance, 12 December 2026); validate_graphs.py now runs them as shapes. In
+wave 8 each Python check and its shape caught every fault below with the same findings, five runs in a row
+on main. The Python checks' findings for each fault, from their last run, are kept in
+ontologies/_schemas/shapes/graph-checks.seeded.yaml. This script plants each fault in a copy of the
+graphs and checks that the shapes still give exactly those findings, so a change to a shape that loses or
+adds a finding shows at once.
 
-Two runs:
-- on the real graphs: every Python message has a SHACL finding with the same node and text, and the
-  other way round;
-- on the seeded faults (--seeded): a copy of the graphs with one deliberate fault each, one or more per
-  check. Each fault must be caught by its check in both, and the two must report the same findings
-  (a fault often sets off other checks too: those must match as well).
-
-A message the shapes cannot see (a file that does not load through the models, or one the JSON Schema
-rejects) stays in Python ("What stays in Python" in the migration plan); it is listed, not counted as a
-difference.
+A fault is a copy of the graphs with one deliberate error. A fault often sets off other checks too (a stage
+out of order also leaves capabilities in the wrong stage); those findings must match as well.
 
 Usage:
-  python3 scripts/compare_checks.py              the real graphs
-  python3 scripts/compare_checks.py --seeded     the seeded faults too (about ten minutes on four cores)
-  python3 scripts/compare_checks.py --seeded --only B3,C7    only the faults for these checks
-  python3 scripts/compare_checks.py --seeded --shard 2/4     every fourth fault, starting with the second,
-                                                             so N jobs share the faults; the real graphs
-                                                             are compared in shard 1 only
-Exit status 1 if any finding differs or a seeded fault is missed. Needs PyYAML, Pydantic v2, rdflib and
+  python3 scripts/seeded_graph_checks.py                    every fault (a few minutes on four cores)
+  python3 scripts/seeded_graph_checks.py --only B3,C7       only the faults for these checks
+  python3 scripts/seeded_graph_checks.py --shard 2/4        every fourth fault, starting with the second
+  python3 scripts/seeded_graph_checks.py --record           write the findings of faults with none recorded
+                                                            (a new fault only; review them before committing)
+Exit status 1 if a fault's findings differ from the recorded ones. Needs PyYAML, Pydantic v2, rdflib and
 pySHACL.
 """
 from __future__ import annotations
 
-import collections, concurrent.futures, copy, pathlib, re, shutil, subprocess, sys, tempfile
+import collections, concurrent.futures, copy, pathlib, sys, tempfile
 
 import yaml
-from pydantic import ValidationError
-from pyshacl import validate
-from rdflib import RDF, Graph
+from rdflib import Graph
 
 import export_rdf as ex
 import models
@@ -42,72 +35,8 @@ import validate_shapes as vs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHECKS = ROOT / "ontologies" / "_schemas" / "shapes" / "graph-checks.ttl"
-NODE = re.compile(r"^([a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*): (.*)$")
-FILE = re.compile(r"^(ontologies/[^:]+\.yaml): (.*)$")
-LEVEL = {"Warning": "error", "Info": "warning"}
-
-
-# The Python side ---------------------------------------------------------------------------------------
-
-def python_findings(root: pathlib.Path):
-    """(level, node, text) for every message of validate_graphs.py run in `root`, and the messages
-    about a file's format, which stay in Python."""
-    out = subprocess.run([sys.executable, str(root / "scripts" / "validate_graphs.py")],
-                         capture_output=True, text=True, cwd=root).stdout
-    found, format_only = set(), []
-    if "graph file(s)" not in out:
-        format_only.append("validate_graphs.py stopped before its summary line (it failed on the data)")
-    for line in out.splitlines():
-        level, _, msg = line.partition(": ")
-        if level not in ("error", "warning"):
-            continue
-        m = FILE.match(msg)
-        if m:
-            text = m.group(2)
-            if text.startswith("node ") and "does not use prefix" in text:
-                found.add((level, text.split()[1], text))
-            elif text.startswith("duplicate node id "):
-                found.add((level, text.split()[3], "duplicate node id"))
-            elif text.startswith("edge "):
-                found.add((level, text.split()[1], text))
-            else:
-                format_only.append(line)
-            continue
-        m = NODE.match(msg)
-        if m:
-            found.add((level, m.group(1), m.group(2)))
-        else:
-            format_only.append(line)
-    return found, format_only
-
-
-# The SHACL side ----------------------------------------------------------------------------------------
-
-def shacl_findings(raws, shapes: Graph):
-    """(level, node, text) and the check's code for every finding of the graph-checks shapes, given each
-    graph file's data; None if a graph does not load through the models (then only Python can see it)."""
-    graphs = []
-    for raw in raws:
-        try:
-            graphs.append((raw["prefix"], models.load(raw)))
-        except ValidationError:
-            return None
-    e = ex.Exporter()
-    e.run(graphs)
-    found = {}
-    for name, severity, focus, message in vs.findings(e.g, shapes):
-        found[(LEVEL.get(severity, severity.lower()), focus, message)] = name
-    return found
-
-
-def code_of(finding, shacl):
-    return shacl.get(finding, "?")
-
-
-def compare(py, sh):
-    """Matched, Python only and SHACL only."""
-    shs = set(sh)
-    return py & shs, py - shs, shs - py
+EXPECTED = ROOT / "ontologies" / "_schemas" / "shapes" / "graph-checks.seeded.yaml"
+LEVEL = {"Violation": "error", "Warning": "warning"}
 
 
 # Seeded faults -----------------------------------------------------------------------------------------
@@ -255,111 +184,81 @@ FAULTS = [
 ]
 
 
-def copy_tree(tmp: pathlib.Path):
-    shutil.copytree(ROOT / "scripts", tmp / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(ROOT / "ontologies" / "_schemas", tmp / "ontologies" / "_schemas")
-    for path in models.graph_paths():
-        rel = path.relative_to(ROOT)
-        (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(path, tmp / rel)
-
-
 def run_fault(i):
+    """The shapes' findings for fault i: {(level, node, text): check}."""
     code, what, plant = FAULTS[i]
     shapes = Graph().parse(CHECKS, format="turtle")
+    data = {}
+    for p in models.graph_paths():
+        raw = models.read_yaml(p)
+        data[raw["prefix"]] = raw
+    plant(data)
+    graphs = []
     with tempfile.TemporaryDirectory() as d:
-        tmp = pathlib.Path(d)
-        copy_tree(tmp)
-        paths = sorted(tmp.glob("ontologies/*/knowledge-graph/*.yaml"))
-        g = {}
-        for p in paths:
-            raw = models.read_yaml(p)
-            g[raw["prefix"]] = (p, raw)
-        data = {k: v[1] for k, v in g.items()}
-        plant(data)
-        for k, (p, _) in g.items():
-            # Read back what was written, so SHACL sees exactly the file that Python checks.
-            p.write_text(models.write_yaml(data[k]))
-        py, format_only = python_findings(tmp)
-        sh = shacl_findings([models.read_yaml(p) for p in paths], shapes)
-    return code, what, py, format_only, sh
+        for prefix, raw in data.items():
+            # Write and read back, so the shapes see exactly what a file would hold.
+            path = pathlib.Path(d) / f"{prefix}.yaml"
+            path.write_text(models.write_yaml(raw))
+            graphs.append((prefix, models.load(models.read_yaml(path))))
+    e = ex.Exporter()
+    e.run(graphs)
+    return {(LEVEL.get(sev, sev.lower()), focus, msg): name for name, sev, focus, msg in vs.findings(e.g, shapes)}
 
 
-def report_differences(py_only, sh_only, sh):
-    for f in sorted(py_only):
-        print(f"    Python only: {f[0]}: {f[1]}: {f[2]}")
-    for f in sorted(sh_only):
-        print(f"    SHACL only ({sh[f]}): {f[0]}: {f[1]}: {f[2]}")
+def key(i):
+    return f"{FAULTS[i][0]} {FAULTS[i][1]}"
 
 
 def main() -> int:
-    shapes = Graph().parse(CHECKS, format="turtle")
-    names = sorted({str(n) for n in shapes.objects(None, vs.SH.name)}, key=vs.shape_order)
-    fails = 0
+    args = sys.argv[1:]
+    expected = yaml.safe_load(EXPECTED.read_text()) if EXPECTED.exists() else {}
+    only = args[args.index("--only") + 1].split(",") if "--only" in args else None
+    faults = [i for i, f in enumerate(FAULTS) if only is None or f[0] in only]
     shard = None
-    if "--shard" in sys.argv:
-        k, n = (int(x) for x in sys.argv[sys.argv.index("--shard") + 1].split("/"))
+    if "--shard" in args:
+        k, n = (int(x) for x in args[args.index("--shard") + 1].split("/"))
         if not 1 <= k <= n:
             print(f"--shard {k}/{n}: K must be between 1 and N")
             return 1
         shard = (k, n)
-
-    if shard and shard[0] != 1:
-        print(f"shard {shard[0]}/{shard[1]}: the real graphs are compared in shard 1")
-        return run_seeded(shapes, names, shard)
-    py, format_only = python_findings(ROOT)
-    sh = shacl_findings([models.read_yaml(p) for p in models.graph_paths()], shapes)
-    if sh is None:
-        print("real graphs: a graph does not load through the models; nothing to compare")
-        return 1
-    same, py_only, sh_only = compare(py, sh)
-    print(f"real graphs: {len(py)} Python finding(s), {len(sh)} SHACL finding(s), {len(same)} the same, "
-          f"{len(py_only)} Python only, {len(sh_only)} SHACL only; {len(format_only)} message(s) about a file's format")
-    report_differences(py_only, sh_only, sh)
-    fails += bool(py_only or sh_only)
-
-    if "--seeded" not in sys.argv[1:]:
-        return 1 if fails else 0
-    return 1 if run_seeded(shapes, names, shard) or fails else 0
-
-
-def run_seeded(shapes, names, shard) -> int:
-    fails = 0
-    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
-    faults = [i for i, f in enumerate(FAULTS) if only is None or f[0] in only]
-    if shard:
-        faults = faults[shard[0] - 1::shard[1]]
-    print(f"\nseeded faults: {len(faults)}" + (f" (shard {shard[0]}/{shard[1]})" if shard else ""))
-    caught = collections.defaultdict(lambda: [0, 0])
+        faults = faults[k - 1::n]
+    if "--record" in args:
+        faults = [i for i in faults if key(i) not in expected]
+    print(f"seeded faults: {len(faults)}" + (f" (shard {shard[0]}/{shard[1]})" if shard else ""))
     with concurrent.futures.ProcessPoolExecutor() as pool:
         results = list(pool.map(run_fault, faults))
-    for code, what, py, format_only, sh in results:
-        if sh is None:
-            print(f"  {code} {what}: the graph does not load through the models (stays in Python)")
-            fails += 1
-            continue
-        same, py_only, sh_only = compare(py, sh)
-        py_has = any(sh.get(f) == code for f in same)
-        sh_has = any(v == code for v in sh.values())
-        ok = py_has and sh_has and not py_only and not sh_only
+    if "--record" in args:
+        for i, found in zip(faults, results):
+            expected[key(i)] = sorted([list(f) for f in found])
+            print(f"  recorded {key(i)}: {len(found)} finding(s)")
+        EXPECTED.write_text(yaml.safe_dump(expected, sort_keys=False, allow_unicode=True, width=200))
+        return 0
+    fails = 0
+    caught = collections.defaultdict(lambda: [0, 0])
+    for i, found in zip(faults, results):
+        code, what, _ = FAULTS[i]
+        want = {tuple(f) for f in expected.get(key(i), [])}
+        got = set(found)
+        ok = bool(want) and got == want and code in found.values()
         caught[code][0] += 1
         caught[code][1] += ok
-        codes = sorted({sh[f] for f in same}, key=vs.shape_order)
-        print(f"  {code} {what}: {'ok' if ok else 'DIFFERENT'}; {len(same)} finding(s) the same "
-              f"({', '.join(codes) or 'none'})" + (f"; {len(format_only)} about the format" if format_only else ""))
+        codes = sorted(set(found.values()), key=vs.shape_order)
+        print(f"  {code} {what}: {'ok' if ok else 'DIFFERENT'}; {len(got)} finding(s) ({', '.join(codes) or 'none'})")
         if not ok:
-            for line in format_only:
-                print(f"    {line}")
-            if not py_has:
-                print(f"    {code} found by Python: no")
-            if not sh_has:
-                print(f"    {code} found by SHACL: no")
-            report_differences(py_only, sh_only, sh)
+            if not want:
+                print("    no findings recorded for this fault")
+            if code not in found.values():
+                print(f"    {code} did not catch it")
+            for f in sorted(want - got):
+                print(f"    recorded, not found: {f[0]}: {f[1]}: {f[2]}")
+            for f in sorted(got - want):
+                print(f"    found, not recorded ({found[f]}): {f[0]}: {f[1]}: {f[2]}")
             fails += 1
-    missing = [n for n in names if n not in caught]
-    print("\nper check (faults caught by both with the same findings / faults): "
+    names = sorted({str(n) for n in Graph().parse(CHECKS, format="turtle").objects(None, vs.SH.name)}, key=vs.shape_order)
+    print("\nper check (faults with the recorded findings / faults): "
           + ", ".join(f"{n} {caught[n][1]}/{caught[n][0]}" for n in names if n in caught))
-    if missing and not shard:
+    missing = [n for n in names if n not in caught]
+    if missing and not shard and not only:
         print("checks with no seeded fault: " + ", ".join(missing))
     return 1 if fails else 0
 

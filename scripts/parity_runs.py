@@ -9,10 +9,10 @@ says nothing: this script reads their logs.
 A run is clean for a group when every job of the group in that run finished, its comparison on the real
 content found no difference, every seeded fault was caught by both with the same findings, and no step of the
 job ended with an error:
-- groups A to D: the job `graph-parity` (or the real-graph line in a `seeded-faults` job, where an older run
-  had no `graph-parity`) and every `seeded-faults` job;
 - group F: every `tool-parity` job;
 - group E: every `catalog-parity` job.
+Groups A to D (the graph checks) left wave 8 with five clean runs (from 66ba31ce to e68884f4) and were
+retired in wave 9 on 12 December 2026: their Python checks are gone, so they have no parity run to count.
 A run that has none of a group's jobs comes from before the group's parallel run started, and ends the count.
 A run still in progress is skipped.
 
@@ -29,8 +29,6 @@ import json, re, subprocess, sys
 WORKFLOW = "checks.yml"
 NEEDED = 5
 GROUPS = {
-    "A-D": {"real": ("graph-parity",), "seeded": ("seeded-faults",),
-            "real_line": re.compile(r"real graphs: .* (\d+) Python only, (\d+) SHACL only")},
     "E": {"real": ("catalog-parity",), "seeded": ("catalog-parity",),
           "real_line": re.compile(r"real catalogs: .* (\d+) Python only, (\d+) SHACL only")},
     "F": {"real": ("tool-parity",), "seeded": ("tool-parity",),

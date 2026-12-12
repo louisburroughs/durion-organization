@@ -3,17 +3,17 @@
 semantic-tooling migration).
 
 The shapes are in ontologies/_schemas/shapes/: graph-shapes.ttl holds the new rules (S1 to S6, wave 6);
-graph-checks.ttl holds the graph checks of validate_graphs.py written as shapes (A1 to D17, wave 8),
-which run beside the Python checks (scripts/compare_checks.py compares the two); tool-checks.ttl holds
+graph-checks.ttl holds the graph checks (A1 to D17), which replaced validate_graphs.py's Python checks in
+wave 9 (12 December 2026): validate_graphs.py runs them as errors, and here they show as violations;
+tool-checks.ttl holds
 the checks of validate_tools.py that test the graph (F1 to F22, wave 8, group F; compared by
 scripts/compare_tool_checks.py); catalog-checks.ttl holds the checks of validate_catalog.py that test
 the graph (E1 to E9, wave 8, group E; compared by scripts/compare_catalog_checks.py). For those, the tool
 designs' private facts (scripts/tool_facts.py) and the catalogs' facts (scripts/catalog_facts.py) are added
-to the export in memory; they are never written. Every shape is a
-warning or, where the Python check is a warning, information (Governance, 11 December 2026). The export
-is built in memory by export_rdf.py, so nothing is written. Each finding is printed as
-`<severity>: <shape> <node id>: <message>`; the script fails only on a shape of severity Violation, and
-there is none yet.
+to the export in memory; they are never written. Every other shape is a warning or, where the Python check
+is a warning, information (Governance, 11 December 2026). The export is built in memory by export_rdf.py,
+so nothing is written. Each finding is printed as `<severity>: <shape> <node id>: <message>`; the script
+fails on a shape of severity Violation, which only the graph checks have.
 
 Usage:
   python3 scripts/validate_shapes.py                       every finding, then a count per shape
