@@ -7,7 +7,7 @@ must_contain:
 must_not_contain:
   - {node: mgmt:capability/tmlu-procedure-stewardship, via: requires}
   - {node: pt:capability/member-selection-and-hiring, via: required by}
-basis: Answer recorded 5 December 2026 (bss-rebuild-01, competency-questions.md)
+basis: Answer recorded in competency-questions.md, bss-rebuild-01 (date not recorded)
 note: >-
   Journey mgmt:journey/product-team-rebuild, stage 5. The Answer says the only typed edge of the
   capability is parallel_with pt:capability/tmlu-negotiation, that no capability makes condition 3

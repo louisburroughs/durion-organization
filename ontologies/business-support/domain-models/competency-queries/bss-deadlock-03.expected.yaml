@@ -13,7 +13,7 @@ must_contain:
   - bss:capability/unresolved-issue-handover
   - mgmt:capability/escalated-deadlock-resolution
   - pt:capability/facilitation-and-mediation-requests
-basis: Answer recorded 5 December 2026 (bss-deadlock-03, competency-questions.md)
+basis: Answer recorded in competency-questions.md, bss-deadlock-03 (date not recorded)
 note: >-
   Journey mgmt:journey/escalated-deadlock-resolution; slot, stage, documents and terms blocks
   removed. The Answer gives a closed list of ten governed capabilities in the journey (of fifteen

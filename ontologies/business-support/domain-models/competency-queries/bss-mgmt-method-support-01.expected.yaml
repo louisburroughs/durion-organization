@@ -21,7 +21,8 @@ note: >-
   libraries; intake, the research methods and the goal method only precede the training (order, not
   condition). Reporting standards definition is kept in must_contain as a recorded gap: the analytics
   contract makes a taught reporting standard a precondition, but the graph had no edge between the
-  two capabilities (gap 1), so the run shows it as missing until a requires edge is added. With two
+  two capabilities (gap 1), so the run shows it as missing until a requires edge is added. The
+  12 December 2026 run confirmed this recorded gap; the graph holds only a parallel_with edge. With two
   starts a match proves only that one of them reaches each node (the marketing library and the
   research methods belong to marketing training, the rest to analytics training). The starting event,
   the trainer's release approval and the data-use guidance input (gap 2) are contract text and are

@@ -8,7 +8,7 @@ must_contain:
   - {node: mgmt:capability/tmlu-procedure-stewardship, via: requires}
 must_not_contain:
   - {node: pt:capability/tmlu-review, via: required by}
-basis: Answer recorded in competency-questions.md, bss-tmlu-review-01 (December 2026 journey run; the file gives no exact date)
+basis: Answer recorded in competency-questions.md, bss-tmlu-review-01 (date not recorded)
 note: >-
   Journey bss:journey/quarterly-tmlu-review, stages 1 and 2. Precondition 1 (the team's request) is
   made true by the team, not a capability. Precondition 2 (the TMLU procedures received from

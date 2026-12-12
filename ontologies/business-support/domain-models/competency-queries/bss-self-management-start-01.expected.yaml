@@ -9,7 +9,7 @@ must_not_contain:
   - {node: bss:capability/team-coaching, via: required by}
   - {node: bss:capability/team-coaching, via: comes before}
   - {node: bss:capability/team-coaching, via: triggers}
-basis: Answer recorded 5 December 2026 (bss-self-management-start-01, competency-questions.md)
+basis: Answer recorded in competency-questions.md, bss-self-management-start-01 (date not recorded)
 note: >-
   Journey bss:journey/new-team-self-management-start, stage 5. Both conditions (the team's request,
   a matter the team decides collectively) are the team's own and made true by no capability. The

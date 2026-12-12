@@ -7,7 +7,7 @@ must_contain:
 must_not_contain:
   - {node: bss:capability/consensus-facilitation, via: requires}
   - {node: pt:capability/deadlock-escalation, via: required by}
-basis: Answer recorded 5 December 2026 (bss-consensus-facilitation-01, competency-questions.md)
+basis: Answer recorded in competency-questions.md, bss-consensus-facilitation-01 (date not recorded)
 note: >-
   Journey bss:journey/consensus-facilitation, stage 6. The Answer says the one typed edge is
   consensus facilitation precedes the check ('mere order'), that no capability of the journey makes

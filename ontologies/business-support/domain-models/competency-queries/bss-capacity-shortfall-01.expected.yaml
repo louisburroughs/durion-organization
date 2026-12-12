@@ -10,7 +10,7 @@ must_contain:
   - bss:capability/contract-drafting
 must_not_contain:
   - {node: bss:capability/consensus-decision-making, via: requires}
-basis: Answer recorded in competency-questions.md, bss-capacity-shortfall-01 (December 2026 journey run; the file gives no exact date)
+basis: Answer recorded in competency-questions.md, bss-capacity-shortfall-01 (date not recorded)
 note: >-
   Two starts, one per kind of outside help; with several starts a match proves only that one of them
   reaches each node. The Answer reads the choice of remedy at stage 3 as precedes ('mere order', and

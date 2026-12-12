@@ -15,3 +15,8 @@ note: >-
   definition (order only), and says the graph does not make the criteria depend on intake, hence
   the required-by pair in must_not_contain. Precondition 1 (a team has asked) is an input, not a
   capability, and is not tested; the contract, specification and tool-design parts are not tested.
+  Retest 12 December 2026: the run misses both must_contain nodes. Service catalog publication is
+  the recorded gap (Gap 3). The comes-before row for screening criteria definition is missing
+  because the graph changed: steward-survey decision People Enablement 1 (7 December 2026) sends a
+  screening request straight to Candidate screening support, so the edge was removed. The sets are
+  kept as the recorded Answer states them; see the retest note under the question.

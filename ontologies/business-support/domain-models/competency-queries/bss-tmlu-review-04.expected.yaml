@@ -8,7 +8,7 @@ must_contain:
   - bss:capability/tmlu-review
   - bss:capability/individual-management-coaching
   - bss:capability/team-coaching
-basis: Answer recorded in competency-questions.md, bss-tmlu-review-04 (December 2026 journey run; the file gives no exact date)
+basis: Answer recorded in competency-questions.md, bss-tmlu-review-04 (date not recorded)
 note: >-
   Journey bss:journey/quarterly-tmlu-review; slot, stage, documents and terms blocks removed. The
   Answer gives a closed list of five capabilities, all Business Support's, so five rows are expected

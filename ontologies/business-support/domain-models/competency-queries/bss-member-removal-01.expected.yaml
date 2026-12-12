@@ -8,7 +8,7 @@ must_contain:
   - {node: pt:capability/member-removal-from-team, via: comes before}
 must_not_contain:
   - {node: pt:capability/member-removal-from-team, via: required by}
-basis: Answer recorded 5 December 2026 (bss-member-removal-01, competency-questions.md)
+basis: Answer recorded in competency-questions.md, bss-member-removal-01 (date not recorded)
 note: >-
   Journey pt:journey/member-removal, conflict coaching at stage 1, removal at stage 2. The Answer says
   the removal follows by precedes only ('mere order') and rests on nothing from the coaching, hence

@@ -12,7 +12,7 @@ must_not_contain:
   - {node: pt:capability/tmlu-review, via: requires}
   - {node: pt:capability/tmlu-negotiation, via: requires}
   - {node: bss:capability/tmlu-commitment-negotiation-support, via: requires}
-basis: Answer recorded in competency-questions.md, bss-tmlu-dispute-01 (December 2026 journey run; the file gives no exact date)
+basis: Answer recorded in competency-questions.md, bss-tmlu-dispute-01 (date not recorded)
 note: >-
   Journey bss:journey/tmlu-commitment-dispute. The Answer reads bss:capability/tmlu-commitment-mediation,
   which was removed and folded into bss:capability/disagreement-mediation (steward survey Coaching &

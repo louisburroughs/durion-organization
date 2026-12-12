@@ -12,7 +12,7 @@ must_contain:
 must_not_contain:
   - {node: bss:capability/disagreement-mediation, via: requires}
   - {node: bss:capability/consensus-facilitation, via: requires}
-basis: Answer recorded 5 December 2026 (bss-deadlock-01, competency-questions.md)
+basis: Answer recorded in competency-questions.md, bss-deadlock-01 (date not recorded)
 note: >-
   Journey mgmt:journey/escalated-deadlock-resolution, stages 3, 4 and 6. The three requires edges are
   one of three alternative producers of precondition 1, which the edge type cannot say (Gap 5). The
