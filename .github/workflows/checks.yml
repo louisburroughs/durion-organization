@@ -16,10 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyYAML, jsonschema, Pydantic and rdflib
-        # Pydantic and rdflib are pinned (The Board's library decision): the models are waves 1 to 4 of the
-        # semantic-tooling migration, and rdflib writes the RDF export (wave 5).
-        run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0"
+      - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
+        # Pydantic, rdflib and pySHACL are pinned (The Board's library decision): the models are waves 1 to 4
+        # of the semantic-tooling migration, rdflib writes the RDF export (wave 5) and pySHACL runs the
+        # shapes (wave 6).
+        run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
       - name: Knowledge graphs are valid
         run: python scripts/validate_graphs.py
       - name: JSON Schema matches the graph models
@@ -42,3 +43,8 @@ jobs:
         # A report that does not fail CI, as Governance decided for a new check of this kind (11 December 2026).
         continue-on-error: true
         run: python scripts/export_rdf.py
+      - name: SHACL shapes over the graphs (warnings, report only)
+        # New shapes start as warnings and the step does not fail CI (Governance, 11 December 2026). A shape
+        # group becomes an error after five clean runs in a row on main.
+        continue-on-error: true
+        run: python scripts/validate_shapes.py

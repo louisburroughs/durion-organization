@@ -1,0 +1,131 @@
+# SHACL shapes over the RDF export of the knowledge graphs (scripts/export_rdf.py).
+# Wave 6 of the semantic-tooling migration: new rules only, all warnings (sh:Warning), as Governance
+# decided on 11 December 2026. A shape group becomes an error only after five runs in a row on main with
+# no open finding. Run with: python3 scripts/validate_shapes.py
+# Draft: a Technical Team proposal (ontologies/technical/domain-models/reviews/semantic-tooling.md,
+# "First slice"), not an approved standard. The base IRI is the export's placeholder (decision 4).
+
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dv:  <https://ontology.durion.invalid/vocab#> .
+@prefix dvp: <https://ontology.durion.invalid/vocab/prop#> .
+@prefix dvs: <https://ontology.durion.invalid/shapes#> .
+
+# A slot (an abstract capability of a common journey shape) is exempt from S1 to S4.
+dvs:Slot sh:property [ sh:path dvp:abstract ; sh:hasValue true ] .
+
+# S1: a capability that is not a slot is part_of exactly one Subdomain.
+dvs:S1 a sh:NodeShape ;
+    sh:name "S1" ;
+    sh:targetClass dv:Capability ;
+    sh:severity sh:Warning ;
+    sh:or ( dvs:Slot [
+        sh:property [
+            sh:path dv:part_of ;
+            sh:qualifiedValueShape [ sh:class dv:Subdomain ] ;
+            sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ] ) ;
+    sh:message "S1: a capability that is not a slot is part_of exactly one Subdomain" .
+
+# S2: a capability that is not a slot is owned_by exactly one Actor, of its own team.
+dvs:S2 a sh:NodeShape ;
+    sh:name "S2" ;
+    sh:targetClass dv:Capability ;
+    sh:severity sh:Warning ;
+    sh:or ( dvs:Slot [
+        sh:property [
+            sh:path dv:owned_by ;
+            sh:qualifiedValueShape [ sh:class dv:Actor ] ;
+            sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ] ) ;
+    sh:message "S2: a capability that is not a slot is owned_by exactly one Actor" ;
+    sh:sparql [
+        sh:message "S2: owned_by a role of another team" ;
+        sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this dv:owned_by ?value .
+                ?value a dv:Actor .
+                ?d1 dv:defines $this ; dv:inGraph ?g1 .
+                ?d2 dv:defines ?value ; dv:inGraph ?g2 .
+                FILTER (?g1 != ?g2)
+            }""" ] .
+
+# S3: a capability that is not a slot has one mode of the five and one provider of the two.
+dvs:S3 a sh:NodeShape ;
+    sh:name "S3" ;
+    sh:targetClass dv:Capability ;
+    sh:severity sh:Warning ;
+    sh:or ( dvs:Slot [
+        sh:property [ sh:path dvp:mode ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:in ( "deterministic" "ai-autonomous" "ai-led-human-approved" "ai-assisted" "human-only" ) ] ;
+        sh:property [ sh:path dvp:provider ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:in ( "in-house" "third-party" ) ] ] ) ;
+    sh:message "S3: a capability that is not a slot has one mode of the five and one provider of the two" .
+
+# S4: a capability that is not a slot is used by at least one journey.
+dvs:S4 a sh:NodeShape ;
+    sh:name "S4" ;
+    sh:targetClass dv:Capability ;
+    sh:severity sh:Warning ;
+    sh:or ( dvs:Slot [
+        sh:property [
+            sh:path [ sh:inversePath dv:uses ] ;
+            sh:qualifiedValueShape [ sh:class dv:Journey ] ;
+            sh:qualifiedMinCount 1 ] ] ) ;
+    sh:message "S4: a capability that is not a slot is used by at least one journey" .
+
+# S5: a capability that fills no slot is documented_by exactly one specification and one capability contract
+# (cross-domain contracts it also documents are not counted).
+dvs:Filler sh:property [ sh:path dv:is_a ; sh:minCount 1 ] .
+dvs:S5 a sh:NodeShape ;
+    sh:name "S5" ;
+    sh:targetClass dv:Capability ;
+    sh:severity sh:Warning ;
+    sh:or ( dvs:Filler [
+        sh:property [
+            sh:path dv:documented_by ;
+            sh:qualifiedValueShape [ sh:class dv:Document ; sh:property [ sh:path dvp:kind ; sh:hasValue "specification" ] ] ;
+            sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ;
+        sh:property [
+            sh:path dv:documented_by ;
+            sh:qualifiedValueShape [ sh:class dv:Document ; sh:property [ sh:path dvp:contract_kind ; sh:hasValue "capability" ] ] ;
+            sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] ] ) ;
+    sh:message "S5: a capability that fills no slot is documented_by exactly one specification and one capability contract" .
+
+# S6: every uses edge of a journey has a stage, and the journey has a stage of that number
+# (stages are numbered 1 to n in order, so this is the same as "between 1 and n").
+# Speed: a SPARQL target picks out, in one pass, only the journeys with such an edge; the
+# constraints that write the message then run on those journeys alone. Run per journey over
+# all 545 journeys, the same constraints took several minutes in rdflib.
+dvs:S6 a sh:NodeShape ;
+    sh:name "S6" ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this a dv:Journey ; dv:uses ?value .
+                  MINUS { ?e dv:from ?this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?s } }
+                UNION
+                { ?e dv:edgeType dv:uses ; dv:from ?this ; dvp:stage ?stage .
+                  MINUS { ?this dvp:stage ?st . ?st dvp:order ?stage } }
+            }""" ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "S6: uses {?value} with no stage" ;
+        sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this dv:uses ?value .
+                FILTER NOT EXISTS { ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?s }
+            }""" ] ;
+    sh:sparql [
+        sh:message "S6: uses {?value} at stage {?stage}, outside 1 to the journey's stages" ;
+        sh:prefixes dvs:prefixes ;
+        sh:select """
+            SELECT $this ?value ?stage WHERE {
+                ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?stage .
+                FILTER NOT EXISTS { $this dvp:stage ?st . ?st dvp:order ?stage }
+            }""" ] .
+
+dvs:prefixes sh:declare
+    [ sh:prefix "dv" ; sh:namespace "https://ontology.durion.invalid/vocab#"^^xsd:anyURI ] ,
+    [ sh:prefix "dvp" ; sh:namespace "https://ontology.durion.invalid/vocab/prop#"^^xsd:anyURI ] .

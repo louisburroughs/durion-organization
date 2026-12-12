@@ -491,6 +491,32 @@ Exit criteria, all met:
 
 Wave 6 (new SHACL shapes, as warnings) can start: it needs wave 5.
 
+### Wave 6 result (11 December 2026)
+
+The six shapes of the first slice are written in `ontologies/_schemas/shapes/graph-shapes.ttl`, and `python3 scripts/validate_shapes.py` runs them with pySHACL 0.40.2 (pinned, as The Board's library decision asked) over the RDF export, built in memory. Every shape is a warning, as Governance decided for new shapes (11 December 2026); the script fails only on an error, and there is none. `--journey <id>` shows only the findings on one journey and the capabilities it uses.
+
+- **What the shapes say.** S1 to S6 as in "First slice" above, with two exact readings. A *slot* (an abstract capability, `props.abstract: true`) is exempt from S1 to S4, as the graphs already treat it. A capability that fills a slot (`is_a`) is exempt from S5, as `validate_catalog.py` accepts its binding entry. S2 also checks that the owner is defined in the capability's own graph. S5 counts only *capability* contracts: a capability may also be documented by cross-domain contracts.
+- **First slice, then all graphs.** On `pt:journey/member-hiring` the first run gave one finding (S5 on `mgmt:capability/new-hire-intake`). It was a **shape bug**: that capability is documented by its own contract and by three cross-domain contracts, and S5 counted all four. Fixed by counting only `contract_kind: capability`. The slice now gives no finding.
+- **Speed.** The first run over all graphs took about five and a half minutes, nearly all of it in S6: rdflib ran its `FILTER NOT EXISTS` query once per journey. S6 now uses a SPARQL target (a SHACL extension) that picks out, in one pass, only the journeys with a bad `uses` edge; the constraints that write the message then run on those alone. A whole run now takes about 45 seconds, export included.
+- **Seeded faults.** One deliberate fault at a time, planted in a copy of the export: a capability with no subdomain, with two, with no owner, with an owner from another team, with a mode outside the five, with no provider, used by no journey, with no specification, with two capability contracts; a `uses` edge with no stage, and one at stage 99. Each was caught by its own shape and by no other. A slot stripped of its subdomain, owner and mode gave no finding.
+
+**Every finding over all four graphs, sorted.** Six findings; all are real, none is a shape bug. None of them is seen by the Python checks: `validate_catalog.py` checks that a specification *file* exists, and the four S5 findings have one; what is missing is the *graph node*.
+
+| Shape | Capability | What is missing | For |
+| --- | --- | --- | --- |
+| S2 | `mgmt:capability/termination-decision` | No `owned_by` edge: no accountable role | `mgmt-human-resources` (Employment & separation) |
+| S4 | `pt:capability/plan-service-level-confirmation` | Used by no journey | `pt-product-development` (SRE) |
+| S5 | `bss:capability/people-practice-materials-feedback` | No specification node or `documented_by` edge, though `specifications/people-practice-materials-feedback.feature` exists | `bss-people-enablement` |
+| S5 | `bss:capability/training-provider-review` | The same, for `training-provider-review.feature` | `bss-people-enablement` |
+| S5 | `pt:capability/marketing-material-compliance-check` | The same, for `marketing-material-compliance-check.feature` | `pt-go-to-market` |
+| S5 | `tech:capability/placed-person-admission` | The same, for `placed-person-admission.feature` | `tech-team-management` (Membership & hiring) |
+
+These are listed, not fixed: the plan's exit asks that each finding be sorted, and changing a graph is the owning agent's work. Under Governance's rule a finding closes only when it is fixed or recorded with an owner; the table records the owners.
+
+**In CI as a report.** The run is a step that does not fail CI, as Governance decided for new shapes; CI installs pySHACL 0.40.2 for it. A shape group becomes an error after five clean runs in a row on `main`; with the six findings above still open, no group is clean yet except S1, S3 and S6.
+
+Exit criteria met: the shapes run on all graphs, every finding is sorted, and no shape bug is left. With waves 5 and 6 both done, this is the "initial validation" The Board's amendment refers to, so wave 8 (port the existing checks, side by side) may start: its other entry condition, Governance's decision allowing shapes in CI, is recorded. Wave 7 (competency queries) may start too: it needs wave 5 and steward question M1, both done.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.
