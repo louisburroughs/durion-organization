@@ -25,13 +25,14 @@ def load_graphs():
     return prefixes, nodes, edges
 
 
-def load_operations(team):
+def load_operations(team, ont=ONT):
     """Return [(path, data or None, error or None, refusals)] for a team's operations files, sorted.
+    `ont` is the ontologies folder (another one for the seeded faults of compare_tool_checks.py).
 
     data is the file read through tool_models.OperationsFile. Where the model refuses it, refusals
     lists the reasons and data is the file as YAML reads it, so the other checks still run."""
     out = []
-    for p in sorted(glob.glob(str(ONT / team / "tools/operations/*.yaml"))):
+    for p in sorted(glob.glob(str(ont / team / "tools/operations/*.yaml"))):
         try:
             raw = yaml.safe_load(open(p))
         except yaml.YAMLError as e:
