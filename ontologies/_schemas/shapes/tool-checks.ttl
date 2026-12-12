@@ -1,0 +1,676 @@
+# The checks of scripts/validate_tools.py that test the graph, written as SHACL shapes over the RDF export
+# (scripts/export_rdf.py) and the tool designs' private facts (scripts/tool_facts.py). Wave 8 of the
+# semantic-tooling migration: group F of "The check groups for waves 8 and 9" in
+# ontologies/technical/domain-models/reviews/semantic-tooling.md, under the four conditions The Board
+# confirmed on 12 December 2026 (Technical domain map, Decisions from review).
+#
+# The Python checks stay in force: these shapes run beside them, and scripts/compare_tool_checks.py shows
+# that both report the same findings, on the real tool designs and on a set of seeded faults. Each shape's
+# name is its check's code (F1 ... F22); each message is the Python message, word for word, without what
+# the Python puts in front of it (the operation id, "event <id>: " or the access capability's id).
+#
+# Severity: a Python error is sh:Warning here, as Governance decided for new shapes (11 December 2026); a
+# Python warning is sh:Info. Run with: python3 scripts/validate_shapes.py
+#
+# Not here, and staying in validate_tools.py (P3, 12 December 2026): the format checks (a file that does
+# not parse or that the models refuse, ids that do not match their path or pattern, unknown values, a
+# duplicate operation id, the assembled files missing), the prose checks (when-to-use, `open` without a
+# note, descriptions still TODO), the contract checks (a contract or cross-domain contract the catalog
+# does not have, precondition and guarantee numbers), the error-code check, and the checks that read
+# `realization` or the action in an operation's id (the verb, the permission's name, approving or
+# declining unattended, a provider hand-over). A file the models refuse is not in the private facts, so
+# all its findings stay in Python.
+#
+# As in the Python, a tool design whose capability fails F1 is not checked further, and an operation whose
+# id does not start with its design's operation prefix is not checked: each query below repeats those two
+# conditions. A SPARQL target picks out in one pass only the nodes that fail; the constraint then writes the
+# message for those nodes alone.
+#
+# Draft: a Technical Team proposal, not an approved standard. The base IRI is the export's placeholder.
+
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dv:  <https://ontology.durion.invalid/vocab#> .
+@prefix dvp: <https://ontology.durion.invalid/vocab/prop#> .
+@prefix dvd: <https://ontology.durion.invalid/vocab/design#> .
+@prefix dvs: <https://ontology.durion.invalid/shapes#> .
+
+dvs:toolPrefixes sh:declare
+    [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+    [ sh:prefix "dv" ; sh:namespace "https://ontology.durion.invalid/vocab#"^^xsd:anyURI ] ,
+    [ sh:prefix "dvp" ; sh:namespace "https://ontology.durion.invalid/vocab/prop#"^^xsd:anyURI ] ,
+    [ sh:prefix "dvd" ; sh:namespace "https://ontology.durion.invalid/vocab/design#"^^xsd:anyURI ] .
+
+
+# Tool designs =====================================================================================
+
+# F1: a tool design's capability is this team's graph node for the design's slug (a design that fails
+# this one is not checked further, as in the Python).
+dvs:F1 a sh:NodeShape ;
+    sh:name "F1" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) != REPLACE(STR(?this), "/tools/operations/", "/capability/")
+                        || NOT EXISTS { ?dd dv:defines ?cap })
+                BIND (IF(isIRI(?cap), REPLACE(STR(?cap), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?cap)) AS ?c)
+                BIND (STRAFTER(STR(?this), "/tools/operations/") AS ?slug)
+            }""" ] ;
+    sh:sparql [ sh:name "F1" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "capability {?c} is not this team's graph node for {?slug}" ;
+        sh:select """
+            SELECT $this ?c ?slug WHERE {
+                $this a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) != REPLACE(STR($this), "/tools/operations/", "/capability/")
+                        || NOT EXISTS { ?dd dv:defines ?cap })
+                BIND (IF(isIRI(?cap), REPLACE(STR(?cap), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?cap)) AS ?c)
+                BIND (STRAFTER(STR($this), "/tools/operations/") AS ?slug)
+            }""" ] .
+
+# F2: a tool design's mode is the graph's mode for its capability.
+dvs:F2 a sh:NodeShape ;
+    sh:name "F2" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?this), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?this dvd:mode ?m .
+                OPTIONAL { ?cap dvp:mode ?gmode }
+                FILTER (!BOUND(?gmode) || STR(?gmode) != STR(?m))
+                BIND (COALESCE(STR(?gmode), "None") AS ?gm)
+            }""" ] ;
+    sh:sparql [ sh:name "F2" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "mode {?m} differs from the graph ({?gm})" ;
+        sh:select """
+            SELECT $this ?m ?gm WHERE {
+                $this a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR($this), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                $this dvd:mode ?m .
+                OPTIONAL { ?cap dvp:mode ?gmode }
+                FILTER (!BOUND(?gmode) || STR(?gmode) != STR(?m))
+                BIND (COALESCE(STR(?gmode), "None") AS ?gm)
+            }""" ] .
+
+# F3: a tool design's provider is the graph's provider for its capability.
+dvs:F3 a sh:NodeShape ;
+    sh:name "F3" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?this), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?this dvd:provider ?p .
+                OPTIONAL { ?cap dvp:provider ?gprov }
+                FILTER (!BOUND(?gprov) || STR(?gprov) != STR(?p))
+                BIND (COALESCE(STR(?gprov), "None") AS ?gp)
+            }""" ] ;
+    sh:sparql [ sh:name "F3" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "provider {?p} differs from the graph ({?gp})" ;
+        sh:select """
+            SELECT $this ?p ?gp WHERE {
+                $this a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR($this), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                $this dvd:provider ?p .
+                OPTIONAL { ?cap dvp:provider ?gprov }
+                FILTER (!BOUND(?gprov) || STR(?gprov) != STR(?p))
+                BIND (COALESCE(STR(?gprov), "None") AS ?gp)
+            }""" ] .
+
+
+# Operations =======================================================================================
+
+# F4: an operation's input comes from a graph node, an external party or an open point.
+dvs:F4 a sh:NodeShape ;
+    sh:name "F4" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:inputFrom ?x .
+                FILTER (IF(isIRI(?x), NOT EXISTS { ?dx dv:defines ?x }, STR(?x) != "open" && !STRSTARTS(STR(?x), "external party:")))
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?v)
+            }""" ] ;
+    sh:sparql [ sh:name "F4" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "input from '{?v}' is not a graph node, an external party or open" ;
+        sh:select """
+            SELECT $this ?v WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:inputFrom ?x .
+                FILTER (IF(isIRI(?x), NOT EXISTS { ?dx dv:defines ?x }, STR(?x) != "open" && !STRSTARTS(STR(?x), "external party:")))
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?v)
+            }""" ] .
+
+# F5: an operation's output goes to a graph node, an external party or an open point.
+dvs:F5 a sh:NodeShape ;
+    sh:name "F5" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:outputTo ?x .
+                FILTER (IF(isIRI(?x), NOT EXISTS { ?dx dv:defines ?x }, STR(?x) != "open" && !STRSTARTS(STR(?x), "external party:")))
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?v)
+            }""" ] ;
+    sh:sparql [ sh:name "F5" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "output to '{?v}' is not a graph node, an external party or open" ;
+        sh:select """
+            SELECT $this ?v WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:outputTo ?x .
+                FILTER (IF(isIRI(?x), NOT EXISTS { ?dx dv:defines ?x }, STR(?x) != "open" && !STRSTARTS(STR(?x), "external party:")))
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?v)
+            }""" ] .
+
+# F6: every calling role of an operation is a role (an Actor) in a graph.
+dvs:F6 a sh:NodeShape ;
+    sh:name "F6" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:callerRole ?x . FILTER NOT EXISTS { ?x a dv:Actor }
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?r)
+            }""" ] ;
+    sh:sparql [ sh:name "F6" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "caller {?r} is not a role in a graph" ;
+        sh:select """
+            SELECT $this ?r WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:callerRole ?x . FILTER NOT EXISTS { ?x a dv:Actor }
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?r)
+            }""" ] .
+
+# F7: an operation has at least one calling role.
+dvs:F7 a sh:NodeShape ;
+    sh:name "F7" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                FILTER NOT EXISTS { ?this dvd:callerRole ?x }
+            }""" ] ;
+    sh:sparql [ sh:name "F7" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "no calling role" ;
+        sh:select """
+            SELECT $this  WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                FILTER NOT EXISTS { $this dvd:callerRole ?x }
+            }""" ] .
+
+# F8: an approval's approver is a role in a graph, unless the approver is named only in words.
+dvs:F8 a sh:NodeShape ;
+    sh:name "F8" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvd:hasApproval true ; dvd:approverInWords false .
+                FILTER NOT EXISTS { ?this dvd:approverRole ?y . FILTER EXISTS { ?y a dv:Actor } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                OPTIONAL { ?this dvd:approverRole ?x }
+                BIND (IF(BOUND(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), "None") AS ?a)
+            }""" ] ;
+    sh:sparql [ sh:name "F8" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "approver {?a} is not a role in a graph" ;
+        sh:select """
+            SELECT $this ?a WHERE {
+                $this dvd:hasApproval true ; dvd:approverInWords false .
+                FILTER NOT EXISTS { $this dvd:approverRole ?y . FILTER EXISTS { ?y a dv:Actor } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                OPTIONAL { $this dvd:approverRole ?x }
+                BIND (IF(BOUND(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), "None") AS ?a)
+            }""" ] .
+
+# F9: a mode an operation names is the capability's mode or one of the graph's secondary modes
+# for that capability (open register mgmt-082).
+dvs:F9 a sh:NodeShape ;
+    sh:name "F9" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:mode ?om . ?f dvd:mode ?fm . FILTER (STR(?om) != STR(?fm))
+                FILTER NOT EXISTS { ?cap dvp:mode_secondary ?l . ?l rdf:rest*/rdf:first ?sm . FILTER (STR(?sm) = STR(?om)) }
+            }""" ] ;
+    sh:sparql [ sh:name "F9" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "mode {?om} is neither the capability's mode nor one of its secondary modes" ;
+        sh:select """
+            SELECT $this ?om WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:mode ?om . ?f dvd:mode ?fm . FILTER (STR(?om) != STR(?fm))
+                FILTER NOT EXISTS { ?cap dvp:mode_secondary ?l . ?l rdf:rest*/rdf:first ?sm . FILTER (STR(?sm) = STR(?om)) }
+            }""" ] .
+
+# F10: a query has no approval.
+dvs:F10 a sh:NodeShape ;
+    sh:name "F10" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation ?this .
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:kind "query" ; dvd:hasApproval true .
+            }""" ] ;
+    sh:sparql [ sh:name "F10" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "a query has no approval" ;
+        sh:select """
+            SELECT $this  WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:operation $this .
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:kind "query" ; dvd:hasApproval true .
+            }""" ] .
+
+# F11: an AI-led, human-approved command needs approval before it takes effect. The mode is the
+# operation's own, or else the design's.
+dvs:F11 a sh:NodeShape ;
+    sh:name "F11" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this dvd:mode "ai-led-human-approved" . ?f dvd:operation ?this }
+                UNION { ?f dvd:mode "ai-led-human-approved" ; dvd:operation ?this . FILTER NOT EXISTS { ?this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:kind "command" .
+                FILTER NOT EXISTS { ?this dvd:approvalRequired true ; dvd:approvalMoment "before_effect" }
+            }""" ] ;
+    sh:sparql [ sh:name "F11" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "an AI-led, human-approved command needs approval before effect" ;
+        sh:select """
+            SELECT $this  WHERE {
+                { $this dvd:mode "ai-led-human-approved" . ?f dvd:operation $this }
+                UNION { ?f dvd:mode "ai-led-human-approved" ; dvd:operation $this . FILTER NOT EXISTS { $this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:kind "command" .
+                FILTER NOT EXISTS { $this dvd:approvalRequired true ; dvd:approvalMoment "before_effect" }
+            }""" ] .
+
+# F12: an AI-autonomous command runs unattended, with review after it takes effect.
+dvs:F12 a sh:NodeShape ;
+    sh:name "F12" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this dvd:mode "ai-autonomous" . ?f dvd:operation ?this }
+                UNION { ?f dvd:mode "ai-autonomous" ; dvd:operation ?this . FILTER NOT EXISTS { ?this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:kind "command" .
+                FILTER NOT EXISTS { ?this dvd:aiAgent "unattended" ; dvd:approvalMoment "after_effect" }
+            }""" ] ;
+    sh:sparql [ sh:name "F12" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "an AI-autonomous command is unattended with review after effect" ;
+        sh:select """
+            SELECT $this  WHERE {
+                { $this dvd:mode "ai-autonomous" . ?f dvd:operation $this }
+                UNION { ?f dvd:mode "ai-autonomous" ; dvd:operation $this . FILTER NOT EXISTS { $this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:kind "command" .
+                FILTER NOT EXISTS { $this dvd:aiAgent "unattended" ; dvd:approvalMoment "after_effect" }
+            }""" ] .
+
+# F13: an AI-assisted command is never unattended.
+dvs:F13 a sh:NodeShape ;
+    sh:name "F13" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this dvd:mode "ai-assisted" . ?f dvd:operation ?this }
+                UNION { ?f dvd:mode "ai-assisted" ; dvd:operation ?this . FILTER NOT EXISTS { ?this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:kind "command" ; dvd:aiAgent "unattended" .
+            }""" ] ;
+    sh:sparql [ sh:name "F13" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "an AI-assisted command is never unattended" ;
+        sh:select """
+            SELECT $this  WHERE {
+                { $this dvd:mode "ai-assisted" . ?f dvd:operation $this }
+                UNION { ?f dvd:mode "ai-assisted" ; dvd:operation $this . FILTER NOT EXISTS { $this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:kind "command" ; dvd:aiAgent "unattended" .
+            }""" ] .
+
+# F14: a human-only operation allows no AI agent (any kind of operation).
+dvs:F14 a sh:NodeShape ;
+    sh:name "F14" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { ?this dvd:mode "human-only" . ?f dvd:operation ?this }
+                UNION { ?f dvd:mode "human-only" ; dvd:operation ?this . FILTER NOT EXISTS { ?this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR(?this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?this dvd:aiAgent ?ai . FILTER (?ai != "none")
+            }""" ] ;
+    sh:sparql [ sh:name "F14" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "a human-only capability allows no AI agent" ;
+        sh:select """
+            SELECT $this  WHERE {
+                { $this dvd:mode "human-only" . ?f dvd:operation $this }
+                UNION { ?f dvd:mode "human-only" ; dvd:operation $this . FILTER NOT EXISTS { $this dvd:mode ?own } }
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                FILTER (STRSTARTS(STR($this), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                $this dvd:aiAgent ?ai . FILTER (?ai != "none")
+            }""" ] .
+
+
+# Events ===========================================================================================
+
+# F15: an event's counterpart is a graph node.
+dvs:F15 a sh:NodeShape ;
+    sh:name "F15" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event ?this .
+                ?this dvd:counterpart ?x .
+                FILTER (IF(isIRI(?x), NOT EXISTS { ?dx dv:defines ?x }, true))
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?c)
+            }""" ] ;
+    sh:sparql [ sh:name "F15" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "counterpart {?c} is not a graph node" ;
+        sh:select """
+            SELECT $this ?c WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event $this .
+                $this dvd:counterpart ?x .
+                FILTER (IF(isIRI(?x), NOT EXISTS { ?dx dv:defines ?x }, true))
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?c)
+            }""" ] .
+
+# F16: an event's operation is one of this design's own: its id has the design's operation prefix and,
+# for an event the design emits, the design lists it (open register 5, tech5-015).
+dvs:F16 a sh:NodeShape ;
+    sh:name "F16" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event ?this .
+                ?this dvd:eventOperation ?eo ; dvd:direction ?dir .
+                FILTER (!STRSTARTS(STR(?eo), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/"))
+                        || (?dir = "emits" && NOT EXISTS { ?f dvd:operation ?eo }))
+            }""" ] ;
+    sh:sparql [ sh:name "F16" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "operation is not one of this file's" ;
+        sh:select """
+            SELECT $this  WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event $this .
+                $this dvd:eventOperation ?eo ; dvd:direction ?dir .
+                FILTER (!STRSTARTS(STR(?eo), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/"))
+                        || (?dir = "emits" && NOT EXISTS { ?f dvd:operation ?eo }))
+            }""" ] .
+
+# F17: an event one design emits or consumes is mirrored by a design on the other side. A warning in
+# the Python, so information here. The target counts the directions per event id in one pass; the constraint,
+# run only on the entries the target picks, says which side is missing.
+dvs:F17 a sh:NodeShape ;
+    sh:name "F17" ;
+    sh:severity sh:Info ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                { SELECT ?id (COUNT(DISTINCT ?d2) AS ?n) WHERE {
+                    ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event ?e2 .
+                    ?e2 dvd:eventId ?id ; dvd:direction ?d2 .
+                } GROUP BY ?id }
+                FILTER (?n < 2)
+                ?this dvd:eventId ?id .
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event ?this .
+            }""" ] ;
+    sh:sparql [ sh:name "F17" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "no tool design {?other} it" ;
+        sh:select """
+            SELECT $this ?other WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:event $this .
+                $this dvd:eventId ?id ; dvd:direction ?dir .
+                FILTER NOT EXISTS {
+                    ?e2 dvd:eventId ?id ; dvd:direction ?dir2 . FILTER (?dir2 != ?dir)
+                    ?f2 dvd:event ?e2 ; dvd:capability ?cap2 .
+                    FILTER (STR(?cap2) = REPLACE(STR(?f2), "/tools/operations/", "/capability/"))
+                    FILTER EXISTS { ?dd2 dv:defines ?cap2 }
+                }
+                BIND (IF(?dir = "emits", "consumes", "emits") AS ?other)
+            }""" ] .
+
+
+# Assembled files ==================================================================================
+
+# F18: every permission an access capability grants is in the team's permissions.yaml.
+dvs:F18 a sh:NodeShape ;
+    sh:name "F18" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?al a dvd:AccessList ; dvd:team ?t ; dvd:accessCapability ?this .
+                ?this dvd:grants ?x .
+                FILTER NOT EXISTS { ?pl a dvd:PermissionList ; dvd:team ?t ; dvd:lists ?x }
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?p)
+            }""" ] ;
+    sh:sparql [ sh:name "F18" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "permission {?p} is not in permissions.yaml" ;
+        sh:select """
+            SELECT $this ?p WHERE {
+                ?al a dvd:AccessList ; dvd:team ?t ; dvd:accessCapability $this .
+                $this dvd:grants ?x .
+                FILTER NOT EXISTS { ?pl a dvd:PermissionList ; dvd:team ?t ; dvd:lists ?x }
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?p)
+            }""" ] .
+
+# F19: some role holds every access capability.
+dvs:F19 a sh:NodeShape ;
+    sh:name "F19" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?al a dvd:AccessList ; dvd:team ?t ; dvd:accessCapability ?this .
+                FILTER NOT EXISTS { ?this dvd:role ?x }
+            }""" ] ;
+    sh:sparql [ sh:name "F19" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "no role holds it" ;
+        sh:select """
+            SELECT $this  WHERE {
+                ?al a dvd:AccessList ; dvd:team ?t ; dvd:accessCapability $this .
+                FILTER NOT EXISTS { $this dvd:role ?x }
+            }""" ] .
+
+# F20: every role that holds an access capability is a role in a graph.
+dvs:F20 a sh:NodeShape ;
+    sh:name "F20" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?al a dvd:AccessList ; dvd:team ?t ; dvd:accessCapability ?this .
+                ?this dvd:role ?x . FILTER NOT EXISTS { ?x a dv:Actor }
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?r)
+            }""" ] ;
+    sh:sparql [ sh:name "F20" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "{?r} is not a role in a graph" ;
+        sh:select """
+            SELECT $this ?r WHERE {
+                ?al a dvd:AccessList ; dvd:team ?t ; dvd:accessCapability $this .
+                $this dvd:role ?x . FILTER NOT EXISTS { ?x a dv:Actor }
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?r)
+            }""" ] .
+
+# F21: every permission an operation names is in its team's permissions.yaml.
+dvs:F21 a sh:NodeShape ;
+    sh:name "F21" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:team ?t ; dvd:operation ?op .
+                FILTER (STRSTARTS(STR(?op), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?op dvd:permission ?this .
+                ?pl a dvd:PermissionList ; dvd:team ?t . ?al a dvd:AccessList ; dvd:team ?t .
+                FILTER NOT EXISTS { ?pl dvd:lists ?this }
+                BIND (IF(isIRI(?this), REPLACE(STR(?this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?this)) AS ?p)
+            }""" ] ;
+    sh:sparql [ sh:name "F21" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "permission {?p} is missing (run scripts/generate_tools.py)" ;
+        sh:select """
+            SELECT $this ?p WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:team ?t ; dvd:operation ?op .
+                FILTER (STRSTARTS(STR(?op), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?op dvd:permission $this .
+                ?pl a dvd:PermissionList ; dvd:team ?t . ?al a dvd:AccessList ; dvd:team ?t .
+                FILTER NOT EXISTS { ?pl dvd:lists $this }
+                BIND (IF(isIRI($this), REPLACE(STR($this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR($this)) AS ?p)
+            }""" ] .
+
+# F22: every permission an operation names is in one of its team's access capabilities.
+dvs:F22 a sh:NodeShape ;
+    sh:name "F22" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:team ?t ; dvd:operation ?op .
+                FILTER (STRSTARTS(STR(?op), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?op dvd:permission ?this .
+                ?pl a dvd:PermissionList ; dvd:team ?t . ?al a dvd:AccessList ; dvd:team ?t .
+                FILTER NOT EXISTS { ?al dvd:accessCapability ?a . ?a dvd:grants ?this }
+                BIND (IF(isIRI(?this), REPLACE(STR(?this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?this)) AS ?p)
+            }""" ] ;
+    sh:sparql [ sh:name "F22" ; sh:prefixes dvs:toolPrefixes ;
+        sh:message "permission {?p} is in no access capability" ;
+        sh:select """
+            SELECT $this ?p WHERE {
+                ?f a dvd:Design ; dvd:capability ?cap .
+                FILTER (STR(?cap) = REPLACE(STR(?f), "/tools/operations/", "/capability/"))
+                FILTER EXISTS { ?dd dv:defines ?cap }
+                ?f dvd:team ?t ; dvd:operation ?op .
+                FILTER (STRSTARTS(STR(?op), CONCAT(REPLACE(STR(?f), "/tools/operations/", "/operation/"), "/")))
+                ?op dvd:permission $this .
+                ?pl a dvd:PermissionList ; dvd:team ?t . ?al a dvd:AccessList ; dvd:team ?t .
+                FILTER NOT EXISTS { ?al dvd:accessCapability ?a . ?a dvd:grants $this }
+                BIND (IF(isIRI($this), REPLACE(STR($this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR($this)) AS ?p)
+            }""" ] .

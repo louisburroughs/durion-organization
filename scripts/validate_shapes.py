@@ -4,7 +4,10 @@ semantic-tooling migration).
 
 The shapes are in ontologies/_schemas/shapes/: graph-shapes.ttl holds the new rules (S1 to S6, wave 6);
 graph-checks.ttl holds the graph checks of validate_graphs.py written as shapes (A1 to D17, wave 8),
-which run beside the Python checks (scripts/compare_checks.py compares the two). Every shape is a
+which run beside the Python checks (scripts/compare_checks.py compares the two); tool-checks.ttl holds
+the checks of validate_tools.py that test the graph (F1 to F22, wave 8, group F; compared by
+scripts/compare_tool_checks.py). For those, the tool designs' private facts (scripts/tool_facts.py) are
+added to the export in memory; they are never written. Every shape is a
 warning or, where the Python check is a warning, information (Governance, 11 December 2026). The export
 is built in memory by export_rdf.py, so nothing is written. Each finding is printed as
 `<severity>: <shape> <node id>: <message>`; the script fails only on a shape of severity Violation, and
@@ -26,19 +29,25 @@ from rdflib import RDF, Graph, Namespace
 
 import export_rdf as ex
 import models
+import tool_facts as tf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHAPES = sorted((ROOT / "ontologies" / "_schemas" / "shapes").glob("*.ttl"))
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
-def export(paths=None) -> Graph:
-    graphs = []
+def export(paths=None, tools=False) -> Graph:
+    """The RDF export, built in memory; with tools, the tool designs' private facts are added to it."""
+    graphs, prefixes = [], {}
     for path in paths or models.graph_paths():
         raw = models.read_yaml(path)
         graphs.append((raw["prefix"], models.load(raw)))
+        prefixes[pathlib.Path(path).parts[-3]] = raw["prefix"]
     e = ex.Exporter()
     e.run(graphs)
+    if tools:
+        for t in tf.build(prefixes):
+            e.g.add(t)
     return e.g
 
 
@@ -55,7 +64,7 @@ def findings(data: Graph, shapes: Graph):
             for s in shapes.subjects(None, shape):
                 name = shapes.value(s, SH.name) or name
         severity = str(report.value(r, SH.resultSeverity)).rsplit("#", 1)[-1]
-        focus = ex.to_id(report.value(r, SH.focusNode))
+        focus = tf.subject(data, report.value(r, SH.focusNode))
         message = str(report.value(r, SH.resultMessage) or "")
         out.append((str(name or "?"), severity, focus, message))
     return sorted(set(out))
@@ -75,7 +84,7 @@ def shape_order(name: str):
 def main() -> int:
     args = sys.argv[1:]
     journey = args[args.index("--journey") + 1] if "--journey" in args else None
-    data = export()
+    data = export(tools=True)
     shapes = load_shapes()
     found = findings(data, shapes)
     if journey:

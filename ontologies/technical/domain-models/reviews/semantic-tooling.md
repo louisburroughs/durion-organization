@@ -729,9 +729,26 @@ Prose stays out. It also asks who decides that wave 9 may delete the group F Pyt
 
 The Board confirmed the four conditions with P1 to P3 (option b), recorded in the Technical domain map's Decisions from review. Group F may now start.
 
+### Wave 8 result: group F, the tool-design checks (12 December 2026)
+
+The checks in `validate_tools.py` that test the graph now also exist as SHACL shapes, in `ontologies/_schemas/shapes/tool-checks.ttl`. The Python checks stay in force; the shapes run beside them.
+
+- **22 shapes, F1 to F22.** Tool designs: the capability is this team's graph node (F1), mode and provider equal the graph's (F2, F3). Operations: inputs and outputs point at a graph node, an external party or an open point (F4, F5); calling roles are roles, and there is at least one (F6, F7); the approver is a role unless named only in words (F8); an operation's own mode is the capability's or a secondary one (F9); a query has no approval (F10); the approval rule for each mode (F11 to F14). Events: the counterpart is a graph node (F15), the operation is the design's own (F16), and the other side mirrors the event (F17, information, as it is a warning in the Python). Assembled files: an access capability grants only listed permissions, is held by some role, and only by roles (F18 to F20); every permission an operation names is listed and in some access capability (F21, F22). As in groups A to D, each shape's name is its code and each message is the Python message word for word.
+- **What stays in Python** (P3): the format checks (parsing, the models, ids against their path or pattern, unknown values, a duplicate operation id, a missing assembled file), the prose checks (when-to-use, `open` without a note, descriptions still TODO), the contract checks (a contract or cross-domain contract the catalog does not have, precondition and guarantee numbers), the error-code check, and the checks that read `realization` or the action in an operation's id (the verb, the permission's name, approving or declining unattended, a provider hand-over). Whether a contract exists is a catalog fact, so it belongs with group E.
+- **The private facts.** `scripts/tool_facts.py` builds them in memory, as a graph named `<BASE>/tools` with its own terms (`<BASE>/vocab/design#`: design, operation, event entry, access capability). It carries fewer facts than the agreed list allows: no contract, error code, status or `open`, because no shape reads them. Nothing is written to a file; `export_rdf.py`, the competency queries and the graph tool never see the facts. Only `validate_shapes.py` and `compare_tool_checks.py` build them, and add them to the export in memory for the run. No `graph.yaml` changes.
+- **The comparison:** `scripts/compare_tool_checks.py` runs `validate_tools.py` and the shapes, and matches each finding by its level, what it is about and its text. On today's designs both give the same 18 findings (the event warnings: 24 lines in the Python, naming 18 distinct events), and none differs.
+- **Seeded faults:** `compare_tool_checks.py --seeded` makes 26 copies of the designs, each with one deliberate fault, at least one per check. **All 26 are caught by both, with the same findings.**
+- **In CI as a report:** a job of its own, `tool-parity`, in two shards, that never fails CI. `validate_shapes.py` now runs F1 to F22 with the other shapes; the older shapes' findings are unchanged.
+
+What the work found:
+
+- **rdflib's query order matters here too.** rdflib orders the triples of a pattern before it knows which values are bound, so a check that starts from every tool design and then picks out operations of one mode took 12 seconds. Naming the mode first takes a fraction of a second (F11 to F14). F17 first counts the directions of each event id in one pass, rather than looking for the other side once per event. A whole run of every shape, groups A to F with S1 to S6, takes about a minute and a half on one core.
+- **A design whose capability fails F1 is not checked further,** because the Python stops there; each query repeats that condition, and an operation whose id does not start with its design's operation prefix is skipped in the same way.
+- **pySHACL refuses a nested query in a constraint** unless it returns the focus node. F17 therefore uses the counting query only to pick its targets; the constraint, which runs only on those, uses a plain test.
+
 **Not done:**
 
-- **Groups E and F.** Both need the export to write the catalog's front-matter facts (E) or the operations' facts (F) into named graphs. F's conditions are now confirmed.
+- **Group E.** It needs the export to write the catalog's front-matter facts into a named graph. Not started. Group F is done as a parallel run (above).
 - **Wave 8's exit.** This needs the five runs on `main` with the same findings, and every seeded fault caught in each.
 - **The six wave 6 findings.** They are unchanged and still with their owners.
 
