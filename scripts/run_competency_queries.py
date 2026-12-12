@@ -45,17 +45,43 @@ NAMESPACES = {"dv": ex.DV, "dvp": ex.DVP, "rdf": RDF, "rdfs": RDFS, "xsd": XSD}
 PLACEHOLDER = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 
 
+class ViaEntry(BaseModel):
+    """A node that must (or must not) appear with exactly this `?via` label."""
+    model_config = ConfigDict(extra="forbid")
+    node: models.NodeId
+    via: str = Field(min_length=1)
+
+
+Entry = models.NodeId | ViaEntry
+
+
 class Expected(BaseModel):
-    """One `<question id>.expected.yaml`."""
+    """One `<question id>.expected.yaml`. An entry of `must_contain` or `must_not_contain` is a node id
+    (the node, by any path) or `{node, via}` (the node with exactly that `?via` label)."""
     model_config = ConfigDict(extra="forbid")
     question: str
     kind: str
-    template: Lit["dependency", "impact", "placement", "custom"]
+    template: Lit["dependency", "reverse-dependency", "impact", "placement", "custom"]
     start: models.NodeId | list[models.NodeId]
-    must_contain: list[models.NodeId] = Field(min_length=1)
-    must_not_contain: list[models.NodeId] = []
+    must_contain: list[Entry] = Field(min_length=1)
+    must_not_contain: list[Entry] = []
     basis: str = Field(min_length=1)
     note: str | None = None
+
+    def uses_via(self) -> bool:
+        return any(isinstance(e, ViaEntry) for e in [*self.must_contain, *self.must_not_contain])
+
+
+def node_of(entry) -> str:
+    return entry.node if isinstance(entry, ViaEntry) else entry
+
+
+def label(entry) -> str:
+    return f"{entry.node} (via {entry.via})" if isinstance(entry, ViaEntry) else entry
+
+
+def found(entry, nodes: set[str], pairs: set[tuple[str, str]]) -> bool:
+    return (entry.node, entry.via) in pairs if isinstance(entry, ViaEntry) else entry in nodes
 
 
 def query_dirs():
@@ -111,7 +137,8 @@ def load_pairs(only: set[str]):
             except Exception as err:
                 problems.append(f"{where}.rq: does not parse: {err}")
                 continue
-            if "answer" not in [str(v) for v in query.algebra.get("PV", [])]:
+            selected = [str(v) for v in query.algebra.get("PV", [])]
+            if "answer" not in selected:
                 problems.append(f"{where}.rq: selects no ?answer")
                 continue
             try:
@@ -124,7 +151,9 @@ def load_pairs(only: set[str]):
             if stem not in known:
                 problems.append(f"{where}: no question {stem} in competency-questions.md")
             starts = expected.start if isinstance(expected.start, list) else [expected.start]
-            for node in [*starts, *expected.must_contain, *expected.must_not_contain]:
+            if expected.uses_via() and "via" not in selected:
+                problems.append(f"{where}.rq: the expected file names a via label, but the query selects no ?via")
+            for node in [*starts, *map(node_of, expected.must_contain), *map(node_of, expected.must_not_contain)]:
                 if node not in ids:
                     problems.append(f"{where}.expected.yaml: no graph node {node}")
             pairs.append((stem, where, query, expected))
@@ -138,13 +167,16 @@ def run(pairs):
     results = []
     for stem, where, query, expected in pairs:
         t = time.time()
-        got = set()
+        got, got_pairs = set(), set()
         for row in data.g.query(query):
             value = row.answer if hasattr(row, "answer") else None
             if value is not None and str(value).startswith(ex.BASE + "/"):
                 got.add(ex.to_id(value))
-        missing = sorted(set(expected.must_contain) - got)
-        unwanted = sorted(set(expected.must_not_contain) & got)
+                via = getattr(row, "via", None) if "via" in row.labels else None
+                if via is not None:
+                    got_pairs.add((ex.to_id(value), str(via)))
+        missing = sorted(label(e) for e in expected.must_contain if not found(e, got, got_pairs))
+        unwanted = sorted(label(e) for e in expected.must_not_contain if found(e, got, got_pairs))
         results.append((stem, where, expected, got, missing, unwanted, time.time() - t))
     return results
 

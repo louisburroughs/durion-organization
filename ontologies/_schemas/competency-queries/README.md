@@ -2,7 +2,7 @@
 id: tech:schema/competency-queries
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.2.0
+version: 0.3.0
 sources:
   - ontologies/technical/domain-models/reviews/semantic-tooling.md
 ---
@@ -28,13 +28,16 @@ The question in `competency-questions.md` gets one pointer line and nothing else
 
 ## The templates
 
-Start from one of the three templates in this folder. Each returns one node per row in the variable `?answer`; `?via` says which edge found it and is ignored by the runner.
+Start from one of the four templates in this folder. Each returns one node per row in the variable `?answer`. The variable `?via` holds a label for the edge that found the node. The runner reads `?via` only where the expected file asks for a label (see below), so spell the labels exactly as in the last column.
 
-| Template | Asks | Follows | Fill in |
-| --- | --- | --- | --- |
-| [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally incoming `triggers` | `{{start}}`: the capability |
-| [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it; optionally the governed nodes' documents (`documented_by`) and the terms that relate to the rule (`relates_to` from a `Concept`) | `{{start}}`: the rule; `{{journey}}`: the journey |
-| [`placement.rq`](placement.rq) | Where a capability sits and who is accountable | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`) and the roles a journey stage lists | `{{start}}`: the capability; with stage roles, `{{journey}}` and `{{stage}}` (a number) |
+| Template | Asks | Follows | Fill in | `?via` labels |
+| --- | --- | --- | --- | --- |
+| [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally incoming `triggers` | `{{start}}`: the capability | `requires`, `precedes`, `triggered by` |
+| [`reverse-dependency.rq`](reverse-dependency.rq) | What depends on a capability | incoming `requires`; its outgoing `precedes`; optionally its outgoing `triggers`; optionally kept where a journey `uses` it | `{{start}}`: the capability; `{{journey}}`: the journey | `required by`, `comes before`, `triggers` |
+| [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it; optionally the governed nodes' documents (`documented_by`) and the terms that relate to the rule (`relates_to` from a `Concept`) | `{{start}}`: the rule; `{{journey}}`: the journey | `governed_by`, `is_a slot`, `documented_by`, `term` |
+| [`placement.rq`](placement.rq) | Where a capability sits and who is accountable | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`) and the roles a journey stage lists | `{{start}}`: the capability; with stage roles, `{{journey}}` and `{{stage}}` (a number) | `part_of`, `owned_by`, `contributes`, `stage role` |
+
+A custom query sets its own labels; give them in the expected file's `note`.
 
 To fill one in:
 
@@ -55,12 +58,14 @@ A YAML file:
 ```yaml
 question: pt-hiring-01          # the question id
 kind: dependency                # the question's kind
-template: dependency            # dependency, impact or placement; or custom
-start: pt:capability/member-selection-and-hiring   # node id, not IRI
-must_contain:                   # node ids the result must include
-  - pt:capability/consensus-decision-making
+template: dependency            # dependency, reverse-dependency, impact or placement; or custom
+start: pt:capability/member-selection-and-hiring   # node id, not IRI (or a list of ids)
+must_contain:                   # what the result must include
+  - pt:capability/consensus-decision-making         # by any path
   - mgmt:capability/hiring-procedures
-# must_not_contain:             # optional: node ids the result must not include
+  - {node: bss:capability/preliminary-candidate-screening, via: precedes}   # with exactly this label
+must_not_contain:               # optional: what the result must not include
+  - {node: bss:capability/preliminary-candidate-screening, via: requires}
 basis: Answer recorded 4 December 2026   # one line: where the sets come from
 note: Optional free text. With template custom, say here in one line why no template fits.
 ```
@@ -69,6 +74,8 @@ note: Optional free text. With template custom, say here in one line why no temp
 - `must_contain` lists only what the answer names. The result may hold more; that is not a failure.
 - Use `must_not_contain` only where the recorded answer says something is *not* part of the answer.
 - Write ids, not IRIs. The runner turns each result IRI back into its id and compares the sets.
+- **An entry is a node id or a pair.** A plain node id means the node must (or must not) appear, by any path. A mapping `{node: <id>, via: <label>}` means the node must (or must not) appear with exactly that `?via` label; the labels are in the templates table. Use a pair where the answer turns on *how* a node is reached, for example a capability that comes before another but is not a precondition of it (above: screening comes before selection, by `precedes`, and is not required, by `requires`).
+- A query whose expected file uses a pair must select `?via`. If it does not, the files check (`--check-files`) fails.
 
 ## What a result means
 
