@@ -21,9 +21,9 @@ must_not_contain:
   - {node: tech:role/observability-tooling-engineer, via: stage role (stage 5)}
 basis: Answer recorded 6 December 2026 (tech-agent-identity-02, answered yes)
 note: >-
-  Custom because the question has three starts and the runner has no ?start column, so each start
-  carries its own tag in the labels, which are "part_of", "owned_by" and "contributes", each followed
-  by "(trail)", "(controls)" or "(observability)"; the stage roles are labelled "stage role (stage
-  3)" and "stage role (stage 5)". The Gap says stage 5 names only the Security incident responder
+  Custom because the placement template's one "stage role" label cannot tell stage 3 from stage 5,
+  and the must_not_contain pair holds for stage 5 only. Labels are "part_of", "owned_by" and
+  "contributes", each followed by "(trail)", "(controls)" or "(observability)", and "stage role
+  (stage 3)" and "stage role (stage 5)". The Gap says stage 5 names only the Security incident responder
   and not the Observability tooling engineer, hence the must_not_contain pair. Modes, what an AI
   agent may do and realization are graph props and tool-design text, outside the graph test.

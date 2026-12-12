@@ -1,19 +1,18 @@
-# Competency query tech-contract-change-01 (template: custom)
+# Competency query tech-contract-change-01 (template: dependency)
 # What must be true before a Product Team's API documentation at stage 4 is held to the API
 # documentation standards, and which capability makes each condition true?
-# Start: tech:capability/api-documentation-standards. The answer names the standards' own
-# preconditions and owner, the edge between the standards and the team's API documentation, and the
-# team documentation's own preconditions; the last needs a second capability with its own label,
-# which no template gives.
-# Labels in ?via: standards requires, parallel with, owned_by, documentation requires.
+# Starts: tech:capability/api-documentation-standards and pt:capability/api-documentation (the team's
+# documentation, whose own preconditions the answer names). Blocks kept: parallel, owner.
+# Labels in ?via: requires, parallel with, owned_by. ?start says which start reached the row.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
-  VALUES ?start { <https://ontology.durion.invalid/tech/capability/api-documentation-standards> }
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/api-documentation-standards> <https://ontology.durion.invalid/pt/capability/api-documentation> }
   {
+    # What the start requires.
     ?start dv:requires ?answer .
-    BIND("standards requires" AS ?via)
+    BIND("requires" AS ?via)
   }
   UNION
   {
@@ -24,10 +23,5 @@ WHERE {
   {
     ?start dv:owned_by ?answer .
     BIND("owned_by" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/pt/capability/api-documentation> dv:requires ?answer .
-    BIND("documentation requires" AS ?via)
   }
 }

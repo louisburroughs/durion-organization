@@ -1,58 +1,44 @@
-# Competency query tech-billing-integration-01 (template: custom)
+# Competency query tech-billing-integration-01 (template: dependency)
 # What must be true before a release of the standard billing integration is available for a product
 # to embed at stage 7 of tech:journey/billing-service-sourcing-and-integration, and before that
 # product's adoption is recorded in the register at stage 7, and which capability makes each
 # condition true?
-# Three starts, each with its own labels so a row shows which start it came from:
-#   tech:capability/component-maintenance-and-release -> "release requires", "release required by",
-#                                                        "release comes before"
-#   tech:capability/standard-billing-integration      -> "integration requires",
-#                                                        "integration required by"
-#   tech:capability/recommendation-and-adoption-register -> "register requires", "register precedes",
-#                                                        "register parallel with"
-# One node per row, in ?answer.
+# Starts: tech:capability/component-maintenance-and-release, tech:capability/standard-billing-integration
+# and tech:capability/recommendation-and-adoption-register; ?start says which start reached each
+# row. Follows outgoing `requires`, incoming `precedes`, `parallel_with` either way, incoming
+# `requires` and outgoing `precedes`. One node per row, in ?answer.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/component-maintenance-and-release>
+    <https://ontology.durion.invalid/tech/capability/standard-billing-integration>
+    <https://ontology.durion.invalid/tech/capability/recommendation-and-adoption-register>
+  }
   {
-    <https://ontology.durion.invalid/tech/capability/component-maintenance-and-release> dv:requires ?answer .
-    BIND("release requires" AS ?via)
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
   }
   UNION
   {
-    ?answer dv:requires <https://ontology.durion.invalid/tech/capability/component-maintenance-and-release> .
-    BIND("release required by" AS ?via)
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/component-maintenance-and-release> dv:precedes ?answer .
-    BIND("release comes before" AS ?via)
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/standard-billing-integration> dv:requires ?answer .
-    BIND("integration requires" AS ?via)
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
   }
   UNION
   {
-    ?answer dv:requires <https://ontology.durion.invalid/tech/capability/standard-billing-integration> .
-    BIND("integration required by" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/recommendation-and-adoption-register> dv:requires ?answer .
-    BIND("register requires" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/recommendation-and-adoption-register> .
-    BIND("register precedes" AS ?via)
-  }
-  UNION
-  {
-    { <https://ontology.durion.invalid/tech/capability/recommendation-and-adoption-register> dv:parallel_with ?answer . }
-    UNION
-    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/recommendation-and-adoption-register> . }
-    BIND("register parallel with" AS ?via)
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
   }
 }

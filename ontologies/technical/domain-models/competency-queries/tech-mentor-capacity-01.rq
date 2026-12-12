@@ -1,47 +1,32 @@
-# Competency query tech-mentor-capacity-01 (template: custom; dependency edges with a label per start)
+# Competency query tech-mentor-capacity-01 (template: dependency; triggers and parallel blocks)
 # What must be true before a persistent mentor shortfall reaches the Management Team at stage 5,
 # through Advancement and transfer reporting or through Escalation to Management?
-# Starts: tech:capability/advancement-and-transfer-reporting (labels "reporting ...") and
-# tech:capability/escalation-to-management (labels "escalation ..."). Each start has its own labels
-# so a match shows which start reached a node.
+# Starts: tech:capability/advancement-and-transfer-reporting and tech:capability/escalation-to-management;
+# the ?start column says which start reached each node.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> <https://ontology.durion.invalid/tech/capability/escalation-to-management> }
   {
-    <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> dv:requires ?answer .
-    BIND("reporting requires" AS ?via)
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
   }
   UNION
   {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> .
-    BIND("reporting precedes" AS ?via)
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
   }
   UNION
   {
-    ?answer dv:triggers <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> .
-    BIND("reporting triggered by" AS ?via)
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
   }
   UNION
   {
-    { <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> dv:parallel_with ?answer . }
-    UNION
-    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> . }
-    BIND("reporting parallel with" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/escalation-to-management> dv:requires ?answer .
-    BIND("escalation requires" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/escalation-to-management> .
-    BIND("escalation precedes" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:triggers <https://ontology.durion.invalid/tech/capability/escalation-to-management> .
-    BIND("escalation triggered by" AS ?via)
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
   }
 }

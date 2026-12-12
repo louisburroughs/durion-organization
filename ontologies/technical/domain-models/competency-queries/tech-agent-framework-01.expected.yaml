@@ -1,22 +1,21 @@
 question: tech-agent-framework-01
 kind: dependency
-template: custom
+template: dependency
 start:
   - tech:capability/agent-framework-evaluation
   - tech:capability/practical-experimentation
 must_contain:
-  - {node: tech:capability/vendor-and-licence-assessment, via: precedes practical-experimentation}
-  - {node: tech:capability/practical-experimentation, via: parallel with agent-framework-evaluation}
-  - {node: tech:capability/agent-framework-evaluation, via: parallel with practical-experimentation}
-  - {node: tech:role/agent-tooling-engineer, via: owned_by agent-framework-evaluation}
-  - {node: tech:role/technology-researcher, via: owned_by practical-experimentation}
+  - {node: tech:capability/vendor-and-licence-assessment, via: precedes, start: tech:capability/practical-experimentation}
+  - {node: tech:capability/practical-experimentation, via: parallel with, start: tech:capability/agent-framework-evaluation}
+  - {node: tech:capability/agent-framework-evaluation, via: parallel with, start: tech:capability/practical-experimentation}
+  - {node: tech:role/agent-tooling-engineer, via: owned_by, start: tech:capability/agent-framework-evaluation}
+  - {node: tech:role/technology-researcher, via: owned_by, start: tech:capability/practical-experimentation}
 must_not_contain:
-  - {node: tech:capability/vendor-and-licence-assessment, via: requires agent-framework-evaluation}
-  - {node: tech:capability/vendor-and-licence-assessment, via: requires practical-experimentation}
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires, start: tech:capability/agent-framework-evaluation}
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires, start: tech:capability/practical-experimentation}
 basis: Answer recorded 6 December 2026 (tech-agent-framework-01, answered partly)
 note: >-
-  Custom because the dependency template's fixed labels cannot show which of the two starts reached
-  a node; labels are "<edge> <capability slug>". Flagged for retest (open register 2, confirmation
+  Flagged for retest (open register 2, confirmation
   16; retested 11 December 2026); the sets come from the recorded Answer. The answer says a trial
   needs a sandbox, made true by Sandbox provisioning, from the contract and not by an edge, so it
   is not listed. It says that the stage 2 checks are order only (precedes, not requires), that the two
@@ -27,3 +26,4 @@ note: >-
   requires Vendor and licence assessment instead of being preceded by it, by the decision AI & Agent
   Engineering 9 (Technical decisions-steward-survey.md), applied as row AAE9 of
   survey-knock-on/tech-ai-agent-engineering.md.
+  Moved from custom to the dependency template with the start column, 12 December 2026.

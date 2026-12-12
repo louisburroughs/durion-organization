@@ -18,7 +18,8 @@ must_not_contain:
   - {node: bss:capability/screening-criteria-definition, via: governed_by}
 basis: Answer recorded 5 December 2026 (bss-realignment-03, competency-questions.md)
 note: >-
-  Custom because the start is a capability and the impact template starts from a rule; labels are
+  Stays custom (12 December 2026): no template follows precedes two steps, relates_to filtered to one
+  team, and the rule and journeys of other nodes from one start. Labels are
   comes before, comes before 2, triggers, relates_to, governed_by and uses materials. The Answer
   reaches the three stage-3 capabilities through Legal's explanation (comes before 2); they are plain
   ids because the question asks what to look at again, not by which edge, and a later direct triggers

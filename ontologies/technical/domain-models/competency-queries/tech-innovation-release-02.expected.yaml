@@ -1,22 +1,21 @@
 question: tech-innovation-release-02
 kind: placement
-template: custom
+template: placement
 start:
   - tech:capability/standards-proposal-drafting
   - tech:capability/pattern-catalog-curation
 must_contain:
-  - {node: tech:subdomain/technical-standards, via: part_of (drafting)}
-  - {node: tech:role/standards-proposer, via: owned_by (drafting)}
-  - {node: tech:role/reference-architect, via: contributes (drafting)}
-  - {node: tech:subdomain/reference-architectures-patterns, via: part_of (curation)}
-  - {node: tech:role/reference-architect, via: owned_by (curation)}
-  - {node: tech:role/standards-proposer, via: contributes (curation)}
+  - {node: tech:subdomain/technical-standards, via: part_of, start: tech:capability/standards-proposal-drafting}
+  - {node: tech:role/standards-proposer, via: owned_by, start: tech:capability/standards-proposal-drafting}
+  - {node: tech:role/reference-architect, via: contributes, start: tech:capability/standards-proposal-drafting}
+  - {node: tech:subdomain/reference-architectures-patterns, via: part_of, start: tech:capability/pattern-catalog-curation}
+  - {node: tech:role/reference-architect, via: owned_by, start: tech:capability/pattern-catalog-curation}
+  - {node: tech:role/standards-proposer, via: contributes, start: tech:capability/pattern-catalog-curation}
   - {node: tech:role/reference-architect, via: stage role}
   - {node: tech:role/standards-proposer, via: stage role}
 basis: Answer recorded 6 December 2026 (tech-innovation-release-02, answered yes)
 note: >-
-  Custom because the two starts swap owner and contributor, and the placement template with two
-  starts cannot tell which start a row came from (no start column yet); the labels carry the start
-  instead, "part_of (drafting)", "owned_by (curation)", "contributes (drafting)" and so on, and
-  "stage role" for the roles stage 7 lists. What an AI agent may do (mode, callers, approval) is
-  tool-design text, not tested.
+  The two starts swap owner and contributor, so each pair names the start that must reach it;
+  "stage role" is the roles stage 7 lists. What an AI agent may do (mode, callers, approval) is
+  tool-design text, not tested. Moved from custom to the placement template with the start column,
+  12 December 2026.

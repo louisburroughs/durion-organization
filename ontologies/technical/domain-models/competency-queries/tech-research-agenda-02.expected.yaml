@@ -1,20 +1,18 @@
 question: tech-research-agenda-02
 kind: placement
-template: custom
+template: placement
 start:
   - tech:capability/tooling-needs-gathering
   - tech:capability/team-decision-record-keeping
 must_contain:
-  - {node: tech:subdomain/packaging-dissemination, via: tooling-needs-gathering part_of}
-  - {node: tech:role/innovation-disseminator, via: tooling-needs-gathering owned_by}
-  - {node: tech:role/technology-researcher, via: tooling-needs-gathering contributes}
-  - {node: tech:subdomain/consensus-decisions-escalation, via: team-decision-record-keeping part_of}
-  - {node: tech:role/consensus-facilitator, via: team-decision-record-keeping owned_by}
-  - {node: tech:role/tmlu-steward, via: team-decision-record-keeping contributes}
+  - {node: tech:subdomain/packaging-dissemination, via: part_of, start: tech:capability/tooling-needs-gathering}
+  - {node: tech:role/innovation-disseminator, via: owned_by, start: tech:capability/tooling-needs-gathering}
+  - {node: tech:role/technology-researcher, via: contributes, start: tech:capability/tooling-needs-gathering}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of, start: tech:capability/team-decision-record-keeping}
+  - {node: tech:role/consensus-facilitator, via: owned_by, start: tech:capability/team-decision-record-keeping}
+  - {node: tech:role/tmlu-steward, via: contributes, start: tech:capability/team-decision-record-keeping}
 basis: Answer recorded 6 December 2026 (tech-research-agenda-02, answered partly)
 note: >-
-  Custom because the question starts from two capabilities, and a template label cannot say which
-  start reached a node (README, the ?start column). Each label is the capability's slug, a space,
-  then the placement template's label. Whether an AI-recorded entry stands before review turns on
-  the graph's mode prop, the tool design's approval and the contract's guarantee 7, and is not
-  tested.
+  Moved from custom to the placement template with the start column, 12 December 2026. Blocks
+  kept: contributors. Whether an AI-recorded entry stands before review turns on the graph's mode
+  prop, the tool design's approval and the contract's guarantee 7, and is not tested.

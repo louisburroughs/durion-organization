@@ -18,10 +18,9 @@ must_not_contain:
   - {node: tech:capability/innovation-packaging, via: governed_by retention-schedule-and-legal-holds-reach-everything}
 basis: Answer recorded 6 December 2026 (tech-local-innovation-03, answered partly)
 note: >-
-  Custom because the question starts from two rules and needs to know which rule governs each
-  capability; the impact template's label cannot say so. The query is narrowed to the five
-  Technical Team capabilities the question names (intake, generalization, readiness, packaging,
-  adoption register) by a VALUES list rather than a journey filter, because the question is about
-  those five. The answer says the adoption register is governed by neither rule and the retention
+  Custom because it is narrowed to the five Technical Team capabilities the question names (intake,
+  generalization, readiness, packaging, adoption register) by a VALUES list, which no template can
+  express (the graph's journey does not use the stage 6 and 7 capabilities, so a journey filter
+  would drop them). Each start has a fixed label naming its rule. The answer says the adoption register is governed by neither rule and the retention
   rule does not govern packaging. The documents, error codes and operations are not tested; the Gap
   is that the contracts do not follow the graph, which a graph query cannot show.

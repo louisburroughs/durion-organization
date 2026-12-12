@@ -1,29 +1,22 @@
-# Competency query tech-mcp-generator-release-01 (template: custom)
+# Competency query tech-mcp-generator-release-01 (template: dependency; precedes block)
 # What must be true before a generator version passes stage 3 and can be released at stage 5, and
 # which capability makes each condition true?
-# Starts: tech:capability/mcp-tool-catalog-generation ("generator") and
-# tech:capability/security-policy-incorporation ("incorporation"). Custom: the dependency template
-# with two starts cannot say which start a row came from, and the answer turns on which of the two
-# requires what (no `requires` either way between them), so each ?via label names its start:
-# "requires (generator)", "precedes (incorporation)" and so on.
+# Starts: tech:capability/mcp-tool-catalog-generation and
+# tech:capability/security-policy-incorporation; ?start says which start reached each row.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
-  VALUES (?start ?which) {
-    (<https://ontology.durion.invalid/tech/capability/mcp-tool-catalog-generation> "generator")
-    (<https://ontology.durion.invalid/tech/capability/security-policy-incorporation> "incorporation")
-  }
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/mcp-tool-catalog-generation> <https://ontology.durion.invalid/tech/capability/security-policy-incorporation> }
   {
     # What the start requires.
     ?start dv:requires ?answer .
-    BIND("requires" AS ?edge)
+    BIND("requires" AS ?via)
   }
   UNION
   {
     # What comes before the start without being a precondition.
     ?answer dv:precedes ?start .
-    BIND("precedes" AS ?edge)
+    BIND("precedes" AS ?via)
   }
-  BIND(CONCAT(?edge, " (", ?which, ")") AS ?via)
 }

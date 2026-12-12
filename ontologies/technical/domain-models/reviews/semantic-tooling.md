@@ -652,6 +652,16 @@ Across all four teams' queries, 372 of 559 match.
 
 **Not done.** The recorded results are not re-graded, as in the earlier batches. With this batch, every dependency, impact and placement question in the four teams' files has a query or is set aside with a reason; a "no link" form of the expected file and the check on `kind` still wait for runner changes.
 
+### Wave 7: custom queries moved to templates (12 December 2026)
+
+The Board asked that the custom queries be moved to the templates once the runner had its start column (README version 0.8.0). Each owning domain agent looked again at its custom queries, 68 across the four teams, and moved a query only where one template, with several starts and only the blocks it needs, reaches every node the expected file names by the same kind of link.
+
+- **39 moved:** 19 to placement, 16 to dependency, 3 to impact and 1 to reverse dependency. Each pair now uses the template's label, and where the old label carried the start's name, the pair names its start instead (`start:`). The expected nodes, `basis` and the retest lines are unchanged, and each `note` says the query was moved.
+- **29 stay custom**, each with its reason in one line of its `note`. Most follow a path no template has: a chain of two or three different links, placement along "runs alongside", governing links in both directions, or a start that is a journey. Others narrow a result in a way a template cannot, such as keeping only one team's capabilities, filtering two journeys at once, or telling two stages' roles apart.
+- **No result changed.** A full run before and after gives the same 372 of 559 matches and the same missing and unwanted nodes for every query. Seven moved queries return a few more rows than before (at most 27, for `tech-billing-integration-01`), because a template's fixed blocks add rows that no expected entry depends on.
+
+All 559 queries are now 324 dependency, 122 impact, 77 placement, 7 reverse dependency and 29 custom.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

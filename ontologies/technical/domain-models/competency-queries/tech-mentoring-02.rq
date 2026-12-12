@@ -1,42 +1,28 @@
-# Competency query tech-mentoring-02 (template: custom; placement edges with a label per start)
+# Competency query tech-mentoring-02 (template: placement; contributors block)
 # Which role is accountable for each of the two capabilities, which roles contribute, who approves an
 # adjustment to a member's learning, and what may an AI agent do in each?
-# Starts: tech:capability/experiment-based-learning (labels "learning ...") and
-# tech:capability/learning-effectiveness-review (labels "review ..."). Each start has its own labels
-# because the Mentor is accountable for one and contributes to the other.
+# Starts: tech:capability/experiment-based-learning and tech:capability/learning-effectiveness-review;
+# the ?start column says which start reached each node.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/experiment-based-learning> <https://ontology.durion.invalid/tech/capability/learning-effectiveness-review> }
   {
-    <https://ontology.durion.invalid/tech/capability/experiment-based-learning> dv:part_of+ ?answer .
-    BIND("learning part_of" AS ?via)
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/experiment-based-learning> dv:owned_by ?answer .
-    BIND("learning owned_by" AS ?via)
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
   }
   UNION
   {
-    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/experiment-based-learning> ;
+    ?answer dv:relates_to ?start ;
             a dv:Actor .
-    BIND("learning contributes" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/learning-effectiveness-review> dv:part_of+ ?answer .
-    BIND("review part_of" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/learning-effectiveness-review> dv:owned_by ?answer .
-    BIND("review owned_by" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/learning-effectiveness-review> ;
-            a dv:Actor .
-    BIND("review contributes" AS ?via)
+    BIND("contributes" AS ?via)
   }
 }

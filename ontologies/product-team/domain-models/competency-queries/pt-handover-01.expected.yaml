@@ -1,6 +1,6 @@
 question: pt-handover-01
 kind: dependency
-template: custom
+template: dependency
 start: pt:capability/product-handover
 must_contain:
   - {node: pt:capability/product-continuity-planning, via: parallel with}
@@ -16,11 +16,11 @@ must_not_contain:
   - {node: pt:capability/production-infrastructure-operation, via: requires}
 basis: Answer recorded 5 December 2026 (graph part, "the confirmation depends on none of the five")
 note: >-
-  Custom because the recorded answer is that the confirmation depends on none of the five, so the
-  dependency template alone would return none of them and must_contain cannot be empty; the query
-  adds the start's outgoing precedes (label 'comes before') and parallel_with in either direction
-  (label 'parallel with'). Labels requires and precedes are as in the dependency template. The
-  confirmation's own preconditions are contract text and are not tested.
+  The recorded answer is that the confirmation depends on none of the five, so the query keeps the
+  template's parallel block (label 'parallel with') and onward comes-before block (label 'comes
+  before') to show how they meet it. The confirmation's own preconditions are contract text and
+  are not tested. Moved from custom to the dependency template with the start column, 12 December
+  2026.
   Retest 12 December 2026: the graph changed after the answer was recorded. Product handover now
   requires Product continuity planning, Catalog version history and On-call and operating
   procedures (and bss:capability/access-provisioning), from the steward-survey decision Product

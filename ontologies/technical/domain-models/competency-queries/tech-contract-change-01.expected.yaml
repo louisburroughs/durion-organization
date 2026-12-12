@@ -1,21 +1,21 @@
 question: tech-contract-change-01
 kind: dependency
-template: custom
-start: tech:capability/api-documentation-standards
+template: dependency
+start:
+  - tech:capability/api-documentation-standards
+  - pt:capability/api-documentation
 must_contain:
-  - {node: pt:capability/api-documentation, via: parallel with}
-  - {node: tech:role/api-contract-steward, via: owned_by}
-  - {node: pt:capability/contract-definition, via: documentation requires}
-  - {node: mgmt:capability/standards-publication-and-versioning, via: standards requires}
+  - {node: pt:capability/api-documentation, via: parallel with, start: tech:capability/api-documentation-standards}
+  - {node: tech:role/api-contract-steward, via: owned_by, start: tech:capability/api-documentation-standards}
+  - {node: pt:capability/contract-definition, via: requires, start: pt:capability/api-documentation}
+  - {node: mgmt:capability/standards-publication-and-versioning, via: requires, start: tech:capability/api-documentation-standards}
 must_not_contain:
-  - {node: tech:capability/api-documentation-standards, via: documentation requires}
+  - {node: tech:capability/api-documentation-standards, via: requires, start: pt:capability/api-documentation}
 basis: Answer recorded 6 December 2026 (tech-contract-change-01, partly)
 note: >-
-  Custom because the answer also names the preconditions of the team's API documentation
-  (pt:capability/api-documentation), a second capability that needs its own label; labels are
-  standards requires, parallel with, owned_by and documentation requires. The standards are only
-  parallel_with the team's documentation, not a precondition of it. Standards publication and
-  versioning is kept with "standards requires" because the binding condition is Standards'
-  approval, and the recorded Gap says no edge ties the capability to it, so the run shows that gap.
-  The approval of a revision, the error codes and the cross-domain contract are contract and
-  tool-design text, not tested.
+  The standards are only parallel_with the team's documentation, not a precondition of it.
+  Standards publication and versioning is kept as a precondition of the standards because the
+  binding condition is Standards' approval, and the recorded Gap says no edge ties the capability
+  to it, so the run shows that gap. The approval of a revision, the error codes and the
+  cross-domain contract are contract and tool-design text, not tested. Moved from custom to the
+  dependency template with the start column, 12 December 2026.

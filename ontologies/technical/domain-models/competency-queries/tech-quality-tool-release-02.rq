@@ -1,43 +1,23 @@
-# Competency query tech-quality-tool-release-02 (template: custom)
+# Competency query tech-quality-tool-release-02 (template: placement)
 # Where do the three capabilities written in this run sit, which role is accountable for each, and
 # what may an AI agent do in each without a person?
 # Starts: tech:capability/ontology-freshness-measurement, tech:capability/ontology-check-integration,
-# tech:capability/innovation-adoption-register. The placement template with three starts cannot
-# show which start a row came from, so each start gets its own labels. Only the subdomain (one
-# `part_of` step) and the owner are asked.
-# Labels in ?via: freshness part_of, freshness owned_by, integration part_of, integration owned_by,
-# register part_of, register owned_by.
+# tech:capability/innovation-adoption-register. No optional block kept.
+# Labels in ?via: part_of, owned_by. ?start says which start reached the row.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> <https://ontology.durion.invalid/tech/capability/ontology-check-integration> <https://ontology.durion.invalid/tech/capability/innovation-adoption-register> }
   {
-    <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> dv:part_of ?answer .
-    BIND("freshness part_of" AS ?via)
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> dv:owned_by ?answer .
-    BIND("freshness owned_by" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/ontology-check-integration> dv:part_of ?answer .
-    BIND("integration part_of" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/ontology-check-integration> dv:owned_by ?answer .
-    BIND("integration owned_by" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/innovation-adoption-register> dv:part_of ?answer .
-    BIND("register part_of" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/innovation-adoption-register> dv:owned_by ?answer .
-    BIND("register owned_by" AS ?via)
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
   }
 }

@@ -1,13 +1,11 @@
-# Competency query tech-onboarding-02 (template: custom)
+# Competency query tech-onboarding-02 (template: placement)
 # Where does each of the six capabilities of stages 3 to 7 sit, which role is accountable for it,
 # and what may an AI agent do in each?
-# Starts: the six capabilities of stages 3 to 7 of tech:journey/new-hire-onboarding-and-assessment.
-# The placement template's part_of, owned_by and contributors blocks, with each row's label
-# prefixed by the slug of the capability it came from. One node per row, in ?answer.
-# Labels: "<capability slug> part_of", "<capability slug> owned_by", "<capability slug> contributes".
+# Starts: the six capabilities of stages 3 to 7 of tech:journey/new-hire-onboarding-and-assessment,
+# with contributing roles. ?start says which start reached each row.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start {
     <https://ontology.durion.invalid/tech/capability/sandbox-provisioning>
@@ -20,20 +18,18 @@ WHERE {
   {
     # Where it sits: subdomain, then domain.
     ?start dv:part_of+ ?answer .
-    BIND("part_of" AS ?kind)
+    BIND("part_of" AS ?via)
   }
   UNION
   {
     # The accountable role.
     ?start dv:owned_by ?answer .
-    BIND("owned_by" AS ?kind)
+    BIND("owned_by" AS ?via)
   }
   UNION
   {
-    # Contributing roles.
     ?answer dv:relates_to ?start ;
             a dv:Actor .
-    BIND("contributes" AS ?kind)
+    BIND("contributes" AS ?via)
   }
-  BIND(CONCAT(STRAFTER(STR(?start), "/capability/"), " ", ?kind) AS ?via)
 }

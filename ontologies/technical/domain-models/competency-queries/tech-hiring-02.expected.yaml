@@ -1,6 +1,6 @@
 question: tech-hiring-02
 kind: placement
-template: custom
+template: placement
 start:
   - tech:capability/staffing-needs-planning
   - tech:capability/mentor-capacity-monitoring
@@ -12,27 +12,26 @@ start:
   - tech:capability/conduct-and-conflict-of-interest-application
   - tech:capability/hiring-within-corporate-procedures
 must_contain:
-  - {node: tech:subdomain/membership-hiring, via: part_of staffing-needs-planning}
-  - {node: tech:role/membership-coordinator, via: owned_by staffing-needs-planning}
-  - {node: tech:subdomain/mentoring-skill-growth, via: part_of mentor-capacity-monitoring}
-  - {node: tech:domain/talent-development, via: part_of mentor-capacity-monitoring}
-  - {node: tech:role/talent-pathway-steward, via: owned_by mentor-capacity-monitoring}
-  - {node: tech:subdomain/responsibilities-tmlus, via: part_of responsibility-cover-planning}
-  - {node: tech:role/tmlu-steward, via: owned_by responsibility-cover-planning}
-  - {node: tech:subdomain/team-budget-profit-share-allocation, via: part_of operating-budget-planning}
-  - {node: tech:role/team-budget-steward, via: owned_by operating-budget-planning}
-  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of consensus-decision-making}
-  - {node: tech:role/consensus-facilitator, via: owned_by consensus-decision-making}
-  - {node: tech:subdomain/membership-hiring, via: part_of vacancy-definition}
-  - {node: tech:role/membership-coordinator, via: owned_by vacancy-definition}
-  - {node: tech:subdomain/membership-hiring, via: part_of member-selection}
-  - {node: tech:role/membership-coordinator, via: owned_by member-selection}
-  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of conduct-and-conflict-of-interest-application}
-  - {node: tech:role/consensus-facilitator, via: owned_by conduct-and-conflict-of-interest-application}
-  - {node: tech:subdomain/membership-hiring, via: part_of hiring-within-corporate-procedures}
-  - {node: tech:role/membership-coordinator, via: owned_by hiring-within-corporate-procedures}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/staffing-needs-planning}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/staffing-needs-planning}
+  - {node: tech:subdomain/mentoring-skill-growth, via: part_of, start: tech:capability/mentor-capacity-monitoring}
+  - {node: tech:domain/talent-development, via: part_of, start: tech:capability/mentor-capacity-monitoring}
+  - {node: tech:role/talent-pathway-steward, via: owned_by, start: tech:capability/mentor-capacity-monitoring}
+  - {node: tech:subdomain/responsibilities-tmlus, via: part_of, start: tech:capability/responsibility-cover-planning}
+  - {node: tech:role/tmlu-steward, via: owned_by, start: tech:capability/responsibility-cover-planning}
+  - {node: tech:subdomain/team-budget-profit-share-allocation, via: part_of, start: tech:capability/operating-budget-planning}
+  - {node: tech:role/team-budget-steward, via: owned_by, start: tech:capability/operating-budget-planning}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of, start: tech:capability/consensus-decision-making}
+  - {node: tech:role/consensus-facilitator, via: owned_by, start: tech:capability/consensus-decision-making}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/vacancy-definition}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/vacancy-definition}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/member-selection}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/member-selection}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of, start: tech:capability/conduct-and-conflict-of-interest-application}
+  - {node: tech:role/consensus-facilitator, via: owned_by, start: tech:capability/conduct-and-conflict-of-interest-application}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/hiring-within-corporate-procedures}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/hiring-within-corporate-procedures}
 basis: Answer recorded 5 December 2026
 note: >-
-  Custom because the placement template's fixed labels cannot show which of nine starts reached a
-  node, and several starts share a subdomain and an owner. Labels are "part_of <capability slug>"
-  and "owned_by <capability slug>". Each mode is a node property, not an edge, and is not tested.
+  Each mode is a node property, not an edge, and is not tested. Moved from custom to the
+  placement template with the start column, 12 December 2026.

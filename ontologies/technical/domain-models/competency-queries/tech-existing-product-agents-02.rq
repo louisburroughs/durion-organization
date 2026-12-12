@@ -1,32 +1,35 @@
-# Competency query tech-existing-product-agents-02 (template: custom, from placement)
+# Competency query tech-existing-product-agents-02 (template: placement)
 # Which roles are accountable for the Technical Team capabilities used at stages 19 and 20, which
 # roles contribute or call them, and what may an AI agent do in each?
 # Starts: tech:capability/openapi-specification-generation and tech:capability/permissions-file-tooling
 # (stage 19) and tech:capability/mcp-tool-catalog-generation (stage 20) of
-# pt:journey/existing-product-ontology-build. Follows `owned_by` and contributing roles (`relates_to`
-# from an Actor), as the placement template does, but each label carries the start's slug
-# ("owned_by <slug>", "contributes <slug>"), so a row shows which start reached the node; adds the
-# roles stage 20 lists ("stage role"). The question does not ask where they sit, so `part_of` is
-# left out. One node per row, in ?answer.
+# pt:journey/existing-product-ontology-build. Keeps the contributors block and the stage-roles block
+# for stage 20; ?start says which start reached each node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/openapi-specification-generation>
+    <https://ontology.durion.invalid/tech/capability/permissions-file-tooling>
+    <https://ontology.durion.invalid/tech/capability/mcp-tool-catalog-generation>
+  }
   {
-    VALUES ?start {
-      <https://ontology.durion.invalid/tech/capability/openapi-specification-generation>
-      <https://ontology.durion.invalid/tech/capability/permissions-file-tooling>
-      <https://ontology.durion.invalid/tech/capability/mcp-tool-catalog-generation>
-    }
-    {
-      ?start dv:owned_by ?answer .
-      BIND(CONCAT("owned_by ", STRAFTER(STR(?start), "/capability/")) AS ?via)
-    }
-    UNION
-    {
-      ?answer dv:relates_to ?start ;
-              a dv:Actor .
-      BIND(CONCAT("contributes ", STRAFTER(STR(?start), "/capability/")) AS ?via)
-    }
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
   }
   UNION
   {

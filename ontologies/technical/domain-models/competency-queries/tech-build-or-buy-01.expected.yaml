@@ -1,23 +1,21 @@
 question: tech-build-or-buy-01
 kind: dependency
-template: custom
+template: dependency
 start:
   - tech:capability/licence-clearance-record-keeping
   - tech:capability/component-intake
 must_contain:
-  - {node: tech:capability/vendor-and-licence-assessment, via: record requires}
-  - {node: bss:capability/open-source-licence-advice, via: record precedes}
-  - {node: tech:capability/build-or-buy-evaluation, via: intake precedes}
-  - {node: tech:capability/licence-clearance-record-keeping, via: intake precedes}
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires, start: tech:capability/licence-clearance-record-keeping}
+  - {node: bss:capability/open-source-licence-advice, via: precedes, start: tech:capability/licence-clearance-record-keeping}
+  - {node: tech:capability/build-or-buy-evaluation, via: precedes, start: tech:capability/component-intake}
+  - {node: tech:capability/licence-clearance-record-keeping, via: precedes, start: tech:capability/component-intake}
 must_not_contain:
-  - {node: bss:capability/open-source-licence-advice, via: record requires}
-  - {node: tech:capability/build-or-buy-evaluation, via: intake requires}
-  - {node: tech:capability/licence-clearance-record-keeping, via: intake requires}
+  - {node: bss:capability/open-source-licence-advice, via: requires, start: tech:capability/licence-clearance-record-keeping}
+  - {node: tech:capability/build-or-buy-evaluation, via: requires, start: tech:capability/component-intake}
+  - {node: tech:capability/licence-clearance-record-keeping, via: requires, start: tech:capability/component-intake}
 basis: Answer recorded 6 December 2026 (tech-build-or-buy-01, answered partly)
 note: >-
-  Custom because the question has two starts and the answer gives a different chain for each; the
-  labels are "record requires", "record precedes", "intake requires" and "intake precedes". The
-  recorded answer says the licence record requires Vendor and licence assessment, Business
+  The recorded answer says the licence record requires Vendor and licence assessment, Business
   Support's licence advice only precedes it, and every edge from earlier stages into intake is
   precedes (neither the build-or-buy outcome nor the licence record is a condition). Flagged for
   retest (10 December 2026, intake-licence-basis code retired); the expected sets still follow the
@@ -26,4 +24,4 @@ note: >-
   Licence clearance record keeping and Build-or-buy evaluation instead of only following them, and
   the licence record now requires Build-or-buy evaluation (Technical decisions-steward-survey.md,
   Architecture & Standards 8 - intake requires a licence record and a standing build-or-buy
-  outcome).
+  outcome). Moved from custom to the dependency template with the start column, 12 December 2026.

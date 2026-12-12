@@ -1,24 +1,23 @@
 question: tech-reference-architecture-02
 kind: placement
-template: custom
+template: placement
 start:
   - tech:capability/observability-pattern-design
   - tech:capability/reference-architecture-publication
 must_contain:
-  - {node: tech:subdomain/reference-architectures-patterns, via: part_of (pattern)}
-  - {node: tech:subdomain/reference-architectures-patterns, via: part_of (publication)}
-  - {node: tech:role/reference-architect, via: owned_by (pattern)}
-  - {node: tech:role/reference-architect, via: owned_by (publication)}
-  - {node: tech:role/component-maintainer, via: contributes (publication)}
-  - {node: tech:role/design-system-steward, via: contributes (publication)}
+  - {node: tech:subdomain/reference-architectures-patterns, via: part_of, start: tech:capability/observability-pattern-design}
+  - {node: tech:subdomain/reference-architectures-patterns, via: part_of, start: tech:capability/reference-architecture-publication}
+  - {node: tech:role/reference-architect, via: owned_by, start: tech:capability/observability-pattern-design}
+  - {node: tech:role/reference-architect, via: owned_by, start: tech:capability/reference-architecture-publication}
+  - {node: tech:role/component-maintainer, via: contributes, start: tech:capability/reference-architecture-publication}
+  - {node: tech:role/design-system-steward, via: contributes, start: tech:capability/reference-architecture-publication}
   - {node: tech:role/observability-tooling-engineer, via: stage role}
 must_not_contain:
-  - {node: tech:role/observability-tooling-engineer, via: contributes (pattern)}
+  - {node: tech:role/observability-tooling-engineer, via: contributes, start: tech:capability/observability-pattern-design}
 basis: Answer recorded 6 December 2026 (tech-reference-architecture-02, answered partly)
 note: >-
-  Custom because the two starts have different contributing roles and no start column is available
-  yet; the labels carry the start, "owned_by (pattern)", "contributes (publication)" and so on, and
-  "stage role" for the roles stages 3 and 4 list. The recorded Gap says the journey names the
+  The two starts have different contributing roles, so each pair names its start; "stage role" is
+  the roles stages 3 and 4 list. The recorded Gap says the journey names the
   Observability tooling engineer at stage 3 but the graph had no edge from that role to
   Observability pattern design, hence the pair in must_not_contain; if a later change added the
   edge, the run shows it for the owning agent to judge. Modes, callers and what an AI agent may do
@@ -27,3 +26,4 @@ note: >-
   now contributes to Observability pattern design (relates_to); following R-50 (tech3-073; Technical
   decisions-steward-survey.md), it is consulted on the pattern before the Reference architect
   approves it.
+  Moved from custom to the placement template with the start column, 12 December 2026.

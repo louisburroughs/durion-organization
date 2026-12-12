@@ -1,54 +1,32 @@
-# Competency query tech-transfer-01 (template: custom; dependency edges with a label per start)
+# Competency query tech-transfer-01 (template: dependency; parallel and rules blocks)
 # What must be true at stage 1 before a selected member's skills and development needs are handed
 # over to the receiving team, and before the Technical Team's membership is adjusted for the move?
-# Starts: tech:capability/member-transfer-handover (labels "handover ...") and
-# tech:capability/membership-change-handling (labels "membership ..."). Each start has its own labels
-# so a match shows which start reached a node.
+# Starts: tech:capability/member-transfer-handover and tech:capability/membership-change-handling;
+# the ?start column says which start reached each node.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/member-transfer-handover> <https://ontology.durion.invalid/tech/capability/membership-change-handling> }
   {
-    <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:requires ?answer .
-    BIND("handover requires" AS ?via)
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
   }
   UNION
   {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/member-transfer-handover> .
-    BIND("handover precedes" AS ?via)
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
   }
   UNION
   {
-    { <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:parallel_with ?answer . }
-    UNION
-    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/member-transfer-handover> . }
-    BIND("handover parallel with" AS ?via)
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/member-transfer-handover> dv:governed_by ?answer .
-    BIND("handover governs" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:requires ?answer .
-    BIND("membership requires" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/membership-change-handling> .
-    BIND("membership precedes" AS ?via)
-  }
-  UNION
-  {
-    { <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:parallel_with ?answer . }
-    UNION
-    { ?answer dv:parallel_with <https://ontology.durion.invalid/tech/capability/membership-change-handling> . }
-    BIND("membership parallel with" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/membership-change-handling> dv:governed_by ?answer .
-    BIND("membership governs" AS ?via)
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
   }
 }

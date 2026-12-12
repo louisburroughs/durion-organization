@@ -1,33 +1,30 @@
-# Competency query tech-standard-approval-02 (template: custom)
+# Competency query tech-standard-approval-02 (template: placement; contributors and stage roles blocks)
 # Which role is accountable for each of the two proposals, which roles contribute or call them,
 # and what may an AI agent do in each without a person?
-# Starts: tech:capability/ai-agent-standards-proposal ("ai agent") and
-# tech:capability/backup-and-recovery-requirements-proposal ("backup"). Custom: the placement
-# template with two starts cannot say which start a contributing role belongs to, so each ?via
-# label names its start: "part_of (ai agent)", "contributes (backup)" and so on. The roles stage 1
-# of mgmt:journey/technical-standard-approval lists are labelled "stage role".
+# Starts: tech:capability/ai-agent-standards-proposal and
+# tech:capability/backup-and-recovery-requirements-proposal; ?start says which start reached each row.
+# Stage roles: stage 1 of mgmt:journey/technical-standard-approval.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
-  VALUES (?start ?which) {
-    (<https://ontology.durion.invalid/tech/capability/ai-agent-standards-proposal> "ai agent")
-    (<https://ontology.durion.invalid/tech/capability/backup-and-recovery-requirements-proposal> "backup")
-  }
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ai-agent-standards-proposal> <https://ontology.durion.invalid/tech/capability/backup-and-recovery-requirements-proposal> }
   {
+    # Where it sits: subdomain, then domain.
     ?start dv:part_of+ ?answer .
-    BIND("part_of" AS ?edge)
+    BIND("part_of" AS ?via)
   }
   UNION
   {
+    # The accountable role.
     ?start dv:owned_by ?answer .
-    BIND("owned_by" AS ?edge)
+    BIND("owned_by" AS ?via)
   }
   UNION
   {
     ?answer dv:relates_to ?start ;
             a dv:Actor .
-    BIND("contributes" AS ?edge)
+    BIND("contributes" AS ?via)
   }
   UNION
   {
@@ -35,7 +32,6 @@ WHERE {
     <https://ontology.durion.invalid/mgmt/journey/technical-standard-approval> dvp:stage ?stageNode .
     ?stageNode dvp:order ?stageNo ;
                dvp:roles ?answer .
-    BIND("stage role" AS ?edge)
+    BIND("stage role" AS ?via)
   }
-  BIND(IF(?edge = "stage role", ?edge, CONCAT(?edge, " (", ?which, ")")) AS ?via)
 }

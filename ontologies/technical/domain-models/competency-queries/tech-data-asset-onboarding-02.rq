@@ -1,48 +1,34 @@
-# Competency query tech-data-asset-onboarding-02 (template: custom)
+# Competency query tech-data-asset-onboarding-02 (template: placement 0.8.0; contributors and stage
+# roles blocks kept)
 # Which roles are accountable for the two Technical Team capabilities at stage 4, which roles
 # contribute or call them, and what may an AI agent do in each?
-# Starts: tech:capability/semantic-model-registration (labels prefixed "registration") and
-# tech:capability/registry-and-data-catalog-alignment (labels prefixed "alignment"); the placement
-# template's edges, each start with its own labels, plus the roles stage 4 of
-# bss:journey/business-data-asset-onboarding lists ("stage role").
+# Starts: tech:capability/semantic-model-registration and
+# tech:capability/registry-and-data-catalog-alignment; journey: bss:journey/business-data-asset-onboarding,
+# stage 4. The ?start column says which start reached each row.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/semantic-model-registration> <https://ontology.durion.invalid/tech/capability/registry-and-data-catalog-alignment> }
   {
-    <https://ontology.durion.invalid/tech/capability/semantic-model-registration> dv:part_of+ ?answer .
-    BIND("registration part_of" AS ?via)
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/semantic-model-registration> dv:owned_by ?answer .
-    BIND("registration owned_by" AS ?via)
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
   }
   UNION
   {
-    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/semantic-model-registration> ;
+    ?answer dv:relates_to ?start ;
             a dv:Actor .
-    BIND("registration contributes" AS ?via)
+    BIND("contributes" AS ?via)
   }
   UNION
   {
-    <https://ontology.durion.invalid/tech/capability/registry-and-data-catalog-alignment> dv:part_of+ ?answer .
-    BIND("alignment part_of" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/registry-and-data-catalog-alignment> dv:owned_by ?answer .
-    BIND("alignment owned_by" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:relates_to <https://ontology.durion.invalid/tech/capability/registry-and-data-catalog-alignment> ;
-            a dv:Actor .
-    BIND("alignment contributes" AS ?via)
-  }
-  UNION
-  {
-    # The roles stage 4 of the journey lists.
     VALUES ?stageNo { 4 }
     <https://ontology.durion.invalid/bss/journey/business-data-asset-onboarding> dvp:stage ?stageNode .
     ?stageNode dvp:order ?stageNo ;

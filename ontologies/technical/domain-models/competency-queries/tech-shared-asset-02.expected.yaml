@@ -18,8 +18,9 @@ must_not_contain:
   - {node: tech:role/agent-tooling-engineer, via: stage 1 role}
 basis: Answer recorded 6 December 2026 (tech-shared-asset-02, answered yes)
 note: >-
-  Custom because two starts and two stages each need their own label (notification and refresh,
-  each with part_of, owned_by and contributes; stage 1 role and stage 4 role). The question asks
+  Custom because the placement template's stage-roles label does not say which stage a role is
+  listed at, and the answer turns on stage 1 against stage 4; labels are notification and refresh
+  (each with part_of, owned_by and contributes), stage 1 role and stage 4 role. The question asks
   whether the roles are named in the stages, so the roles the recorded Answer and Gap say a stage
   does not name are in must_not_contain: the Pipeline tooling engineer is not in stage 4 and the
   Agent tooling engineer is not in stage 1. The modes and what an AI agent may do are capability

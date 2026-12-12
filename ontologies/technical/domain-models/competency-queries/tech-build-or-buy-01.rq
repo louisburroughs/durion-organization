@@ -1,31 +1,26 @@
-# Competency query tech-build-or-buy-01 (template: custom)
+# Competency query tech-build-or-buy-01 (template: dependency)
 # What must be true before a sourced or built component is in the maintained reusable set at stage 6
 # of tech:journey/build-or-buy-decision, and before its licence basis is on record at stage 5, and
 # which capability makes each condition true?
-# Two starts, each with its own labels so a row shows which start it came from:
-#   tech:capability/licence-clearance-record-keeping -> "record requires", "record precedes"
-#   tech:capability/component-intake                 -> "intake requires", "intake precedes"
-# Follows each start's outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+# Starts: tech:capability/licence-clearance-record-keeping and tech:capability/component-intake;
+# ?start says which start reached each row. Follows each start's outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/licence-clearance-record-keeping>
+    <https://ontology.durion.invalid/tech/capability/component-intake>
+  }
   {
-    <https://ontology.durion.invalid/tech/capability/licence-clearance-record-keeping> dv:requires ?answer .
-    BIND("record requires" AS ?via)
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
   }
   UNION
   {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/licence-clearance-record-keeping> .
-    BIND("record precedes" AS ?via)
-  }
-  UNION
-  {
-    <https://ontology.durion.invalid/tech/capability/component-intake> dv:requires ?answer .
-    BIND("intake requires" AS ?via)
-  }
-  UNION
-  {
-    ?answer dv:precedes <https://ontology.durion.invalid/tech/capability/component-intake> .
-    BIND("intake precedes" AS ?via)
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
   }
 }

@@ -1,22 +1,22 @@
 question: tech-research-round-01
 kind: dependency
-template: custom
+template: dependency
 start:
   - tech:capability/agent-conducted-practitioner-interviews
   - tech:capability/practitioner-observation-method
 must_contain:
-  - {node: tech:capability/practitioner-research-safeguards, via: requires (agent-conducted)}
-  - {node: tech:capability/practitioner-research-safeguards, via: requires (observation)}
-  - {node: pt:capability/strategic-domain-modeling, via: precedes (observation)}
+  - {node: tech:capability/practitioner-research-safeguards, via: requires, start: tech:capability/agent-conducted-practitioner-interviews}
+  - {node: tech:capability/practitioner-research-safeguards, via: requires, start: tech:capability/practitioner-observation-method}
+  - {node: pt:capability/strategic-domain-modeling, via: precedes, start: tech:capability/practitioner-observation-method}
 must_not_contain:
-  - {node: pt:capability/strategic-domain-modeling, via: requires (agent-conducted)}
-  - {node: pt:capability/strategic-domain-modeling, via: requires (observation)}
+  - {node: pt:capability/strategic-domain-modeling, via: requires, start: tech:capability/agent-conducted-practitioner-interviews}
+  - {node: pt:capability/strategic-domain-modeling, via: requires, start: tech:capability/practitioner-observation-method}
 basis: Answer recorded 6 December 2026 (tech-research-round-01, answered partly)
 note: >-
-  Custom because the question has two starts and the runner has no ?start column, so each start
-  carries its own tag in the labels, which are "requires (agent-conducted)", "requires
-  (observation)", "precedes (agent-conducted)" and "precedes (observation)". The Answer says
-  neither method needs a research question (Strategic domain modeling only precedes), hence the
-  must_not_contain pairs. The Gap notes Strategic domain modeling has no edge to the agent-conducted
-  method; the Answer does not rely on one, so it is not listed. Published, completed and approved
-  versions, the method inputs and the error codes are contract text, outside the graph test.
+  The Answer says neither method needs a research question (Strategic domain modeling only
+  precedes), hence the must_not_contain pairs. The Gap notes Strategic domain modeling has no edge to
+  the agent-conducted method; the Answer does not rely on one, so it is not listed. Triggers,
+  parallel, slot, onward, two-step, owner, contributors, rules, used-by-journey and journey blocks
+  removed. Published, completed and approved versions, the method inputs and the error codes are
+  contract text, outside the graph test. Moved from custom to the dependency template with the
+  start column, 12 December 2026.

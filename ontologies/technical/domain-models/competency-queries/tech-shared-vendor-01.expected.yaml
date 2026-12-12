@@ -1,26 +1,25 @@
 question: tech-shared-vendor-01
 kind: dependency
-template: custom
+template: dependency
 start:
   - tech:capability/billing-service-sourcing
   - tech:capability/standard-billing-integration
 must_contain:
-  - {node: tech:capability/shared-vendor-selection, via: sourcing requires}
-  - {node: tech:capability/shared-vendor-selection, via: integration requires}
-  - {node: mgmt:capability/shared-vendor-contract-ownership, via: integration precedes}
+  - {node: tech:capability/shared-vendor-selection, via: requires, start: tech:capability/billing-service-sourcing}
+  - {node: tech:capability/shared-vendor-selection, via: requires, start: tech:capability/standard-billing-integration}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: precedes, start: tech:capability/standard-billing-integration}
 must_not_contain:
-  - {node: tech:capability/vendor-and-licence-assessment, via: sourcing requires}
-  - {node: tech:capability/vendor-and-licence-assessment, via: integration requires}
-  - {node: tech:capability/build-or-buy-evaluation, via: sourcing requires}
-  - {node: tech:capability/build-or-buy-evaluation, via: integration requires}
-  - {node: mgmt:capability/shared-vendor-contract-ownership, via: integration requires}
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires, start: tech:capability/billing-service-sourcing}
+  - {node: tech:capability/vendor-and-licence-assessment, via: requires, start: tech:capability/standard-billing-integration}
+  - {node: tech:capability/build-or-buy-evaluation, via: requires, start: tech:capability/billing-service-sourcing}
+  - {node: tech:capability/build-or-buy-evaluation, via: requires, start: tech:capability/standard-billing-integration}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: requires, start: tech:capability/standard-billing-integration}
 basis: Answer recorded 5 December 2026 (tech-shared-vendor-01, answered partly)
 note: >-
-  Custom because the question has two starts and the answer gives a different chain for each; the
-  labels are "sourcing requires", "sourcing precedes", "integration requires" and "integration
-  precedes". Expected sets from the recorded answer - both starts require Shared vendor selection,
+  Expected sets from the recorded answer - both starts require Shared vendor selection,
   Shared vendor contract ownership only precedes the integration (order only), and Vendor and
   licence assessment and Build-or-buy evaluation are in neither chain. Flagged for retest
   (10 December 2026): the release is now published by Component maintenance and release; the
   expected sets still follow the recorded answer. The billing requirements, the drafting and the
-  approvals are contract and tool-design text, which a query does not see.
+  approvals are contract and tool-design text, which a query does not see. Moved from custom to
+  the dependency template with the start column, 12 December 2026.

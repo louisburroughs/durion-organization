@@ -1,6 +1,6 @@
 question: bss-profit-rule-change-01
 kind: impact
-template: custom
+template: dependency
 start: bss:capability/product-results-explanation
 must_contain:
   - {node: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support, via: governs}
@@ -15,9 +15,8 @@ must_not_contain:
   - {node: bss:capability/budget-planning-advice, via: requires}
 basis: Answer recorded 5 December 2026
 note: >-
-  Custom because the question asks for the rules that govern a capability (placement's rules block)
-  and for what it depends on (dependency's requires and precedes) from one start; labels are
-  governs, requires and precedes. The answer gives a closed list of four governed_by edges; a rise
+  Moved from custom to the dependency template with the start column, 12 December 2026. The
+  answer gives a closed list of four governed_by edges; a rise
   in governs rows shows a new rule. Kind recorded as "change impact", written here as impact.
   Contract clauses, error codes and the one operation are contract and tool-design side and are not
   tested; nor is how a change arrives, which rests on the context map and stage 2 (gap 2). Retest

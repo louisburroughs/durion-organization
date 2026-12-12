@@ -1,35 +1,33 @@
-# Competency query mgmt-standardapproval-04 (template: custom)
+# Competency query mgmt-standardapproval-04 (template: reverse-dependency)
 # If approved AI agent requirements or backup and recovery requirements are revised, which
 # capabilities and journeys have to be reviewed, and what happens to checks already made under the
 # old version?
 # Starts: mgmt:capability/ai-agent-standards-approval and
-# mgmt:capability/backup-and-recovery-requirements-approval. Custom: the question asks which
-# journeys use a capability (no template follows incoming `uses` from a capability), and the answer
-# differs by start, so each ?via label names its start: "<edge> (ai agent)" or "<edge> (backup)".
-# Edges: incoming `uses` from a journey ("used by journey"), incoming `requires` ("required by"),
-# outgoing `precedes` ("comes before").
+# mgmt:capability/backup-and-recovery-requirements-approval. Keeps the precedes and used-by-journey
+# blocks; ?start says which approval reached each node.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
-  VALUES (?start ?which) {
-    (<https://ontology.durion.invalid/mgmt/capability/ai-agent-standards-approval> "ai agent")
-    (<https://ontology.durion.invalid/mgmt/capability/backup-and-recovery-requirements-approval> "backup")
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/capability/ai-agent-standards-approval>
+    <https://ontology.durion.invalid/mgmt/capability/backup-and-recovery-requirements-approval>
   }
+  {
+    # A capability that requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # A capability the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
   {
     ?answer dv:uses ?start ;
             a dv:Journey .
-    BIND("used by journey" AS ?edge)
+    BIND("used by journey" AS ?via)
   }
-  UNION
-  {
-    ?answer dv:requires ?start .
-    BIND("required by" AS ?edge)
-  }
-  UNION
-  {
-    ?start dv:precedes ?answer .
-    BIND("comes before" AS ?edge)
-  }
-  BIND(CONCAT(?edge, " (", ?which, ")") AS ?via)
 }

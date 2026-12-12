@@ -1,13 +1,11 @@
-# Competency query mgmt-venture-03 (template: custom)
+# Competency query mgmt-venture-03 (template: impact 0.8.0, blocks kept: requires governed)
 # If the rule that only the Management Team authorizes a new venture changes, which capabilities,
 # contracts, error codes and operations have to be reviewed, in this team and in the Product Team?
-# Start: mgmt:policy/venture-authorization-reserved-to-the-management-team. The impact template's
-# governed_by pattern, plus one block the templates lack: the capabilities that require the decision
-# the rule reserves (mgmt:capability/new-venture-authorization), in any team.
-# Labels in ?via: governed_by, required by.
+# Start: mgmt:policy/venture-authorization-reserved-to-the-management-team. Every node it governs,
+# and the capabilities that rest on a governed node (they require it), in any team.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/venture-authorization-reserved-to-the-management-team> }
   {
@@ -17,8 +15,8 @@ WHERE {
   }
   UNION
   {
-    # A capability that rests on the reserved decision.
-    ?answer dv:requires <https://ontology.durion.invalid/mgmt/capability/new-venture-authorization> .
-    BIND("required by" AS ?via)
+    ?governedNode dv:governed_by ?start .
+    ?answer dv:requires ?governedNode .
+    BIND("requires governed" AS ?via)
   }
 }
