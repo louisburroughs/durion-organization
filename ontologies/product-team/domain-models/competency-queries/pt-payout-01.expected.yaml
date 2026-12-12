@@ -1,6 +1,6 @@
 question: pt-payout-01
 kind: dependency
-template: custom
+template: dependency
 start: pt:capability/profit-share-allocation
 must_contain:
   - {node: bss:capability/profit-participation-calculation, via: requires}
@@ -11,4 +11,4 @@ must_contain:
 must_not_contain:
   - {node: mgmt:capability/profit-participation-rule-setting, via: requires}
 basis: Answer recorded 5 December 2026
-note: Custom because the question asks both what comes before the split and whether the path onward to the payout can be followed; the query is the union of the dependency and reverse-dependency templates with their labels (requires, precedes, required by, comes before). The recorded Gap says no typed edge joins the start to pt:capability/consensus-decision-making (precondition 2), so it stays in must_contain to show the gap. The rules reach the team only through the calculation, hence the must_not_contain pair.
+note: Dependency template v0.4.0 with the onward required by and onward comes before blocks, because the question also asks whether the path onward to the payout can be followed. The recorded Gap says no typed edge joins the start to pt:capability/consensus-decision-making (precondition 2), so it stays in must_contain to show the gap. The rules reach the team only through the calculation, hence the must_not_contain pair.

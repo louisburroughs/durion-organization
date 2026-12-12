@@ -9,4 +9,4 @@ must_contain:
 must_not_contain:
   - {node: pt:capability/campaign-management, via: required by}
 basis: Answer recorded 5 December 2026
-note: Custom because the answer covers both what the fund requires and how it meets campaign planning (the fund only precedes Campaign management, which does not require it); the query is the union of the dependency and reverse-dependency templates with their labels (requires, precedes, required by, comes before). The recorded Gap says no typed edge joins the start to pt:capability/consensus-decision-making (precondition 2), so it stays in must_contain to show the gap. Precondition 3 (marketing work named) has no producer; not tested.
+note: Dependency template v0.4.0 with the onward required by and onward comes before blocks, because the answer also says how the fund meets campaign planning (the fund only precedes Campaign management, which does not require it). The recorded Gap says no typed edge joins the start to pt:capability/consensus-decision-making (precondition 2), so it stays in must_contain to show the gap. Precondition 3 (marketing work named) has no producer; not tested.

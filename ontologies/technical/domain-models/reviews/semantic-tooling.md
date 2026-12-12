@@ -534,6 +534,34 @@ Wave 7 has started with its pilot, the 24 questions of the journey *Hiring a tea
 
 The pilot's exit criterion is met. Next: the batches by team, about 100 questions each, until the 576 convertible questions are done or set aside with a reason.
 
+### Wave 7 result: batch 1, the Product Team (12 December 2026)
+
+**Runner changes first.** Both of Knowledge Engineering's recommendations from the pilot are done. An expected file can now name a node together with the link that reaches it (`{node, via}`), so a query can show that something only comes before a capability and is not a precondition. And a fourth template, `reverse-dependency.rq`, lists what requires a capability or comes after it.
+
+**Queries.** The Product Team's seven domain agents took the team's remaining 135 convertible questions. They wrote 131 queries and set 4 aside, each with its reason on its Query line. In all four (`pt-channel-03`, `pt-prodenv-03`, `pt-emergency-01`, `pt-kaizen-03`), the thing the question starts from is not a node in the graph: a decision or a glossary term rather than a `Rule`, or a person's judgement. `pt-management` also moved the pilot's `pt-hiring-01` to (node, via) pairs and `pt-hiring-02` to the dependency template. The Product Team now has 136 queries: 71 dependency, 39 impact, 22 placement, 1 reverse dependency and 3 custom. The 3 custom queries (`pt-venture-03`, `pt-innovintake-01`, `pt-handover-01`) were judged justified.
+
+**Knowledge Engineering's review.** It found few weak matches.
+- `pt-privreq-02` returned 8 rows where the answer is a closed list of 2; it now uses a stage filter and returns exactly the 2.
+- `pt-payout-02` had two starts, and a match could not tell them apart; it now has one, and its note says which part is not tested.
+- `pt-proposal-03`, `pt-employment-03` and `pt-contract-03` return far more rows than they name (139, 104 and 64); their notes now record the count and say only the named nodes are proved.
+
+From the owners' nine proposals, Knowledge Engineering changed the templates (README version 0.4.0):
+- impact: a stage filter;
+- dependency: optional blocks for what runs in parallel, a slot's own edges, and what comes after (the reverse-dependency blocks as "onward" blocks);
+- placement: several stages at once, and a block for the rules over a capability;
+- the README: a recorded gap stays in "must contain" and shows as missing; missed nodes go in "must not contain" only when the question asks what a traversal misses.
+
+It declined a one-step-back `triggers` block, which only one query needed. It left a `?start` column for later, because the runner must change first. With these changes, nine custom queries were rewritten from the templates, keeping their expected sets.
+
+**Result: 74 of 136 Product Team queries match; every one of the 62 differences is explained.** The owners sorted each one:
+- 42 show only a graph gap that the recorded answer names, as intended.
+- 20 show that the graph has changed since the answers were recorded on 4 to 6 December. The changes come from later decisions: the steward survey, the conflicts and the open registers. Some edges were added (for example, product handover now requires continuity planning, version history and on-call), some were removed or retyped (an edge from consensus facilitation is now `requires`, not `precedes`), and some journeys changed their stages. For each, the owner added a dated retest note under the question and in the expected file, and changed neither the expected sets nor the recorded result.
+- None was a broken query, except one stage path in `pt-support-review-01`, which its owner fixed.
+
+Across all three teams' queries, 80 of 145 match; the pilot's Business Support and Management queries are unchanged (3 intended differences).
+
+**Not done.** The recorded results are not re-graded; that is for the owners and The Board, with the contract side. Next: batch 2, Business Support (127 questions, 20 flagged for retest), then Management (145) and the Technical Team (164).
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

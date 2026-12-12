@@ -12,4 +12,8 @@ must_not_contain:
   - {node: pt:capability/opportunity-assessment, via: governed_by}
   - {node: pt:capability/market-and-competitor-analysis, via: governed_by}
 basis: Answer recorded 5 December 2026
-note: Journey block removed because the Answer names Business Support nodes and documents outside pt:journey/new-product-proposal; the result will also hold every other node the policy governs, in any team, with its documents, so a match proves only the named nodes. The Answer says none of the journey's other capabilities is reached; the two named in must_not_contain are the ones the Gap says leave a privacy question open without a governed_by edge. Guarantee 4, the error rows and the operation record-discovery-findings are contract and tool-design text and are not tested.
+note: >-
+  Journey block removed because the Answer names Business Support nodes and documents outside
+  pt:journey/new-product-proposal. The wave 7 run of 12 December 2026 returned 139 rows against 5
+  expected (every node the policy governs, in any team, with its documents), so a match proves only
+  that the five named nodes are present and says nothing about the rest. The Answer says none of the journey's other capabilities is reached; the two named in must_not_contain are the ones the Gap says leave a privacy question open without a governed_by edge. Guarantee 4, the error rows and the operation record-discovery-findings are contract and tool-design text and are not tested.

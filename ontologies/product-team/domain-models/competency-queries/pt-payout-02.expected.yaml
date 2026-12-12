@@ -1,12 +1,16 @@
 question: pt-payout-02
 kind: impact
 template: impact
-start:
-  - mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
-  - mgmt:policy/profit-sharing-follows-team-membership
+start: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
 must_contain:
   - {node: pt:capability/profit-share-allocation, via: governed_by}
   - {node: pt:specification/profit-share-allocation, via: documented_by}
   - {node: pt:contract/profit-share-allocation, via: documented_by}
 basis: Answer recorded 5 December 2026
-note: Two starts in one VALUES, so a match proves that at least one of the policies reaches the split, not each; the answer says both do by one hop. Run one start at a time to check each. Journey, slot and terms blocks removed. What rests on each policy (precondition 1, guarantee 5; the Gap that the contract omits the second policy) is contract text and is not tested; nor is anything downstream through the requires edge.
+note: >-
+  One start only, the policy the recorded Answer centres on (precondition 1 and guarantee 5 rest on
+  it). The second policy, mgmt:policy/profit-sharing-follows-team-membership, is not tested here,
+  although the Answer says it also reaches the split by one hop; with two starts a match would prove
+  only that one of them does, until the runner has a ?start column. Journey, slot and terms blocks
+  removed. What rests on each policy is contract text and is not tested; nor is anything downstream
+  through the requires edge.

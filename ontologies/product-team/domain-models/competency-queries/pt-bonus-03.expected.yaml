@@ -7,5 +7,20 @@ must_contain:
   - {node: pt:subdomain/profit-participation-allocation, via: governed_by}
   - {node: pt:specification/bonus-structure-design, via: documented_by}
   - {node: pt:contract/bonus-structure-design, via: documented_by}
+must_not_contain:
+  - {node: bss:capability/profit-participation-calculation, via: governed_by}
+  - {node: mgmt:capability/profit-participation-rule-setting, via: governed_by}
 basis: Answer recorded 5 December 2026
-note: Journey and slot blocks removed (the question is in every team, and no slot is involved); documents block kept. The answer says no node of another team is governed by the policy; mgmt:capability/bonus-payout is left out of must_not_contain because the recorded Gap says it should be reached and is not. The subdomain's documents (the Gap names the cross-domain contract to Payroll & benefits, reached only through the subdomain) may also appear; that is not a failure. Operations and error codes are not graph nodes, and the corporate rules are no node, so those parts are not tested.
+note: >-
+  Journey and slot blocks removed (the question is in every team, and no slot is involved);
+  documents block kept. The query returned 21 rows in the batch 1 run; only the named nodes are
+  proved. The recorded Answer says no node of another team is governed by the policy, hence the
+  must_not_contain pairs for the two other-team nodes the query can reach. Retest 12 December 2026:
+  the graph now holds governed_by edges to this policy from bss:capability/profit-participation-calculation
+  and mgmt:capability/profit-participation-rule-setting (and from pt:capability/tmlu-negotiation and
+  pt:capability/profit-share-allocation), added after the Answer was recorded, so the two pairs are
+  expected to fail until the owning agent revisits the recorded answer. mgmt:capability/bonus-payout is
+  left out of must_not_contain because the recorded Gap says it should be reached and is not. The
+  subdomain's documents (the Gap names the cross-domain contract to Payroll & benefits, reached only
+  through the subdomain) may also appear; that is not a failure. Operations and error codes are not
+  graph nodes, and the corporate rules are no node, so those parts are not tested.

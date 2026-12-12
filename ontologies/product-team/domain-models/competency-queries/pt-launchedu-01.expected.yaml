@@ -1,6 +1,6 @@
 question: pt-launchedu-01
 kind: dependency
-template: custom
+template: dependency
 start: pt:capability/product-launch-coordination
 must_contain:
   - {node: pt:capability/product-positioning, via: requires}
@@ -14,4 +14,9 @@ must_not_contain:
   - {node: pt:capability/billing-service-configuration, via: requires}
   - {node: pt:capability/user-guide-and-help-content-authoring, via: requires}
 basis: Answer recorded 6 December 2026
-note: Custom because the Answer turns on the start's outgoing triggers to help content authoring, which the dependency template does not follow (its triggers block is incoming); the label triggers is the reverse-dependency template's. Customer training delivery prepares education readiness, but the recorded Gap says no edge ties it to the launch (it is used only in pt:journey/release-education-readiness), so it is kept to show the gap. Precondition 3 (each area confirms readiness) has no edge and is contract text.
+note: >-
+  Dependency template (v0.4.0) with the onward triggers block, as the Answer turns on the start's
+  outgoing triggers to help content authoring. Customer training delivery prepares education
+  readiness, but the recorded Gap says no edge ties it to the launch (it is used only in
+  pt:journey/release-education-readiness), so it is kept to show the recorded gap. Precondition 3
+  (each area confirms readiness) has no edge and is contract text.

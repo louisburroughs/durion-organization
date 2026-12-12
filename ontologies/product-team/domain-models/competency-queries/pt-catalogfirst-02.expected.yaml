@@ -1,9 +1,14 @@
 question: pt-catalogfirst-02
 kind: impact
-template: custom
+template: placement
 start: pt:capability/help-content-currency
 must_contain:
-  - pt:policy/catalog-updated-before-behavior-changes
-  - mgmt:policy/disclosure-gate-for-what-leaves-the-company
+  - {node: pt:policy/catalog-updated-before-behavior-changes, via: governs}
+  - {node: mgmt:policy/disclosure-gate-for-what-leaves-the-company, via: governs}
 basis: Answer recorded 6 December 2026
-note: Custom because the question starts from the capability and asks for the rules above it (outgoing governed_by), which the impact template, starting from a rule, does not follow; ?via label governs. The Answer is a closed list of two rules; expect 2 rows. That the contract does not apply the disclosure gate, and that guidelines rules 2 and 15 are not graph nodes, are catalog text and are not tested.
+note: >-
+  Placement template (v0.4.0) with the rules block, as the question asks for the rules above the
+  capability. The result also holds the subdomain, domain and owner from the template's fixed part;
+  the Answer is a closed list of two rules, so expect 2 rows labelled governs. That the contract
+  does not apply the disclosure gate, and that guidelines rules 2 and 15 are not graph nodes, are
+  catalog text and are not tested.

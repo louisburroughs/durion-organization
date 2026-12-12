@@ -21,7 +21,7 @@ ontologies/
   README.md                 how the five layers fit together
   _schemas/                 knowledge-graph format (README) and JSON Schema (generated from scripts/models.py)
   _schemas/shapes/          SHACL shapes over the RDF export (graph-shapes.ttl: S1 to S6, warnings only)
-  _schemas/competency-queries/  SPARQL templates (dependency, impact, placement) and the format of a competency query
+  _schemas/competency-queries/  SPARQL templates (dependency, reverse dependency, impact, placement) and the format of a competency query
   _templates/               domain-model.md, catalog-entry.md, contract.md, errors.md, tool-operations.yaml, tools-README.md
   <team>/                   management | business-support | technical | product-team
     README.md               team scope; domains, subdomains and domain agents from the domain map
