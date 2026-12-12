@@ -1,0 +1,27 @@
+question: bss-usage-02
+kind: impact
+template: impact
+start: bss:policy/usage-is-not-a-basis-for-charging
+must_contain:
+  - {node: bss:subdomain/service-usage-demand-reporting, via: governed_by}
+  - {node: bss:capability/demand-and-capacity-planning, via: governed_by}
+  - {node: bss:capability/service-catalog-publication, via: governed_by}
+  - {node: bss:capability/service-request-intake, via: governed_by}
+  - {node: bss:capability/team-usage-reporting, via: governed_by}
+  - {node: bss:capability/service-satisfaction-measurement, via: governed_by}
+  - {node: bss:journey/capacity-and-staffing-review, via: used by journey}
+  - {node: bss:journey/team-usage-reporting, via: used by journey}
+  - {node: mgmt:journey/service-performance-review, via: used by journey}
+  - {node: pt:journey/operating-budget-setting, via: used by journey}
+  - {node: pt:journey/budget-tracking-and-variance, via: used by journey}
+basis: Answer recorded 5 December 2026 (bss-usage-02, competency-questions.md)
+note: >-
+  Impact template 0.5.0 with its used-by-journey block (adopted 12 December 2026 from this
+  question's earlier custom query), because the question asks for journeys in any team. Batch 2
+  run, 12 December 2026: 88 rows against 11 expected, so a match proves only the named nodes, not
+  that the list is complete. The answer gives a closed list of six governed nodes;
+  a later rise in governed_by rows shows nodes added since 5 December 2026. The answer names the
+  journeys only for team usage reporting ('five more in the Business Support graph' are not named,
+  so they are not listed); this query reaches journeys of every governed capability, so expect more
+  journey rows than listed. Contract clauses, operations and error-code rows are not graph nodes
+  and are not tested; the documents block is left out, as in bss-hiring-02.

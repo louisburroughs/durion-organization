@@ -1,0 +1,13 @@
+question: bss-vendor-failure-01
+kind: dependency
+template: dependency
+start: bss:capability/breach-notification
+must_contain:
+  - {node: bss:capability/security-incident-response, via: triggered by}
+basis: Answer recorded 6 December 2026 (bss-vendor-failure-01, competency-questions.md)
+note: >-
+  The Answer reads condition 1 (the triggers handed on) from the graph's triggers edge from Security
+  incident response. Gap 1 records that the contract reports requires instead; no pair forbids a
+  requires row, so adding that edge would not show as a failure. Service request intake only precedes
+  Security incident response, two steps from the start, and is not followed. Condition 2 (the outside
+  assessment) is made true by a third-party provider, not a capability, and is left out.

@@ -1,0 +1,23 @@
+question: bss-tmlu-dispute-01
+kind: dependency
+template: dependency
+start: bss:capability/disagreement-mediation
+must_contain:
+  - {node: pt:capability/facilitation-and-mediation-requests, via: requires}
+  - {node: bss:capability/mediation-suitability-screening, via: requires}
+  - {node: pt:capability/tmlu-review, via: precedes}
+  - {node: pt:capability/tmlu-negotiation, via: precedes}
+  - {node: bss:capability/tmlu-commitment-negotiation-support, via: precedes}
+must_not_contain:
+  - {node: pt:capability/tmlu-review, via: requires}
+  - {node: pt:capability/tmlu-negotiation, via: requires}
+  - {node: bss:capability/tmlu-commitment-negotiation-support, via: requires}
+basis: Answer recorded in competency-questions.md, bss-tmlu-dispute-01 (date not recorded)
+note: >-
+  Journey bss:journey/tmlu-commitment-dispute. The Answer reads bss:capability/tmlu-commitment-mediation,
+  which was removed and folded into bss:capability/disagreement-mediation (steward survey Coaching &
+  Advice 8; the graph's edge notes say its edges moved there), so the query starts from the successor.
+  Conflict coaching is a hub, so the result is longer than the Answer and extra rows from its other
+  cases are not failures. Precondition 3 (direct discussion and renegotiation came first) is made true
+  by no capability: the three earlier steps only precede ('mere order'), hence the requires pairs in
+  must_not_contain. Flagged for retest.

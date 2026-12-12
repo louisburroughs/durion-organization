@@ -1,0 +1,13 @@
+question: bss-incident-response-01
+kind: dependency
+template: dependency
+start: bss:capability/security-incident-response
+must_contain:
+  - {node: bss:capability/security-monitoring, via: triggered by}
+  - {node: bss:capability/out-of-hours-security-response, via: triggered by}
+basis: Answer recorded 6 December 2026 (bss-incident-response-01, competency-questions.md)
+note: >-
+  The Answer says the graph's triggers edges carry both routes from stage 1 to stage 2: in working
+  hours from Security monitoring, out of hours through Out-of-hours security response (which Security
+  monitoring also triggers, one step back and not followed). The monitoring limits, the responder's
+  decision and the incident-side precondition the two sides do not meet on (Gap 1) are contract-side.

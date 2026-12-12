@@ -1,0 +1,25 @@
+question: bss-strategy-01
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/market-intelligence-gathering
+  - mgmt:capability/corporate-performance-measurement
+must_contain:
+  - {node: bss:capability/analytics-method-library, via: precedes}
+  - {node: bss:capability/market-and-competitor-research-methods, via: precedes}
+  - {node: bss:capability/goal-and-measure-setting-methods, via: precedes}
+must_not_contain:
+  - {node: bss:capability/analytics-method-library, via: requires}
+  - {node: bss:capability/market-and-competitor-research-methods, via: requires}
+  - {node: bss:capability/goal-and-measure-setting-methods, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  The query starts from the two Management capabilities, not the three methods, because the
+  question's second half (does a stage wait on a method) is whether those capabilities require a
+  method. The answer says the three edges into them are precedes, never requires. The query has two
+  starts, so a match cannot say which start each precedes belongs to. It proves only that one of the
+  two starts is reached by each method. The answer pairs them this way: the library and the research
+  methods come before market intelligence gathering, the goal method before corporate performance
+  measurement. Until the runner has a ?start column (planned for later), that pairing is not tested.
+  The one recorded condition, that the method is approved by its steward, is contract text and is not
+  tested; nor is the undecided code for research methods used for corporate market intelligence.

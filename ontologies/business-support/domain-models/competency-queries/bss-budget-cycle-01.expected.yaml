@@ -1,0 +1,16 @@
+question: bss-budget-cycle-01
+kind: dependency
+template: dependency
+start: bss:capability/budget-to-actuals-tracking
+must_contain:
+  - {node: bss:capability/operating-budget-management, via: requires}
+  - {node: mgmt:capability/team-spend-reporting, via: requires}
+  - mgmt:capability/team-and-consolidated-bookkeeping
+basis: Answer recorded 5 December 2026 (bss-budget-cycle-01, competency-questions.md)
+note: >-
+  The two conditions arrive by requires edges. The Answer adds that the spend report itself needs the
+  team's spend in the books (team-and-consolidated-bookkeeping), read from the Team spend reporting
+  contract; the query follows requires one step further to test it, so the label requires covers both
+  steps and that node is a plain id. If no requires edge joins the spend report to the books, it shows
+  as missing. Which actuals the comparison holds (expense and company-card spend only) and the open
+  budget hand-over (Gap 1) are contract side.

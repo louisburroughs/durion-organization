@@ -1,0 +1,22 @@
+question: bss-realignment-02
+kind: placement
+template: placement
+start:
+  - bss:capability/onboarding-and-feedback-materials
+  - bss:capability/legal-constraint-explanation
+  - mgmt:capability/obligations-register-publication
+must_contain:
+  - {node: bss:subdomain/people-practice-training-materials, via: part_of}
+  - {node: bss:role/people-practice-trainer, via: owned_by}
+  - {node: bss:subdomain/regulatory-compliance-advisory, via: part_of}
+  - {node: bss:role/regulatory-advisor, via: owned_by}
+  - {node: mgmt:role/compliance-officer, via: owned_by}
+basis: Answer recorded 5 December 2026 (bss-realignment-02, competency-questions.md)
+note: >-
+  Three starts, so a match proves only that one of them reaches each node; the Answer pairs the
+  materials with People-practice training & materials and the people-practice trainer, Legal's
+  explanation with Regulatory & compliance advisory and the regulatory advisor, and the register with
+  the compliance officer, and the nodes differ, so the pairs are still telling. That neither the
+  register nor the explanation may change or block a release, the callers and approvals, the mode and
+  provider, and the candidate screener's read access are contract, props and tool-design side and are
+  not tested.

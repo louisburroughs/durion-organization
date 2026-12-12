@@ -1,0 +1,15 @@
+question: bss-employment-02
+kind: placement
+template: placement
+start: bss:capability/access-provisioning
+must_contain:
+  - {node: bss:subdomain/identity-access-management, via: part_of}
+  - {node: bss:domain/data-management-security, via: part_of}
+  - {node: bss:role/access-administrator, via: owned_by}
+  - {node: bss:role/security-risk-architect, via: contributes}
+basis: Answer recorded 4 December 2026 (bss-employment-02, competency-questions.md)
+note: >-
+  Stage-roles and rules blocks removed, as the question does not ask for them. The relates_to edge
+  to bss:subdomain/security-policy-risk is not a role and the template does not return it. Who may
+  ask, approve an exception and grant, and what an AI agent may do, are tool-design text; the mode
+  is a node property. Neither is tested. The contested placement (Gap 1) is with the steward.

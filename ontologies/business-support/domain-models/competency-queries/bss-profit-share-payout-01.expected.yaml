@@ -1,0 +1,20 @@
+question: bss-profit-share-payout-01
+kind: dependency
+template: dependency
+start: bss:capability/profit-share-allocation
+must_contain:
+  - {node: bss:capability/profit-participation-calculation, via: requires}
+  - bss:capability/consensus-decision-making
+  - {node: mgmt:capability/bonus-payout, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/bonus-payout, via: required by}
+  - {node: mgmt:capability/bonus-payout, via: triggers}
+basis: Answer recorded 5 December 2026 (bss-profit-share-payout-01, competency-questions.md)
+note: >-
+  Condition 1 arrives by requires. Condition 3 is made true by consensus-decision-making, which the
+  journey does not use; Gap 3 records that no typed edge joins it to this capability, so it stays in
+  must_contain and shows as missing, which is the recorded gap (confirmed by the run of 12 December
+  2026). Condition 2 is the capability's own first step
+  and names no other node. The edge to the payout is precedes, not a requires on the payout's side and
+  no event (Answer), hence the two pairs in must_not_contain. What crosses and which of it is personal
+  data are contract and tool-design side.

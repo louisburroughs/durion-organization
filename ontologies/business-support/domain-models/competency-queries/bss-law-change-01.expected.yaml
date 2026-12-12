@@ -1,0 +1,15 @@
+question: bss-law-change-01
+kind: dependency
+template: dependency
+start: bss:capability/legal-awareness-training
+must_contain:
+  - {node: bss:capability/legal-obligation-tracking, via: precedes}
+must_not_contain:
+  - {node: bss:capability/legal-obligation-tracking, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Flagged for retest by the open register (9 December 2026) because the answer cites a retired
+  error code; the sets still come from the recorded Answer. Tracking precedes training and is not
+  required ('recurring questions or a team's request also start training'), hence the pair. The
+  outside service's check, the Regulatory advisor's approval and what crosses to the teams (no row,
+  event or contract) rest on contract, tool and context-map text and are not tested.

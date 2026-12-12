@@ -1,0 +1,14 @@
+question: bss-leaver-recovery-02
+kind: impact
+template: impact
+start: bss:policy/who-may-request-a-legal-hold
+must_contain:
+  - bss:subdomain/records-management-retention
+  - bss:capability/legal-hold-handling
+basis: Answer recorded 5 December 2026 (bss-leaver-recovery-02, competency-questions.md)
+note: >-
+  The Answer gives a closed list of two governed nodes and none in the other three graphs; a longer
+  result should be checked. The relates_to edges to the requesters (Legal, Disputes & claims,
+  Compliance, Tax & statutory filings) and the 28 journeys that use the capability are beyond the
+  impact template and are not tested; Gap 1 names no requester capability that should be governed.
+  Clauses, operations and the error code are contract and tool-design text.

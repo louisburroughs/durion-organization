@@ -1,0 +1,17 @@
+question: bss-team-risk-01
+kind: dependency
+template: dependency
+start: bss:capability/team-risk-reporting
+must_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: triggers}
+  - {node: mgmt:capability/enterprise-risk-register, via: required by}
+basis: Answer recorded 5 December 2026 (bss-team-risk-01, competency-questions.md)
+note: >-
+  The Answer's three conditions are all made true inside this capability, which has no requires edge,
+  so no precondition node is expected; a requires or precedes row into the start would be new since
+  the Answer. The one typed edge is precedes to the enterprise risk register, 'not triggers or
+  requires', hence the pairs. The inputs Gap 4 names (budget data, responsibilities without cover)
+  are not conditions in the Answer and are left out. What crosses, the missing context-map row and
+  whether the register can record it are contract side.

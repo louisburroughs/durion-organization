@@ -1,0 +1,15 @@
+# Competency query bss-data-loss-02 (template: impact 0.4.0; no optional block: every node the rule governs)
+# If the rule that a non-breach loss stays with the Product Team changes, what in Business data
+# ownership assignment has to be looked at again?
+# Start: pt:policy/team-handles-customer-data-loss-without-a-breach. Prefixes are declared by the
+# runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/team-handles-customer-data-loss-without-a-breach> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

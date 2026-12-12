@@ -1,0 +1,24 @@
+# Competency query bss-secrisk-cycle-01 (template: dependency 0.4.0; blocks kept: onward required by, onward comes before)
+# What must be true before a risk rated at stage 3 is recorded as a policy shortfall at stage 4, and
+# before the open risk it leaves is taken into the enterprise risk register at stage 5?
+# Start: bss:capability/policy-non-conformance-handling. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/policy-non-conformance-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

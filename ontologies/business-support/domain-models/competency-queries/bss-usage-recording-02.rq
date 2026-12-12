@@ -1,0 +1,51 @@
+# Competency query bss-usage-recording-02 (template: placement 0.4.0; contributors, stage roles and
+# rules blocks kept)
+# Where does recording a training request as service usage sit, which role is accountable, what may
+# an AI agent do unattended, and is the team that asked, or anyone else, asked to do or approve
+# anything?
+# Start: bss:capability/service-usage-recording; journey: bss:journey/hiring-practice-training,
+# stage 1. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/service-usage-recording> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    # Contributing roles.
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    # The roles stage 1 of the journey lists.
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/bss/journey/hiring-practice-training> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+  UNION
+  {
+    # The rules that govern the start.
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+}

@@ -1,0 +1,17 @@
+question: bss-pl-explanation-01
+kind: dependency
+template: dependency
+start: bss:capability/reporting-standards-definition
+must_contain:
+  - {node: bss:capability/product-p-l-reporting, via: comes before}
+  - {node: bss:capability/cost-driver-analysis, via: comes before}
+must_not_contain:
+  - {node: bss:capability/product-p-l-reporting, via: required by}
+  - {node: bss:capability/cost-driver-analysis, via: required by}
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer says the standard only precedes Product P&L reporting and Cost driver analysis and is
+  not required by them, because the P&L contract leaves the standards input open. The conditions
+  themselves (reading needs no approval; a standard is published once the Analytics methods steward
+  settles it) and the error codes when none is published are contract and tool-design text and are
+  not tested. Gap 2 (no edge from Cost allocation at stage 2) is not in the answer's sets.

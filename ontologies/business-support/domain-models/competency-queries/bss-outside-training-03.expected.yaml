@@ -1,0 +1,15 @@
+question: bss-outside-training-03
+kind: impact
+template: impact
+start: bss:policy/people-practice-materials-follow-management-frameworks
+must_contain:
+  - {node: bss:capability/external-training-programme-sourcing, via: governed_by}
+  - {node: bss:capability/role-and-pay-framework-alignment, via: governed_by}
+basis: Answer recorded 6 December 2026 (bss-outside-training-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of two capabilities in this journey, both at stage 5; the journey
+  block is used rather than the stage block because the sourcing capability is also used at stages 1
+  and 2, and a third row would be a rise to look at. Nodes the policy governs outside the journey are
+  dropped by the journey filter. Contract clauses, scenarios, error codes and operations are not
+  governed_by the policy in the graph (Gap) and the documents block cannot be combined with the
+  journey block, so they are not tested.

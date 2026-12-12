@@ -1,0 +1,27 @@
+# Competency query bss-onboarding-coaching-01 (template: dependency)
+# What must be true before work planned for a new member can be matched to the member's first TMLU
+# at 'Inclusion of the member in the team's work plan', which capability of the journey makes each
+# condition true, and is team coaching or TMLU needs identification among the conditions?
+# Start: bss:capability/work-to-commitment-matching. Follows its outgoing `requires`, incoming
+# `precedes` and `parallel_with` either way. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/work-to-commitment-matching> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

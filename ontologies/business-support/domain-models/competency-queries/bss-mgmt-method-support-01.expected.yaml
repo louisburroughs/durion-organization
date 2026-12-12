@@ -1,0 +1,29 @@
+question: bss-mgmt-method-support-01
+kind: dependency
+template: dependency
+start:
+  - bss:capability/marketing-training-delivery
+  - bss:capability/analytics-training-delivery
+must_contain:
+  - {node: bss:capability/marketing-method-library, via: requires}
+  - {node: bss:capability/analytics-method-library, via: requires}
+  - {node: bss:capability/reporting-standards-definition, via: requires}
+  - {node: bss:capability/service-request-intake, via: precedes}
+  - {node: bss:capability/market-and-competitor-research-methods, via: precedes}
+  - {node: bss:capability/goal-and-measure-setting-methods, via: precedes}
+must_not_contain:
+  - {node: bss:capability/service-request-intake, via: requires}
+  - {node: bss:capability/market-and-competitor-research-methods, via: requires}
+  - {node: bss:capability/goal-and-measure-setting-methods, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer's precondition 3 is backed by requires edges to the marketing and analytics method
+  libraries; intake, the research methods and the goal method only precede the training (order, not
+  condition). Reporting standards definition is kept in must_contain as a recorded gap: the analytics
+  contract makes a taught reporting standard a precondition, but the graph had no edge between the
+  two capabilities (gap 1), so the run shows it as missing until a requires edge is added. The
+  12 December 2026 run confirmed this recorded gap; the graph holds only a parallel_with edge. With two
+  starts a match proves only that one of them reaches each node (the marketing library and the
+  research methods belong to marketing training, the rest to analytics training). The starting event,
+  the trainer's release approval and the data-use guidance input (gap 2) are contract text and are
+  not tested.

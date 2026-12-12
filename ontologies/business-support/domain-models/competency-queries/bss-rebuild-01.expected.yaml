@@ -1,0 +1,25 @@
+question: bss-rebuild-01
+kind: dependency
+template: dependency
+start: bss:capability/tmlu-commitment-negotiation-support
+must_contain:
+  - {node: pt:capability/tmlu-negotiation, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/tmlu-procedure-stewardship, via: requires}
+  - {node: pt:capability/member-selection-and-hiring, via: required by}
+basis: Answer recorded in competency-questions.md, bss-rebuild-01 (date not recorded)
+note: >-
+  Journey mgmt:journey/product-team-rebuild, stage 5. The Answer says the only typed edge of the
+  capability is parallel_with pt:capability/tmlu-negotiation, that no capability makes condition 3
+  (the TMLU procedures received) true, and that nothing depends on the facilitation; hence the
+  requires pair for tmlu-procedure-stewardship and the required-by pair for member selection at stage
+  6 in must_not_contain. bss-onboarding-coaching-01 Gap 5 (a later reading) records a requires edge
+  from this capability to mgmt:capability/tmlu-procedure-stewardship, so a difference on that pair is
+  expected and is for the owner to grade. The makers of condition 2 (pt:capability/new-member-onboarding,
+  pt:capability/team-rebuild-cooperation) precede pt:capability/tmlu-negotiation, one step away, and
+  are not followed. Triggers blocks removed: nothing in the Answer sets the facilitation off or is set
+  off by it. Operations, error codes and guarantee 5 are tool-design and contract text, not tested.
+  Retest 12 December 2026: the run returns mgmt:capability/tmlu-procedure-stewardship by requires.
+  The graph holds that edge (basis: the contract's precondition 3), so condition 3 now has a maker in
+  the graph and the Answer's 'no capability makes it true' and Gap 1 no longer hold for the graph.
+  No decision naming the edge was found. The pair is left as recorded until the question is retested.

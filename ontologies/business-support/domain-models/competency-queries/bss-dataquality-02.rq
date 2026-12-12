@@ -1,0 +1,20 @@
+# Competency query bss-dataquality-02 (template: placement 0.4.0; no optional block)
+# Where do approving a quality expectation and approving an assessment sit, which role is
+# accountable, and what may an AI agent do at each step?
+# Start: bss:capability/data-quality-management. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/data-quality-management> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

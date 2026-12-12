@@ -1,0 +1,22 @@
+question: bss-product-sale-01
+kind: dependency
+template: dependency
+start:
+  - bss:capability/contract-drafting
+  - bss:capability/contract-negotiation-support
+must_contain:
+  - {node: bss:capability/ip-assignment-preparation, via: precedes}
+must_not_contain:
+  - {node: bss:capability/ip-assignment-preparation, via: requires}
+  - {node: bss:capability/ip-assignment-preparation, via: triggered by}
+  - mgmt:capability/product-sale-and-spin-off
+basis: Answer recorded 5 December 2026
+note: >-
+  Flagged for retest by the open register (9 December 2026) because the answer cites a retired
+  error code; the sets still come from the recorded Answer. The answer says no capability of the
+  journey makes any condition true: the only typed edges into the two capabilities from this
+  journey are precedes from IP assignment preparation ('Order only'), no requires or triggers edge
+  reaches either, and the decision to sell (mgmt:capability/product-sale-and-spin-off) has no edge
+  to them. Two starts, so a match proves only that one of them is reached. The conditions about
+  deal facts, the outside service, the Contract counsel's approval and the regulatory terms rest on
+  contract and tool text, which this query does not test.

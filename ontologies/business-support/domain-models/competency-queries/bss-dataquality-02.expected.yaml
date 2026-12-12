@@ -1,0 +1,14 @@
+question: bss-dataquality-02
+kind: placement
+template: placement
+start: bss:capability/data-quality-management
+must_contain:
+  - {node: bss:subdomain/data-governance-stewardship, via: part_of}
+  - {node: bss:domain/data-management-security, via: part_of}
+  - {node: bss:role/data-steward, via: owned_by}
+basis: Answer recorded 6 December 2026 (bss-dataquality-02, competency-questions.md)
+note: >-
+  Both approvals are operations of one capability, so one start answers where they sit and who is
+  accountable. The Answer says there is no contributing role in the graph; the contributors block is
+  removed because absence of any role cannot be listed as a node. What an AI agent may do (callers,
+  ai_agent, approvals) and the mode are tool-design and props, not edges, and are not tested.

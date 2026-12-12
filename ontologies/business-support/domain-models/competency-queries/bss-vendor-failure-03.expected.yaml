@@ -1,0 +1,21 @@
+question: bss-vendor-failure-03
+kind: impact
+template: placement
+start: bss:capability/breach-notification
+must_contain:
+  - {node: mgmt:policy/disclosure-gate-for-what-leaves-the-company, via: governs}
+  - {node: mgmt:policy/compliance-leads-every-government-inquiry, via: governs}
+  - {node: mgmt:policy/outside-communications-in-the-corporations-name, via: governs}
+  - {node: bss:policy/privacy-requirements-published-once-for-every-team, via: governs}
+basis: >-
+  Answer recorded 6 December 2026, retested 11 December 2026 (bss-vendor-failure-03,
+  competency-questions.md)
+note: >-
+  Flagged for retest (second open register, 10 December 2026) and retested on 11 December 2026: still
+  partly; gaps 1 and 2 stand. The question starts from two rules, so it is answered from the
+  capability's side with the placement template's rules block (one start). Gap 1 records that the
+  graph has the capability governed_by the disclosure gate and the Compliance rule while the contract
+  says they are not applied here; Gap 2 that it is governed_by the privacy-requirements policy, which
+  the contract's Rules enforced does not name. Both are graph facts, so all four are expected; a
+  difference would mean the graph changed. Guarantees, error codes and operations are contract and
+  tool-design side.

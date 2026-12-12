@@ -1,0 +1,17 @@
+question: bss-emergency-01
+kind: dependency
+template: dependency
+start: bss:capability/post-incident-review
+must_contain:
+  - {node: mgmt:capability/emergency-declaration-and-coordination, via: precedes}
+  - {node: pt:capability/post-incident-review, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/emergency-declaration-and-coordination, via: requires}
+basis: Answer recorded 6 December 2026 (bss-emergency-01, competency-questions.md)
+note: >-
+  Flagged for retest (closure of a declared emergency decided, 10 December 2026); the sets still come
+  from the recorded Answer. The Answer says the precedes edge from emergency declaration and
+  coordination is mere order and the review does not wait for the emergency to be closed, so no
+  requires edge is expected; the Product Team's review runs parallel_with it. Precondition 1 (the
+  incident recovered) is contract-side and names no edge. The parallel_with edge to
+  mgmt:capability/continuity-plan-exercising is in How only and is not listed.

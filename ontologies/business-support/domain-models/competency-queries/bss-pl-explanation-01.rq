@@ -1,0 +1,26 @@
+# Competency query bss-pl-explanation-01 (template: dependency)
+# What must be true before the product-level P&L at 'Building of the product-level P&L' can be built
+# by a published reporting standard, and which capability makes each condition true?
+# Start: bss:capability/reporting-standards-definition. Follows its outgoing `requires` and, onward,
+# incoming `requires` and outgoing `precedes`, to show whether the P&L capabilities require the
+# standard or only come after it. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/reporting-standards-definition> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

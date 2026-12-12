@@ -1,0 +1,15 @@
+question: bss-usage-recording-01
+kind: dependency
+template: dependency
+start: bss:capability/service-usage-recording
+must_contain:
+  - {node: bss:capability/service-request-intake, via: requires}
+  - {node: bss:capability/service-satisfaction-measurement, via: required by}
+must_not_contain:
+  - bss:capability/hiring-and-interviewing-training
+basis: Answer recorded 5 December 2026 (bss-usage-recording-01, competency-questions.md)
+note: >-
+  The answer says no typed edge joins the recording and the training, so the training must not
+  appear by any of the four edges this query follows. The second input ('the fixed rules for
+  recording'), the satisfaction contract's precondition 2 and the missing event rest on contract and
+  tool-design text and are not tested.

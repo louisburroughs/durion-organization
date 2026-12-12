@@ -1,0 +1,31 @@
+question: bss-vendor-exit-01
+kind: dependency and boundary
+template: dependency
+start: bss:capability/vendor-dependency-advice
+must_contain:
+  - {node: tech:capability/model-provider-watch, via: precedes}
+  - {node: pt:capability/key-dependency-tracking, via: precedes}
+  - {node: pt:capability/reliability-monitoring, via: precedes}
+  - {node: pt:capability/team-vendor-exit-planning, via: parallel with}
+  - {node: bss:capability/sourcing-options-advice, via: parallel with}
+  - {node: tech:capability/build-or-buy-evaluation, via: parallel with}
+  - {node: pt:capability/outside-service-contracting, via: comes before}
+must_not_contain:
+  - {node: tech:capability/model-provider-watch, via: requires}
+  - {node: pt:capability/key-dependency-tracking, via: requires}
+  - {node: pt:capability/reliability-monitoring, via: requires}
+  - {node: pt:capability/team-vendor-exit-planning, via: required by}
+  - {node: pt:capability/outside-service-contracting, via: required by}
+basis: Answer recorded 6 December 2026 (bss-vendor-exit-01, competency-questions.md)
+note: >-
+  The Answer says no capability of the journey makes a precondition true: the three stage-1
+  capabilities only precede the advice (not requires), hence the requires pairs in must_not_contain.
+  Neither the team's exit plan nor the contracting of a replacement waits: the plan runs beside the
+  advice and contracting only comes after it, hence the required-by pairs in must_not_contain. The
+  four preconditions themselves (the team asks, states the dependency, the vendor is not shared, the
+  advisor approves) are contract and tool-design side and are not tested. Other journeys add precedes
+  edges into the advice (for example from security incident response), so the result may be longer.
+  Retest 12 December 2026 (run of batch 2): key-dependency-tracking via precedes is missing because
+  decision Finance 15 (Product Team decisions-steward-survey.md) replaced this advice at stage 2 of
+  pt:journey/team-vendor-exit with renewal and exit advice, which that capability now precedes. The
+  graph changed after the Answer, so the set is kept and the question carries a retest note.

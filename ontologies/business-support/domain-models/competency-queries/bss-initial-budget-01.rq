@@ -1,0 +1,25 @@
+# Competency query bss-initial-budget-01 (template: dependency)
+# What must be true before funding and phasing options can be worked out at stage 2 of
+# pt:journey/new-product-initial-budget, and which capability makes each condition true?
+# Start: bss:capability/funding-and-phasing-options. Kept: requires, precedes, onward comes before.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/funding-and-phasing-options> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

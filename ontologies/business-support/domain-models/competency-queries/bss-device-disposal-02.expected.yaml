@@ -1,0 +1,14 @@
+question: bss-device-disposal-02
+kind: impact
+template: impact
+start: mgmt:policy/workplace-technology-within-security-and-access-policies
+must_contain:
+  - mgmt:capability/equipment-disposal
+basis: Answer recorded 6 December 2026 (bss-device-disposal-02, competency-questions.md)
+note: >-
+  The published security policies themselves are not graph nodes (none is written), so the query
+  starts from the Management policy the How names, which binds workplace technology to the security
+  and access policies. The Answer says equipment disposal's propose-disposal step at stage 5 would
+  have to work within a revised policy. How Workplace technology & support learns of a change (events
+  and outputs, Gaps 1 and 2) is tool-design side and not tested. Needs agreement from
+  mgmt-shared-operations on the equipment-disposal side, as the question set records.

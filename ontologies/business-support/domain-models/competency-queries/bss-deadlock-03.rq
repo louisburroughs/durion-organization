@@ -1,0 +1,17 @@
+# Competency query bss-deadlock-03 (template: impact)
+# If the policy 'coaching content stays behind the confidentiality wall' changes, which
+# capabilities of this journey, contract clauses and error codes have to be looked at again?
+# Start: bss:policy/coaching-content-stays-behind-confidentiality-wall. Follows incoming
+# `governed_by`, kept where mgmt:journey/escalated-deadlock-resolution uses the node.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/coaching-content-stays-behind-confidentiality-wall> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/escalated-deadlock-resolution> dv:uses ?answer .
+}

@@ -1,0 +1,19 @@
+question: bss-upkeep-03
+kind: impact
+template: impact
+start: bss:policy/privacy-requirements-published-once-for-every-team
+must_contain:
+  - {node: bss:subdomain/privacy-data-protection, via: governed_by}
+  - {node: bss:capability/privacy-requirements-publication, via: governed_by}
+  - {node: bss:specification/privacy-requirements-publication, via: documented_by}
+  - {node: bss:contract/privacy-requirements-publication, via: documented_by}
+  - {node: bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements, via: documented_by}
+basis: Answer recorded 5 December 2026 (bss-upkeep-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of two governed nodes ("nothing else in any graph"); later answers
+  (bss-recruiting-partner-privacy-03, bss-leaver-recovery-02, bss-contract-security-03) record more
+  capabilities governed by the policy, so a longer result is expected and is not a failure. The
+  capability's precedes and parallel_with edges, the ten journeys that use it and the event are
+  beyond the impact template and are not tested; Gap 1 names no node that should be governed.
+  The batch 2 run (12 December 2026) returned 139 rows against these 5, so the match proves only
+  that the five named nodes are reached, not that the Answer's closed list still holds.

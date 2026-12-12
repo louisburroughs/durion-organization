@@ -1,0 +1,19 @@
+question: bss-own-hiring-01
+kind: dependency
+template: dependency
+start: bss:capability/vacancy-definition
+must_contain:
+  - {node: bss:capability/staffing-needs-identification, via: requires}
+  - {node: mgmt:capability/hiring-procedures, via: requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - bss:capability/consensus-decision-making
+  - bss:capability/operating-budget-management
+basis: Answer recorded 4 December 2026 (bss-own-hiring-01, competency-questions.md)
+note: >-
+  The Answer names five conditions; the graph is said to require three of them (pairs). Gap 1 records
+  that the contract gives requires to consensus-decision-making and operating-budget-management while
+  the graph holds precedes and parallel_with, so those two are plain ids, reached by any of the kept
+  blocks. A later decision (5 December 2026) has vacancy definition require the budget check's
+  result, so the run may now show operating-budget-management by requires; that is a change in the
+  graph since the Answer, for the owning agent to judge. The approval of the role description, the
+  error codes and of whom the opening is asked (Gap 3 and 4) are contract and tool-design side.

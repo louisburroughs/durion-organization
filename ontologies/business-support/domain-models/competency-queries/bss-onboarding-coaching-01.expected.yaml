@@ -1,0 +1,19 @@
+question: bss-onboarding-coaching-01
+kind: dependency
+template: dependency
+start: bss:capability/work-to-commitment-matching
+must_contain:
+  - {node: bss:capability/team-work-planning, via: requires}
+  - {node: bss:capability/tmlu-record-keeping, via: requires}
+must_not_contain:
+  - bss:capability/team-coaching
+  - bss:capability/tmlu-needs-identification
+basis: Answer recorded in competency-questions.md, bss-onboarding-coaching-01 (date not recorded)
+note: >-
+  Journey bss:journey/new-member-onboarding. The Answer names the two requires edges as the only
+  conditions and says neither Coaching & Advice capability is a condition of anything, hence the two
+  plain entries in must_not_contain. What stands behind condition 2 (tmlu-negotiation,
+  responsibility-allocation and new-member-onboarding, each by precedes into record keeping or the
+  negotiation) is one step further back and is not followed. Triggers, slot and onward blocks removed.
+  Flagged for retest (second open register bss2-001): the journey's stages were renumbered (inclusion
+  in the work plan is now stage 6); the query names no stage, so the renumbering does not change it.

@@ -1,0 +1,21 @@
+# Competency query bss-processimprovement-04 (template: impact)
+# If the policy that coaching content stays behind the confidentiality wall changes, which
+# capabilities, clauses and operations at stage 4 must be looked at again?
+# Start: bss:policy/coaching-content-stays-behind-confidentiality-wall. Follows incoming
+# `governed_by`, kept where bss:journey/team-process-improvement uses the node at stage 4.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/coaching-content-stays-behind-confidentiality-wall> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/bss/journey/team-process-improvement> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 4 }
+}

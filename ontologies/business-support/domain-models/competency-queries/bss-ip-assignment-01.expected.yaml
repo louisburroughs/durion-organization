@@ -1,0 +1,22 @@
+question: bss-ip-assignment-01
+kind: dependency
+template: dependency
+start: bss:capability/ip-registration-preparation
+must_contain:
+  - {node: bss:capability/ip-recording, via: requires}
+  - {node: mgmt:capability/ip-ownership-and-assignment-approval, via: precedes}
+  - {node: mgmt:capability/above-limit-contract-signature, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/ip-ownership-and-assignment-approval, via: requires}
+  - {node: mgmt:capability/above-limit-contract-signature, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Condition 1 (the asset in the IP record) is made true by IP recording, which the start requires.
+  Stages 2 and 3 come before 'only by order', hence the requires pairs in must_not_contain. The
+  proposal for registration, the outside service and the Management Team's approval have no maker
+  in this journey and the answer names none; Gap 2's outside counsel engagement is not named as a
+  maker and is left out. Retest 12 December 2026: the run also returned assignment approval by
+  requires. The graph gained the edge after the answer was recorded ('A filing waits for the
+  Management Team approval'; basis: steward-survey decision Strategy & Governance 13,
+  7 December 2026), which closes part of Gap 1. The sets are left as recorded, and the question is
+  flagged for retest.

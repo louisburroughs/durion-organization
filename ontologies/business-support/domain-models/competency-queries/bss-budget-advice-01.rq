@@ -1,0 +1,21 @@
+# Competency query bss-budget-advice-01 (template: dependency)
+# What must be true before expense advice can be given at stage 3 of bss:journey/budget-planning-advice,
+# which capability makes each condition true, and what must be true before the product results exist?
+# Start: bss:capability/expense-advice. The requires block follows one extra step
+# (dv:requires/dv:requires?) to reach the preconditions of the product-level P&L view.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/expense-advice> }
+  {
+    # What the start requires, and what that requires in turn (one step).
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

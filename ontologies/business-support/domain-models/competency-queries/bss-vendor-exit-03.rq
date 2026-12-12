@@ -1,0 +1,64 @@
+# Competency query bss-vendor-exit-03 (template: custom)
+# If the steward decides that vendor dependency advice hands over a draft dependency assessment and
+# exit plan for the team to adopt, rather than advice only, or that the capability is not part of
+# Vendor management advice at all, which contract clauses, scenarios, error codes, typed edges,
+# operations and journeys have to be looked at again?
+# Start: bss:capability/vendor-dependency-advice. No template collects every edge of one capability
+# (journeys that use it, typed edges both ways, rules and documents), which is what dropping it touches.
+# Labels in ?via: used by journey, requires, required by, precedes, comes before, parallel with,
+# triggers, triggered by, governed_by, documented_by.
+# Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/vendor-dependency-advice> }
+  {
+    ?answer dv:uses ?start .
+    BIND("used by journey" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

@@ -1,0 +1,27 @@
+# Competency query bss-lawsuit-defence-01 (template: dependency)
+# What must be true before case support is handed to Disputes & claims for a lawsuit, which
+# capability of the journey makes each condition true, and what is there for intake to use at
+# stage 2, before the claim is recorded?
+# Start: bss:capability/dispute-case-support. Follows its outgoing `requires`, incoming `precedes`
+# and `parallel_with` either way. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/dispute-case-support> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

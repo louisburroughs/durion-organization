@@ -1,0 +1,18 @@
+question: bss-vendor-check-01
+kind: dependency
+template: dependency
+start: bss:capability/data-classification
+must_contain:
+  - {node: bss:capability/vendor-security-requirements, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/vendor-security-requirements, via: required by}
+basis: Answer recorded 6 December 2026 (bss-vendor-check-01, competency-questions.md)
+note: >-
+  The Answer says applying the requirements does not wait for the classification in the graph: the
+  two are only parallel_with at stage 2, so vendor security requirements must not appear as requiring
+  the classification. The three conditions (data described, a scheme, the Data steward's approval)
+  are made true by no capability in the Answer and are contract-side. Retest 12 December 2026: the
+  run returns no parallel_with edge. Data Management & Security 12 (steward survey, carried through 9
+  December 2026) replaced it with data classification precedes vendor security requirements ("the data
+  classification sets which vendor security requirements apply"); still no requires edge, so the
+  Answer's "does not wait" holds, but its parallel_with reading is out of date; flagged in the question.

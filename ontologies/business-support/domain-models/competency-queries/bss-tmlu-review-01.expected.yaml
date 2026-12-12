@@ -1,0 +1,20 @@
+question: bss-tmlu-review-01
+kind: dependency
+template: dependency
+start: bss:capability/quarterly-tmlu-review-facilitation
+must_contain:
+  - {node: bss:capability/tmlu-needs-identification, via: parallel with}
+  - {node: pt:capability/tmlu-review, via: parallel with}
+  - {node: mgmt:capability/tmlu-procedure-stewardship, via: requires}
+must_not_contain:
+  - {node: pt:capability/tmlu-review, via: required by}
+basis: Answer recorded in competency-questions.md, bss-tmlu-review-01 (date not recorded)
+note: >-
+  Journey bss:journey/quarterly-tmlu-review, stages 1 and 2. Precondition 1 (the team's request) is
+  made true by the team, not a capability. Precondition 2 (the TMLU procedures received from
+  Governance) is made true by mgmt:capability/tmlu-procedure-stewardship, but Gap 1 records that the
+  requires edge is missing, unlike on tmlu-commitment-negotiation-support and tmlu-procedure-guidance;
+  it is kept in must_contain as the recorded gap, and the run of 12 December 2026 shows it missing,
+  as intended. The Answer says the review never
+  waits for the facilitation, hence the required-by pair in must_not_contain. Triggers, slot and the
+  other onward blocks removed; the journey trigger and the due-date codes are not graph edges.

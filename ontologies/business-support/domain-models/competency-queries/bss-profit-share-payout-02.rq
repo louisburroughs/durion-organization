@@ -1,0 +1,34 @@
+# Competency query bss-profit-share-payout-02 (template: custom; the placement rules block and two
+# impact blocks, one per rule group, in one query)
+# Which rules govern the Business Support Team's profit-share allocation, and if 'Profit sharing
+# follows team membership' or one of the two external-constraint policies on bonuses changes, which
+# capabilities, contract clauses and operations have to be looked at again?
+# Start: bss:capability/profit-share-allocation (its rules); mgmt:policy/profit-sharing-follows-team-
+# membership; mgmt:policy/tax-withholding-on-a-bonus and mgmt:policy/bonus-and-the-regular-rate-of-pay
+# (what they govern). Prefixes are declared by the runner.
+# Labels in ?via: governs, membership rule, bonus rule.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # The rules that govern the capability.
+    <https://ontology.durion.invalid/bss/capability/profit-share-allocation> dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    # Nodes governed by 'Profit sharing follows team membership', in any graph.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/profit-sharing-follows-team-membership> .
+    BIND("membership rule" AS ?via)
+  }
+  UNION
+  {
+    # Nodes governed by either external-constraint policy on bonuses, in any graph.
+    VALUES ?bonusRule {
+      <https://ontology.durion.invalid/mgmt/policy/tax-withholding-on-a-bonus>
+      <https://ontology.durion.invalid/mgmt/policy/bonus-and-the-regular-rate-of-pay>
+    }
+    ?answer dv:governed_by ?bonusRule .
+    BIND("bonus rule" AS ?via)
+  }
+}

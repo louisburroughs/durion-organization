@@ -1,0 +1,25 @@
+# Competency query bss-outside-training-01 (template: dependency 0.4.0, blocks kept: precedes, parallel)
+# What must be true before an outside training programme is adapted at 'Adaptation to Durion's
+# practices and frameworks', and which capability of the journey makes each condition true?
+# Start: bss:capability/external-training-programme-sourcing. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/external-training-programme-sourcing> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

@@ -1,0 +1,28 @@
+question: bss-upkeep-02
+kind: placement
+template: placement
+start:
+  - bss:capability/service-satisfaction-measurement
+  - bss:capability/recruiting-partner-performance-review
+  - bss:capability/privacy-requirements-publication
+  - bss:capability/service-catalog-publication
+must_contain:
+  - {node: bss:subdomain/service-usage-demand-reporting, via: part_of}
+  - {node: bss:subdomain/recruiting-partner-sourcing, via: part_of}
+  - {node: bss:subdomain/privacy-data-protection, via: part_of}
+  - {node: bss:subdomain/service-catalog-service-levels, via: part_of}
+  - {node: bss:role/service-demand-analyst, via: owned_by}
+  - {node: bss:role/recruiting-partner-liaison, via: owned_by}
+  - {node: bss:role/privacy-officer, via: owned_by}
+  - {node: bss:role/service-catalog-owner, via: owned_by}
+  - {node: bss:role/service-request-coordinator, via: contributes}
+  - {node: bss:role/candidate-screener, via: contributes}
+  - {node: bss:role/vendor-security-liaison, via: contributes}
+  - {node: bss:role/service-demand-analyst, via: contributes}
+basis: Answer recorded 5 December 2026 (bss-upkeep-02, competency-questions.md)
+note: >-
+  Four starts, as the question asks about four capabilities: a match proves only that one of them
+  reaches each node, not which (README, Not adopted). The Service demand analyst is owner of one and
+  contributor to another, hence two pairs. Domains are left out because the Answer names only
+  subdomains. Mode, provider, approvals and what an AI agent may do are node properties and
+  tool-design text and are not tested.

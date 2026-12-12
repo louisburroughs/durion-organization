@@ -1,0 +1,34 @@
+# Competency query bss-usage-01 (template: dependency 0.4.0; parallel and onward required by blocks
+# kept; triggers, slot, onward comes before and onward triggers blocks removed)
+# What must be true before usage reports can be read in the comparison of demand with capacity,
+# which capability makes each condition true, and which capability of the review takes the usage
+# reports as an input?
+# Start: bss:capability/team-usage-reporting. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/team-usage-reporting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What runs beside the start, either direction.
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    # What requires the start (would take the usage reports as an input).
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

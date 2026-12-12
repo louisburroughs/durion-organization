@@ -1,0 +1,22 @@
+# Competency query bss-marketing-lifecycle-01 (template: dependency)
+# What must be true before a marketing template drafted at stage 2 is published at stage 5, and must
+# the template first pass stage 3 (advertising, consent and privacy) and stage 4 (corporate brand
+# alignment)?
+# Start: bss:capability/marketing-template-provision. Follows its outgoing `requires` and, onward,
+# its outgoing `precedes`, so stage 3 and stage 4 show whether they are a condition (requires) or
+# order only (comes before). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/marketing-template-provision> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

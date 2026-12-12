@@ -1,0 +1,24 @@
+# Competency query bss-certaudit-01 (template: dependency 0.4.0; blocks kept: onward required by, onward comes before)
+# What must be true before security testing's rated findings can be used in the readiness
+# assessment at stage 3 and as evidence for the external audit at stage 4?
+# Start: bss:capability/security-testing. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/security-testing> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

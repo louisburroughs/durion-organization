@@ -1,0 +1,16 @@
+# Competency query bss-employment-06 (template: impact, journey block)
+# If the Management Team's policy 'Hire approval on published conditions only' changes, which
+# capabilities of the journey 'Employing a person a team has selected' have to be looked at again?
+# Start: mgmt:policy/hire-approval-on-published-conditions; journey: mgmt:journey/new-hire-employment.
+# Follows incoming `governed_by`, kept where the journey `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/hire-approval-on-published-conditions> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> dv:uses ?answer .
+}

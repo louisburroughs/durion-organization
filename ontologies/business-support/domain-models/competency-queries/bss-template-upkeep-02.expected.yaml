@@ -1,0 +1,16 @@
+question: bss-template-upkeep-02
+kind: impact
+template: impact
+start: mgmt:policy/obligations-published-once-for-every-domain
+must_contain:
+  - bss:capability/legal-obligation-tracking
+  - bss:capability/privacy-requirements-publication
+  - mgmt:capability/obligations-register-publication
+must_not_contain:
+  - bss:capability/contract-template-maintenance
+basis: Answer recorded 5 December 2026
+note: >-
+  The answer gives a closed list for this journey (two Business Support capabilities and the
+  Management register publication), so the run should return three rows. Contract template
+  maintenance is named in the Gap as not governed_by the policy. Contract clauses, error codes,
+  operations and events rest on contract and tool text and are not tested.

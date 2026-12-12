@@ -1,0 +1,25 @@
+# Competency query bss-own-hiring-01 (template: dependency 0.4.0, blocks kept: precedes, parallel)
+# What must be true before the Business Support Team's own vacancy is asked to be opened, and which
+# capability makes each condition true?
+# Start: bss:capability/vacancy-definition. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/vacancy-definition> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

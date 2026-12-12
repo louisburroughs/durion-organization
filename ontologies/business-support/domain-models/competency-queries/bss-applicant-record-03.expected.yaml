@@ -1,0 +1,17 @@
+question: bss-applicant-record-03
+kind: impact
+template: placement
+start: bss:capability/restricted-repository-management
+must_contain:
+  - {node: bss:policy/access-follows-access-policy, via: governs}
+  - {node: bss:policy/retention-schedule-and-legal-holds-reach-everything, via: governs}
+  - {node: bss:policy/privacy-requirements-published-once-for-every-team, via: governs}
+basis: Answer recorded 5 December 2026 (bss-applicant-record-03, competency-questions.md)
+note: >-
+  A change-impact question answered from the capability's side: the recorded Answer names three
+  governed_by edges out of restricted repository management (a closed list), which the placement
+  template's rules block reads; the placement rows also come back and are not checked. Not tested
+  here: the one onward edge (precedes bss:capability/access-review), and which capability disposes of
+  non-hire records at stage 6, which the Answer reads from the contract, not from an edge (Gap 2: no
+  typed edge joins this capability to either disposal capability). Clauses, codes and operations are
+  contract and tool-design side.

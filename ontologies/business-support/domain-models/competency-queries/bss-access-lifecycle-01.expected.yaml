@@ -1,0 +1,23 @@
+question: bss-access-lifecycle-01
+kind: dependency
+template: dependency
+start: bss:capability/identity-lifecycle-management
+must_contain:
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: requires}
+  - {node: bss:capability/access-revocation, via: precedes}
+must_not_contain:
+  - {node: bss:capability/access-revocation, via: requires}
+  - mgmt:capability/offboarding
+  - mgmt:capability/termination-execution
+  - pt:capability/member-departure-handling
+basis: Answer recorded 5 December 2026 (bss-access-lifecycle-01, competency-questions.md)
+note: >-
+  The Answer says the removal of access only precedes the retirement and is not a condition, and
+  that no capability of stage 5 (offboarding, termination execution, member departure handling)
+  makes the leaver condition true; no edge from them was recorded. Condition 2 is made true by the
+  start itself at stage 1, which requires Joiner and leaver setup. The leaver signal and the error
+  codes are contract-side.
+  Retest 12 December 2026: the graph now holds bss:capability/identity-lifecycle-management requires
+  bss:capability/access-revocation (edge basis decisions-steward-survey.md, Data Management &
+  Security 2 and 8), so the removal of access is now a condition of the retirement. This settles the
+  Answer's Gap 2 and makes the Answer's "not a condition" out of date; the sets are kept as recorded.

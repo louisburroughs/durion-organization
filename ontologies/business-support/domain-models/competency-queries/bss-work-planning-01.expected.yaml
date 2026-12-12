@@ -1,0 +1,14 @@
+question: bss-work-planning-01
+kind: dependency
+template: dependency
+start: bss:capability/progress-tracking
+must_contain:
+  - {node: bss:capability/team-work-planning, via: requires}
+  - {node: bss:capability/work-to-commitment-matching, via: requires}
+  - {node: bss:role/bss-work-coordinator, via: owned_by}
+basis: Answer recorded 6 December 2026 (bss-work-planning-01, competency-questions.md)
+note: >-
+  Dependency template 0.5.0 with the owner block, since the question also asks who is accountable.
+  A closed list of two requires edges and one owner; a rise shows a new precondition. Precondition 3
+  (status can be gathered) rests on no capability (Gap 1), and the review after the effect is tool
+  design side.

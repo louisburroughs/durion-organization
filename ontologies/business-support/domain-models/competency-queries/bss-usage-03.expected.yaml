@@ -1,0 +1,17 @@
+question: bss-usage-03
+kind: placement
+template: placement
+start: bss:capability/team-usage-reporting
+must_contain:
+  - {node: bss:role/service-demand-analyst, via: owned_by}
+  - {node: bss:role/service-demand-analyst, via: stage role}
+  - {node: bss:role/bss-work-coordinator, via: stage role}
+basis: Answer recorded 5 December 2026 (bss-usage-03, competency-questions.md)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 (fifth open register bss5-013) changed only
+  contract and tool-design facts (retired codes, guarantees 2 and 7, callers of read-usage-report),
+  so the graph half here is unchanged. Who may read a report, the team's own budget steward and what
+  happens when the work coordinator asks rest on the contract and the tool design, which this query
+  does not read. The contributors and rules blocks are left out: the answer names no contributing
+  role or rule. The stage lists its roles for the stage, not per capability (Gap 3), so a stage-role
+  row does not show which capability a role uses.

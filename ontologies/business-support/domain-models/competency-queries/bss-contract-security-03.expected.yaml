@@ -1,0 +1,14 @@
+question: bss-contract-security-03
+kind: impact
+template: reverse-dependency
+start: bss:capability/vendor-security-requirements
+must_contain:
+  - bss:capability/purchase-requirements-definition
+basis: Answer recorded 5 December 2026 (bss-contract-security-03, competency-questions.md)
+note: >-
+  The question starts from a capability's output, not a rule (Gap 1: the approval rule has no Rule
+  node), so the reverse-dependency template is used instead of impact. Only the graph half is
+  tested, the draft request of Purchase requirements definition that the Answer says must be looked
+  at again. The event to Vendor management, the cross-domain contract, clauses, approvals and error
+  codes are contract and tool-design text; the relates_to edge to mgmt:subdomain/procurement and the
+  fourteen other journeys are beyond the template. A thin test.

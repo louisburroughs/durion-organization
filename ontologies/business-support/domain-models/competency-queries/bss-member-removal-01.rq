@@ -1,0 +1,38 @@
+# Competency query bss-member-removal-01 (template: dependency)
+# What must be true before people can be given conflict coaching at 'Attempt to resolve the
+# concern, with coaching and advice where asked', which capability makes each condition true, and
+# does the team's removal decision at stage 2 wait on the coaching or rest on anything from it?
+# Start: bss:capability/disagreement-mediation (Conflict coaching). Follows its outgoing `requires`,
+# incoming `precedes`, `parallel_with` either way, and onward incoming `requires` and outgoing
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/disagreement-mediation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

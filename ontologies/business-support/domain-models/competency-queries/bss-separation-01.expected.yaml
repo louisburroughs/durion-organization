@@ -1,0 +1,16 @@
+question: bss-separation-01
+kind: dependency
+template: dependency
+start: bss:capability/retention-schedule-management
+must_contain:
+  - {node: mgmt:capability/employee-record-keeping, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/employee-record-keeping, via: requires}
+  - {node: mgmt:capability/employee-record-keeping, via: triggered by}
+basis: Answer recorded 5 December 2026 (bss-separation-01, competency-questions.md)
+note: >-
+  The Answer says no capability of mgmt:journey/voluntary-separation makes any condition true; the
+  only typed edge is parallel_with to Employee record keeping, and no requires or triggers edge
+  reaches the capability. The capability is used by many journeys, so other rows from other
+  journeys are expected and are not a failure. The four preconditions, the approval and the error
+  codes are contract-side.

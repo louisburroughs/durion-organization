@@ -1,0 +1,17 @@
+question: bss-lawsuit-defence-01
+kind: dependency
+template: dependency
+start: bss:capability/dispute-case-support
+must_contain:
+  - {node: mgmt:capability/lawsuit-and-claim-intake, via: requires}
+  - {node: mgmt:capability/outside-counsel-instruction, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/outside-counsel-instruction, via: requires}
+  - {node: mgmt:capability/lawsuit-and-claim-intake, via: parallel with}
+basis: Answer recorded 6 December 2026
+note: >-
+  Outside counsel instruction comes before case support as 'Mere order', hence the requires pair.
+  Gap 1 records that intake's parallel_with edge was refused as a clash and the graph holds
+  requires, hence the parallel pair; the parallel block also returns defence direction and records
+  production, which this question does not ask about. Conditions 2 to 5 rest on contract and tool
+  text and are not tested.

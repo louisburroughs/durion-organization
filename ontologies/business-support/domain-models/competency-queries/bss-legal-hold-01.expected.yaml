@@ -1,0 +1,14 @@
+question: bss-legal-hold-01
+kind: dependency
+template: dependency
+start: bss:capability/legal-hold-requests
+must_contain:
+  - {node: bss:capability/legal-hold-handling, via: triggers}
+basis: Answer recorded 6 December 2026
+note: >-
+  The approved request triggers Legal hold handling, whose precondition 1 it satisfies. The four
+  conditions before the request are made true by a stated matter, the outside service and the Legal
+  hold requester's approval, none of them a capability, so nothing is expected by requires or
+  precedes. Gap 2's stage 2 capabilities (data catalog, inventory) are not named as makers and are
+  left out. What happens when the service cannot deliver rests on contract and tool text and is
+  not tested.

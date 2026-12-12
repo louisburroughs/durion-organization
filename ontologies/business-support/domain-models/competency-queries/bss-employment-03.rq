@@ -1,0 +1,21 @@
+# Competency query bss-employment-03 (template: impact, documents block, no journey filter)
+# If the policy 'Access follows access policy' changes, which subdomains, capabilities and documents
+# have to be looked at again?
+# Start: bss:policy/access-follows-access-policy. Follows incoming `governed_by` in all four graphs,
+# and `documented_by` from each governed node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/access-follows-access-policy> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

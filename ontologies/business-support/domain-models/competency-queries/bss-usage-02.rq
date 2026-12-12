@@ -1,0 +1,24 @@
+# Competency query bss-usage-02 (template: impact 0.5.0; used-by-journey block kept; slot,
+# documents, terms, journey and stage blocks removed: the question covers every team, and contract
+# clauses are not graph nodes)
+# If the policy 'usage is not a basis for charging' changes, which capabilities, contract clauses,
+# operations and journeys, in any team, have to be looked at again?
+# Start: bss:policy/usage-is-not-a-basis-for-charging. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/usage-is-not-a-basis-for-charging> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # A journey that uses a node the rule governs.
+    ?governed dv:governed_by ?start .
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

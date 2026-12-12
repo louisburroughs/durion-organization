@@ -1,0 +1,18 @@
+# Competency query bss-tmlu-review-04 (template: impact)
+# If the policy 'Coaching content stays behind a confidentiality wall' changes (for example, when
+# 'agreed outcomes' is defined), which capabilities of this journey, in which teams, and which
+# clauses have to be looked at again?
+# Start: bss:policy/coaching-content-stays-behind-confidentiality-wall. Follows incoming
+# `governed_by`, kept where bss:journey/quarterly-tmlu-review uses the node.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/coaching-content-stays-behind-confidentiality-wall> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/quarterly-tmlu-review> dv:uses ?answer .
+}

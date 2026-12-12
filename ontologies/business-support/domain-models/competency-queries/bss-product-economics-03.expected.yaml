@@ -1,0 +1,19 @@
+question: bss-product-economics-03
+kind: impact
+template: impact
+start: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+must_contain:
+  - bss:capability/profit-participation-calculation
+  - bss:capability/profit-share-allocation
+  - mgmt:capability/profit-participation-rule-setting
+  - mgmt:subdomain/accounting-financial-reporting
+  - mgmt:capability/board-reporting
+  - mgmt:capability/profit-share-allocation
+  - pt:capability/profit-share-allocation
+  - tech:capability/profit-share-allocation
+basis: Answer recorded 5 December 2026
+note: >-
+  The answer gives a closed list of eight governed nodes in the four graphs; a rise in rows shows a
+  governed_by edge added since. Contract clauses, operations and events, and how a changed rule
+  reaches the calculation (an input fact and the Management event
+  profit-participation-rules-in-force), are contract and tool-design side and are not tested.

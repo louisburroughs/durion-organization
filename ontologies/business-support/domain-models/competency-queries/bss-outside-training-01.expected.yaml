@@ -1,0 +1,22 @@
+question: bss-outside-training-01
+kind: dependency
+template: dependency
+start: bss:capability/external-training-programme-sourcing
+must_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: bss:capability/role-and-pay-framework-alignment, via: parallel with}
+  - bss:capability/contract-drafting
+  - bss:capability/signature-routing
+  - bss:capability/operating-budget-management
+basis: Answer recorded 6 December 2026, retested 11 December 2026 (bss-outside-training-01, competency-questions.md)
+note: >-
+  Flagged for retest by the fourth open register (bss4-012, bss4-022); the retest of 11 December 2026
+  left the result partly and Gaps 1, 3 and 4 standing. The published frameworks are the one
+  precondition with an edge (requires), and the framework alignment runs beside it at stage 5.
+  contract-drafting, signature-routing and operating-budget-management are the stage-4 capabilities
+  Gap 1 says have no typed edge to the sourcing capability, though precondition 4 (programme obtained)
+  needs them; they stay in must_contain and show as missing, which is the gap. Preconditions 1 and 3
+  are made true by the start itself at earlier stages, which one node per pair cannot show (Gap 3).
+  Inputs, error codes and the provider's adaptation rights are contract side and are not tested.
+  Run of batch 2, 12 December 2026: the three stage-4 capabilities are missing, exactly the recorded
+  Gap 1; intended.

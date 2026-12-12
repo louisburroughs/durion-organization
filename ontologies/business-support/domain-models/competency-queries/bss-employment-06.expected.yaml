@@ -1,0 +1,15 @@
+question: bss-employment-06
+kind: impact
+template: impact
+start: mgmt:policy/hire-approval-on-published-conditions
+must_contain:
+  - bss:capability/hiring-under-corporate-procedures
+  - bss:capability/new-member-onboarding
+must_not_contain:
+  - bss:capability/access-provisioning
+basis: Answer recorded 4 December 2026 (bss-employment-06, competency-questions.md)
+note: >-
+  The question asks for Business Support capabilities only; the journey filter keeps the other
+  teams' capabilities the rule governs, so a longer result is expected. Access provisioning is used
+  by the journey (stage 8) and the Answer says it is not governed by the rule, so the query could
+  reach it. Contract clauses and operations are contract and tool-design text and are not tested.

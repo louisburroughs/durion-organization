@@ -1,0 +1,25 @@
+# Competency query bss-incident-response-01 (template: dependency 0.4.0; blocks kept: precedes, triggers)
+# What must be true before a security alert raised at stage 1, in or out of working hours, starts
+# Security incident response at stage 2, and which capability makes each condition true?
+# Start: bss:capability/security-incident-response. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/security-incident-response> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

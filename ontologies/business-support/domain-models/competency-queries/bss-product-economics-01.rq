@@ -1,0 +1,32 @@
+# Competency query bss-product-economics-01 (template: dependency)
+# What must be true before a new product's team can be issued its profit participation at stage 5 of
+# bss:journey/new-product-economics, which capability makes each condition true, and does the first
+# budget advice at stage 6 depend on the figure?
+# Start: bss:capability/profit-participation-calculation. Kept: precedes and the onward
+# "required by" and "comes before" blocks.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/profit-participation-calculation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

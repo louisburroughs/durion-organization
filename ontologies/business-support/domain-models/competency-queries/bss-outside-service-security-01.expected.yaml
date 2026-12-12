@@ -1,0 +1,26 @@
+question: bss-outside-service-security-01
+kind: dependency
+template: dependency
+start:
+  - bss:capability/security-risk-assessment
+  - bss:capability/vendor-selection-guidance
+must_contain:
+  - {node: bss:capability/vendor-security-requirements, via: requires}
+  - {node: bss:capability/vendor-security-requirements, via: parallel with}
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: precedes}
+  - {node: mgmt:capability/corporate-vendor-management, via: precedes}
+  - {node: tech:capability/shared-vendor-selection, via: precedes}
+  - {node: pt:capability/outside-service-contracting, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/shared-vendor-contract-ownership, via: requires}
+  - {node: mgmt:capability/corporate-vendor-management, via: requires}
+  - {node: tech:capability/shared-vendor-selection, via: requires}
+  - {node: pt:capability/outside-service-contracting, via: required by}
+basis: Answer recorded 5 December 2026 (bss-outside-service-security-01, competency-questions.md)
+note: >-
+  Two starts, as the question asks about the two capabilities of stage 2: a match proves only that
+  one of them reaches each node (README, Not adopted). The two starts are parallel_with each other,
+  so each returns the other with "parallel with"; that row is expected and is not listed. The Answer
+  says the stage 1 capabilities only precede, the one requires edge at this stage is to Vendor
+  security requirements, and stage 3 does not wait. Preconditions with no capability (the team's
+  description, the rating scale, standing guidance) and the error codes are contract-side.

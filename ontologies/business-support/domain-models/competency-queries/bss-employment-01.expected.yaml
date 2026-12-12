@@ -1,0 +1,24 @@
+question: bss-employment-01
+kind: dependency
+template: dependency
+start: bss:capability/access-provisioning
+must_contain:
+  - {node: bss:capability/identity-lifecycle-management, via: requires}
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: parallel with}
+  - {node: mgmt:capability/device-provisioning-and-lifecycle, via: parallel with}
+  - {node: pt:capability/new-member-onboarding, via: comes before}
+  - {node: bss:capability/new-member-onboarding, via: comes before}
+  - {node: mgmt:capability/new-member-onboarding, via: comes before}
+  - {node: tech:capability/new-hire-onboarding, via: comes before}
+basis: Answer recorded 4 December 2026 (bss-employment-01, competency-questions.md)
+note: >-
+  Identity lifecycle management makes precondition 3 true in the Answer, and Gap 1 records that the
+  graph had no requires edge to it: it stays in must_contain as a requires pair, so the run shows
+  whether that gap is still open. The four teams' onboarding capabilities are the ones the Answer
+  says the capability precedes. Preconditions 1 and 2 (the new-employee fact and the access policy)
+  name no capability and rest on contract text and error codes, which a query does not test.
+  Retest 12 December 2026: the run does not return Joiner and leaver setup as parallel with. The
+  graph now holds mgmt:capability/joiner-and-leaver-setup triggers bss:capability/access-provisioning
+  (edge basis "Management and Business Support domain maps, Decisions from review, 4 December 2026"),
+  in place of the parallel_with edge, which closes the Answer's Gap 2. The Answer is out of date on
+  this point; the sets are kept as recorded.

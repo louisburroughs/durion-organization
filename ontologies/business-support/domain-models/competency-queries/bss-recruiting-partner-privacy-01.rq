@@ -1,0 +1,43 @@
+# Competency query bss-recruiting-partner-privacy-01 (template: dependency, two starts, onward blocks)
+# What must be true before the result of the vendor security check and of the data protection
+# impact check of a recruiting partner can reach the team at stage 3 of
+# bss:journey/recruiting-partner-engagement, which capability makes each condition true, and does
+# 'Choice of partner by the team' wait for either?
+# Start: bss:capability/data-protection-impact-checks and
+# bss:capability/vendor-security-requirements-guidance. Follows their outgoing `requires`, incoming
+# `precedes`, `parallel_with` either way, and onward incoming `requires` and outgoing `precedes`.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/data-protection-impact-checks>
+    <https://ontology.durion.invalid/bss/capability/vendor-security-requirements-guidance>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

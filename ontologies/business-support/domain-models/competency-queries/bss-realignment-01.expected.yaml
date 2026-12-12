@@ -1,0 +1,22 @@
+question: bss-realignment-01
+kind: dependency
+template: dependency
+start: bss:capability/onboarding-and-feedback-materials
+must_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: bss:capability/legal-constraint-explanation, via: precedes}
+must_not_contain:
+  - {node: bss:capability/legal-constraint-explanation, via: requires}
+basis: Answer recorded 5 December 2026 (bss-realignment-01, competency-questions.md)
+note: >-
+  The Answer gives one precondition with a producer (the published frameworks, by requires) and an
+  order by precedes only: Legal's explanation comes before the materials and is not a precondition
+  (Gap 1), hence the must_not_contain pair. The register (mgmt:capability/obligations-register-publication)
+  precedes the explanation, two steps from the start, so the query does not follow it and it is left
+  out; a later decision added a direct triggers edge from the register, which the Answer predates and
+  the query does not follow. Preconditions 2 to 4, the approval by the people-practice trainer, the
+  error codes and the operations are contract and tool-design side and are not tested.
+  Retest 12 December 2026 (run of batch 2): legal-constraint-explanation via precedes is missing
+  because decision People Enablement 3 (decisions-steward-survey.md) removed that edge and made the
+  register trigger the materials; the graph changed after the Answer, so the set is kept and the
+  question carries a retest note.

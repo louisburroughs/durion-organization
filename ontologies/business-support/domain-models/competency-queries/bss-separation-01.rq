@@ -1,0 +1,32 @@
+# Competency query bss-separation-01 (template: dependency)
+# What must be true before the retention period for the employee record of a person whose
+# employment has ended can be read at 'Closing and retention of the employee record', and which
+# capability of the journey makes each condition true?
+# Start: bss:capability/retention-schedule-management. Follows its outgoing `requires`, incoming
+# `precedes`, incoming `triggers` and `parallel_with` either way. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/retention-schedule-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

@@ -1,0 +1,30 @@
+# Competency query bss-pay-adjustment-01 (template: dependency)
+# What must be true before the cost of the yearly inflation adjustment can be assigned to products at
+# stage 2 of mgmt:journey/yearly-pay-rate-adjustment, and which capability makes each condition true?
+# Start: bss:capability/cost-allocation. Kept: precedes, triggers and parallel blocks.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/cost-allocation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

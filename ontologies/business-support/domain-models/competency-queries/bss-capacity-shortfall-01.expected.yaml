@@ -1,0 +1,25 @@
+question: bss-capacity-shortfall-01
+kind: dependency
+template: dependency
+start:
+  - bss:capability/external-coach-engagement
+  - bss:capability/outside-counsel-engagement
+must_contain:
+  - {node: bss:capability/consensus-decision-making, via: precedes}
+  - {node: bss:capability/team-capacity-planning, via: precedes}
+  - bss:capability/contract-drafting
+must_not_contain:
+  - {node: bss:capability/consensus-decision-making, via: requires}
+basis: Answer recorded in competency-questions.md, bss-capacity-shortfall-01 (date not recorded)
+note: >-
+  Two starts, one per kind of outside help; with several starts a match proves only that one of them
+  reaches each node. The Answer reads the choice of remedy at stage 3 as precedes ('mere order', and
+  for counsel 'not requires'), hence the requires pair in must_not_contain. bss:capability/contract-drafting
+  is named as a maker of coach condition 3 (a provider under contract) outside the journey; Gap 1
+  records that nothing in the journey makes it true, so it is kept as the recorded gap, and the run
+  of 12 December 2026 shows it missing, as intended. The purchasing alternatives (mgmt:capability/corporate-purchasing or
+  pt:capability/outside-service-contracting) are left out because the Answer says the buyer is open.
+  Scoping (record-need-scope), the Regulatory advisor's instruction and the budget and limit are
+  inside the capability, a role, or open, and are not graph edges. Flagged for retest (second open
+  register bss2-010 and others): an undecided code the Gap cites was settled and retired; codes are
+  contract text, not tested.

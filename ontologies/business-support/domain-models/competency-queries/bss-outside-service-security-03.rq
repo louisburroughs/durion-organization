@@ -1,0 +1,16 @@
+# Competency query bss-outside-service-security-03 (template: impact, journey block)
+# If the policy 'Procurement advice is advisory: the team buys' changes, which capabilities of
+# pt:journey/outside-service-contracting have to be looked at again?
+# Start: bss:policy/procurement-advice-is-advisory; journey: pt:journey/outside-service-contracting.
+# Follows incoming `governed_by`, kept where the journey `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/procurement-advice-is-advisory> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/outside-service-contracting> dv:uses ?answer .
+}

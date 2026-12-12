@@ -1,0 +1,26 @@
+question: bss-budget-advice-01
+kind: dependency
+template: dependency
+start: bss:capability/expense-advice
+must_contain:
+  - {node: bss:capability/product-p-l-reporting, via: requires}
+  - {node: pt:capability/operating-budget-planning, via: requires}
+  - {node: bss:capability/cost-allocation, via: requires}
+  - {node: mgmt:capability/team-spend-reporting, via: precedes}
+  - {node: pt:capability/revenue-and-cost-forecasting, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/team-spend-reporting, via: requires}
+  - {node: pt:capability/revenue-and-cost-forecasting, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  Two recorded gaps stay in must_contain and should show as missing. Gap 1: condition 3 (a draft
+  operating budget) is made true by pt:capability/operating-budget-planning, but the only edge is
+  expense advice precedes it, not requires. Gap 2: cost allocation is a condition of the P&L view
+  with no typed edge to Product P&L reporting, so the second requires step does not reach it.
+  "requires" here covers both steps of dv:requires/dv:requires?. The stage-2 capabilities of other
+  teams only precede the advice and are not conditions. Conditions with no capability (the team
+  asked, the expense stated, books and actuals received, report definitions) are contract-side and
+  not tested. Retest 12 December 2026: the graph changed since the answer. Steward survey Financial
+  Advisory 5 (7 December 2026) made Product P&L reporting precede Expense advice instead of being
+  required by it, so it is missing as "requires" and Cost allocation is not reached either. The
+  sets are kept as the recorded answer; the question's retest line records the change.

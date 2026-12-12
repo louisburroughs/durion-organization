@@ -1,0 +1,33 @@
+# Competency query bss-upkeep-02 (template: placement, four starts)
+# For the four capabilities of the journey 'Keeping people-practice materials current' at stages 1,
+# 3 and 5, where does each sit, which role is accountable, and which roles contribute?
+# Start: bss:capability/service-satisfaction-measurement, recruiting-partner-performance-review,
+# privacy-requirements-publication and service-catalog-publication. Follows `part_of` up to the
+# domain, `owned_by` and contributing roles. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/service-satisfaction-measurement>
+    <https://ontology.durion.invalid/bss/capability/recruiting-partner-performance-review>
+    <https://ontology.durion.invalid/bss/capability/privacy-requirements-publication>
+    <https://ontology.durion.invalid/bss/capability/service-catalog-publication>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

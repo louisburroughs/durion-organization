@@ -1,0 +1,20 @@
+question: bss-product-sale-03
+kind: impact
+template: impact
+start: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+must_contain:
+  - {node: bss:subdomain/contract-support, via: governed_by}
+  - {node: bss:capability/contract-drafting, via: governed_by}
+  - {node: bss:capability/contract-negotiation-support, via: governed_by}
+  - {node: bss:capability/contract-ending-and-transfer-support, via: governed_by}
+  - {node: bss:capability/signature-routing, via: governed_by}
+must_not_contain:
+  - bss:capability/ip-assignment-preparation
+basis: Answer recorded 5 December 2026
+note: >-
+  The recorded answer gives a closed list of five governed nodes, so the run should return five
+  rows; a rise shows a new governed_by edge. IP assignment preparation is named as not governed by
+  this policy. The Management sister policy (mgmt:policy/contracts-above-delegated-limits-signed-in-governance)
+  is not a start, because the answer's Gap says no edge joins the two policies; its governed nodes
+  are outside this query. The clauses, error codes, operations and the count of uses edges rest on
+  contract and tool text and are not tested.

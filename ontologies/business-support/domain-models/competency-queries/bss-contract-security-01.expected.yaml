@@ -1,0 +1,26 @@
+question: bss-contract-security-01
+kind: dependency
+template: dependency
+start: bss:capability/vendor-security-requirements
+must_contain:
+  - bss:capability/security-policy-and-standards
+  - bss:capability/service-request-intake
+  - {node: bss:capability/contract-drafting, via: comes before}
+  - bss:capability/purchase-requirements-definition
+must_not_contain:
+  - {node: bss:capability/contract-drafting, via: required by}
+  - {node: bss:capability/purchase-requirements-definition, via: required by}
+  - {node: bss:capability/signature-routing, via: required by}
+basis: Answer recorded 5 December 2026 (bss-contract-security-01, competency-questions.md)
+note: >-
+  The Answer names Security policy and standards (the published policy the requirements are drawn
+  from) and Service request intake (stage 1) as making the two conditions true without naming the
+  edge, so both are plain ids; if either is missing, the graph holds no typed edge for it.
+  Run 12 December 2026: Security policy and standards is missing, an intended gap. The Answer
+  places it "not used by this journey" and Gap 1 records that no security policy is written, but
+  the Gap list does not name the missing edge; it is kept so the run shows it. The
+  Answer says nothing waits by a recorded rule. Contract drafting is preceded, not required.
+  The graph's edge with Purchase requirements definition is precedes and no requires edge was found
+  (Gap 2 records that the contract says otherwise), so it is a plain id in must_contain, as the
+  direction of the precedes edge is not stated, and a required-by pair in must_not_contain.
+  Signature routing has no precondition about security. Error codes are contract-side.

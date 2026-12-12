@@ -1,0 +1,38 @@
+# Competency query bss-method-lifecycle-01 (template: dependency)
+# What must be true before a drafted analytics method is checked at 'Checking the method against
+# data-governance and privacy rules', which capability makes each condition true, and may the method
+# be published at stage 4 if the check was not done or found a problem?
+# Start: bss:capability/analytics-data-use-guidance. Follows its outgoing `requires`, incoming
+# `precedes`, `parallel_with` either way and, onward, incoming `requires` and outgoing `precedes`.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/analytics-data-use-guidance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

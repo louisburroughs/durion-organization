@@ -1,0 +1,32 @@
+# Competency query bss-tmlu-review-01 (template: dependency)
+# What must be true before TMLU facilitation supports a member's quarterly TMLU review at stages 1
+# and 2, and which capability or party makes each condition true?
+# Start: bss:capability/quarterly-tmlu-review-facilitation. Follows its outgoing `requires`,
+# incoming `precedes`, `parallel_with` either way, and onward incoming `requires`.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/quarterly-tmlu-review-facilitation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

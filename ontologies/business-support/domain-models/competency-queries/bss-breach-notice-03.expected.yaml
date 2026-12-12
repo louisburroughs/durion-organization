@@ -1,0 +1,16 @@
+question: bss-breach-notice-03
+kind: impact
+template: impact
+start: mgmt:policy/compliance-leads-every-government-inquiry
+must_contain:
+  - bss:capability/privacy-request-handling
+  - mgmt:capability/government-inquiry-response
+basis: Answer recorded 6 December 2026 (bss-breach-notice-03, competency-questions.md)
+note: >-
+  The Answer names Privacy request handling (governed_by the Compliance rule) and the journey's use of
+  Government inquiry response at stage 6 as what the graph would have looked at again. Government
+  inquiry response is governed by the rule according to the recorded Gap of bss-inquiry-records-03.
+  Records production, also at stage 6, is not listed: this Answer says its parallel_with edge does not
+  depend on the rule, while bss-inquiry-records-03 records it as affected but not governed in the
+  graph, so it is left out of both sets. Clauses, codes, scenarios and operations are contract and
+  tool-design side.

@@ -1,0 +1,37 @@
+question: bss-profit-share-payout-02
+kind: impact
+template: custom
+start:
+  - bss:capability/profit-share-allocation
+  - mgmt:policy/profit-sharing-follows-team-membership
+  - mgmt:policy/tax-withholding-on-a-bonus
+  - mgmt:policy/bonus-and-the-regular-rate-of-pay
+must_contain:
+  - {node: mgmt:policy/profit-sharing-follows-team-membership, via: governs}
+  - {node: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support, via: governs}
+  - {node: mgmt:policy/published-roles-and-base-pay, via: governs}
+  - {node: pt:invariant/consensus-not-voting, via: governs}
+  - {node: mgmt:policy/tax-withholding-on-a-bonus, via: governs}
+  - {node: mgmt:policy/bonus-and-the-regular-rate-of-pay, via: governs}
+  - {node: bss:capability/profit-share-allocation, via: membership rule}
+  - {node: bss:capability/profit-participation-calculation, via: membership rule}
+  - {node: mgmt:capability/profit-participation-rule-setting, via: membership rule}
+  - {node: mgmt:capability/profit-share-allocation, via: membership rule}
+  - {node: mgmt:subdomain/accounting-financial-reporting, via: membership rule}
+  - {node: pt:capability/profit-share-allocation, via: membership rule}
+  - {node: tech:capability/profit-share-allocation, via: membership rule}
+  - {node: mgmt:capability/bonus-payout, via: bonus rule}
+  - {node: mgmt:capability/profit-share-allocation, via: bonus rule}
+  - {node: bss:capability/profit-share-allocation, via: bonus rule}
+must_not_contain:
+  - {node: pt:capability/profit-share-allocation, via: bonus rule}
+  - {node: tech:capability/profit-share-allocation, via: bonus rule}
+basis: Answer recorded 5 December 2026 (bss-profit-share-payout-02, competency-questions.md)
+note: >-
+  Custom because the question asks both the rules of one capability (placement, rules block) and what
+  three rules govern (impact), and a query has one ?start list; each part has its own label (governs,
+  membership rule, bonus rule). The bonus-rule block has two rules, so a match there proves only that
+  one of them governs each node. Gap 1 records that the Product Team's and the Technical Team's
+  allocation capabilities have no edge to the bonus policies, hence must_not_contain; the clash
+  between the graph's bonus edges and the contract's Rules enforced is catalog side, as are the
+  contract clauses and operations.

@@ -1,0 +1,16 @@
+# Competency query bss-own-hiring-03 (template: impact 0.4.0, blocks kept: journey)
+# If the invariant 'consensus, never voting' changes, which of this journey's Business Support
+# capabilities and contract clauses have to be looked at again?
+# Start: pt:invariant/consensus-not-voting; journey: bss:journey/member-hiring.
+# Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/member-hiring> dv:uses ?answer .
+}

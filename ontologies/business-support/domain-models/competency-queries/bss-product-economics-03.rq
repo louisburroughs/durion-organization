@@ -1,0 +1,15 @@
+# Competency query bss-product-economics-03 (template: impact)
+# If the policy 'Profit participation rules are set by the Management Team and applied by Business
+# Support' changes, which nodes does it govern, in every team?
+# Start: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support.
+# No journey or stage block: the question is about every node the rule governs.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/profit-participation-rules-set-by-management-applied-by-business-support> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

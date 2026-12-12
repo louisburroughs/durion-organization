@@ -1,0 +1,22 @@
+question: bss-own-hiring-02
+kind: placement
+template: placement
+start:
+  - bss:capability/staffing-needs-identification
+  - bss:capability/team-capacity-planning
+  - bss:capability/consensus-decision-making
+  - bss:capability/team-decision-log
+  - bss:capability/vacancy-definition
+  - bss:capability/operating-budget-management
+  - bss:capability/member-selection
+must_contain:
+  - {node: bss:role/bss-membership-coordinator, via: owned_by}
+  - {node: bss:role/bss-work-coordinator, via: owned_by}
+  - {node: bss:role/bss-consensus-steward, via: owned_by}
+  - {node: bss:role/bss-budget-steward, via: owned_by}
+basis: Answer recorded 4 December 2026 (bss-own-hiring-02, competency-questions.md)
+note: >-
+  Graph half only: the accountable roles. With seven starts a match proves only that some start is
+  owned by each role, not which (README, several starts). Which role approves what an AI agent drafts,
+  and what an AI agent may do unattended, are read from the tool designs' callers and approval blocks
+  and from props.mode, which a query does not test. No role is agreed (Gap 4).

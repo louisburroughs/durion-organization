@@ -1,0 +1,26 @@
+question: bss-budget-advice-03
+kind: impact
+template: impact
+start: bss:policy/financial-advice-is-advisory
+must_contain:
+  - bss:capability/product-p-l-reporting
+  - pt:capability/revenue-and-cost-forecasting
+  - bss:capability/budget-planning-advice
+  - bss:capability/expense-advice
+  - bss:capability/funding-and-phasing-options
+  - pt:capability/operating-budget-planning
+  - bss:capability/operating-budget-management
+must_not_contain:
+  - bss:capability/service-request-intake
+  - mgmt:capability/team-spend-reporting
+  - tech:capability/operating-budget-planning
+  - mgmt:capability/operating-budget-planning
+basis: Answer recorded 5 December 2026
+note: >-
+  The answer gives a closed list of seven governed capabilities of the journey; a rise in rows
+  shows a new governed_by edge. The domain and the slot the answer also names are not used by the
+  journey, so the journey block drops them and they are not listed. must_not_contain holds the four
+  capabilities gap 2 records as in the journey but not governed; whether the Technical and
+  Management budget capabilities should be governed is open, so a later edge would show here as a
+  difference to review, not an error. Contract clauses and operations are contract and tool-design
+  side and are not tested.

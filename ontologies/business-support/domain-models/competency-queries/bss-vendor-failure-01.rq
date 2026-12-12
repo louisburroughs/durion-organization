@@ -1,0 +1,25 @@
+# Competency query bss-vendor-failure-01 (template: dependency 0.4.0; blocks kept: precedes, triggers)
+# What must be true before the Privacy officer can decide whether a security incident at a team's
+# vendor triggers notification duties, and which capability makes each condition true?
+# Start: bss:capability/breach-notification. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/breach-notification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

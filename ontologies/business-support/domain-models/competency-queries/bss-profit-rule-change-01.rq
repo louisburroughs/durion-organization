@@ -1,0 +1,29 @@
+# Competency query bss-profit-rule-change-01 (template: custom)
+# If the Management Team changes a profit participation rule or the team pricing limit, which rules
+# govern the explanation at stage 3 of bss:journey/profit-rule-or-limit-change-impact, and which
+# capabilities does the explanation depend on?
+# Start: bss:capability/product-results-explanation. Custom: the rules half of placement joined with
+# the requires and precedes halves of dependency, so one query answers both parts.
+# Labels in ?via: governs, requires, precedes.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/product-results-explanation> }
+  {
+    # The rules that govern the start.
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

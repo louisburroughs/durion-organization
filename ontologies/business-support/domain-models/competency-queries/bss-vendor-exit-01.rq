@@ -1,0 +1,38 @@
+# Competency query bss-vendor-exit-01 (template: dependency 0.4.0, blocks kept: precedes, parallel,
+# onward required by, onward comes before)
+# What must be true before a team whose vendor has failed or is ending can receive vendor dependency
+# advice at 'Activation of the exit plan and choice of replacement', which capability makes each
+# condition true, and do the team's exit plan and the contracting of the replacement wait for the
+# advice?
+# Start: bss:capability/vendor-dependency-advice. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/vendor-dependency-advice> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

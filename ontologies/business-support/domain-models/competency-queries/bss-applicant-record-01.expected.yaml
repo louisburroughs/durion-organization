@@ -1,0 +1,21 @@
+question: bss-applicant-record-01
+kind: dependency
+template: dependency
+start: bss:capability/restricted-repository-management
+must_contain:
+  - {node: bss:capability/access-provisioning, via: parallel with}
+  - {node: bss:capability/applicant-record-keeping, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/access-provisioning, via: requires}
+  - {node: bss:capability/applicant-record-keeping, via: requires}
+basis: Answer recorded 5 December 2026 (bss-applicant-record-01, competency-questions.md)
+note: >-
+  The Answer says the three stage 1 capabilities are joined by parallel_with only ("no source orders
+  them"), and Gap 2 that no requires edge joins applicant record keeping or access provisioning to
+  this capability. Access provisioning makes condition 3 (sight of the record) true, but only by
+  stage membership. The repository rules and the record kinds they cover (conditions 1 and 2) rest on
+  the Records manager and the contract, and are left out. Retest 12 December 2026: the run does not
+  return applicant record keeping. People Enablement 2 (steward survey, carried through 9 December
+  2026; survey-knock-on/bss-people-enablement.md) removed the parallel_with edge between restricted
+  repository management and applicant record keeping, and the journey's use of restricted repository
+  management at stage 1, so the recorded Answer no longer matches the graph; flagged in the question.

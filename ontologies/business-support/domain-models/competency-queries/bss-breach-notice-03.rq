@@ -1,0 +1,21 @@
+# Competency query bss-breach-notice-03 (template: impact 0.4.0; blocks kept: stage)
+# If the Management Team's rule that Compliance leads every government inquiry changes, or the route
+# for an authority's follow-up questions after a breach notice is settled, what in Privacy request
+# handling and in stage 6 has to be looked at again?
+# Start: mgmt:policy/compliance-leads-every-government-inquiry; journey
+# bss:journey/personal-data-breach-notification, stage 6. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/compliance-leads-every-government-inquiry> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/bss/journey/personal-data-breach-notification> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 6 }
+}

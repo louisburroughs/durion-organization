@@ -1,0 +1,18 @@
+question: bss-product-retirement-01
+kind: dependency
+template: dependency
+start: bss:capability/subscription-end-data-handling
+must_contain:
+  - {node: mgmt:capability/product-succession-and-retirement, via: precedes}
+  - bss:capability/retention-schedule-management
+  - bss:capability/legal-hold-handling
+  - {node: bss:capability/contract-ending-and-transfer-support, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/product-succession-and-retirement, via: requires}
+basis: Answer recorded 5 December 2026 (bss-product-retirement-01, competency-questions.md)
+note: >-
+  The Answer says the retirement decision is joined by precedes only ("Not requires"). Retention
+  schedule management and legal hold handling supply inputs a draft always needs; Gap 2 records that
+  no typed edge joins them to this capability, so both are kept in must_contain and are expected to
+  show as missing. The Data steward's identification of customer data, the Records manager's approval
+  and the privacy requirements are role or contract-side conditions and are left out.

@@ -1,0 +1,21 @@
+# Competency query bss-variance-03 (template: impact)
+# If the team pricing limit is given a value, or the decision that credits and refunds fall under it
+# changes, which capabilities of stage 2 of pt:journey/budget-tracking-and-variance have to be
+# looked at again, in each team?
+# Start: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.
+# Kept: the stage block (stage 2).
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/pt/journey/budget-tracking-and-variance> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 2 }
+}

@@ -1,0 +1,38 @@
+# Competency query bss-intake-02 (template: placement 0.4.0; contributors and stage roles blocks
+# kept; rules block removed)
+# Where does the intake of a screening request sit, which role is accountable, what may an AI agent
+# do unattended, and may anyone approve, refuse or hold back the team's request at intake?
+# Start: bss:capability/service-request-intake; journey: bss:journey/candidate-screening-request,
+# stage 1. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/service-request-intake> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    # Contributing roles.
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    # The roles stage 1 of the journey lists.
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/bss/journey/candidate-screening-request> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

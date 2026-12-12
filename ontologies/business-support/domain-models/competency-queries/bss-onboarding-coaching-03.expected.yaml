@@ -1,0 +1,20 @@
+question: bss-onboarding-coaching-03
+kind: impact
+template: impact
+start: bss:policy/coaching-content-stays-behind-confidentiality-wall
+must_contain:
+  - {node: bss:domain/coaching-mediation, via: governed_by}
+  - {node: bss:subdomain/team-individual-coaching, via: governed_by}
+  - {node: bss:capability/team-coaching, via: governed_by}
+  - {node: bss:capability/tmlu-needs-identification, via: governed_by}
+basis: Answer recorded in competency-questions.md, bss-onboarding-coaching-03 (date not recorded)
+note: >-
+  The Answer gives a closed list of four nodes, each reached by a direct governed_by edge ('the graph
+  governs by the policy ...'), hence the pairs. Journey, stage, slot, documents and terms blocks
+  removed: the question asks about the rule everywhere, and the journeys that use team coaching and
+  needs identification are a second step not followed. The run of 12 December 2026 returned 29 rows
+  against the 4 recorded; bss-deadlock-03 (a later reading) already records fifteen governed nodes, so
+  the rise is the graph growing, not a failure, and a further rise should be read. Contract clauses,
+  operations and error codes are contract and tool-design text, not tested. Flagged for retest (second
+  open register bss2-001, renumbered stages of bss:journey/new-member-onboarding); the query names no
+  stage.

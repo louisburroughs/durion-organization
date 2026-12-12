@@ -1,0 +1,24 @@
+# Competency query bss-records-production-01 (template: dependency 0.4.0; blocks kept: parallel, onward required by)
+# What must be true before the data catalog can tell the Records manager where the records a
+# production request calls for live, and which capability makes each condition true?
+# Start: bss:capability/data-catalog-maintenance. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/data-catalog-maintenance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

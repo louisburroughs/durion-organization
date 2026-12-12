@@ -1,0 +1,30 @@
+# Competency query bss-breach-notice-01 (template: dependency 0.4.0; blocks kept: precedes, triggers, onward comes before)
+# What must be true before the personal data involved in a security incident can be scoped at
+# stage 1, and which capability makes each condition true?
+# Start: bss:capability/personal-data-inventory. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/personal-data-inventory> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

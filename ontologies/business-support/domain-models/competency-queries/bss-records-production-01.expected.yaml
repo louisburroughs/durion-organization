@@ -1,0 +1,17 @@
+question: bss-records-production-01
+kind: dependency
+template: dependency
+start: bss:capability/data-catalog-maintenance
+must_contain:
+  - {node: bss:capability/records-production, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/records-production, via: requires}
+  - {node: bss:capability/records-production, via: required by}
+basis: Answer recorded 6 December 2026 (bss-records-production-01, competency-questions.md)
+note: >-
+  The Answer says the catalog is only parallel_with Records production at stage 4 and that "No
+  precondition of Records production rests on the catalog", so neither requires direction is
+  expected. Condition 1 (a request being worked in Records production) rests on Records production's
+  own requires edge to mgmt:capability/government-inquiry-response, two steps from the start, and is
+  not followed. Catalog entries and the catalog format (condition 2) are contract-side. The catalog
+  is used by many journeys, so other rows are expected and are not a failure.

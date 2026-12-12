@@ -1,0 +1,24 @@
+question: bss-upkeep-01
+kind: dependency
+template: dependency
+start: bss:capability/service-catalog-publication
+must_contain:
+  - {node: bss:capability/hiring-and-interviewing-training, via: requires}
+  - {node: bss:capability/onboarding-and-feedback-materials, via: requires}
+  - {node: bss:capability/screening-criteria-definition, via: precedes}
+must_not_contain:
+  - {node: bss:capability/screening-criteria-definition, via: requires}
+  - bss:capability/service-satisfaction-measurement
+  - bss:capability/recruiting-partner-performance-review
+  - bss:capability/privacy-requirements-publication
+basis: Answer recorded 5 December 2026 (bss-upkeep-01, competency-questions.md)
+note: >-
+  The Answer says screening criteria definition only precedes the start, and that nothing from
+  stage 1 or stage 3 (satisfaction measurement, partner performance review, privacy requirements
+  publication) reaches stage 5. Preconditions 1, 3 and 4 name no capability (Gap 2) and are
+  contract-side.
+  Retest 12 December 2026: the run returns none of the three. Decision People Enablement 5 (steward
+  survey, carried through 9 December 2026; survey-knock-on/bss-people-enablement.md) removed the two
+  requires edges and the precedes edge, and stage 5 of bss:journey/people-practice-materials-upkeep
+  no longer uses Service catalog publication: the catalog lists the service and no longer publishes
+  or versions the materials. The question's premise is out of date; the sets are kept as recorded.

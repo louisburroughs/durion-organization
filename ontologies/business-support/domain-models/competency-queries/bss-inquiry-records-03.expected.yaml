@@ -1,0 +1,16 @@
+question: bss-inquiry-records-03
+kind: impact
+template: impact
+start: mgmt:policy/compliance-leads-every-government-inquiry
+must_contain:
+  - bss:capability/records-production
+  - mgmt:capability/government-inquiry-response
+  - mgmt:subdomain/compliance
+basis: Answer recorded 6 December 2026 (bss-inquiry-records-03, competency-questions.md)
+note: >-
+  The Answer says what in Records production has to be looked at again; Gap 1 says it cannot be found
+  from the graph, because the policy has no governed_by edge from bss:capability/records-production.
+  Records production is therefore kept in must_contain and is expected to show as missing (the gap),
+  until the edge is added. Government inquiry response (the target of records production's requires
+  edge, named in the Answer) and the Compliance subdomain are among the nodes Gap 1 records the policy
+  does govern. The clauses, scenarios, error codes and operations are contract and tool-design side.

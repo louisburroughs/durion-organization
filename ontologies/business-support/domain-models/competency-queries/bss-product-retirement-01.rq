@@ -1,0 +1,25 @@
+# Competency query bss-product-retirement-01 (template: dependency 0.4.0; blocks kept: precedes, parallel)
+# What must be true before the data rules for the customers of a product the Management Team has
+# decided to retire are supplied at stage 3, and which capability or role makes each condition true?
+# Start: bss:capability/subscription-end-data-handling. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/subscription-end-data-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}
