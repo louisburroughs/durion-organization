@@ -56,7 +56,6 @@ class Expected(BaseModel):
     must_not_contain: list[models.NodeId] = []
     basis: str = Field(min_length=1)
     note: str | None = None
-    reason: str | None = None     # why the template is custom
 
 
 def query_dirs():

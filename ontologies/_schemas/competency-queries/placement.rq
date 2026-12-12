@@ -1,0 +1,33 @@
+# Competency query template: placement
+# Question shape: "Where does this capability sit, and which role is accountable for it?"
+# Answer: the subdomain and domain above the start (`part_of`, followed up to the domain) and the
+# role it is `owned_by`. One node per row, in ?answer.
+#
+# To fill in: replace the start placeholder with the capability's full IRI, e.g.
+#   <https://ontology.durion.invalid/pt/capability/operating-budget-planning>
+# If the question starts from a journey stage, look up which capability that stage uses and start
+# there. Remove any OPTIONAL BLOCK the question does not need, comment and all.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # Where it sits: subdomain, then domain.
+    {{start}} dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    {{start}} dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  # OPTIONAL BLOCK contributors: keep if the question also asks for contributing roles
+  UNION
+  {
+    ?answer dv:relates_to {{start}} ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  # END OPTIONAL BLOCK contributors
+}

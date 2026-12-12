@@ -1,0 +1,35 @@
+# Competency query template: dependency
+# Question shape: "What must be true before this capability can happen, and which capability
+# makes it true?"
+# Answer: the capabilities the start requires (outgoing `requires`) and the capabilities that come
+# before it (incoming `precedes`). One node per row, in ?answer.
+#
+# To fill in: replace the start placeholder with the capability's full IRI, e.g.
+#   <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring>
+# Remove any OPTIONAL BLOCK the question does not need, comment and all.
+# To follow chains of preconditions, not one step, write `dv:requires+` for `dv:requires`.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # What the start requires.
+    {{start}} dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  # OPTIONAL BLOCK precedes: remove if the question asks only for preconditions
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes {{start}} .
+    BIND("precedes" AS ?via)
+  }
+  # END OPTIONAL BLOCK precedes
+  # OPTIONAL BLOCK triggers: keep if the question asks what sets the start off
+  UNION
+  {
+    ?answer dv:triggers {{start}} .
+    BIND("triggered by" AS ?via)
+  }
+  # END OPTIONAL BLOCK triggers
+}
