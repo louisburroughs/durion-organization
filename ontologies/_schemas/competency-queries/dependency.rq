@@ -16,7 +16,8 @@
 # names the whole chain: on this graph it returns many nodes, and a long result makes a match
 # easy and so weak.
 # Labels in ?via: requires, precedes, triggered by, parallel with, slot requires, slot precedes,
-# required by, comes before, triggers. Spell them exactly so in an expected file's pairs.
+# required by, comes before, triggers, requires two steps, owned_by. Spell them exactly so in an
+# expected file's pairs.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -84,4 +85,25 @@ WHERE {
     BIND("triggers" AS ?via)
   }
   # END OPTIONAL BLOCK onward triggers
+  # OPTIONAL BLOCK requires two steps: keep if the answer names the preconditions of the start's
+  # preconditions (one step further, not the whole chain)
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+  # END OPTIONAL BLOCK requires two steps
+  # OPTIONAL BLOCK owner: keep if the question also asks which role is accountable for the start
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  # END OPTIONAL BLOCK owner
+  # OPTIONAL BLOCK journey: keep if the question is about one journey; keeps only rows whose start
+  # and answer the journey both uses. {{journey}} is the journey's full IRI. It drops the owner
+  # block's role, which no journey uses, so do not keep both.
+  {{journey}} dv:uses ?start .
+  {{journey}} dv:uses ?answer .
+  # END OPTIONAL BLOCK journey
 }

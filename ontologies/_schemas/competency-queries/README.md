@@ -2,7 +2,7 @@
 id: tech:schema/competency-queries
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.4.0
+version: 0.5.0
 date: 2026-12-12
 sources:
   - ontologies/technical/domain-models/reviews/semantic-tooling.md
@@ -33,14 +33,22 @@ Start from one of the four templates in this folder. Each returns one node per r
 
 | Template | Asks | Follows | Fill in | `?via` labels |
 | --- | --- | --- | --- | --- |
-| [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally: incoming `triggers`; `parallel_with` either way; the same edges on the slot it fills (`is_a`); and, onward, incoming `requires`, outgoing `precedes` and outgoing `triggers` | `{{start}}`: the capability | `requires`, `precedes`, `triggered by`, `parallel with`, `slot requires`, `slot precedes`, `required by`, `comes before`, `triggers` |
+| [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally: incoming `triggers`; `parallel_with` either way; the same edges on the slot it fills (`is_a`); onward, incoming `requires`, outgoing `precedes` and outgoing `triggers`; `requires` one step further; the accountable role (`owned_by`); and a journey filter that keeps only rows whose start and answer the journey both `uses` | `{{start}}`: the capability; with the journey filter, `{{journey}}` | `requires`, `precedes`, `triggered by`, `parallel with`, `slot requires`, `slot precedes`, `required by`, `comes before`, `triggers`, `requires two steps`, `owned_by` |
 | [`reverse-dependency.rq`](reverse-dependency.rq) | What depends on a capability | incoming `requires`; its outgoing `precedes`; optionally its outgoing `triggers`; optionally kept where a journey `uses` it | `{{start}}`: the capability; `{{journey}}`: the journey | `required by`, `comes before`, `triggers` |
-| [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it, or only at given stages; optionally the governed nodes' documents (`documented_by`) and the terms that relate to the rule (`relates_to` from a `Concept`) | `{{start}}`: the rule; `{{journey}}`: the journey; with the stage block, `{{stage}}` | `governed_by`, `is_a slot`, `documented_by`, `term` |
+| [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it, or only at given stages; optionally the governed nodes' documents (`documented_by`) the terms that relate to the rule (`relates_to` from a `Concept`) and the journeys that use a governed node | `{{start}}`: the rule; `{{journey}}`: the journey; with the stage block, `{{stage}}` | `governed_by`, `is_a slot`, `documented_by`, `term`, `used by journey` |
 | [`placement.rq`](placement.rq) | Where a capability sits, who is accountable, and which rules govern it | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`), the roles journey stages list, and the rules the start (or its slot) is `governed_by` | `{{start}}`: the capability; with stage roles, `{{journey}}` and `{{stage}}` | `part_of`, `owned_by`, `contributes`, `stage role`, `governs`, `slot governs` |
 
 The dependency template's onward blocks are the reverse-dependency template's edges, with the same labels, so one query can ask what comes before a capability and what follows it. Use `reverse-dependency` when the question asks only what follows. A custom query sets its own labels; give them in the expected file's `note`.
 
-**Not adopted** (12 December 2026): a block that follows `triggers` one step back from the start and then its preconditions is declined, because one question needs it and a custom query serves it. A `?start` column, which would say which start a row came from when a query has several, is left for later, because the runner must change to read it; until then, a match with several starts proves only that one of them reaches each node, so say so in the `note`.
+In dependency, the journey filter drops the owner block's role (no journey uses a role), so keep only one of them. In impact, the documents, terms and used-by-journey blocks find nodes no journey uses, so keep them only without the journey and stage blocks.
+
+**Not adopted** (12 December 2026):
+
+- Declined: a block that follows `triggers` one step back from the start and then its preconditions. One question needs it, and a custom query serves it.
+- Declined: a rules-only mode for placement, or a separate "rules of a capability" template. Pairs with the label `governs` already pick out the rules from the other rows.
+- Later, needs a runner change: a `?start` column, which would say which start a row came from when a query has several. Until then, a match with several starts proves only that one of them reaches each node, so say so in the `note`.
+- Later, needs a runner change: an empty `must_contain` when `must_not_contain` is filled, so an answer of "no such edge" can be tested on its own.
+- Not done here: an "answered on" date for each question. It belongs to the format of `competency-questions.md`, not to these templates.
 
 To fill one in:
 
@@ -60,7 +68,7 @@ A YAML file:
 
 ```yaml
 question: pt-hiring-01          # the question id
-kind: dependency                # the question's kind
+kind: dependency                # dependency, impact or placement (see below)
 template: dependency            # dependency, reverse-dependency, impact or placement; or custom
 start: pt:capability/member-selection-and-hiring   # node id, not IRI (or a list of ids)
 must_contain:                   # what the result must include
@@ -73,6 +81,7 @@ basis: Answer recorded 4 December 2026   # one line: where the sets come from
 note: Optional free text. With template custom, say here in one line why no template fits.
 ```
 
+- **`kind` is one of three words:** `dependency`, `impact` or `placement`, the kinds a query can test. If the question's own **Kind** line says something else (for example "change impact" or "dependency and boundary"), write the nearest of the three in `kind` and quote the question's wording in the `note`. The runner does not check this yet; it will later.
 - Take the sets from the question's recorded **Answer**, and say so with its date in `basis`.
 - `must_contain` lists only what the answer names. The result may hold more; that is not a failure.
 - Use `must_not_contain` only where the recorded answer says something is *not* part of the answer.
@@ -80,6 +89,7 @@ note: Optional free text. With template custom, say here in one line why no temp
 - **The one exception: questions about what a traversal misses.** Where the question itself asks which nodes a traversal would miss (for example "which capabilities would a `governed_by` check miss?"), the recorded answer is about the graph, and the missed nodes are what the query must *not* return. Put them in `must_not_contain`. Everywhere else, the rule above holds.
 - Write ids, not IRIs. The runner turns each result IRI back into its id and compares the sets.
 - **An entry is a node id or a pair.** A plain node id means the node must (or must not) appear, by any path. A mapping `{node: <id>, via: <label>}` means the node must (or must not) appear with exactly that `?via` label; the labels are in the templates table. Use a pair where the answer turns on *how* a node is reached, for example a capability that comes before another but is not a precondition of it (above: screening comes before selection, by `precedes`, and is not required, by `requires`).
+- Pairs work the same way in `must_contain` and in `must_not_contain`.
 - A query whose expected file uses a pair must select `?via`. If it does not, the files check (`--check-files`) fails.
 
 ## What a result means
