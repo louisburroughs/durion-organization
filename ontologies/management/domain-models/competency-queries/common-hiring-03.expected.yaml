@@ -20,4 +20,7 @@ note: >-
   definition's need for the budget check's result, which is allowed. The error codes, the
   contract's preconditions and the per-team reachability of vacancy definition (the Gap) are
   contract and tool-design side and not tested; the later filling of every slot may close that part
-  of the Gap.
+  of the Gap. Knowledge Engineering review (batch 3, 12 December 2026): at the next retest, add
+  mgmt:capability/common-operating-budget-planning with via requires two steps to must_contain, so
+  the 5 December 2026 decision (vacancy definition requires the budget check's result) is tested
+  positively; the sets stay unchanged until then.

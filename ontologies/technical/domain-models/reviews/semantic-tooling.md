@@ -587,7 +587,44 @@ It declined a rules-only placement mode, because (node, via) pairs already pick 
 
 One change has no decision behind it that its owner could find: in `bss-rebuild-01`, a new `requires` link to TMLU procedure stewardship cites only a contract precondition. Its retest note says so; tracing it is left to Coaching & Advice. Across all three teams' queries, 158 of 268 match.
 
-**Not done.** The recorded results are not re-graded, as in batch 1. Next: batch 3, Management (145 questions, 22 flagged for retest), then the Technical Team (164).
+**Not done.** The recorded results are not re-graded, as in batch 1. Batch 3, Management, follows.
+
+### Wave 7 result: batch 3, Management (12 December 2026)
+
+**What was done.** Management's six domain agents, and the Product Team's Management agent for the common hiring shape, wrote 135 queries for the Management questions the pilot had not covered. Ten questions were set aside, each with a "Query: none" line giving the reason:
+- six ask about a rule or decision that is not a `Rule` node, so the query has no start (`mgmt-ownhiring-03`, `mgmt-voluntary-03`, `mgmt-portfolio-03`, `mgmt-reportingstd-02`, `mgmt-owndeadlock-03`, `mgmt-kaizenwalk-03`);
+- two have a recorded answer that nothing is linked, and an expected file must name at least one node (`mgmt-limits-03`, `mgmt-controltest-cert-01`);
+- two rest on contract text or error codes, with no graph node to expect (`mgmt-mktlifecycle-03`, `mgmt-secpolicy-02`).
+
+Management now has 140 queries with the pilot's 5. The 135 new ones are 86 dependency, 35 impact, 3 placement, 1 reverse dependency and 10 custom. A custom query joins two templates from one start, or gives each of several starts its own label.
+
+**Knowledge Engineering's review.** It found three weak matches and they were fixed:
+- `mgmt-corppurchase-03` named only 2 plain nodes among 47 rows; it now ties each node to the policy that reaches it.
+- `mgmt-termination-03` could not tell which of its two starts reached which node; each start now has its own label, and the result fell from 179 rows to 63.
+- `mgmt-opbudget-03` (96 rows for 3 entries) and `common-hiring-04` (443 rows for 37 pairs) now record the count in their notes.
+
+It confirmed the owners' own checks. `common-hiring-03` is right not to expect the budget slot as a direct precondition of the hand-over, because the 5 December decision puts the budget condition on vacancy definition; its note now asks for a positive test of that two-step link at the next retest. `mgmt-close-01` takes its expected set from a 9 December retest line, not the original answer, which is now out of date.
+
+From the owners' seven proposals, Knowledge Engineering changed the templates (README version 0.6.0):
+- placement: an optional block for the capabilities that fill a slot;
+- dependency: optional blocks for contributing roles, the rules that govern the start, and the journeys that use the start;
+- reverse dependency: the same journey block;
+- impact: an optional block for what requires a governed node, and one for the documents of the governed nodes at the chosen stage.
+
+It declined a separate filler block in impact (the slot block already returns the fillers), "triggers" in impact (reverse dependency already covers it), and start names inside labels (this waits for the `?start` column). A runner warning when a journey filter names a journey that does not use the start was left for later, because it needs the runner to change.
+
+**Result: 102 of 135 new Management queries match; every one of the 33 differences is explained.** The owners sorted each one:
+- 12 show only a graph gap that the recorded answer names, as intended.
+- 21 show that the graph has changed since the answers were recorded, almost all through the steward-survey decisions of 7 December carried through on 9 December. For example, new "requires" links were added to escalated deadlock resolution, the outside auditor arrangement and corporate communications (Strategy & Governance 7 to 9); a journey stage now uses team spend reporting instead of budget spend tracking; and regulatory filings dropped out of a journey's stage 6. For each, the owner added a dated retest note under the question and in the expected file, and changed neither the expected sets nor the recorded result.
+- No expected file or query was wrong.
+
+Two changes have no decision behind them that their owners could find:
+- in `mgmt-capital-01`, capital allocation now `requires` investment case management;
+- in `mgmt-sharedvendor-01`, a "runs alongside" (`parallel_with`) link to billing configuration was removed.
+
+Their retest notes say so; tracing them is left to Finance & Investor Relations and Shared Operations. Across all three teams' queries, 260 of 403 match.
+
+**Not done.** The recorded results are not re-graded, as in batches 1 and 2, and out-of-date answer lines such as `mgmt-close-01`'s are not rewritten. Next: batch 4, the Technical Team (164 questions, 56 flagged for retest).
 
 ### Converting the competency questions
 

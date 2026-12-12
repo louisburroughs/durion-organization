@@ -15,3 +15,6 @@ note: >-
   pt:journey/operating-budget-setting is found only by the capability's incoming uses edge, so it is
   expected by used by journey and not by governed_by. Guarantees, scenarios and operations are
   contract and tool-design side and are not tested.
+  Run of batch 3 (12 December 2026) - the query returned 96 rows against 3 expected entries, so a
+  match proves little; a later rise in the row count should be examined. Every entry is already a
+  node-and-via pair.

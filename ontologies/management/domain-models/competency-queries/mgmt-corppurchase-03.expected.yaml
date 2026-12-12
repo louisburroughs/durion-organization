@@ -1,16 +1,20 @@
 question: mgmt-corppurchase-03
 kind: impact
-template: impact
+template: custom
 start:
   - mgmt:policy/corporate-buying-sits-in-procurement
   - mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
 must_contain:
-  - mgmt:capability/supplier-invoice-processing
-  - mgmt:capability/corporate-capital-spending-planning
+  - {node: mgmt:capability/supplier-invoice-processing, via: governed by buying policy}
+  - {node: mgmt:capability/corporate-capital-spending-planning, via: governed by buying policy}
+  - {node: mgmt:capability/corporate-capital-spending-planning, via: governed by capital policy}
 basis: Answer recorded 5 December 2026 (mgmt-corppurchase-03, answered partly)
 note: >-
-  Two starts, so a match proves only that one of the policies reaches each capability; the answer
-  has invoice processing governed by the buying policy and capital spending planning by both. The
-  guarantees and operations the question asks for are in the contracts and tools files, not the
-  graph, and the graph holds no nodes for them. The graph-contract disagreement in the Gap (invoice
-  processing also governed by the books policy) does not touch these starts.
+  Custom because the question has two starts and the impact template's single "governed_by" label
+  cannot say which policy reached a node; one branch per policy, labelled "governed by buying
+  policy" and "governed by capital policy", ties each expected node to its policy, as the Answer
+  states (both capabilities by the buying policy, capital spending planning also by the capital
+  policy). Changed 12 December 2026 after Knowledge Engineering's review of batch 3 (the earlier
+  version returned 47 rows with two plain ids). The guarantees and operations the question asks
+  for are in the contracts and tools files, not the graph. The graph-contract disagreement in the
+  Gap (invoice processing also governed by the books policy) does not touch these starts.

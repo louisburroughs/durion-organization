@@ -1,23 +1,24 @@
 question: mgmt-termination-03
 kind: impact
-template: impact
+template: custom
 start:
-  - mgmt:invariant/only-management-ends-employment
   - mgmt:policy/team-failure-determination-reserved-to-the-management-team
+  - mgmt:invariant/only-management-ends-employment
 must_contain:
-  - {node: mgmt:capability/team-failure-determination, via: governed_by}
-  - {node: mgmt:subdomain/product-portfolio-management, via: governed_by}
-  - {node: mgmt:capability/reserved-authority-definition, via: governed_by}
-  - {node: mgmt:capability/termination-decision, via: governed_by}
+  - {node: mgmt:capability/team-failure-determination, via: policy governs}
+  - {node: mgmt:subdomain/product-portfolio-management, via: policy governs}
+  - {node: mgmt:capability/reserved-authority-definition, via: policy governs}
+  - {node: mgmt:capability/termination-decision, via: invariant governs}
+  - {node: mgmt:capability/reserved-authority-definition, via: invariant governs}
   - {node: mgmt:journey/termination, via: used by journey}
   - {node: mgmt:journey/failing-team-response, via: used by journey}
   - {node: mgmt:journey/portfolio-review-cycle, via: used by journey}
   - {node: mgmt:journey/enterprise-risk-reporting-cycle, via: used by journey}
 basis: Answer recorded 5 December 2026 (mgmt-termination-03, competency-questions.md)
 note: >-
-  Two starts, so a match shows only that one of them reaches each node; the Answer has the policy
-  govern the determination, its subdomain and reserved authority definition, and the invariant govern
-  the termination decision and reserved authority definition. The used-by-journey block returns every
-  journey that uses any node either rule governs, in any team, so the result is longer than the
-  Answer's four journeys (those that use the determination) and a match is weak there. Guarantees and
-  operations are contract and tool-design side.
+  Custom since the Knowledge Engineering review of 12 December 2026. The impact template returned 179
+  rows from two starts and could not say which rule reached which node, so each start now has its own
+  label (policy governs, invariant governs). The journey block follows the Answer, which names the
+  journeys that use the determination itself, not every journey that uses a governed node. The
+  invariant may govern many more nodes than the Answer's two, so that label's list is not closed.
+  Guarantees and operations are contract and tool-design side.

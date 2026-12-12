@@ -50,4 +50,5 @@ note: >-
   documents and the fillers. The later decision that every team fills every slot added four
   fillers, which the result may hold beyond the Answer. Which preconditions, guarantees and error
   rows of each slot contract rest on the rule ("Rules enforced") is contract text and not tested;
-  no edge joins a Rule to a contract (the Gap).
+  no edge joins a Rule to a contract (the Gap). The last run (batch 3, 12 December 2026) returned
+  443 rows against the 37 expected pairs.

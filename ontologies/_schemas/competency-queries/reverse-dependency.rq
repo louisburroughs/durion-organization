@@ -10,6 +10,7 @@
 # Remove any OPTIONAL BLOCK the question does not need, comment and all.
 # To follow dependants of dependants, prefer a bounded path that matches the recorded answer:
 # `^dv:requires/^dv:requires?` for one extra step, not `^dv:requires+`.
+# Labels in ?via: required by, comes before, triggers, used by journey.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -35,7 +36,16 @@ WHERE {
     BIND("triggers" AS ?via)
   }
   # END OPTIONAL BLOCK triggers
-  # OPTIONAL BLOCK journey: keep if the question is about one journey
+  # OPTIONAL BLOCK used by journey: keep if the question also asks which journeys use the start
+  UNION
+  {
+    ?answer dv:uses ?start ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+  # END OPTIONAL BLOCK used by journey
+  # OPTIONAL BLOCK journey: keep if the question is about one journey. It drops the used-by-journey
+  # block's rows (a journey does not use a journey), so do not keep both.
   {{journey}} dv:uses ?answer .
   # END OPTIONAL BLOCK journey
 }
