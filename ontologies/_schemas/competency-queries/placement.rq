@@ -1,15 +1,20 @@
 # Competency query template: placement
 # Question shape: "Where does this capability sit, and which role is accountable for it?"
 # Answer: the subdomain and domain above the start (`part_of`, followed up to the domain) and the
-# role it is `owned_by`. One node per row, in ?answer.
+# role it is `owned_by`. Optional blocks add contributing roles, the roles journey stages list, and
+# the rules that govern the start. One node per row, in ?answer.
 #
 # To fill in: replace the start placeholder with the capability's full IRI, e.g.
 #   <https://ontology.durion.invalid/pt/capability/operating-budget-planning>
-# If the question starts from a journey stage, look up which capability that stage uses and start
-# there. Remove any OPTIONAL BLOCK the question does not need, comment and all.
-# The stage-roles block returns the roles a journey lists for one stage (props.stages[].roles), which
-# are not edges to the capability. Keep it only if the question asks for them: the runner ignores
-# ?via, so a stage role would hide a contributing role that is missing from the graph.
+# If the question starts from several capabilities, list their IRIs inside the VALUES braces,
+# separated by spaces. If it starts from a journey stage, look up which capability that stage uses
+# and start there.
+# Remove any OPTIONAL BLOCK the question does not need, from its OPTIONAL BLOCK line to its
+# END OPTIONAL BLOCK line.
+# The stage-roles block returns the roles a journey lists for its stages (props.stages[].roles),
+# which are not edges to the capability. Keep it only if the question asks for them: a stage role
+# can hide a contributing role missing from the graph unless the expected file uses pairs.
+# Labels in ?via: part_of, owned_by, contributes, stage role, governs, slot governs.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -34,14 +39,29 @@ WHERE {
     BIND("contributes" AS ?via)
   }
   # END OPTIONAL BLOCK contributors
-  # OPTIONAL BLOCK stage roles: keep if the question asks which roles a journey stage lists.
-  # {{journey}} is the journey's full IRI; {{stage}} is the stage's number, e.g. 2.
+  # OPTIONAL BLOCK stage roles: keep if the question asks which roles journey stages list.
+  # {{journey}} is the journey's full IRI; {{stage}} is one stage number or several, separated by
+  # spaces, e.g. 2 or 6 7.
   UNION
   {
+    VALUES ?stageNo { {{stage}} }
     {{journey}} dvp:stage ?stageNode .
-    ?stageNode dvp:order {{stage}} ;
+    ?stageNode dvp:order ?stageNo ;
                dvp:roles ?answer .
     BIND("stage role" AS ?via)
   }
   # END OPTIONAL BLOCK stage roles
+  # OPTIONAL BLOCK rules: keep if the question asks which rules govern the start
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+  # END OPTIONAL BLOCK rules
 }
