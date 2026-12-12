@@ -1,0 +1,21 @@
+question: bss-first-tmlu-01
+kind: dependency
+template: dependency
+start: bss:capability/tmlu-procedure-guidance
+must_contain:
+  - {node: mgmt:capability/tmlu-procedure-stewardship, via: requires}
+  - {node: tech:capability/tmlu-negotiation, via: parallel with}
+  - {node: bss:capability/tmlu-commitment-negotiation-support, via: parallel with}
+must_not_contain:
+  - {node: tech:capability/tmlu-negotiation, via: required by}
+  - tech:capability/consensus-decision-making
+  - tech:capability/tmlu-record-keeping
+basis: Answer recorded in competency-questions.md, bss-first-tmlu-01 (December 2026 journey run; the file gives no exact date)
+note: >-
+  Journey tech:journey/first-tmlu-agreement, guidance at stage 2. The Answer says nothing depends on
+  the explanation: the negotiation is parallel only (so it must not appear as required by), and no
+  edge leads to the team's agreement (tech:capability/consensus-decision-making, stage 3) or the
+  recording (tech:capability/tmlu-record-keeping, stage 4), so those two are excluded by any path.
+  Condition 2 (a team's question) is made true by no capability. Slot block removed. Flagged for retest
+  (open register bss-065): the error code the Gap cites was retired; codes are contract text and the
+  query does not see them.

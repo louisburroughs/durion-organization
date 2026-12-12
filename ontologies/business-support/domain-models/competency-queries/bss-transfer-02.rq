@@ -1,0 +1,38 @@
+# Competency query bss-transfer-02 (template: placement, rules block)
+# Where does removing a moving employee's access sit, which role is accountable, which roles
+# contribute, and which rules govern it?
+# Start: bss:capability/access-revocation. Follows `part_of` up to the domain, `owned_by`,
+# contributing roles and `governed_by` (directly or through a slot). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/access-revocation> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+}

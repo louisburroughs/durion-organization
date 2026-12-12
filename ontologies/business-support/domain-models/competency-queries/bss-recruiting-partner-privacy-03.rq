@@ -1,0 +1,17 @@
+# Competency query bss-recruiting-partner-privacy-03 (template: impact, journey block)
+# If the policy 'Privacy requirements are published once for every team' changes, which
+# capabilities of bss:journey/recruiting-partner-engagement have to be looked at again?
+# Start: bss:policy/privacy-requirements-published-once-for-every-team; journey:
+# bss:journey/recruiting-partner-engagement. Follows incoming `governed_by`, kept where the journey
+# `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/recruiting-partner-engagement> dv:uses ?answer .
+}

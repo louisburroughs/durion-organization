@@ -1,0 +1,25 @@
+question: bss-pl-explanation-03
+kind: impact
+template: impact
+start: bss:policy/marketing-and-analytics-methods-and-training-only
+must_contain:
+  - bss:domain/marketing-analytics-enablement
+  - bss:capability/analytics-method-library
+  - bss:capability/goal-and-measure-setting-methods
+  - bss:capability/market-and-competitor-research-methods
+  - bss:capability/analytics-data-use-guidance
+  - bss:capability/reporting-standards-definition
+  - pt:capability/commercial-results-reporting
+  - pt:capability/analytics-data-preparation
+  - pt:capability/channel-performance-analysis
+  - pt:capability/marketing-effectiveness-analysis
+must_not_contain:
+  - bss:capability/product-p-l-reporting
+  - bss:capability/cost-allocation
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer gives a closed list of ten governed nodes (the domain, five Business Support and four
+  Product Team capabilities) and says no Management Team node is governed by the policy; a longer
+  result shows a new edge. Product P&L reporting and Cost allocation are named as not governed, so
+  they are in must_not_contain. The clauses of the reporting standards contract and the cross-domain
+  contract's split of responsibilities (no edge to the policy) are catalog text and not tested.

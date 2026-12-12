@@ -1,0 +1,25 @@
+# Competency query bss-emergency-01 (template: dependency 0.4.0; blocks kept: precedes, parallel)
+# What must be true before Business Support's post-incident review starts at stage 7 for a security
+# incident that became a declared emergency, and does it wait for the emergency to be closed?
+# Start: bss:capability/post-incident-review. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/post-incident-review> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

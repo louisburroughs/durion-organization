@@ -1,0 +1,20 @@
+question: bss-transfer-01
+kind: dependency
+template: dependency
+start: bss:capability/access-revocation
+must_contain:
+  - {node: mgmt:capability/employee-record-keeping, via: precedes}
+  - {node: mgmt:capability/payroll-processing, via: precedes}
+  - {node: bss:capability/access-provisioning, via: parallel with}
+  - {node: mgmt:capability/joiner-and-leaver-setup, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/employee-record-keeping, via: requires}
+  - {node: mgmt:capability/payroll-processing, via: requires}
+basis: Answer recorded 5 December 2026 (bss-transfer-01, competency-questions.md), with the retest of 11 December 2026
+note: >-
+  Flagged for retest (open register, 9 December 2026; retested 11 December 2026 as still partly).
+  The retest says the move is confirmed by the leaver or move signal from Joiner and leaver setup,
+  carried on a context-map row; that is contract-side, and no typed edge was recorded for it, so the
+  expected sets keep the 5 December graph answer. If a triggers edge from Joiner and leaver setup has
+  since been added, it shows as an extra row, not a failure. The three conditions name no capability
+  that makes them true; error codes are contract-side.

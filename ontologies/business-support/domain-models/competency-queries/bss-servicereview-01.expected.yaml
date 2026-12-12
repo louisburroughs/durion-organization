@@ -1,0 +1,19 @@
+question: bss-servicereview-01
+kind: dependency
+template: dependency
+start: bss:capability/team-process-improvement
+must_contain:
+  - {node: bss:capability/service-level-performance-reporting, via: precedes}
+  - {node: bss:capability/service-satisfaction-measurement, via: precedes}
+  - {node: mgmt:capability/service-performance-review, via: precedes}
+  - bss:capability/cross-team-improvement-sharing
+  - bss:capability/consensus-decision-making
+  - {node: bss:capability/team-work-planning, via: triggers}
+basis: Answer recorded 6 December 2026 (bss-servicereview-01, competency-questions.md)
+note: >-
+  Condition 1's sources arrive by precedes (the Answer names the edge for three of them; the walk's
+  improvement, outside this journey, is a plain id). Condition 2 is made true by
+  consensus-decision-making; Gap 1 records that no requires edge joins it, so it stays in must_contain
+  and shows as missing, which is the gap. Once recorded the change triggers team-work-planning.
+  team-usage-reporting (Gap 3) is a contract source the Answer does not name as a condition, and is
+  left out. The approval of the review result and the error codes are contract side.

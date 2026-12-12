@@ -1,0 +1,18 @@
+question: bss-data-loss-02
+kind: impact
+template: impact
+start: pt:policy/team-handles-customer-data-loss-without-a-breach
+must_contain:
+  - bss:capability/business-data-ownership-assignment
+  - bss:subdomain/data-governance-stewardship
+  - bss:subdomain/privacy-data-protection
+  - pt:subdomain/sre
+  - pt:capability/customer-data-loss-handling
+  - mgmt:subdomain/enterprise-risk
+basis: Answer recorded 6 December 2026 (bss-data-loss-02, competency-questions.md)
+note: >-
+  The Answer says the policy governs the Data governance & stewardship subdomain (and Privacy & data
+  protection, SRE, Customer data loss handling and Enterprise risk), so the capability is reached only
+  through its subdomain. Gap 1 records that the capability has no governed_by edge to the policy: it is
+  kept in must_contain and is expected to show as missing until the edge is added. Guarantee 4, the
+  error code, the scenario and the operations are contract and tool-design side.

@@ -1,0 +1,17 @@
+question: bss-intake-01
+kind: dependency
+template: dependency
+start: bss:capability/service-request-intake
+must_contain:
+  - bss:capability/service-catalog-publication
+  - {node: bss:capability/screening-criteria-definition, via: comes before}
+must_not_contain:
+  - {node: bss:capability/screening-criteria-definition, via: required by}
+basis: Answer recorded 5 December 2026 (bss-intake-01, competency-questions.md)
+note: >-
+  Service catalog publication makes precondition 2 (a published request route) true, but the
+  recorded Gap (3) says no typed edge joins it to intake; it stays in must_contain so the run shows
+  the gap. Towards stage 2 the answer names one edge, intake precedes screening criteria
+  definition (order only), and says the graph does not make the criteria depend on intake, hence
+  the required-by pair in must_not_contain. Precondition 1 (a team has asked) is an input, not a
+  capability, and is not tested; the contract, specification and tool-design parts are not tested.

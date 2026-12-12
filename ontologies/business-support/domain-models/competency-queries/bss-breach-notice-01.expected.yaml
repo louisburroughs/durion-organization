@@ -1,0 +1,15 @@
+question: bss-breach-notice-01
+kind: dependency
+template: dependency
+start: bss:capability/personal-data-inventory
+must_contain:
+  - {node: bss:capability/data-catalog-maintenance, via: requires}
+  - bss:capability/security-incident-response
+  - {node: bss:capability/breach-notification, via: comes before}
+basis: Answer recorded 6 December 2026 (bss-breach-notice-01, competency-questions.md)
+note: >-
+  Condition 1 rests on the requires edge to Data catalog maintenance. Condition 2 (the incident's
+  scope) rests on Security incident response, and Gap 1 records that no typed edge joins it to the
+  inventory (only a relates_to to the subdomain): it is kept in must_contain and is expected to show
+  as missing. The Answer says Breach notification only precedes on the result, so it is expected as
+  "comes before". Jurisdictions are contract-side.

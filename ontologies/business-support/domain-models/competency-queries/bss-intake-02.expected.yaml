@@ -1,0 +1,18 @@
+question: bss-intake-02
+kind: placement
+template: placement
+start: bss:capability/service-request-intake
+must_contain:
+  - {node: bss:subdomain/service-catalog-service-levels, via: part_of}
+  - {node: bss:domain/service-management, via: part_of}
+  - {node: bss:role/service-request-coordinator, via: owned_by}
+  - {node: bss:role/service-catalog-owner, via: contributes}
+  - {node: pt:role/membership-coordinator, via: stage role}
+basis: Answer recorded 5 December 2026 (bss-intake-02, competency-questions.md)
+note: >-
+  Tests only where intake sits and which roles the graph names. What an AI agent may do unattended
+  (props.mode, mode_secondary, provider and the operations' ai_agent and approval blocks) and that
+  nobody approves, refuses or holds back a request at intake (contract guarantee 4) rest on node
+  props, the contract and the tool design, which this query does not read. The rules block is left
+  out: the answer names no governing rule (the Gap notes the two governed_by edges only to say that
+  'never an approval gate' has no rule node).

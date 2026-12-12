@@ -1,0 +1,15 @@
+# Competency query bss-pl-explanation-03 (template: impact)
+# If the policy 'Marketing and analytics: methods and training only' changes, which capabilities in
+# which teams have to be looked at again?
+# Start: bss:policy/marketing-and-analytics-methods-and-training-only. Follows incoming
+# `governed_by` across all four graphs, with no journey filter. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/marketing-and-analytics-methods-and-training-only> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

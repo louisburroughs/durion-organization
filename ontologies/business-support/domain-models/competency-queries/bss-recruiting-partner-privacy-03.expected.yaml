@@ -1,0 +1,14 @@
+question: bss-recruiting-partner-privacy-03
+kind: change impact
+template: impact
+start: bss:policy/privacy-requirements-published-once-for-every-team
+must_contain:
+  - bss:capability/data-protection-impact-checks
+  - bss:capability/vendor-security-requirements-guidance
+basis: Answer recorded 5 December 2026 (bss-recruiting-partner-privacy-03, competency-questions.md)
+note: >-
+  The Answer names two capabilities of the journey governed by the policy; Records disposal is
+  governed too but is outside the journey, so the filter drops it. How a change reaches a check
+  already made (Gap 1, no event or typed edge to Privacy requirements publication) and the partner
+  contract at stage 5 (Gap 2) are not graph edges the Answer names. Clauses, error codes and
+  operations are contract and tool-design text.

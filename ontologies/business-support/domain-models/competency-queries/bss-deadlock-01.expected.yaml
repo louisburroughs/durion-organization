@@ -1,0 +1,22 @@
+question: bss-deadlock-01
+kind: dependency
+template: dependency
+start: bss:capability/escalation-process-history
+must_contain:
+  - {node: pt:capability/deadlock-escalation, via: requires}
+  - {node: bss:capability/escalation-to-management-team, via: requires}
+  - {node: tech:capability/escalation-to-management, via: requires}
+  - {node: bss:capability/disagreement-mediation, via: precedes}
+  - {node: bss:capability/consensus-facilitation, via: precedes}
+  - {node: mgmt:capability/escalated-deadlock-resolution, via: comes before}
+must_not_contain:
+  - {node: bss:capability/disagreement-mediation, via: requires}
+  - {node: bss:capability/consensus-facilitation, via: requires}
+basis: Answer recorded 5 December 2026 (bss-deadlock-01, competency-questions.md)
+note: >-
+  Journey mgmt:journey/escalated-deadlock-resolution, stages 3, 4 and 6. The three requires edges are
+  one of three alternative producers of precondition 1, which the edge type cannot say (Gap 5). The
+  facts held of conflict coaching and consensus facilitation only precede ('mere order'), hence the
+  two requires pairs in must_not_contain. Precondition 2 (the Management Team's question) is made
+  true by no capability. The onward 'comes before' block is kept for the history preceding stage 6.
+  Parallel, triggers, slot and the other onward blocks removed.

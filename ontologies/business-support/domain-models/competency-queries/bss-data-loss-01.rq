@@ -1,0 +1,25 @@
+# Competency query bss-data-loss-01 (template: dependency 0.4.0; blocks kept: parallel, onward required by)
+# What must be true before the recorded ownership of the assets involved in a loss is given at
+# stage 3, which capability makes each condition true, and does Data loss recovery support wait for
+# it?
+# Start: bss:capability/business-data-ownership-assignment. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/business-data-ownership-assignment> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

@@ -1,0 +1,20 @@
+question: bss-strategy-03
+kind: impact
+template: impact
+start: bss:policy/marketing-and-analytics-methods-and-training-only
+must_contain:
+  - bss:capability/analytics-method-library
+  - bss:capability/goal-and-measure-setting-methods
+  - bss:capability/market-and-competitor-research-methods
+must_not_contain:
+  - mgmt:capability/market-intelligence-gathering
+  - mgmt:capability/corporate-performance-measurement
+basis: Answer recorded 5 December 2026
+note: >-
+  Narrowed to the strategy cycle, as the question asks, so the fourth governed_by edge the answer
+  names (from bss:domain/marketing-analytics-enablement, which no journey uses) is not tested here;
+  bss-pl-explanation-03 tests the rule across the whole graph. The answer gives a closed list of
+  three capabilities in the journey; a longer result shows a new edge. The two Management
+  capabilities the journey uses are in must_not_contain because the answer says nothing on the
+  Management side is joined to the rule. Contract clauses, error codes, scenarios and the
+  cross-domain contract to Strategy (no governed_by edge, gap 1) are catalog text and not tested.

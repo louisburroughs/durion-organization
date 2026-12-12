@@ -1,0 +1,37 @@
+# Competency query bss-pricing-advice-01 (template: dependency)
+# What must be true before a cost driver analysis can be relied on at stage 3 of
+# bss:journey/pricing-advice, which capability makes each condition true, and does the preparation
+# of pricing options at stage 4 wait for it?
+# Start: bss:capability/cost-driver-analysis. Kept: precedes, parallel, and the onward
+# "required by" and "comes before" blocks.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/cost-driver-analysis> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

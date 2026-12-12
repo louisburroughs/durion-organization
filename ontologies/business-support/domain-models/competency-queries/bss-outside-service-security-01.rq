@@ -1,0 +1,42 @@
+# Competency query bss-outside-service-security-01 (template: dependency, two starts, onward blocks)
+# What must be true before a team about to contract an outside service provider can read an approved
+# security risk assessment and receive vendor selection guidance at stage 2 of
+# pt:journey/outside-service-contracting, which capability makes each condition true, and does
+# 'Negotiation of terms with contract support' wait for either?
+# Start: bss:capability/security-risk-assessment and bss:capability/vendor-selection-guidance.
+# Follows their outgoing `requires`, incoming `precedes`, `parallel_with` either way, and onward
+# incoming `requires` and outgoing `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/security-risk-assessment>
+    <https://ontology.durion.invalid/bss/capability/vendor-selection-guidance>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

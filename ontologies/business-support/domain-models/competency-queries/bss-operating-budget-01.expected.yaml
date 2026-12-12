@@ -1,0 +1,20 @@
+question: bss-operating-budget-01
+kind: dependency
+template: dependency
+start: bss:capability/budget-and-limit-guidance
+must_contain:
+  - {node: pt:capability/operating-budget-planning, via: comes before}
+must_not_contain:
+  - {node: pt:capability/operating-budget-planning, via: required by}
+  - {node: pt:capability/operating-budget-planning, via: requires}
+basis: Answer recorded for bss-operating-budget-01 in competency-questions.md (Procurement Advisory, December 2026)
+note: >-
+  The recorded answer says the drafting of the budget does not depend on the guidance: the only
+  edge to operating budget planning is precedes, not requires, so it must arrive as "comes before"
+  and never as "required by". The answer also says no requires edge reaches the guidance (Gap 1);
+  that emptiness cannot be listed, so look for any "requires" row in the result. The answer says
+  the three other stage-3 capabilities are parallel_with and the stage-2 ones precede it, but does
+  not name them, so they are not listed. The four preconditions (the team asked, stated its buying,
+  its budget is known, the limits are published) rest on contract and tool text and on Delegated
+  limits publication, which is not in this journey; they are not tested. The template has no
+  journey filter, so rows from the capability's eleven other journeys may appear (Gap 4).

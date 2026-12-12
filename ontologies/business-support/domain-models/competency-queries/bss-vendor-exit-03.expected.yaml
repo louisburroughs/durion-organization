@@ -1,0 +1,25 @@
+question: bss-vendor-exit-03
+kind: change impact
+template: custom
+start: bss:capability/vendor-dependency-advice
+must_contain:
+  - {node: pt:capability/team-vendor-exit-planning, via: parallel with}
+  - {node: pt:journey/team-vendor-exit, via: used by journey}
+  - {node: pt:journey/team-vendor-review-and-renewal, via: used by journey}
+  - {node: bss:journey/vendor-dependency-preparation, via: used by journey}
+  - {node: bss:journey/vendor-failure-advice, via: used by journey}
+  - {node: bss:journey/vendor-security-assessment, via: used by journey}
+  - {node: mgmt:journey/supplier-exit, via: used by journey}
+  - {node: bss:specification/vendor-dependency-advice, via: documented_by}
+  - {node: bss:contract/vendor-dependency-advice, via: documented_by}
+basis: Answer recorded 6 December 2026 (bss-vendor-exit-03, competency-questions.md)
+note: >-
+  Custom because no template collects every edge of one capability; labels are used by journey,
+  requires, required by, precedes, comes before, parallel with, triggers, triggered by, governed_by and
+  documented_by. The Answer names
+  the parallel_with edge to the team's exit plan (which could become precedes under a draft plan), the
+  six journeys of its seven uses edges, the specification and the contract. It counts 4 typed edges in
+  the Business Support graph, 3 precedes edges in the Product Team and Technical graphs and 3
+  governed_by edges without naming their other ends, so those are not listed; later decisions may have
+  added edges, so a longer result is expected. The glossary term has no edge to the capability, and
+  clauses, scenarios, error codes and operations are catalog and tool-design side, so none is tested.

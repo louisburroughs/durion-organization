@@ -1,0 +1,29 @@
+# Competency query bss-own-hiring-02 (template: placement 0.4.0, no optional block kept)
+# For the Team Management capabilities of stages 1 to 3 and 6, which role is accountable, which role
+# approves what an AI agent drafts, and what may an AI agent do unattended?
+# Start: the seven Team Management capabilities of bss:journey/member-hiring stages 1 to 3 and 6.
+# Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/staffing-needs-identification>
+    <https://ontology.durion.invalid/bss/capability/team-capacity-planning>
+    <https://ontology.durion.invalid/bss/capability/consensus-decision-making>
+    <https://ontology.durion.invalid/bss/capability/team-decision-log>
+    <https://ontology.durion.invalid/bss/capability/vacancy-definition>
+    <https://ontology.durion.invalid/bss/capability/operating-budget-management>
+    <https://ontology.durion.invalid/bss/capability/member-selection>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

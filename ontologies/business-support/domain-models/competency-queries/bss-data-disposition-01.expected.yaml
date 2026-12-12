@@ -1,0 +1,12 @@
+question: bss-data-disposition-01
+kind: dependency
+template: dependency
+start: bss:capability/off-boarding-process-development
+must_contain:
+  - {node: bss:capability/subscription-end-data-handling, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Only condition 3 (the approved data rules) is tied to a capability by an edge. Conditions 1, 2
+  and 4 have no maker in the graph and the answer names none; Gap 1's customer contract register
+  is not named as a maker, so it is left out of both sets. The error codes and the role-holder
+  condition rest on contract and tool text and are not tested.

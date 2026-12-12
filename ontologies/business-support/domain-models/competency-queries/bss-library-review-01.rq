@@ -1,0 +1,21 @@
+# Competency query bss-library-review-01 (template: dependency)
+# What must be true before the marketing methods can be marked at the scheduled review (stage 2),
+# and which capability makes each condition true?
+# Start: bss:capability/marketing-method-library. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/marketing-method-library> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

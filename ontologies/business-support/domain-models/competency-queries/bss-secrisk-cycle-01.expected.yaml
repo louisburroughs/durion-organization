@@ -1,0 +1,16 @@
+question: bss-secrisk-cycle-01
+kind: dependency
+template: dependency
+start: bss:capability/policy-non-conformance-handling
+must_contain:
+  - {node: bss:capability/security-risk-assessment, via: requires}
+  - {node: mgmt:capability/enterprise-risk-register, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: required by}
+basis: Answer recorded 6 December 2026 (bss-secrisk-cycle-01, competency-questions.md)
+note: >-
+  Precondition 3 (an approved assessment of the open risk) is the requires edge to Security risk
+  assessment; the edge into the enterprise risk register is precedes, "order only", so the register
+  must not appear as requiring the start. The published policy, the described shortfall, the Privacy
+  officer's part and the register's own preconditions (a stated source, a risk taxonomy) are
+  contract-side.

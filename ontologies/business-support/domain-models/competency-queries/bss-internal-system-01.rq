@@ -1,0 +1,27 @@
+# Competency query bss-internal-system-01 (template: dependency 0.4.0; blocks kept: precedes, parallel)
+# What must be true before an access review of a running internal system can be confirmed at
+# stage 5, and before the records of a system being retired can be disposed of at stage 6, and
+# which capability makes each condition true?
+# Starts: bss:capability/access-review and bss:capability/records-disposal. Prefixes are declared
+# by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/access-review> <https://ontology.durion.invalid/bss/capability/records-disposal> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

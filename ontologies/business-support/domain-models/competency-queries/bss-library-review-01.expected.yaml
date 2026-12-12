@@ -1,0 +1,18 @@
+question: bss-library-review-01
+kind: dependency
+template: dependency
+start: bss:capability/marketing-method-library
+must_contain:
+  - {node: bss:capability/team-usage-reporting, via: precedes}
+  - {node: bss:capability/service-satisfaction-measurement, via: precedes}
+must_not_contain:
+  - {node: bss:capability/team-usage-reporting, via: requires}
+  - {node: bss:capability/service-satisfaction-measurement, via: requires}
+  - bss:capability/service-usage-recording
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer says Team usage reporting and Service satisfaction measurement each precede the library
+  (order only, not requires) and Service usage recording, also at stage 1, has no edge to it. The
+  contract makes the evidence a precondition while the graph holds only precedes (gap 2); the
+  expected sets follow the answer. The scheduled review point (the journey's trigger), the approval
+  of the marks and the error code are not graph edges and are not tested.

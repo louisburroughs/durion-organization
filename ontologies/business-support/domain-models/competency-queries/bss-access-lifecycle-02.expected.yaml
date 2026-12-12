@@ -1,0 +1,24 @@
+question: bss-access-lifecycle-02
+kind: placement
+template: placement
+start:
+  - bss:capability/identity-lifecycle-management
+  - bss:capability/privileged-access-register
+  - bss:capability/member-departure-handover
+must_contain:
+  - {node: bss:subdomain/identity-access-management, via: part_of}
+  - {node: bss:domain/data-management-security, via: part_of}
+  - {node: bss:subdomain/responsibilities-tmlus, via: part_of}
+  - {node: bss:domain/team-management, via: part_of}
+  - {node: bss:role/access-administrator, via: owned_by}
+  - {node: bss:role/bss-tmlu-record-keeper, via: owned_by}
+  - {node: bss:role/records-manager, via: contributes}
+  - {node: bss:role/security-risk-architect, via: contributes}
+  - {node: bss:role/bss-membership-coordinator, via: contributes}
+  - {node: bss:role/bss-work-coordinator, via: contributes}
+basis: Answer recorded 5 December 2026 (bss-access-lifecycle-02, competency-questions.md)
+note: >-
+  Three starts, as the question asks about three capabilities: a match proves only that one of them
+  reaches each node, not which (README, Not adopted). Stage-roles and rules blocks removed; the
+  question's "does anyone approve" and "what may an AI agent do" are node properties and tool-design
+  text and are not tested.

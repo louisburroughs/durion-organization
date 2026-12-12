@@ -1,0 +1,25 @@
+# Competency query bss-applicant-record-01 (template: dependency 0.4.0; blocks kept: precedes, parallel)
+# What must be true before an applicant record can be placed in a restricted repository at stage 1
+# and seen by anyone there, and which capability or role makes each condition true?
+# Start: bss:capability/restricted-repository-management. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/restricted-repository-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

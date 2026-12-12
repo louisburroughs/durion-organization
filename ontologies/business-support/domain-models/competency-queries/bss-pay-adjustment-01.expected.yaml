@@ -1,0 +1,20 @@
+question: bss-pay-adjustment-01
+kind: dependency
+template: dependency
+start: bss:capability/cost-allocation
+must_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: precedes}
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: triggered by}
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: requires}
+  - {node: mgmt:capability/cash-flow-and-treasury-management, via: triggered by}
+basis: Answer recorded 5 December 2026
+note: >-
+  The answer says no capability of the journey makes either condition true and no requires or
+  triggers edge reaches the start from the journey: stage 1 only precedes and the treasury
+  capability runs in parallel. The two conditions (an agreed method, made true by the journey
+  bss:journey/cost-allocation-method-upkeep, and costs received as the books record them) have no
+  capability behind them and are contract-side, so they are not tested. The query has no journey
+  filter; edges from other journeys may add rows without failing the match.

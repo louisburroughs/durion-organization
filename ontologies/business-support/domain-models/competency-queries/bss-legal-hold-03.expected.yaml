@@ -1,0 +1,17 @@
+question: bss-legal-hold-03
+kind: impact
+template: placement
+start: bss:capability/legal-hold-requests
+must_contain:
+  - {node: bss:role/legal-hold-requester, via: owned_by}
+  - {node: bss:role/legal-hold-requester, via: stage role}
+  - {node: mgmt:role/disputes-and-claims-coordinator, via: stage role}
+  - {node: mgmt:role/compliance-officer, via: stage role}
+basis: Answer recorded 6 December 2026
+note: >-
+  The question's kind is impact, but its graph half is who may ask at stage 6, so the placement
+  template with the stage-roles block fits. The Legal domain asks for its own holds to be lifted
+  through the capability the Legal hold requester owns; Gap 1 and Gap 3 say stage 6 names that role
+  and the Disputes & claims coordinator and the Compliance officer. Who approves the release, and
+  what is looked at again when the open question is settled (policy, error codes, operations,
+  scenario, glossary term), rest on catalog and tool text and are not tested.

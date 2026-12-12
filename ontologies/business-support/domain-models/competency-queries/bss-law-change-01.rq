@@ -1,0 +1,22 @@
+# Competency query bss-law-change-01 (template: dependency)
+# What must be true before affected teams are told of a change in the law at stage 5, which
+# capability makes each condition true, and what crosses to the teams, by which row, contract or
+# event?
+# Start: bss:capability/legal-awareness-training. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/legal-awareness-training> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,15 @@
+# Competency query bss-leaver-recovery-02 (template: impact, no journey filter)
+# If the policy 'Who may request a legal hold' changes, which subdomains and capabilities, in any
+# team, have to be looked at again?
+# Start: bss:policy/who-may-request-a-legal-hold. Follows incoming `governed_by` in all four graphs.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/who-may-request-a-legal-hold> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

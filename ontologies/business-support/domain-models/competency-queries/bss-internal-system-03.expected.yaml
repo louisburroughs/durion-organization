@@ -1,0 +1,17 @@
+question: bss-internal-system-03
+kind: impact
+template: placement
+start: bss:capability/records-disposal
+must_contain:
+  - {node: bss:policy/retention-schedule-and-legal-holds-reach-everything, via: governs}
+  - {node: bss:policy/who-may-request-a-legal-hold, via: governs}
+  - {node: bss:policy/privacy-requirements-published-once-for-every-team, via: governs}
+  - {node: mgmt:policy/employment-and-payroll-records-kept, via: governs}
+basis: Answer recorded 5 December 2026 (bss-internal-system-03, competency-questions.md)
+note: >-
+  A change-impact question answered from the capability's side: the recorded Answer names four
+  governed_by edges out of records disposal, which the placement template's rules block reads (one
+  start, a closed list of four rules). The placement rows (subdomain, domain, owner) also come back
+  and are not checked. Contract clauses, error codes, operations and how a change reaches a holder
+  are contract and tool-design side and are left out; Gap 2 records that no event pushes a change to
+  a holder.

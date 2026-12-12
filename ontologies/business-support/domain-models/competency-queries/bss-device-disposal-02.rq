@@ -1,0 +1,21 @@
+# Competency query bss-device-disposal-02 (template: impact 0.4.0; blocks kept: stage)
+# If a published security policy on removing company data from equipment is revised or retired, what
+# in this journey has to change?
+# Start: mgmt:policy/workplace-technology-within-security-and-access-policies (the one graph rule
+# that ties equipment to the security policies); journey mgmt:journey/device-lifecycle-and-disposal,
+# stage 5. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/workplace-technology-within-security-and-access-policies> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/device-lifecycle-and-disposal> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 5 }
+}

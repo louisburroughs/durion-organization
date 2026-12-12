@@ -1,0 +1,21 @@
+# Competency query bss-data-disposition-01 (template: dependency)
+# What must be true before the off-boarding process a Product Team follows is published, and
+# which capability of the journey makes each condition true?
+# Start: bss:capability/off-boarding-process-development. Follows its outgoing `requires` and
+# incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/off-boarding-process-development> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

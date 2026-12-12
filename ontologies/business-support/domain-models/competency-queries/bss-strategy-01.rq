@@ -1,0 +1,24 @@
+# Competency query bss-strategy-01 (template: dependency)
+# What must be true before the Management Team can pick up an analytics method, a market and
+# competitor research method or the goal and measure-setting method for the strategy cycle, and
+# does any stage of the cycle wait on a method?
+# Starts: the two Management capabilities that use the methods, mgmt:capability/market-intelligence-gathering
+# and mgmt:capability/corporate-performance-measurement. Follows their outgoing `requires` and
+# incoming `precedes`, so a method reached by `requires` would mean a stage waits on it.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/market-intelligence-gathering> <https://ontology.durion.invalid/mgmt/capability/corporate-performance-measurement> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

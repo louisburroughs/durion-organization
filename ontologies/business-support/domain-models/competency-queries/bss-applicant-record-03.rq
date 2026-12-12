@@ -1,0 +1,34 @@
+# Competency query bss-applicant-record-03 (template: placement 0.4.0; blocks kept: rules)
+# If it is decided where the applicant record is held, or one of the policies governing restricted
+# repository management changes, which stages, capabilities, contract clauses, error codes and
+# operations have to be looked at again?
+# Start: bss:capability/restricted-repository-management. The graph half of the recorded Answer is
+# the three governed_by edges out of the capability, which the rules block reads. Prefixes are
+# declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/restricted-repository-management> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+}

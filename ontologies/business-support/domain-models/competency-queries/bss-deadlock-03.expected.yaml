@@ -1,0 +1,23 @@
+question: bss-deadlock-03
+kind: impact
+template: impact
+start: bss:policy/coaching-content-stays-behind-confidentiality-wall
+must_contain:
+  - bss:capability/consensus-facilitation
+  - bss:capability/mediation-suitability-screening
+  - bss:capability/disagreement-mediation
+  - bss:capability/escalation-readiness-guidance
+  - bss:capability/escalation-to-management-team
+  - pt:capability/deadlock-escalation
+  - bss:capability/escalation-process-history
+  - bss:capability/unresolved-issue-handover
+  - mgmt:capability/escalated-deadlock-resolution
+  - pt:capability/facilitation-and-mediation-requests
+basis: Answer recorded 5 December 2026 (bss-deadlock-03, competency-questions.md)
+note: >-
+  Journey mgmt:journey/escalated-deadlock-resolution; slot, stage, documents and terms blocks
+  removed. The Answer gives a closed list of ten governed capabilities in the journey (of fifteen
+  governed nodes in all; the five outside the journey are dropped by the journey filter), so ten rows
+  are expected and a rise should be read. Gap 1 notes that tech:capability/escalation-to-management,
+  used at stage 3, has no governed_by edge; the Answer does not count it, so it is in neither set.
+  Contract clauses and error codes are contract text, not tested.

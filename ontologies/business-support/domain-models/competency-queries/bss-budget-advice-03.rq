@@ -1,0 +1,15 @@
+# Competency query bss-budget-advice-03 (template: impact)
+# If the policy 'Financial advice is advisory' changes, which capabilities of
+# bss:journey/budget-planning-advice have to be looked at again?
+# Start: bss:policy/financial-advice-is-advisory. Kept: the journey block.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/financial-advice-is-advisory> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/budget-planning-advice> dv:uses ?answer .
+}

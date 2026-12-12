@@ -1,0 +1,15 @@
+# Competency query bss-onboarding-coaching-03 (template: impact)
+# If the policy 'Coaching content stays behind the confidentiality wall' changes, which
+# capabilities, contract clauses, operations, error codes and journeys have to be looked at again?
+# Start: bss:policy/coaching-content-stays-behind-confidentiality-wall. Follows incoming
+# `governed_by` in all four graphs, with no journey filter. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/coaching-content-stays-behind-confidentiality-wall> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

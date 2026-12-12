@@ -1,0 +1,15 @@
+question: bss-method-help-01
+kind: dependency
+template: dependency
+start: bss:capability/compliant-path-design
+must_contain:
+  - {node: bss:capability/legal-constraint-explanation, via: precedes}
+must_not_contain:
+  - {node: bss:capability/legal-constraint-explanation, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Legal constraint explanation precedes compliant-path design and is not required ('not requires:
+  the constraint may also come from a data protection impact check'), hence the pair. Gap 1 (no
+  edge from the stage 1 to 3 capabilities) names no maker, so those capabilities are in neither
+  set. The outside service and the role-holder condition rest on contract and tool text and are
+  not tested.

@@ -1,0 +1,16 @@
+question: bss-long-absence-01
+kind: dependency
+template: dependency
+start: bss:capability/responsibility-cover-planning
+must_contain:
+  - {node: mgmt:capability/leave-administration, via: precedes}
+  - bss:capability/responsibility-allocation
+must_not_contain:
+  - {node: mgmt:capability/leave-administration, via: requires}
+basis: Answer recorded 5 December 2026 (bss-long-absence-01, competency-questions.md)
+note: >-
+  Leave administration comes before cover planning by precedes and is not a precondition (its note,
+  'Not requires'). Precondition 1 is made true by responsibility-allocation, which the journey does
+  not use; Gap 2 records that no requires edge joins them, so it stays in must_contain and shows as
+  missing, which is the gap. Condition 2 (the team knows of the absence) and the approvals are
+  contract and tool-design side and name no capability.

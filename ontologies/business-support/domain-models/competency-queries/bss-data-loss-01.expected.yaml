@@ -1,0 +1,16 @@
+question: bss-data-loss-01
+kind: dependency
+template: dependency
+start: bss:capability/business-data-ownership-assignment
+must_contain:
+  - {node: bss:capability/data-catalog-maintenance, via: requires}
+  - {node: bss:capability/data-loss-recovery-support, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/data-loss-recovery-support, via: required by}
+basis: Answer recorded 6 December 2026 (bss-data-loss-01, competency-questions.md)
+note: >-
+  Precondition 1 (the asset in the catalog) rests on the requires edge to Data catalog maintenance. The
+  Answer says Data loss recovery support does not wait ("the edge is parallel_with, not requires"), so
+  it must not appear as requiring the start. The loss report (Customer data loss handling triggers Data
+  loss recovery support) is one step away from the start and is not followed; precondition 2 is made
+  true by no capability (Gap 1).

@@ -1,0 +1,17 @@
+question: bss-consensus-facilitation-01
+kind: dependency
+template: dependency
+start: bss:capability/escalation-readiness-guidance
+must_contain:
+  - {node: bss:capability/consensus-facilitation, via: precedes}
+must_not_contain:
+  - {node: bss:capability/consensus-facilitation, via: requires}
+  - {node: pt:capability/deadlock-escalation, via: required by}
+basis: Answer recorded 5 December 2026 (bss-consensus-facilitation-01, competency-questions.md)
+note: >-
+  Journey bss:journey/consensus-facilitation, stage 6. The Answer says the one typed edge is
+  consensus facilitation precedes the check ('mere order'), that no capability of the journey makes
+  either precondition true, and that the escalation does not wait (guarantee 4); hence the two pairs
+  in must_not_contain. Parallel, triggers, slot and the other onward blocks removed. The named steps,
+  the persistent-deadlock criteria and the operation's callers are contract and tool-design text, not
+  tested.

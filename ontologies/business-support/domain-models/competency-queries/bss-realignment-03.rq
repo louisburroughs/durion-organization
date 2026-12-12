@@ -1,0 +1,45 @@
+# Competency query bss-realignment-03 (template: custom)
+# When a new version of the obligations register is published, which People Enablement
+# capabilities, rules, operations and journeys have to be looked at again?
+# Start: mgmt:capability/obligations-register-publication (a capability, not a rule, so the impact
+# template does not fit). Follows, as the question's How does: the register's outbound precedes (one
+# and two steps) and triggers, its relates_to into Business Support, the nodes governed by the
+# register's policy, and the journeys that use the onboarding and feedback capability.
+# Labels in ?via: comes before, comes before 2, triggers, relates_to, governed_by, uses materials.
+# Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/obligations-register-publication> }
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?mid .
+    ?mid dv:precedes ?answer .
+    BIND("comes before 2" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:relates_to ?answer .
+    FILTER(STRSTARTS(STR(?answer), "https://ontology.durion.invalid/bss/"))
+    BIND("relates_to" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/obligations-published-once-for-every-domain> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:uses <https://ontology.durion.invalid/bss/capability/onboarding-and-feedback-materials> .
+    BIND("uses materials" AS ?via)
+  }
+}

@@ -1,0 +1,16 @@
+question: bss-access-lifecycle-03
+kind: impact
+template: impact
+start: bss:policy/emergency-access-not-held-in-identity-access-management
+must_contain:
+  - bss:capability/access-provisioning
+  - bss:capability/access-revocation
+  - bss:capability/identity-lifecycle-management
+  - bss:capability/privileged-access-register
+basis: Answer recorded 5 December 2026 (bss-access-lifecycle-03, competency-questions.md)
+note: >-
+  The Answer gives a closed list of four capabilities, all in this journey; a longer result should
+  be checked. The governed subdomain is not used by the journey and the filter drops it.
+  Member departure handover (Gap 5) and Break-glass access custody (Gap 3) are not governed by the
+  policy; the Answer does not name them as part of the impact, so they are in neither set. Contract
+  clauses and operations are contract and tool-design text and are not tested.

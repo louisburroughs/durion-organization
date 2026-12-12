@@ -1,0 +1,26 @@
+# Competency query bss-transfer-to-bss-01 (template: dependency 0.4.0, blocks kept: precedes, triggers)
+# What must be true before a member who has moved from the Technical Team can open the negotiation of
+# a first TMLU with the Business Support Team, and which capability of the journey makes each
+# condition true?
+# Start: bss:capability/tmlu-negotiation. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/tmlu-negotiation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

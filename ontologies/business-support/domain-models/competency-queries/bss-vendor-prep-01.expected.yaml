@@ -1,0 +1,16 @@
+question: bss-vendor-prep-01
+kind: dependency
+template: dependency
+start: bss:capability/data-loss-recovery-support
+must_contain:
+  - {node: bss:capability/contract-drafting, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/contract-drafting, via: requires}
+  - {node: bss:capability/contract-drafting, via: required by}
+basis: Answer recorded 6 December 2026 (bss-vendor-prep-01, competency-questions.md)
+note: >-
+  Answered "no": what Data governance & stewardship contributes is not recorded. The graph half the
+  Answer does state is that the only edge between Data loss recovery support and another capability of
+  the journey is parallel_with Contract drafting, "which says nothing passes between them"; the query
+  checks that and that no requires edge joins them either way. Edges to capabilities outside the
+  journey (for example the triggers edge from the Product Team's loss handling) are not followed.

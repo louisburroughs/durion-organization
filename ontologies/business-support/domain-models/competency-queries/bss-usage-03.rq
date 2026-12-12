@@ -1,0 +1,31 @@
+# Competency query bss-usage-03 (template: placement 0.4.0; stage roles block kept; contributors
+# and rules blocks removed)
+# In the comparison of demand with capacity, which role may read the usage reports, and what happens
+# when the Business Support work coordinator, whom the stage also names, asks for them?
+# Start: bss:capability/team-usage-reporting; journey: bss:journey/capacity-and-staffing-review,
+# stage 1. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/team-usage-reporting> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    # The roles stage 1 of the journey lists.
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/bss/journey/capacity-and-staffing-review> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

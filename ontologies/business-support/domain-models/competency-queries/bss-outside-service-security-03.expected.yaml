@@ -1,0 +1,15 @@
+question: bss-outside-service-security-03
+kind: change impact
+template: impact
+start: bss:policy/procurement-advice-is-advisory
+must_contain:
+  - bss:capability/security-risk-assessment
+  - bss:capability/vendor-selection-guidance
+basis: Answer recorded 5 December 2026 (bss-outside-service-security-03, competency-questions.md)
+note: >-
+  Only the two stage 2 capabilities were traced in the Answer, so other governed capabilities the
+  journey uses may appear and are not a failure. The second half of the question (a decision that a
+  check must come first) turns on error codes, typed edges to be changed and missing scenarios; the
+  edges it names (precedes to pt:capability/outside-service-contracting, parallel_with at stage 2)
+  are tested in bss-outside-service-security-01. Clauses and operations are contract and
+  tool-design text.

@@ -1,0 +1,25 @@
+question: bss-own-hiring-03
+kind: impact
+template: impact
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - bss:capability/consensus-decision-making
+  - bss:capability/member-selection
+  - bss:capability/operating-budget-management
+  - bss:capability/vacancy-definition
+  - bss:capability/team-decision-log
+  - bss:capability/staffing-needs-identification
+  - bss:capability/team-capacity-planning
+  - bss:capability/demand-and-capacity-planning
+  - bss:capability/preliminary-candidate-screening
+must_not_contain:
+  - bss:capability/application-intake
+  - bss:capability/screening-criteria-definition
+  - bss:capability/applicant-record-keeping
+basis: Answer recorded 4 December 2026 (bss-own-hiring-03, competency-questions.md)
+note: >-
+  The Answer names screened-shortlist-handover, which was folded into preliminary-candidate-screening
+  the same day; the section's note says to read the latter, so it stands in its place. A closed list
+  of nine governed and three not governed; a rise in rows shows new capabilities governed by the rule.
+  The documents block is left out because the journey block would drop every contract; the contract
+  clauses (each contract's Rules enforced) and the error codes (Gap 3) are catalog side.

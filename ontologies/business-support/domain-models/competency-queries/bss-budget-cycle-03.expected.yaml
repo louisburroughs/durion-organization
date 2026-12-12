@@ -1,0 +1,25 @@
+question: bss-budget-cycle-03
+kind: impact
+template: custom
+start: mgmt:policy/spend-reported-back-to-each-team
+must_contain:
+  - {node: bss:capability/budget-to-actuals-tracking, via: governed_by}
+  - {node: mgmt:capability/team-spend-reporting, via: governed_by}
+  - {node: mgmt:capability/team-and-consolidated-bookkeeping, via: governed_by}
+  - {node: mgmt:capability/team-spending-decisions, via: governed_by}
+  - {node: mgmt:capability/employee-expense-reimbursement, via: governed_by}
+  - {node: mgmt:capability/company-card-administration, via: governed_by}
+  - {node: mgmt:subdomain/payables, via: governed_by}
+  - {node: pt:capability/budget-tracking-and-variance, via: governed_by}
+  - {node: bss:journey/operating-budget-cycle, via: journey uses}
+  - {node: bss:journey/team-risk-reporting, via: journey uses}
+  - {node: bss:journey/spend-variance-advice, via: journey uses}
+  - {node: mgmt:journey/team-spend-and-results-reporting, via: journey uses}
+basis: Answer recorded 5 December 2026 (bss-budget-cycle-03, competency-questions.md)
+note: >-
+  Custom because the question also asks for journeys, and no impact block returns a journey; the added
+  block returns the journeys that use a Business Support capability the policy governs. Labels:
+  governed_by, journey uses. A closed list of eight governed nodes (one in Business Support) and four
+  journeys; a rise shows a new governed node or journey. Contract clauses, operations and the
+  personal-data flags are catalog and tool-design side; the missing Technical Team edge (Gap 2) names
+  no node and is not tested.

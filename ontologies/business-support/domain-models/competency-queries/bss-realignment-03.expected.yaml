@@ -1,0 +1,29 @@
+question: bss-realignment-03
+kind: impact
+template: custom
+start: mgmt:capability/obligations-register-publication
+must_contain:
+  - {node: bss:capability/legal-constraint-explanation, via: comes before}
+  - bss:capability/hiring-and-interviewing-training
+  - bss:capability/onboarding-and-feedback-materials
+  - bss:capability/screening-criteria-definition
+  - {node: bss:subdomain/regulatory-compliance-advisory, via: relates_to}
+  - {node: bss:subdomain/privacy-data-protection, via: relates_to}
+  - {node: mgmt:journey/operating-rule-revision, via: uses materials}
+  - {node: mgmt:journey/mgmt-new-member-onboarding, via: uses materials}
+  - {node: pt:journey/new-member-integration, via: uses materials}
+must_not_contain:
+  - {node: bss:capability/onboarding-and-feedback-materials, via: governed_by}
+  - {node: bss:capability/hiring-and-interviewing-training, via: governed_by}
+  - {node: bss:capability/screening-criteria-definition, via: governed_by}
+basis: Answer recorded 5 December 2026 (bss-realignment-03, competency-questions.md)
+note: >-
+  Custom because the start is a capability and the impact template starts from a rule; labels are
+  comes before, comes before 2, triggers, relates_to, governed_by and uses materials. The Answer
+  reaches the three stage-3 capabilities through Legal's explanation (comes before 2); they are plain
+  ids because the question asks what to look at again, not by which edge, and a later direct triggers
+  edge from the register may now reach some of them. Gap 2 records that nothing in People Enablement
+  is governed_by the register's policy, hence must_not_contain. The Answer counts 16 journeys that use
+  the materials (ten Business Support and three Technical ones unnamed); only the three it names are
+  listed. Operations, the Management contract's outputs and a content model of the materials (Gaps 3
+  to 5) are outside the graph.

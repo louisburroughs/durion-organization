@@ -1,0 +1,15 @@
+question: bss-processimprovement-04
+kind: impact
+template: impact
+start: bss:policy/coaching-content-stays-behind-confidentiality-wall
+must_contain:
+  - bss:capability/kaizen-and-gemba-walk-organization
+basis: Answer recorded in competency-questions.md, bss-processimprovement-04 (December 2026 journey run; the file gives no exact date)
+note: >-
+  Journey bss:journey/team-process-improvement, stage 4; slot, journey, documents and terms blocks
+  removed (the documents block cannot be combined with the stage filter). The Answer names one
+  governed capability by traversal, so one row is expected. The Gap says traversal misses the sharing
+  side (bss:capability/cross-team-improvement-sharing and mgmt:capability/cross-team-improvement-sharing,
+  both used at stage 4, have no governed_by edge); the Answer does not count them, so they are in
+  neither set and a row for either would mean the edge was added. The guarantee, scenario,
+  cross-domain contract row and operations are contract, specification and tool-design text, not tested.

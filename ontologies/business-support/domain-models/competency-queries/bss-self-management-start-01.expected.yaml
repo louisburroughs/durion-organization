@@ -1,0 +1,21 @@
+question: bss-self-management-start-01
+kind: dependency
+template: dependency
+start: bss:capability/consensus-facilitation
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/consensus-decision-making, via: required by}
+  - {node: bss:capability/team-coaching, via: required by}
+  - {node: bss:capability/team-coaching, via: comes before}
+  - {node: bss:capability/team-coaching, via: triggers}
+basis: Answer recorded 5 December 2026 (bss-self-management-start-01, competency-questions.md)
+note: >-
+  Journey bss:journey/new-team-self-management-start, stage 5. Both conditions (the team's request,
+  a matter the team decides collectively) are the team's own and made true by no capability. The
+  Answer says nothing waits on the facilitation and no typed edge leads to team coaching at stage 6
+  (the hand-over to the team's own running), hence the pairs in must_not_contain. Consensus
+  facilitation is a hub used by many journeys, so the result is long and the one must_contain pair
+  proves little; edges added after the Answer (for example pt:capability/deadlock-escalation now
+  requiring the start, recorded in pt-deadlock-01) will show as extra rows, not failures. Slot block
+  removed.

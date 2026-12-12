@@ -1,0 +1,21 @@
+question: bss-member-removal-01
+kind: dependency
+template: dependency
+start: bss:capability/disagreement-mediation
+must_contain:
+  - {node: bss:capability/team-coaching, via: parallel with}
+  - {node: pt:capability/tmlu-review, via: parallel with}
+  - {node: pt:capability/member-removal-from-team, via: comes before}
+must_not_contain:
+  - {node: pt:capability/member-removal-from-team, via: required by}
+basis: Answer recorded 5 December 2026 (bss-member-removal-01, competency-questions.md)
+note: >-
+  Journey pt:journey/member-removal, conflict coaching at stage 1, removal at stage 2. The Answer says
+  the removal follows by precedes only ('mere order') and rests on nothing from the coaching, hence
+  the required-by pair in must_not_contain. Both preconditions (a request, a disagreement between
+  people) are made true by no capability of the journey. Conflict coaching is a hub: TMLU commitment
+  conflict coaching was folded into it after the Answer (steward survey Coaching & Advice 8), so the
+  run is expected to return extra rows, among them requires edges to
+  pt:capability/facilitation-and-mediation-requests and bss:capability/mediation-suitability-screening
+  that Gaps 2 and 3 say were missing then; they are not failures. Flagged for retest. Triggers and
+  slot blocks removed.

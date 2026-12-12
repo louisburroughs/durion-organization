@@ -1,0 +1,33 @@
+# Competency query bss-access-lifecycle-02 (template: placement, three starts)
+# Where do the three Business Support capabilities of stages 1, 4 and 6 of
+# bss:journey/person-access-lifecycle sit, which role is accountable for each, and which roles
+# contribute?
+# Start: bss:capability/identity-lifecycle-management, privileged-access-register and
+# member-departure-handover. Follows `part_of` up to the domain, `owned_by` and contributing roles.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/identity-lifecycle-management>
+    <https://ontology.durion.invalid/bss/capability/privileged-access-register>
+    <https://ontology.durion.invalid/bss/capability/member-departure-handover>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

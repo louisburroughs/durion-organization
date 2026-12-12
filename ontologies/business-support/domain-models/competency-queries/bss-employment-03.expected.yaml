@@ -1,0 +1,19 @@
+question: bss-employment-03
+kind: impact
+template: impact
+start: bss:policy/access-follows-access-policy
+must_contain:
+  - {node: bss:subdomain/identity-access-management, via: governed_by}
+  - {node: bss:subdomain/security-policy-risk, via: governed_by}
+  - {node: bss:capability/access-provisioning, via: governed_by}
+  - {node: bss:specification/access-provisioning, via: documented_by}
+  - {node: bss:contract/access-provisioning, via: documented_by}
+basis: Answer recorded 4 December 2026 (bss-employment-03, competency-questions.md)
+note: >-
+  Slot, terms and journey blocks removed. The Answer gives a closed list of three governed nodes
+  ("nothing in another team's graph"); later answers (bss-transfer-02) record more capabilities
+  governed by the rule, so a longer result is expected and is not a failure. The Answer's journeys
+  (uses of the capability, at least 15) are one step further than the template goes and are not
+  tested; the three glossary terms have no edge (Gap 2) and are left out. Contract clauses and
+  operations are contract and tool-design text. Gap 1 (no Management node governed) is not put in
+  either set, as the Answer names no Management node that should be.

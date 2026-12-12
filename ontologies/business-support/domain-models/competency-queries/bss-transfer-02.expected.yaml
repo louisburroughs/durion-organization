@@ -1,0 +1,17 @@
+question: bss-transfer-02
+kind: placement
+template: placement
+start: bss:capability/access-revocation
+must_contain:
+  - {node: bss:subdomain/identity-access-management, via: part_of}
+  - {node: bss:domain/data-management-security, via: part_of}
+  - {node: bss:role/access-administrator, via: owned_by}
+  - {node: bss:role/security-incident-responder, via: contributes}
+  - {node: bss:policy/access-follows-access-policy, via: governs}
+  - {node: bss:policy/emergency-access-not-held-in-identity-access-management, via: governs}
+  - {node: mgmt:policy/workplace-technology-within-security-and-access-policies, via: governs}
+basis: Answer recorded 5 December 2026 (bss-transfer-02, competency-questions.md)
+note: >-
+  Stage-roles block removed. The rules list is closed in the Answer (three rules); the pilot count
+  is not known, so a longer result should be checked. Mode, provider, approvals, AI-agent flags and
+  what is not done here are node properties, contract and tool-design text and are not tested.

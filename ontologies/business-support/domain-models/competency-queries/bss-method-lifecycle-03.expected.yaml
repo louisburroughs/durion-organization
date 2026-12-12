@@ -1,0 +1,14 @@
+question: bss-method-lifecycle-03
+kind: impact
+template: impact
+start: bss:policy/privacy-requirements-published-once-for-every-team
+must_contain:
+  - {node: bss:capability/analytics-data-use-guidance, via: governed_by}
+basis: Answer recorded 6 December 2026
+note: >-
+  Tests only the graph half the answer names: the data-use guidance is governed by the privacy
+  publication policy and is used by bss:journey/data-policy-change-update at stages 2 (assessment)
+  and 3 (update). Other nodes the policy governs at those stages may also appear; the answer names
+  only this one. Its requires edge to Privacy requirements publication is tested by
+  bss-method-lifecycle-01. The input, guarantee 5, the propose and approve operations, the undecided
+  code for the meantime and the missing event (gap 1) are contract and tool text and are not tested.

@@ -1,0 +1,17 @@
+question: bss-build-or-buy-01
+kind: dependency
+template: dependency
+start: bss:capability/licence-clearance-recording
+must_contain:
+  - {node: bss:capability/open-source-licence-advice, via: requires}
+must_not_contain:
+  - tech:capability/component-intake
+  - bss:capability/contract-drafting
+  - mgmt:capability/vendor-sourcing-and-selection
+basis: Answer recorded 6 December 2026
+note: >-
+  Both conditions are made true by open-source licence advice, which the record requires. Nothing
+  at stage 4 or 6 waits on the record, and the answer says no edge joins it to contract drafting,
+  vendor sourcing and selection or component intake, so the onward blocks must not return them.
+  Gap 1 (a triggers edge the contract reports and no graph holds) is a disagreement the answer
+  leaves open, so it is in neither set.

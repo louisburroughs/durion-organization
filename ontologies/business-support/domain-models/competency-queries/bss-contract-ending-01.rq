@@ -1,0 +1,27 @@
+# Competency query bss-contract-ending-01 (template: dependency)
+# What must be true before advice on the notice, termination and assignment terms of the affected
+# contracts can be given at 'Analysis of notice, termination and assignment terms', and which
+# capability of the journey makes each condition true?
+# Start: bss:capability/contract-obligation-advice. Follows its outgoing `requires`, incoming
+# `precedes` and incoming `triggers`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/contract-obligation-advice> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

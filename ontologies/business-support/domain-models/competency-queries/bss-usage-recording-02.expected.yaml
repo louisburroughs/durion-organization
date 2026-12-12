@@ -1,0 +1,22 @@
+question: bss-usage-recording-02
+kind: placement
+template: placement
+start: bss:capability/service-usage-recording
+must_contain:
+  - {node: bss:subdomain/service-usage-demand-reporting, via: part_of}
+  - {node: bss:domain/service-management, via: part_of}
+  - {node: bss:role/service-request-coordinator, via: owned_by}
+  - {node: bss:role/service-demand-analyst, via: contributes}
+  - {node: pt:role/membership-coordinator, via: stage role}
+  - {node: bss:policy/usage-is-not-a-basis-for-charging, via: governs}
+must_not_contain:
+  - {node: pt:role/membership-coordinator, via: contributes}
+  - {node: pt:role/membership-coordinator, via: owned_by}
+basis: Answer recorded 5 December 2026 (bss-usage-recording-02, competency-questions.md)
+note: >-
+  The answer says the graph has no edge from the Membership coordinator to this capability, so it
+  appears only as a stage role. The answer gives one governing rule (the charging policy); a second
+  governs row would be new since 5 December 2026. The relates_to edge to Service catalog & service
+  levels is outside the placement template and is not tested. Mode, provider, the operations'
+  ai_agent settings and 'nobody is asked to approve anything' (contract guarantee 3) rest on node
+  props, the contract and the tool design, which this query does not read.

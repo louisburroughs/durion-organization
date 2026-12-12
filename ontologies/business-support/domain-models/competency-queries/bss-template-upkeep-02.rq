@@ -1,0 +1,17 @@
+# Competency query bss-template-upkeep-02 (template: impact)
+# If the Management policy 'Obligations published once for every domain' changes, or it is decided
+# that Business Support keeps no view of its own, which capabilities, contract clauses, error codes,
+# operations and events of this journey have to be looked at again?
+# Start: mgmt:policy/obligations-published-once-for-every-domain. Follows incoming `governed_by`,
+# kept where bss:journey/contract-template-upkeep uses the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/obligations-published-once-for-every-domain> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/contract-template-upkeep> dv:uses ?answer .
+}

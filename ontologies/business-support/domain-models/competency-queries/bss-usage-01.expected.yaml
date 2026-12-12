@@ -1,0 +1,21 @@
+question: bss-usage-01
+kind: dependency
+template: dependency
+start: bss:capability/team-usage-reporting
+must_contain:
+  - bss:capability/service-usage-recording
+  - {node: bss:capability/demand-and-capacity-planning, via: parallel with}
+must_not_contain:
+  - {node: bss:capability/demand-and-capacity-planning, via: requires}
+  - {node: bss:capability/demand-and-capacity-planning, via: required by}
+  - {node: bss:capability/team-capacity-planning, via: required by}
+  - {node: bss:capability/staffing-needs-identification, via: required by}
+basis: Answer recorded 5 December 2026 (bss-usage-01, competency-questions.md)
+note: >-
+  Service usage recording makes precondition 1 true, but the recorded Gap (2) says it has no typed
+  edge to this capability; it stays in must_contain so the run shows the gap. Precondition 2 (a
+  report has been issued) is made true by the capability's own operation, not by another node, and
+  is not tested. The answer says the parallel capability neither takes the other's result and that
+  no capability of the review (team capacity planning, staffing needs identification) takes the
+  usage reports as an input, hence the pairs in must_not_contain. Reporting period and contract
+  parts are not tested.

@@ -1,0 +1,20 @@
+question: bss-marketing-lifecycle-01
+kind: dependency
+template: dependency
+start: bss:capability/marketing-template-provision
+must_contain:
+  - {node: bss:capability/marketing-compliance-guidance, via: comes before}
+  - {node: mgmt:capability/brand-usage-rules, via: comes before}
+must_not_contain:
+  - {node: bss:capability/marketing-compliance-guidance, via: requires}
+  - {node: mgmt:capability/brand-usage-rules, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer says stages 3 and 4 are joined to the template only by precedes edges (to Marketing
+  compliance guidance and to the Management Team's brand usage rules), order and not condition, so
+  neither may arrive as requires. Whether stage 3 binds was then undecided
+  (bss.undecided.method-check-before-publication); a later decision may have changed the edge to
+  Marketing compliance guidance, and the run will show it. The one recorded condition (the Marketing
+  methods steward's approval) and the undecided codes are contract and tool text and are not tested.
+  Compliance guidance preceding the Marketing method library starts from another node and is not
+  tested; the missing step from an approved template to a published one (gap 1) has no node to expect.

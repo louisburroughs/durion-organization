@@ -1,0 +1,18 @@
+question: bss-onboarding-coaching-03
+kind: impact
+template: impact
+start: bss:policy/coaching-content-stays-behind-confidentiality-wall
+must_contain:
+  - bss:domain/coaching-mediation
+  - bss:subdomain/team-individual-coaching
+  - bss:capability/team-coaching
+  - bss:capability/tmlu-needs-identification
+basis: Answer recorded in competency-questions.md, bss-onboarding-coaching-03 (December 2026 journey run; the file gives no exact date)
+note: >-
+  The Answer gives a closed list of four governed nodes. Journey, stage, slot, documents and terms
+  blocks removed: the question asks about the rule everywhere, and the journeys that use team coaching
+  and needs identification are a second step not followed. The run is expected to return more rows,
+  since bss-deadlock-03 (a later reading) records fifteen governed nodes; a rise is the graph growing,
+  not a failure. Contract clauses, operations and error codes are contract and tool-design text, not
+  tested. Flagged for retest (second open register bss2-001: renumbered stages of
+  bss:journey/new-member-onboarding); the query names no stage.

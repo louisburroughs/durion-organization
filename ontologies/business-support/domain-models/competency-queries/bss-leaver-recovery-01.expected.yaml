@@ -1,0 +1,19 @@
+question: bss-leaver-recovery-01
+kind: dependency
+template: dependency
+start: bss:capability/legal-hold-handling
+must_contain:
+  - {node: bss:capability/retention-schedule-management, via: parallel with}
+  - {node: mgmt:capability/company-software-administration, via: parallel with}
+must_not_contain:
+  - bss:capability/access-revocation
+  - mgmt:capability/joiner-and-leaver-setup
+  - mgmt:capability/renewal-and-licence-tracking
+basis: Answer recorded 5 December 2026 (bss-leaver-recovery-01, competency-questions.md)
+note: >-
+  The Answer says the two typed edges are parallel_with and no capability of
+  mgmt:journey/workplace-leaver-recovery makes a condition true; nothing waits on the answer, and no
+  edge joins the capability with Access revocation or Joiner and leaver setup (stage 2) or Renewal
+  and licence tracking (stage 6). The capability is used by many journeys, so rows from other
+  journeys are expected and are not a failure. Preconditions, the approval and the requesters are
+  contract-side; the device wipe at stage 5 (Gap 2) is not named in the Answer.

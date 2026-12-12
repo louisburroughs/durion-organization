@@ -1,0 +1,14 @@
+question: bss-processimprovement-01
+kind: dependency
+template: dependency
+start: bss:capability/cross-team-improvement-sharing
+must_contain:
+  - {node: bss:capability/team-process-improvement, via: requires}
+  - {node: bss:capability/kaizen-and-gemba-walk-organization, via: requires}
+basis: Answer recorded in competency-questions.md, bss-processimprovement-01 (December 2026 journey run; the file gives no exact date)
+note: >-
+  Journey bss:journey/team-process-improvement, stage 4. The Answer finds both conditions by requires
+  edges. Gap 1 says the consensus behind condition 1 is reached in bss:capability/consensus-decision-making
+  (stage 2) with no typed edge to sharing; the Answer does not name it as a maker, so it is in neither
+  set. The walk side's preconditions, the confidentiality code and the three undecided codes are
+  contract and tool-design text, not tested. Parallel, triggers, slot and onward blocks removed.

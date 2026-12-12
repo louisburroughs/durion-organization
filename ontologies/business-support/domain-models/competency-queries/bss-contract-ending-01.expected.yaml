@@ -1,0 +1,21 @@
+question: bss-contract-ending-01
+kind: dependency
+template: dependency
+start: bss:capability/contract-obligation-advice
+must_contain:
+  - {node: pt:capability/customer-contract-register, via: precedes}
+  - {node: pt:capability/team-vendor-management, via: precedes}
+  - {node: pt:capability/key-dependency-tracking, via: precedes}
+must_not_contain:
+  - {node: pt:capability/customer-contract-register, via: requires}
+  - {node: pt:capability/team-vendor-management, via: requires}
+  - {node: pt:capability/key-dependency-tracking, via: requires}
+  - mgmt:capability/product-succession-and-retirement
+  - mgmt:capability/product-sale-and-spin-off
+basis: Answer recorded 5 December 2026
+note: >-
+  The three stage 2 capabilities come before the advice by precedes and not by requires ('Not
+  requires'), hence the pairs. The answer says no edge reaches the advice from the two stage 1
+  capabilities, so they are excluded by any path. Conditions 1, 3 and 4 (a team's question, the
+  outside service, the Contract counsel's approval) rest on contract and tool text and are not
+  tested.

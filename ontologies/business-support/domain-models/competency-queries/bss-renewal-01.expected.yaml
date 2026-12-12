@@ -1,0 +1,25 @@
+question: bss-renewal-01
+kind: dependency
+template: dependency
+start: bss:capability/renewal-and-exit-advice
+must_contain:
+  - {node: pt:capability/team-vendor-management, via: precedes}
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: precedes}
+  - {node: bss:capability/contract-obligation-advice, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/team-vendor-management, via: requires}
+  - {node: mgmt:capability/renewal-and-licence-tracking, via: requires}
+  - {node: bss:capability/contract-obligation-advice, via: requires}
+  - {node: bss:capability/vendor-security-requirements-guidance, via: requires}
+basis: Answer recorded for bss-renewal-01 in competency-questions.md (Procurement Advisory, December 2026)
+note: >-
+  The recorded answer says no capability makes a precondition true by requires: team vendor
+  management and renewal and licence tracking only precede the advice, and it runs beside contract
+  obligation advice (parallel_with), so it waits for neither. It does not wait for a security
+  re-check either: vendor security requirements guidance is joined by no typed edge (Gap 3), so it
+  must not arrive as requires. Whether either should become a precondition is with the steward (Gap
+  1); this file records the files' default. The three preconditions (the team asked, stated the
+  relationship, the advisor approved) are contract and tool text and are not tested. The template
+  has no journey filter, so precedes rows from other journeys (for example vendor performance review
+  guidance, key dependency tracking, security incident response, breach notification) may appear;
+  they are not a failure.

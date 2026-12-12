@@ -1,0 +1,26 @@
+question: bss-method-lifecycle-01
+kind: dependency
+template: dependency
+start: bss:capability/analytics-data-use-guidance
+must_contain:
+  - {node: bss:capability/privacy-requirements-publication, via: requires}
+  - {node: bss:capability/analytics-method-library, via: precedes}
+  - {node: bss:capability/data-catalog-maintenance, via: parallel with}
+  - {node: bss:capability/data-classification, via: parallel with}
+  - {node: bss:capability/service-catalog-publication, via: comes before}
+must_not_contain:
+  - {node: bss:capability/analytics-method-library, via: requires}
+  - {node: bss:capability/analytics-method-library, via: required by}
+  - {node: bss:capability/data-catalog-maintenance, via: requires}
+  - {node: bss:capability/data-classification, via: requires}
+  - {node: bss:capability/service-catalog-publication, via: required by}
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer says Privacy requirements publication is the only requires edge out of the check; the
+  library comes before it (order only); the data catalog and classification run beside it and are a
+  condition of nothing; and the check only precedes Service catalog publication, with no edge to the
+  library's publication at stage 4, so the library must not arrive as required by. Whether the check
+  binds publication was then open (contract open question 3); a later decision on
+  bss.undecided.method-check-before-publication may have changed the library's edge, and the run will
+  show it. The approval by the Analytics methods steward and the error codes are contract and tool
+  text and are not tested.

@@ -1,0 +1,42 @@
+# Competency query bss-team-risk-01 (template: dependency 0.4.0, blocks kept: precedes, triggers,
+# onward required by, onward comes before, onward triggers)
+# What must be true before the Business Support Team's own delivery and budget risks count as
+# reported at 'Collection of risk reports from domains and teams', which capability makes each
+# condition true, what then crosses to Enterprise risk, and can the register record it at stage 2?
+# Start: bss:capability/team-risk-reporting. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/team-risk-reporting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

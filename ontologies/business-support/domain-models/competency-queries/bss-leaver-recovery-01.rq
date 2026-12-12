@@ -1,0 +1,38 @@
+# Competency query bss-leaver-recovery-01 (template: dependency, onward blocks)
+# What must be true before Workplace technology & support can learn whether a legal hold covers a
+# departing person's mailbox and chat at stage 4, which capability makes each condition true, and
+# does the closing of accounts or the release of licences wait on the answer?
+# Start: bss:capability/legal-hold-handling. Follows its outgoing `requires`, incoming `precedes`,
+# `parallel_with` either way, and onward incoming `requires` and outgoing `precedes`.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/legal-hold-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

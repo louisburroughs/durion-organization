@@ -1,0 +1,34 @@
+# Competency query bss-usage-recording-01 (template: dependency 0.4.0; onward required by and comes
+# before blocks kept; triggers, parallel, slot and onward triggers blocks removed)
+# What must be true before a team's training request is recorded as service usage, which capability
+# makes it true, and do the training itself and the follow-up at stage 6 depend on the usage having
+# been recorded?
+# Start: bss:capability/service-usage-recording. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/service-usage-recording> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    # What the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

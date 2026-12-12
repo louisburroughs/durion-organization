@@ -1,0 +1,15 @@
+question: bss-certaudit-01
+kind: dependency
+template: dependency
+start: bss:capability/security-testing
+must_contain:
+  - {node: mgmt:capability/certification-and-external-audits, via: comes before}
+must_not_contain:
+  - {node: mgmt:capability/certification-and-external-audits, via: required by}
+basis: Answer recorded 6 December 2026 (bss-certaudit-01, competency-questions.md)
+note: >-
+  The Answer says the edge to the external audit is precedes, "mere order, not requires", so the audit
+  must not appear as requiring security testing. The five conditions on the Business Support side (a
+  test called for, the standard's requirements, an approved scope, an outside tester, a rating scale)
+  are contract-side and made true by no capability the Answer names. The parallel_with edge to
+  mgmt:capability/control-testing (stage 3) is named in How but not in the Answer and is not followed.

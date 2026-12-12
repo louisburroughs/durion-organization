@@ -1,0 +1,24 @@
+# Competency query bss-vendor-prep-01 (template: dependency 0.4.0; blocks kept: parallel, onward required by)
+# What does Data governance & stewardship contribute to the exit and data-return terms secured at
+# stage 4, and which capability makes each fact it needs available?
+# Start: bss:capability/data-loss-recovery-support. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/data-loss-recovery-support> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

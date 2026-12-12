@@ -1,0 +1,21 @@
+question: bss-initial-budget-01
+kind: dependency
+template: dependency
+start: bss:capability/funding-and-phasing-options
+must_contain:
+  - {node: pt:capability/product-business-model-outline, via: precedes}
+  - {node: pt:capability/operating-budget-planning, via: comes before}
+must_not_contain:
+  - {node: pt:capability/product-business-model-outline, via: requires}
+  - mgmt:capability/capital-allocation
+  - mgmt:capability/funding-envelope-accounting
+basis: Answer recorded 5 December 2026, retested 11 December 2026 (fourth open register bss4-046, bss4-012)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 changed only contract-side conditions
+  (product results no longer a precondition; guarantee 8 on the funding envelope), so the graph
+  half is the 5 December answer. The answer says the capability's only typed edges in this journey
+  are two precedes edges and that no edge reaches the same-stage Management capabilities, so those
+  two are must_not_contain by any path. The three conditions (the team asked, plan and shortfall
+  stated, product results) are contract preconditions with no capability behind them and are not
+  tested. Other precedes edges into the start come from other journeys (the dependency template has
+  no journey filter) and do not make the match fail.

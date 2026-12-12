@@ -1,0 +1,32 @@
+# Competency query bss-build-or-buy-01 (template: dependency)
+# What must be true before a licence clearance record is made at 'Recording of the licence basis',
+# which capability of the journey makes each condition true, and does the purchase at stage 4 or
+# the intake at stage 6 wait on the record?
+# Start: bss:capability/licence-clearance-recording. Follows its outgoing `requires` and incoming
+# `precedes`, and onward incoming `requires` and outgoing `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/licence-clearance-recording> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

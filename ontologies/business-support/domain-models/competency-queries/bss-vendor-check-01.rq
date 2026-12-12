@@ -1,0 +1,24 @@
+# Competency query bss-vendor-check-01 (template: dependency 0.4.0; blocks kept: parallel, onward required by)
+# What must be true before the classification of the data a vendor will touch can be relied on at
+# stage 2, and does applying the vendor security requirements to the vendor wait for it?
+# Start: bss:capability/data-classification. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/data-classification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

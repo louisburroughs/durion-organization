@@ -1,0 +1,19 @@
+question: bss-template-upkeep-01
+kind: dependency
+template: dependency
+start: bss:capability/legal-obligation-tracking
+must_contain:
+  - {node: bss:capability/contract-template-maintenance, via: comes before}
+  - {node: bss:capability/outside-counsel-engagement, via: comes before}
+  - {node: bss:capability/privacy-requirements-publication, via: comes before}
+must_not_contain:
+  - {node: bss:capability/contract-template-maintenance, via: required by}
+basis: Answer recorded 5 December 2026
+note: >-
+  Starts from tracking, not from template maintenance, because the answer turns on tracking's
+  three precedes edges ('Not requires: a review falling due or negotiation experience also starts
+  a revision'), hence the required-by pair. Condition 1 has no maker and the answer names none, so
+  nothing is expected by requires, precedes or triggers into tracking; Gap 3 (no edge among the
+  stage 1 capabilities) and Gap 6 (no edge to service catalog publication) name no maker either and
+  are left out. What crosses (the regulatory terms on the context-map row) is contract and tool
+  text and is not tested.

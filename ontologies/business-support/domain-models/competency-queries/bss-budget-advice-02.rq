@@ -1,0 +1,35 @@
+# Competency query bss-budget-advice-02 (template: placement)
+# Where do building the product-level P&L view and giving expense advice sit, which role is
+# accountable for each, and which rules govern them?
+# Starts: bss:capability/product-p-l-reporting and bss:capability/expense-advice.
+# Kept: contributors block and the direct half of the rules block (neither start fills a slot).
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/product-p-l-reporting>
+    <https://ontology.durion.invalid/bss/capability/expense-advice>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+}

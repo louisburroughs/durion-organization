@@ -1,0 +1,17 @@
+# Competency query bss-budget-cycle-01 (template: dependency 0.4.0, no optional block kept; requires
+# followed one extra step, bounded)
+# What must be true before the Business Support Team's spending can be compared with its operating
+# budget at 'Tracking of actuals against the budget', which capability makes each condition true, and
+# which of the team's actuals does the comparison hold?
+# Start: bss:capability/budget-to-actuals-tracking. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/budget-to-actuals-tracking> }
+  {
+    # What the start requires, and what those require (one extra step: the spend report's own
+    # preconditions).
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+}

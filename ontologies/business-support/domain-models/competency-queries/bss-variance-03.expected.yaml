@@ -1,0 +1,16 @@
+question: bss-variance-03
+kind: impact
+template: impact
+start: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+must_contain:
+  - bss:capability/credit-and-refund-advice
+  - pt:capability/service-credit-and-refund-decisions
+  - mgmt:capability/refund-and-credit-issuance
+basis: Answer recorded 5 December 2026
+note: >-
+  Recorded gap 1 stays in must_contain: mgmt:capability/refund-and-credit-issuance is in stage 2
+  and must be looked at again, but has no governed_by edge to the policy, so it should show as
+  missing. Flagged for retest (fourth open register P-03, P-17, C30, bss4-012) once the cap has its
+  dollar amount; the flag changes error codes and contract clauses, which are not tested here.
+  Delegated limit setting and publication, also governed, are outside stage 2 and dropped by the
+  stage filter.

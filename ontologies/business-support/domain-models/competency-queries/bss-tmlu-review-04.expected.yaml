@@ -1,0 +1,19 @@
+question: bss-tmlu-review-04
+kind: impact
+template: impact
+start: bss:policy/coaching-content-stays-behind-confidentiality-wall
+must_contain:
+  - bss:capability/tmlu-needs-identification
+  - bss:capability/quarterly-tmlu-review-facilitation
+  - bss:capability/tmlu-review
+  - bss:capability/individual-management-coaching
+  - bss:capability/team-coaching
+basis: Answer recorded in competency-questions.md, bss-tmlu-review-04 (December 2026 journey run; the file gives no exact date)
+note: >-
+  Journey bss:journey/quarterly-tmlu-review; slot, stage, documents and terms blocks removed. The
+  Answer gives a closed list of five capabilities, all Business Support's, so five rows are expected
+  and a rise should be read. The Gap notes that pt:capability/tmlu-review, tech:capability/tmlu-review
+  and pt:capability/tmlu-record-keeping are not governed by the policy; that is a finding about the
+  graph, not a question about what a traversal misses, so they are not in must_not_contain. Clauses
+  and error codes are contract text, not tested. Flagged for retest (second open register bss2-010
+  and others): a code the Answer cites was settled and retired; the query does not see codes.

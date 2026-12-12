@@ -1,0 +1,21 @@
+# Competency query bss-long-absence-01 (template: dependency 0.4.0, blocks kept: precedes)
+# What must be true before cover can be arranged at 'Reallocation of responsibilities and cover in
+# the team' for a Business Support Team member on long absence, and which capability of the journey
+# makes each condition true?
+# Start: bss:capability/responsibility-cover-planning. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/responsibility-cover-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

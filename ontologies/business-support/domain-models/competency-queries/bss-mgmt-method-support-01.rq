@@ -1,0 +1,21 @@
+# Competency query bss-mgmt-method-support-01 (template: dependency)
+# What must be true before Management Team members can take marketing or analytics training at
+# stage 3, and which capability makes each condition true?
+# Starts: bss:capability/marketing-training-delivery and bss:capability/analytics-training-delivery.
+# Follows their outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/marketing-training-delivery> <https://ontology.durion.invalid/bss/capability/analytics-training-delivery> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

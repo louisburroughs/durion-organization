@@ -1,0 +1,25 @@
+# Competency query bss-realignment-02 (template: placement 0.4.0, no optional block kept)
+# After a law change, which roles may change, approve or release the onboarding and feedback
+# materials, and may the obligations register or Legal's explanation change or block a release?
+# Starts: bss:capability/onboarding-and-feedback-materials, bss:capability/legal-constraint-explanation,
+# mgmt:capability/obligations-register-publication. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/bss/capability/onboarding-and-feedback-materials>
+    <https://ontology.durion.invalid/bss/capability/legal-constraint-explanation>
+    <https://ontology.durion.invalid/mgmt/capability/obligations-register-publication>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

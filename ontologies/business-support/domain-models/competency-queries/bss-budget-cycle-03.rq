@@ -1,0 +1,24 @@
+# Competency query bss-budget-cycle-03 (template: custom; the impact template 0.4.0 without journey or
+# stage block, plus one block for the journeys that use a governed Business Support capability)
+# If the policy 'Spend reported back to each team' changes, which capabilities, contract clauses,
+# operations and journeys have to be looked at again for the Business Support Team's own budget?
+# Start: mgmt:policy/spend-reported-back-to-each-team. Prefixes are declared by the runner.
+# Labels in ?via: governed_by, journey uses.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/spend-reported-back-to-each-team> }
+  {
+    # A node the rule governs directly, in any graph.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # A journey that uses a Business Support capability the rule governs.
+    ?cap dv:governed_by ?start .
+    FILTER(STRSTARTS(STR(?cap), "https://ontology.durion.invalid/bss/capability/"))
+    ?answer dv:uses ?cap .
+    BIND("journey uses" AS ?via)
+  }
+}

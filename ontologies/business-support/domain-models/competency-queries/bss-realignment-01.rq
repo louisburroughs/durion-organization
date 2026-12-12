@@ -1,0 +1,20 @@
+# Competency query bss-realignment-01 (template: dependency 0.4.0, blocks kept: precedes)
+# What must be true before a revised release of the onboarding and feedback materials can become
+# current after an employment obligation changes, and which capability makes each condition true?
+# Start: bss:capability/onboarding-and-feedback-materials. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/onboarding-and-feedback-materials> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

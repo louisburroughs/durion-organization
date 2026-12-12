@@ -1,0 +1,26 @@
+question: bss-recruiting-partner-privacy-01
+kind: dependency
+template: dependency
+start:
+  - bss:capability/data-protection-impact-checks
+  - bss:capability/vendor-security-requirements-guidance
+must_contain:
+  - {node: bss:capability/recruiting-partner-search, via: requires}
+  - {node: bss:capability/privacy-requirements-publication, via: requires}
+  - {node: bss:capability/vendor-security-requirements, via: requires}
+  - {node: bss:capability/sourcing-options-advice, via: precedes}
+  - {node: bss:capability/vendor-selection-guidance, via: comes before}
+  - {node: pt:capability/team-vendor-management, via: comes before}
+must_not_contain:
+  - {node: bss:capability/sourcing-options-advice, via: requires}
+  - {node: bss:capability/vendor-selection-guidance, via: required by}
+  - {node: pt:capability/team-vendor-management, via: required by}
+basis: Answer recorded 5 December 2026 (bss-recruiting-partner-privacy-01, competency-questions.md)
+note: >-
+  Two starts, as the question asks about the two checks of stage 3: a match proves only that one of
+  them reaches each node (README, Not adopted). The two starts are parallel_with each other, so each
+  returns the other; that row is expected and is not listed. Privacy requirements publication and
+  Vendor security requirements make precondition 2 of each check true in the Answer, and Gap 3
+  records that no typed edge to them was found: they stay in must_contain as requires pairs, so the
+  run shows the gap. Sourcing options advice only precedes; stage 4 does not wait. The team's plan,
+  the vendor's evidence and the error codes are contract-side.

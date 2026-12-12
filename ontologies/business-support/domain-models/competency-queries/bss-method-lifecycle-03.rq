@@ -1,0 +1,21 @@
+# Competency query bss-method-lifecycle-03 (template: impact)
+# When Data Management & Security publishes a changed privacy or data-governance requirement, how does
+# the change reach analytics data-use guidance?
+# Start: bss:policy/privacy-requirements-published-once-for-every-team. Follows incoming
+# `governed_by`, kept where bss:journey/data-policy-change-update uses the node at stages 2 and 3.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/bss/journey/data-policy-change-update> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 2 3 }
+}

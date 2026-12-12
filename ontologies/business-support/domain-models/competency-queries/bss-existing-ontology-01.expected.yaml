@@ -1,0 +1,19 @@
+question: bss-existing-ontology-01
+kind: dependency
+template: dependency
+start: bss:capability/ip-recording
+must_contain:
+  - {node: pt:capability/existing-knowledge-inventory, via: requires}
+  - {node: pt:capability/rag-source-curation, via: requires}
+  - {node: bss:capability/licence-clearance-recording, via: requires}
+  - {node: pt:capability/existing-knowledge-inventory, via: comes before}
+  - {node: pt:capability/ontology-bundle-setup, via: parallel with}
+basis: Answer recorded 6 December 2026
+note: >-
+  The answer names the inventory (condition 2), RAG source curation and licence clearance
+  recording (condition 3) as the capabilities that make the conditions true; Gap 1 and Gap 3 say
+  none is joined to IP recording by requires, so the three requires pairs stay in must_contain and
+  the run shows them missing, which is the gap. The graph's actual edges, recorded in the How and
+  Gaps, are IP recording precedes the inventory (wrong way round for a condition) and parallel_with
+  bundle setup. Condition 1 (the notice of the bundle) has no maker; the IP clauses rest on contract
+  text and are not tested.
