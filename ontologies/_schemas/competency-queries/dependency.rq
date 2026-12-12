@@ -20,7 +20,7 @@
 # used by journey. Spell them exactly so in an expected file's pairs.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start { {{start}} }
   {

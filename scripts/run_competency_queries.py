@@ -5,7 +5,8 @@ semantic-tooling migration).
 A competency query tests the graph half of a competency question. Each one is two files beside the
 team's questions: `ontologies/<team>/domain-models/competency-queries/<question id>.rq` (a SPARQL
 SELECT whose answer is in `?answer`) and `<question id>.expected.yaml` (the sets the answer must and
-must not contain, taken from the recorded Answer). The templates and the format are in
+must not contain, taken from the recorded Answer). A query may also select `?via` (how a node was
+reached) and `?start` (which start reached it); an expected pair may name either or both. The templates and the format are in
 `ontologies/_schemas/competency-queries/README.md`.
 
 A run never changes a question's recorded "Answered today" result. It reports, for each question,
@@ -31,7 +32,7 @@ import pathlib, re, sys, time
 from typing import Literal as Lit
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from rdflib import RDF, RDFS, XSD
 from rdflib.plugins.sparql import prepareQuery
 
@@ -46,10 +47,19 @@ PLACEHOLDER = re.compile(r"\{\{\s*(\w+)\s*\}\}")
 
 
 class ViaEntry(BaseModel):
-    """A node that must (or must not) appear with exactly this `?via` label."""
+    """A node that must (or must not) appear with exactly this `?via` label, reached from exactly this
+    `?start`, or both. A query with several starts selects `?start` so that `start:` can say which one
+    reached the node."""
     model_config = ConfigDict(extra="forbid")
     node: models.NodeId
-    via: str = Field(min_length=1)
+    via: str | None = Field(default=None, min_length=1)
+    start: models.NodeId | None = None
+
+    @model_validator(mode="after")
+    def via_or_start(self):
+        if self.via is None and self.start is None:
+            raise ValueError("a pair names `via`, `start` or both; a node alone is written as its id")
+        return self
 
 
 Entry = models.NodeId | ViaEntry
@@ -68,8 +78,11 @@ class Expected(BaseModel):
     basis: str = Field(min_length=1)
     note: str | None = None
 
-    def uses_via(self) -> bool:
-        return any(isinstance(e, ViaEntry) for e in [*self.must_contain, *self.must_not_contain])
+    def pairs(self) -> list[ViaEntry]:
+        return [e for e in [*self.must_contain, *self.must_not_contain] if isinstance(e, ViaEntry)]
+
+    def starts(self) -> list[str]:
+        return self.start if isinstance(self.start, list) else [self.start]
 
 
 def node_of(entry) -> str:
@@ -77,11 +90,19 @@ def node_of(entry) -> str:
 
 
 def label(entry) -> str:
-    return f"{entry.node} (via {entry.via})" if isinstance(entry, ViaEntry) else entry
+    if not isinstance(entry, ViaEntry):
+        return entry
+    parts = [f"via {entry.via}"] * (entry.via is not None) + [f"from {entry.start}"] * (entry.start is not None)
+    return f"{entry.node} ({', '.join(parts)})"
 
 
-def found(entry, nodes: set[str], pairs: set[tuple[str, str]]) -> bool:
-    return (entry.node, entry.via) in pairs if isinstance(entry, ViaEntry) else entry in nodes
+def found(entry, nodes: set[str], rows: set[tuple[str, str | None, str | None]]) -> bool:
+    """A plain id matches any row with that answer; a pair matches a row whose `?via` and `?start` equal
+    the ones it names (a part it leaves out matches anything)."""
+    if not isinstance(entry, ViaEntry):
+        return entry in nodes
+    return any(node == entry.node and (entry.via is None or via == entry.via)
+               and (entry.start is None or start == entry.start) for node, via, start in rows)
 
 
 def query_dirs():
@@ -150,9 +171,15 @@ def load_pairs(only: set[str]):
                 problems.append(f"{where}.expected.yaml: question is {expected.question}, not {stem}")
             if stem not in known:
                 problems.append(f"{where}: no question {stem} in competency-questions.md")
-            starts = expected.start if isinstance(expected.start, list) else [expected.start]
-            if expected.uses_via() and "via" not in selected:
+            starts = expected.starts()
+            if any(e.via is not None for e in expected.pairs()) and "via" not in selected:
                 problems.append(f"{where}.rq: the expected file names a via label, but the query selects no ?via")
+            if any(e.start is not None for e in expected.pairs()):
+                if "start" not in selected:
+                    problems.append(f"{where}.rq: the expected file names a start, but the query selects no ?start")
+                for e in expected.pairs():
+                    if e.start is not None and e.start not in starts:
+                        problems.append(f"{where}.expected.yaml: {e.node} names start {e.start}, which is not in `start`")
             for node in [*starts, *map(node_of, expected.must_contain), *map(node_of, expected.must_not_contain)]:
                 if node not in ids:
                     problems.append(f"{where}.expected.yaml: no graph node {node}")
@@ -167,16 +194,17 @@ def run(pairs):
     results = []
     for stem, where, query, expected in pairs:
         t = time.time()
-        got, got_pairs = set(), set()
+        got, got_rows = set(), set()
         for row in data.g.query(query):
             value = row.answer if hasattr(row, "answer") else None
             if value is not None and str(value).startswith(ex.BASE + "/"):
                 got.add(ex.to_id(value))
-                via = getattr(row, "via", None) if "via" in row.labels else None
-                if via is not None:
-                    got_pairs.add((ex.to_id(value), str(via)))
-        missing = sorted(label(e) for e in expected.must_contain if not found(e, got, got_pairs))
-        unwanted = sorted(label(e) for e in expected.must_not_contain if found(e, got, got_pairs))
+                via = row.via if "via" in row.labels else None
+                start = row.start if "start" in row.labels else None
+                got_rows.add((ex.to_id(value), None if via is None else str(via),
+                              ex.to_id(start) if start is not None and str(start).startswith(ex.BASE + "/") else None))
+        missing = sorted(label(e) for e in expected.must_contain if not found(e, got, got_rows))
+        unwanted = sorted(label(e) for e in expected.must_not_contain if found(e, got, got_rows))
         results.append((stem, where, expected, got, missing, unwanted, time.time() - t))
     return results
 

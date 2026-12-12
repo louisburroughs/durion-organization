@@ -641,7 +641,7 @@ The 156 queries are 73 dependency, 14 impact, 16 placement, 3 reverse dependency
 - **Labels.** None of the custom queries that build labels from their start has the empty-label fault, but one built its label in a way that only worked for one kind of start, and it now gives each start a fixed label.
 - **Slot.** For `tech-employment-01`, role and pay frameworks is now reached through the common-hiring slot that the Technical capability fills, as the slot block allows; the budget-planning and staffing-need links stay as removed by the 5 December decision.
 
-From the owners' proposals, Knowledge Engineering changed the templates (README version 0.7.0): placement gains an optional block for the subdomains of another team that the start `relates_to`, and the README says that a `?via` label contains no commas (a comma breaks the expected file) and that a label built from part of an id is empty for a start of another kind. It declined a standard "tagged" label form for queries with several starts, because it would be a third label scheme to undo later. It recommends a `?start` column in the runner, with an optional `start:` key in the expected file, as the root cause of most custom queries; that is a runner change, left for The Board to ask for.
+From the owners' proposals, Knowledge Engineering changed the templates (README version 0.7.0): placement gains an optional block for the subdomains of another team that the start `relates_to`, and the README says that a `?via` label contains no commas (a comma breaks the expected file) and that a label built from part of an id is empty for a start of another kind. It declined a standard "tagged" label form for queries with several starts, because it would be a third label scheme to undo later. It recommends a `?start` column in the runner, with an optional `start:` key in the expected file, as the root cause of most custom queries. The Board asked for it on 12 December 2026, and it was added (README version 0.8.0): every template now selects `?start`, an expected pair may name the start that must reach the node, and the files check fails when a pair names a start the file does not list or the query does not select `?start`. The results of all 559 queries are unchanged. The custom queries written before it keep working; moving them to a template is left to their owners.
 
 **Result: 112 of 156 Technical queries match; every one of the 44 differences is explained.** The owners sorted the 50 first-run differences:
 - 22 show only a graph gap that the recorded answer names, as intended.
@@ -650,7 +650,7 @@ From the owners' proposals, Knowledge Engineering changed the templates (README 
 
 Across all four teams' queries, 372 of 559 match.
 
-**Not done.** The recorded results are not re-graded, as in the earlier batches. With this batch, every dependency, impact and placement question in the four teams' files has a query or is set aside with a reason; the `?start` column, a "no link" form of the expected file and the check on `kind` wait for runner changes.
+**Not done.** The recorded results are not re-graded, as in the earlier batches. With this batch, every dependency, impact and placement question in the four teams' files has a query or is set aside with a reason; a "no link" form of the expected file and the check on `kind` still wait for runner changes.
 
 ### Converting the competency questions
 
