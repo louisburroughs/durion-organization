@@ -1,17 +1,17 @@
-# Competency query tech-scouting-04 (template: impact)
+# Competency query tech-scouting-04 (template: custom, from impact)
 # If the invariant 'Consensus, not voting' changes or is ratified, what has to be reviewed in stages
 # 1 and 2 of this journey?
-# Start: pt:invariant/consensus-not-voting. No journey or stage block: the recorded answer also names
-# the Technical capabilities governed beyond this journey, and says MCP specification tracking is not
-# governed, which a stage filter could not show.
+# Start: pt:invariant/consensus-not-voting. Follows incoming `governed_by`, as the impact template
+# does, but keeps only Technical Team capabilities: the recorded answer names the Technical
+# capabilities governed inside and beyond this journey, and says MCP specification tracking is not
+# governed, which the journey or stage filter could not show (it is not a stage of this journey in
+# the graph, and the four beyond it are not used by it). Label "governed_by".
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
-  {
-    # A node the rule governs directly.
-    ?answer dv:governed_by ?start .
-    BIND("governed_by" AS ?via)
-  }
+  ?answer dv:governed_by ?start .
+  FILTER(STRSTARTS(STR(?answer), "https://ontology.durion.invalid/tech/capability/"))
+  BIND("governed_by" AS ?via)
 }
