@@ -2,7 +2,9 @@
 # Which role is accountable for each of the two research methods, and which roles contribute?
 # Starts: tech:capability/agent-conducted-practitioner-interviews ("agent-conducted") and
 # tech:capability/practitioner-observation-method ("observation").
-# Each start carries its own tag in ?via, because the runner has no ?start column yet.
+# Each start carries its own tag in ?via, because the runner has no ?start column yet. The label is
+# built after the UNION, at the end of the group: a BIND inside a UNION branch is evaluated before
+# the VALUES join and cannot see ?tag.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -14,19 +16,20 @@ WHERE {
   {
     # Where it sits: subdomain, then domain.
     ?start dv:part_of+ ?answer .
-    BIND(CONCAT("part_of (", ?tag, ")") AS ?via)
+    BIND("part_of" AS ?link)
   }
   UNION
   {
     # The accountable role.
     ?start dv:owned_by ?answer .
-    BIND(CONCAT("owned_by (", ?tag, ")") AS ?via)
+    BIND("owned_by" AS ?link)
   }
   UNION
   {
     # Contributing roles.
     ?answer dv:relates_to ?start ;
             a dv:Actor .
-    BIND(CONCAT("contributes (", ?tag, ")") AS ?via)
+    BIND("contributes" AS ?link)
   }
+  BIND(CONCAT(?link, " (", ?tag, ")") AS ?via)
 }

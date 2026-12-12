@@ -21,4 +21,8 @@ note: >-
   can only come from Readiness review; the runner still cannot prove which start reached each node.
   The stage-roles block (stage 1) tests the Answer's statement that the assessor and the Mentor are
   the two roles of stage 1; stage 5's roles are not stated in the Answer. Modes, callers and
-  AI-agent limits are props and tool-design text, not tested.
+  AI-agent limits are props and tool-design text, not tested. Retest 12 December 2026 (competency
+  query run, wave 7 batch 4): Readiness review is no longer a stage of the journey: the transfer
+  journeys start at the finding, so stage 1 is now 'Making the member available for selection'
+  and lists only the Talent pathway steward (Technical `decisions-steward-survey.md`, Talent
+  Development 3).

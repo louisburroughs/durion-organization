@@ -22,3 +22,8 @@ note: >-
   precedes (neither the build-or-buy outcome nor the licence record is a condition). Flagged for
   retest (10 December 2026, intake-licence-basis code retired); the expected sets still follow the
   recorded answer. The hand-over, intake check and acceptance are contract and tool-design text.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4) - Component intake now requires
+  Licence clearance record keeping and Build-or-buy evaluation instead of only following them, and
+  the licence record now requires Build-or-buy evaluation (Technical decisions-steward-survey.md,
+  Architecture & Standards 8 - intake requires a licence record and a standing build-or-buy
+  outcome).

@@ -3,7 +3,9 @@
 # interview method or the observation method at stage 2, and which capability makes each true?
 # Starts: tech:capability/agent-conducted-practitioner-interviews ("agent-conducted") and
 # tech:capability/practitioner-observation-method ("observation"), stage 2 of pt:journey/practitioner-research-round.
-# Each start carries its own tag in ?via, because the runner has no ?start column yet.
+# Each start carries its own tag in ?via, because the runner has no ?start column yet. The label is
+# built after the UNION, at the end of the group: a BIND inside a UNION branch is evaluated before
+# the VALUES join and cannot see ?tag.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -15,12 +17,13 @@ WHERE {
   {
     # What the start requires.
     ?start dv:requires ?answer .
-    BIND(CONCAT("requires (", ?tag, ")") AS ?via)
+    BIND("requires" AS ?link)
   }
   UNION
   {
     # What comes before the start without being a precondition.
     ?answer dv:precedes ?start .
-    BIND(CONCAT("precedes (", ?tag, ")") AS ?via)
+    BIND("precedes" AS ?link)
   }
+  BIND(CONCAT(?link, " (", ?tag, ")") AS ?via)
 }

@@ -15,3 +15,8 @@ note: >-
   graph still has no typed edge between Migration method development and Cross-team migration
   method, a gap the query does not test (no node to name). The need stated, the steward's decision
   and the trial status are contract preconditions and guarantees and are not tested.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4) - the edge
+  mgmt:capability/mandatory-cross-team-change-coordination precedes
+  tech:capability/migration-method-development is no longer in the graph; Shared Operations 4
+  (steward survey, carried through in the survey knock-on of 9 December 2026) replaced it with
+  mandatory-cross-team-change-coordination triggers tech:capability/cross-team-migration-method.

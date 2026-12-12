@@ -13,3 +13,7 @@ note: >-
   finding and the Sourcing analyst's decision are contract and tool-design text, which a query does
   not see. Flagged for retest twice (10 December 2026, the vendor-replacement and vendor-failure
   codes retired); the expected sets still follow the recorded answer.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4) - Recommended component watch no
+  longer precedes Shared vendor selection; it now triggers Build-or-buy evaluation, which precedes
+  the selection (Technical decisions-steward-survey.md, Architecture & Standards 13 - the watch's
+  finding triggers Build-or-buy evaluation, which approves a changed recommendation).

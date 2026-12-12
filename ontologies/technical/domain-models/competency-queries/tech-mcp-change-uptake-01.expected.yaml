@@ -16,3 +16,7 @@ note: >-
   generator, the sandbox (a subdomain, not a capability, with no typed edge), the approvals of test
   suites and findings, and the open reference inputs and equivalence criterion are contract and
   tool-design text, outside the graph test.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4). MCP specification tracking now
+  triggers generator validation for other languages instead of preceding it (Technical
+  decisions-steward-survey, AI & Agent Engineering 4, applied as AAE4 in the survey knock-on), so
+  the Answer's precedes edge is no longer in the graph.

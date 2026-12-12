@@ -21,4 +21,8 @@ note: >-
   Flagged for retest (10 December 2026, retired error codes); the retest says a shortfall now
   reaches the Management Team through the reporting by a triggers edge but does not name its
   source, so the "reporting triggered by" rows are returned and not expected. Contract preconditions,
-  operations and error codes are not tested.
+  operations and error codes are not tested. Retest 12 December 2026 (competency query run, wave 7
+  batch 4): Mentor capacity monitoring now `triggers` Advancement and transfer reporting instead of
+  `precedes` it, and the `parallel_with` edge between the reporting and Escalation to Management
+  was removed because escalation follows only a failed consensus (Technical
+  `decisions-steward-survey.md`, Talent Development 6).

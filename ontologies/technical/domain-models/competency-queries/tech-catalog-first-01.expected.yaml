@@ -21,4 +21,7 @@ note: >-
   from this start (the refresh step's own edges to it are not followed here). No journey block,
   so the result also holds the start's edges outside this journey, which the answer does not list.
   Preconditions and error codes of the refresh contract are contract and tools-file text, outside
-  the graph test.
+  the graph test. Retest 12 December 2026 (competency query run, wave 7 batch 4): MCP catalog
+  generation now requires Feature implementation (the catalog is generated after implementation),
+  by the decision Product Ontology 7 (Product Team decisions-steward-survey.md), applied as row
+  "PO 7, 19" of survey-knock-on/pt-product-ontology.md; so stage 6 now comes after stage 7.

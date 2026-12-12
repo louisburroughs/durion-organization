@@ -17,3 +17,7 @@ note: >-
   precondition (an approved version) is made true by the capability itself and has no edge. The
   Gap's Change impact tracing is used by no stage and is left out of both sets. Approval rules,
   callers and the error code are tools-file and contract text, outside the graph test.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4): the edges changed after the
+  answer was recorded. Rule correctness review now precedes the method, and the method is
+  parallel_with Catalog error correction at stage 5 (open register 2, pt2-006, The Board's
+  confirmation 11; FINAL-SET pt-007), so neither is reached as recorded; neither edge is requires.

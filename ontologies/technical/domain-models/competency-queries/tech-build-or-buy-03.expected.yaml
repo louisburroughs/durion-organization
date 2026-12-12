@@ -20,3 +20,7 @@ note: >-
   property support and Records management & retention are catalog and tool-design text, which a
   query does not see. Flagged for retest (10 December 2026, licence-record-authority code retired);
   the expected sets still follow the recorded answer.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4) - the parallel_with edge between
+  the two licence records is gone; Business Support's Licence clearance recording now precedes the
+  Technical licence record (Technical decisions-steward-survey.md, Architecture & Standards 7 - two
+  records, Business Support's authoritative on the licence, advice recorded on receipt).

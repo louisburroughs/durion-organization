@@ -19,3 +19,8 @@ note: >-
   agent to judge. Triggers, parallel, slot, onward, two-step, owner, contributors, rules and
   used-by-journey blocks removed. Preconditions on drafts, approval and published standards and the
   error codes are contract and tool-design text, not tested.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4): Adoption support no longer comes
+  before Standards proposal drafting; following Experimentation & Innovation 7 (Technical
+  decisions-steward-survey.md, a packaged innovation reaches a standard proposal only through the
+  pattern catalog once proven in use), the graph has Adoption support precedes Pattern catalog
+  curation instead.

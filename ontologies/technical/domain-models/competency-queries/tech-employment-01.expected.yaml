@@ -14,4 +14,8 @@ note: >-
   from the recorded Answer anyway. mgmt:capability/role-and-pay-frameworks is a recorded gap (the
   published role has no requires edge), kept so the run shows it as missing. The budget
   confirmation, the Membership coordinator's approval and the error codes are contract and
-  tool-design text and are not tested.
+  tool-design text and are not tested. Retest 12 December 2026 (competency query run, wave 7
+  batch 4): the graph no longer holds hiring-within-corporate-procedures requires
+  operating-budget-planning or staffing-needs-planning precedes it; both were removed with the
+  decision of 5 December 2026 that there is no budget confirmation (Management domain map,
+  Decisions from review; applied in hiring-consolidation.md).

@@ -22,3 +22,7 @@ note: >-
   Q-119) to use MCP tool catalog generation and Business Support's security policy, so the
   "precedes (incorporation)" pair may show as missing; the owning agent judges it. Sandbox testing,
   the maintainer's approval and the error codes are contract text, not tested.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4): MCP tool catalog generation no
+  longer comes before Security policy incorporation; following C-30 item 3 (open register 2, Q-119
+  option B), Security policy incorporation left stage 3 of this journey and MCP tool catalog
+  generation was added to it, and no edge joins the two now.

@@ -15,4 +15,7 @@ note: >-
   closed TMLU record or approval is a precondition, hence the requires pairs for TMLU record
   keeping (stage 4) and membership change handling (stage 2). The precondition of something to
   plan from, the Work coordinator taking the draft up and the error codes are contract and
-  tool-design text and are not tested.
+  tool-design text and are not tested. Retest 12 December 2026 (competency query run, wave 7
+  batch 4): team-work-planning now requires responsibility-allocation instead of following it in
+  order only (Technical decisions-steward-survey.md, Team Management 6, replanning requires
+  reallocation).

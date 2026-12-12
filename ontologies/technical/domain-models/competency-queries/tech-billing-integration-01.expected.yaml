@@ -27,3 +27,8 @@ note: >-
   Billing integration operation, and none is requires. Flagged for retest (10 December 2026,
   adoption-confirmation code retired); the expected sets still follow the recorded answer. The
   drafting, approval, register entry and adoption conditions are contract and tool-design text.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4) - Component maintenance and
+  release now triggers the Recommendation and adoption register instead of preceding it, and
+  Standard billing integration now precedes Component maintenance and release (Technical
+  decisions-steward-survey.md, Architecture & Standards 10 - the standard billing integration is
+  released through Component maintenance and release with one approval).

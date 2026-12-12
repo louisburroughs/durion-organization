@@ -23,4 +23,7 @@ note: >-
   with or governs. The must_not_contain pairs come from the Answer and Gap (the selection reaches the
   hand-over only as precedes; neither capability is a precondition of the other). The hand-over's
   preconditions 2 and 3, the membership preconditions, the move date and every error code are
-  contract and tool-design text, not tested.
+  contract and tool-design text, not tested. Retest 12 December 2026 (competency query run, wave 7
+  batch 4): Membership change handling now `requires` Member transfer handover, and the
+  `parallel_with` edge between them is gone (Technical `decisions-steward-survey.md`, Team
+  Management 6: membership adjustment requires the hand-over).
