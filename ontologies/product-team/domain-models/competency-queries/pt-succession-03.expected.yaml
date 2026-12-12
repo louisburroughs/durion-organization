@@ -13,4 +13,14 @@ must_not_contain:
   - tech:capability/customer-off-boarding-automation-tooling
   - pt:capability/product-retirement-execution
 basis: Answer recorded 5 December 2026
-note: Journey block removed because the question asks about every team. The Answer is a closed list of two nodes; expect 2 rows. The question also asks which it would miss, and the recorded Answer and Gap name the six in must_not_contain as not reached although the rule's statements name their work; if a governed_by edge is added to any of them, the owning agent revisits this file. The comparison with the retention rule is not tested.
+note: >-
+  Journey block removed because the question asks about every team. The Answer is a closed list of
+  two nodes. The question also asks which it would miss, and the recorded Answer and Gap name the six
+  in must_not_contain as not reached although the rule's statements name their work; the
+  must_not_contain choice is left to the Knowledge Engineering review. The comparison with the
+  retention rule is not tested.
+  Retest 12 December 2026 (wave 7 run): the graph has changed since the Answer. Customer environment
+  closure, Off-boarding process development and Customer off-boarding automation tooling are now
+  governed_by the rule, so three of the Gap's missing edges are closed; Subscription order handling,
+  Subscription-end data handling and Product retirement execution are still not reached. The sets
+  keep the recorded Answer until the question is retested.

@@ -10,4 +10,15 @@ must_contain:
 must_not_contain:
   - {node: pt:capability/tmlu-review, via: requires}
 basis: Answer recorded 5 December 2026
-note: Two starts; the review row arrives from the removal decision. The recorded answer says the edge from the review to the removal is precedes, 'mere order', and the removal takes nothing it depends on, hence the pairs. It names TMLU record keeping as making precondition 1 true, while the recorded Gap says no typed edge joins the review to it; it is kept, by any path, to show that gap. The occasion (precondition 2) comes from a subdomain, and the review conversation (precondition 3) from people, so neither is a node; the mutual sources of the two tool designs are tool-design text, not tested.
+note: >-
+  Two starts; the review row arrives from the removal decision. The recorded answer says the edge from
+  the review to the removal is precedes, 'mere order', and the removal takes nothing it depends on,
+  hence the pairs. It names TMLU record keeping as making precondition 1 true, while the recorded Gap
+  says no typed edge joins the review to it; it is kept, by any path, to show that gap (the recorded
+  gap). The occasion (precondition 2) comes from a subdomain, and the review conversation
+  (precondition 3) from people, so neither is a node; the mutual sources of the two tool designs are
+  tool-design text, not tested. Retest 12 December 2026 (pt-management): the graph changed since the
+  Answer. Member removal from team now requires TMLU review ('a TMLU review or direct renegotiation is a
+  condition before the team decides a member's removal'; steward survey, Management 10) and triggers it
+  (raised first, then reviewed; Management 12); the precedes edge the Answer read is gone. The tmlu-review
+  pairs are left as recorded until the knowledge steward re-grades.

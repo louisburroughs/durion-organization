@@ -7,4 +7,13 @@ must_contain:
 must_not_contain:
   - {node: bss:capability/breach-notification, via: requires}
 basis: Answer recorded 6 December 2026
-note: The graph holds only precedes (mere order) from Breach notification. Support request handling is used by many journeys, so the result is long and a match proves only the pair; the via labels carry the test. The recorded decision to notify, the notifying party and the missing context-map row are contract and tool-design text and are not tested.
+note: >-
+  The graph held only precedes (mere order) from Breach notification. Support request handling is
+  used by many journeys, so the result is long and a match proves only the pair; the via labels
+  carry the test. The recorded decision to notify, the notifying party and the missing context-map
+  row are contract and tool-design text and are not tested.
+  Retest 12 December 2026 (wave 7 run): the graph has changed since the Answer. The precedes edge to
+  Support request handling is gone; the breach notice now sits in
+  pt:capability/customer-breach-notice-delivery, which requires Breach notification (open-register-2
+  pt2-001). The sets keep the recorded Answer, so the run shows the difference until the question is
+  retested from the new capability.

@@ -7,4 +7,13 @@ must_contain:
 must_not_contain:
   - pt:capability/customer-off-boarding
 basis: Answer recorded 6 December 2026
-note: The Answer is a closed list of one capability; expect 1 row. Customer off-boarding records the reasons for leaving (personal data) yet is not governed by this policy, which is the 'handling it would miss' the question asks for; the recorded Gap leaves open whether the edge is missing or deliberate, so if an edge is added the owning agent revisits this file. The personal_data flags and the contracts' Rules enforced are not tested.
+note: >-
+  The Answer is a closed list of one capability; expect 1 row. Customer off-boarding records the
+  reasons for leaving (personal data) yet was not governed by this policy, which is the 'handling it
+  would miss' the question asks for. The must_not_contain choice for a 'which would it miss'
+  question is left to the Knowledge Engineering review. The personal_data flags and the contracts'
+  Rules enforced are not tested.
+  Retest 12 December 2026 (wave 7 run): the graph has changed since the Answer. Customer
+  off-boarding is now governed_by the policy, so the recorded Gap is closed and the node is returned
+  although must_not_contain lists it. The sets keep the recorded Answer until the question is
+  retested.

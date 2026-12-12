@@ -7,4 +7,14 @@ must_contain:
   - {node: bss:capability/kaizen-and-gemba-walk-organization, via: requires}
   - pt:capability/consensus-decision-making
 basis: Answer recorded 6 December 2026
-note: Precedes and triggers blocks removed (the answer names preconditions only); the requires branch uses the bounded path dv:requires/dv:requires? to reach what Team process improvement requires. The recorded Gap says Team process improvement has no requires edge to Consensus decision-making, so a traversal never reaches the consensus precondition 1 rests on; it is kept, by any path, to show that gap. Preconditions 3 and 4 have no capability; the conditional input and the error codes are tool-design text, not tested.
+note: >-
+  Precedes and triggers blocks removed (the answer names preconditions only); the requires branch uses
+  the bounded path dv:requires/dv:requires? to reach what Team process improvement requires. The
+  recorded Gap says Team process improvement has no requires edge to Consensus decision-making, so a
+  traversal never reaches the consensus precondition 1 rests on; it is kept, by any path, to show that
+  gap. Preconditions 3 and 4 have no capability; the conditional input and the error codes are
+  tool-design text, not tested. Retest 12 December 2026 (pt-management): the graph changed since the
+  Answer. The edge to bss:capability/kaizen-and-gemba-walk-organization is now triggers ('Sharing an
+  improvement can start a kaizen or gemba walk'; steward survey, Coaching & Advice 9 and 10), which
+  settles the disagreement the recorded Gap named; the requires pair is left as recorded until the
+  knowledge steward re-grades.

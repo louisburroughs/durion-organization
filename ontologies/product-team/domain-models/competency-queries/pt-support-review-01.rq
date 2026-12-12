@@ -14,8 +14,9 @@ WHERE {
   }
   UNION
   {
-    # What comes before the start without being a precondition.
-    ?answer dv:precedes ?start .
+    # What comes before the start without being a precondition, directly or through one earlier
+    # stage (stage 1 before stage 2 before the design at stage 3).
+    ?answer dv:precedes/dv:precedes? ?start .
     BIND("precedes" AS ?via)
   }
 }
