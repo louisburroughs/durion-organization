@@ -2,7 +2,8 @@
 # What must be true before a support service design takes effect, and which capability makes each
 # of those things true?
 # Start: pt:capability/support-service-design. Follows its outgoing `requires` and incoming
-# `precedes`. One node per row, in ?answer.
+# `precedes`, bounded to two steps (`dv:precedes/dv:precedes?`) because the recorded answer puts
+# stages 1 and 2 before the design by order. One node per row, in ?answer.
 
 SELECT DISTINCT ?answer ?via
 WHERE {

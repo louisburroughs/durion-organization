@@ -10,4 +10,11 @@ must_not_contain:
   - {node: pt:capability/support-performance-measurement, via: requires}
   - {node: pt:capability/support-demand-planning, via: requires}
 basis: Answer recorded 6 December 2026
-note: Precondition 2 is made true by Consensus decision-making, but the recorded Gap says Support service design has no requires edge at all (its edge to consensus is an outgoing precedes), so the requires pair is kept to show the gap. Support performance measurement and Support demand planning only precede (conditional inputs at a review). The trigger (precondition 1) has no capability and is not tested.
+note: >-
+  Precondition 2 is made true by Consensus decision-making, but the recorded Gap says Support
+  service design has no requires edge at all (its edge to consensus is an outgoing precedes), so the
+  requires pair is kept to show the recorded gap. Support performance measurement (stage 1) and
+  Support demand planning (stage 2) come before the design by order only; the graph holds stage 1
+  before stage 2 and stage 2 before the design, so the precedes block follows a bounded two-step
+  path (fixed after the wave 7 run of 12 December 2026, which followed one step and missed stage 1).
+  The trigger (precondition 1) has no capability and is not tested.

@@ -11,4 +11,13 @@ must_contain:
 must_not_contain:
   - {node: pt:capability/subscription-order-handling, via: requires}
 basis: Answer recorded 6 December 2026
-note: The changed subscription comes only by precedes into stage 5, deliberately not requires (Answer and Gap). Approved knowledge publishing makes training precondition 2 true; the Answer names no edge type, so it is a plain id. Training precondition 1 rests on onboarding's guarantee 5, but the recorded Gap says the two are only parallel_with, so the requires pair is kept to show the gap. Customer integration building requires Customer onboarding, an incoming edge this template does not follow; the configuration, migration and course-material approvals are contract and tool-design text.
+note: >-
+  The changed subscription comes only by precedes into stage 5, deliberately not requires (Answer
+  and Gap). Training precondition 1 rests on onboarding's guarantee 5, but the recorded Gap says the
+  two are only parallel_with, so the requires pair is kept to show the recorded gap. Approved
+  knowledge publishing makes training precondition 2 true (Answer), and the wave 7 run of
+  12 December 2026 found no typed edge between it and Customer training delivery; the recorded Gap
+  does not name this, so it is a gap the Answer implies and the run shows, kept so that it shows
+  until the owning agent decides whether an edge is needed. Customer integration building requires
+  Customer onboarding, an incoming edge this template does not follow; the configuration, migration
+  and course-material approvals are contract and tool-design text.
