@@ -633,7 +633,7 @@ Sets or revises the product's prices and plans within the team pricing limit and
 | --- | --- | --- | --- |
 - **Branch** *above-limit-price*: the price is outside the team's pricing limit (stages 4 to 4, then rejoins at stage 5; decided: BOARD-ANSWERS.md, D-13 (confirmed), 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md)). Its route is shown in the stages as *above-limit-price:*.
 | 1 | Gathering of market, usage and cost evidence | Market and competitor analysis, Customer analysis, Usage analysis | Business analyst, Pricing steward |
-| 2 | Design of the plans and their service levels | Plan and subscription design, Customer contract register | Pricing steward, Account executive, Business analyst |
+| 2 | Design of the plans and their service levels | Plan and subscription design, Plan service level confirmation, Customer contract register | Pricing steward, Account executive, Business analyst, Site reliability engineer |
 | 3 | Setting of prices with pricing advice | Price setting, Pricing advice (Business Support Team), Budget and limit guidance (Business Support Team) | Pricing steward, Pricing and budget advisor (Business Support Team) |
 | 4 | Check against the team pricing limit<br>*Gap:* The pricing limit is not yet set by Governance or published (form: P-31). Outside the limit only (branch above-limit-price): the chief executive officer approves the one price as a recorded exception, which the Corporate secretary records and returns to the team, and the limit is unchanged; or declines it with reasons, and the team revises the price at stage 3 (R-31, third open register, 10 December 2026). | Delegated limit setting (Management Team), Delegated limits publication (Business Support Team), Service catalog publication (Business Support Team), Price setting<br>*above-limit-price:* Above-limit price decision (Management Team) as well | Pricing steward, Service catalog owner (Business Support Team)<br>*above-limit-price:* Pricing steward, Service catalog owner (Business Support Team), Chief executive officer (CEO) (Management Team), Corporate secretary (Management Team) |
 | 5 | Team agreement of prices and plans | Consensus decision-making, Team decision record | Consensus facilitator, Pricing steward |
@@ -2376,6 +2376,4 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-1 of this team's 182 capabilities are used by no journey of any team:
-
-- **Plan service level confirmation** (SRE)
+Every one of this team's 182 capabilities is used by at least one journey.

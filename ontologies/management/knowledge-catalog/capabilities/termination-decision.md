@@ -31,8 +31,9 @@ From the graph's `relates_to` edge and the context map: a termination case draws
 
 Candidates from the graph; none is agreed.
 
-- Deciding: **the Chief executive officer and the Chief technology officer together, by consensus** (`mgmt:role/chief-executive-officer`, `mgmt:role/chief-technology-officer`). If they cannot agree they seek advice, and neither breaks the tie. A C-level executive's termination goes to the board (`mgmt:role/board-member`). Decided 7 December 2026 (steward survey Human Resources 1; Management domain map, Decisions from review, "Who decides a termination?"; founder intention I-12). The graph does not yet give the capability an accountable role.
-- Contributing: Employment and separation officer (`mgmt:role/employment-and-separation-officer`; preparation of the termination case from the original TMLU held by Governance); Employee relations investigator (`mgmt:role/employee-relations-investigator`; investigation findings behind a conduct-based case).
+- Deciding: **the Chief executive officer and the Chief technology officer together, by consensus** (`mgmt:role/chief-executive-officer`, `mgmt:role/chief-technology-officer`). If they cannot agree they seek advice, and neither breaks the tie. A C-level executive's termination goes to the board (`mgmt:role/board-member`). Decided 7 December 2026 (steward survey Human Resources 1; Management domain map, Decisions from review, "Who decides a termination?"; founder intention I-12).
+- Accountable: Employment and separation officer (`mgmt:role/employment-and-separation-officer`; prepares and records the termination case from the original TMLU held by Governance). The Board, 12 December 2026: the owner of the capability, while the decision stays with the deciders above, so neither founder becomes a tie-breaker.
+- Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`; investigation findings behind a conduct-based case).
 - In `mgmt:journey/management-member-complaint`, stage 5, the Chief executive officer, the Chief technology officer and the Board member are the roles at the decision on the outcome, where this capability is used.
 
 ## How it is done

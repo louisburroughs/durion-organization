@@ -18975,11 +18975,9 @@ edges:
     type: relates_to
     props:
       role: "Role and base-pay terms from the published frameworks"
-  - from: mgmt:role/employment-and-separation-officer
-    to: mgmt:capability/termination-decision
-    type: relates_to
-    props:
-      role: "Preparation of the termination case from the original TMLU held by Governance"
+  - from: mgmt:capability/termination-decision
+    to: mgmt:role/employment-and-separation-officer
+    type: owned_by
   - from: mgmt:role/employee-relations-investigator
     to: mgmt:capability/termination-decision
     type: relates_to
