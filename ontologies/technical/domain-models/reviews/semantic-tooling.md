@@ -517,6 +517,23 @@ These are listed, not fixed: the plan's exit asks that each finding be sorted, a
 
 Exit criteria met: the shapes run on all graphs, every finding is sorted, and no shape bug is left. With waves 5 and 6 both done, this is the "initial validation" The Board's amendment refers to, so wave 8 (port the existing checks, side by side) may start: its other entry condition, Governance's decision allowing shapes in CI, is recorded. Wave 7 (competency queries) may start too: it needs wave 5 and steward question M1, both done.
 
+### Wave 7 result: the pilot (12 December 2026)
+
+Wave 7 has started with its pilot, the 24 questions of the journey *Hiring a team member* (`pt:journey/member-hiring`). The batches by team follow in later pull requests.
+
+- **Templates** (Knowledge Engineering, as M1 decided): `ontologies/_schemas/competency-queries/`, with `dependency.rq`, `impact.rq`, `placement.rq` and a README on the format. After reviewing the pilot, Knowledge Engineering added a list of starting nodes, document and term blocks in impact, a stage-roles block in placement, and a rule against weak matches (README version 0.2.0).
+- **Runner:** `python3 scripts/run_competency_queries.py` builds the RDF export in memory, runs each query and compares its answer with the expected file; it writes a report to `build/competency-queries/report.md`, which is not committed. A run never changes a question's recorded result. With `--check-files` it only checks that every query and expected file can run (syntax, ids, pairs), without the export.
+- **Queries** (the owning agents, as M1 decided): 14 of the 24 questions are of a kind a query can test (dependency, impact, placement); `pt-management` wrote `pt-hiring-01` to `05`, `bss-people-enablement` wrote `bss-hiring-01` to `04`, and `mgmt-human-resources` wrote `mgmt-hiring-01` to `05`. Knowledge Engineering reviewed every one, and the owners acted on the review. The other 10 (exception and hand-over) stay tested by reading, as the plan expected.
+- **Speed:** a whole run takes about 20 seconds, nearly all of it the export.
+
+**Result: 10 of 14 match; the 4 differences are all explained.** Each reproduces a graph gap its recorded answer names, as its owner intended: `bss-hiring-01` (no edge to hiring and interviewing training), `bss-hiring-04` (no edge from the Membership coordinator), `mgmt-hiring-02` (no edge between the stage-7 set-up and the agreement or eligibility check) and `pt-hiring-02` (no `requires` edge from consensus to responsibility allocation). The first run also found that the graph has moved since the answers were recorded on 4 December: a later decision put eligibility verification before the agreement (`mgmt-hiring-01`, mgmt-094), and the edges behind three recorded gaps have been added (`mgmt-hiring-03`, `mgmt-hiring-04`, `pt-hiring-04`); and the policy in `bss-hiring-02` now governs about 11 more nodes than its recorded list. The owners updated their expected files and added a dated retest note under each question; no recorded result was changed. Removing the `requires` edges of member selection, or the owner of budget planning, from a copy of the data made `pt-hiring-01` and `pt-hiring-05` differ, as they should.
+
+**In CI.** As Governance decided (11 December 2026): `--check-files` runs in the main job, so a query file that cannot run fails it; the full run is a separate job whose result never fails CI.
+
+**Before the batches** (Knowledge Engineering's recommendations, not done): compare (answer, path) pairs where the expected file asks, so a query can show that something only comes before a capability and is not a precondition (`pt-hiring-01`, `pt-hiring-02`); and a fourth template, "reverse dependency" (incoming `requires` and `precedes`), which `mgmt-hiring-04` needed. Both need a runner change.
+
+The pilot's exit criterion is met. Next: the batches by team, about 100 questions each, until the 576 convertible questions are done or set aside with a reason.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

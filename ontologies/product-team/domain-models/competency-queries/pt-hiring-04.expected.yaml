@@ -1,0 +1,14 @@
+question: pt-hiring-04
+kind: impact
+template: impact
+start: mgmt:policy/hire-approval-on-published-conditions
+must_contain:
+  - pt:capability/member-selection-and-hiring
+  - mgmt:capability/new-hire-intake
+  - mgmt:capability/offer-of-employment
+  - mgmt:capability/conditions-of-employment-publication
+  - mgmt:capability/employment-eligibility-verification
+  - mgmt:capability/pre-employment-background-check
+  - mgmt:subdomain/talent-acquisition
+basis: Answer recorded 4 December 2026
+note: Journey block removed, as the recorded How follows governed_by in all graphs; the Management nodes are the graph part of the answer. pt:capability/member-selection-and-hiring is the team side the answer finds in its contract (guarantee 5); the recorded Gap (4 December 2026) said it had no governed_by edge to this policy; the pilot run of 12 December 2026 matched, so that edge now exists and the graph gap is closed. It stays in must_contain as part of the answer. The graph has no edge for pt:policy/team-selects-its-own-members 'depends on rules held elsewhere', so that part is catalog text and not tested.

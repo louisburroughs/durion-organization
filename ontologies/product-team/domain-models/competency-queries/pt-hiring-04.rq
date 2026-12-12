@@ -1,0 +1,20 @@
+# Competency query pt-hiring-04 (template: impact, journey block removed)
+# If the Management Team's policy 'hire approval on published conditions only' changed, what on
+# the team's side of the journey would change?
+# Start: mgmt:policy/hire-approval-on-published-conditions. Follows incoming `governed_by` in all
+# graphs, also through a slot (`is_a`). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/mgmt/policy/hire-approval-on-published-conditions> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:is_a ?slot .
+    ?slot dv:governed_by <https://ontology.durion.invalid/mgmt/policy/hire-approval-on-published-conditions> .
+    BIND("is_a slot" AS ?via)
+  }
+}

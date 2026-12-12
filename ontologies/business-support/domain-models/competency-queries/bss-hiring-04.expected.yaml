@@ -1,0 +1,17 @@
+question: bss-hiring-04
+kind: placement
+template: placement
+start: bss:capability/non-hire-record-disposal
+must_contain:
+  - bss:subdomain/candidate-screening-support
+  - bss:domain/people-enablement
+  - bss:role/candidate-screener
+  - pt:role/membership-coordinator
+basis: Answer recorded 4 December 2026 (bss-hiring-04, competency-questions.md)
+note: >-
+  pt:role/membership-coordinator is named in the Answer only as a stage-7 role of
+  pt:journey/member-hiring; Gap 2 records that no contributing role relates_to the capability, so it
+  is expected to appear as a difference (bss:role/records-manager is named only in the Gap and is left
+  out). The governing rule is not in the sets: Gap 1 records that no Rule node exists for the
+  retention and legal-hold rules. The capability's own relates_to links to Records management &
+  retention and Privacy & data protection are not placement and are not followed.

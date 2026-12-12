@@ -1,0 +1,22 @@
+# Competency query pt-hiring-03 (template: impact)
+# If the invariant 'consensus, not voting' changed, which capabilities used by the hiring journey
+# would have to be reviewed, in every team?
+# Start: pt:invariant/consensus-not-voting; journey: pt:journey/member-hiring. Follows incoming
+# `governed_by`, also through a slot (`is_a`), kept where the journey `uses` the node.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:is_a ?slot .
+    ?slot dv:governed_by <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> .
+    BIND("is_a slot" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/member-hiring> dv:uses ?answer .
+}

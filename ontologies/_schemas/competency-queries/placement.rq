@@ -1,0 +1,47 @@
+# Competency query template: placement
+# Question shape: "Where does this capability sit, and which role is accountable for it?"
+# Answer: the subdomain and domain above the start (`part_of`, followed up to the domain) and the
+# role it is `owned_by`. One node per row, in ?answer.
+#
+# To fill in: replace the start placeholder with the capability's full IRI, e.g.
+#   <https://ontology.durion.invalid/pt/capability/operating-budget-planning>
+# If the question starts from a journey stage, look up which capability that stage uses and start
+# there. Remove any OPTIONAL BLOCK the question does not need, comment and all.
+# The stage-roles block returns the roles a journey lists for one stage (props.stages[].roles), which
+# are not edges to the capability. Keep it only if the question asks for them: the runner ignores
+# ?via, so a stage role would hide a contributing role that is missing from the graph.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { {{start}} }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  # OPTIONAL BLOCK contributors: keep if the question also asks for contributing roles
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  # END OPTIONAL BLOCK contributors
+  # OPTIONAL BLOCK stage roles: keep if the question asks which roles a journey stage lists.
+  # {{journey}} is the journey's full IRI; {{stage}} is the stage's number, e.g. 2.
+  UNION
+  {
+    {{journey}} dvp:stage ?stageNode .
+    ?stageNode dvp:order {{stage}} ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+  # END OPTIONAL BLOCK stage roles
+}

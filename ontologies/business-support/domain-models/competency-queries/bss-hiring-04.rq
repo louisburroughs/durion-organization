@@ -1,0 +1,28 @@
+# Competency query bss-hiring-04 (template: placement 0.2.0, contributors block kept, stage-roles
+# block removed so that a missing contributing role stays visible)
+# Where does the disposal of the records of candidates who were not hired sit, which role is
+# accountable, which roles contribute, and which rule governs it?
+# Start: bss:capability/non-hire-record-disposal. Prefixes are declared by the runner.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/capability/non-hire-record-disposal> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    # Contributing roles.
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

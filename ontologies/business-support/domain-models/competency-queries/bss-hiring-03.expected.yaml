@@ -1,0 +1,17 @@
+question: bss-hiring-03
+kind: impact
+template: impact
+start:
+  - mgmt:policy/published-roles-and-base-pay
+  - bss:policy/people-practice-materials-follow-management-frameworks
+must_contain:
+  - bss:capability/role-and-pay-framework-alignment
+  - bss:capability/hiring-and-interviewing-training
+basis: Answer recorded 4 December 2026 (bss-hiring-03, competency-questions.md)
+note: >-
+  Graph half only: the Answer's two capabilities are both governed by the framework policy and both
+  require mgmt:capability/role-and-pay-frameworks. 12 December 2026 (Knowledge Engineering review): the
+  pilot returned 56 rows, a weak match; the query now keeps only governed nodes that also require the
+  frameworks, and adds the second rule from How as a start list. Expect a short closed list; a rise
+  shows new dependants. How People Enablement learns of a change (Gap 1) and what happens to an open
+  vacancy (Gap 2, bss.undecided.framework-change-during-open-vacancy) are contract-side.

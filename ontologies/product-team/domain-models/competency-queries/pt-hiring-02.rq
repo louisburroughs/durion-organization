@@ -1,0 +1,13 @@
+# Competency query pt-hiring-02 (template: custom)
+# What brings a membership gap to the team's decision at stage 1, and does the consensus decision
+# depend on the allocation that surfaced the gap?
+# Start: pt:capability/consensus-decision-making. Returns a capability only when it both triggers
+# the consensus decision and is required by it, so a missing edge on either side shows as a
+# difference. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  ?answer dv:triggers <https://ontology.durion.invalid/pt/capability/consensus-decision-making> .
+  <https://ontology.durion.invalid/pt/capability/consensus-decision-making> dv:requires ?answer .
+  BIND("triggers and required by" AS ?via)
+}

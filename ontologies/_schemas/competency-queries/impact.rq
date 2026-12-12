@@ -1,0 +1,54 @@
+# Competency query template: impact
+# Question shape: "If this rule changed, which capabilities used by this journey would have to be
+# reviewed?"
+# Answer: the nodes governed by the rule (incoming `governed_by`), kept only where the journey
+# uses them (`uses`). One node per row, in ?answer.
+#
+# To fill in: replace the start placeholder with the rule's full IRI (a policy or invariant), e.g.
+#   <https://ontology.durion.invalid/pt/invariant/consensus-not-voting>
+# and the journey placeholder with the journey's full IRI, e.g.
+#   <https://ontology.durion.invalid/pt/journey/member-hiring>
+# If the question starts from several rules, list their IRIs inside the VALUES braces, separated by
+# spaces.
+# Remove any OPTIONAL BLOCK the question does not need, comment and all. A question about every
+# node the rule governs, not one journey's, removes the journey block (the template stays `impact`).
+# The documents and terms blocks find nodes no journey uses, so the journey block would drop them:
+# keep them only without the journey block.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { {{start}} }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  # OPTIONAL BLOCK slot: keep to reach a capability that fills a slot (`is_a`) the rule governs
+  UNION
+  {
+    ?answer dv:is_a ?slot .
+    ?slot dv:governed_by ?start .
+    BIND("is_a slot" AS ?via)
+  }
+  # END OPTIONAL BLOCK slot
+  # OPTIONAL BLOCK documents: keep if the question asks which specifications and contracts to review
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+  # END OPTIONAL BLOCK documents
+  # OPTIONAL BLOCK terms: keep if the question asks which glossary terms the rule touches
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Concept .
+    BIND("term" AS ?via)
+  }
+  # END OPTIONAL BLOCK terms
+  # OPTIONAL BLOCK journey: remove if the question is not about one journey
+  {{journey}} dv:uses ?answer .
+  # END OPTIONAL BLOCK journey
+}

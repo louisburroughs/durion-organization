@@ -1,0 +1,13 @@
+question: mgmt-hiring-02
+kind: dependency
+template: dependency
+start:
+  - mgmt:capability/payroll-processing
+  - mgmt:capability/payroll-tax-withholding
+  - mgmt:capability/benefits-administration
+must_contain:
+  - mgmt:capability/employment-agreements
+  - mgmt:capability/employment-eligibility-verification
+  - mgmt:capability/employee-record-keeping
+basis: Answer recorded 4 December 2026 (mgmt-hiring-02, answered partly)
+note: Starts from the three capabilities of the set-up stage (new-hire-employment stage 7); changed 12 December 2026 from template custom to dependency with a start list (templates 0.2.0). The recorded answer comes from stage order only (stages 4, 5, 6 before stage 7); the recorded Gap says no requires or precedes edge joins these capabilities, so the expected nodes are kept to show that gap. On the pilot (12 December 2026) agreements and eligibility verification were missing, as intended. Whether unverified eligibility blocks set-up is not stated.

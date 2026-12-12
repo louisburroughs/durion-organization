@@ -19,6 +19,8 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** mgmt:role/employment-and-separation-officer
 - **Answered today:** yes
 - **How:** Start at mgmt:capability/employment-agreements in ontologies/management/knowledge-graph/graph.yaml; follow outgoing `requires`, then incoming `precedes`; then the `requires` of mgmt:capability/new-hire-intake. Confirm in ontologies/management/knowledge-catalog/contracts/new-hire-intake.md (Preconditions, Guarantee 4).
+- **Query:** [competency-queries/mgmt-hiring-01.rq](competency-queries/mgmt-hiring-01.rq)
+- **Retest (12 December 2026, query):** The graph now has eligibility verification `precedes` the agreement (open-register/FINAL-SET.md mgmt-094, 9 December 2026), so the sentence above that eligibility verification is not a precondition is out of date. The expected file follows the decision.
 - **Answer:** The hire is approved at intake (employment-agreements requires mgmt:capability/new-hire-intake: 'An agreement is prepared only for a hire approved at intake') and the role and rate are published (requires mgmt:capability/role-and-pay-frameworks). Intake in turn requires pt:capability/member-selection-and-hiring and mgmt:capability/conditions-of-employment-publication. mgmt:capability/pre-employment-background-check and mgmt:capability/offer-of-employment both `precedes` the agreement. Eligibility verification is not a precondition: the agreement `precedes` it.
 - **Gap:** None for the answer itself. Housekeeping: the `props.basis` / `props.note` of two edges (background-check precedes employment-agreements; employment-agreements precedes employment-eligibility-verification) and the intake triggers edge still cite the journey's stage numbers from before the offer was inserted as stage 2, so they point at the wrong stages.
 
@@ -28,6 +30,7 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** mgmt:role/payroll-and-benefits-administrator
 - **Answered today:** partly
 - **How:** mgmt:journey/new-hire-employment props.stages and its `uses` edges by props.stage; then look for `requires` / `precedes` edges on mgmt:capability/payroll-processing, mgmt:capability/payroll-tax-withholding, mgmt:capability/benefits-administration and mgmt:capability/employee-record-keeping; then the catalog.
+- **Query:** [competency-queries/mgmt-hiring-02.rq](competency-queries/mgmt-hiring-02.rq)
 - **Answer:** Only the stage order answers it: set-up on payroll is stage 7, after the agreement (stage 4), eligibility verification (stage 5) and the opening of the employee record including work location (stage 6, mgmt:capability/employee-record-keeping). Stage 7 carries the gap 'State payroll tax registration where Durion has no employee yet in that state has no capability'.
 - **Gap:** No `requires` or `precedes` edge joins the payroll, tax-withholding, benefits or record-keeping capabilities to intake, the agreement or the verification, so stage order cannot be told apart from a real precondition. None of the four has a catalog entry, specification or contract (outside the first slice). The intake contract's input 'That the employment agreement is in force' has no counterpart for payroll. Whether an unverified eligibility blocks payroll set-up is not stated.
 
@@ -37,6 +40,8 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** an agent building the change-impact check for the hiring slice (or mgmt:role/people-and-pay-framework-steward)
 - **Answered today:** partly
 - **How:** Start at mgmt:policy/hire-approval-on-published-conditions; follow incoming `governed_by` in all four graphs; from each capability follow `documented_by` to its specification and contract Documents; from mgmt:subdomain/talent-acquisition follow `documented_by` to the cross-domain contracts.
+- **Query:** [competency-queries/mgmt-hiring-03.rq](competency-queries/mgmt-hiring-03.rq)
+- **Retest (12 December 2026, query):** Matched. employment-agreements is now `governed_by` the policy, so the first graph gap above is closed; the contract-side gaps were not retested.
 - **Answer:** Governed by it: mgmt:capability/new-hire-intake, conditions-of-employment-publication, employment-eligibility-verification, pre-employment-background-check, offer-of-employment, and mgmt:subdomain/talent-acquisition. Each capability is documented_by its mgmt:specification/<slug> and mgmt:contract/<slug>. The glossary term mgmt:term/published-conditions-of-employment relates_to the policy. No node in the Business Support, Technical or Product Team graph is governed_by it.
 - **Gap:** mgmt:capability/employment-agreements is not governed_by this policy although its `requires` edge to intake rests on it, so it is reached only by a second hop. The contracts cite policy points ('points 2, 3, 6 and 7') but the graph holds the policy as one Rule node, so a change to one point cannot be scoped. Product Team's member-selection-and-hiring depends on the policy only through the cross-domain contract talent-acquisition-to-membership-hiring-procedures-and-hires; no edge joins a Rule to a contract, so that dependency is found only by reading the contract's 'Rules enforced'.
 
@@ -46,6 +51,8 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** mgmt:role/reward-and-retention-specialist
 - **Answered today:** yes
 - **How:** Start at mgmt:capability/role-and-pay-frameworks; follow incoming `requires` (and `precedes`) in all four graphs; map each capability to its stage through the `uses` edges of pt:journey/member-hiring and mgmt:journey/new-hire-employment.
+- **Query:** [competency-queries/mgmt-hiring-04.rq](competency-queries/mgmt-hiring-04.rq)
+- **Retest (12 December 2026, query):** Matched. payroll-processing now has an edge to role-and-pay-frameworks, so that graph gap is closed. Nobody has retested which rate applies to an offer already made.
 - **Answer:** Requires it: mgmt:capability/offer-of-employment ('The offer carries the published role and its base pay'), mgmt:capability/new-hire-intake, mgmt:capability/employment-agreements, bss:capability/role-and-pay-framework-alignment and bss:capability/hiring-and-interviewing-training; pt:capability/operating-budget-planning `precedes` it. Stages: member-hiring 2, 3, 5 and 6; new-hire-employment 2, 3 and 4. Governing rule: mgmt:policy/published-roles-and-base-pay. Contributing roles on the capability: reward-and-retention-specialist (yearly adjustment), payroll-and-benefits-administrator (loading rates into the HR/payroll system).
 - **Gap:** The structure is answered. Not answered: which rate applies to an offer already made or accepted when the rate changes (no specification scenario and no error code covers it); no edge from payroll-processing to role-and-pay-frameworks, although a role edge says the rates are loaded into the HR/payroll system.
 
@@ -55,6 +62,7 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** pt:role/membership-coordinator
 - **Answered today:** partly
 - **How:** mgmt:capability/offer-of-employment: `part_of`, `owned_by`, incoming role `relates_to`; ontologies/management/knowledge-catalog/contracts/offer-of-employment.md (Inputs, Open question 3); mgmt:journey/new-hire-employment stage 2 gap.
+- **Query:** [competency-queries/mgmt-hiring-05.rq](competency-queries/mgmt-hiring-05.rq)
 - **Answer:** It sits in mgmt:subdomain/talent-acquisition (part_of), by the decision of 4 December 2026; the team does not make the offer. Accountable candidate role: mgmt:role/people-and-pay-framework-steward (owned_by); mgmt:role/employment-and-separation-officer contributes ('The offer's terms are the ones the employment agreement will carry'). Which role may bind the corporation with an offer is not decided: the signing-authority list sits with Governance (error code mgmt.undecided.offer-authority-not-named).
 - **Gap:** A decision on who may make a binding offer (role question, Management domain map open question 7); no edge from the capability to Governance or to a signing-authority capability. The catalog disagrees with the graph: capabilities/index.md, capabilities/offer-of-employment.md and contracts/offer-of-employment.md say the capability is 'not in the graph yet' and that four error codes are 'not yet in errors.md', but the node, its edges and the codes are there. All roles are candidates, none agreed.
 

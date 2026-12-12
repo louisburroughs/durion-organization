@@ -19,6 +19,7 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** pt:role/membership-coordinator
 - **Answered today:** yes
 - **How:** Start at pt:capability/member-selection-and-hiring; follow outgoing `requires` edges in ontologies/product-team/knowledge-graph/graph.yaml and incoming `precedes` edges in the Business Support graph; confirm in ontologies/product-team/knowledge-catalog/contracts/member-selection-and-hiring.md, section Preconditions.
+- **Query:** [competency-queries/pt-hiring-01.rq](competency-queries/pt-hiring-01.rq)
 - **Answer:** Two things are required: the need for a new member agreed by consensus (requires pt:capability/consensus-decision-making) and a vacancy opened within corporate hiring procedures (requires mgmt:capability/hiring-procedures). The team must also have interviewed the candidates (contract precondition 3). Preliminary screening and hiring training only precede it (bss:capability/preliminary-candidate-screening, bss:capability/hiring-and-interviewing-training, both `precedes`); screening is not a precondition (bss:policy/screening-is-advisory).
 - **Gap:** None for the question. Precondition 3 (candidates interviewed) is in the contract only: no capability or edge produces it, and who interviews is an open question (contract, open question 5).
 
@@ -28,6 +29,7 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** pt:role/tmlu-steward
 - **Answered today:** partly
 - **How:** Start at pt:capability/responsibility-allocation; follow `triggers`; then look for a `requires` edge from pt:capability/consensus-decision-making back to it. Compare with the Related capabilities tables in contracts/responsibility-allocation.md and contracts/consensus-decision-making.md.
+- **Query:** [competency-queries/pt-hiring-02.rq](competency-queries/pt-hiring-02.rq)
 - **Answer:** Graph: pt:capability/responsibility-allocation `triggers` pt:capability/consensus-decision-making (a surfaced gap goes to the team with no separate request). Allocation never decides the need itself (responsibility-allocation contract, guarantee 3). The consensus contract also states that consensus-decision-making `requires` responsibility-allocation at stage 1, for this journey only (precondition 3).
 - **Gap:** An edge: the `requires` edge from pt:capability/consensus-decision-making to pt:capability/responsibility-allocation is in the contract but not in the graph, so a graph traversal gives a different answer from the catalog. Also no criterion says what makes a gap a membership need (responsibility-allocation contract, open question 2); that is left to the decision, not a missing value.
 
@@ -37,6 +39,7 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** pt:role/consensus-facilitator
 - **Answered today:** yes
 - **How:** Start at pt:invariant/consensus-not-voting; follow incoming `governed_by` edges in all three graphs; intersect with the targets of `uses` edges from pt:journey/member-hiring. For the guarantees touched, read 'Rules enforced' in each capability's contract.
+- **Query:** [competency-queries/pt-hiring-03.rq](competency-queries/pt-hiring-03.rq)
 - **Answer:** Product Team: pt:capability/consensus-decision-making, pt:capability/member-selection-and-hiring, pt:capability/operating-budget-planning, pt:capability/responsibility-allocation (and pt:subdomain/consensus-decisions-escalation). Business Support: bss:capability/budget-planning-advice, bss:capability/hiring-and-interviewing-training, bss:capability/preliminary-candidate-screening. Management: mgmt:capability/hiring-procedures. The contracts name the guarantees: for example consensus contract guarantees 1 to 3, selection contract guarantee 3, budget contract precondition 1 and guarantee 4.
 - **Gap:** None for the list. The link from a rule to the individual scenarios and guarantees it shows in is in the contracts' text only, not in the graph, so that part is a catalog lookup, not a traversal.
 
@@ -46,6 +49,8 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** an agent building the impact check for a change to a rule
 - **Answered today:** partly
 - **How:** Start at mgmt:policy/hire-approval-on-published-conditions; follow incoming `governed_by` edges in all graphs; then read 'Rules enforced' in contracts/member-selection-and-hiring.md and the statement of policies/team-selects-its-own-members.md.
+- **Query:** [competency-queries/pt-hiring-04.rq](competency-queries/pt-hiring-04.rq)
+- **Retest (12 December 2026):** The pilot query matched. The `governed_by` edge from pt:capability/member-selection-and-hiring to mgmt:policy/hire-approval-on-published-conditions now exists, so that edge gap is closed. The rest of the recorded Gap (no edge between the two rules, the context-map row) was not tested, and the recorded result stands.
 - **Answer:** Graph: only Management Team nodes are governed by it (mgmt:capability/new-hire-intake, offer-of-employment, conditions-of-employment-publication, employment-eligibility-verification, pre-employment-background-check, mgmt:subdomain/talent-acquisition). Catalog: the team's selection contract lists the policy under Rules enforced for guarantee 5 (after hand-over the hire is approved against published conditions only), and pt:policy/team-selects-its-own-members point 4 restates it and names it under 'Depends on rules held elsewhere'.
 - **Gap:** An edge: no `governed_by` edge from pt:capability/member-selection-and-hiring to mgmt:policy/hire-approval-on-published-conditions, although its contract lists the rule; and the graph has no edge between the two rule nodes for 'depends on rules held elsewhere'. A traversal therefore misses the Product Team side. The Product Team context-map row also does not say the hire is approved against the conditions only (cross-domain contract, open question 1).
 
@@ -55,6 +60,7 @@ Result on 4 December 2026: **2 answered, 5 partly, 1 not** (of 8).
 - **Asked by:** pt:role/team-finance-steward
 - **Answered today:** partly
 - **How:** Stage 2 of pt:journey/member-hiring (`uses`, props.stage 2) to pt:capability/operating-budget-planning; follow `part_of` and `owned_by`; read props.stages[1].roles on the journey node; then contracts/operating-budget-planning.md, Inputs.
+- **Query:** [competency-queries/pt-hiring-05.rq](competency-queries/pt-hiring-05.rq)
 - **Answer:** It sits in Team budget & P&L (pt:subdomain/team-budget-pl, Finance domain), in pt:capability/operating-budget-planning, `owned_by` pt:role/team-finance-steward (candidate). Stage 2 lists pt:role/team-finance-steward and bss:role/pricing-and-budget-advisor. The contract says the cost of the planned hire comes from Membership & hiring, from the Membership coordinator, and is a cost for a position, not a person.
 - **Gap:** A context-map row and a stage role: no row carries the cost of a planned hire from Membership & hiring to Team budget & P&L, and stage 2 does not list pt:role/membership-coordinator although the specification names that role as the source (budget contract, open question 4). All roles are candidates; who holds them is parked in the Management domain map's open questions.
 
