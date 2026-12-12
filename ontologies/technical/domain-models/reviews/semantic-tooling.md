@@ -662,6 +662,45 @@ The Board asked that the custom queries be moved to the templates once the runne
 
 All 559 queries are now 324 dependency, 122 impact, 77 placement, 7 reverse dependency and 29 custom.
 
+### Wave 8 result: the graph checks, groups A to D (12 December 2026)
+
+Every check in `validate_graphs.py` that reads the graph's meaning now also exists as a SHACL shape, in `ontologies/_schemas/shapes/graph-checks.ttl`. The Python checks stay in force; the shapes run beside them. Groups E and F (catalog and tool design against the graph) are not started: see "Not done" below.
+
+- **40 shapes for 41 checks.** A1 to A3 (ids), B1 to B6 (abstract journeys and slots), C1 to C14 (concrete journeys and deviations), D1 to D17 (branches and variants). Each shape's name is its check's code, and each message is the Python message word for word, so a finding can be matched by its node and its text. A Python error is a SHACL warning, as Governance decided for new shapes; a Python warning (5 checks) is SHACL information. One Python check has no shape: an unknown deviation kind. The models in `scripts/models.py` already refuse it, so a file with one never reaches the export; it stays in Python with the other format checks.
+- **Two small additions to the export.** Branches and stage variants now carry their place in their list (`dvp:order`), as stages and deviations already did. In RDF, two branches with one key, or two variants for one branch, become one node; with an order each, they show as one node with two orders, and D1 and D13 count those. The export's counts and reverse check are unchanged.
+- **The comparison:** `scripts/compare_checks.py` runs `validate_graphs.py` and the shapes, and matches every finding by its level, its node and its text. On today's graphs both give none.
+- **Seeded faults:** `compare_checks.py --seeded` makes 49 copies of the graphs, each with one deliberate fault, at least one per check, and runs both on each copy. A fault often sets off other checks too (a stage out of order also leaves capabilities in the wrong stage); those findings must match as well. **All 49 are caught by both, with the same findings.**
+- **In CI as a report:** the comparison runs after the shapes, and the seeded faults run in a job of their own because they take several minutes. Neither fails CI. The Board set the parallel run at five runs at most (M3); each run on `main` from now on counts.
+
+What the work found:
+
+- **A crash in the Python check.** If a stage of an abstract journey has no key, `validate_graphs.py` stops with an error at the line that lists the shape's keys (line 104), before it reports anything, whenever a journey follows that shape. The shape (B3) reports the missing key. The seeded fault for B3 therefore uses an abstract journey no journey follows, where Python reports it too. The Python check is not changed here, because it is the one in force; this is for `tech-knowledge-engineering` (Ontology quality & validation tooling), and the crash goes away when wave 9 retires the check.
+- **What rdflib needs to run the shapes in reasonable time.** The first full run took nine minutes. Two causes, both fixed. rdflib starts a query from whichever triple looks most selective, and `?e dv:edgeType dv:uses` looks selective but matches about 11,000 edge nodes. The shapes now leave it out wherever another fact already marks a uses edge (only uses edges have a stage link, a branch or a stage number). The branch checks also now pick out their journeys in one pass. A whole run of all shapes, S1 to S6 included, takes about a minute.
+- **An rdflib limit.** When a nested group, such as a `UNION`, sits inside `FILTER NOT EXISTS`, rdflib loses the outer query's bindings, and every deviation was reported as matching nothing. C14 is therefore written as six constraints, one per kind of deviation, with the same name and message. The shapes are harder to read than the Python, as "What stays in Python" expected; the comments say what each query checks.
+- **Inner results.** A core shape that uses `sh:node` also returns the inner shape's results as details; `validate_shapes.py` now reports only the outer result.
+
+**Group F: AI & Agent Engineering's answer** (asked 12 December 2026; a *Proposal*, not yet confirmed by The Board). The agent agrees that the export writes the operations' facts into a separate named graph, only for the group F checks, and does not see this as breaking its wave 4 condition. It sets four conditions:
+
+1. only the fields `validate_tools.py` reads;
+2. no new vocabulary that looks like an interface: no terms such as `inputSchema`, `tool`, `parameters` or `paths`, and no JSON types or descriptions;
+3. private to the checks: built in memory or under `build/`, never committed, and kept out of the competency queries, any published RDF and the Neo4j loader;
+4. no promotion without its agreement: neither group F nor wave 9 turns operations into graph nodes.
+
+It lists the most the export may carry:
+
+- **per file:** id, status, capability, mode, secondary mode, provider and contract;
+- **per operation:** id, kind, permission, error codes, the ids its inputs come from and its outputs go to, roles, whether an AI agent calls it, whether approval is needed, the approver's role, and whether it is open;
+- **per event:** id, direction, counterpart, cross-domain contract and operation;
+- **from the assembled files:** each permission's id and roles, and each access capability's id, permissions and basis.
+
+Prose stays out. It also asks who decides that wave 9 may delete the group F Python checks.
+
+**Not done:**
+
+- **Groups E and F.** Both need the export to write the catalog's front-matter facts (E) or the operations' facts (F) into named graphs. F waits for The Board to confirm the conditions above.
+- **Wave 8's exit.** This needs the five runs on `main` with the same findings, and every seeded fault caught in each.
+- **The six wave 6 findings.** They are unchanged and still with their owners.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.
