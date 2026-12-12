@@ -9,9 +9,14 @@ must_contain:
   - mgmt:capability/hiring-procedures
   - mgmt:capability/new-hire-intake
   - pt:capability/member-selection-and-hiring
+  - bss:term/advice-as-opposed-to-approval
 basis: Answer recorded 4 December 2026 (bss-hiring-02, competency-questions.md)
 note: >-
-  Graph half only. The term bss:term/advice-as-opposed-to-approval (reached by relates_to from a
-  Concept, glossary side) and the contract clauses (precondition 2, guarantees 1, 3 and 4, the
-  cross-domain contract's Permitted interactions) are left out; the Gap records that clauses are
-  found only by reading each contract's 'Rules enforced' section.
+  Pilot, 12 December 2026: 22 rows without the terms block, against a closed list of 6 governed nodes.
+  The recorded answer is out of date, not the query: about 11 more nodes gained a direct governed_by
+  edge to the policy after 4 December 2026 (the later hiring journeys and decisions, among them
+  application intake, applicant record keeping, member selection, vacancy definition, the two common
+  hiring slots), and the slot block adds the teams' fillers of those slots. See the dated retest note
+  under the question. 12 December 2026: terms block added and the term put in must_contain (the
+  question asks for terms); expect about 23 rows. Contract clauses are not graph nodes, and the
+  documents block would add every governed node's specification and contract, so it is left out.

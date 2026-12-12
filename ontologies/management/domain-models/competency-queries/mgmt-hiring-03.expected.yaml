@@ -10,5 +10,15 @@ must_contain:
   - mgmt:capability/offer-of-employment
   - mgmt:subdomain/talent-acquisition
   - mgmt:capability/employment-agreements
+  - mgmt:specification/new-hire-intake
+  - mgmt:contract/new-hire-intake
+  - mgmt:specification/conditions-of-employment-publication
+  - mgmt:contract/conditions-of-employment-publication
+  - mgmt:specification/employment-eligibility-verification
+  - mgmt:contract/employment-eligibility-verification
+  - mgmt:specification/pre-employment-background-check
+  - mgmt:contract/pre-employment-background-check
+  - mgmt:specification/offer-of-employment
+  - mgmt:contract/offer-of-employment
 basis: Answer recorded 4 December 2026 (mgmt-hiring-03, answered partly)
-note: The journey block is removed because the question covers every node the rule governs. employment-agreements was kept to show the recorded Gap (no governed_by edge to this policy); the pilot run of 12 December 2026 matched, so that edge now exists and the graph gap is closed. Specifications and contracts (documented_by), the glossary term and the Product Team's dependency through the cross-domain contract are not part of the graph test.
+note: The journey block is removed because the question covers every node the rule governs. Changed 12 December 2026 (Knowledge Engineering review, templates 0.2.0) - the documents block was added and the specification and contract of each of the five capabilities the answer names were added. employment-agreements was kept to show the recorded Gap (no governed_by edge); the pilot of 12 December 2026 matched, so that edge now exists, and its own documents will also be returned. The answer is a closed list, but the row count on the pilot was not reported to me, so it is not recorded here. The terms block is left out because the question does not ask for glossary terms. The cross-domain contracts reached from the subdomain and the policy points are outside the graph test.

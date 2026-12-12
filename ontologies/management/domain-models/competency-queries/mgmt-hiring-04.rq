@@ -3,20 +3,27 @@
 # are affected?
 # Start: mgmt:capability/role-and-pay-frameworks (the rate is a capability's output, not a rule).
 # Answer: the capabilities that require it (incoming `requires`) or come before it (incoming
-# `precedes`), in any graph.
+# `precedes`), kept only where one of the two hiring journeys uses them.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/role-and-pay-frameworks> }
+  VALUES ?journey {
+    <https://ontology.durion.invalid/pt/journey/member-hiring>
+    <https://ontology.durion.invalid/mgmt/journey/new-hire-employment>
+  }
   {
     # A capability that carries the rate because it requires the framework.
-    ?answer dv:requires <https://ontology.durion.invalid/mgmt/capability/role-and-pay-frameworks> .
+    ?answer dv:requires ?start .
     BIND("required by" AS ?via)
   }
   UNION
   {
     # A capability that comes before the framework.
-    ?answer dv:precedes <https://ontology.durion.invalid/mgmt/capability/role-and-pay-frameworks> .
+    ?answer dv:precedes ?start .
     BIND("precedes" AS ?via)
   }
+  # Only the steps of the hiring journeys.
+  ?journey dv:uses ?answer .
 }

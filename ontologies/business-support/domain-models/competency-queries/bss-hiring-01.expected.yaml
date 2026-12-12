@@ -5,14 +5,13 @@ start: bss:capability/preliminary-candidate-screening
 must_contain:
   - mgmt:capability/hiring-procedures
   - bss:capability/hiring-and-interviewing-training
-must_not_contain:
-  - bss:capability/recruiting-partner-search
 basis: Answer recorded 4 December 2026 (bss-hiring-01, competency-questions.md)
 note: >-
   hiring-procedures (the open role) is reached through precedes; Gap 1 records that the contract
   treats it as a precondition while the graph has no requires edge. hiring-and-interviewing-training
   supplies the screening guides the Answer calls an input needed always; Gap 3 records that no edge
-  shows this, so it is expected to appear as a difference. recruiting-partner-search runs
-  parallel_with screening, so the Answer rules it out as a precondition. The team's request and the
-  open screening criteria (Gap 2, bss:capability/screening-criteria-definition) are named by no
-  capability in the Answer and are left out; preconditions, inputs and error codes are contract-side.
+  shows this, so it is an intended difference (pilot, 12 December 2026: missing, as expected). The
+  team's request and the open screening criteria (Gap 2, bss:capability/screening-criteria-definition)
+  are named by no capability in the Answer and are left out; preconditions, inputs and error codes are
+  contract-side. 12 December 2026: must_not_contain recruiting-partner-search removed (Knowledge
+  Engineering review): the query never follows parallel_with, so the check proved nothing.
