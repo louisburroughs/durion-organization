@@ -2,7 +2,7 @@
 id: tech:schema/competency-queries
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.6.0
+version: 0.7.0
 date: 2026-12-12
 sources:
   - ontologies/technical/domain-models/reviews/semantic-tooling.md
@@ -41,6 +41,18 @@ Start from one of the four templates in this folder. Each returns one node per r
 The dependency template's onward blocks are the reverse-dependency template's edges, with the same labels, so one query can ask what comes before a capability and what follows it. Use `reverse-dependency` when the question asks only what follows. A custom query sets its own labels; give them in the expected file's `note`.
 
 In dependency, the journey filter drops the rows of the owner, contributors, rules and used-by-journey blocks (no journey uses a role, a rule or a journey), so keep it with none of them. In reverse-dependency, the same holds for the used-by-journey block. In impact, the documents, terms and used-by-journey blocks find nodes no journey uses, so keep them only without the journey and stage blocks. To get the documents of the nodes used at given stages, use the stage-documents block instead: it applies the stage filter to the governed node, not to the document, and leaves the `governed_by` rows unfiltered.
+
+**Labels in a custom query.** A `?via` label contains no commas: a comma breaks the YAML flow mapping (`{node: ..., via: ...}`) that an expected file uses for a pair. A label built from the start's id with `STRAFTER` on a path (for example `STRAFTER(STR(?start), "/capability/")`) is empty when a start is of another kind (a policy, an invariant, a journey), and an empty label can still match a plain-id entry; check each start's kind, or write the label by hand.
+
+**Adopted in version 0.7.0** (12 December 2026, batch 4 review):
+
+- "relates to" in placement: some questions ask which other team's subdomains a capability reaches. It sits in placement, not dependency, because `relates_to` says where a capability reaches, not what it waits for.
+- The no-commas rule and the `STRAFTER` note above: both caused faults in this batch.
+
+**Not adopted in version 0.7.0:**
+
+- Declined: a standard "tagged" form that puts the start's name in every template's labels. It would add a third label scheme to migrate away from once the `?start` column exists.
+- Later: the `?start` column. It needs a runner change and a new `start:` key in the expected format's pairs. The Board has not asked for it in this batch, so it is put to The Board in the batch write-up. Until then, a query that must tell its starts apart stays custom.
 
 **Adopted in version 0.6.0** (12 December 2026, batch 3 review):
 

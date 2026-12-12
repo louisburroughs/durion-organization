@@ -1,39 +1,44 @@
-# Competency query tech-onboarding-03 (template: impact)
+# Competency query tech-onboarding-03 (template: custom)
 # If the policy 'Tools-development sandboxes are non-production and are for the Technical Team's
 # tools development' changes, what has to be reviewed, in this journey and beyond it?
-# Start: tech:policy/tools-development-sandboxes-are-non-production, across all journeys (no journey
-# or stage block), with the governed nodes' documents, the journeys that use them and the
-# capabilities that require them.
+# Start: tech:policy/tools-development-sandboxes-are-non-production, narrowed to the two nodes the
+# recorded answer names as governed (the subdomain Tools-development sandboxes and the capability
+# Sandbox provisioning). Every row needs the node's governed_by edge to the policy. The impact
+# template's blocks (governed_by, documents, used by journey, requires governed) are kept, with its
+# labels. One node per row, in ?answer.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/tech/policy/tools-development-sandboxes-are-non-production> }
+  VALUES ?governed {
+    <https://ontology.durion.invalid/tech/subdomain/tools-development-sandboxes>
+    <https://ontology.durion.invalid/tech/capability/sandbox-provisioning>
+  }
+  ?governed dv:governed_by ?start .
   {
-    # A node the rule governs directly.
-    ?answer dv:governed_by ?start .
+    # A named node the rule governs.
+    ?governed dv:governed_by ?start .
+    BIND(?governed AS ?answer)
     BIND("governed_by" AS ?via)
   }
   UNION
   {
-    # The specifications and contracts of the governed nodes.
-    ?governed dv:governed_by ?start ;
-              dv:documented_by ?answer .
+    # Its specifications and contracts.
+    ?governed dv:documented_by ?answer .
     BIND("documented_by" AS ?via)
   }
   UNION
   {
-    # The journeys that use a governed node.
-    ?governed dv:governed_by ?start .
+    # The journeys that use it.
     ?answer dv:uses ?governed ;
             a dv:Journey .
     BIND("used by journey" AS ?via)
   }
   UNION
   {
-    # The capabilities that rest on a governed node.
-    ?governedNode dv:governed_by ?start .
-    ?answer dv:requires ?governedNode .
+    # The capabilities that rest on it.
+    ?answer dv:requires ?governed .
     BIND("requires governed" AS ?via)
   }
 }

@@ -12,9 +12,10 @@
 
 SELECT DISTINCT ?answer ?via
 WHERE {
-  VALUES ?start {
-    <https://ontology.durion.invalid/tech/policy/tools-development-sandboxes-are-non-production>
-    <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything>
+  # Each start with its fixed label.
+  VALUES (?start ?via) {
+    (<https://ontology.durion.invalid/tech/policy/tools-development-sandboxes-are-non-production> "governed_by tools-development-sandboxes-are-non-production")
+    (<https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> "governed_by retention-schedule-and-legal-holds-reach-everything")
   }
   VALUES ?answer {
     <https://ontology.durion.invalid/tech/capability/product-team-innovation-intake>
@@ -24,5 +25,4 @@ WHERE {
     <https://ontology.durion.invalid/tech/capability/innovation-adoption-register>
   }
   ?answer dv:governed_by ?start .
-  BIND(CONCAT("governed_by ", STRAFTER(STR(?start), "/policy/")) AS ?via)
 }
