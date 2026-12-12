@@ -25,3 +25,7 @@ note: >-
   cross-domain contract and the row "vendors chosen") rests on contract and tool text and on
   relates_to edges and is not tested. The template has no journey filter, so rows from the
   comparison's other journeys may appear.
+  Retest 12 December 2026 (the run differs, and the graph changed after the Answer was recorded):
+  quote comparison now requires purchase requirements definition (decisions-steward-survey.md,
+  Procurement Advisory 1), and budget and limit guidance now comes after the comparison
+  (Procurement Advisory 2). The sets are left as recorded until the question is retested.
