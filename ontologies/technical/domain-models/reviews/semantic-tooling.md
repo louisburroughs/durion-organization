@@ -17,6 +17,10 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 - 11 December 2026 (Technical domain map, Decisions from review): The Board set the plan's **scope**. A Product Team chooses whether its own product ontology uses this structure (the models, the RDF export, shapes and queries); it is optional. This repository's own Product Team ontology, `ontologies/product-team/` (prefix `pt`), the generic Product Team that serves as the default and example, is still migrated with the other three teams' content. See "Scope" in the migration plan.
 - 11 December 2026 (Management domain map, Decisions from review): Governance decided, and The Board confirmed, **when the checks join CI**. A generated-file `--check` blocks as soon as its wave is finished (`generate_schema.py --check` now); other new checks start as reports. A new shape becomes an error after five clean runs in a row on `main`; a rewritten Python check becomes a shape error in the pull request that retires it. Competency query results never fail CI and run in a separate job, but a query file that cannot run fails the main check.
 
+## Addenda
+
+- 12 December 2026: [a runtime orchestration architecture compared with this plan](semantic-tooling-addendum-runtime-orchestration.md). It finds that the architecture does not fit this plan and contradicts the decisions on SWRL, Neo4j, the authored source and the group F conditions. It changes no decision.
+
 ## Answer
 
 Three of the four tools have a place; SWRL does not.
