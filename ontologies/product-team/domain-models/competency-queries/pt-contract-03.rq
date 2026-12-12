@@ -1,0 +1,23 @@
+# Competency query pt-contract-03 (template: impact, journey block removed)
+# If Business Support's policy 'contract signature by delegated authority or the Management Team'
+# changed, which of the Product Team's capabilities, specifications and contracts in this journey
+# would have to be reviewed?
+# Start: bss:policy/contract-signature-by-delegated-authority-or-the-management-team. Follows
+# incoming `governed_by` and the governed nodes' documents (`documented_by`). One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/contract-signature-by-delegated-authority-or-the-management-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

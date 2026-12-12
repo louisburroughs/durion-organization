@@ -1,0 +1,20 @@
+# Competency query pt-handover-03 (template: impact, slot, documents and terms blocks removed)
+# If the Management Team's policy 'product succession and retirement reserved to the Management
+# Team' changed, or Business Support's policy 'access follows the access policy', would an impact
+# check reach every capability of stages 1 to 3 that rests on it?
+# Start: both policies. Follows incoming `governed_by`, kept where pt:journey/product-transfer uses
+# the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/mgmt/policy/product-succession-and-retirement-reserved-to-the-management-team>
+    <https://ontology.durion.invalid/bss/policy/access-follows-access-policy>
+  }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/product-transfer> dv:uses ?answer .
+}

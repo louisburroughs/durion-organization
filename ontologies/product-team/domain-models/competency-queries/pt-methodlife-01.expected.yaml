@@ -1,0 +1,16 @@
+question: pt-methodlife-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/channel-performance-analysis
+  - pt:capability/marketing-effectiveness-analysis
+  - pt:capability/analytics-data-preparation
+must_contain:
+  - {node: pt:capability/analytics-data-preparation, via: requires}
+  - {node: bss:capability/analytics-method-library, via: precedes}
+  - {node: bss:capability/analytics-data-use-guidance, via: precedes}
+must_not_contain:
+  - {node: bss:capability/analytics-method-library, via: requires}
+  - {node: bss:capability/analytics-data-use-guidance, via: requires}
+basis: Answer recorded 6 December 2026
+note: Data preparation is a start as well as an answer, so the stage 2 to 4 capabilities that only precede it are reached in one hop; the must_not_contain pairs test that they are mere order. The agreed measures (Marketing effectiveness precondition 2) come from a capability the recorded Gap says no typed edge reaches, and the answer names no node for it, so it is not tested; the framed question and the parallel_with between the two analyses are contract text or an edge the template does not follow.

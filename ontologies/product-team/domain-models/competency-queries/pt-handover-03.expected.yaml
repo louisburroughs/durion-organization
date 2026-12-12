@@ -1,0 +1,13 @@
+question: pt-handover-03
+kind: impact
+template: impact
+start:
+  - mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+  - bss:policy/access-follows-access-policy
+must_contain:
+  - pt:capability/production-infrastructure-operation
+  - pt:capability/product-continuity-planning
+  - pt:capability/on-call-and-operating-procedures
+  - pt:capability/product-handover
+basis: Answer recorded 5 December 2026
+note: The first two are reached today (production infrastructure by the access policy, continuity planning by the succession policy). The last two rest on the succession decision but the recorded Gap says they have no governed_by edge to it, so they are kept here and the run shows the gap; Production infrastructure operation also lacks that edge for the succession policy, but with two starts the query cannot tell which policy reached it. Contract text (Rules enforced, preconditions, guarantees, error codes, operations) is not tested.

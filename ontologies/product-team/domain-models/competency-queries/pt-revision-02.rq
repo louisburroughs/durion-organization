@@ -1,0 +1,27 @@
+# Competency query pt-revision-02 (template: placement)
+# Where does each of the three capabilities sit, which role is accountable for it, which roles may
+# call each operation, what may an AI agent do without a person, and do the journey's stages name the
+# same roles?
+# Start: pt:capability/budget-tracking-and-variance, pt:capability/trade-off-reporting and
+# pt:capability/product-results-reporting. Follows `part_of` up to the domain and `owned_by`. One
+# node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/budget-tracking-and-variance>
+    <https://ontology.durion.invalid/pt/capability/trade-off-reporting>
+    <https://ontology.durion.invalid/pt/capability/product-results-reporting>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

@@ -1,0 +1,37 @@
+# Competency query pt-handover-01 (template: custom)
+# What must be true at stages 1 to 3 before the handover of a transferred product can be confirmed
+# at stage 7, and does the confirmation depend on any of them in the graph?
+# Start: pt:capability/product-handover. Follows its outgoing `requires` and incoming `precedes`
+# (as the dependency template), plus its outgoing `precedes` and `parallel_with` in either
+# direction, so the result shows how the five capabilities of stages 1 to 3 meet it. One node per
+# row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/product-handover> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    # What runs alongside the start, recorded in either direction.
+    { ?start dv:parallel_with ?answer . }
+    UNION
+    { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

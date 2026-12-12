@@ -1,0 +1,25 @@
+# Competency query pt-marketing-method-01 (template: dependency, triggers block removed)
+# What must be true before a piece of the team's material, made with a shared method or template,
+# is used in a campaign (stage 6), and does a published method, template or agreed positioning have
+# to exist first?
+# Start: pt:capability/campaign-management and pt:capability/marketing-materials-production. Follows
+# their outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/campaign-management>
+    <https://ontology.durion.invalid/pt/capability/marketing-materials-production>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,22 @@
+# Competency query pt-dispute-01 (template: custom)
+# What must be true before the team refers a customer dispute to Disputes & claims at stage 1, and
+# what does the referral set off at stage 2?
+# Start: pt:capability/customer-dispute-referral. Follows its outgoing `requires` and its outgoing
+# `triggers`. No template follows both outgoing edges: dependency reads incoming `triggers`, and
+# reverse-dependency reads incoming `requires`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/customer-dispute-referral> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What the start sets off.
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

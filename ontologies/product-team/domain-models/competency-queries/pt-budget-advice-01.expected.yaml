@@ -1,0 +1,12 @@
+question: pt-budget-advice-01
+kind: dependency
+template: dependency
+start: pt:capability/revenue-and-cost-forecasting
+must_contain:
+  - pt:capability/revenue-expectation-forecasting
+  - pt:capability/capacity-and-cost-planning
+  - {node: bss:capability/service-request-intake, via: precedes}
+must_not_contain:
+  - {node: bss:capability/service-request-intake, via: requires}
+basis: Answer recorded 5 December 2026
+note: The recorded Gap (5 December 2026) says the start has no outgoing requires edge, so Revenue expectation forecasting (precondition 1) and Capacity and cost planning (precondition 2) are joined to Team budget & P&L only by relates_to edges to the subdomain; both stay in must_contain so the run shows the gap. Precondition 3 (the Team finance steward's approval) and the planned spend rest on a role and the candidate mode, not on a capability, and are not tested.

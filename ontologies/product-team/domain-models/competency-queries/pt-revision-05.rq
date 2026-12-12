@@ -1,0 +1,16 @@
+# Competency query pt-revision-05 (template: impact)
+# If the invariant 'consensus, not voting' changed, which capabilities used by this journey would
+# have to be reviewed, and which guarantee of each rests on it?
+# Start: pt:invariant/consensus-not-voting. Follows incoming `governed_by`, kept where
+# pt:journey/budget-revision `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/invariant/consensus-not-voting> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/budget-revision> dv:uses ?answer .
+}

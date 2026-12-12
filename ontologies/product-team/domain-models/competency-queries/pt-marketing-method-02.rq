@@ -1,0 +1,31 @@
+# Competency query pt-marketing-method-02 (template: placement, stage roles block removed)
+# Where do positioning, material and campaigns sit, and which role is accountable for each?
+# Start: pt:capability/product-positioning, pt:capability/marketing-materials-production and
+# pt:capability/campaign-management. Follows `part_of` up to the domain, `owned_by`, and incoming
+# role `relates_to`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/product-positioning>
+    <https://ontology.durion.invalid/pt/capability/marketing-materials-production>
+    <https://ontology.durion.invalid/pt/capability/campaign-management>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

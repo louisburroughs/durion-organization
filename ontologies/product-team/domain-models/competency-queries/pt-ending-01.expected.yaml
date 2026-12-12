@@ -1,0 +1,13 @@
+question: pt-ending-01
+kind: dependency
+template: dependency
+start: pt:capability/product-retirement-execution
+must_contain:
+  - {node: mgmt:capability/product-succession-and-retirement, via: requires}
+  - {node: pt:capability/customer-contract-register, via: requires}
+  - {node: pt:capability/team-vendor-management, via: precedes}
+  - {node: bss:capability/contract-ending-and-transfer-support, via: precedes}
+  - {node: bss:capability/signature-routing, via: precedes}
+  - {node: mgmt:capability/above-limit-contract-signature, via: precedes}
+basis: Answer recorded 5 December 2026
+note: Triggers block removed. Preconditions 1 and 2 arrive by requires; the stage 2 to 5 order by precedes ("mere order"). Whether stages 3 to 5 should be preconditions is undecided (recorded Gap), so no must_not_contain is set. Precondition 3 (an accountable person's confirmation) has no capability, and the data rules arrive from Records management & retention by relates_to only; neither is tested. pt:capability/key-dependency-tracking (stage 2) has no typed edge and is not in the answer.

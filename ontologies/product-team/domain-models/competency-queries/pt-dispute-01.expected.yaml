@@ -1,0 +1,9 @@
+question: pt-dispute-01
+kind: dependency
+template: custom
+start: pt:capability/customer-dispute-referral
+must_contain:
+  - {node: pt:capability/customer-contract-register, via: requires}
+  - {node: mgmt:capability/lawsuit-and-claim-intake, via: triggers}
+basis: Answer recorded 6 December 2026
+note: Custom because the question needs the start's outgoing requires and its outgoing triggers, and no template follows both in that direction; labels are 'requires' and 'triggers'. The other three preconditions (no settlement in the account, the Account executive's judgement, not a chargeback) and the context-map row, cross-domain contract and event are contract and context-map text, not tested; the recorded Gap says none of the last three exists.

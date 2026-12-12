@@ -1,0 +1,17 @@
+# Competency query pt-vendorexit-03 (template: impact, slot, documents and terms blocks removed)
+# If the rule 'The retention schedule and legal holds reach everything Durion holds' changed, which
+# capabilities used by this journey would an impact check reach?
+# Start: bss:policy/retention-schedule-and-legal-holds-reach-everything. Follows incoming
+# `governed_by` in all graphs, kept where pt:journey/team-vendor-exit uses the node. One node per
+# row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/team-vendor-exit> dv:uses ?answer .
+}

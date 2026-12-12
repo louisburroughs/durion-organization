@@ -1,0 +1,15 @@
+question: pt-methodhelp-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/marketing-goal-setting
+  - pt:capability/sales-target-setting
+must_contain:
+  - pt:capability/consensus-decision-making
+  - {node: bss:capability/goal-and-measure-setting-methods, via: precedes}
+  - {node: bss:capability/marketing-method-library, via: precedes}
+must_not_contain:
+  - {node: bss:capability/goal-and-measure-setting-methods, via: requires}
+  - {node: bss:capability/marketing-method-library, via: requires}
+basis: Answer recorded 6 December 2026
+note: Consensus decision-making makes precondition 2 true; the recorded Gap says neither capability has a requires edge to it (only relates_to the subdomain), so it is kept to show the gap. The must_not_contain pairs test the answer that Business Support's method is not a condition. The recorded draft (precondition 1) is the capability's own step and is not a node.

@@ -1,0 +1,11 @@
+question: pt-vendorexit-03
+kind: impact
+template: impact
+start: bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - pt:capability/customer-environment-and-data-migration
+  - bss:capability/contract-ending-and-transfer-support
+  - bss:capability/retention-schedule-management
+  - bss:capability/records-disposal
+basis: Answer recorded 6 December 2026
+note: The recorded answer is a closed list of four; a result of more than four rows is worth a look. Team vendor exit planning and Supplier risk and exit planning are not governed by the rule today, but the recorded Gap leaves open whether they should be, so they are in neither set. What would change in the migration contract and tool design is contract and tool text and is not tested.

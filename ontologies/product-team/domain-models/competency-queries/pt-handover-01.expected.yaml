@@ -1,0 +1,18 @@
+question: pt-handover-01
+kind: dependency
+template: custom
+start: pt:capability/product-handover
+must_contain:
+  - {node: pt:capability/product-continuity-planning, via: parallel with}
+  - {node: pt:capability/approved-knowledge-publishing, via: parallel with}
+  - {node: pt:capability/catalog-version-history, via: parallel with}
+  - {node: pt:capability/on-call-and-operating-procedures, via: comes before}
+  - {node: pt:capability/production-infrastructure-operation, via: comes before}
+must_not_contain:
+  - {node: pt:capability/product-continuity-planning, via: requires}
+  - {node: pt:capability/approved-knowledge-publishing, via: requires}
+  - {node: pt:capability/catalog-version-history, via: requires}
+  - {node: pt:capability/on-call-and-operating-procedures, via: requires}
+  - {node: pt:capability/production-infrastructure-operation, via: requires}
+basis: Answer recorded 5 December 2026 (graph part; "the confirmation depends on none of the five")
+note: Custom because the recorded answer is that the confirmation depends on none of the five, so the dependency template alone would return none of them and must_contain cannot be empty; the query adds the start's outgoing precedes (label 'comes before') and parallel_with in either direction (label 'parallel with') to show how they meet it. Labels requires and precedes are as in the dependency template. Publishing requires Catalog version history, also in the answer, is an edge between two other nodes and is not tested. The confirmation's own preconditions (the Management Team's decision, known receivers, readiness) are contract text with no producing capability (recorded Gap) and are not tested.

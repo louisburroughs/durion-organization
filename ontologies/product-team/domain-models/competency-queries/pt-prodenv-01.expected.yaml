@@ -1,0 +1,10 @@
+question: pt-prodenv-01
+kind: dependency
+template: dependency
+start: pt:capability/recovery-exercising
+must_contain:
+  - pt:capability/backup-and-restore-operation
+  - pt:capability/production-infrastructure-operation
+  - mgmt:capability/backup-and-recovery-requirements-approval
+basis: Answer recorded 6 December 2026
+note: Backup and restore operation is a direct requires; Production infrastructure operation is reached through it. The approval of backup and recovery requirements (precondition 3) is kept although the recorded Gap says neither Product Team capability has a requires edge to it (only relates_to mgmt:subdomain/standards), so the run shows the gap. The Site reliability engineer's confirmation is within the capability and is not tested.

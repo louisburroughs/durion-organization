@@ -1,0 +1,14 @@
+question: pt-contract-02
+kind: placement
+template: placement
+start: pt:capability/outside-service-contracting
+must_contain:
+  - {node: pt:subdomain/purchasing-outside-services, via: part_of}
+  - {node: pt:domain/finance, via: part_of}
+  - {node: pt:role/team-purchasing-coordinator, via: owned_by}
+  - {node: pt:role/team-finance-steward, via: contributes}
+must_not_contain:
+  - {node: pt:role/team-purchasing-coordinator, via: stage role}
+  - {node: pt:role/team-finance-steward, via: stage role}
+basis: Answer recorded 5 December 2026
+note: Stage-roles block kept for stage 6 of bss:journey/contract-request-to-signature, which the answer says names no Product Team role; the must_not_contain pairs test that for the two roles this capability has. Whether stage 6 uses the capability (the answer says stage 1 only) is a uses edge the placement template does not follow, and is not tested. Callers, ai_agent and open marks of the operations are tool-design text and are not tested.

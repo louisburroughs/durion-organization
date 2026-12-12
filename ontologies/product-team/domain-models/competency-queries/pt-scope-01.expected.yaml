@@ -1,0 +1,10 @@
+question: pt-scope-01
+kind: dependency
+template: dependency
+start: pt:capability/scope-change-modeling
+must_contain:
+  - {node: pt:capability/scope-change-initiation, via: triggered by}
+  - pt:capability/consensus-decision-making
+  - pt:capability/strategic-domain-modeling
+basis: Answer recorded 6 December 2026
+note: The answer names three conditions. The first arrives by triggers. Consensus (precondition 3) and an existing model from Strategic domain modeling (precondition 2) have no requires edge (recorded Gap); the graph has only scope-change-modeling precedes consensus-decision-making, an outgoing edge this query does not follow, and no edge to Strategic domain modeling. Both are kept to show the gap. The approved proposed ontology as an alternative first condition is contract text and is not tested.
