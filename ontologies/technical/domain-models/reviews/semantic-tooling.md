@@ -29,7 +29,7 @@ Three of the four tools have a place; SWRL does not.
 - **SHACL** checks rules that span the whole graph. It should start by adding the rules that **no script checks today** (rules 20 and 23: one subdomain, one accountable role, every capability in a journey), not by re-writing checks that already work. *Changed by The Board, 11 December 2026:* once the export and those first shapes are validated, the existing graph checks move to SHACL as well, after a period in which both give the same findings (see "Migration plan", wave 8).
 - **SPARQL** turns the graph-answerable competency questions (kinds *dependency*, *impact*, *placement*) into tests with expected answers, in phase 7 (step 20). The others (*exception*, *hand-over*) are answered from contract prose and stay agent-read.
 - **SWRL** is left out: it needs OWL and a reasoner, and nothing we need is missing without it.
-- **Neo4j** is for local exploration only, loaded straight from `graph.yaml`. No check depends on it.
+- **A local graph tool** is for exploration only. No check depends on it. *Decided by The Board, 12 December 2026:* it is **Oxigraph**, loaded from the RDF export, in place of Neo4j loaded from `graph.yaml` (see "Neo4j's place").
 
 All of this needs one prerequisite: a published **mapping from `graph.yaml` to RDF**.
 
@@ -162,9 +162,9 @@ The starting analysis proposed marking such edges `props.basis: inferred`. We di
 
 *Proposal.*
 
-*Decided by The Board, 12 December 2026 (Technical domain map, Decisions from review):* Neo4j is named here only for reference. An open-source tool with simpler licensing may take its place; everything below applies to whichever local graph tool is chosen.
+*Decided by The Board, 12 December 2026 (Technical domain map, Decisions from review):* Neo4j was named here only for reference. The local graph tool is **Oxigraph**, as Component sourcing proposed below. The bullets after the table are the earlier reasoning for Neo4j. They still hold for Oxigraph (local only, never a gate, a copy only), except that Oxigraph loads the RDF export, not `graph.yaml`, and queries are tried in SPARQL, not Cypher.
 
-**Component sourcing's proposal (12 December 2026, `tech-architecture-standards`; a Proposal, not decided).** Licences were read from each project's GitHub repository.
+**Component sourcing's proposal (12 December 2026, `tech-architecture-standards`; The Board chose Oxigraph the same day).** Licences were read from each project's GitHub repository.
 
 | Tool | Licence | Query language | Verdict |
 | --- | --- | --- | --- |
@@ -223,7 +223,7 @@ The journey-shape checks (deviations that "match no real difference", stage orde
 3. **`export_rdf.py`.** Round-trip check: as many nodes and edges in the RDF as in the YAML, and every prop either mapped or listed.
 4. **`validate_shapes.py`**, a short shapes file in `ontologies/_schemas/shapes/`, run in CI as **warnings** until clean, then as errors. *Added by The Board's amendment, 11 December 2026:* once this step is validated, the existing Python graph checks are ported to shapes and run beside the Python until both agree ("Migration plan", waves 8 and 9).
 5. **`run_competency_queries.py`**, with queries beside the questions.
-6. **A local Neo4j loader**, documented and kept out of CI.
+6. **A local graph tool**, documented and kept out of CI. *Since 12 December 2026:* Oxigraph, loading the RDF export.
 7. **SWRL: none.** Revisit only if a needed inference can't be written as a SPARQL query or a SHACL rule. Our understanding is that SHACL Advanced Features (a W3C Working Group Note) has rules that pySHACL can run; unverified.
 
 ### First slice: `pt:journey/member-hiring`
@@ -253,7 +253,7 @@ The journey already has competency questions with recorded answers, so a query h
 
 Asked for by The Board on 11 December 2026. **Everything in this section is a Proposal** except the counts, which are facts about the repository. It plans within the decisions recorded in the Technical domain map on 11 December 2026 (see "Decided since") and reopens none of them. Nothing is built.
 
-**The plan in one paragraph.** Ten waves, each one a pull request or a short series of them, each able to stop safely. The first five only *read* today's files through typed models and prove that nothing is lost; no authored file changes. Waves 5 to 7 add the RDF export, the new shapes and the competency queries. Waves 8 and 9 move the existing Python graph checks to SHACL, as The Board's amendment asks, retiring each Python check only after both have reported the same findings. A local Neo4j loader can be added at any point after wave 1 and is never a gate.
+**The plan in one paragraph.** Ten waves, each one a pull request or a short series of them, each able to stop safely. The first five only *read* today's files through typed models and prove that nothing is lost; no authored file changes. Waves 5 to 7 add the RDF export, the new shapes and the competency queries. Waves 8 and 9 move the existing Python graph checks to SHACL, as The Board's amendment asks, retiring each Python check only after both have reported the same findings. A local graph tool (Oxigraph since 12 December 2026, loading the RDF export) can be added at any point after wave 5 and is never a gate.
 
 ### Scope
 
@@ -349,7 +349,7 @@ Sizes are rough, our own estimate, in the units of this repository's earlier run
 | **7. Competency queries** | Query templates per kind, then one query and one expected answer per convertible question (see below) | Queries and expected answers authored; results generated | Each query's result is compared with the recorded answer. The recorded results are not changed by the run | Wave 5; steward question M1 | The pilot (the hiring journey's questions) matches or explains every difference; then batches by team until the 576 are done or set aside with a reason | Owning domain agents; `pt-product-ontology` (results never block a release) | Large: 576 questions, in batches of about 100 |
 | **8. Port existing checks, parallel run** | Each Python graph check gets a shape, grouped as below. Both run on the same content | Shapes authored; reports generated | **Same findings.** A comparison script matches every Python message with a SHACL result on the same node or edge. On top of real content, a set of *seeded faults* (copies of a graph with one deliberate error each, one per check) must be caught by both | **Waves 5 and 6 exited**, and a Governance decision allowing shapes to run in CI | Each group shows identical findings over the agreed run (question M3) and catches every seeded fault | `mgmt-strategy-governance`; `tech-delivery-practices-tooling` (CI); `tech-ai-agent-engineering` for the tool-design facts in the export | Large |
 | **9. Retire Python checks** | For each group that passed wave 8, the Python check is removed and the shape becomes the check | Authored (deletions) | The shape's report equals the last Python output for that group | Wave 8 exit for that group | The group's Python code is gone; CLAUDE.md "Checks" and `.github/workflows/checks.yml` updated | Governance decision to turn the shape's warnings into errors | Small per group |
-| **Side step: Neo4j loader** | A loader from `graph.yaml` through the models into a local Neo4j | Authored script; data is a copy | Node and relationship counts equal 5,096 and 16,543 | Wave 1 | Documented; not in CI | `tech-architecture-standards` (licence) | Small |
+| **Side step: local graph tool** (Oxigraph; until 12 December 2026, a Neo4j loader) | The Turtle that `export_rdf.py` writes (`build/rdf/knowledge-graph.ttl` only, never the private tools facts) is loaded into a local Oxigraph store; no separate loader | Generated; data is a copy | The store's counts equal the counts `export_rdf.py` reports | Wave 5 | Documented; not in CI | `tech-delivery-practices-tooling` to document it | Small |
 
 **The check groups for waves 8 and 9** (from the scripts as they stand):
 
