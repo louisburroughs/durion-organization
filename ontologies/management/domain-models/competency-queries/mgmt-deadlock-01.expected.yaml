@@ -22,4 +22,8 @@ note: >-
   resolution a requires on escalation process history and Business Support's escalation a triggers,
   while the graph holds precedes; if the graph is brought into line with the contract, the
   must_not_contain pairs show it and this file goes back to the owning agent. The three contract
-  preconditions name no node beyond these.
+  preconditions name no node beyond these. Retest 12 December 2026: the graph changed after the
+  Answer. Strategy & Governance 7 (decisions-steward-survey.md) gives the resolution requires edges to
+  escalation process history and to decision conflict handling, so the run returns both by requires
+  and decision conflict handling no longer by precedes. The sets still state the recorded Answer; the
+  Answer needs a retest by the owning agent.

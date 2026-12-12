@@ -16,3 +16,9 @@ note: >-
   configuration); the filter would have dropped every row. Without it, rows from other journeys
   (for example tax planning, which precedes the check) also appear. The three contract
   preconditions (provider figures, financial records, a check rule) are outside the graph test.
+  Retest 12 December 2026 - both must_contain pairs are missing because the graph changed after the
+  Answer was recorded. Steward survey decision Finance & Investor Relations 13 (knock-on applied 9
+  December 2026, reviews/survey-knock-on/mgmt-finance-investor-relations.md) took sales tax
+  oversight out of stage 5 of the billing set-up and removed its parallel_with billing provider
+  management and the precedes from finance system configuration. The sets are left as the Answer
+  states them; the question is flagged for its owner to retest.

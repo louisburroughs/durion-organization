@@ -18,3 +18,10 @@ note: >-
   until an edge joins them. The retest adds precondition 4 (the retirement decision received), a
   contract precondition, so no must_not_contain is set on the stage 1 edges. The legal point on
   unused prepayments is outside the graph test.
+  Retest 12 December 2026 - two pairs are missing because the graph changed after the Answer was
+  recorded. Steward survey decision Finance & Investor Relations 7 (knock-on applied 9 December
+  2026, reviews/survey-knock-on/mgmt-finance-investor-relations.md) made billing service
+  configuration require refund and credit issuance (replacing parallel_with; billing ends after the
+  refunds) and made issuance require product succession and retirement (replacing precedes; refunds
+  by rule). So they now arrive as "required by" and "requires". The sets are left as the Answer
+  states them; the question is flagged for its owner to retest.
