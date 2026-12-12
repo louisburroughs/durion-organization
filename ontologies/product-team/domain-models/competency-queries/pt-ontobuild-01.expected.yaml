@@ -1,0 +1,29 @@
+question: pt-ontobuild-01
+kind: dependency
+template: dependency
+start: pt:capability/meaning-approval
+must_contain:
+  - {node: pt:capability/glossary-drafting, via: precedes}
+  - {node: pt:capability/rule-classification-and-state-modeling, via: precedes}
+  - {node: pt:capability/evidence-handoff, via: precedes}
+  - {node: pt:capability/consensus-decision-making, via: precedes}
+  - {node: tech:capability/rule-proposal-for-stewards, via: precedes}
+  - tech:capability/ontology-consistency-checking
+must_not_contain:
+  - {node: pt:capability/glossary-drafting, via: requires}
+  - {node: pt:capability/rule-classification-and-state-modeling, via: requires}
+  - {node: pt:capability/evidence-handoff, via: requires}
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: tech:capability/rule-proposal-for-stewards, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  The five capabilities only come before Meaning approval; nothing is required by it.
+  Ontology consistency checking is kept because the contract needs its checks as an input
+  before the decision; its absence is the recorded Gap (no edge joins it to Meaning approval).
+  Catalog version history requires Meaning approval (the other way round), which this query
+  does not follow. Who approves is an open decision in contract text and is not tested.
+  Retest 12 December 2026 (pt-product-ontology) - the graph changed after the answer was
+  recorded. Following the steward-survey decision Product Ontology 1 (decisions-steward-survey.md),
+  Meaning approval now requires pt:capability/consensus-decision-making (and
+  pt:capability/ontology-bundle-setup), so consensus arrives by requires, not precedes. The
+  sets are left as recorded; the question carries the same retest note.

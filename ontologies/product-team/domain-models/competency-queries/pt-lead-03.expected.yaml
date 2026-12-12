@@ -1,0 +1,13 @@
+question: pt-lead-03
+kind: impact
+template: impact
+start: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+must_contain:
+  - pt:capability/payment-terms-and-service-suspension
+  - pt:capability/subscription-order-handling
+  - pt:capability/billing-service-configuration
+  - pt:subdomain/pricing-subscriptions
+  - pt:capability/billing-integration-operation
+  - pt:capability/customer-terms-negotiation
+basis: Answer recorded 5 December 2026
+note: Journey block removed, as the recorded How follows governed_by in all graphs and the answer includes a subdomain and a capability of another journey. The recorded answer names a closed list of four nodes reached (the first four). The last two are what the recorded Gap says the check misses (no governed_by edge), kept so the run shows the gap. Guarantees and error codes are contract and tool-design text, not tested; the missing Management mirror names no node and is not tested.

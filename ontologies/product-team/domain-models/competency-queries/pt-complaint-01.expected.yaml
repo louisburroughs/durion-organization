@@ -1,0 +1,8 @@
+question: pt-complaint-01
+kind: dependency
+template: dependency
+start: pt:capability/support-performance-measurement
+must_contain:
+  - {node: pt:capability/support-request-handling, via: requires}
+basis: Answer recorded 6 December 2026
+note: The precedes block is removed because the Answer names preconditions only. The team's measures and rules (precondition 2) and telling a complaint apart from a request have no capability (Answer and Gap) and are not tested.

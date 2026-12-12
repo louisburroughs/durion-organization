@@ -1,0 +1,18 @@
+question: pt-ontobuild-03
+kind: impact
+template: impact
+start: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+must_contain:
+  - pt:capability/existing-knowledge-inventory
+  - pt:capability/rag-source-curation
+  - pt:capability/model-decision-record
+  - pt:capability/glossary-drafting
+  - pt:capability/capability-and-specification-writing
+  - pt:capability/rule-classification-and-state-modeling
+  - pt:capability/practitioner-interviews-and-observation
+  - pt:capability/evidence-handoff
+  - pt:capability/meaning-approval
+  - pt:capability/catalog-change-control
+  - tech:capability/rule-proposal-for-stewards
+basis: Answer recorded 6 December 2026
+note: Journey pt:journey/existing-product-ontology-build. The slot block is removed (no slot in this journey). The answer also names the subdomains Knowledge acquisition & practitioner research and Catalog stewardship & change control, governed as a whole; the journey does not use subdomains, so the filter drops them and they are left out. Closed list of eleven; the row count on the first run should be recorded so a later rise shows. Guarantees and error codes under 'Rules enforced' are contract text and are not tested.

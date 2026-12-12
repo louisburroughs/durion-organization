@@ -1,0 +1,25 @@
+question: pt-proposal-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/opportunity-assessment
+  - pt:capability/proposed-ontology-drafting
+  - pt:capability/strategic-domain-modeling
+must_contain:
+  - {node: pt:capability/new-product-idea-referral, via: requires}
+  - {node: pt:capability/opportunity-assessment, via: precedes}
+must_not_contain:
+  - {node: pt:capability/customer-discovery-research, via: requires}
+  - {node: pt:capability/market-and-competitor-analysis, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  The referral was required by the assessment and by the drafting; the assessment only precedes
+  Strategic domain modeling. Discovery research and the market study are parallel_with only (no
+  source makes either a condition), so they must not arrive by requires. The recorded Gap says
+  Strategic domain modeling has no requires edge to the referral; with three starts the query cannot
+  show that. The approvals, the 'always' inputs and the error codes are contract and tool-design
+  text and are not tested.
+  Retest 12 December 2026 (wave 7 run): the graph has changed since the Answer. The referral now
+  only precedes the assessment and the drafting (decisions-steward-survey, Product Evolution 7, as
+  ideas from a customer need or a scope review go straight to New product & ontology proposals), so
+  the requires pair is missing. The sets keep the recorded Answer until the question is retested.

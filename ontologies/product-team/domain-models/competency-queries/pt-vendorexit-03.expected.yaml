@@ -1,0 +1,15 @@
+question: pt-vendorexit-03
+kind: impact
+template: impact
+start: bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - pt:capability/customer-environment-and-data-migration
+  - bss:capability/contract-ending-and-transfer-support
+  - bss:capability/retention-schedule-management
+  - bss:capability/records-disposal
+basis: Answer recorded 6 December 2026
+note: >-
+  Retest 12 December 2026: the graph changed after the answer was recorded. The journey no longer
+  uses pt:capability/customer-environment-and-data-migration, which the recorded answer places at
+  stage 4 (pt:capability/vendor-data-recovery is used instead), so the check does not reach it;
+  the sets are left as recorded and the owning agent should re-answer the question. The recorded answer is a closed list of four; a result of more than four rows is worth a look. Team vendor exit planning and Supplier risk and exit planning are not governed by the rule today, but the recorded Gap leaves open whether they should be, so they are in neither set. What would change in the migration contract and tool design is contract and tool text and is not tested.

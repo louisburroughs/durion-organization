@@ -1,0 +1,35 @@
+# Competency query pt-employment-02 (template: placement)
+# Where does the onboarding of a new member sit, which role is accountable for it, which roles
+# contribute, and which of them may record each step?
+# Start: pt:capability/new-member-onboarding. Follows `part_of` up to the domain, `owned_by`,
+# contributing roles (`relates_to` from an Actor) and the roles stage 9 of
+# mgmt:journey/new-hire-employment lists. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/new-member-onboarding> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> dvp:stage ?stageNode .
+    ?stageNode dvp:order 9 ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

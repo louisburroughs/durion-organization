@@ -1,0 +1,16 @@
+question: pt-emergency-02
+kind: placement
+template: placement
+start: pt:capability/emergency-referral-and-response
+must_contain:
+  - {node: pt:subdomain/consensus-decisions-escalation, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/team-governance-liaison, via: owned_by}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+  - {node: pt:role/work-coordinator, via: contributes}
+  - {node: pt:role/incident-coordinator, via: stage role}
+  - {node: bss:role/security-incident-responder, via: stage role}
+must_not_contain:
+  - {node: pt:role/team-governance-liaison, via: stage role}
+basis: Answer recorded 6 December 2026
+note: Stage 1 of mgmt:journey/cross-team-emergency, which the recorded answer says names the Incident coordinator and the Security incident responder, not the Team governance liaison, hence the pair in must_not_contain. The stages of pt:journey/emergency-referral are not tested (the template takes one stage). Callers and AI-agent flags are tool-design text, not tested.

@@ -1,0 +1,15 @@
+# Competency query pt-transfer-01 (template: dependency)
+# What must be true before an exchange of members is the agreed move that stage 1 of the journey
+# starts from, and which capability makes each of those things true?
+# Start: pt:capability/member-exchange. Follows its outgoing `requires` only. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/member-exchange> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+}

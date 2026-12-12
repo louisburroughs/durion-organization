@@ -1,0 +1,11 @@
+question: pt-positioning-03
+kind: impact
+template: impact
+start: mgmt:policy/outside-communications-in-the-corporations-name
+must_contain:
+  - pt:capability/product-brand-management
+  - mgmt:capability/corporate-brand-stewardship
+  - mgmt:capability/brand-usage-rules
+  - pt:capability/product-positioning
+basis: Answer recorded 6 December 2026
+note: The recorded answer names a closed list of three capabilities reached (the first three). Product positioning (stage 3) is what the recorded Gap says the check misses (no governed_by edge), kept to show the gap; the fourth-register retest did not re-check whether the edge has since been added. Guarantees and error codes are contract text, not tested.

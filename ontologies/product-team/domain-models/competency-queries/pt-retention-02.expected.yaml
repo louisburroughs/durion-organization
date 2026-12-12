@@ -1,0 +1,11 @@
+question: pt-retention-02
+kind: dependency
+template: dependency
+start:
+  - pt:capability/live-product-maintenance
+  - pt:capability/production-ai-agent-oversight
+must_contain:
+  - bss:capability/retention-schedule-management
+  - bss:capability/legal-hold-handling
+basis: Answer recorded 6 December 2026
+note: With two starts the query cannot show that each disposal requires both; the recorded answer says each does. Live product maintenance requires many other things for its other work, so the result is long and the match is weak. The owning role's approval has no capability and is not tested; the parallel_with edge between the two disposals is not a precondition and is not followed.

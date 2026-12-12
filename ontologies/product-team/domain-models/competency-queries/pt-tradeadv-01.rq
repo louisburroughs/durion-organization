@@ -1,0 +1,21 @@
+# Competency query pt-tradeadv-01 (template: dependency, triggers block removed)
+# What must be true before the team records its product's trade classification at stage 3, and
+# which capability makes each of those things true?
+# Start: pt:capability/product-trade-classification. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/product-trade-classification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

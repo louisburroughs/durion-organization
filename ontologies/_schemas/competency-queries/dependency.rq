@@ -2,17 +2,21 @@
 # Question shape: "What must be true before this capability can happen, and which capability
 # makes it true?"
 # Answer: the capabilities the start requires (outgoing `requires`) and the capabilities that come
-# before it (incoming `precedes`). One node per row, in ?answer.
+# before it (incoming `precedes`). Optional blocks add what sets it off, what runs beside it, what
+# its slot depends on, and what comes after it. One node per row, in ?answer.
 #
 # To fill in: replace the start placeholder with the capability's full IRI, e.g.
 #   <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring>
 # If the question starts from several capabilities (for example every capability of one stage),
 # list their IRIs inside the VALUES braces, separated by spaces; the template stays `dependency`.
-# Remove any OPTIONAL BLOCK the question does not need, comment and all.
+# Remove any OPTIONAL BLOCK the question does not need, from its OPTIONAL BLOCK line to its
+# END OPTIONAL BLOCK line.
 # To follow preconditions of preconditions, prefer a bounded path that matches the recorded answer:
 # `dv:requires/dv:requires?` for one extra step. Use `dv:requires+` only when the answer really
 # names the whole chain: on this graph it returns many nodes, and a long result makes a match
 # easy and so weak.
+# Labels in ?via: requires, precedes, triggered by, parallel with, slot requires, slot precedes,
+# required by, comes before, triggers. Spell them exactly so in an expected file's pairs.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -38,4 +42,46 @@ WHERE {
     BIND("triggered by" AS ?via)
   }
   # END OPTIONAL BLOCK triggers
+  # OPTIONAL BLOCK parallel: keep if the question asks what runs beside the start (either direction)
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  # END OPTIONAL BLOCK parallel
+  # OPTIONAL BLOCK slot: keep if the start fills a slot (`is_a`) and the slot's own edges count
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:requires ?answer .
+    BIND("slot requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?answer dv:precedes ?slot .
+    BIND("slot precedes" AS ?via)
+  }
+  # END OPTIONAL BLOCK slot
+  # OPTIONAL BLOCK onward required by: keep if the question also asks what requires the start
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  # END OPTIONAL BLOCK onward required by
+  # OPTIONAL BLOCK onward comes before: keep if the question also asks what the start comes before
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  # END OPTIONAL BLOCK onward comes before
+  # OPTIONAL BLOCK onward triggers: keep if the question also asks what the start sets off
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+  # END OPTIONAL BLOCK onward triggers
 }

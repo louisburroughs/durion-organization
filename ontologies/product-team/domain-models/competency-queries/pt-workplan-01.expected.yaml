@@ -1,0 +1,11 @@
+question: pt-workplan-01
+kind: dependency
+template: dependency
+start: pt:capability/progress-tracking
+must_contain:
+  - {node: pt:capability/work-planning, via: requires}
+  - {node: pt:capability/commitment-and-capacity-matching, via: precedes}
+must_not_contain:
+  - {node: pt:capability/commitment-and-capacity-matching, via: requires}
+basis: Answer recorded 6 December 2026
+note: The recorded answer says commitment and capacity matching only precedes tracking (its matches are needed only if progress is shown by member, which is undecided), hence the pairs. Precondition 2 (status gathered from work systems) has no capability, so nothing is expected for it; the inputs' sources and the error code are tool-design text, not tested.

@@ -1,0 +1,16 @@
+question: pt-pricing-01
+kind: dependency
+template: dependency
+start: pt:capability/billing-service-configuration
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: pt:capability/billing-integration-operation, via: requires}
+  - pt:capability/price-setting
+  - pt:capability/plan-and-subscription-design
+basis: Answer recorded 5 December 2026
+note: >-
+  Retest 12 December 2026: the graph changed after the Answer was recorded.
+  pt:capability/billing-service-configuration is now 'Agreed price and plan handover' and no longer
+  requires pt:capability/billing-integration-operation; it requires only consensus decision-making.
+  The sets keep the recorded Answer; the owning agent re-grades the question.
+  Intended gap: the first two were the preconditions the graph held on 5 December 2026. Price setting and Plan and subscription design give the agreed prices and plans, the setup's two 'always' inputs; the recorded Gap says the setup has no typed edge to either, so they are kept to show the gap. The Pricing steward's approval (precondition 3) is a role input, and the path behind the agreement (the published limit, the register, the analyses) is one or more hops further and is not followed here; both are contract text for this query.

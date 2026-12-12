@@ -1,0 +1,16 @@
+question: pt-readiness-02
+kind: placement
+template: placement
+start:
+  - pt:capability/team-rebuild-cooperation
+  - pt:capability/technical-team-member-selection
+must_contain:
+  - {node: pt:subdomain/membership-hiring, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/membership-coordinator, via: owned_by}
+  - {node: pt:role/team-governance-liaison, via: contributes}
+  - {node: pt:role/tmlu-steward, via: contributes}
+  - {node: pt:role/continuity-steward, via: contributes}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+basis: Answer recorded 5 December 2026
+note: Two starts with the same subdomain and accountable role; the first three contributing roles are Team rebuild cooperation's, the consensus facilitator is Technical Team member selection's, which the merged result does not tell apart. Stage-roles block removed (the question does not ask for the stage roles). Callers, modes, AI-agent flags and bundles are tool-design text and are not tested.

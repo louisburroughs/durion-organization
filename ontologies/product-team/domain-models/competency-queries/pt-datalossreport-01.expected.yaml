@@ -1,0 +1,10 @@
+question: pt-datalossreport-01
+kind: dependency
+template: dependency
+start: pt:capability/customer-data-loss-handling
+must_contain:
+  - pt:capability/incident-response
+must_not_contain:
+  - {node: pt:capability/backup-and-restore-operation, via: requires}
+basis: Answer recorded 6 December 2026
+note: The answer says precondition 1 (loss found, no security breach involved) is made true in Incident response; the recorded Gap says no edge joins the two, so Incident response is kept here and the run shows the gap. Nothing requires a restore to be finished before the report (the capability only triggers Backup and restore operation, an outgoing edge this template does not follow). The Site reliability engineer's acceptance is within the capability and is not tested.

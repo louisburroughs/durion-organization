@@ -1,0 +1,25 @@
+question: pt-contract-03
+kind: impact
+template: impact
+start: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+must_contain:
+  - {node: pt:capability/outside-service-contracting, via: governed_by}
+  - {node: pt:capability/team-vendor-management, via: governed_by}
+  - {node: pt:capability/opportunity-management, via: governed_by}
+  - {node: pt:capability/customer-terms-negotiation, via: governed_by}
+  - {node: pt:capability/contract-signature-routing, via: governed_by}
+  - {node: pt:capability/customer-contract-register, via: governed_by}
+  - {node: pt:specification/outside-service-contracting, via: documented_by}
+  - {node: pt:contract/outside-service-contracting, via: documented_by}
+  - {node: pt:specification/team-vendor-management, via: documented_by}
+  - {node: pt:contract/team-vendor-management, via: documented_by}
+  - {node: pt:specification/opportunity-management, via: documented_by}
+  - {node: pt:contract/opportunity-management, via: documented_by}
+  - {node: pt:specification/customer-terms-negotiation, via: documented_by}
+  - {node: pt:contract/customer-terms-negotiation, via: documented_by}
+  - {node: pt:specification/contract-signature-routing, via: documented_by}
+  - {node: pt:contract/contract-signature-routing, via: documented_by}
+  - {node: pt:specification/customer-contract-register, via: documented_by}
+  - {node: pt:contract/customer-contract-register, via: documented_by}
+basis: Answer recorded 5 December 2026
+note: The query returned 64 rows in the batch 1 run, against 18 expected; only the 18 named nodes are proved, and a later rise in the row count should be read against this figure. Journey block removed because the documents block finds nodes no journey uses, and the recorded How follows governed_by with no journey filter; slot block removed. The result also holds the Business Support nodes the policy governs, which the question (Product Team only) does not ask about; that is not a failure. The guarantees cited per point, the operations and the error codes are contract and tool-design text and are not tested.

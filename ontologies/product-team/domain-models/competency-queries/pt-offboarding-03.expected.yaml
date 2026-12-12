@@ -1,0 +1,19 @@
+question: pt-offboarding-03
+kind: impact
+template: impact
+start: bss:policy/privacy-requirements-published-once-for-every-team
+must_contain:
+  - pt:capability/feedback-collection-and-consolidation
+must_not_contain:
+  - pt:capability/customer-off-boarding
+basis: Answer recorded 6 December 2026
+note: >-
+  The Answer is a closed list of one capability; expect 1 row. Customer off-boarding records the
+  reasons for leaving (personal data) yet was not governed by this policy, which is the 'handling it
+  would miss' the question asks for. The must_not_contain choice for a 'which would it miss'
+  question is left to the Knowledge Engineering review. The personal_data flags and the contracts'
+  Rules enforced are not tested.
+  Retest 12 December 2026 (wave 7 run): the graph has changed since the Answer. Customer
+  off-boarding is now governed_by the policy, so the recorded Gap is closed and the node is returned
+  although must_not_contain lists it. The sets keep the recorded Answer until the question is
+  retested.

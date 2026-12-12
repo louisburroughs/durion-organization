@@ -1,0 +1,16 @@
+question: pt-pricing-03
+kind: impact
+template: impact
+start:
+  - pt:policy/prices-and-plans-within-the-team-pricing-limit
+  - bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+must_contain:
+  - pt:capability/price-setting
+  - pt:capability/plan-and-subscription-design
+  - pt:capability/billing-service-configuration
+  - pt:capability/subscription-order-handling
+  - pt:subdomain/pricing-subscriptions
+  - pt:capability/service-credit-and-refund-decisions
+  - pt:capability/customer-terms-negotiation
+basis: Answer recorded 5 December 2026
+note: Starts from both policies, as the recorded How does; journey block removed ('in every team'). The recorded answer names a closed list of five nodes reached from the team's policy (the first five). Service credit and refund decisions (point 4) and Customer terms negotiation are what the recorded Gap says the check misses (no governed_by edge), kept to show the gap; the fourth-register retest (P-41, P-03, P-63) put the latter's link in contract text only. Price setting's one-hop requires to bss:capability/delegated-limits-publication is not a governed_by edge and is not followed. The limit's value is not a node; operations and error codes are tool-design text and not tested.

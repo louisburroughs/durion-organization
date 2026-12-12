@@ -1,0 +1,22 @@
+# Competency query pt-methodsupply-01 (template: dependency, triggers block removed)
+# What must be true before the team builds a declared mandatory change in its product at stage 6,
+# and can a traversal reach the declaration at stage 1 from Feature implementation?
+# Start: pt:capability/feature-implementation. Follows outgoing `requires` and one more `requires`
+# step (the recorded answer reaches the declaration in two steps), and incoming `precedes`. One
+# node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/feature-implementation> }
+  {
+    # What the start requires, and what that requires.
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

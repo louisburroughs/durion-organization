@@ -1,0 +1,15 @@
+question: pt-methodlife-04
+kind: impact
+template: impact
+start: bss:policy/marketing-and-analytics-methods-and-training-only
+must_contain:
+  - bss:capability/analytics-method-library
+  - bss:capability/goal-and-measure-setting-methods
+  - bss:capability/analytics-data-use-guidance
+  - pt:capability/analytics-data-preparation
+  - pt:capability/channel-performance-analysis
+  - pt:capability/marketing-effectiveness-analysis
+  - pt:capability/usage-analysis
+  - pt:capability/customer-analysis
+basis: Answer recorded 6 December 2026
+note: The recorded answer names a closed list of six capabilities in the journey (the first six); the nodes it names outside the journey are dropped by the journey block. Usage analysis and Customer analysis are what the recorded Gap says the check misses (no governed_by edge), kept to show the gap; whether they are governed by the policy is for pt-go-to-market and pt-customer-experience to agree. The documents reached by documented_by are not tested, as the documents block cannot sit with the journey block.

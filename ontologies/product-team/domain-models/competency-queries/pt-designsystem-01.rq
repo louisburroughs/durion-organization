@@ -1,0 +1,21 @@
+# Competency query pt-designsystem-01 (template: dependency, triggers block removed)
+# What must be true before an update to the product's design system is aligned with the customer
+# experience (stage 4), and which capability makes each of those things true?
+# Start: pt:capability/customer-experience-design. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/customer-experience-design> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

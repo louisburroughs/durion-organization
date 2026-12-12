@@ -1,0 +1,10 @@
+question: pt-facilitation-02
+kind: impact
+template: impact
+start: bss:policy/coaching-content-stays-behind-confidentiality-wall
+must_contain:
+  - pt:capability/facilitation-and-mediation-requests
+  - bss:capability/consensus-facilitation
+  - bss:capability/escalation-readiness-guidance
+basis: Answer recorded 5 December 2026
+note: Journey bss:journey/consensus-facilitation; slot, documents and terms blocks removed (the documents block would be dropped by the journey filter). Only the policy half of the question is a traversal; the two decisions (Business Support is never a go-between; facilitation before escalation of a hiring decision) are no Rule node, so no query starts from them, as the recorded answer says. The guarantees, scenarios and error codes that rest on each are contract text, not tested.

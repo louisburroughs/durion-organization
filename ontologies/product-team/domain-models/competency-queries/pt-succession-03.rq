@@ -1,0 +1,12 @@
+# Competency query pt-succession-03 (template: impact, slot, documents, terms and journey blocks removed)
+# If the rule 'the team carries out customer off-boarding' changed, which nodes, in every team,
+# would an impact check reach?
+# Start: pt:policy/team-carries-out-customer-off-boarding. Follows incoming `governed_by` in all
+# graphs. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/team-carries-out-customer-off-boarding> }
+  ?answer dv:governed_by ?start .
+  BIND("governed_by" AS ?via)
+}

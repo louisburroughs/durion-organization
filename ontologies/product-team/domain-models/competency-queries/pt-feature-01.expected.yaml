@@ -1,0 +1,25 @@
+question: pt-feature-01
+kind: dependency
+template: dependency
+start: pt:capability/feature-implementation
+must_contain:
+  - {node: pt:capability/contract-definition, via: requires}
+  - {node: pt:capability/mandatory-change-planning, via: requires}
+  - {node: pt:capability/user-experience-design, via: precedes}
+  - {node: pt:capability/accessibility-design, via: precedes}
+  - {node: pt:capability/usability-testing, via: precedes}
+must_not_contain:
+  - {node: pt:capability/user-experience-design, via: requires}
+  - {node: pt:capability/accessibility-design, via: requires}
+  - {node: pt:capability/usability-testing, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  A requires traversal reaches Contract definition and Mandatory change planning only; the three
+  design capabilities only come before. The missing edge in the recorded Gap (User experience
+  design to Catalog change control) starts from another capability and is not tested here; the
+  design's own preconditions are contract text.
+  Retest 12 December 2026: the graph changed after the answer was recorded. Feature implementation
+  now requires Accessibility design and Usability testing (steward-survey decision Product
+  Development 14, 7 December 2026; usability testing only for a change to a user workflow) and
+  Automated testing (Product Development 7); Usability testing no longer only precedes it. The sets
+  are left as recorded; the owning agent should re-answer the question and then update them.

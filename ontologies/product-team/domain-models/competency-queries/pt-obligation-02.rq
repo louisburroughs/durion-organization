@@ -1,0 +1,36 @@
+# Competency query pt-obligation-02 (template: placement)
+# Where does the planning of an obligation-forced change sit, which role is accountable, who
+# approves the plan and the progress report, what may an AI agent do, and does stage 6 name the
+# team's roles?
+# Start: pt:capability/mandatory-change-planning. Follows `part_of` up to the domain, `owned_by`,
+# contributing roles and the roles stage 6 of mgmt:journey/obligation-adoption lists. One node per
+# row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/mandatory-change-planning> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/mgmt/journey/obligation-adoption> dvp:stage ?stageNode .
+    ?stageNode dvp:order 6 ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

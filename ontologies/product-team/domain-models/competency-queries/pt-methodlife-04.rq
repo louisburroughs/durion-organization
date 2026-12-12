@@ -1,0 +1,18 @@
+# Competency query pt-methodlife-04 (template: impact, slot, documents and terms blocks removed)
+# If Business Support's policy 'marketing and analytics: methods and training only' changed, which
+# capabilities used by the journey Analytics method from identified need to retirement would an
+# impact check reach?
+# Start: bss:policy/marketing-and-analytics-methods-and-training-only. Follows incoming
+# `governed_by`, kept where bss:journey/analytics-method-lifecycle `uses` the node. One node per row,
+# in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/marketing-and-analytics-methods-and-training-only> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/analytics-method-lifecycle> dv:uses ?answer .
+}

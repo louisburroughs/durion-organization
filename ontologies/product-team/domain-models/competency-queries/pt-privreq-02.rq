@@ -1,0 +1,21 @@
+# Competency query pt-privreq-02 (template: impact, stage block)
+# If Business Support's policy 'privacy requirements published once for every team' changed, which
+# capabilities at stage 5 of the privacy-requirements journey would an impact check reach?
+# Start: bss:policy/privacy-requirements-published-once-for-every-team; journey:
+# bss:journey/privacy-requirements-lifecycle, stage 5. Follows incoming `governed_by`, kept where
+# the journey `uses` the node at stage 5. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  ?useEdge dv:from <https://ontology.durion.invalid/bss/journey/privacy-requirements-lifecycle> ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { 5 }
+}

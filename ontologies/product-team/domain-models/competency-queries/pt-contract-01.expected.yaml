@@ -1,0 +1,11 @@
+question: pt-contract-01
+kind: dependency
+template: dependency
+start: pt:capability/team-vendor-management
+must_contain:
+  - bss:capability/signature-routing
+  - mgmt:capability/above-limit-contract-signature
+must_not_contain:
+  - {node: pt:capability/outside-service-contracting, via: requires}
+basis: Answer recorded 5 December 2026
+note: Precondition 1 (contract signed) is made true by bss:capability/signature-routing within the limits or mgmt:capability/above-limit-contract-signature above them. The recorded Gap says the Product Team graph holds no requires edge to either and the Business Support graph holds signature-routing precedes the start ('Order only'), so signature-routing may arrive by precedes and above-limit-contract-signature by no path; both stay in must_contain so the run shows the gap. Agreed terms in Outside service contracting are not a condition, hence the must_not_contain pair. Precondition 2 (the coordinator's approval) and guarantee 3 rest on a role and a fact about the vendor and are not tested.

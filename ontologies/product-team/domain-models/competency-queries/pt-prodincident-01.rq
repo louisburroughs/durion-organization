@@ -1,0 +1,27 @@
+# Competency query pt-prodincident-01 (template: dependency, triggers block kept)
+# What must be true before a roll-back takes effect during a product incident at stage 4, and does
+# Incident response hand over the call for it?
+# Start: pt:capability/release-planning-and-rollback. Follows its outgoing `requires`, incoming
+# `precedes` and incoming `triggers` (what would set the roll-back off). One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/release-planning-and-rollback> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

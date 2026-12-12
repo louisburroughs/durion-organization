@@ -1,0 +1,12 @@
+question: pt-hiring-11
+kind: impact
+template: impact
+start: mgmt:policy/published-roles-and-base-pay
+must_contain:
+  - {node: pt:capability/member-selection-and-hiring, via: governed_by}
+  - {node: pt:capability/operating-budget-planning, via: governed_by}
+  - {node: pt:capability/vacancy-definition, via: is_a slot}
+must_not_contain:
+  - pt:capability/membership-need-identification
+basis: Answer recorded 5 December 2026
+note: Journey pt:journey/member-hiring; slot block kept, documents and terms blocks removed. The recorded answer reaches Vacancy definition only through its slot (mgmt:capability/common-vacancy-definition), hence the is_a slot pair; Membership need identification is not reached because its slot is governed by other rules only. The slot node itself is not used by the journey, so the journey filter drops it. What to review in the slot's contract and the binding entry is catalog text and is not tested.

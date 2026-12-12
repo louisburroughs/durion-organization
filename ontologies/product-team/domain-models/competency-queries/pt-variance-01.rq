@@ -1,0 +1,21 @@
+# Competency query pt-variance-01 (template: dependency, triggers block removed)
+# What must be true before revenue and the cost of decided credits and refunds are included in the
+# comparison of actuals with the budget at stage 3, and does it depend on stages 1 and 2?
+# Start: pt:capability/budget-tracking-and-variance. Follows its outgoing `requires` and incoming
+# `precedes` in all graphs. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/budget-tracking-and-variance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

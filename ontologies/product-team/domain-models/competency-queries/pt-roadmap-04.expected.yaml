@@ -1,0 +1,24 @@
+question: pt-roadmap-04
+kind: impact
+template: impact
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - pt:capability/feedback-collection-and-consolidation
+  - pt:capability/customer-need-synthesis
+  - pt:capability/usage-analysis
+  - pt:capability/commercial-results-reporting
+  - pt:capability/improvement-outcome-review
+  - pt:capability/operating-budget-planning
+  - pt:capability/r-d-fund-allocation
+  - pt:capability/commitment-and-capacity-matching
+  - pt:capability/roadmap-prioritization
+  - pt:capability/consensus-decision-making
+  - pt:capability/team-decision-record
+  - pt:capability/roadmap-item-handoff
+  - pt:capability/work-planning
+  - pt:capability/feedback-loop-closure
+must_not_contain:
+  - pt:capability/customer-analysis
+  - mgmt:capability/strategic-theme-setting
+basis: Answer recorded 6 December 2026
+note: The Answer is a closed list, fourteen of the journey's sixteen capabilities; expect 14 rows. The two left out are in the journey, so the query could reach them. Which guarantee each touches is contract text and is not tested.

@@ -1,0 +1,16 @@
+# Competency query pt-prodenv-01 (template: dependency, precedes and triggers blocks removed)
+# What must be true before the first recovery rehearsal's result is recorded as met at stage 4,
+# and does a graph traversal reach all of it?
+# Start: pt:capability/recovery-exercising. Follows outgoing `requires` and one more `requires`
+# step (the recorded How follows those of Backup and restore operation). One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/recovery-exercising> }
+  {
+    # What the start requires, and what that requires.
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+}

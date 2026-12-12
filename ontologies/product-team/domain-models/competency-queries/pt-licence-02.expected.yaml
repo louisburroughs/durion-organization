@@ -1,0 +1,12 @@
+question: pt-licence-02
+kind: dependency
+template: dependency
+start: pt:capability/shipped-component-inventory
+must_contain:
+  - {node: bss:capability/licence-clearance-recording, via: precedes}
+must_not_contain:
+  - {node: bss:capability/licence-clearance-recording, via: requires}
+  - {node: tech:capability/licence-clearance-record-keeping, via: requires}
+  - {node: bss:capability/open-source-licence-advice, via: requires}
+basis: Answer recorded 6 December 2026
+note: The clearance record only comes before the inventory ('the inventory does not rest on the clearance record'), and nothing requires advice or a clearance record first. The inventory's outgoing precedes to Open-source licence advice is not followed by this template. Precondition 1 (built with the inventory tooling) is contract text and is not tested.

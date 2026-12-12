@@ -1,0 +1,19 @@
+question: pt-revision-02
+kind: placement
+template: placement
+start:
+  - pt:capability/budget-tracking-and-variance
+  - pt:capability/trade-off-reporting
+  - pt:capability/product-results-reporting
+must_contain:
+  - {node: pt:subdomain/team-budget-pl, via: part_of}
+  - {node: pt:domain/finance, via: part_of}
+  - {node: pt:role/team-finance-steward, via: owned_by}
+  - {node: pt:subdomain/project-management, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/work-coordinator, via: owned_by}
+  - {node: pt:subdomain/product-roadmap-improvement, via: part_of}
+  - {node: pt:domain/product-evolution, via: part_of}
+  - {node: pt:role/roadmap-steward, via: owned_by}
+basis: Answer recorded 5 December 2026
+note: Three starts in one VALUES, so the result does not pair each node with its capability (the answer pairs them in the order listed). Contributors block removed (the answer names no contributing role). Stage-roles block removed because the template takes one stage and the answer compares stages 1, 3 and 4 of pt:journey/budget-revision; that part, the callers, ai_agent and approvals are not tested.

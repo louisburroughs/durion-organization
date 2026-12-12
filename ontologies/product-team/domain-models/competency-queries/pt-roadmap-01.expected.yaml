@@ -1,0 +1,12 @@
+question: pt-roadmap-01
+kind: dependency
+template: dependency
+start: pt:capability/feedback-loop-closure
+must_contain:
+  - {node: pt:capability/roadmap-prioritization, via: requires}
+  - {node: pt:capability/feedback-collection-and-consolidation, via: requires}
+  - {node: pt:capability/roadmap-item-handoff, via: precedes}
+must_not_contain:
+  - {node: pt:capability/roadmap-item-handoff, via: requires}
+basis: Answer recorded 6 December 2026, with the retest of 11 December 2026 (fifth open register, pt5-012)
+note: The requires edge to Feedback collection and consolidation was the Gap of 6 December; the retest of 11 December records that it now exists, so it is expected by requires. Roadmap item handoff only precedes (stage 8 before 9, mere order). The Customer insight steward's approval is an input from a role and is not tested.

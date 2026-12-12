@@ -1,0 +1,17 @@
+question: pt-vendorswitch-01
+kind: dependency
+template: dependency
+start: pt:capability/release-deployment
+must_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+  - {node: tech:capability/component-maintenance-and-release, via: precedes}
+  - {node: tech:capability/standard-billing-integration, via: precedes}
+  - {node: tech:capability/cross-team-migration-method, via: precedes}
+  - {node: tech:capability/mandatory-change-tooling, via: precedes}
+must_not_contain:
+  - {node: tech:capability/component-maintenance-and-release, via: requires}
+  - {node: tech:capability/standard-billing-integration, via: requires}
+  - {node: tech:capability/cross-team-migration-method, via: requires}
+  - {node: tech:capability/mandatory-change-tooling, via: requires}
+basis: Answer recorded 6 December 2026
+note: The declaration is a precondition; the Technical Team's integration, migration method and tooling only come before, as mere order. Whether the contract's Related capabilities table matches the graph (it lists two of the four precedes edges) is contract text and is not tested. The approved release has no producing capability (approver open) and is not tested. Release deployment is used by many journeys, so the result holds nodes from other journeys.

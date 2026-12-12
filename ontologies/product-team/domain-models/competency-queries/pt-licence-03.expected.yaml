@@ -1,0 +1,12 @@
+question: pt-licence-03
+kind: impact
+template: impact
+start: bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - bss:capability/licence-clearance-recording
+  - tech:capability/licence-clearance-record-keeping
+  - tech:capability/recommendation-and-adoption-register
+must_not_contain:
+  - pt:capability/shipped-component-inventory
+basis: Answer recorded 6 December 2026
+note: The recorded answer says the check does not reach Shipped component inventory, so it is in must_not_contain. The recorded Gap says the inventory's contract relies on the rule and an edge is missing; if that governed_by edge is added, this entry fails and the expected file and the recorded result should be revisited together. The answer names three nodes; a longer result is worth a look.

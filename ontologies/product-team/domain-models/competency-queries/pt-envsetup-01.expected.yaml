@@ -1,0 +1,9 @@
+question: pt-envsetup-01
+kind: dependency
+template: dependency
+start: pt:capability/customer-integration-building
+must_contain:
+  - pt:capability/customer-onboarding
+  - pt:capability/customer-environment-and-data-migration
+basis: Answer recorded 6 December 2026
+note: Both preconditions are requires edges in the recorded answer. The open inputs and the two error codes for one condition (recorded Gap) are contract and tool text and are not tested.

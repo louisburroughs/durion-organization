@@ -1,0 +1,22 @@
+# Competency query pt-bonus-03 (template: impact, journey block removed)
+# If the corporate rules for a bonus structure were recorded, or the policy 'the team sets its own
+# bonus structure, within corporate rules' changed, which capabilities, contracts, operations and
+# error codes would have to be reviewed, in every team?
+# Start: pt:policy/bonus-structure-within-corporate-rules. Follows incoming `governed_by` in all
+# graphs and the governed nodes' documents (`documented_by`). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/bonus-structure-within-corporate-rules> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

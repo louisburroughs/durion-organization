@@ -1,0 +1,12 @@
+question: pt-winddown-01
+kind: dependency
+template: dependency
+start: pt:capability/team-vendor-exit-planning
+must_contain:
+  - pt:capability/team-vendor-management
+must_not_contain:
+  - mgmt:capability/product-succession-and-retirement
+  - mgmt:capability/product-sale-and-spin-off
+  - pt:capability/product-retirement-execution
+basis: Answer recorded 5 December 2026
+note: Triggers block kept because the question asks whether the decision at stage 1 reaches the start. The recorded Gap (5 December 2026) says precondition 1 has no requires edge to pt:capability/team-vendor-management (the contract records the omission), so it stays in must_contain to show the gap. The answer says the start's three typed edges are all outgoing, so no stage 1 or stage 2 capability reaches it; those three are in must_not_contain, and if an edge is added to close the path, revisit the recorded answer. Preconditions 2 and 3 are a fact about the vendor and a role's approval; not tested.

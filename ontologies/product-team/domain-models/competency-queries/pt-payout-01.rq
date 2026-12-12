@@ -1,0 +1,33 @@
+# Competency query pt-payout-01 (template: dependency, with the onward required by and onward
+# comes before blocks)
+# What must be true before the bonus portion of a Product Team's profit share is at hand at stage 2,
+# which capability makes each of those things true, and can the path from the calculation to the
+# payout be followed in the graph?
+# Start: pt:capability/profit-share-allocation. Follows its outgoing `requires`, incoming
+# `precedes`, incoming `requires` and outgoing `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/profit-share-allocation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

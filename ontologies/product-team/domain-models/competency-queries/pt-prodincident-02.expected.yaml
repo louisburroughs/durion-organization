@@ -1,0 +1,19 @@
+question: pt-prodincident-02
+kind: impact
+template: impact
+start: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+must_contain:
+  - pt:capability/incident-intake-and-reporting
+  - pt:capability/incident-response
+  - pt:capability/release-planning-and-rollback
+  - pt:capability/emergency-referral-and-response
+  - mgmt:capability/emergency-declaration-and-coordination
+  - pt:capability/post-incident-review
+must_not_contain:
+  - pt:capability/reliability-monitoring
+  - pt:capability/on-call-and-operating-procedures
+  - pt:capability/live-product-maintenance
+  - pt:capability/work-planning
+  - tech:capability/incident-practice-guidance
+basis: Answer recorded 6 December 2026
+note: The recorded answer is a closed list of six of the journey's eleven capabilities and says the other five neither have the edge nor mention the policy; the journey uses all eleven, so the query could reach each. What the change touches in Release planning and rollback (guarantee 4, when_not_to_use of propose-roll-back) is contract and tool text and is not tested.

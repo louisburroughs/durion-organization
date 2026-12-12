@@ -1,0 +1,21 @@
+# Competency query pt-lead-01 (template: dependency, triggers block removed)
+# What must be true before a customer's subscription is activated at stage 7, and which capability
+# makes each of those things true?
+# Start: pt:capability/subscription-order-handling. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/subscription-order-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

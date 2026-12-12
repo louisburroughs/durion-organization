@@ -1,0 +1,17 @@
+question: pt-renewal-01
+kind: dependency
+template: dependency
+start: pt:capability/renewal-management
+must_contain:
+  - {node: pt:capability/customer-contract-register, via: requires}
+  - {node: pt:capability/customer-terms-negotiation, via: comes before}
+  - {node: pt:capability/customer-contract-register, via: comes before}
+  - {node: pt:capability/subscription-order-handling, via: comes before}
+basis: Answer recorded 5 December 2026
+note: >-
+  Dependency template (v0.4.0) with the onward comes before block, for the path from stage 1
+  onwards. The register makes precondition 2 true, but the recorded Gap says no requires edge exists
+  (the only edge to the register is precedes for the stage 6 update), so the requires pair is kept
+  to show the recorded gap. The edge to Subscription order handling belongs to
+  pt:journey/contract-amendment. The renewal date, the recorded wish to renew, plans and prices and
+  account health have no capability edge (Gap) and are contract text, not tested.

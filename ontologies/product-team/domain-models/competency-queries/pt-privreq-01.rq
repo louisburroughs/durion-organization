@@ -1,0 +1,21 @@
+# Competency query pt-privreq-01 (template: dependency)
+# What must be true before the team applies the privacy requirements to its practitioner research at
+# stage 5, and before it disposes of research records, and which capability makes each true?
+# Start: pt:capability/research-privacy-safeguards. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/research-privacy-safeguards> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

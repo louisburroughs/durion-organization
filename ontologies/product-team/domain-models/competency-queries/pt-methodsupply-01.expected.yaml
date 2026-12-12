@@ -1,0 +1,15 @@
+question: pt-methodsupply-01
+kind: dependency
+template: dependency
+start: pt:capability/feature-implementation
+must_contain:
+  - {node: pt:capability/mandatory-change-planning, via: requires}
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+  - {node: tech:capability/cross-team-migration-method, via: precedes}
+  - {node: tech:capability/mandatory-change-tooling, via: precedes}
+  - pt:capability/work-planning
+must_not_contain:
+  - {node: tech:capability/cross-team-migration-method, via: requires}
+  - {node: tech:capability/mandatory-change-tooling, via: requires}
+basis: Answer recorded 6 December 2026
+note: The declaration is reached in two requires steps, through Mandatory change planning; the method and the tooling only come before. Work planning makes precondition 1 true but the recorded Gap says no typed edge joins it to Feature implementation, so it is kept here and the run shows the gap. The catalog, contracts and the Product engineer's approval (preconditions 2 and 3) are not capabilities' edges and are not tested.

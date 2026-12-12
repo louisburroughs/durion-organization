@@ -1,0 +1,31 @@
+# Competency query pt-catalogfirst-02 (template: placement; rules block kept, contributors and stage-roles blocks removed)
+# Which rules govern an update to help content at stage 8?
+# Start: pt:capability/help-content-currency. Follows `part_of` and `owned_by` (the template's fixed
+# part) and the rules that govern it, directly or through a slot. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/help-content-currency> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+}

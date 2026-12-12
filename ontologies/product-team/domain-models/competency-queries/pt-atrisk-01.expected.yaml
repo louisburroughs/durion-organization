@@ -1,0 +1,10 @@
+question: pt-atrisk-01
+kind: dependency
+template: dependency
+start: pt:capability/customer-account-reviews
+must_contain:
+  - pt:capability/new-account-handover
+  - {node: pt:capability/account-health-monitoring, via: precedes}
+  - {node: pt:capability/customer-analysis, via: precedes}
+basis: Answer recorded 6 December 2026
+note: New account handover makes precondition 1 true, but the recorded Gap says no edge reaches it, so it is kept to show the gap. Account health monitoring (the flag, precondition 3) and Customer analysis come only by precedes; the Gap records that the contract and the precedes note disagree on whether the flag is a precondition, so no requires pair is asserted either way. The diagnosis with the customer is an input from a conversation and is not tested.

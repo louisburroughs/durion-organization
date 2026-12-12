@@ -1,0 +1,16 @@
+# Competency query pt-kaizen-01 (template: dependency)
+# What must be true before the team offers a process change to show at a walk (stage 3), and which
+# capability makes each of those things true?
+# Start: pt:capability/cross-team-improvement-sharing. Follows its outgoing `requires` and one extra
+# step (the recorded How follows the outgoing edges of Team process improvement too). One node per
+# row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/cross-team-improvement-sharing> }
+  {
+    # What the start requires, and what that requires (one extra step).
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+}

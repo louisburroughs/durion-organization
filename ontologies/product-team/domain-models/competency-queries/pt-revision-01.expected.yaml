@@ -1,0 +1,10 @@
+question: pt-revision-01
+kind: dependency
+template: dependency
+start: pt:capability/budget-tracking-and-variance
+must_contain:
+  - pt:capability/operating-budget-planning
+must_not_contain:
+  - {node: mgmt:capability/team-spend-reporting, via: requires}
+basis: Answer recorded 5 December 2026
+note: The recorded Gap (5 December 2026) says the start has no outgoing requires edge, by the contract's choice (Operating budget planning is used at stage 3 of pt:journey/budget-revision, and the dependency is on a budget agreed in an earlier cycle, which the typed edges cannot express); it stays in must_contain so the run shows the gap, and a fix may need a way to express an earlier cycle rather than an edge. The spend report (mgmt:capability/team-spend-reporting) is a condition of a comparison only, not of setting a need against the budget, hence the must_not_contain pair. Precondition 3 (need and cost stated) rests on a role and is not tested.

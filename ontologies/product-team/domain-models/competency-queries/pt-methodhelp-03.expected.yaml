@@ -1,0 +1,16 @@
+question: pt-methodhelp-03
+kind: impact
+template: impact
+start: bss:policy/marketing-and-analytics-methods-and-training-only
+must_contain:
+  - bss:capability/marketing-method-library
+  - bss:capability/analytics-method-library
+  - bss:capability/goal-and-measure-setting-methods
+  - bss:capability/market-and-competitor-research-methods
+  - pt:capability/marketing-goal-setting
+  - pt:capability/sales-target-setting
+  - pt:capability/analytics-data-preparation
+must_not_contain:
+  - bss:capability/service-request-intake
+basis: Answer recorded 6 December 2026
+note: The recorded answer names a closed list of seven capabilities (stages 2 and 3) and says Service request intake (stage 1) is not reached; the stage 4 referrals are named by no node id and are not tested. The Gap's remark that pt:capability/market-and-competitor-analysis is missed is outside the recorded answer (answered yes), so it is not in must_contain. Guarantees and error codes are contract text.

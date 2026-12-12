@@ -1,0 +1,21 @@
+# Competency query pt-breach-02 (template: dependency, triggers block removed)
+# What must be true before Customer support gives a customer a breach notice, and what crosses from
+# Breach notification to make it true?
+# Start: pt:capability/support-request-handling. Follows its outgoing `requires` and incoming
+# `precedes` in all graphs. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/support-request-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

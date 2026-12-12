@@ -1,0 +1,24 @@
+# Competency query pt-bonus-02 (template: placement)
+# After the team agrees its bonus structure and allocations (stage 3), what is recorded where, which
+# role is accountable for each record, and which record are the allocations sent for payout read from?
+# Start: pt:capability/bonus-structure-design and pt:capability/team-decision-record. Follows
+# `part_of` up to the domain and `owned_by`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/bonus-structure-design>
+    <https://ontology.durion.invalid/pt/capability/team-decision-record>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

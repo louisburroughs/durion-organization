@@ -1,0 +1,21 @@
+# Competency query pt-roadmap-01 (template: dependency, triggers block removed)
+# What must be true before a customer is told at stage 9 what became of its feedback, and which
+# capability makes each of those things true?
+# Start: pt:capability/feedback-loop-closure. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/feedback-loop-closure> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

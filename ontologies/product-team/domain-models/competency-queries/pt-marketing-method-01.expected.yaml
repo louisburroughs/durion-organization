@@ -1,0 +1,15 @@
+question: pt-marketing-method-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/campaign-management
+  - pt:capability/marketing-materials-production
+must_contain:
+  - {node: pt:capability/marketing-materials-production, via: requires}
+  - {node: bss:capability/marketing-method-library, via: precedes}
+  - {node: bss:capability/marketing-template-provision, via: precedes}
+must_not_contain:
+  - {node: bss:capability/marketing-method-library, via: requires}
+  - {node: bss:capability/marketing-template-provision, via: requires}
+basis: Answer recorded 6 December 2026
+note: A campaign needs approved material (campaign precondition 3); the recorded Gap says materials and campaigns are joined only by parallel_with, so the requires pair is kept to show the gap. The must_not_contain pairs test that no method or template is a condition. Whether the agreed positioning is a condition is open (materials open question 5), so pt:capability/product-positioning is in neither set. Approval of the plan and spend and the Product marketer's approval of the piece are contract text.

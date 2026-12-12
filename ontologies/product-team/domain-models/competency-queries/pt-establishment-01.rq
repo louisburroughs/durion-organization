@@ -1,0 +1,21 @@
+# Competency query pt-establishment-01 (template: dependency)
+# What must be true before a new member's first TMLU is recorded in the team's own TMLU records at
+# stage 4, and which capability makes each of those things true?
+# Start: pt:capability/tmlu-record-keeping. Follows its outgoing `requires` and incoming `precedes`.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/tmlu-record-keeping> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

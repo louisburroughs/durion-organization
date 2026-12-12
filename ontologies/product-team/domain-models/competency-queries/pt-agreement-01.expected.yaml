@@ -1,0 +1,10 @@
+question: pt-agreement-01
+kind: dependency
+template: dependency
+start: pt:capability/consensus-decision-making
+must_contain:
+  - {node: pt:capability/conflict-of-interest-handling, via: precedes}
+must_not_contain:
+  - {node: pt:capability/conflict-of-interest-handling, via: requires}
+basis: Answer recorded 5 December 2026
+note: The recorded answer says conflict-of-interest handling precedes the consensus decision and the decision does not depend on it ('the edge is precedes, not requires'), hence the pairs. Consensus decision-making is used by many journeys, so the result holds many rows; only these two pairs carry the answer. What the rule requires of a member with a stake, and the missing input between the two tool designs, are contract and tool-design text, not tested.

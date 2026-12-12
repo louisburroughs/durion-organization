@@ -1,0 +1,21 @@
+# Competency query pt-agentfix-01 (template: dependency)
+# What must be true before a rule the product's AI agent acted on is corrected and the correction
+# notice issued at stage 4, and which capability makes each of those things true?
+# Start: pt:capability/catalog-error-correction. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/catalog-error-correction> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

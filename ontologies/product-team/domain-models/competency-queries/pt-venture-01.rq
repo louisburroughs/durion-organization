@@ -1,0 +1,21 @@
+# Competency query pt-venture-01 (template: dependency)
+# What must be true before a Product Team's venture proposal is submitted to Product portfolio
+# management (stage 1), and which capability makes each of those things true?
+# Start: pt:capability/new-venture-proposal. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/new-venture-proposal> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,10 @@
+question: pt-innovintake-03
+kind: impact
+template: impact
+start: tech:policy/tools-development-sandboxes-are-non-production
+must_contain:
+  - pt:capability/local-innovation-trials
+  - tech:capability/sandbox-provisioning
+  - tech:capability/non-production-isolation
+basis: Answer recorded 6 December 2026
+note: Journey tech:journey/innovation-intake-and-experiment; slot, documents and terms blocks removed (the policy governs dozens of Technical Team nodes, so the journey filter keeps the match narrow). Tests only the graph half of the answer ("the graph says yes"); whether it should reach Local innovation trials is catalog text (the capability entry and contract say the policy does not govern it) and an open question with the steward. The answer names the stage 4 capability "Sandbox environment provisioning"; the journey's stage 4 uses tech:capability/sandbox-provisioning (label "Sandbox provisioning"), read here as the Technical Team's own sandbox the answer means, not pt:capability/sandbox-environment-provisioning.

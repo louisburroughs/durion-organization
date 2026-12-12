@@ -1,0 +1,12 @@
+question: pt-secincident-01
+kind: dependency
+template: reverse-dependency
+start:
+  - pt:capability/incident-intake-and-reporting
+  - pt:capability/incident-response
+must_contain:
+  - {node: pt:capability/incident-response, via: triggers}
+  - {node: bss:capability/security-incident-response, via: comes before}
+  - {node: bss:capability/security-incident-response, via: triggers}
+basis: Answer recorded 6 December 2026
+note: The path runs forward from stage 1, so the reverse-dependency template fits. Intake triggers Incident response, and the direct edge from intake to Security incident response is precedes (mere order). The recorded Gap says no triggers edge joins Incident response to Security incident response, so that pair is kept to show the gap and will fail until the edge exists. Operations and events (approve-incident-report, request-security-incident-handling) are tool-design text and are not tested.

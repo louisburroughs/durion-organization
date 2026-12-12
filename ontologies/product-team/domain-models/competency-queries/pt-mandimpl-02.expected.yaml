@@ -1,0 +1,14 @@
+question: pt-mandimpl-02
+kind: impact
+template: impact
+start: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+must_contain:
+  - pt:capability/mandatory-change-planning
+  - pt:capability/feature-implementation
+  - pt:capability/automated-testing
+  - pt:capability/release-deployment
+  - tech:capability/migration-method-development
+  - tech:capability/mandatory-change-tooling
+  - pt:capability/progress-tracking
+basis: Answer recorded 6 December 2026
+note: The recorded answer reaches six of the journey's ten capabilities (a closed list), so a result of more than six rows besides Progress tracking is worth a look. Progress tracking is missed today; the recorded Gap says it needs a governed_by edge, so it is kept here and the run shows the gap. Trade-off reporting, Consensus decision-making and Live product maintenance are also missed, but no Gap asks for their edges, so they are in neither set.

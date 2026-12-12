@@ -1,0 +1,8 @@
+question: pt-termination-01
+kind: dependency
+template: dependency
+start: pt:capability/member-removal-from-team
+must_contain:
+  - pt:capability/consensus-decision-making
+basis: Answer recorded 5 December 2026
+note: The recorded answer says precondition 2 is made true by Consensus decision-making; the recorded Gap says the graph holds no typed edge between the two (only relates_to the subdomain), so the node is kept, by any path, to show that gap. Precondition 1 (the person is a member) names no capability. Whether stage 1 of mgmt:journey/termination uses Consensus decision-making, the error codes and the operations' outputs are journey and tool-design facts outside this template, not tested.

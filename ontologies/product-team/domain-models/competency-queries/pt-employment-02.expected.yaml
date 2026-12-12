@@ -1,0 +1,14 @@
+question: pt-employment-02
+kind: placement
+template: placement
+start: pt:capability/new-member-onboarding
+must_contain:
+  - {node: pt:subdomain/membership-hiring, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/membership-coordinator, via: owned_by}
+  - {node: pt:role/tmlu-steward, via: contributes}
+  - {node: pt:role/continuity-steward, via: contributes}
+  - {node: mgmt:role/people-and-pay-framework-steward, via: stage role}
+  - {node: pt:role/membership-coordinator, via: stage role}
+basis: Answer recorded 4 December 2026
+note: Stage roles are those of stage 9 (props.stages[8]) of mgmt:journey/new-hire-employment, the hand-over. Pairs keep the contributing roles apart from the stage roles. Which roles may call each operation, the AI-agent flags, the personal-data flags and the access bundles are tool-design text and are not tested.

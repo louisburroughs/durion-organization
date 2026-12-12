@@ -1,0 +1,31 @@
+# Competency query pt-innovintake-01 (template: custom)
+# What must be true before an innovation discovered in a Product Team reaches the Technical Team's
+# intake at stage 2, which capability makes each of those things true, and is a local trial one
+# of them?
+# Start: tech:capability/product-team-innovation-intake. Finds what triggers it, then that
+# capability's outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+# Labels: "triggered by", "requires", "precedes".
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/product-team-innovation-intake> }
+  {
+    # What sets the intake off.
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+  UNION
+  {
+    # What the triggering capability requires.
+    ?trigger dv:triggers ?start ;
+             dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the triggering capability without being a precondition.
+    ?trigger dv:triggers ?start .
+    ?answer dv:precedes ?trigger .
+    BIND("precedes" AS ?via)
+  }
+}

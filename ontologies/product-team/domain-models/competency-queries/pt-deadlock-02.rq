@@ -1,0 +1,16 @@
+# Competency query pt-deadlock-02 (template: impact)
+# If the decisions of 5 December 2026 on escalated hiring decisions changed, or the Management Team's
+# policy 'escalated deadlocks are resolved in Governance' that now states them, would an impact check
+# reach the team's Deadlock escalation, and what in the team's files rests on each?
+# Start: mgmt:policy/escalated-deadlocks-resolved-in-governance. Follows incoming `governed_by` in all
+# graphs; no journey filter. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/escalated-deadlocks-resolved-in-governance> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

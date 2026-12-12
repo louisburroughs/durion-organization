@@ -1,0 +1,23 @@
+# Competency query pt-payout-02 (template: impact, journey block removed)
+# If the Management Team's policy 'profit participation rules set by Management, applied by Business
+# Support' changed, or its policy 'profit sharing follows team membership', would an impact check
+# reach the team's split of its profit share, and what in the team's files rests on each?
+# Start: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support only
+# (the policy the recorded Answer centres on). Follows incoming `governed_by` in all graphs and the
+# governed nodes' documents (`documented_by`). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/profit-participation-rules-set-by-management-applied-by-business-support> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

@@ -1,0 +1,14 @@
+question: pt-bonus-01
+kind: dependency
+template: dependency
+start: pt:capability/bonus-structure-design
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/role-and-pay-frameworks, via: precedes}
+  - {node: bss:capability/role-and-pay-framework-alignment, via: precedes}
+  - pt:capability/profit-share-allocation
+must_not_contain:
+  - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
+  - {node: bss:capability/role-and-pay-framework-alignment, via: requires}
+basis: Answer recorded 5 December 2026
+note: Retest 12 December 2026. The graph changed since the Answer was recorded, as the run shows; mgmt:capability/role-and-pay-frameworks no longer precedes the start, and mgmt:capability/corporate-bonus-rule-setting now does (order only, open register pt-050, FINAL-SET), so the missing pair is a graph change and the recorded answer is to be revisited, not the set. The recorded Gap (5 December 2026) says no edge joins the start to pt:capability/profit-share-allocation, which the contract names as making precondition 4 (bonus portion agreed) true; it stays in must_contain so the run shows whether that gap is still open (pt-payout-01, recorded later, reports a requires edge). Preconditions 2, 3 and 5, the corporate rules (no node) and the error codes are contract and tool-design text and are not tested.

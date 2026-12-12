@@ -1,0 +1,23 @@
+question: pt-portfolio-02
+kind: placement
+template: placement
+start:
+  - pt:capability/financial-risk-reporting
+  - pt:capability/product-health-assessment
+must_contain:
+  - {node: pt:subdomain/team-budget-pl, via: part_of}
+  - {node: pt:domain/finance, via: part_of}
+  - {node: pt:role/team-finance-steward, via: owned_by}
+  - {node: pt:role/team-purchasing-coordinator, via: contributes}
+  - {node: pt:subdomain/product-succession-continuity, via: part_of}
+  - {node: pt:domain/product-evolution, via: part_of}
+  - {node: pt:role/continuity-steward, via: owned_by}
+  - {node: pt:role/roadmap-steward, via: contributes}
+  - {node: pt:role/business-analyst, via: contributes}
+  - {node: pt:role/team-finance-steward, via: stage role}
+  - {node: pt:role/continuity-steward, via: stage role}
+  - {node: bss:role/product-economics-analyst, via: stage role}
+must_not_contain:
+  - {node: pt:role/roadmap-steward, via: stage role}
+basis: Answer recorded 5 December 2026
+note: Two starts in one VALUES, so the result does not pair each node with its capability (the answer pairs Team budget & P&L, Finance, the Team finance steward and the Team purchasing coordinator with financial-risk-reporting, and the rest with product-health-assessment). Stage-roles block kept for stage 1 of mgmt:journey/portfolio-review-cycle; the recorded Gap says it does not name the Roadmap steward, hence the must_not_contain pair. Callers, modes, ai_agent and approvals are tool-design text and are not tested.

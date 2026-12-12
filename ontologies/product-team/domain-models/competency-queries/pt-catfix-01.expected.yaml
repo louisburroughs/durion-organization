@@ -1,0 +1,12 @@
+question: pt-catfix-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/ontology-grounded-answering
+  - pt:capability/catalog-error-correction
+must_contain:
+  - {node: pt:capability/catalog-error-correction, via: requires}
+  - {node: pt:capability/rule-correctness-review, via: triggered by}
+  - pt:capability/catalog-version-history
+basis: Answer recorded 6 December 2026
+note: Two starts so the chain answering, correction, review is followed one step back. Catalog version history supplies 'since when' (Catalog error correction, precondition 4), but the recorded Gap says no typed edge links it to Catalog error correction (the only edge is from Rule correctness review), so it is kept to show the gap. Ontology-grounded answering is used by many journeys, so the result also holds what precedes answering elsewhere. The Catalog steward's approval is an input from a role and is not tested.

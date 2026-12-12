@@ -1,0 +1,15 @@
+question: pt-rebuild-03
+kind: impact
+template: impact
+start: mgmt:policy/first-members-and-rebuilding-in-portfolio
+must_contain:
+  - {node: mgmt:capability/product-team-rebuilding, via: governed_by}
+  - {node: mgmt:capability/venture-establishment, via: governed_by}
+  - {node: mgmt:subdomain/product-portfolio-management, via: governed_by}
+  - {node: pt:capability/product-handover, via: governed_by}
+  - {node: pt:specification/product-handover, via: documented_by}
+  - {node: pt:contract/product-handover, via: documented_by}
+  - pt:capability/team-rebuild-cooperation
+  - pt:capability/tmlu-negotiation
+basis: Answer recorded 5 December 2026
+note: The recorded answer gives a closed list of four governed nodes (the first four rows); the documents block adds their specifications and contracts; the row count of the first run is to be recorded here so a later rise shows. Team rebuild cooperation and TMLU negotiation are the capabilities the answer says the check misses; the recorded Gap says each rests on the policy with no governed_by edge, so they are kept, by any path, to show that gap. Member selection and hiring is reached only through the policy's open question, not an edge gap, and is not expected. Error codes are not graph nodes; the policy's graph_nodes and 'Governs' are catalog text.

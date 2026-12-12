@@ -1,0 +1,35 @@
+# Competency query pt-termination-02 (template: placement)
+# Where does a team's removal of a member sit, which role is accountable for it, which roles may
+# call each operation, what may an AI agent do, and does stage 1 of the journey name the same role?
+# Start: pt:capability/member-removal-from-team. Follows `part_of` up to the domain, `owned_by`,
+# contributing roles and the roles stage 1 of mgmt:journey/termination lists. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/member-removal-from-team> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/mgmt/journey/termination> dvp:stage ?stageNode .
+    ?stageNode dvp:order 1 ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

@@ -1,0 +1,41 @@
+# Competency query template: reverse-dependency
+# Question shape: "If this capability or its output changed, which capabilities depend on it?"
+# Answer: the capabilities that require the start (incoming `requires`) and the capabilities the
+# start comes before (outgoing `precedes`). One node per row, in ?answer.
+#
+# To fill in: replace the start placeholder with the capability's full IRI, e.g.
+#   <https://ontology.durion.invalid/mgmt/capability/role-and-pay-frameworks>
+# If the question starts from several capabilities, list their IRIs inside the VALUES braces,
+# separated by spaces.
+# Remove any OPTIONAL BLOCK the question does not need, comment and all.
+# To follow dependants of dependants, prefer a bounded path that matches the recorded answer:
+# `^dv:requires/^dv:requires?` for one extra step, not `^dv:requires+`.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { {{start}} }
+  {
+    # A capability that requires the start.
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  # OPTIONAL BLOCK precedes: remove if the question asks only for capabilities that require the start
+  UNION
+  {
+    # A capability the start comes before.
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  # END OPTIONAL BLOCK precedes
+  # OPTIONAL BLOCK triggers: keep if the question asks what the start sets off
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+  # END OPTIONAL BLOCK triggers
+  # OPTIONAL BLOCK journey: keep if the question is about one journey
+  {{journey}} dv:uses ?answer .
+  # END OPTIONAL BLOCK journey
+}

@@ -1,0 +1,39 @@
+# Competency query pt-portfolio-02 (template: placement)
+# Where do the two capabilities sit, which role is accountable for each, which roles may call each
+# operation, what may an AI agent do without a person, and does stage 1 of the journey name the same
+# roles?
+# Start: pt:capability/financial-risk-reporting and pt:capability/product-health-assessment. Follows
+# `part_of` up to the domain, `owned_by`, contributing roles (`relates_to` from an Actor), and the
+# roles stage 1 of mgmt:journey/portfolio-review-cycle lists. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/financial-risk-reporting>
+    <https://ontology.durion.invalid/pt/capability/product-health-assessment>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    <https://ontology.durion.invalid/mgmt/journey/portfolio-review-cycle> dvp:stage ?stageNode .
+    ?stageNode dvp:order 1 ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

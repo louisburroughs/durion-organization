@@ -1,0 +1,22 @@
+# Competency query pt-employment-01 (template: dependency)
+# What must be true before the team receives a hired person as a new member and starts onboarding,
+# and which capability makes each of those things true?
+# Start: pt:capability/new-member-onboarding. Follows its outgoing `requires`, one extra step
+# (`requires` of what it requires, as the recorded answer reaches member selection through intake),
+# and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/new-member-onboarding> }
+  {
+    # What the start requires, and what that requires (one extra step).
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

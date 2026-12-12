@@ -1,0 +1,23 @@
+question: pt-variance-01
+kind: dependency
+template: dependency
+start: pt:capability/budget-tracking-and-variance
+must_contain:
+  - pt:capability/operating-budget-planning
+  - mgmt:capability/team-spend-reporting
+  - {node: pt:capability/commercial-results-reporting, via: precedes}
+  - {node: pt:capability/service-credit-and-refund-decisions, via: precedes}
+must_not_contain:
+  - {node: pt:capability/commercial-results-reporting, via: requires}
+  - {node: pt:capability/service-credit-and-refund-decisions, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  The agreed budget and the issued spend report are preconditions 1 and 2; the Answer does not name
+  the edge type, so they are plain ids. Commercial results reporting and Service credit and refund
+  decisions only precede (mere order) and nothing requires either. That no capability makes revenue
+  actuals or the cost of credits true is the recorded Gap and is not tested.
+  Retest 12 December 2026 (wave 7 run): the graph has changed since the Answer. Budget tracking and
+  variance now requires mgmt:capability/team-and-consolidated-bookkeeping (decisions-steward-survey,
+  Finance 8, as actuals come back from the books), and no graph holds an edge from it to the
+  operating budget or the spend report, so both are missing. The sets keep the recorded Answer until
+  the question is retested.

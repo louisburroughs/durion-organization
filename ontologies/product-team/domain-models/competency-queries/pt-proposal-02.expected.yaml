@@ -1,0 +1,23 @@
+question: pt-proposal-02
+kind: placement
+template: placement
+start:
+  - pt:capability/new-product-idea-referral
+  - pt:capability/customer-discovery-research
+  - pt:capability/market-and-competitor-analysis
+  - pt:capability/strategic-domain-modeling
+must_contain:
+  - {node: pt:subdomain/local-innovation, via: part_of}
+  - {node: pt:domain/product-evolution, via: part_of}
+  - {node: pt:subdomain/customer-feedback-discovery, via: part_of}
+  - {node: pt:domain/customer-experience, via: part_of}
+  - {node: pt:subdomain/marketing, via: part_of}
+  - {node: pt:domain/go-to-market, via: part_of}
+  - {node: pt:subdomain/domain-modeling-context-mapping, via: part_of}
+  - {node: pt:domain/product-ontology, via: part_of}
+  - {node: pt:role/innovation-liaison, via: owned_by}
+  - {node: pt:role/customer-insight-steward, via: owned_by}
+  - {node: pt:role/business-analyst, via: owned_by}
+  - {node: pt:role/domain-modeler, via: owned_by}
+basis: Answer recorded 5 December 2026
+note: With four starts the result cannot say which capability each node belongs to; the pairs are in the recorded Answer. Which roles may call each operation and what an AI agent may do unattended come from the tool designs (callers, ai_agent, approval) and are not tested; the contributors block is left out because the recorded Gap says several callers have no graph edge to the capability. Expect 12 rows.

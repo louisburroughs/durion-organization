@@ -1,0 +1,25 @@
+# Competency query pt-obligation-01 (template: dependency)
+# What must be true before the team plans a change that a new or changed legal obligation forces
+# (stage 6), and can a traversal tie the team's plan back to the obligation published at stage 5?
+# Start: pt:capability/mandatory-change-planning and, one step back, the capability it requires,
+# mgmt:capability/mandatory-cross-team-change-coordination (the recorded How follows the incoming
+# edges of both). Follows outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/mandatory-change-planning>
+    <https://ontology.durion.invalid/mgmt/capability/mandatory-cross-team-change-coordination>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

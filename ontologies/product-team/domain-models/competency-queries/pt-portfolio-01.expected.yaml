@@ -1,0 +1,15 @@
+question: pt-portfolio-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/financial-risk-reporting
+  - pt:capability/product-health-assessment
+must_contain:
+  - pt:capability/budget-tracking-and-variance
+  - pt:capability/revenue-and-cost-forecasting
+  - bss:capability/product-p-l-reporting
+must_not_contain:
+  - {node: pt:capability/financial-risk-reporting, via: requires}
+  - {node: pt:capability/product-health-assessment, via: requires}
+basis: Answer recorded 5 December 2026
+note: The three must_contain nodes are the sources of the financial risk report's precondition 1 (any one of them is enough). The recorded Gap (5 December 2026) says neither start has an outgoing requires edge, so all three stay in must_contain to show the gap. The health judgement's precondition 1 names a subdomain (Product roadmap & improvement), not a capability, and precondition 2 of each is a role's approval or judgement; not tested. Neither start needs the other (parallel_with), hence the must_not_contain pairs.

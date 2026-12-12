@@ -2,7 +2,7 @@
 # Question shape: "If this rule changed, which capabilities used by this journey would have to be
 # reviewed?"
 # Answer: the nodes governed by the rule (incoming `governed_by`), kept only where the journey
-# uses them (`uses`). One node per row, in ?answer.
+# uses them (`uses`), or only where it uses them at given stages. One node per row, in ?answer.
 #
 # To fill in: replace the start placeholder with the rule's full IRI (a policy or invariant), e.g.
 #   <https://ontology.durion.invalid/pt/invariant/consensus-not-voting>
@@ -10,10 +10,13 @@
 #   <https://ontology.durion.invalid/pt/journey/member-hiring>
 # If the question starts from several rules, list their IRIs inside the VALUES braces, separated by
 # spaces.
-# Remove any OPTIONAL BLOCK the question does not need, comment and all. A question about every
-# node the rule governs, not one journey's, removes the journey block (the template stays `impact`).
-# The documents and terms blocks find nodes no journey uses, so the journey block would drop them:
-# keep them only without the journey block.
+# Remove any OPTIONAL BLOCK the question does not need, from its OPTIONAL BLOCK line to its
+# END OPTIONAL BLOCK line. Keep at most one of the journey and stage blocks: the stage block is
+# the journey block narrowed to some stages. A question about every node the rule governs, not one
+# journey's, removes both (the template stays `impact`).
+# The documents and terms blocks find nodes no journey uses, so the journey and stage blocks would
+# drop them: keep them only without those blocks.
+# Labels in ?via: governed_by, is_a slot, documented_by, term.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
@@ -51,4 +54,13 @@ WHERE {
   # OPTIONAL BLOCK journey: remove if the question is not about one journey
   {{journey}} dv:uses ?answer .
   # END OPTIONAL BLOCK journey
+  # OPTIONAL BLOCK stage: keep instead of the journey block if the question names stages.
+  # {{journey}} is the journey's full IRI; {{stage}} is one stage number or several, separated by
+  # spaces, e.g. 5 or 2 3.
+  ?useEdge dv:from {{journey}} ;
+           dv:edgeType dv:uses ;
+           dv:to ?answer ;
+           dvp:stage ?stageNo .
+  VALUES ?stageNo { {{stage}} }
+  # END OPTIONAL BLOCK stage
 }

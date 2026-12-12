@@ -1,0 +1,17 @@
+question: pt-partner-02
+kind: placement
+template: placement
+start:
+  - pt:capability/product-purchasing
+  - pt:capability/purchase-submission-for-payment
+must_contain:
+  - {node: pt:subdomain/purchasing-outside-services, via: part_of}
+  - {node: pt:domain/finance, via: part_of}
+  - {node: pt:role/team-purchasing-coordinator, via: owned_by}
+  - {node: pt:role/team-finance-steward, via: contributes}
+  - {node: pt:role/team-purchasing-coordinator, via: stage role}
+  - {node: mgmt:role/payables-specialist, via: stage role}
+must_not_contain:
+  - {node: pt:role/team-finance-steward, via: stage role}
+basis: Answer recorded 5 December 2026
+note: Two starts in one VALUES; the answer says both sit in the same subdomain with the same accountable and contributing roles, so a match does not show each separately. Stage-roles block kept for stage 6 of bss:journey/recruiting-partner-engagement; the recorded Gap says that stage does not name the Team finance steward, hence the must_not_contain pair. Callers, modes, ai_agent and approvals, and the Management side's record-team-purchase-for-payment, are tool-design text and are not tested.

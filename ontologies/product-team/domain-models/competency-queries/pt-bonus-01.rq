@@ -1,0 +1,21 @@
+# Competency query pt-bonus-01 (template: dependency)
+# What must be true before the team's bonus allocations are sent to Payroll & benefits, and which
+# capability makes each of those things true?
+# Start: pt:capability/bonus-structure-design. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/bonus-structure-design> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,8 +1,19 @@
 question: pt-hiring-02
 kind: dependency
-template: custom
+template: dependency
 start: pt:capability/consensus-decision-making
 must_contain:
-  - pt:capability/responsibility-allocation
+  - {node: pt:capability/responsibility-allocation, via: triggered by}
+  - {node: pt:capability/responsibility-allocation, via: requires}
 basis: Answer recorded 4 December 2026
-note: Custom because the dependency template unions triggers and requires and the runner ignores ?via, so the triggers edge alone would hide the missing requires edge; this query needs both edges on the same node. The recorded Gap says the requires edge (consensus-decision-making to responsibility-allocation, stage 1 of this journey only) is in the contract but not in the graph, so responsibility-allocation is kept to show that gap as a difference. Whether a gap is a membership need is contract text and is not tested.
+note: >-
+  The answer needs both edges on the same node, one pair each. The recorded Gap says the requires edge
+  (consensus-decision-making to responsibility-allocation, stage 1 of this journey only) is in the
+  contract but not in the graph, so the requires pair is kept to show that gap as a difference (the
+  recorded gap). Changed 12 December 2026 (pt-management) from a custom query to the dependency template
+  (precedes block removed, triggers block kept) with {node, via} pairs under format 0.3.0, which now
+  express the two edges separately. Whether a gap is a membership need is contract text and is not
+  tested. Retest 12 December 2026 (pt-management): the graph changed since the Answer. No graph now
+  holds responsibility-allocation triggers consensus-decision-making (no capability triggers Consensus
+  decision-making at all), and no edge note records the removal; the triggered-by pair is left as
+  recorded until the knowledge steward re-grades.

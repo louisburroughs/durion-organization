@@ -1,0 +1,15 @@
+question: pt-termination-02
+kind: placement
+template: placement
+start: pt:capability/member-removal-from-team
+must_contain:
+  - {node: pt:subdomain/membership-hiring, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/membership-coordinator, via: owned_by}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+  - {node: pt:role/tmlu-steward, via: contributes}
+  - {node: pt:role/membership-coordinator, via: stage role}
+  - {node: mgmt:role/employee-relations-investigator, via: stage role}
+  - {node: mgmt:role/portfolio-steward, via: stage role}
+basis: Answer recorded 5 December 2026
+note: Stage 1 of mgmt:journey/termination. The governing rules are in the answer but outside the placement template. Callers, modes, AI-agent flags and the absence of approval blocks are tool-design text, not tested.

@@ -1,0 +1,25 @@
+# Competency query pt-expansion-01 (template: dependency, triggers block removed)
+# What must be true before the additional setup of an expanded account is put to the customer for
+# acceptance, and before training on it is delivered (stage 5), and which capability makes each
+# of those things true?
+# Start: pt:capability/customer-onboarding and pt:capability/customer-training-delivery. Follows
+# their outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/customer-onboarding>
+    <https://ontology.durion.invalid/pt/capability/customer-training-delivery>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

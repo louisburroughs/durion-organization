@@ -1,0 +1,25 @@
+question: pt-secincident-02
+kind: impact
+template: impact
+start: bss:policy/security-incidents-coordinated-below-declared-emergency
+must_contain:
+  - bss:capability/security-monitoring
+  - bss:capability/out-of-hours-security-response
+  - pt:capability/incident-intake-and-reporting
+  - bss:capability/security-incident-response
+  - pt:capability/incident-response
+  - bss:capability/security-incident-escalation
+  - mgmt:capability/emergency-declaration-and-coordination
+  - mgmt:capability/emergency-communications-coordination
+  - bss:capability/breach-notification
+  - bss:capability/post-incident-review
+must_not_contain:
+  - pt:capability/post-incident-review
+  - pt:capability/reliability-monitoring
+  - bss:capability/personal-data-inventory
+  - bss:capability/access-revocation
+  - pt:capability/backup-and-restore-operation
+  - bss:capability/security-risk-assessment
+  - mgmt:capability/enterprise-risk-register
+basis: Answer recorded 6 December 2026
+note: The Answer is a closed list of ten; expect 10 rows. The question also asks which it would miss; the recorded Gap names the seven in must_not_contain as not reached, all used by the journey. The Product Team's Post-incident review relies on the rule without a governed_by edge (Gap); if the edge is added the owning agent revisits this file. Guarantee 3 and the error of Incident intake and reporting are contract text and are not tested.

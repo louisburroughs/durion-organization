@@ -1,0 +1,12 @@
+question: pt-feature-03
+kind: impact
+template: impact
+start: pt:policy/catalog-updated-before-behavior-changes
+must_contain:
+  - pt:capability/catalog-change-control
+  - pt:capability/contract-definition
+  - pt:capability/user-experience-design
+  - pt:capability/feature-implementation
+  - pt:capability/automated-testing
+basis: Answer recorded 6 December 2026
+note: The first two are reached today. The last three carry the rule into design, build and test but the recorded Gap says they have no governed_by edge to the policy, so they are kept here and the run shows the gap. pt:subdomain/catalog-stewardship-change-control, also governed by the policy, is not used by the journey and is dropped by the journey block, so it is not tested.

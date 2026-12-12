@@ -1,0 +1,26 @@
+# Competency query pt-renewal-01 (template: dependency; precedes and onward comes before blocks kept)
+# What must be true before a renewal is brought to be agreed at stage 4, which capability makes
+# each true, and can the path from stage 1 to stage 6 be followed in the graph?
+# Start: pt:capability/renewal-management. Follows its outgoing `requires`, incoming `precedes` and,
+# for the path, its outgoing `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/renewal-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

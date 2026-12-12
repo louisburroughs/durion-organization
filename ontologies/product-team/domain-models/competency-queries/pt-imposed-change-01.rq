@@ -1,0 +1,26 @@
+# Competency query pt-imposed-change-01 (template: dependency)
+# What must be true before the effect of an imposed change on the product is assessed (stage 2),
+# and which stage-1 capability makes each of those things true?
+# Start: pt:capability/change-impact-tracing. Follows its outgoing `requires`, incoming `precedes`
+# and incoming `triggers`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/change-impact-tracing> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

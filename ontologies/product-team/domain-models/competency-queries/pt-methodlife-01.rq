@@ -1,0 +1,26 @@
+# Competency query pt-methodlife-01 (template: dependency, triggers block removed)
+# What must be true before Channel performance analysis or Marketing effectiveness analysis records
+# findings at stage 5, and does anything from stages 2 to 4 condition them?
+# Start: the two analyses and Analytics data preparation, which both require, so that what comes
+# before the preparation (stages 2 to 4) is reached. Follows outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/channel-performance-analysis>
+    <https://ontology.durion.invalid/pt/capability/marketing-effectiveness-analysis>
+    <https://ontology.durion.invalid/pt/capability/analytics-data-preparation>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

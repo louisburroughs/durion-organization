@@ -1,0 +1,12 @@
+question: pt-agentfix-01
+kind: dependency
+template: dependency
+start: pt:capability/catalog-error-correction
+must_contain:
+  - {node: pt:capability/incident-response, via: precedes}
+  - pt:capability/catalog-version-history
+must_not_contain:
+  - {node: pt:capability/incident-response, via: requires}
+  - pt:capability/agent-tool-exposure
+basis: Answer recorded 6 December 2026
+note: Incident response only comes before the correction (order only); Agent tool exposure is parallel_with it, which the template does not follow, so it must not appear by requires or precedes. Catalog version history is kept because precondition 4 needs it; its absence from the result is the recorded Gap (the journey and the graph give it no link here), an intended difference. Change impact tracing (Proposed) and the finding of the cause are contract text and open decisions and are not tested.

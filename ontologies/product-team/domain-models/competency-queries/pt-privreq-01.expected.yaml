@@ -1,0 +1,12 @@
+question: pt-privreq-01
+kind: dependency
+template: dependency
+start: pt:capability/research-privacy-safeguards
+must_contain:
+  - {node: bss:capability/privacy-requirements-publication, via: requires}
+  - {node: bss:capability/retention-schedule-management, via: precedes}
+must_not_contain:
+  - {node: bss:capability/retention-schedule-management, via: requires}
+  - {node: tech:capability/practitioner-research-safeguards, via: requires}
+basis: Answer recorded 6 December 2026
+note: Retention schedule management only comes before the capability today; the recorded Gap is that disposal (precondition 3) depends on its period but the graph has no requires edge, which this query cannot show without contradicting the recorded answer. Practitioner research safeguards is parallel_with, which the template does not follow. Preconditions 2 and 3 (records held, period passed, no legal hold) and the consent code are contract text and are not tested.

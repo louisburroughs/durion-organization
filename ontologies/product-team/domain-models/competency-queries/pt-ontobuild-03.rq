@@ -1,0 +1,18 @@
+# Competency query pt-ontobuild-03 (template: impact)
+# If the policy 'evidence becomes approved knowledge only through the catalog' changed, which
+# capabilities used by the journey 'Building the ontology of an existing product' would have to be
+# reviewed, in every team?
+# Start: pt:policy/evidence-becomes-knowledge-only-through-the-catalog; journey:
+# pt:journey/existing-product-ontology-build. Follows incoming `governed_by`, kept where the journey
+# `uses` the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/evidence-becomes-knowledge-only-through-the-catalog> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/existing-product-ontology-build> dv:uses ?answer .
+}
