@@ -15,4 +15,4 @@ must_not_contain:
   - {node: mgmt:capability/standards-publication-and-versioning, via: triggered by}
   - {node: tech:capability/model-provider-watch, via: triggered by}
 basis: Answer recorded 6 December 2026
-note: The three stage-1 capabilities only come before tracing (order only); none requires or triggers it. Catalog change control is kept because the answer names it as what makes precondition 1 true; the recorded Gap says no capability in the journey makes it true, so if the graph has no edge from tracing to it the run shows that gap. Precondition 2 (graph and references readable), the operation's open input and the error code are contract and tool-design text and are not tested.
+note: The three stage-1 capabilities only come before tracing (order only); none requires or triggers it. Catalog change control is kept because the answer names it as what makes precondition 1 true; its absence from the result is the recorded Gap (no capability or edge makes precondition 1 true for tracing), an intended difference. Precondition 2 (graph and references readable), the operation's open input and the error code are contract and tool-design text and are not tested.

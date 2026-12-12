@@ -11,4 +11,11 @@ must_contain:
 must_not_contain:
   - {node: pt:capability/customer-contract-register, via: requires}
 basis: Answer recorded 5 December 2026
-note: The recorded Gap says payment terms are tied only by parallel_with and the agreed order (condition 1) has no typed edge to customer-terms-negotiation, so those two are kept to show the gap. The screening result was not a condition in the recorded answer (the fourth-register retest notes Go-to-Market 2 has since made it one); it is left out until the answer is re-graded. Whether order handling or the billing integration puts the subscription in place, and the operations' circle, are contract and tool-design text and not tested.
+note: >-
+  Retest 12 December 2026: the graph changed after the Answer was recorded. Subscription order
+  handling now requires mgmt:capability/billing-service-configuration (the Management Team's
+  setup), not pt:capability/billing-service-configuration (relabelled 'Agreed price and plan
+  handover'), and it now requires pt:capability/customer-contract-register ('An order is taken on
+  a signed contract in the register') where the Answer had precedes only. The sets keep the
+  recorded Answer; the owning agent re-grades the question.
+  Intended gap: the recorded Gap says payment terms are tied only by parallel_with and the agreed order (condition 1) has no typed edge to customer-terms-negotiation, so those two are kept to show the gap. The screening result was not a condition in the recorded answer (the fourth-register retest notes Go-to-Market 2 has since made it one); it is left out until the answer is re-graded. Whether order handling or the billing integration puts the subscription in place, and the operations' circle, are contract and tool-design text and not tested.
