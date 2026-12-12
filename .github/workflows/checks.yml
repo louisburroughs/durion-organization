@@ -77,7 +77,7 @@ jobs:
           python-version: "3.12"
       - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
         run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
-      - name: SHACL shapes over the graphs and the tool designs (warnings, report only)
+      - name: SHACL shapes over the graphs, the catalogs and the tool designs (warnings, report only)
         run: python scripts/validate_shapes.py
 
   graph-parity:
@@ -117,6 +117,23 @@ jobs:
       - name: Seeded faults caught by both (report only)
         continue-on-error: true
         run: python scripts/compare_checks.py --seeded --shard ${{ matrix.shard }}/4
+
+  catalog-parity:
+    # Wave 8, group E: the checks of validate_catalog.py that test the graph, compared with their SHACL versions
+    # (catalog-checks.ttl) on the real catalogs and on seeded faults. The catalogs' facts are built in memory and
+    # never written. A report that never fails CI; the Python checks stay in force.
+    runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
+        run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
+      - name: Catalog checks and their shapes give the same findings, seeded faults included (report only)
+        continue-on-error: true
+        run: python scripts/compare_catalog_checks.py --seeded
 
   tool-parity:
     # Wave 8, group F: the checks of validate_tools.py that test the graph, compared with their SHACL versions

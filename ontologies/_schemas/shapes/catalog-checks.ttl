@@ -1,0 +1,246 @@
+# The checks of scripts/validate_catalog.py that test the graph, written as SHACL shapes over the RDF export
+# (scripts/export_rdf.py) and the knowledge catalogs' facts (scripts/catalog_facts.py, the named graph
+# <BASE>/catalog, built in memory and never written). Wave 8 of the semantic-tooling migration: group E of
+# "The check groups for waves 8 and 9" in ontologies/technical/domain-models/reviews/semantic-tooling.md.
+#
+# The Python checks stay in force: these shapes run beside them, and scripts/compare_catalog_checks.py shows
+# that both report the same findings, on the real catalogs and on a set of seeded faults. Each shape's name is
+# its check's code (E1 ... E9); each message is the Python message, word for word.
+#
+# Severity: a Python error is sh:Warning here, as Governance decided for new shapes (11 December 2026).
+# Run with: python3 scripts/validate_shapes.py
+#
+# Not here, and staying in validate_catalog.py: front matter that does not parse or that the models refuse, an
+# id that does not match its path, an unknown status, rule kind or contract kind, a missing or unnamed
+# steward, a source the RAG manifests or the catalog do not have, a source path or a link that does not
+# resolve, an external constraint or invariant with no source, the error-code checks, and a graph node's RAG
+# source. They read the catalog's or the RAG's own text, not the graph.
+#
+# A SPARQL target picks out in one pass only the nodes that fail; the constraint then writes the message for
+# those nodes alone. Where a check reads a value that may be missing (a specification or contract with no
+# capability is reported as "None", as in the Python), the target leaves the OPTIONAL out: rdflib is slow
+# when a filter follows an OPTIONAL.
+#
+# Draft: a Technical Team proposal, not an approved standard. The base IRI is the export's placeholder.
+
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dv:  <https://ontology.durion.invalid/vocab#> .
+@prefix dvc: <https://ontology.durion.invalid/vocab/catalog#> .
+@prefix dvs: <https://ontology.durion.invalid/shapes#> .
+
+dvs:catalogPrefixes sh:declare
+    [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+    [ sh:prefix "dv" ; sh:namespace "https://ontology.durion.invalid/vocab#"^^xsd:anyURI ] ,
+    [ sh:prefix "dvc" ; sh:namespace "https://ontology.durion.invalid/vocab/catalog#"^^xsd:anyURI ] .
+
+# E1: a specification's capability is a graph node.
+dvs:E1 a sh:NodeShape ;
+    sh:name "E1" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:kind "specification" .
+                FILTER NOT EXISTS { ?this dvc:capability ?y . FILTER EXISTS { ?dy dv:defines ?y } }
+            }""" ] ;
+    sh:sparql [ sh:name "E1" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "capability {?c} is not a graph node" ;
+        sh:select """
+            SELECT $this ?c WHERE {
+                $this dvc:kind "specification" .
+                FILTER NOT EXISTS { $this dvc:capability ?y . FILTER EXISTS { ?dy dv:defines ?y } }
+                OPTIONAL { $this dvc:capability ?x }
+                BIND (IF(BOUND(?x), IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)), "None") AS ?c)
+            }""" ] .
+
+# E2: every node a catalog entry names in `graph_nodes` is a graph node.
+dvs:E2 a sh:NodeShape ;
+    sh:name "E2" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:graphNode ?x .
+                FILTER (!isIRI(?x) || NOT EXISTS { ?dx dv:defines ?x })
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?n)
+            }""" ] ;
+    sh:sparql [ sh:name "E2" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "graph_nodes names {?n}, which is not a graph node" ;
+        sh:select """
+            SELECT $this ?n WHERE {
+                $this dvc:graphNode ?x .
+                FILTER (!isIRI(?x) || NOT EXISTS { ?dx dv:defines ?x })
+                BIND (IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)) AS ?n)
+            }""" ] .
+
+# E3: a capability entry has its graph node: the capability with the entry's own team and slug.
+dvs:E3 a sh:NodeShape ;
+    sh:name "E3" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:kind "capability" .
+                BIND (IRI(REPLACE(STR(?this), "/catalog/capability/", "/capability/")) AS ?cap)
+                FILTER NOT EXISTS { ?dc dv:defines ?cap }
+                BIND (REPLACE(STR(?cap), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?n)
+            }""" ] ;
+    sh:sparql [ sh:name "E3" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "no graph node {?n}" ;
+        sh:select """
+            SELECT $this ?n WHERE {
+                $this dvc:kind "capability" .
+                BIND (IRI(REPLACE(STR($this), "/catalog/capability/", "/capability/")) AS ?cap)
+                FILTER NOT EXISTS { ?dc dv:defines ?cap }
+                BIND (REPLACE(STR(?cap), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?n)
+            }""" ] .
+
+# E4: a capability entry has a specification: its own, in its team's catalog, or the one of a slot it
+# fills (`is_a`), written once in the Management catalog.
+dvs:E4 a sh:NodeShape ;
+    sh:name "E4" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:kind "capability" .
+                BIND (IRI(REPLACE(STR(?this), "/catalog/capability/", "/catalog/specification/")) AS ?own)
+                FILTER NOT EXISTS { ?own dvc:kind "specification" }
+                BIND (IRI(REPLACE(STR(?this), "/catalog/capability/", "/capability/")) AS ?cap)
+                FILTER NOT EXISTS {
+                    ?cap dv:is_a ?slot . ?ms dvc:kind "specification" .
+                    FILTER (STR(?ms) = CONCAT("https://ontology.durion.invalid/mgmt/catalog/specification/", REPLACE(STR(?slot), "^.*/", "")))
+                }
+            }""" ] ;
+    sh:sparql [ sh:name "E4" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "capability entry has no specification" ;
+        sh:select """
+            SELECT $this  WHERE {
+                $this dvc:kind "capability" .
+                BIND (IRI(REPLACE(STR($this), "/catalog/capability/", "/catalog/specification/")) AS ?own)
+                FILTER NOT EXISTS { ?own dvc:kind "specification" }
+                BIND (IRI(REPLACE(STR($this), "/catalog/capability/", "/capability/")) AS ?cap)
+                FILTER NOT EXISTS {
+                    ?cap dv:is_a ?slot . ?ms dvc:kind "specification" .
+                    FILTER (STR(?ms) = CONCAT("https://ontology.durion.invalid/mgmt/catalog/specification/", REPLACE(STR(?slot), "^.*/", "")))
+                }
+            }""" ] .
+
+# E5: a capability contract's capability is a graph node.
+dvs:E5 a sh:NodeShape ;
+    sh:name "E5" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:kind "contract" ; dvc:contractKind "capability" .
+                FILTER NOT EXISTS { ?this dvc:capability ?y . FILTER EXISTS { ?dy dv:defines ?y } }
+            }""" ] ;
+    sh:sparql [ sh:name "E5" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "capability {?c} is not a graph node" ;
+        sh:select """
+            SELECT $this ?c WHERE {
+                $this dvc:kind "contract" ; dvc:contractKind "capability" .
+                FILTER NOT EXISTS { $this dvc:capability ?y . FILTER EXISTS { ?dy dv:defines ?y } }
+                OPTIONAL { $this dvc:capability ?x }
+                BIND (IF(BOUND(?x), IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)), "None") AS ?c)
+            }""" ] .
+
+# E6: a capability contract's capability has a catalog entry.
+dvs:E6 a sh:NodeShape ;
+    sh:name "E6" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:kind "contract" ; dvc:contractKind "capability" ; dvc:capability ?cap .
+                ?dc dv:defines ?cap .
+                BIND (IRI(REPLACE(STR(?cap), "/capability/", "/catalog/capability/")) AS ?entry)
+                FILTER NOT EXISTS { ?entry dvc:kind ?k }
+                BIND (REPLACE(STR(?cap), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?c)
+            }""" ] ;
+    sh:sparql [ sh:name "E6" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "contract for {?c}, which has no capability entry" ;
+        sh:select """
+            SELECT $this ?c WHERE {
+                $this dvc:kind "contract" ; dvc:contractKind "capability" ; dvc:capability ?cap .
+                ?dc dv:defines ?cap .
+                BIND (IRI(REPLACE(STR(?cap), "/capability/", "/catalog/capability/")) AS ?entry)
+                FILTER NOT EXISTS { ?entry dvc:kind ?k }
+                BIND (REPLACE(STR(?cap), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?c)
+            }""" ] .
+
+# E7: every rule a capability contract enforces that is a graph node has a `governed_by` edge from
+# the contract's capability.
+dvs:E7 a sh:NodeShape ;
+    sh:name "E7" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:kind "contract" ; dvc:contractKind "capability" ; dvc:enforces ?rule .
+                ?dr dv:defines ?rule .
+                FILTER NOT EXISTS { ?this dvc:capability ?y . ?y dv:governed_by ?rule }
+            }""" ] ;
+    sh:sparql [ sh:name "E7" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "enforces {?r}, but the graph has no governed_by edge from {?c}" ;
+        sh:select """
+            SELECT $this ?r ?c WHERE {
+                $this dvc:kind "contract" ; dvc:contractKind "capability" ; dvc:enforces ?rule .
+                ?dr dv:defines ?rule .
+                FILTER NOT EXISTS { $this dvc:capability ?y . ?y dv:governed_by ?rule }
+                BIND (REPLACE(STR(?rule), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?r)
+                OPTIONAL { $this dvc:capability ?x }
+                BIND (IF(BOUND(?x), IF(isIRI(?x), REPLACE(STR(?x), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:"), STR(?x)), "None") AS ?c)
+            }""" ] .
+
+# E8: every catalog entry a graph node names as a source exists.
+dvs:E8 a sh:NodeShape ;
+    sh:name "E8" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dv:source ?src .
+                FILTER (isIRI(?src) && REGEX(STR(?src), "^https://ontology[.]durion[.]invalid/[a-z]+/catalog/"))
+                FILTER NOT EXISTS { ?src dvc:kind ?k }
+                BIND (REPLACE(STR(?this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?id)
+                BIND (REPLACE(STR(?src), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?s)
+            }""" ] ;
+    sh:sparql [ sh:name "E8" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "node {?id} names source {?s}, which is not a catalog entry" ;
+        sh:select """
+            SELECT $this ?id ?s WHERE {
+                $this dv:source ?src .
+                FILTER (isIRI(?src) && REGEX(STR(?src), "^https://ontology[.]durion[.]invalid/[a-z]+/catalog/"))
+                FILTER NOT EXISTS { ?src dvc:kind ?k }
+                BIND (REPLACE(STR($this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?id)
+                BIND (REPLACE(STR(?src), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?s)
+            }""" ] .
+
+# E9: a rule, document or concept in the graph names its sources. A graph check that sits in
+# validate_catalog.py, so it is in this group.
+dvs:E9 a sh:NodeShape ;
+    sh:name "E9" ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:catalogPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?dd dv:defines ?this .
+                ?this a ?type . FILTER (?type IN (dv:Rule, dv:Document, dv:Concept))
+                FILTER NOT EXISTS { ?this dv:source ?any }
+                BIND (REPLACE(STR(?this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?id)
+                BIND (STRAFTER(STR(?type), "#") AS ?t)
+            }""" ] ;
+    sh:sparql [ sh:name "E9" ; sh:prefixes dvs:catalogPrefixes ;
+        sh:message "node {?id} ({?t}) has no sources" ;
+        sh:select """
+            SELECT $this ?id ?t WHERE {
+                ?dd dv:defines $this .
+                $this a ?type . FILTER (?type IN (dv:Rule, dv:Document, dv:Concept))
+                FILTER NOT EXISTS { $this dv:source ?any }
+                BIND (REPLACE(STR($this), "^https://ontology[.]durion[.]invalid/([^/]+)/", "$1:") AS ?id)
+                BIND (STRAFTER(STR(?type), "#") AS ?t)
+            }""" ] .

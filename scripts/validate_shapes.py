@@ -6,8 +6,10 @@ The shapes are in ontologies/_schemas/shapes/: graph-shapes.ttl holds the new ru
 graph-checks.ttl holds the graph checks of validate_graphs.py written as shapes (A1 to D17, wave 8),
 which run beside the Python checks (scripts/compare_checks.py compares the two); tool-checks.ttl holds
 the checks of validate_tools.py that test the graph (F1 to F22, wave 8, group F; compared by
-scripts/compare_tool_checks.py). For those, the tool designs' private facts (scripts/tool_facts.py) are
-added to the export in memory; they are never written. Every shape is a
+scripts/compare_tool_checks.py); catalog-checks.ttl holds the checks of validate_catalog.py that test
+the graph (E1 to E9, wave 8, group E; compared by scripts/compare_catalog_checks.py). For those, the tool
+designs' private facts (scripts/tool_facts.py) and the catalogs' facts (scripts/catalog_facts.py) are added
+to the export in memory; they are never written. Every shape is a
 warning or, where the Python check is a warning, information (Governance, 11 December 2026). The export
 is built in memory by export_rdf.py, so nothing is written. Each finding is printed as
 `<severity>: <shape> <node id>: <message>`; the script fails only on a shape of severity Violation, and
@@ -29,6 +31,7 @@ from rdflib import RDF, Graph, Namespace
 
 import export_rdf as ex
 import models
+import catalog_facts as cf
 import tool_facts as tf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,7 +40,8 @@ SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
 def export(paths=None, tools=False) -> Graph:
-    """The RDF export, built in memory; with tools, the tool designs' private facts are added to it."""
+    """The RDF export, built in memory; with tools, the tool designs' private facts and the catalogs' facts are
+    added to it (in memory only: neither is ever written)."""
     graphs, prefixes = [], {}
     for path in paths or models.graph_paths():
         raw = models.read_yaml(path)
@@ -47,6 +51,8 @@ def export(paths=None, tools=False) -> Graph:
     e.run(graphs)
     if tools:
         for t in tf.build(prefixes):
+            e.g.add(t)
+        for t in cf.build(prefixes):
             e.g.add(t)
     return e.g
 
