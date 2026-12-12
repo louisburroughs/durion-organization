@@ -8,4 +8,4 @@ must_contain:
 must_not_contain:
   - pt:capability/secure-coding
 basis: Answer recorded 6 December 2026
-note: Journey bss:journey/privacy-requirements-lifecycle. The query filters on the journey, not on stage 5 (the template has no stage filter), so a capability the policy governs at another stage would also appear; that is not a failure. Secure coding is governed only by the security policy, so it must not appear. The operations, guarantees and error codes the question asks about are tool-design and contract text and are not tested. Closed list of two at stage 5; the row count on the first run should be recorded so a later rise shows.
+note: Journey bss:journey/privacy-requirements-lifecycle, stage 5 only (impact template v0.4.0, stage block; the journey-only version returned 8 rows on 12 December 2026). Secure coding is governed only by the security policy, so it must not appear. The operations, guarantees and error codes the question asks about are tool-design and contract text and are not tested. Closed list of two at stage 5; the row count on the first run should be recorded so a later rise shows.

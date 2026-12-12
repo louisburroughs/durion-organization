@@ -1,33 +1,33 @@
-# Competency query pt-hiring-09 (template: custom)
+# Competency query pt-hiring-09 (template: dependency)
 # What must be true before a Product Team's vacancy is opened (stage 3), which capability makes each
 # of those things true, and can that be read from the Product Team graph alone?
 # Start: pt:capability/vacancy-definition. Follows its own outgoing `requires` and incoming
-# `precedes` (as the dependency template), and the same two edges of the slot it fills (`is_a`),
-# labelled apart so the run shows which preconditions the filler holds itself and which it has only
-# through its slot. One node per row, in ?answer.
+# `precedes`, and with the slot block the same two edges of the slot it fills (`is_a`), labelled
+# apart so the run shows which preconditions the filler holds itself and which only through its
+# slot. One node per row, in ?answer.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/pt/capability/vacancy-definition> }
   {
+    # What the start requires.
     ?start dv:requires ?answer .
     BIND("requires" AS ?via)
   }
   UNION
   {
+    # What comes before the start without being a precondition.
     ?answer dv:precedes ?start .
     BIND("precedes" AS ?via)
   }
   UNION
   {
-    # What the slot the start fills requires.
     ?start dv:is_a ?slot .
     ?slot dv:requires ?answer .
     BIND("slot requires" AS ?via)
   }
   UNION
   {
-    # What comes before the slot the start fills.
     ?start dv:is_a ?slot .
     ?answer dv:precedes ?slot .
     BIND("slot precedes" AS ?via)

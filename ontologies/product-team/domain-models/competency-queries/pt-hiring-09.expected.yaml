@@ -1,6 +1,6 @@
 question: pt-hiring-09
 kind: dependency
-template: custom
+template: dependency
 start: pt:capability/vacancy-definition
 must_contain:
   - {node: pt:capability/operating-budget-planning, via: requires}
@@ -12,4 +12,4 @@ must_not_contain:
   - {node: mgmt:capability/hiring-procedures, via: requires}
   - {node: mgmt:capability/role-and-pay-frameworks, via: requires}
 basis: Answer recorded 5 December 2026
-note: Custom because the dependency template does not follow is_a to the slot; labels are requires, precedes, slot requires and slot precedes. The recorded answer says the Product Team graph alone gives two of the five (budget, requires; consensus, precedes) and the other three only through the slot, hence the pairs; the must_not_contain pairs say the filler has no requires edge of its own to them (the recorded Gap; the schema README does not say whether a filler should repeat its slot's edges). The answer names pt:capability/membership-need-identification as the slot's filler, which no traversal from here reaches, so it is left out. The approval of the role description has no capability or edge and is contract text, not tested.
+note: Dependency template (v0.4.0) with the slot block kept; the triggers, parallel and onward blocks removed. Changed 12 December 2026 (pt-management) from a custom query once the template gained the slot block; the sets are unchanged. The recorded answer says the Product Team graph alone gives two of the five (budget, requires; consensus, precedes) and the other three only through the slot, hence the pairs; the must_not_contain pairs say the filler has no requires edge of its own to them (the recorded Gap; the schema README does not say whether a filler should repeat its slot's edges). The answer names pt:capability/membership-need-identification as the slot's filler, which no traversal from here reaches, so it is left out. The approval of the role description has no capability or edge and is contract text, not tested.

@@ -1,6 +1,6 @@
 question: pt-campaign-01
 kind: dependency
-template: custom
+template: dependency
 start: pt:capability/marketing-fund-allocation
 must_contain:
   - {node: pt:capability/profit-share-allocation, via: requires}
