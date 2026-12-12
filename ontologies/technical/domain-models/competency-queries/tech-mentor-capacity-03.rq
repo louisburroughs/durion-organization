@@ -1,0 +1,28 @@
+# Competency query tech-mentor-capacity-03 (template: dependency; rules and used-by-journey blocks)
+# If the decisions of 5 December 2026 on escalated hiring decisions change (facilitation first; the
+# outcome is direction to the team), or are extended to matters that are not hiring decisions, what
+# has to be reviewed?
+# Start: tech:capability/escalation-to-management (no Rule node states the decisions, so the query
+# starts from the capability they shape and asks for its rules and the journeys that use it).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/escalation-to-management> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:uses ?start ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

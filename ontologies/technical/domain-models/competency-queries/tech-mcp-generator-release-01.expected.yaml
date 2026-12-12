@@ -1,0 +1,28 @@
+question: tech-mcp-generator-release-01
+kind: dependency
+template: dependency
+start:
+  - tech:capability/mcp-tool-catalog-generation
+  - tech:capability/security-policy-incorporation
+must_contain:
+  - {node: tech:capability/openapi-specification-generation, via: requires, start: tech:capability/mcp-tool-catalog-generation}
+  - {node: tech:capability/permissions-file-tooling, via: requires, start: tech:capability/mcp-tool-catalog-generation}
+  - {node: bss:capability/security-policy-and-standards, via: requires, start: tech:capability/security-policy-incorporation}
+  - {node: tech:capability/mcp-tool-catalog-generation, via: precedes, start: tech:capability/security-policy-incorporation}
+must_not_contain:
+  - {node: tech:capability/mcp-tool-catalog-generation, via: requires, start: tech:capability/security-policy-incorporation}
+  - {node: tech:capability/security-policy-incorporation, via: requires, start: tech:capability/mcp-tool-catalog-generation}
+basis: Answer recorded 6 December 2026 (tech-mcp-generator-release-01, answered partly)
+note: >-
+  The answer turns on which start requires what, so each pair names its start.
+  Flagged for retest (open register 2, confirmation 16, 10 December 2026); the sets still follow the
+  recorded Answer, which says stage 3 adds no condition, the generation only comes before the
+  incorporation, and neither requires the other. Stage 3 of the journey was changed later (C-30,
+  Q-119) to use MCP tool catalog generation and Business Support's security policy, so the
+  precedes pair from the incorporation may show as missing; the owning agent judges it. Sandbox
+  testing, the maintainer's approval and the error codes are contract text, not tested.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4): MCP tool catalog generation no
+  longer comes before Security policy incorporation; following C-30 item 3 (open register 2, Q-119
+  option B), Security policy incorporation left stage 3 of this journey and MCP tool catalog
+  generation was added to it, and no edge joins the two now.
+  Moved from custom to the dependency template with the start column, 12 December 2026.

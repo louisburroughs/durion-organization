@@ -1,0 +1,18 @@
+question: tech-agent-identity-03
+kind: impact
+template: impact
+start: bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - {node: tech:capability/agent-action-trail-tooling, via: governed_by}
+  - {node: tech:capability/agent-action-observability, via: governed_by}
+must_not_contain:
+  - {node: tech:capability/agent-confirmation-and-halt-controls, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-agent-identity-03, answered partly)
+note: >-
+  The journey block keeps the governed nodes the journey uses, which holds all three Technical
+  capabilities. Slot, documents, terms, used-by-journey, requires-governed and stage blocks removed.
+  The Answer says two of the three are governed and the confirmation and halt controls are not,
+  hence the must_not_contain pair. The result may also hold other teams' capabilities of the
+  journey; the question asks only for the Technical ones. Contract clauses, error codes, operations
+  and the missing context-map row (how a change reaches the Technical Team) are contract, tool-design
+  and context-map text, outside the graph test.

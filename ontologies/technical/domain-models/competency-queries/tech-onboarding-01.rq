@@ -1,0 +1,31 @@
+# Competency query tech-onboarding-01 (template: custom)
+# What must be true before a placed new hire can be recorded as working in the lab environment at
+# stage 3, and which of those conditions can be traced to a capability that makes it true?
+# Start: tech:capability/new-hire-onboarding. Finds what it requires, what its preconditions
+# require in turn, and what comes before one of its preconditions in order only. One node per row,
+# in ?answer.
+# Labels: "requires", "requires two steps", "precedes precondition".
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/new-hire-onboarding> }
+  {
+    # What onboarding requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What a precondition of onboarding requires (one step further, not the whole chain).
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+  UNION
+  {
+    # What comes before a precondition of onboarding without being its precondition.
+    ?start dv:requires ?precondition .
+    ?answer dv:precedes ?precondition .
+    BIND("precedes precondition" AS ?via)
+  }
+}

@@ -9,4 +9,5 @@ must_contain:
 must_not_contain:
   - {node: pt:capability/local-innovation-trials, via: requires}
 basis: Answer recorded 6 December 2026, retested 11 December 2026 (pt4-017)
-note: Custom because the preconditions sit one triggers step away from the start (on Innovation sharing), which the dependency template does not follow. Labels are "triggered by", "requires" and "precedes". A local trial comes before sharing but is not a precondition. The Innovation liaison's approval of the write-up is a contract precondition no capability makes true, and is not tested.
+note: >-
+  Custom because the preconditions sit one triggers step away from the start (on Innovation sharing), which the dependency template does not follow (the start column does not change this: the trigger is found from the start, not named). Labels are "triggered by", "requires" and "precedes". A local trial comes before sharing but is not a precondition. The Innovation liaison's approval of the write-up is a contract precondition no capability makes true, and is not tested.

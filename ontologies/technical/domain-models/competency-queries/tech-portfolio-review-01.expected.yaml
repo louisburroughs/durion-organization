@@ -1,0 +1,16 @@
+question: tech-portfolio-review-01
+kind: dependency
+template: dependency
+start: tech:capability/technical-risk-reporting
+must_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: triggers}
+must_not_contain:
+  - mgmt:capability/investment-case-management
+basis: Answer recorded 5 December 2026 (tech-portfolio-review-01, answered partly)
+note: >-
+  The recorded answer says the approved report triggers the enterprise risk register and cannot be
+  followed into stage 3; its Gap says no requires edge joins the capability to anything and no edge
+  carries anything on to Investment case management. The query could reach Investment case
+  management only by a direct comes-before or triggers edge, so must_not_contain tests that. The
+  three Technical conditions (risk shown, report drafted, report approved) and the two Management
+  stops are contract and tool-design text, which a query does not see.

@@ -1,0 +1,20 @@
+question: tech-privacy-requirements-01
+kind: dependency
+template: dependency
+start: tech:capability/practitioner-research-safeguards
+must_contain:
+  - {node: bss:capability/privacy-requirements-publication, via: requires}
+  - {node: bss:capability/retention-schedule-management, via: precedes}
+  - {node: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention, via: governs}
+  - {node: bss:policy/privacy-requirements-published-once-for-every-team, via: governs}
+  - {node: bss:policy/retention-schedule-and-legal-holds-reach-everything, via: governs}
+must_not_contain:
+  - {node: bss:capability/retention-schedule-management, via: requires}
+basis: Answer recorded 6 December 2026 (tech-privacy-requirements-01, answered partly)
+note: >-
+  The recorded answer says the safeguards require privacy requirements publication (stage 4),
+  while the retention schedule only precedes them (stage 3) and is not a precondition, and names
+  three governing policies. The Gap says Data classification has no edge to the capability; it is
+  left out of both sets. Precondition 2 (the methodologist sets the safeguard), the error codes and
+  whether any privacy requirement is written are contract and tools-file text, outside the graph
+  test.

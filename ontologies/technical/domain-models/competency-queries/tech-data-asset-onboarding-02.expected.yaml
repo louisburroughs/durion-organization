@@ -1,0 +1,25 @@
+question: tech-data-asset-onboarding-02
+kind: placement
+template: placement
+start:
+  - tech:capability/semantic-model-registration
+  - tech:capability/registry-and-data-catalog-alignment
+must_contain:
+  - {node: tech:subdomain/shared-semantic-model-registry, via: part_of, start: tech:capability/semantic-model-registration}
+  - {node: tech:subdomain/shared-semantic-model-registry, via: part_of, start: tech:capability/registry-and-data-catalog-alignment}
+  - {node: tech:role/semantic-registry-curator, via: owned_by, start: tech:capability/semantic-model-registration}
+  - {node: tech:role/semantic-registry-curator, via: owned_by, start: tech:capability/registry-and-data-catalog-alignment}
+  - {node: tech:role/ontology-methodologist, via: contributes, start: tech:capability/semantic-model-registration}
+  - {node: tech:role/ontology-methodologist, via: contributes, start: tech:capability/registry-and-data-catalog-alignment}
+  - {node: bss:role/data-steward, via: stage role}
+must_not_contain:
+  - {node: bss:role/data-steward, via: contributes, start: tech:capability/semantic-model-registration}
+  - {node: bss:role/data-steward, via: contributes, start: tech:capability/registry-and-data-catalog-alignment}
+basis: Answer recorded 6 December 2026 (tech-data-asset-onboarding-02, answered partly)
+note: >-
+  The answer says both capabilities sit in the same subdomain with the same owner and contributor,
+  so each pair names the start that must reach it; "stage role" is for stage 4 of
+  bss:journey/business-data-asset-onboarding. The Gap says the stage names the Data steward but no
+  relates_to edge joins that role to either capability, so it is expected as a stage role only.
+  Modes, callers, ai_agent and approval settings are node props and tools-file text, outside the
+  graph test. Moved from custom to the placement template with the start column, 12 December 2026.

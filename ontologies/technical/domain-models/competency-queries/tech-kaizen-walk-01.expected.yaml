@@ -1,0 +1,16 @@
+question: tech-kaizen-walk-01
+kind: dependency
+template: dependency
+start: tech:capability/cross-team-improvement-sharing
+must_contain:
+  - {node: bss:capability/kaizen-and-gemba-walk-organization, via: requires}
+  - {node: tech:capability/team-process-improvement, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Preconditions 1 and 2. Precondition 3 rests on a domain-map decision and precondition 4 on
+  nothing, so neither has a node to name; they and the error codes are contract and tool-design
+  text and are not tested. Retest 12 December 2026 (competency query run, wave 7 batch 4):
+  cross-team-improvement-sharing now triggers kaizen-and-gemba-walk-organization and
+  team-process-improvement instead of requiring them (Coaching & Advice 9 and 10,
+  survey-knock-on/bss-coaching-advice.md; Technical decisions-steward-survey.md, Team Management
+  13), so it has no requires edge left.

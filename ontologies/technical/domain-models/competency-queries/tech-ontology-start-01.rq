@@ -1,0 +1,30 @@
+# Competency query tech-ontology-start-01 (template: dependency 0.8.0; onward required by and
+# onward comes before blocks kept)
+# What must be true before a newly authorized Product Team can hold its first practitioner
+# interviews with the AI-assisted interview method at stage 5, and which capability of this journey
+# makes each condition true?
+# Starts: tech:capability/ai-assisted-interview-method (the method) and
+# pt:capability/practitioner-interviews-and-observation (the interviews). The ?start column says
+# which start reached each row. No journey filter: the answer names a precondition no stage of the
+# journey uses.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ai-assisted-interview-method> <https://ontology.durion.invalid/pt/capability/practitioner-interviews-and-observation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

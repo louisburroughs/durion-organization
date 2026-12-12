@@ -1,0 +1,22 @@
+question: tech-employment-03
+kind: impact
+template: custom
+start: mgmt:policy/hiring-within-corporate-procedures
+must_contain:
+  - {node: tech:capability/hiring-within-corporate-procedures, via: governed_by}
+  - {node: tech:capability/new-hire-onboarding, via: governed_by}
+  - {node: tech:specification/hiring-within-corporate-procedures, via: documented_by}
+  - {node: tech:contract/hiring-within-corporate-procedures, via: documented_by}
+  - {node: tech:specification/new-hire-onboarding, via: documented_by}
+  - {node: tech:contract/new-hire-onboarding, via: documented_by}
+basis: Answer recorded 4 December 2026
+note: >-
+  Custom because the impact template cannot filter both governed_by and documented_by rows to a
+  journey's stages (its stage block drops documents) and has no team filter; the policy governs
+  hundreds of nodes, and the first run gave 119 rows for 6 entries. This query keeps only
+  Technical nodes that mgmt:journey/new-hire-employment uses at stages 1 and 9, and their
+  documents, so the answer is expected to be these 6 rows (labels governed_by and
+  documented_by, as in impact). Question kind "impact" (change impact). The question predates the common hiring shape's
+  alignment (5 December 2026); the sets are taken from the recorded Answer anyway. Which
+  preconditions, guarantees and error rows cite the policy, the error codes and the tool
+  operations are contract and tool-design text (no graph node holds them) and are not tested.

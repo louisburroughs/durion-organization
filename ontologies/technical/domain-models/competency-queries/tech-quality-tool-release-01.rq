@@ -1,0 +1,29 @@
+# Competency query tech-quality-tool-release-01 (template: dependency)
+# What must be true before approved pipeline steps for ontology checks can be offered to Product
+# Teams at stage 4, and which capability of the journey makes each condition true?
+# Starts: tech:capability/ontology-check-integration, tech:capability/pipeline-ontology-checks and
+# tech:capability/ontology-freshness-measurement (the three capabilities of the recorded chain).
+# Blocks kept: precedes, owner.
+# Labels in ?via: requires, precedes, owned_by. ?start says which start reached the row.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ontology-check-integration> <https://ontology.durion.invalid/tech/capability/pipeline-ontology-checks> <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

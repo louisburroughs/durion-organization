@@ -1,0 +1,16 @@
+# Competency query tech-catalog-first-03 (template: impact; journey block)
+# If the Product Team's policy 'The catalog is updated before the product's behaviour changes'
+# changes, which Technical Team capabilities of this journey have to be reviewed?
+# Start: pt:policy/catalog-updated-before-behavior-changes; journey pt:journey/catalog-first-behavior-change.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/catalog-updated-before-behavior-changes> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/catalog-first-behavior-change> dv:uses ?answer .
+}

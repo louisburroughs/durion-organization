@@ -1,0 +1,16 @@
+question: tech-mcp-change-uptake-02
+kind: impact
+template: dependency
+start: tech:capability/generator-validation-for-other-languages
+must_contain:
+  - {node: tech:capability/mcp-specification-tracking, via: triggered by}
+basis: Answer recorded 6 December 2026 (tech-mcp-change-uptake-02, answered partly), as retested 11 December 2026
+note: >-
+  The question's Kind is "change impact". Marked for retest in this batch. The Answer of 6 December
+  rests on contract text only; the retest of 11 December 2026 (fourth open register, tech4-018),
+  which replaces the two flags that stood on the question, adds the graph half tested here, "a
+  recorded specification change triggers the new comparison" (the recording of a change sits in
+  MCP specification tracking). Precedes, parallel, slot, onward, two-step, owner, contributors,
+  rules, used-by-journey and journey blocks removed; the base requires rows are not part of the
+  answer. Marking generators not yet validated, the error codes and what adopting teams are told are
+  contract text, outside the graph test.

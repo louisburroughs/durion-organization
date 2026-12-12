@@ -1,0 +1,39 @@
+# Competency query tech-incident-learning-03 (template: custom)
+# A revision at stage 4 concerns runbook practice: which capability takes it, who is accountable,
+# and what may an AI agent do?
+# Start: tech:capability/reliability-practice-guidance. The answer compares it with the capability it
+# is parallel_with (Incident practice guidance): where each sits and who owns each. The placement
+# template does not follow parallel_with, so the second capability's rows get their own labels.
+# Labels in ?via: part_of, owned_by, parallel with, parallel part_of, parallel owned_by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/reliability-practice-guidance> }
+  {
+    ?start dv:part_of ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?other . } UNION { ?other dv:parallel_with ?start . }
+    ?other dv:part_of ?answer .
+    BIND("parallel part_of" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?other . } UNION { ?other dv:parallel_with ?start . }
+    ?other dv:owned_by ?answer .
+    BIND("parallel owned_by" AS ?via)
+  }
+}

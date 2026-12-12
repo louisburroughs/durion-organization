@@ -1,0 +1,27 @@
+# Competency query tech-guideline-adoption-01 (template: dependency 0.6.0; onward required by and
+# onward comes before blocks kept)
+# What must be true before a guideline change drafted in Ontology engineering methods binds a
+# Product Team and starts the notice at stage 1, and which capability makes each condition true?
+# Start: tech:capability/product-ontology-guideline-drafting. The capabilities that make the change
+# binding come after drafting, so the onward blocks carry the answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/product-ontology-guideline-drafting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

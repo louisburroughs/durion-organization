@@ -1,0 +1,22 @@
+question: tech-transfer-02
+kind: placement
+template: placement
+start:
+  - tech:capability/member-transfer-handover
+  - tech:capability/membership-change-handling
+must_contain:
+  - {node: tech:subdomain/advancement-transfer-pathways, via: part_of, start: tech:capability/member-transfer-handover}
+  - {node: tech:domain/talent-development, via: part_of, start: tech:capability/member-transfer-handover}
+  - {node: tech:role/mentor, via: owned_by, start: tech:capability/member-transfer-handover}
+  - {node: tech:role/capability-assessor, via: contributes, start: tech:capability/member-transfer-handover}
+  - {node: tech:role/talent-pathway-steward, via: contributes, start: tech:capability/member-transfer-handover}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/membership-change-handling}
+  - {node: tech:domain/team-management, via: part_of, start: tech:capability/membership-change-handling}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/membership-change-handling}
+  - {node: tech:role/tmlu-steward, via: contributes, start: tech:capability/membership-change-handling}
+  - {node: tech:role/talent-pathway-steward, via: contributes, start: tech:capability/membership-change-handling}
+basis: Answer recorded 5 December 2026 (tech-transfer-02, answered partly)
+note: >-
+  Moved from custom to the placement template with the start column, 12 December 2026. Modes and
+  what an AI agent may do come from props and the tool designs, and the stage 1 roles the Gap cites
+  (which leave out the Mentor) are not asked by this query; neither is tested.

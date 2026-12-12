@@ -1,0 +1,22 @@
+question: tech-ontology-start-01
+kind: dependency
+template: dependency
+start:
+  - tech:capability/ai-assisted-interview-method
+  - pt:capability/practitioner-interviews-and-observation
+must_contain:
+  - {node: tech:capability/practitioner-research-safeguards, via: requires, start: tech:capability/ai-assisted-interview-method}
+  - {node: pt:capability/practitioner-interviews-and-observation, via: comes before, start: tech:capability/ai-assisted-interview-method}
+  - {node: pt:capability/research-privacy-safeguards, via: requires, start: pt:capability/practitioner-interviews-and-observation}
+must_not_contain:
+  - {node: pt:capability/practitioner-interviews-and-observation, via: required by, start: tech:capability/ai-assisted-interview-method}
+basis: Answer recorded 6 December 2026 (tech-ontology-start-01, answered partly)
+note: >-
+  The answer has two halves, the method's conditions and the interviews' own, so each pair names
+  the start that must reach it. The answer says the method only precedes the interviews, so the
+  interviews do not require it. Research privacy safeguards stays in must_contain although the Gap
+  says no stage of the journey uses it; the query has no journey filter, so the run tests the edge.
+  The Gap's missing edges from stage 3 to stage 5 are left out of both sets. The research-question
+  precondition, the methodologist's setting of the method, consent and the error codes are contract
+  and tools-file text, outside the graph test. Moved from custom to the dependency template with
+  the start column, 12 December 2026.

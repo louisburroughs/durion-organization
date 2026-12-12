@@ -1,0 +1,36 @@
+# Competency query tech-model-reuse-02 (template: placement 0.6.0; contributors and stage roles
+# blocks kept)
+# Where does Model adoption record sit, which role is accountable, who approves the adoption it
+# records, and what may an AI agent do without a person?
+# Start: tech:capability/model-adoption-record; journey: tech:journey/shared-model-reuse, stage 5.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/model-adoption-record> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 5 }
+    <https://ontology.durion.invalid/tech/journey/shared-model-reuse> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

@@ -1,0 +1,17 @@
+question: tech-evaltool-02
+kind: placement
+template: placement
+start: tech:capability/agent-requirements-drafting
+must_contain:
+  - {node: tech:subdomain/automation-agent-tooling, via: part_of}
+  - {node: tech:role/agent-tooling-engineer, via: owned_by}
+  - {node: tech:role/agent-methods-engineer, via: contributes}
+  - {node: tech:role/mcp-generator-maintainer, via: contributes}
+  - {node: tech:role/standards-proposer, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-evaltool-02, answered partly), as retested 11 December 2026
+note: >-
+  Marked for retest in this batch; the retest of 11 December 2026 (fourth open register, tech4-018)
+  keeps the answer and settles the split with AI agent standards proposal, which the Answer does not
+  list. Rules and fills-slot blocks removed; the stage-roles block is kept because the Answer names
+  the Standards proposer at stage 1. The mode, what an AI agent may do, and the row to Technical
+  standards are graph props, tool-design and context-map text, outside the graph test.

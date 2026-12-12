@@ -1,0 +1,17 @@
+question: tech-incident-learning-01
+kind: dependency
+template: dependency
+start: tech:capability/reliability-practice-guidance
+must_contain:
+  - {node: tech:role/reliability-practice-engineer, via: owned_by}
+  - {node: tech:capability/adoption-documentation, via: comes before}
+must_not_contain:
+  - {node: tech:capability/adoption-documentation, via: required by}
+basis: Answer recorded 6 December 2026 (tech-incident-learning-01, partly)
+note: >-
+  Retest flag noted (open register 2, confirmation 16, 10 December 2026): the Answer cites a
+  retired code for the route to SRE, which is context-map and contract text, so the sets stay as
+  recorded. Per the recorded Answer and Gap, the Reliability practice engineer accepts (owned_by)
+  and stage 4 to stage 5 is only precedes to Adoption documentation, not requires. The drafted
+  practice, the acceptance, the guarantees and the error codes are contract and tool-design text,
+  not tested.

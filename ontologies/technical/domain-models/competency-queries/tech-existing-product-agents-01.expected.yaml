@@ -1,0 +1,20 @@
+question: tech-existing-product-agents-01
+kind: dependency
+template: dependency
+start: pt:capability/mcp-catalog-generation
+must_contain:
+  - {node: pt:capability/api-documentation, via: requires}
+  - {node: pt:capability/permissions-catalog-maintenance, via: requires}
+  - {node: tech:capability/mcp-tool-catalog-generation, via: requires}
+  - {node: tech:capability/openapi-specification-generation, via: requires two steps}
+  - {node: tech:capability/permissions-file-tooling, via: requires two steps}
+  - tech:capability/sandbox-provisioning
+basis: Answer recorded 6 December 2026 (tech-existing-product-agents-01, answered partly)
+note: >-
+  Flagged for retest (fourth open register, 11 December 2026); the sets come from the recorded
+  Answer. The team's catalog requires the API documentation, the permissions catalog and the
+  Technical generator; the generator requires the two stage 19 tools, so they are two steps away.
+  The generator's sandbox test rests on Sandbox provisioning, which the Gap records has no requires
+  edge, so it shows as missing. The maintainer's approval of a release (owner of the generator,
+  not reachable from this start), the permission-mapping standard and the error codes are contract
+  and tools-file text, outside the graph test.

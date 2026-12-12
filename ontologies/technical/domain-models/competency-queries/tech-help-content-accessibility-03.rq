@@ -1,0 +1,32 @@
+# Competency query tech-help-content-accessibility-03 (template: custom)
+# If the steward decides that accessibility practice covers help content and training, which
+# Technical Team elements must be reviewed, and what then crosses to Customer onboarding &
+# education?
+# Start: tech:capability/accessibility-practice-guidance. Custom: the answer lists the graph edges
+# of the capability to review (its outgoing `relates_to` to a subdomain and its `parallel_with`
+# edges), and its Gap asks whether any typed edge joins it to a Product Team capability; no template
+# follows a capability's `relates_to` to a subdomain. Labels: "relates_to" (outgoing `relates_to`),
+# "parallel with" (`parallel_with` either way), "typed edge" (`requires`, `precedes` or `triggers`
+# either way).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/accessibility-practice-guidance> }
+  {
+    ?start dv:relates_to ?answer .
+    BIND("relates_to" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:requires|dv:precedes|dv:triggers ?answer . }
+    UNION
+    { ?answer dv:requires|dv:precedes|dv:triggers ?start . }
+    BIND("typed edge" AS ?via)
+  }
+}

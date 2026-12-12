@@ -1,0 +1,18 @@
+question: tech-risk-reporting-01
+kind: dependency
+template: dependency
+start: tech:capability/team-risk-reporting
+must_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: comes before}
+  - tech:capability/progress-tracking
+  - tech:capability/budget-tracking
+must_not_contain:
+  - {node: mgmt:capability/enterprise-risk-register, via: required by}
+basis: Answer recorded 5 December 2026
+note: >-
+  Flagged for retest (open register 2, confirmation 16, 10 December 2026); the sets are still
+  taken from the recorded Answer. The edge to the register is precedes only (stage order), hence
+  the pair in must_not_contain. tech:capability/progress-tracking and tech:capability/budget-tracking,
+  the report's two inputs, are joined to it only by journey stages (recorded Gap: the capability
+  has no requires edge), kept so the run shows them as missing. The reporting point, the drafting
+  and approval and the error codes are contract and tool-design text and are not tested.

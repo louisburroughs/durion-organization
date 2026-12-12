@@ -1,0 +1,24 @@
+# Competency query tech-imposed-change-01 (template: dependency)
+# What must be true before Standards can decide a team's request for an exception at stage 4 of
+# pt:journey/external-change-into-roadmap, and which capability makes each condition true?
+# Start: mgmt:capability/standards-exception-and-non-conformance-handling. Follows its outgoing
+# `requires` and incoming `precedes`, kept only where the journey uses both start and answer.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/capability/standards-exception-and-non-conformance-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/external-change-into-roadmap> dv:uses ?start .
+  <https://ontology.durion.invalid/pt/journey/external-change-into-roadmap> dv:uses ?answer .
+}

@@ -1,0 +1,18 @@
+question: tech-migration-method-01
+kind: dependency
+template: dependency
+start: tech:capability/pattern-catalog-curation
+must_contain:
+  - {node: tech:capability/portability-pattern-capture, via: requires}
+must_not_contain:
+  - {node: tech:capability/ontology-coverage-measurement, via: requires}
+  - {node: tech:capability/ontology-coverage-measurement, via: requires two steps}
+basis: Answer recorded 6 December 2026 (tech-migration-method-01, answered partly)
+note: >-
+  The recorded answer says the catalog requires Portability pattern capture, and that the coverage
+  measurement of stage 4 is not a condition - it only precedes Portability pattern capture, so it
+  is neither a precondition of the catalog nor of its precondition. The described pattern and the
+  Reference architect's confirmation are made true by the capability itself; they and the transfer
+  records are contract and tool-design text, which a query does not see. Flagged for retest
+  (10 December 2026, pattern-generalization code retired, retested partly on 11 December 2026);
+  the expected sets still follow the recorded answer.

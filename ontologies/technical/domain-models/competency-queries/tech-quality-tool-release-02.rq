@@ -1,0 +1,23 @@
+# Competency query tech-quality-tool-release-02 (template: placement)
+# Where do the three capabilities written in this run sit, which role is accountable for each, and
+# what may an AI agent do in each without a person?
+# Starts: tech:capability/ontology-freshness-measurement, tech:capability/ontology-check-integration,
+# tech:capability/innovation-adoption-register. No optional block kept.
+# Labels in ?via: part_of, owned_by. ?start says which start reached the row.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ontology-freshness-measurement> <https://ontology.durion.invalid/tech/capability/ontology-check-integration> <https://ontology.durion.invalid/tech/capability/innovation-adoption-register> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

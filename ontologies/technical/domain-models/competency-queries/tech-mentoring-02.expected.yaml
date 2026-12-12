@@ -1,0 +1,23 @@
+question: tech-mentoring-02
+kind: placement
+template: placement
+start:
+  - tech:capability/experiment-based-learning
+  - tech:capability/learning-effectiveness-review
+must_contain:
+  - {node: tech:subdomain/mentoring-skill-growth, via: part_of, start: tech:capability/experiment-based-learning}
+  - {node: tech:role/mentor, via: owned_by, start: tech:capability/experiment-based-learning}
+  - {node: tech:subdomain/mentoring-skill-growth, via: part_of, start: tech:capability/learning-effectiveness-review}
+  - {node: tech:role/capability-assessor, via: owned_by, start: tech:capability/learning-effectiveness-review}
+  - {node: tech:role/mentor, via: contributes, start: tech:capability/learning-effectiveness-review}
+  - {node: tech:role/talent-pathway-steward, via: contributes, start: tech:capability/learning-effectiveness-review}
+must_not_contain:
+  - {node: tech:role/technology-researcher, via: contributes, start: tech:capability/experiment-based-learning}
+  - {node: tech:role/sandbox-steward, via: contributes, start: tech:capability/experiment-based-learning}
+basis: Answer recorded 6 December 2026 (tech-mentoring-02, answered partly)
+note: >-
+  Moved from custom to the placement template with the start column, 12 December 2026. The
+  must_not_contain pairs come from the Gap: the journey names the Technology researcher and the
+  Sandbox steward at stages 1 and 2, but neither has a relates_to edge to Experiment-based
+  learning. The approver of an adjustment, the modes and what an AI agent may do are tool-design
+  and props text, not tested.

@@ -1,0 +1,16 @@
+question: tech-rule-review-01
+kind: dependency
+template: dependency
+start: pt:capability/rule-correctness-review
+must_contain:
+  - {node: tech:capability/rule-correctness-review-method, via: requires}
+  - {node: pt:capability/support-issue-pattern-capture, via: precedes}
+  - {node: pt:capability/incident-intake-and-reporting, via: precedes}
+basis: Answer and Gap recorded 6 December 2026 (tech-rule-review-01, answered partly)
+note: >-
+  The recorded answer says only the method precondition is made true through an edge (the review
+  requires the Technical Team's method), and the Gap says the only incoming precedes edges come from
+  support issue pattern capture and incident intake and reporting, both of other journeys. The
+  Gap's stage 1 and stage 2 capabilities have no typed edge to the review and are left out of both
+  sets, since an edge added later would close the gap. Preconditions 1 to 3, the method version's
+  setting and the error code are contract and tools-file text, outside the graph test.

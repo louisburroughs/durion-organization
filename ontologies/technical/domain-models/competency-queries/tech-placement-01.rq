@@ -1,0 +1,26 @@
+# Competency query tech-placement-01 (template: dependency; rules and used-by-journey blocks)
+# What must be true before a graduate hire is received at Graduate intake, and can it be true at
+# stage 1, where the journey uses the capability?
+# Start: tech:capability/graduate-intake.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/graduate-intake> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:uses ?start ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

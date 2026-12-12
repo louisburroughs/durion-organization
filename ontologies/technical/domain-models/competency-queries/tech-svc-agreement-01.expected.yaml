@@ -1,0 +1,20 @@
+question: tech-svc-agreement-01
+kind: dependency
+template: dependency
+start: tech:capability/technical-service-offering
+must_contain:
+  - tech:role/innovation-disseminator
+  - tech:role/technology-researcher
+  - tech:role/portability-method-steward
+  - tech:role/sandbox-steward
+basis: Answer recorded 6 December 2026 (tech-svc-agreement-01, answered partly)
+note: >-
+  Blocks kept: precedes, owner and contributors. The answer says no capability of the journey makes
+  any condition true (no typed edge in any graph ends at the capability), so it names roles only -
+  the Innovation disseminator, who approves the description, and the Technology researcher, the
+  Portability method steward and the Sandbox steward, from whom the items on offer come. It does
+  not say which of them is accountable and which contributes, so they are listed by any path; one
+  the graph does not link to the capability shows as missing. The answer's "no typed edge" cannot
+  be tested until an empty-result check exists (README, "Later, needs a runner change"). The rule
+  behind guarantee 3 is cited from the contract, not as a governed_by edge, and is not tested; nor
+  are the trigger, the draft and the error codes.

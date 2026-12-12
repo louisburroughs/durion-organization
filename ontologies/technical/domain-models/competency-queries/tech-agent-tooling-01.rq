@@ -1,0 +1,31 @@
+# Competency query tech-agent-tooling-01 (template: dependency)
+# What must be true before agent tooling built from a domain agent method can be validated beyond
+# the originating team at stage 4, and which capability makes each condition true?
+# Starts: tech:capability/agent-tooling-from-methods (building side, stages 1 and 3) and
+# tech:capability/cross-context-validation (validating side, stage 4). Keeps the precedes and owner
+# blocks; ?start says which start reached each node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/agent-tooling-from-methods>
+    <https://ontology.durion.invalid/tech/capability/cross-context-validation>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

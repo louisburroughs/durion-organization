@@ -1,0 +1,23 @@
+question: tech-mentor-capacity-02
+kind: placement
+template: placement
+start:
+  - tech:capability/advancement-and-transfer-reporting
+  - tech:capability/escalation-to-management
+must_contain:
+  - {node: tech:subdomain/advancement-transfer-pathways, via: part_of}
+  - {node: tech:domain/talent-development, via: part_of}
+  - {node: tech:role/talent-pathway-steward, via: owned_by}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of}
+  - {node: tech:domain/team-management, via: part_of}
+  - {node: tech:role/consensus-facilitator, via: owned_by}
+  - {node: tech:role/talent-pathway-steward, via: stage role}
+  - {node: tech:role/consensus-facilitator, via: stage role}
+basis: Answer recorded 5 December 2026 (tech-mentor-capacity-02, answered yes)
+note: >-
+  Two starts with the template: the Answer gives each capability a different subdomain, domain and
+  accountable role, so no expected pair can come from the wrong start, but the runner cannot prove
+  which start reached each node. The stage-roles block tests the Answer's statement that the two
+  accountable roles are the two roles of stage 5. The contributors block is left out because the
+  Gap says neither capability has a contributing-role edge. Modes, callers and AI-agent limits are
+  props and tool-design text, not tested.

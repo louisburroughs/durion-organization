@@ -1,0 +1,24 @@
+# Competency query tech-svc-review-01 (template: dependency)
+# What must be true before a finding of a shared-service performance review is taken into the
+# Technical Team's process improvement at stage 4, and can any of it be true today?
+# Start: tech:capability/team-process-improvement. Follows its outgoing `requires` and incoming
+# `precedes`, kept only where mgmt:journey/service-performance-review uses both the start and the
+# answer. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/team-process-improvement> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/service-performance-review> dv:uses ?start .
+  <https://ontology.durion.invalid/mgmt/journey/service-performance-review> dv:uses ?answer .
+}

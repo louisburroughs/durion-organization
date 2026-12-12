@@ -1,0 +1,32 @@
+# Competency query tech-agent-method-release-01 (template: dependency)
+# What must be true before a version of the ambiguity-detection method is available to Product
+# Teams, and which capability or role makes each condition true?
+# Start: tech:capability/ambiguity-detection. Keeps the onward comes before, owner and contributors
+# blocks (so no journey block).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ambiguity-detection> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

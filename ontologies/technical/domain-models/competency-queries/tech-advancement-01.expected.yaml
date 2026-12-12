@@ -1,0 +1,19 @@
+question: tech-advancement-01
+kind: dependency
+template: dependency
+start: tech:capability/tmlu-review
+must_contain:
+  - {node: tech:capability/responsibility-allocation, via: precedes}
+  - {node: mgmt:capability/pay-and-reward-decisions, via: precedes}
+  - tech:capability/tmlu-record-keeping
+must_not_contain:
+  - {node: tech:capability/responsibility-allocation, via: requires}
+  - {node: mgmt:capability/pay-and-reward-decisions, via: requires}
+basis: Answer recorded 5 December 2026
+note: >-
+  Flagged for retest (open register 2, confirmation 16, 10 December 2026) and retested partly on
+  11 December 2026; the sets are still taken from the recorded Answer. Both edges into the review
+  are order only and neither is a condition, hence the pairs in must_not_contain.
+  tech:capability/tmlu-record-keeping makes precondition 1 true but no edge joins it to the review
+  (recorded Gap), kept so the run shows it as missing. The recognised advancement, the review
+  conversation and the error codes are contract and tool-design text and are not tested.

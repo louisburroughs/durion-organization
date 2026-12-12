@@ -1,0 +1,19 @@
+question: tech-capacity-practice-03
+kind: impact
+template: custom
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - {node: tech:capability/capacity-planning-practice, via: governed_by}
+  - {node: tech:specification/capacity-planning-practice, via: documented_by}
+  - {node: tech:contract/capacity-planning-practice, via: documented_by}
+basis: Answer recorded 6 December 2026 (tech-capacity-practice-03, answered yes)
+note: >-
+  Custom (built from impact, same labels) because the impact template's stage block filters every
+  row and so drops the documents, while its stage-documents block leaves the governed_by rows
+  unfiltered (144 rows on the first run, 12 December 2026). Here both branches are kept to
+  tech:journey/capacity-planning-practice-adoption, stage 1. The question's Kind line says "change
+  impact". Only the graph half is tested - the branch where the decision touches consensus on the
+  budget, which rests on the capability's governed_by edge to the consensus invariant. The three
+  Product Team undecided codes, the contract rows, the Guarantees sentence, the "Not covered"
+  header and the operation are contract and tool-design text; the recorded Gap says no graph edge
+  joins the capability to them.

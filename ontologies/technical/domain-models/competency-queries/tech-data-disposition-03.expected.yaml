@@ -1,0 +1,14 @@
+question: tech-data-disposition-03
+kind: impact
+template: impact
+start: bss:policy/retention-schedule-and-legal-holds-reach-everything
+must_contain:
+  - {node: tech:capability/customer-off-boarding-automation-tooling, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-data-disposition-03, answered no)
+note: >-
+  The graph half is thin: the recorded answer names only the governed_by edge from the off-boarding
+  tooling to the retention policy (the policy "reaches everything"). How a revision reaches the
+  tools, whether it obliges a new build and what a team on an older version does are open, and
+  rest on contract guarantee 6, the tools file and the Business Support cross-domain contract,
+  outside the graph test. The Gap's missing edge to Subscription end data handling has no node the
+  answer needs, so nothing is listed for it.

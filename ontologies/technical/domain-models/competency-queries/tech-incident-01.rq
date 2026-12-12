@@ -1,0 +1,38 @@
+# Competency query tech-incident-01 (template: dependency)
+# What must be true before an incident practice the Technical Team offers is available to a Product
+# Team handling an incident at stage 4, and which capability makes each condition true?
+# Start: tech:capability/incident-practice-guidance. Blocks kept: parallel, onward required by,
+# owner, contributors.
+# Labels in ?via: requires, parallel with, required by, owned_by, contributes.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/incident-practice-guidance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

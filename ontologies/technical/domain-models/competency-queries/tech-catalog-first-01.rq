@@ -1,0 +1,39 @@
+# Competency query tech-catalog-first-01 (template: dependency)
+# What must be true before the team's MCP tool catalog is regenerated at stage 6 with the Technical
+# Team's catalog refresh step, and must stage 6 be done before engineering starts at stage 7?
+# Start: pt:capability/mcp-catalog-generation (stage 6 of pt:journey/catalog-first-behavior-change).
+# Keeps the precedes, parallel, onward required by and onward comes before blocks. No journey
+# block: the answer names the generators (tech:capability/mcp-tool-catalog-generation), which the
+# journey's stages 5 to 7 do not list, and the filter would drop them.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/mcp-catalog-generation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

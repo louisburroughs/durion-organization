@@ -1,0 +1,27 @@
+question: tech-catalog-first-02
+kind: placement
+template: custom
+start:
+  - tech:capability/contract-compatibility-checking
+  - tech:capability/tool-catalog-refresh-in-pipelines
+must_contain:
+  - {node: tech:subdomain/api-documentation-contract-tooling, via: part_of contract-compatibility-checking}
+  - {node: tech:role/api-contract-steward, via: owned_by contract-compatibility-checking}
+  - {node: tech:role/pipeline-tooling-engineer, via: contributes contract-compatibility-checking}
+  - {node: tech:subdomain/mcp-tool-generation, via: part_of tool-catalog-refresh-in-pipelines}
+  - {node: tech:role/mcp-generator-maintainer, via: owned_by tool-catalog-refresh-in-pipelines}
+  - {node: pt:role/contract-and-tool-curator, via: stage role 5}
+  - {node: pt:role/product-engineer, via: stage role 5}
+  - {node: pt:role/contract-and-tool-curator, via: stage role 6}
+must_not_contain:
+  - {node: tech:role/pipeline-tooling-engineer, via: contributes tool-catalog-refresh-in-pipelines}
+  - {node: pt:role/product-engineer, via: stage role 6}
+basis: Answer recorded 6 December 2026 (tech-catalog-first-02, answered yes)
+note: >-
+  Custom because the placement template's stage-role label cannot tell stage 5 from stage 6, and the
+  answer turns on a role listed at stage 5 but not at stage 6; labels are "<edge> <capability
+  slug>" and "stage role <stage number>". The
+  refresh step has no contributing role in the graph, and the Gap records that the Pipeline tooling
+  engineer has no relates_to edge to it; stage 6 names only the Contract and tool curator. The
+  answer names no domains, so none is listed. Callers, approvals and what an AI agent may do are
+  tools-file text, and each mode is a node property; neither is tested.

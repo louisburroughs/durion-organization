@@ -1,0 +1,42 @@
+# Competency query tech-work-planning-03 (template: placement)
+# Which role is accountable for stage 5, which rules govern it, and what may an AI agent do there
+# without a person?
+# Start: tech:capability/work-coordination, the capability stage 5 of
+# tech:journey/team-work-planning-cycle uses. Follows `part_of` up to the domain, `owned_by`, the
+# roles stage 5 lists and the rules the start (or its slot) is `governed_by`. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/work-coordination> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 5 }
+    <https://ontology.durion.invalid/tech/journey/team-work-planning-cycle> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:governed_by ?answer .
+    BIND("slot governs" AS ?via)
+  }
+}

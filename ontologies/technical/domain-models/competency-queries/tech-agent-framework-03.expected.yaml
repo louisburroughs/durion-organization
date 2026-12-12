@@ -1,0 +1,27 @@
+question: tech-agent-framework-03
+kind: impact
+template: impact
+start: tech:policy/one-register-of-recommendations-and-adoptions
+must_contain:
+  - {node: tech:capability/technology-scouting, via: governed_by}
+  - {node: tech:capability/practical-experimentation, via: governed_by}
+  - {node: tech:capability/agent-framework-evaluation, via: governed_by}
+  - {node: tech:capability/adoption-support, via: governed_by}
+  - {node: tech:capability/licence-clearance-record-keeping, via: governed_by}
+  - {node: tech:capability/recommendation-and-adoption-register, via: governed_by}
+  - {node: tech:capability/adoption-documentation, via: governed_by}
+  - {node: tech:capability/recommended-component-watch, via: governed_by}
+  - {node: tech:capability/model-integration, via: governed_by}
+  - {node: tech:subdomain/reusable-frameworks-components, via: governed_by}
+  - {node: pt:capability/shipped-component-inventory, via: governed_by}
+must_not_contain:
+  - {node: tech:capability/build-or-buy-evaluation, via: governed_by}
+  - {node: tech:capability/vendor-and-licence-assessment, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-agent-framework-03, answered partly)
+note: >-
+  The recorded answer gives a closed list (nine capabilities and one subdomain, counting the Product
+  Team's Shipped component inventory with them); count the rows on the first run, so a later rise
+  shows. Its Gap records that Build-or-buy evaluation and Vendor and licence assessment are not
+  governed by the policy, so they are in must_not_contain. Specifications and contracts (reachable
+  by documented_by) are not listed by name in the answer and the documents block is left out;
+  declined error codes and tool operations are not graph nodes.

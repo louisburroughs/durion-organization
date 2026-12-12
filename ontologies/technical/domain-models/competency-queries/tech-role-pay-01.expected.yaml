@@ -1,0 +1,17 @@
+question: tech-role-pay-01
+kind: dependency
+template: dependency
+start: tech:capability/technical-skills-framework
+must_contain:
+  - {node: mgmt:capability/role-competency-definition, via: parallel with}
+must_not_contain:
+  - {node: mgmt:capability/role-competency-definition, via: required by}
+basis: Answer recorded 5 December 2026 (tech-role-pay-01, answered partly)
+note: >-
+  Only the graph half is tested. The recorded Answer rests on contract and tool-design text
+  (precondition 1, an approved framework; approve-framework-revision; guarantee 3; the error codes),
+  which the query does not see. Its Gap records the one graph fact, that the edge to Role competency
+  definition is parallel_with and not requires, hence the must_not_contain pair. The onward
+  required-by block will also return Technical capabilities that require the framework (capability
+  assessment, development planning, advancement criteria definition); the Answer names none of
+  them, so a longer result is not a failure. Precedes, triggers, slot and the other blocks removed.

@@ -1,0 +1,32 @@
+# Competency query tech-method-supply-02 (template: placement)
+# Where do the Technical Team's three capabilities of stages 3, 7 and 9 sit, which role is
+# accountable for each, which roles contribute, and what may an AI agent do in each?
+# Starts: the three capabilities of stages 3, 7 and 9 of tech:journey/mandatory-change-method-supply,
+# with contributing roles. ?start says which start reached each row.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/technology-transfer-experiments>
+    <https://ontology.durion.invalid/tech/capability/technology-transfer-support>
+    <https://ontology.durion.invalid/tech/capability/portability-pattern-capture>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

@@ -1,0 +1,24 @@
+# Competency query tech-adopter-fault-01 (template: dependency)
+# What must be true before an adopter fault warning reaches the adopting teams at stage 4, and which
+# capability of the journey makes each condition true?
+# Start: tech:capability/adopter-fault-notification. Its preconditions and what comes before it,
+# kept where tech:journey/adopter-fault-notification uses both. One node per row, in ?answer.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/adopter-fault-notification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/tech/journey/adopter-fault-notification> dv:uses ?start .
+  <https://ontology.durion.invalid/tech/journey/adopter-fault-notification> dv:uses ?answer .
+}

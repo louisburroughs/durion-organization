@@ -1,12 +1,13 @@
-# Competency query pt-handover-01 (template: custom)
+# Competency query pt-handover-01 (template: dependency)
 # What must be true at stages 1 to 3 before the handover of a transferred product can be confirmed
 # at stage 7, and does the confirmation depend on any of them in the graph?
-# Start: pt:capability/product-handover. Follows its outgoing `requires` and incoming `precedes`
-# (as the dependency template), plus its outgoing `precedes` and `parallel_with` in either
-# direction, so the result shows how the five capabilities of stages 1 to 3 meet it. One node per
-# row, in ?answer.
+# Start: pt:capability/product-handover. Follows its outgoing `requires` and incoming `precedes`,
+# plus the parallel block (`parallel_with` either way) and the onward comes-before block (its
+# outgoing `precedes`), so the result shows how the five capabilities of stages 1 to 3 meet it.
+# Labels in ?via: requires, precedes, parallel with, comes before.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/pt/capability/product-handover> }
   {
@@ -22,16 +23,12 @@ WHERE {
   }
   UNION
   {
-    # What the start comes before.
-    ?start dv:precedes ?answer .
-    BIND("comes before" AS ?via)
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
   }
   UNION
   {
-    # What runs alongside the start, recorded in either direction.
-    { ?start dv:parallel_with ?answer . }
-    UNION
-    { ?answer dv:parallel_with ?start . }
-    BIND("parallel with" AS ?via)
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
   }
 }

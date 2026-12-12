@@ -1,0 +1,19 @@
+question: tech-advancement-criteria-03
+kind: impact
+template: reverse-dependency
+start: tech:capability/advancement-criteria-definition
+must_contain:
+  - {node: tech:capability/readiness-review, via: required by}
+  - {node: tech:capability/transfer-candidate-availability, via: required by}
+  - {node: tech:journey/advancement-criteria-setting, via: used by journey}
+  - {node: tech:journey/unselected-ready-member, via: used by journey}
+basis: Answer recorded 6 December 2026 (tech-advancement-criteria-03, answered partly)
+note: >-
+  Kind "impact" in the question; it asks what a revision of the criteria reaches, which is a
+  reverse dependency from the capability that publishes them. The Gap says the graph has no edge
+  from Readiness review to Advancement criteria definition, although the review's precondition 1
+  rests on it; both Readiness review and Transfer candidate availability (which requires the
+  review) are kept so the run shows that gap. The Answer reaches tech:journey/member-advancement
+  through the review, not by a direct use, so it is not expected from this start. What happens to
+  a finding made against an earlier version is open and is contract text. The precedes block is
+  removed.

@@ -1,0 +1,19 @@
+question: tech-reference-architecture-01
+kind: dependency
+template: dependency
+start: tech:capability/reference-architecture-publication
+must_contain:
+  - {node: tech:capability/observability-pattern-design, via: requires}
+  - {node: tech:capability/architecture-demonstration, via: requires}
+must_not_contain:
+  - tech:capability/pattern-catalog-curation
+  - tech:capability/portability-pattern-capture
+basis: Answer recorded 6 December 2026 (tech-reference-architecture-01, answered partly)
+note: >-
+  The approved observability pattern and the confirmed demonstration are preconditions made true
+  by the two stage 2 and 3 capabilities (requires pairs). The recorded Gap says no capability makes
+  precondition 1 (a draft from proven work) true and no edge comes from Pattern catalog curation or
+  Portability pattern capture at stage 1, so neither may arrive by requires or precedes. The
+  vouching by the Reference architect, what counts as proven and the error codes are contract and
+  tool-design text, not tested. Triggers, parallel, slot, onward, two-step, owner, contributors,
+  rules and used-by-journey blocks removed.

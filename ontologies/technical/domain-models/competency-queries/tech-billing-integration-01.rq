@@ -1,0 +1,44 @@
+# Competency query tech-billing-integration-01 (template: dependency)
+# What must be true before a release of the standard billing integration is available for a product
+# to embed at stage 7 of tech:journey/billing-service-sourcing-and-integration, and before that
+# product's adoption is recorded in the register at stage 7, and which capability makes each
+# condition true?
+# Starts: tech:capability/component-maintenance-and-release, tech:capability/standard-billing-integration
+# and tech:capability/recommendation-and-adoption-register; ?start says which start reached each
+# row. Follows outgoing `requires`, incoming `precedes`, `parallel_with` either way, incoming
+# `requires` and outgoing `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/component-maintenance-and-release>
+    <https://ontology.durion.invalid/tech/capability/standard-billing-integration>
+    <https://ontology.durion.invalid/tech/capability/recommendation-and-adoption-register>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

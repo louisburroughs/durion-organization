@@ -1,0 +1,25 @@
+question: tech-method-development-agents-02
+kind: placement
+template: placement
+start:
+  - tech:capability/ontology-practice-assessment
+  - tech:capability/agent-led-domain-research
+must_contain:
+  - {node: tech:subdomain/ontology-engineering-methods, via: part_of, start: tech:capability/ontology-practice-assessment}
+  - {node: tech:role/ontology-methodologist, via: owned_by, start: tech:capability/ontology-practice-assessment}
+  - {node: tech:role/ontology-quality-toolsmith, via: contributes, start: tech:capability/ontology-practice-assessment}
+  - {node: tech:subdomain/domain-agent-methods, via: part_of, start: tech:capability/agent-led-domain-research}
+  - {node: tech:role/agent-methods-engineer, via: owned_by, start: tech:capability/agent-led-domain-research}
+  - {node: tech:role/ontology-methodologist, via: contributes, start: tech:capability/agent-led-domain-research}
+  - {node: tech:role/innovation-disseminator, via: stage role}
+  - {node: pt:role/innovation-liaison, via: stage role}
+must_not_contain:
+  - {node: tech:role/ontology-quality-toolsmith, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-method-development-agents-02, answered yes)
+note: >-
+  The Ontology methodologist owns one capability and contributes to the other, which the start
+  column tells apart. The stage-roles block lists stage 1 only. The Gap says the contributing
+  Ontology quality toolsmith is not named at stage 1, hence the must_not_contain pair. Rules,
+  fills-slot and relates-to blocks removed. Modes, callers and approvals are graph props and
+  tool-design text, outside the graph test. Moved from custom to the placement template with the
+  start column, 12 December 2026.

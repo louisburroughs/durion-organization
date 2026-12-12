@@ -1,0 +1,17 @@
+question: tech-placement-01
+kind: dependency
+template: dependency
+start: tech:capability/graduate-intake
+must_contain:
+  - {node: mgmt:capability/technical-team-placement, via: requires}
+  - {node: mgmt:policy/hiring-within-corporate-procedures, via: governs}
+  - {node: mgmt:journey/technical-team-placement, via: used by journey}
+  - {node: tech:journey/graduate-intake, via: used by journey}
+basis: Answer recorded 5 December 2026 (tech-placement-01, answered partly)
+note: >-
+  The Answer's point about order (Management's placement journey uses Graduate intake at stage 1
+  with the placement it requires, the Technical journey at stage 3 after the placement at stage 2)
+  turns on stage numbers, which this template does not return; only that both journeys use the
+  capability is tested. Preconditions 1 and 3 (an employee handed over; a graduate hire) and the
+  error codes are contract text. The policy pair rests on the Answer's "under" and the How's
+  governed_by edges. Precedes, parallel, slot and onward blocks removed.

@@ -1,0 +1,20 @@
+question: tech-incident-01
+kind: dependency
+template: dependency
+start: tech:capability/incident-practice-guidance
+must_contain:
+  - {node: tech:role/reliability-practice-engineer, via: owned_by}
+  - {node: tech:role/observability-tooling-engineer, via: contributes}
+  - {node: pt:capability/incident-response, via: parallel with}
+must_not_contain:
+  - {node: pt:capability/incident-response, via: requires}
+  - {node: pt:capability/incident-response, via: required by}
+basis: Answer recorded 6 December 2026, retested 11 December 2026 (fifth open register, tech5-012; still partly)
+note: >-
+  Retest flag noted (open register 2, confirmation 16; retested in the fifth open register): the
+  retest settled the route to SRE, which is context-map and contract text, so the graph half is
+  unchanged. Per the recorded Answer, all three conditions are made true by the capability itself
+  (contract and tool-design text, not tested); the Reliability practice engineer owns it and the
+  Observability tooling engineer contributes. The stage-4 edge to Incident response is
+  parallel_with, not requires, in either direction: a team handles its incident whether or not a
+  practice is offered.

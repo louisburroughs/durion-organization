@@ -1,0 +1,28 @@
+# Competency query tech-privacy-requirements-01 (template: dependency 0.6.0; precedes and rules
+# blocks kept)
+# What must be true before the practitioner research safeguards can be set at stage 5, and which
+# capability of the journey makes each condition true?
+# Start: tech:capability/practitioner-research-safeguards. No journey filter: it would drop the
+# rules rows. Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by
+# scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/practitioner-research-safeguards> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+}

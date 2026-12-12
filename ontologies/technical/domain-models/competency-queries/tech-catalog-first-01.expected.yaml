@@ -1,0 +1,27 @@
+question: tech-catalog-first-01
+kind: dependency
+template: dependency
+start: pt:capability/mcp-catalog-generation
+must_contain:
+  - {node: pt:capability/api-documentation, via: requires}
+  - {node: pt:capability/permissions-catalog-maintenance, via: requires}
+  - {node: tech:capability/mcp-tool-catalog-generation, via: requires}
+  - {node: tech:capability/contract-compatibility-checking, via: precedes}
+  - {node: tech:capability/tool-catalog-refresh-in-pipelines, via: parallel with}
+must_not_contain:
+  - {node: tech:capability/contract-compatibility-checking, via: requires}
+  - {node: tech:capability/tool-catalog-refresh-in-pipelines, via: requires}
+  - pt:capability/feature-implementation
+basis: Answer recorded 6 December 2026 (tech-catalog-first-01, answered partly)
+note: >-
+  The team's regeneration requires the API documentation, the permissions catalog and the
+  generators; the compatibility check only precedes it and the refresh step is only parallel with
+  it, so the team can regenerate without the step. "Nothing ties stage 6 to stage 7"; no edge joins
+  either stage 6 capability to Feature implementation, so it must not appear by any followed edge
+  from this start (the refresh step's own edges to it are not followed here). No journey block,
+  so the result also holds the start's edges outside this journey, which the answer does not list.
+  Preconditions and error codes of the refresh contract are contract and tools-file text, outside
+  the graph test. Retest 12 December 2026 (competency query run, wave 7 batch 4): MCP catalog
+  generation now requires Feature implementation (the catalog is generated after implementation),
+  by the decision Product Ontology 7 (Product Team decisions-steward-survey.md), applied as row
+  "PO 7, 19" of survey-knock-on/pt-product-ontology.md; so stage 6 now comes after stage 7.

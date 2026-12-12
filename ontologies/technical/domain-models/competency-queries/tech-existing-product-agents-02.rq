@@ -1,0 +1,42 @@
+# Competency query tech-existing-product-agents-02 (template: placement)
+# Which roles are accountable for the Technical Team capabilities used at stages 19 and 20, which
+# roles contribute or call them, and what may an AI agent do in each?
+# Starts: tech:capability/openapi-specification-generation and tech:capability/permissions-file-tooling
+# (stage 19) and tech:capability/mcp-tool-catalog-generation (stage 20) of
+# pt:journey/existing-product-ontology-build. Keeps the contributors block and the stage-roles block
+# for stage 20; ?start says which start reached each node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/openapi-specification-generation>
+    <https://ontology.durion.invalid/tech/capability/permissions-file-tooling>
+    <https://ontology.durion.invalid/tech/capability/mcp-tool-catalog-generation>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 20 }
+    <https://ontology.durion.invalid/pt/journey/existing-product-ontology-build> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

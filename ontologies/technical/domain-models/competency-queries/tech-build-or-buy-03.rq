@@ -1,0 +1,27 @@
+# Competency query tech-build-or-buy-03 (template: dependency)
+# If the Technical Team's licence record and Business Support's licence clearance record become one
+# record (or one is authoritative), what has to be reviewed, and what crosses between the two teams
+# at stage 5 of tech:journey/build-or-buy-decision today?
+# Start: tech:capability/licence-clearance-record-keeping. Follows its outgoing `requires`,
+# `parallel_with` either way, and the journeys that use it. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/licence-clearance-record-keeping> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:uses ?start ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

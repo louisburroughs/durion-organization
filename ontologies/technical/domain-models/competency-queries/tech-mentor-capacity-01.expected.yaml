@@ -1,0 +1,27 @@
+question: tech-mentor-capacity-01
+kind: dependency
+template: dependency
+start:
+  - tech:capability/advancement-and-transfer-reporting
+  - tech:capability/escalation-to-management
+must_contain:
+  - {node: tech:capability/mentor-capacity-monitoring, via: precedes, start: tech:capability/advancement-and-transfer-reporting}
+  - {node: tech:capability/consensus-decision-making, via: precedes, start: tech:capability/escalation-to-management}
+  - {node: tech:capability/escalation-to-management, via: parallel with, start: tech:capability/advancement-and-transfer-reporting}
+must_not_contain:
+  - {node: tech:capability/mentor-capacity-monitoring, via: requires, start: tech:capability/advancement-and-transfer-reporting}
+  - {node: tech:capability/consensus-decision-making, via: requires, start: tech:capability/escalation-to-management}
+basis: Answer recorded 5 December 2026 (answered no), retested 11 December 2026 (tech-mentor-capacity-01, answered partly)
+note: >-
+  Moved from custom to the dependency template with the start column, 12 December 2026. The first
+  Answer was "not answerable", so the sets come from the edges its How and Gap record (monitoring
+  precedes the reporting, consensus decision-making precedes the escalation, the two are
+  parallel_with each other, and neither incoming edge is requires, hence the must_not_contain pairs).
+  Flagged for retest (10 December 2026, retired error codes); the retest says a shortfall now
+  reaches the Management Team through the reporting by a triggers edge but does not name its
+  source, so the "triggered by" rows are returned and not expected. Contract preconditions,
+  operations and error codes are not tested. Retest 12 December 2026 (competency query run, wave 7
+  batch 4): Mentor capacity monitoring now `triggers` Advancement and transfer reporting instead of
+  `precedes` it, and the `parallel_with` edge between the reporting and Escalation to Management
+  was removed because escalation follows only a failed consensus (Technical
+  `decisions-steward-survey.md`, Talent Development 6).

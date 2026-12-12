@@ -1,0 +1,20 @@
+# Competency query tech-mcp-change-uptake-02 (template: dependency; triggers block)
+# What happens to a generator in another language recorded as equivalent before the MCP
+# specification changed: what sets off its new comparison?
+# Start: tech:capability/generator-validation-for-other-languages (stage 3 of tech:journey/mcp-specification-change-uptake).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/generator-validation-for-other-languages> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

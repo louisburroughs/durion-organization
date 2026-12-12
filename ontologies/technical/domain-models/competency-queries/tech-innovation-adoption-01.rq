@@ -1,0 +1,26 @@
+# Competency query tech-innovation-adoption-01 (template: dependency; parallel and rules blocks)
+# What must be true before a team is shown a packaged innovation working at stage 1, and which
+# capability makes each condition true?
+# Start: tech:capability/architecture-demonstration. Follows its outgoing `requires`, `parallel_with`
+# either way and the rules it is `governed_by`.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/architecture-demonstration> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+}

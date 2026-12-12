@@ -1,0 +1,23 @@
+# Competency query tech-brand-change-01 (template: dependency; precedes and journey blocks)
+# What must be true before an approved corporate brand change is carried into the Technical Team's
+# design systems at stage 5, and which capability makes each condition true?
+# Start: tech:capability/design-system-maintenance, kept to rows of mgmt:journey/corporate-brand-change.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/design-system-maintenance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/mgmt/journey/corporate-brand-change> dv:uses ?start .
+  <https://ontology.durion.invalid/mgmt/journey/corporate-brand-change> dv:uses ?answer .
+}

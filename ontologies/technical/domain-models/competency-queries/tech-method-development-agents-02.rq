@@ -1,0 +1,39 @@
+# Competency query tech-method-development-agents-02 (template: placement; contributors and stage-roles blocks)
+# Which roles are accountable for practice assessment (stage 1) and agent-led domain research
+# (stage 4), which roles contribute, and which roles does stage 1 name?
+# Starts: tech:capability/ontology-practice-assessment and tech:capability/agent-led-domain-research;
+# stage 1 of tech:journey/ontology-method-development. The ?start column says which start reached a node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/ontology-practice-assessment>
+    <https://ontology.durion.invalid/tech/capability/agent-led-domain-research>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 1 }
+    <https://ontology.durion.invalid/tech/journey/ontology-method-development> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

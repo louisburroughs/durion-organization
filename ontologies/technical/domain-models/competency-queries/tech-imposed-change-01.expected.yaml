@@ -1,0 +1,14 @@
+question: tech-imposed-change-01
+kind: dependency
+template: dependency
+start: mgmt:capability/standards-exception-and-non-conformance-handling
+must_contain:
+  - {node: tech:capability/standards-exception-advice, via: requires}
+basis: Answer recorded 6 December 2026 (tech-imposed-change-01, answered partly)
+note: >-
+  Tests the graph half of the recorded answer, which is that the Technical advice is a precondition
+  through the requires edge. The answer says the published standard is made true by Standards
+  publication and versioning, but it takes that from the Management contract's precondition and
+  error code, not from a graph edge. That node was dropped from must_contain on 12 December 2026
+  after the first run (wave 7 batch 4). The team's request has no maker (Gap), and the advice's own
+  conditions are contract and tool-design text, which a query does not see.

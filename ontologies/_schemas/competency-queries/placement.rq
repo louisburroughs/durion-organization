@@ -14,10 +14,11 @@
 # The stage-roles block returns the roles a journey lists for its stages (props.stages[].roles),
 # which are not edges to the capability. Keep it only if the question asks for them: a stage role
 # can hide a contributing role missing from the graph unless the expected file uses pairs.
-# Labels in ?via: part_of, owned_by, contributes, stage role, governs, slot governs, fills slot.
+# Labels in ?via: part_of, owned_by, contributes, stage role, governs, slot governs, fills slot,
+# relates to.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start { {{start}} }
   {
@@ -72,4 +73,13 @@ WHERE {
     BIND("fills slot" AS ?via)
   }
   # END OPTIONAL BLOCK fills slot
+  # OPTIONAL BLOCK relates to: keep if the question asks which other subdomains the start reaches
+  # (`relates_to` from the start to a subdomain, usually another team's)
+  UNION
+  {
+    ?start dv:relates_to ?answer .
+    ?answer a dv:Subdomain .
+    BIND("relates to" AS ?via)
+  }
+  # END OPTIONAL BLOCK relates to
 }

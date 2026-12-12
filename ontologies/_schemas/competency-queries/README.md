@@ -2,7 +2,7 @@
 id: tech:schema/competency-queries
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.6.0
+version: 0.8.0
 date: 2026-12-12
 sources:
   - ontologies/technical/domain-models/reviews/semantic-tooling.md
@@ -36,11 +36,27 @@ Start from one of the four templates in this folder. Each returns one node per r
 | [`dependency.rq`](dependency.rq) | What must come before a capability | its outgoing `requires`; incoming `precedes`; optionally: incoming `triggers`; `parallel_with` either way; the same edges on the slot it fills (`is_a`); onward, incoming `requires`, outgoing `precedes` and outgoing `triggers`; `requires` one step further; the accountable role (`owned_by`); contributing roles (`relates_to` from an `Actor`); the rules the start is `governed_by`; the journeys that `uses` the start; and a journey filter that keeps only rows whose start and answer the journey both `uses` | `{{start}}`: the capability; with the journey filter, `{{journey}}` | `requires`, `precedes`, `triggered by`, `parallel with`, `slot requires`, `slot precedes`, `required by`, `comes before`, `triggers`, `requires two steps`, `owned_by`, `contributes`, `governs`, `used by journey` |
 | [`reverse-dependency.rq`](reverse-dependency.rq) | What depends on a capability | incoming `requires`; its outgoing `precedes`; optionally its outgoing `triggers`, the journeys that `uses` the start, and a filter that keeps rows a journey `uses` | `{{start}}`: the capability; `{{journey}}`: the journey | `required by`, `comes before`, `triggers`, `used by journey` |
 | [`impact.rq`](impact.rq) | What a rule change touches in a journey | incoming `governed_by`, optionally through a slot (`is_a`), kept where the journey `uses` it, or only at given stages; optionally the governed nodes' documents (`documented_by`), also for the governed nodes a journey uses at given stages; the terms that relate to the rule (`relates_to` from a `Concept`); the journeys that use a governed node; and the capabilities that `requires` a governed node | `{{start}}`: the rule; `{{journey}}`: the journey; with the stage or stage-documents block, `{{stage}}` | `governed_by`, `is_a slot`, `documented_by`, `term`, `used by journey`, `requires governed` |
-| [`placement.rq`](placement.rq) | Where a capability sits, who is accountable, and which rules govern it | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`), the roles journey stages list, the rules the start (or its slot) is `governed_by`, and, when the start is a slot, the capabilities that fill it (incoming `is_a`) | `{{start}}`: the capability or slot; with stage roles, `{{journey}}` and `{{stage}}` | `part_of`, `owned_by`, `contributes`, `stage role`, `governs`, `slot governs`, `fills slot` |
+| [`placement.rq`](placement.rq) | Where a capability sits, who is accountable, and which rules govern it | `part_of` up to the domain; `owned_by`; optionally contributing roles (`relates_to`), the roles journey stages list, the rules the start (or its slot) is `governed_by`, when the start is a slot, the capabilities that fill it (incoming `is_a`), and the subdomains the start `relates_to` | `{{start}}`: the capability or slot; with stage roles, `{{journey}}` and `{{stage}}` | `part_of`, `owned_by`, `contributes`, `stage role`, `governs`, `slot governs`, `fills slot`, `relates to` |
 
 The dependency template's onward blocks are the reverse-dependency template's edges, with the same labels, so one query can ask what comes before a capability and what follows it. Use `reverse-dependency` when the question asks only what follows. A custom query sets its own labels; give them in the expected file's `note`.
 
 In dependency, the journey filter drops the rows of the owner, contributors, rules and used-by-journey blocks (no journey uses a role, a rule or a journey), so keep it with none of them. In reverse-dependency, the same holds for the used-by-journey block. In impact, the documents, terms and used-by-journey blocks find nodes no journey uses, so keep them only without the journey and stage blocks. To get the documents of the nodes used at given stages, use the stage-documents block instead: it applies the stage filter to the governed node, not to the document, and leaves the `governed_by` rows unfiltered.
+
+**Labels in a custom query.** A `?via` label contains no commas: a comma breaks the YAML flow mapping (`{node: ..., via: ...}`) that an expected file uses for a pair. A label built from the start's id with `STRAFTER` on a path (for example `STRAFTER(STR(?start), "/capability/")`) is empty when a start is of another kind (a policy, an invariant, a journey), and an empty label can still match a plain-id entry; check each start's kind, or write the label by hand.
+
+**Adopted in version 0.8.0** (12 December 2026, The Board's request after batch 4):
+
+- The `?start` column. Every template selects `?start` beside `?answer` and `?via`, and a pair in the expected file may name the start that must reach the node (`{node: ..., via: ..., start: ...}`). A query with several starts can now tell them apart with a template, so it no longer needs to be custom for that reason alone. The custom queries written before this version keep working unchanged; their owners may move them to a template.
+
+**Adopted in version 0.7.0** (12 December 2026, batch 4 review):
+
+- "relates to" in placement: some questions ask which other team's subdomains a capability reaches. It sits in placement, not dependency, because `relates_to` says where a capability reaches, not what it waits for.
+- The no-commas rule and the `STRAFTER` note above: both caused faults in this batch.
+
+**Not adopted in version 0.7.0:**
+
+- Declined: a standard "tagged" form that puts the start's name in every template's labels. It would add a third label scheme to migrate away from once the `?start` column exists.
+- Later: the `?start` column. It needs a runner change and a new `start:` key in the expected format's pairs. The Board has not asked for it in this batch, so it is put to The Board in the batch write-up. Until then, a query that must tell its starts apart stays custom. (Adopted in version 0.8.0.)
 
 **Adopted in version 0.6.0** (12 December 2026, batch 3 review):
 
@@ -59,14 +75,14 @@ In dependency, the journey filter drops the rows of the owner, contributors, rul
 - Later, needs a runner change: `--check-files` warns when a journey filter names a journey that does not use the start, because such a filter can drop every row without anyone noticing.
 - Declined: a block that follows `triggers` one step back from the start and then its preconditions. One question needs it, and a custom query serves it.
 - Declined: a rules-only mode for placement, or a separate "rules of a capability" template. Pairs with the label `governs` already pick out the rules from the other rows.
-- Later, needs a runner change: a `?start` column, which would say which start a row came from when a query has several. Until then, a match with several starts proves only that one of them reaches each node, so say so in the `note`.
+- Later, needs a runner change: a `?start` column, which would say which start a row came from when a query has several. Until then, a match with several starts proves only that one of them reaches each node, so say so in the `note`. (Adopted in version 0.8.0.)
 - Later, needs a runner change: an empty `must_contain` when `must_not_contain` is filled, so an answer of "no such edge" can be tested on its own.
 - Not done here: an "answered on" date for each question. It belongs to the format of `competency-questions.md`, not to these templates.
 
 To fill one in:
 
 1. Copy the template to `<question id>.rq`.
-2. Replace each placeholder with the node's full IRI in angle brackets. A node id `<prefix>:<rest>` becomes `<https://ontology.durion.invalid/<prefix>/<rest>>`, so `pt:journey/member-hiring` becomes `<https://ontology.durion.invalid/pt/journey/member-hiring>`. `{{start}}` sits inside `VALUES ?start { }`, so a question that starts from several nodes lists their IRIs there, separated by spaces, and keeps the template; the expected file's `start` is then a list of the same node ids. `{{stage}}` sits inside `VALUES ?stageNo { }` and takes one stage number or several, separated by spaces (`5`, or `6 7`).
+2. Replace each placeholder with the node's full IRI in angle brackets. A node id `<prefix>:<rest>` becomes `<https://ontology.durion.invalid/<prefix>/<rest>>`, so `pt:journey/member-hiring` becomes `<https://ontology.durion.invalid/pt/journey/member-hiring>`. `{{start}}` sits inside `VALUES ?start { }`, so a question that starts from several nodes lists their IRIs there, separated by spaces, and keeps the template; the expected file's `start` is then a list of the same node ids, and a pair can say which start must reach a node (below). `{{stage}}` sits inside `VALUES ?stageNo { }` and takes one stage number or several, separated by spaces (`5`, or `6 7`).
 3. Remove each optional block the question does not need, from its `OPTIONAL BLOCK` line to its `END OPTIONAL BLOCK` line. No `{{...}}` may be left. In impact, keep at most one of the journey and stage blocks.
 
 **Avoid a weak match.** The runner checks only that the result contains `must_contain`, so the longer the result, the less a match proves. Keep each query as narrow as the question: a bounded path rather than `+`, a journey or domain filter where the question names one. Where the recorded answer gives a closed list ("governed by it: ..."), say in the `note` how many rows the query returned on the pilot, so a later rise shows. List in `must_not_contain` only nodes the query could reach; a node it never follows is excluded whatever the graph says, so the check proves nothing.
@@ -88,6 +104,7 @@ must_contain:                   # what the result must include
   - pt:capability/consensus-decision-making         # by any path
   - mgmt:capability/hiring-procedures
   - {node: bss:capability/preliminary-candidate-screening, via: precedes}   # with exactly this label
+  # with several starts: {node: <id>, via: <label>, start: <one of the start ids>}
 must_not_contain:               # optional: what the result must not include
   - {node: bss:capability/preliminary-candidate-screening, via: requires}
 basis: Answer recorded 4 December 2026   # one line: where the sets come from
@@ -103,7 +120,8 @@ note: Optional free text. With template custom, say here in one line why no temp
 - Write ids, not IRIs. The runner turns each result IRI back into its id and compares the sets.
 - **An entry is a node id or a pair.** A plain node id means the node must (or must not) appear, by any path. A mapping `{node: <id>, via: <label>}` means the node must (or must not) appear with exactly that `?via` label; the labels are in the templates table. Use a pair where the answer turns on *how* a node is reached, for example a capability that comes before another but is not a precondition of it (above: screening comes before selection, by `precedes`, and is not required, by `requires`).
 - Pairs work the same way in `must_contain` and in `must_not_contain`.
-- A query whose expected file uses a pair must select `?via`. If it does not, the files check (`--check-files`) fails.
+- **A pair can name the start.** Where a query has several starts, `{node: <id>, via: <label>, start: <id>}` means the node must (or must not) be reached from exactly that start; `{node: <id>, start: <id>}`, from that start by any link. The start must be one of the ids in `start`. Without `start:`, a pair matches a row from any start, as before.
+- A query whose expected file names a `via` must select `?via`, and one whose expected file names a `start` must select `?start`. The templates select both. If a query does not, the files check (`--check-files`) fails; it also fails when a pair's `start` is not in the file's `start`.
 
 ## What a result means
 

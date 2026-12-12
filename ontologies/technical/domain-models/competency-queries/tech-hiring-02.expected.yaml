@@ -1,0 +1,37 @@
+question: tech-hiring-02
+kind: placement
+template: placement
+start:
+  - tech:capability/staffing-needs-planning
+  - tech:capability/mentor-capacity-monitoring
+  - tech:capability/responsibility-cover-planning
+  - tech:capability/operating-budget-planning
+  - tech:capability/consensus-decision-making
+  - tech:capability/vacancy-definition
+  - tech:capability/member-selection
+  - tech:capability/conduct-and-conflict-of-interest-application
+  - tech:capability/hiring-within-corporate-procedures
+must_contain:
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/staffing-needs-planning}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/staffing-needs-planning}
+  - {node: tech:subdomain/mentoring-skill-growth, via: part_of, start: tech:capability/mentor-capacity-monitoring}
+  - {node: tech:domain/talent-development, via: part_of, start: tech:capability/mentor-capacity-monitoring}
+  - {node: tech:role/talent-pathway-steward, via: owned_by, start: tech:capability/mentor-capacity-monitoring}
+  - {node: tech:subdomain/responsibilities-tmlus, via: part_of, start: tech:capability/responsibility-cover-planning}
+  - {node: tech:role/tmlu-steward, via: owned_by, start: tech:capability/responsibility-cover-planning}
+  - {node: tech:subdomain/team-budget-profit-share-allocation, via: part_of, start: tech:capability/operating-budget-planning}
+  - {node: tech:role/team-budget-steward, via: owned_by, start: tech:capability/operating-budget-planning}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of, start: tech:capability/consensus-decision-making}
+  - {node: tech:role/consensus-facilitator, via: owned_by, start: tech:capability/consensus-decision-making}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/vacancy-definition}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/vacancy-definition}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/member-selection}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/member-selection}
+  - {node: tech:subdomain/consensus-decisions-escalation, via: part_of, start: tech:capability/conduct-and-conflict-of-interest-application}
+  - {node: tech:role/consensus-facilitator, via: owned_by, start: tech:capability/conduct-and-conflict-of-interest-application}
+  - {node: tech:subdomain/membership-hiring, via: part_of, start: tech:capability/hiring-within-corporate-procedures}
+  - {node: tech:role/membership-coordinator, via: owned_by, start: tech:capability/hiring-within-corporate-procedures}
+basis: Answer recorded 5 December 2026
+note: >-
+  Each mode is a node property, not an edge, and is not tested. Moved from custom to the
+  placement template with the start column, 12 December 2026.

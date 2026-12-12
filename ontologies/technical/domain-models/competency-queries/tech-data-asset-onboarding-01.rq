@@ -1,0 +1,27 @@
+# Competency query tech-data-asset-onboarding-01 (template: dependency 0.6.0; precedes and requires
+# two steps blocks kept)
+# What must be true before the registry and the data catalog are aligned for a business data asset
+# at stage 4, and which capability makes each condition true?
+# Start: tech:capability/registry-and-data-catalog-alignment.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/registry-and-data-catalog-alignment> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:requires/dv:requires ?answer .
+    BIND("requires two steps" AS ?via)
+  }
+}

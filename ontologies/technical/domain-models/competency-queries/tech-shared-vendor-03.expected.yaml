@@ -1,0 +1,28 @@
+question: tech-shared-vendor-03
+kind: impact
+template: impact
+start: tech:policy/one-standard-billing-service-for-every-product
+must_contain:
+  - {node: tech:subdomain/component-sourcing-build-or-buy, via: governed_by}
+  - {node: tech:subdomain/reusable-frameworks-components, via: governed_by}
+  - {node: tech:capability/billing-service-sourcing, via: governed_by}
+  - {node: tech:capability/standard-billing-integration, via: governed_by}
+  - {node: tech:capability/build-or-buy-evaluation, via: governed_by}
+  - {node: tech:specification/billing-service-sourcing, via: documented_by}
+  - {node: tech:contract/billing-service-sourcing, via: documented_by}
+  - {node: tech:specification/standard-billing-integration, via: documented_by}
+  - {node: tech:contract/standard-billing-integration, via: documented_by}
+  - {node: mgmt:journey/shared-vendor-contracting, via: used by journey}
+  - {node: tech:journey/billing-service-sourcing-and-integration, via: used by journey}
+  - {node: mgmt:journey/product-billing-setup, via: used by journey}
+  - {node: pt:journey/billing-integration-change, via: used by journey}
+  - {node: pt:journey/production-environment-establishment, via: used by journey}
+basis: Answer recorded 5 December 2026 (tech-shared-vendor-03, answered partly)
+note: >-
+  The recorded answer names five governed nodes (a closed list), the specifications and contracts
+  of the two billing capabilities, this journey (stages 1 and 6) and four journeys beyond it. The
+  documents and used-by-journey rows also come from Build-or-buy evaluation and the two subdomains,
+  so the result may be longer than the list; a rise in governed_by rows above five shows a change.
+  The two cross-domain contracts, the error codes and the six Management and Product Team tool
+  designs that carry the realization note are catalog and tool-design text, which a query does not
+  see; the Gap says no other team's node is governed by the rule.

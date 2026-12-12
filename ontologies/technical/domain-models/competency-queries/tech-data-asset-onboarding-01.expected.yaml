@@ -1,0 +1,21 @@
+question: tech-data-asset-onboarding-01
+kind: dependency
+template: dependency
+start: tech:capability/registry-and-data-catalog-alignment
+must_contain:
+  - {node: tech:capability/semantic-model-registration, via: requires}
+  - {node: bss:capability/data-catalog-maintenance, via: requires}
+  - {node: pt:capability/shared-model-registration, via: requires two steps}
+  - {node: bss:capability/business-data-ownership-assignment, via: precedes}
+  - {node: bss:capability/data-classification, via: precedes}
+must_not_contain:
+  - {node: bss:capability/business-data-ownership-assignment, via: requires}
+  - {node: bss:capability/data-classification, via: requires}
+basis: Answer recorded 6 December 2026 (tech-data-asset-onboarding-01, answered partly)
+note: >-
+  Flagged for retest; the retest of 11 December 2026 (tech4-018) reworded precondition 3 but did
+  not change the graph half, so the sets come from the answer of 6 December 2026. The answer says
+  alignment requires registration and data catalog maintenance, registration in turn requires
+  Shared model registration, and ownership assignment and data classification only precede
+  alignment. Precondition 3 (the fields both sides expose) traces to no capability, and the
+  curator's approval and the error codes are contract and tools-file text, outside the graph test.

@@ -1,0 +1,30 @@
+# Competency query tech-method-supply-03 (template: impact)
+# If the Management policy 'A mandatory cross-team change is declared and tracked in Shared services
+# management' changes, which of the Technical Team's capabilities, contracts, error codes and
+# operations in this journey have to be reviewed?
+# Start: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management; the
+# stage-documents block for tech:journey/mandatory-change-method-supply at stages 3, 7 and 9 (the
+# Technical Team's three capabilities). The governed_by rows are not filtered by stage.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/mandatory-cross-team-change-declared-in-shared-services-management> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # The documents of the governed nodes the journey uses at the given stages.
+    VALUES ?docStageNo { 3 7 9 }
+    ?stagedNode dv:governed_by ?start ;
+                dv:documented_by ?answer .
+    ?docUseEdge dv:from <https://ontology.durion.invalid/tech/journey/mandatory-change-method-supply> ;
+                dv:edgeType dv:uses ;
+                dv:to ?stagedNode ;
+                dvp:stage ?docStageNo .
+    BIND("documented_by" AS ?via)
+  }
+}

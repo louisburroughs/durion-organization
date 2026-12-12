@@ -1,0 +1,26 @@
+# Competency query tech-research-round-01 (template: dependency; precedes block)
+# What must be true before a Product Team's Practitioner researcher can choose the agent-conducted
+# interview method or the observation method at stage 2, and which capability makes each true?
+# Starts: tech:capability/agent-conducted-practitioner-interviews and
+# tech:capability/practitioner-observation-method, stage 2 of pt:journey/practitioner-research-round.
+# The ?start column says which start reached a node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/agent-conducted-practitioner-interviews>
+    <https://ontology.durion.invalid/tech/capability/practitioner-observation-method>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

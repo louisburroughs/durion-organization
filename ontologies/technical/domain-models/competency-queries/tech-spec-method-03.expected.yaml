@@ -1,0 +1,19 @@
+question: tech-spec-method-03
+kind: impact
+template: impact
+start: tech:policy/product-teams-stay-accountable-for-their-ontologies
+must_contain:
+  - {node: tech:capability/adr-method-and-templates, via: governed_by}
+  - {node: tech:capability/adr-and-ddr-practice, via: governed_by}
+  - {node: tech:contract/adr-method-and-templates, via: documented_by}
+  - {node: tech:specification/adr-method-and-templates, via: documented_by}
+  - {node: tech:contract/adr-and-ddr-practice, via: documented_by}
+basis: Answer recorded 6 December 2026 (tech-spec-method-03, answered partly)
+note: >-
+  Both stage-3 capabilities are governed by the rule; the Answer names guarantee 4 of each
+  contract and a scenario of the ADR method's specification, so those three documents are expected
+  by documented_by. The governed_by rows are not filtered by stage (the stage-documents block
+  filters only the documents), so other governed capabilities may appear. Which guarantee,
+  scenario and error codes to review, and that no change notice is defined, are contract and
+  tool-design text, not tested. Slot, documents, terms, used-by-journey, requires-governed, journey
+  and stage blocks removed.

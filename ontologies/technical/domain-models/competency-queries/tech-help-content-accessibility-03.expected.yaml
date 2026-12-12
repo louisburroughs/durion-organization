@@ -1,0 +1,21 @@
+question: tech-help-content-accessibility-03
+kind: impact
+template: custom
+start: tech:capability/accessibility-practice-guidance
+must_contain:
+  - {node: pt:subdomain/product-design-ux, via: relates_to}
+  - {node: pt:capability/accessibility-design, via: parallel with}
+must_not_contain:
+  - pt:capability/user-guide-and-help-content-authoring
+basis: Answer recorded 6 December 2026, retested 10 December 2026 (tech2-038; tech-help-content-accessibility-03, answered partly)
+note: >-
+  The question's Kind is "change impact". Custom because no template follows relates_to to a
+  subdomain together with parallel_with and typed edges either way (placement has the first,
+  dependency the others); labels "relates_to", "parallel with" and "typed edge" (requires, precedes
+  or triggers, either way). The Answer lists, as graph elements to review, the
+  only relates_to (Product design & UX) and the parallel_with edge to Accessibility design; the
+  retest (second open register, 10 December 2026) says no typed edge yet joins the practice to User
+  guide and help content authoring, hence that node in must_not_contain (the query reaches it by
+  any of the three labels). The new row to Customer onboarding & education is in the context map,
+  not the graph, and the contract, specification and tools items are catalog and tool-design text,
+  not tested.

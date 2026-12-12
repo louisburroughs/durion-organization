@@ -1,0 +1,26 @@
+# Competency query tech-generator-fault-01 (template: dependency; precedes and triggers blocks)
+# What must be true before a generator fault warning reaches the teams that adopted a released MCP
+# generator at stage 4, and which capability makes each condition true?
+# Start: tech:capability/generator-fault-notification (stages 1 and 4 of tech:journey/generator-fault-correction).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/generator-fault-notification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:triggers ?start .
+    BIND("triggered by" AS ?via)
+  }
+}

@@ -1,0 +1,26 @@
+question: tech-innovation-release-01
+kind: dependency
+template: dependency
+start: tech:capability/standards-proposal-drafting
+must_contain:
+  - {node: tech:capability/pattern-catalog-curation, via: precedes}
+  - {node: tech:capability/adoption-support, via: precedes}
+must_not_contain:
+  - {node: tech:capability/pattern-catalog-curation, via: requires}
+  - {node: tech:capability/innovation-packaging, via: requires}
+basis: Answer recorded 6 December 2026 (tech-innovation-release-01, answered partly)
+note: >-
+  Flagged for retest (open register 2, 10 December 2026); the sets still follow the recorded
+  Answer. The draft may start from a proven pattern (pattern catalog curation comes before it, not
+  a precondition), Adoption support comes before it for order only, and the packaged innovation
+  contributes nothing today, so Innovation packaging is not a precondition. The Answer names an
+  Adoption support precedes edge; on reading the graph on 12 December 2026 Adoption support
+  precedes Pattern catalog curation, not drafting, so that pair may show as missing for the owning
+  agent to judge. Triggers, parallel, slot, onward, two-step, owner, contributors, rules and
+  used-by-journey blocks removed. Preconditions on drafts, approval and published standards and the
+  error codes are contract and tool-design text, not tested.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4): Adoption support no longer comes
+  before Standards proposal drafting; following Experimentation & Innovation 7 (Technical
+  decisions-steward-survey.md, a packaged innovation reaches a standard proposal only through the
+  pattern catalog once proven in use), the graph has Adoption support precedes Pattern catalog
+  curation instead.

@@ -1,0 +1,28 @@
+# Competency query tech-feature-delivery-03 (template: placement)
+# At stage 3 of pt:journey/feature-delivery, what does the Technical Team give Product design & UX,
+# which role is accountable for it, and can it hold up, approve or require anything in the team's
+# design?
+# Start: tech:capability/design-method-guidance. Follows `part_of` up to the domain, `owned_by` and
+# contributing roles (`relates_to` from an Actor). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/design-method-guidance> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

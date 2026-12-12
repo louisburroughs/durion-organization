@@ -1,0 +1,36 @@
+# Competency query tech-agent-framework-01 (template: dependency)
+# What must be true before a sandbox trial of a candidate agent framework starts at stage 3, and
+# before a framework evaluation stands, and which capability makes each condition true?
+# Starts: tech:capability/agent-framework-evaluation and tech:capability/practical-experimentation
+# (both at stage 3 of tech:journey/agent-framework-recommendation). Keeps the precedes, parallel and
+# owner blocks; ?start says which start reached each node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/agent-framework-evaluation>
+    <https://ontology.durion.invalid/tech/capability/practical-experimentation>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

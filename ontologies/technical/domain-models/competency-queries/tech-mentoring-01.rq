@@ -1,0 +1,20 @@
+# Competency query tech-mentoring-01 (template: dependency; parallel block)
+# What must be true before a member is recorded as learning on an experiment at stage 1, and which
+# capability makes each condition true?
+# Start: tech:capability/experiment-based-learning.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/experiment-based-learning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+}

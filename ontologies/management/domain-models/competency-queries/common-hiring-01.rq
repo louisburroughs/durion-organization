@@ -1,13 +1,13 @@
-# Competency query: common-hiring-01 (custom)
+# Competency query: common-hiring-01 (from template placement)
 # Question: Which capability fills each slot of the hiring shape in each team, and which slots does
 # a team not fill?
-# Answer: every capability that fills one of the six slots of mgmt:journey/common-member-hiring
-# (incoming `is_a`), one per row in ?answer. ?via names the slot it fills, as the slot's slug
-# (for example common-member-selection), so a filler of two slots gives two rows.
-# Custom because no template follows incoming `is_a` to a slot and labels each row with the slot.
+# Answer: where each of the six slots of mgmt:journey/common-member-hiring sits and who owns it
+# (the template's fixed blocks), and every team capability that fills a slot (incoming `is_a`).
+# One node per row, in ?answer; ?start says which slot reached it.
+# Labels in ?via: part_of, owned_by, fills slot.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start {
     <https://ontology.durion.invalid/mgmt/capability/common-need-identification>
@@ -17,6 +17,20 @@ WHERE {
     <https://ontology.durion.invalid/mgmt/capability/common-member-selection>
     <https://ontology.durion.invalid/mgmt/capability/common-hiring-within-corporate-procedures>
   }
-  ?answer dv:is_a ?start .
-  BIND(STRAFTER(STR(?start), "/capability/") AS ?via)
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:is_a ?start .
+    BIND("fills slot" AS ?via)
+  }
 }

@@ -1,0 +1,21 @@
+# Competency query tech-advancement-criteria-01 (template: dependency)
+# What must be true before drafted advancement and transfer criteria can be published at stage 5,
+# which capability makes each condition true, and can they be published today?
+# Start: tech:capability/advancement-criteria-definition.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/advancement-criteria-definition> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

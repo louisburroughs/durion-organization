@@ -1,0 +1,22 @@
+# Competency query tech-mcp-change-uptake-01 (template: dependency; precedes block)
+# What must be true before a generator in another language is recorded as equivalent to the
+# reference generator version updated for a changed MCP specification at stage 3, and which
+# capability makes each condition true?
+# Start: tech:capability/generator-validation-for-other-languages (stage 3 of tech:journey/mcp-specification-change-uptake).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/generator-validation-for-other-languages> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

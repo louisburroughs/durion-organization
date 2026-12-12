@@ -1,0 +1,20 @@
+question: tech-migration-method-02
+kind: placement
+template: placement
+start:
+  - tech:capability/ontology-coverage-measurement
+  - tech:capability/pattern-catalog-curation
+must_contain:
+  - {node: tech:subdomain/ontology-quality-validation-tooling, via: part_of}
+  - {node: tech:role/ontology-quality-toolsmith, via: owned_by}
+  - {node: tech:role/ontology-methodologist, via: contributes}
+  - {node: tech:subdomain/reference-architectures-patterns, via: part_of}
+  - {node: tech:role/reference-architect, via: owned_by}
+  - {node: tech:role/standards-proposer, via: contributes}
+basis: Answer recorded 6 December 2026 (tech-migration-method-02, answered yes)
+note: >-
+  Two starts; a match cannot show which start reached a node. The recorded answer places coverage
+  measurement in Ontology quality & validation tooling (Ontology quality toolsmith accountable,
+  Ontology methodologist contributing) and catalog curation in Reference architectures & patterns
+  (Reference architect accountable, Standards proposer contributing); the six nodes are distinct.
+  Modes, callers and approvals are tool-design text, which a query does not see.

@@ -1,0 +1,21 @@
+# Competency query tech-model-reuse-01 (template: dependency 0.6.0; precedes block kept)
+# What must be true before a team's adoption of a registered model is recorded at stage 5, and
+# which capability makes each condition true?
+# Start: tech:capability/model-adoption-record.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/model-adoption-record> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

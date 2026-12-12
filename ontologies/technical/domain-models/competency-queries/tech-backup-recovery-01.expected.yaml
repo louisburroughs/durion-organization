@@ -1,0 +1,17 @@
+question: tech-backup-recovery-01
+kind: dependency
+template: dependency
+start: tech:capability/backup-and-recovery-practice
+must_contain:
+  - {node: tech:role/reliability-practice-engineer, via: owned_by}
+  - {node: mgmt:capability/backup-and-recovery-requirements-approval, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/backup-and-recovery-requirements-approval, via: requires}
+basis: Answer recorded 6 December 2026, retested 11 December 2026 (fifth open register, tech5-012; still partly)
+note: >-
+  Retest flag noted: the fifth open register settled the route to SRE, which is context-map and
+  contract text, so the graph half is unchanged. Per the recorded Answer and Gap, Backup and
+  recovery requirements approval makes precondition 3 true but only precedes the practice, so the
+  graph alone does not show it as binding; the Reliability practice engineer accepts (owned_by).
+  The drafted practice, the acceptance and the error codes are contract and tool-design text, not
+  tested.

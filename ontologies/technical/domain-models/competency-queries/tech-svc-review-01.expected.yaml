@@ -1,0 +1,14 @@
+question: tech-svc-review-01
+kind: dependency
+template: dependency
+start: tech:capability/team-process-improvement
+must_contain:
+  - {node: mgmt:capability/service-performance-review, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/service-performance-review, via: requires}
+basis: Answer recorded 6 December 2026
+note: >-
+  Journey filter mgmt:journey/service-performance-review. Service performance review (stage 3)
+  comes before Team process improvement in order only, hence the pair in must_not_contain. That
+  the finding reaches Project management, that it concerns the team's own processes, and why none
+  of it can hold today (two undecided codes) are contract text and are not tested.

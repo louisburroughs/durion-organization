@@ -1,0 +1,20 @@
+question: tech-method-pilot-01
+kind: dependency
+template: dependency
+start: tech:capability/research-method-piloting
+must_contain:
+  - {node: tech:capability/practitioner-research-safeguards, via: requires}
+  - {node: tech:capability/ai-assisted-interview-method, via: precedes}
+  - {node: tech:capability/practitioner-observation-method, via: precedes}
+  - {node: tech:capability/agent-conducted-practitioner-interviews, via: precedes}
+  - {node: bss:capability/data-protection-impact-checks, via: precedes}
+must_not_contain:
+  - {node: bss:capability/data-protection-impact-checks, via: requires}
+basis: Answer recorded 6 December 2026 (tech-method-pilot-01, answered partly)
+note: >-
+  Flagged for retest (open register tech-026); the retest of 11 December 2026 (tech4-018) settled
+  practitioner recruitment but did not change the graph half, so the sets come from the answer of
+  6 December 2026. The answer says piloting requires the safeguards, the three method capabilities
+  precede it, and the data protection impact check only precedes it and is not a condition.
+  Consent (precondition 3), recruitment and the error codes are contract and tools-file text,
+  outside the graph test.

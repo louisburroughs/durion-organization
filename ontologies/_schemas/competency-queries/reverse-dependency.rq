@@ -13,7 +13,7 @@
 # Labels in ?via: required by, comes before, triggers, used by journey.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
-SELECT DISTINCT ?answer ?via
+SELECT DISTINCT ?answer ?via ?start
 WHERE {
   VALUES ?start { {{start}} }
   {

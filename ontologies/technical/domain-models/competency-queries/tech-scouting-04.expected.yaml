@@ -1,0 +1,21 @@
+question: tech-scouting-04
+kind: impact
+template: custom
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - {node: tech:capability/research-agenda-setting, via: governed_by}
+  - {node: tech:capability/hiring-within-corporate-procedures, via: governed_by}
+  - {node: tech:capability/conduct-and-conflict-of-interest-application, via: governed_by}
+  - {node: tech:capability/escalation-to-management, via: governed_by}
+  - {node: tech:capability/profit-share-allocation, via: governed_by}
+must_not_contain:
+  - {node: tech:capability/mcp-specification-tracking, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-scouting-04, answered yes)
+note: >-
+  Only Research agenda setting is governed by the invariant in stages 1 and 2; MCP specification
+  tracking is governed by no catalog rule; beyond the journey, four other Technical capabilities
+  are governed by it. Custom because the impact template has no team filter, and its journey or
+  stage filter would drop the four and could not reach MCP specification tracking; the query keeps
+  only Technical capabilities (the first run without it returned 142 rows). The answer's Technical
+  list is closed (five), so count the rows on the next run. Contract clauses, the scenario, the error code and the operations are catalog and tools-file text,
+  outside the graph test.

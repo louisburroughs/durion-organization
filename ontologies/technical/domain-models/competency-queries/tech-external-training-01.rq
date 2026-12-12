@@ -1,0 +1,21 @@
+# Competency query tech-external-training-01 (template: dependency)
+# What must be true before a training arrangement for a member takes effect and commits the team's
+# budget and the member's time, and which capability makes each condition true?
+# Start: tech:capability/external-training-and-certification.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/external-training-and-certification> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,23 @@
+question: tech-correction-01
+kind: dependency
+template: dependency
+start: tech:capability/ontology-rule-correction-method
+must_contain:
+  - {node: pt:capability/rule-correctness-review, via: parallel with}
+  - {node: pt:capability/catalog-error-correction, via: comes before}
+  - {node: tech:role/ontology-methodologist, via: owned_by}
+must_not_contain:
+  - {node: pt:capability/rule-correctness-review, via: required by}
+  - {node: pt:capability/catalog-error-correction, via: required by}
+basis: Answer recorded 6 December 2026 (tech-correction-01, answered partly)
+note: >-
+  The recorded answer says no Product Team capability of the journey depends on the method; its
+  edges are parallel with Rule correctness review (stage 2) and comes before Catalog error
+  correction (stage 5), not requires, and the Ontology methodologist is the owning role. Its one
+  precondition (an approved version) is made true by the capability itself and has no edge. The
+  Gap's Change impact tracing is used by no stage and is left out of both sets. Approval rules,
+  callers and the error code are tools-file and contract text, outside the graph test.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4): the edges changed after the
+  answer was recorded. Rule correctness review now precedes the method, and the method is
+  parallel_with Catalog error correction at stage 5 (open register 2, pt2-006, The Board's
+  confirmation 11; FINAL-SET pt-007), so neither is reached as recorded; neither edge is requires.

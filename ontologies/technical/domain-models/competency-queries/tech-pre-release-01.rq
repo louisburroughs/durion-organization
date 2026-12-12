@@ -1,0 +1,17 @@
+# Competency query tech-pre-release-01 (template: dependency)
+# What must be true before a Product Team's documentation and permissions check can run at stage 4,
+# and which capability makes each condition true?
+# Start: tech:capability/documentation-and-permissions-checks. Only the requires part is kept: the
+# answer asks for preconditions.
+# Labels in ?via: requires.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/documentation-and-permissions-checks> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+}

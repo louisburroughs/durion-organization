@@ -1,0 +1,34 @@
+question: tech-vendor-reselection-03
+kind: impact
+template: impact
+start: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+must_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: governed_by}
+  - {node: mgmt:subdomain/shared-services-management, via: governed_by}
+  - {node: tech:capability/cross-team-migration-method, via: governed_by}
+  - {node: tech:capability/mandatory-change-tooling, via: governed_by}
+  - {node: pt:capability/release-deployment, via: governed_by}
+  - {node: mgmt:specification/mandatory-cross-team-change-coordination, via: documented_by}
+  - {node: mgmt:contract/mandatory-cross-team-change-coordination, via: documented_by}
+  - {node: tech:specification/cross-team-migration-method, via: documented_by}
+  - {node: tech:contract/cross-team-migration-method, via: documented_by}
+  - {node: tech:specification/mandatory-change-tooling, via: documented_by}
+  - {node: tech:contract/mandatory-change-tooling, via: documented_by}
+  - {node: pt:specification/release-deployment, via: documented_by}
+  - {node: pt:contract/release-deployment, via: documented_by}
+  - {node: tech:journey/shared-vendor-reselection, via: used by journey}
+  - {node: tech:journey/mandatory-change-tooling-supply, via: used by journey}
+  - {node: tech:journey/mandatory-change-method-supply, via: used by journey}
+  - {node: tech:journey/mandatory-change-work-planning, via: used by journey}
+  - {node: mgmt:journey/mandatory-cross-team-change, via: used by journey}
+  - {node: pt:journey/mandatory-change-delivery, via: used by journey}
+  - {node: pt:journey/mandatory-change-implementation, via: used by journey}
+basis: Answer recorded 6 December 2026 (tech-vendor-reselection-03, answered partly)
+note: >-
+  The recorded answer names five governed nodes, each capability's specification and contract,
+  and seven journeys. The used-by-journey rows will be many more than seven, because Release
+  deployment is used by most delivery journeys; the answer's list is of the journeys that use the
+  method or the tooling, so a match here proves only that each named journey is reached. The error
+  codes, tools files and cross-domain contracts are catalog and tool-design text, which a query
+  does not see. Flagged for retest twice (10 December 2026, two Technical codes retired); the
+  expected sets still follow the recorded answer.

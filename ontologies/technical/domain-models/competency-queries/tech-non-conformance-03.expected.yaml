@@ -1,0 +1,17 @@
+question: tech-non-conformance-03
+kind: placement
+template: placement
+start: tech:capability/standards-check-definition
+must_contain:
+  - {node: tech:subdomain/technical-standards, via: part_of}
+  - {node: tech:role/standards-proposer, via: owned_by}
+  - {node: tech:role/agent-tooling-engineer, via: contributes}
+  - {node: tech:role/standards-proposer, via: stage role}
+  - {node: mgmt:role/standards-steward, via: stage role}
+basis: Answer recorded 6 December 2026 (tech-non-conformance-03, answered partly)
+note: >-
+  Tests the graph half - where the capability sits, the accountable Standards proposer, the
+  contributing Agent tooling engineer, and the two roles stage 2 lists. Who may read the definition
+  (the callers of read-standards-check-definition, which leave out the Standards steward and every
+  Product Team role) and what an AI agent may do are tool-design text, which a query does not see.
+  Listed for retest in wave 7 batch 4; the expected sets follow the recorded answer.

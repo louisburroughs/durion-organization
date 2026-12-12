@@ -1,0 +1,30 @@
+# Competency query tech-mentor-capacity-02 (template: placement; stage-roles block)
+# Where do the two capabilities of stage 5 sit, which role is accountable for each, and what may an
+# AI agent do in each?
+# Starts: tech:capability/advancement-and-transfer-reporting and tech:capability/escalation-to-management;
+# journey tech:journey/mentor-capacity, stage 5.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/advancement-and-transfer-reporting> <https://ontology.durion.invalid/tech/capability/escalation-to-management> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 5 }
+    <https://ontology.durion.invalid/tech/journey/mentor-capacity> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

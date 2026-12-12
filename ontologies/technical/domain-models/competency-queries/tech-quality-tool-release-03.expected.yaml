@@ -1,0 +1,16 @@
+question: tech-quality-tool-release-03
+kind: impact
+template: impact
+start: tech:policy/product-teams-stay-accountable-for-their-ontologies
+must_contain:
+  - {node: tech:capability/ontology-check-integration, via: governed_by}
+  - {node: tech:capability/pipeline-ontology-checks, via: governed_by}
+  - {node: tech:capability/ontology-freshness-measurement, via: governed_by}
+basis: Answer recorded 6 December 2026, partly retested 11 December 2026 (fifth open register, tech5-012)
+note: >-
+  Retest flag noted: the fifth open register retested the failed-check half only (nothing left to
+  review there); the stale-entry flag is not retested. Both concern error codes and guarantees,
+  which are contract and tool-design text, so the graph half is unchanged. Per the recorded Answer,
+  all three capabilities are governed_by the policy that Product Teams stay accountable for their
+  ontologies. The scenarios, guarantees, error codes and operations the Answer lists are not tested,
+  nor is the Product Team's Delivery pipeline operation contract.

@@ -1,0 +1,25 @@
+question: tech-onboarding-03
+kind: impact
+template: custom
+start: tech:policy/tools-development-sandboxes-are-non-production
+must_contain:
+  - {node: tech:subdomain/tools-development-sandboxes, via: governed_by}
+  - {node: tech:capability/sandbox-provisioning, via: governed_by}
+  - {node: tech:specification/sandbox-provisioning, via: documented_by}
+  - {node: tech:contract/sandbox-provisioning, via: documented_by}
+  - {node: tech:capability/new-hire-onboarding, via: requires governed}
+  - {node: tech:journey/new-hire-onboarding-and-assessment, via: used by journey}
+  - {node: tech:journey/sandbox-lifecycle, via: used by journey}
+  - {node: tech:journey/mentoring-and-skill-growth, via: used by journey}
+basis: Answer recorded 5 December 2026 (tech-onboarding-03, answered partly)
+note: >-
+  Custom because the policy governs hundreds of nodes, and the impact template from it returned 322
+  rows for 8 entries on the first run (Knowledge Engineering review, 12 December 2026). A journey
+  filter would drop the reach beyond the journey the question asks for, so the query is narrowed to
+  the two governed nodes the answer names and keeps the impact template's blocks and labels. The
+  answer counts twenty journeys using Sandbox provisioning but names only three, so only those three
+  are listed. The Gap says New-hire onboarding has no
+  governed_by edge to the policy and is reached only through its requires edge, which the
+  "requires governed" pair tests. The operations, the error code and onboarding's guarantee 4 are
+  contract and tool-design text and are not tested; so is the bss:policy/access-follows-access-policy
+  edge, which is outside a query that starts from this policy.

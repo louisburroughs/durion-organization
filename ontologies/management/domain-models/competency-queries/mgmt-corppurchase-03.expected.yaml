@@ -1,20 +1,19 @@
 question: mgmt-corppurchase-03
 kind: impact
-template: custom
+template: impact
 start:
   - mgmt:policy/corporate-buying-sits-in-procurement
   - mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
 must_contain:
-  - {node: mgmt:capability/supplier-invoice-processing, via: governed by buying policy}
-  - {node: mgmt:capability/corporate-capital-spending-planning, via: governed by buying policy}
-  - {node: mgmt:capability/corporate-capital-spending-planning, via: governed by capital policy}
+  - {node: mgmt:capability/supplier-invoice-processing, via: governed_by, start: mgmt:policy/corporate-buying-sits-in-procurement}
+  - {node: mgmt:capability/corporate-capital-spending-planning, via: governed_by, start: mgmt:policy/corporate-buying-sits-in-procurement}
+  - {node: mgmt:capability/corporate-capital-spending-planning, via: governed_by, start: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending}
 basis: Answer recorded 5 December 2026 (mgmt-corppurchase-03, answered partly)
 note: >-
-  Custom because the question has two starts and the impact template's single "governed_by" label
-  cannot say which policy reached a node; one branch per policy, labelled "governed by buying
-  policy" and "governed by capital policy", ties each expected node to its policy, as the Answer
-  states (both capabilities by the buying policy, capital spending planning also by the capital
-  policy). Changed 12 December 2026 after Knowledge Engineering's review of batch 3 (the earlier
-  version returned 47 rows with two plain ids). The guarantees and operations the question asks
-  for are in the contracts and tools files, not the graph. The graph-contract disagreement in the
-  Gap (invoice processing also governed by the books policy) does not touch these starts.
+  Each pair names the policy that must reach the capability, as the Answer states (both
+  capabilities by the buying policy, capital spending planning also by the capital policy).
+  Changed 12 December 2026 after Knowledge Engineering's review of batch 3 (the earlier version
+  returned 47 rows with two plain ids). The guarantees and operations the question asks for are in
+  the contracts and tools files, not the graph. The graph-contract disagreement in the Gap (invoice
+  processing also governed by the books policy) does not touch these starts. Moved from custom to
+  the impact template with the start column, 12 December 2026.

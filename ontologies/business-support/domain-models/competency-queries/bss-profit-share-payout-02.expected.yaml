@@ -28,9 +28,9 @@ must_not_contain:
   - {node: tech:capability/profit-share-allocation, via: bonus rule}
 basis: Answer recorded 5 December 2026 (bss-profit-share-payout-02, competency-questions.md)
 note: >-
-  Custom because the question asks both the rules of one capability (placement, rules block) and what
-  three rules govern (impact), and a query has one ?start list; each part has its own label (governs,
-  membership rule, bonus rule). The bonus-rule block has two rules, so a match there proves only that
+  Stays custom (reviewed 12 December 2026): it follows governed_by in both directions, out of the
+  capability to its rules and into three policies from what they govern, and no single template does
+  both. Labels are governs, membership rule and bonus rule. The bonus-rule block has two rules, so a match there proves only that
   one of them governs each node. Gap 1 records that the Product Team's and the Technical Team's
   allocation capabilities have no edge to the bonus policies, hence must_not_contain; the clash
   between the graph's bonus edges and the contract's Rules enforced is catalog side, as are the

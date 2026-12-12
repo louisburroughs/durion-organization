@@ -1,0 +1,17 @@
+question: tech-adopter-fault-01
+kind: dependency
+template: dependency
+start: tech:capability/adopter-fault-notification
+must_contain:
+  - {node: tech:capability/recommendation-and-adoption-register, via: requires}
+  - {node: tech:capability/cross-context-validation, via: precedes}
+must_not_contain:
+  - {node: tech:capability/cross-context-validation, via: requires}
+basis: Answer recorded 6 December 2026 (tech-adopter-fault-01, answered partly)
+note: >-
+  Blocks kept: precedes and the journey filter (tech:journey/adopter-fault-notification uses the
+  register at stage 3 and Cross-context validation at stage 2). The answer says only the register
+  condition is traced by a requires edge, and the confirmation rests on Cross-context validation by
+  precedes only. The packaged-innovation check, the stated fault and the Innovation disseminator's
+  approval are contract preconditions and tool-design text and are not tested; the Gap's missing
+  edge from stage 1 (pt:capability/incident-intake-and-reporting) is not named as part of the answer.

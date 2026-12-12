@@ -624,7 +624,43 @@ Two changes have no decision behind them that their owners could find:
 
 Their retest notes say so; tracing them is left to Finance & Investor Relations and Shared Operations. Across all three teams' queries, 260 of 403 match.
 
-**Not done.** The recorded results are not re-graded, as in batches 1 and 2, and out-of-date answer lines such as `mgmt-close-01`'s are not rewritten. Next: batch 4, the Technical Team (164 questions, 56 flagged for retest).
+**Not done.** The recorded results are not re-graded, as in batches 1 and 2, and out-of-date answer lines such as `mgmt-close-01`'s are not rewritten. Batch 4, the Technical Team, follows.
+
+### Wave 7 result: batch 4, the Technical Team (12 December 2026)
+
+**What was done.** The Technical Team's seven domain agents wrote 156 queries for the team's 164 questions; Architecture & Standards and AI & Agent Engineering each worked in two runs. Eight questions were set aside, each with a "Query: none" line giving the reason:
+- three ask about a rule that is not a `Rule` node, so the query has no start (`tech-hiring-03`, `tech-agent-tooling-03`, `tech-feature-delivery-04`);
+- three have a recorded answer that names no graph node to expect, or only one that rests on contract text (`tech-graduate-01`, `tech-agent-identity-01`, `tech-non-conformance-01`);
+- one has every precondition met inside the capability itself (`tech-help-content-accessibility-01`);
+- one rests on contract, tool-design and context-map text, its only graph part being a property (`tech-capacity-practice-01`).
+
+The 156 queries are 73 dependency, 14 impact, 16 placement, 3 reverse dependency and 50 custom. Most custom queries exist only to give each of several starts its own label, because the runner cannot yet say which start reached a row. A few follow a path no template does, such as a three-step chain (`tech-evaltool-03`) or placement along "runs alongside" (`tech-incident-learning-03`).
+
+**Knowledge Engineering's review.**
+- **Weak matches.** Six queries (`tech-role-pay-02`, `tech-capacity-practice-03`, `tech-scouting-04`, `tech-employment-03`, `tech-external-training-02`, `tech-onboarding-03`) started from a rule that governs hundreds of nodes but checked one capability. Each was narrowed to the team, journey or stage the answer names: `tech-onboarding-03` fell from 322 rows to 31, `tech-role-pay-02` from 175 to 33. `tech-billing-integration-03` (251 rows for 11 entries) records its count, because the question asks what lies beyond the capability.
+- **Labels.** None of the custom queries that build labels from their start has the empty-label fault, but one built its label in a way that only worked for one kind of start, and it now gives each start a fixed label.
+- **Slot.** For `tech-employment-01`, role and pay frameworks is now reached through the common-hiring slot that the Technical capability fills, as the slot block allows; the budget-planning and staffing-need links stay as removed by the 5 December decision.
+
+From the owners' proposals, Knowledge Engineering changed the templates (README version 0.7.0): placement gains an optional block for the subdomains of another team that the start `relates_to`, and the README says that a `?via` label contains no commas (a comma breaks the expected file) and that a label built from part of an id is empty for a start of another kind. It declined a standard "tagged" label form for queries with several starts, because it would be a third label scheme to undo later. It recommends a `?start` column in the runner, with an optional `start:` key in the expected file, as the root cause of most custom queries. The Board asked for it on 12 December 2026, and it was added (README version 0.8.0): every template now selects `?start`, an expected pair may name the start that must reach the node, and the files check fails when a pair names a start the file does not list or the query does not select `?start`. The results of all 559 queries are unchanged. The custom queries written before it keep working; moving them to a template is left to their owners.
+
+**Result: 112 of 156 Technical queries match; every one of the 44 differences is explained.** The owners sorted the 50 first-run differences:
+- 22 show only a graph gap that the recorded answer names, as intended.
+- 22 show that the graph has changed since the answers were recorded, through the steward-survey decisions of 7 December carried through on 9 December (among them Architecture & Standards 7, 8, 10 and 13; Talent Development 3 and 6; Team Management 6), the 5 December decision that there is no budget confirmation, and the open registers (C-30 item 3, R-50, pt2-006). For each, the owner added a dated retest note under the question and in the expected file, and changed neither the expected sets nor the recorded result. Every change was traced to a decision.
+- 6 were mistakes: five were fixed and now match (four custom queries built their labels before the start was known, so the labels came out empty; one expected file named a node the answer takes from a contract), and one question was set aside because, without its contract-only node, nothing was left to expect.
+
+Across all four teams' queries, 372 of 559 match.
+
+**Not done.** The recorded results are not re-graded, as in the earlier batches. With this batch, every dependency, impact and placement question in the four teams' files has a query or is set aside with a reason; a "no link" form of the expected file and the check on `kind` still wait for runner changes.
+
+### Wave 7: custom queries moved to templates (12 December 2026)
+
+The Board asked that the custom queries be moved to the templates once the runner had its start column (README version 0.8.0). Each owning domain agent looked again at its custom queries, 68 across the four teams, and moved a query only where one template, with several starts and only the blocks it needs, reaches every node the expected file names by the same kind of link.
+
+- **39 moved:** 19 to placement, 16 to dependency, 3 to impact and 1 to reverse dependency. Each pair now uses the template's label, and where the old label carried the start's name, the pair names its start instead (`start:`). The expected nodes, `basis` and the retest lines are unchanged, and each `note` says the query was moved.
+- **29 stay custom**, each with its reason in one line of its `note`. Most follow a path no template has: a chain of two or three different links, placement along "runs alongside", governing links in both directions, or a start that is a journey. Others narrow a result in a way a template cannot, such as keeping only one team's capabilities, filtering two journeys at once, or telling two stages' roles apart.
+- **No result changed.** A full run before and after gives the same 372 of 559 matches and the same missing and unwanted nodes for every query. Seven moved queries return a few more rows than before (at most 27, for `tech-billing-integration-01`), because a template's fixed blocks add rows that no expected entry depends on.
+
+All 559 queries are now 324 dependency, 122 impact, 77 placement, 7 reverse dependency and 29 custom.
 
 ### Converting the competency questions
 

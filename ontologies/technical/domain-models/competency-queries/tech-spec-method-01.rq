@@ -1,0 +1,26 @@
+# Competency query tech-spec-method-01 (template: dependency; parallel and owner blocks)
+# What must be true before a revised ADR template drafted at stage 3 is offered, who must adopt or
+# approve it, and what may an AI agent do?
+# Starts: tech:capability/adr-method-and-templates and tech:capability/adr-and-ddr-practice; ?start
+# says which start reached each row.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/adr-method-and-templates> <https://ontology.durion.invalid/tech/capability/adr-and-ddr-practice> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

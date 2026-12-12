@@ -1,0 +1,32 @@
+# Competency query tech-transfer-01 (template: dependency; parallel and rules blocks)
+# What must be true at stage 1 before a selected member's skills and development needs are handed
+# over to the receiving team, and before the Technical Team's membership is adjusted for the move?
+# Starts: tech:capability/member-transfer-handover and tech:capability/membership-change-handling;
+# the ?start column says which start reached each node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/member-transfer-handover> <https://ontology.durion.invalid/tech/capability/membership-change-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:governed_by ?answer .
+    BIND("governs" AS ?via)
+  }
+}

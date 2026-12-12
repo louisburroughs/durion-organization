@@ -1,0 +1,43 @@
+# Competency query tech-privacy-requirements-03 (template: custom)
+# If a privacy requirement or a retention rule that Business Support publishes changes, which
+# Technical Team capabilities, rules, operations and error codes have to be reviewed?
+# Starts: bss:policy/privacy-requirements-published-once-for-every-team and
+# bss:policy/retention-schedule-and-legal-holds-reach-everything. Each start has its own label, so a
+# row shows which rule reached it. Governed nodes are kept only in the Technical graph's namespace.
+# Labels in ?via: governed_by privacy, governed_by retention, co-governs (another rule governing a
+# Technical node both rules govern), used by journey (a journey using such a node).
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> .
+    FILTER(STRSTARTS(STR(?answer), "https://ontology.durion.invalid/tech/"))
+    BIND("governed_by privacy" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:governed_by <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> .
+    FILTER(STRSTARTS(STR(?answer), "https://ontology.durion.invalid/tech/"))
+    BIND("governed_by retention" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> ,
+                             <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> ,
+                             ?answer .
+    FILTER(STRSTARTS(STR(?governed), "https://ontology.durion.invalid/tech/"))
+    FILTER(?answer != <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team>
+        && ?answer != <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything>)
+    BIND("co-governs" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> ,
+                             <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> .
+    FILTER(STRSTARTS(STR(?governed), "https://ontology.durion.invalid/tech/"))
+    ?answer dv:uses ?governed ;
+            a dv:Journey .
+    BIND("used by journey" AS ?via)
+  }
+}

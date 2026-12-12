@@ -1,0 +1,27 @@
+# Competency query tech-standard-approval-01 (template: dependency; precedes and onward required by blocks)
+# What must be true before proposed AI agent requirements or proposed backup and recovery
+# requirements reach Standards for a decision, and which capability makes each condition true?
+# Starts: tech:capability/ai-agent-standards-proposal and
+# tech:capability/backup-and-recovery-requirements-proposal; ?start says which start reached each row.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/ai-agent-standards-proposal> <https://ontology.durion.invalid/tech/capability/backup-and-recovery-requirements-proposal> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+}

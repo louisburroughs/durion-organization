@@ -1,0 +1,18 @@
+question: tech-adr-recording-01
+kind: dependency
+template: dependency
+start: tech:capability/business-decision-traceability
+must_contain:
+  - {node: pt:capability/model-decision-record, via: precedes}
+must_not_contain:
+  - {node: pt:capability/model-decision-record, via: requires}
+  - tech:capability/adr-method-and-templates
+  - tech:capability/adr-and-ddr-practice
+basis: Answer recorded 6 December 2026 (tech-adr-recording-01, answered partly)
+note: >-
+  Flagged for retest (open register 2, confirmation 16, 10 December 2026); the sets still follow
+  the recorded Answer. No capability of the journey is shown to make precondition 1 true: Model
+  decision record only comes before this capability (not a precondition), and stage 1's method and
+  practice have no edge to it, so neither may arrive by requires or precedes. The four
+  preconditions and the error codes are contract and tool-design text, not tested. Triggers,
+  parallel, slot, onward, two-step, owner, contributors, rules and used-by-journey blocks removed.

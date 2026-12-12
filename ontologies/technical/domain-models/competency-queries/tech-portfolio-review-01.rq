@@ -1,0 +1,26 @@
+# Competency query tech-portfolio-review-01 (template: dependency)
+# What must be true before a technical risk the Technical Team has found counts as a risk signal at
+# stage 2 of mgmt:journey/portfolio-review-cycle, and can it reach the update of investment cases at
+# stage 3?
+# Start: tech:capability/technical-risk-reporting. Follows its outgoing `requires` and, onward, its
+# outgoing `precedes` and `triggers`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/technical-risk-reporting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

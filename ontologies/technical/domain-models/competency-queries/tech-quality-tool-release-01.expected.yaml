@@ -1,0 +1,22 @@
+question: tech-quality-tool-release-01
+kind: dependency
+template: dependency
+start:
+  - tech:capability/ontology-check-integration
+  - tech:capability/pipeline-ontology-checks
+  - tech:capability/ontology-freshness-measurement
+must_contain:
+  - {node: tech:capability/pipeline-ontology-checks, via: requires, start: tech:capability/ontology-check-integration}
+  - {node: tech:role/pipeline-tooling-engineer, via: owned_by, start: tech:capability/ontology-check-integration}
+  - {node: tech:capability/sandbox-provisioning, via: requires, start: tech:capability/ontology-freshness-measurement}
+  - {node: tech:capability/knowledge-graph-and-catalog-method, via: precedes, start: tech:capability/ontology-freshness-measurement}
+  - {node: tech:capability/cross-context-validation, via: requires, start: tech:capability/pipeline-ontology-checks}
+must_not_contain:
+  - {node: tech:capability/knowledge-graph-and-catalog-method, via: requires, start: tech:capability/ontology-freshness-measurement}
+basis: Answer recorded 6 December 2026 (tech-quality-tool-release-01, partly)
+note: >-
+  Cross-context validation (condition 3) is kept as a precondition of Pipeline ontology checks
+  although the recorded Gap says no requires edge joins them, so the run shows that gap. The
+  knowledge graph and catalog method only precedes the measurement. The freshness criteria, the
+  approval and the undecided route to teams are contract and tool-design text, not tested. Moved
+  from custom to the dependency template with the start column, 12 December 2026.

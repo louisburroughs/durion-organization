@@ -1,0 +1,21 @@
+# Competency query tech-method-pilot-01 (template: dependency 0.6.0; precedes block kept)
+# What must be true before a new interview or observation method is piloted with domain
+# practitioners at stage 4, and which capability makes each condition true?
+# Start: tech:capability/research-method-piloting.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/research-method-piloting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

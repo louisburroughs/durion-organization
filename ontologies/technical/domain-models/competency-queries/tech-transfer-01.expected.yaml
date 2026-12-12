@@ -1,0 +1,27 @@
+question: tech-transfer-01
+kind: dependency
+template: dependency
+start:
+  - tech:capability/member-transfer-handover
+  - tech:capability/membership-change-handling
+must_contain:
+  - {node: pt:capability/technical-team-member-selection, via: requires, start: tech:capability/membership-change-handling}
+  - {node: pt:capability/technical-team-member-selection, via: precedes, start: tech:capability/member-transfer-handover}
+  - {node: tech:policy/transfer-needs-selection-by-the-receiving-team, via: governs, start: tech:capability/member-transfer-handover}
+  - {node: tech:policy/transfer-needs-selection-by-the-receiving-team, via: governs, start: tech:capability/membership-change-handling}
+  - {node: tech:capability/membership-change-handling, via: parallel with, start: tech:capability/member-transfer-handover}
+  - {node: tech:capability/member-transfer-handover, via: parallel with, start: tech:capability/membership-change-handling}
+must_not_contain:
+  - {node: pt:capability/technical-team-member-selection, via: requires, start: tech:capability/member-transfer-handover}
+  - {node: tech:capability/membership-change-handling, via: requires, start: tech:capability/member-transfer-handover}
+  - {node: tech:capability/member-transfer-handover, via: requires, start: tech:capability/membership-change-handling}
+basis: Answer recorded 5 December 2026 (tech-transfer-01, answered partly)
+note: >-
+  Moved from custom to the dependency template with the start column, 12 December 2026. The
+  must_not_contain pairs come from the Answer and Gap (the selection reaches the hand-over only as
+  precedes; neither capability is a precondition of the other). The hand-over's preconditions 2
+  and 3, the membership preconditions, the move date and every error code are contract and
+  tool-design text, not tested. Retest 12 December 2026 (competency query run, wave 7 batch 4):
+  Membership change handling now `requires` Member transfer handover, and the `parallel_with` edge
+  between them is gone (Technical `decisions-steward-survey.md`, Team Management 6: membership
+  adjustment requires the hand-over).

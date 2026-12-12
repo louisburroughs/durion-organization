@@ -1,0 +1,21 @@
+question: tech-model-reuse-02
+kind: placement
+template: placement
+start: tech:capability/model-adoption-record
+must_contain:
+  - {node: tech:subdomain/shared-semantic-model-registry, via: part_of}
+  - {node: tech:domain/knowledge-engineering, via: part_of}
+  - {node: tech:role/semantic-registry-curator, via: owned_by}
+  - {node: tech:role/semantic-registry-curator, via: stage role}
+must_not_contain:
+  - {node: pt:role/domain-modeler, via: contributes}
+  - {node: pt:role/domain-modeler, via: owned_by}
+basis: Answer and Gap recorded 6 December 2026 (tech-model-reuse-02, answered yes)
+note: >-
+  The recorded answer says the capability sits in the Shared semantic model registry (Knowledge
+  Engineering), is owned by the Semantic registry curator, and no other role relates_to it, so any
+  "contributes" row is a difference to read; the Gap says the journey names the curator at stage 5.
+  The Domain modeler approves the adoption in Shared model registration (stage 3), not in this
+  capability, so it is neither owner nor contributor here. The relates_to edges to three
+  subdomains are outside the placement template and are not tested. Mode, provider, callers and
+  the AI agent's permissions are node props and tools-file text, outside the graph test.

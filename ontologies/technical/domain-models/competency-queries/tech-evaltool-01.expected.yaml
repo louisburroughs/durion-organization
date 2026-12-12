@@ -1,0 +1,17 @@
+question: tech-evaltool-01
+kind: dependency
+template: dependency
+start: tech:capability/pipeline-automation
+must_contain:
+  - {node: tech:capability/agent-evaluation-tooling, via: requires}
+  - {node: tech:capability/practical-experimentation, via: precedes}
+must_not_contain:
+  - {node: tech:capability/practical-experimentation, via: requires}
+basis: Answer recorded 6 December 2026 (tech-evaltool-01, answered yes), as retested 11 December 2026
+note: >-
+  Marked for retest in this batch; the retest of 11 December 2026 (fourth open register, tech4-018)
+  keeps the answer. The Answer says Practical experimentation precedes the release but is not a
+  condition, hence the must_not_contain pair. Triggers, parallel, slot, onward, two-step, owner,
+  contributors, rules, used-by-journey and journey blocks removed. The stated automation call, the
+  ready sandbox, the Agent tooling engineer's approval, the test-data rule and the row "automation"
+  are contract, tool-design and context-map text, outside the graph test.

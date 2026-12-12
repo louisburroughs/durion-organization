@@ -1,0 +1,22 @@
+question: tech-model-change-01
+kind: dependency
+template: dependency
+start: tech:capability/agent-evaluation-tooling
+must_contain:
+  - tech:capability/sandbox-provisioning
+  - {node: tech:role/agent-tooling-engineer, via: owned_by}
+  - {node: tech:role/agent-methods-engineer, via: contributes}
+  - {node: tech:policy/tools-development-sandboxes-are-non-production, via: governs}
+  - {node: tech:policy/one-register-of-recommendations-and-adoptions, via: governs}
+  - {node: tech:capability/model-integration, via: parallel with}
+  - {node: pt:capability/architecture-and-framework-selection, via: parallel with}
+  - {node: pt:capability/automated-testing, via: comes before}
+basis: Answer recorded 6 December 2026 (tech-model-change-01, answered partly)
+note: >-
+  Flagged for retest (fourth open register, 11 December 2026); the sets come from the recorded
+  Answer and Gap. Precondition 3 (a ready sandbox) rests on Sandbox provisioning, but the Gap
+  records no requires edge to it, so it shows as missing. The approval is the accountable Agent
+  tooling engineer's, the Agent methods engineer contributes the criteria, and the capability is
+  governed by the sandbox and one-register policies. Its edges in this journey are parallel with
+  Model integration and Architecture and framework selection and precedes Automated testing. The
+  call for evaluation, the criteria and the error codes are contract and tools-file text.

@@ -1,0 +1,16 @@
+question: tech-component-upkeep-01
+kind: dependency
+template: reverse-dependency
+start: tech:capability/component-inventory-tooling
+must_contain:
+  - {node: pt:capability/shipped-component-inventory, via: required by}
+  - {node: tech:capability/dependency-watch-tooling, via: comes before}
+must_not_contain:
+  - {node: tech:capability/dependency-watch-tooling, via: required by}
+basis: Answer recorded 6 December 2026 (tech-component-upkeep-01, answered partly)
+note: >-
+  Starts from the tooling because the recorded answer turns on what rests on it - Shipped component
+  inventory requires it, while the dependency watch requires the team's inventory, not the tooling,
+  so the tooling only comes before the watch. The watch's requires edge to the inventory is not
+  tested here. The three conditions (a release available and run, a build, the listing rules set)
+  are contract and tool-design text, which a query does not see.

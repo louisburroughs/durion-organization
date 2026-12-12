@@ -1,0 +1,32 @@
+# Competency query tech-risk-reporting-01 (template: dependency)
+# What must be true before the Technical Team's own delivery and financial risk counts as collected
+# at stage 1, and can it be followed into the register at stage 2?
+# Start: tech:capability/team-risk-reporting. Follows its outgoing `requires` and incoming
+# `precedes`, and onward the incoming `requires` and outgoing `precedes`. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/team-risk-reporting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

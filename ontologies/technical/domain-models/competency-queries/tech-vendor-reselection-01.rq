@@ -1,0 +1,22 @@
+# Competency query tech-vendor-reselection-01 (template: dependency)
+# What must be true before a finding of the Recommended component watch at stage 1 of
+# tech:journey/shared-vendor-reselection leads to the selection of a replacement vendor at stage 2,
+# and which capability makes each condition true?
+# Start: tech:capability/shared-vendor-selection (the selection at stage 2). Follows its outgoing
+# `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/shared-vendor-selection> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

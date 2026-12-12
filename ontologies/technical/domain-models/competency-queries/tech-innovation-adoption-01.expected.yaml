@@ -1,0 +1,18 @@
+question: tech-innovation-adoption-01
+kind: dependency
+template: dependency
+start: tech:capability/architecture-demonstration
+must_contain:
+  - {node: tech:policy/tools-development-sandboxes-are-non-production, via: governs}
+  - {node: tech:capability/adoption-support, via: parallel with}
+must_not_contain:
+  - {node: tech:capability/adoption-support, via: requires}
+basis: Answer recorded 6 December 2026 (tech-innovation-adoption-01, answered partly)
+note: >-
+  The sandbox precondition rests on the non-production sandbox policy, and the recorded Gap says
+  the two stage-1 capabilities are joined only by parallel_with, hence the pairs. The Gap also says
+  no requires edge ties the demonstration to Innovation packaging or Sandbox provisioning; the
+  Answer names no capability that makes those conditions true, so neither is in either set.
+  Precedes, triggers, slot, onward, two-step, owner, contributors, used-by-journey and journey
+  blocks removed (the journey filter would drop the rule row). The package, the aim and the
+  confirmation are contract and tool-design text, not tested.

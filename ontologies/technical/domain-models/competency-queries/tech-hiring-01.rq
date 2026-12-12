@@ -1,0 +1,33 @@
+# Competency query tech-hiring-01 (template: dependency)
+# What must be true before the Technical Team's vacancy is opened at stage 3?
+# Start: tech:capability/vacancy-definition. Follows its own outgoing `requires` and incoming
+# `precedes`, and the same edges on the slot it fills (`is_a`
+# mgmt:capability/common-vacancy-definition). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/vacancy-definition> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?slot dv:requires ?answer .
+    BIND("slot requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?answer dv:precedes ?slot .
+    BIND("slot precedes" AS ?via)
+  }
+}

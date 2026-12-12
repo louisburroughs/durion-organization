@@ -1,0 +1,24 @@
+question: tech-retirement-01
+kind: dependency
+template: custom
+start: tech:capability/product-team-innovation-intake
+must_contain:
+  - {node: pt:capability/innovation-sharing, via: triggered by}
+  - {node: pt:capability/product-retirement-execution, via: precedes trigger}
+must_not_contain:
+  - {node: pt:capability/product-retirement-execution, via: trigger requires}
+basis: Answer recorded 6 December 2026 (tech-retirement-01, answered partly)
+note: >-
+  Custom because the only order with earlier stages sits one triggers step away from the start (on
+  Innovation sharing), which the dependency template does not follow; the same shape as
+  pt-innovintake-01. Labels are "triggered by", "trigger requires" and "precedes trigger". The
+  answer calls product retirement execution before innovation sharing 'mere order', so it must not
+  arrive as a precondition of sharing. The Gap says the intake contract reports requires on
+  Innovation sharing while the graph holds triggers from the other side; the query follows the
+  graph's edge. The Innovation liaison's approval, the origin and the Technology researcher's
+  confirmation are contract preconditions and guarantees and are not tested.
+  Retest 12 December 2026 (competency query run, wave 7 batch 4) - the edge
+  pt:capability/product-retirement-execution precedes pt:capability/innovation-sharing is no longer
+  in the graph; Product Evolution 10 (steward survey, carried through in the survey knock-on of 9
+  December 2026) removed it, added innovation-capture precedes innovation-sharing and moved the
+  harvest before records disposal and switch-off.

@@ -1,0 +1,18 @@
+question: tech-existing-product-agents-03
+kind: impact
+template: impact
+start: tech:policy/tools-development-sandboxes-are-non-production
+must_contain:
+  - {node: tech:capability/openapi-specification-generation, via: governed_by}
+  - {node: tech:capability/permissions-file-tooling, via: governed_by}
+  - {node: tech:capability/mcp-tool-catalog-generation, via: governed_by}
+  - {node: tech:capability/reverse-engineer-existing-product, via: governed_by}
+  - {node: tech:capability/ontology-consistency-checking, via: governed_by}
+  - {node: tech:capability/agent-tooling-from-methods, via: governed_by}
+  - {node: tech:capability/pipeline-ontology-checks, via: governed_by}
+basis: Answer recorded 6 December 2026 (tech-existing-product-agents-03, answered yes)
+note: >-
+  The recorded answer gives a closed list of seven Technical capabilities the journey uses that the
+  policy governs (four written in this run, three others at stages 17, 21 and 22). Count the rows on
+  the first run, so a later rise shows. Contract clauses, error codes and operations are catalog and
+  tools-file text, outside the graph test.

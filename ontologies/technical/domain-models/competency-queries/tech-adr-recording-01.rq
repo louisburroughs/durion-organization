@@ -1,0 +1,24 @@
+# Competency query tech-adr-recording-01 (template: dependency; precedes and journey blocks)
+# What must be true before an architecture decision is linked to the business decision it
+# implements at stage 3, and which capability of the journey makes each condition true?
+# Start: tech:capability/business-decision-traceability, kept to rows of
+# tech:journey/architecture-decision-recording.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/business-decision-traceability> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/tech/journey/architecture-decision-recording> dv:uses ?start .
+  <https://ontology.durion.invalid/tech/journey/architecture-decision-recording> dv:uses ?answer .
+}

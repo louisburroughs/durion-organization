@@ -1,0 +1,33 @@
+# Competency query tech-shared-asset-01 (template: dependency)
+# What must be true before a Product Team's own pipeline can refresh its MCP tool catalog at stage 4
+# with a catalog refresh step the Technical Team offers, and which capability makes each condition
+# true?
+# Start: tech:capability/mcp-catalog-refresh. Blocks kept: precedes, parallel, onward comes before.
+# Labels in ?via: requires, precedes, parallel with, comes before.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/mcp-catalog-refresh> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    { ?start dv:parallel_with ?answer . } UNION { ?answer dv:parallel_with ?start . }
+    BIND("parallel with" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

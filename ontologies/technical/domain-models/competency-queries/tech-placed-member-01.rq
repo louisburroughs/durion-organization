@@ -1,0 +1,21 @@
+# Competency query tech-placed-member-01 (template: dependency)
+# What must be true before planned work is matched to a placed person's commitments at stage 4, and
+# which of those conditions does a capability of this journey make true?
+# Start: tech:capability/commitment-matching. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/commitment-matching> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

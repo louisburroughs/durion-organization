@@ -1,0 +1,32 @@
+# Competency query tech-migration-method-02 (template: placement)
+# Which roles are accountable for the capabilities of stages 4 and 5 of
+# tech:journey/migration-method-development written in this run, which roles contribute, and what
+# may an AI agent do in each without a person?
+# Starts: tech:capability/ontology-coverage-measurement (stage 4) and
+# tech:capability/pattern-catalog-curation (stage 5). Follows `part_of` up to the domain,
+# `owned_by` and contributing roles. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/tech/capability/ontology-coverage-measurement>
+    <https://ontology.durion.invalid/tech/capability/pattern-catalog-curation>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

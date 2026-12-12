@@ -1,0 +1,36 @@
+# Competency query tech-employment-03 (template: custom, from impact)
+# If the policy 'Hiring within corporate procedures' changes, which Technical Team capabilities,
+# specifications, contracts, error codes and tool operations have to be reviewed?
+# Start: mgmt:policy/hiring-within-corporate-procedures. Follows incoming `governed_by`, kept only
+# for Technical Team nodes that mgmt:journey/new-hire-employment uses at stages 1 and 9 (the
+# Technical Team's two steps), and from each of those `documented_by`. The stage filter and the
+# team filter apply to the governed node in both branches, so the documents are kept too.
+# One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/hiring-within-corporate-procedures> }
+  VALUES ?stageNo { 1 9 }
+  {
+    # A Technical node the rule governs directly, used at stage 1 or 9.
+    ?answer dv:governed_by ?start .
+    ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> ;
+             dv:edgeType dv:uses ;
+             dv:to ?answer ;
+             dvp:stage ?stageNo .
+    FILTER(STRSTARTS(STR(?answer), "https://ontology.durion.invalid/tech/"))
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    # The specification and contract of such a node.
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    ?docUseEdge dv:from <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> ;
+                dv:edgeType dv:uses ;
+                dv:to ?governed ;
+                dvp:stage ?stageNo .
+    FILTER(STRSTARTS(STR(?governed), "https://ontology.durion.invalid/tech/"))
+    BIND("documented_by" AS ?via)
+  }
+}

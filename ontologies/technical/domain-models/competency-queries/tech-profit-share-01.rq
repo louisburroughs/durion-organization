@@ -1,0 +1,21 @@
+# Competency query tech-profit-share-01 (template: dependency)
+# What must be true before the Technical Team's allocation of its profit share stands at stage 2
+# and may be passed on to be paid, and which capability makes each condition true?
+# Start: tech:capability/profit-share-allocation. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/profit-share-allocation> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,22 @@
+# Competency query tech-rule-review-01 (template: dependency 0.6.0; precedes block kept)
+# What must be true before a Catalog steward reviews an approved rule against the method at stage 3,
+# and which capability makes each condition true?
+# Start: pt:capability/rule-correctness-review. No journey filter: the answer names incoming
+# precedes edges from capabilities of other journeys.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/rule-correctness-review> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

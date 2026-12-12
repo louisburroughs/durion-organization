@@ -1,0 +1,20 @@
+question: tech-brand-change-01
+kind: dependency
+template: dependency
+start: tech:capability/design-system-maintenance
+must_contain:
+  - {node: mgmt:capability/corporate-brand-stewardship, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/corporate-brand-stewardship, via: requires}
+  - {node: bss:capability/marketing-method-library, via: requires}
+  - {node: mgmt:capability/brand-usage-rules, via: requires}
+  - {node: mgmt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/internal-corporate-announcements, via: requires}
+basis: Answer recorded 6 December 2026 (tech-brand-change-01, answered partly)
+note: >-
+  The Answer says no capability of the journey makes a precondition true; Corporate brand
+  stewardship only comes before this capability (order only). Hence one precedes pair and, for each
+  other capability the journey uses, a requires pair in must_not_contain. The three preconditions,
+  the undecided relation between the corporate and the Technical design systems and the error code
+  are contract and tool-design text, not tested. Triggers, parallel, slot, onward, two-step, owner,
+  contributors, rules and used-by-journey blocks removed.

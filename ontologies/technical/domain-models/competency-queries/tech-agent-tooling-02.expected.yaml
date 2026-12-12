@@ -1,0 +1,26 @@
+question: tech-agent-tooling-02
+kind: placement
+template: placement
+start:
+  - tech:capability/agent-tooling-from-methods
+  - tech:capability/cross-context-validation
+  - tech:capability/innovation-packaging
+must_contain:
+  - {node: tech:subdomain/automation-agent-tooling, via: part_of, start: tech:capability/agent-tooling-from-methods}
+  - {node: tech:domain/ai-agent-engineering, via: part_of, start: tech:capability/agent-tooling-from-methods}
+  - {node: tech:role/agent-methods-engineer, via: owned_by, start: tech:capability/agent-tooling-from-methods}
+  - {node: tech:role/agent-tooling-engineer, via: contributes, start: tech:capability/agent-tooling-from-methods}
+  - {node: tech:subdomain/generalization-validation, via: part_of, start: tech:capability/cross-context-validation}
+  - {node: tech:domain/experimentation-innovation, via: part_of, start: tech:capability/cross-context-validation}
+  - {node: tech:role/innovation-generalizer, via: owned_by, start: tech:capability/cross-context-validation}
+  - {node: tech:role/sandbox-steward, via: contributes, start: tech:capability/cross-context-validation}
+  - {node: tech:role/ontology-quality-toolsmith, via: contributes, start: tech:capability/cross-context-validation}
+  - {node: tech:subdomain/packaging-dissemination, via: part_of, start: tech:capability/innovation-packaging}
+  - {node: tech:role/innovation-disseminator, via: owned_by, start: tech:capability/innovation-packaging}
+  - {node: tech:role/innovation-generalizer, via: contributes, start: tech:capability/innovation-packaging}
+basis: Answer recorded 6 December 2026 (tech-agent-tooling-02, answered yes)
+note: >-
+  The answer names Experimentation & Innovation as the
+  domain of stage 4; the packaging domain is not named, so it is not listed. Approvals, callers and
+  what an AI agent may do are tools-file text and each mode is a node property; neither is tested.
+  Moved from custom to the placement template with the start column, 12 December 2026.

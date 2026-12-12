@@ -1,32 +1,31 @@
 question: mgmt-standardapproval-04
 kind: impact
-template: custom
+template: reverse-dependency
 start:
   - mgmt:capability/ai-agent-standards-approval
   - mgmt:capability/backup-and-recovery-requirements-approval
 must_contain:
-  - {node: mgmt:journey/technical-standard-approval, via: used by journey (ai agent)}
-  - {node: mgmt:journey/ai-agent-risk-reporting, via: used by journey (ai agent)}
-  - {node: pt:journey/agent-tool-exposure-request, via: used by journey (ai agent)}
-  - {node: tech:journey/agent-requirements-proposal, via: used by journey (ai agent)}
-  - {node: tech:journey/ai-agent-requirements-proposal, via: used by journey (ai agent)}
-  - {node: tech:journey/agent-action-observability-provision, via: used by journey (ai agent)}
-  - {node: mgmt:journey/technical-standard-approval, via: used by journey (backup)}
-  - {node: mgmt:journey/corporate-continuity-plan, via: used by journey (backup)}
-  - {node: pt:journey/backup-and-recovery-assurance, via: used by journey (backup)}
-  - {node: tech:capability/standards-check-definition, via: comes before (backup)}
-  - {node: tech:capability/standards-check-definition, via: comes before (ai agent)}
+  - {node: mgmt:journey/technical-standard-approval, via: used by journey, start: mgmt:capability/ai-agent-standards-approval}
+  - {node: mgmt:journey/ai-agent-risk-reporting, via: used by journey, start: mgmt:capability/ai-agent-standards-approval}
+  - {node: pt:journey/agent-tool-exposure-request, via: used by journey, start: mgmt:capability/ai-agent-standards-approval}
+  - {node: tech:journey/agent-requirements-proposal, via: used by journey, start: mgmt:capability/ai-agent-standards-approval}
+  - {node: tech:journey/ai-agent-requirements-proposal, via: used by journey, start: mgmt:capability/ai-agent-standards-approval}
+  - {node: tech:journey/agent-action-observability-provision, via: used by journey, start: mgmt:capability/ai-agent-standards-approval}
+  - {node: mgmt:journey/technical-standard-approval, via: used by journey, start: mgmt:capability/backup-and-recovery-requirements-approval}
+  - {node: mgmt:journey/corporate-continuity-plan, via: used by journey, start: mgmt:capability/backup-and-recovery-requirements-approval}
+  - {node: pt:journey/backup-and-recovery-assurance, via: used by journey, start: mgmt:capability/backup-and-recovery-requirements-approval}
+  - {node: tech:capability/standards-check-definition, via: comes before, start: mgmt:capability/backup-and-recovery-requirements-approval}
+  - {node: tech:capability/standards-check-definition, via: comes before, start: mgmt:capability/ai-agent-standards-approval}
 basis: Answer recorded 6 December 2026 (mgmt-standardapproval-04, answered partly)
 note: >-
-  Custom because no template follows a capability's incoming uses edges, and a start column is not
-  yet available; the labels carry the start instead, as "used by journey (ai agent)", "required by
-  (backup)", "comes before (backup)" and so on. The question's Kind is "impact". The pair
-  standards-check-definition by "comes before (ai agent)" is a recorded gap (the AI agent approval
-  has no precedes edge to it, although the journeys order them) and should show as missing. The
-  transition rules for a new version and what happens to earlier checks stop at an undecided code
-  in the contracts, outside the graph test; the capabilities that rely on the requirements have no
-  edge to the approvals (parked), so none is listed.
-  Retest 12 December 2026: the missing "comes before (ai agent)" pair is the recorded gap. The two
-  missing Technical journeys are a graph change: following decision Shared Operations 1 (carried
-  through 9 December 2026), they use technical standards approval for the decision instead. Sets
-  left as the recorded answer states them.
+  Moved from custom to the reverse-dependency template with the start column, 12 December 2026.
+  The question's Kind is "impact". The pair standards-check-definition by "comes before" from the
+  AI agent approval is a recorded gap (the AI agent approval has no precedes edge to it, although
+  the journeys order them) and should show as missing. The transition rules for a new version and
+  what happens to earlier checks stop at an undecided code in the contracts, outside the graph
+  test; the capabilities that rely on the requirements have no edge to the approvals (parked), so
+  none is listed.
+  Retest 12 December 2026: the missing "comes before" pair from the AI agent approval is the
+  recorded gap. The two missing Technical journeys are a graph change: following decision Shared
+  Operations 1 (carried through 9 December 2026), they use technical standards approval for the
+  decision instead. Sets left as the recorded answer states them.

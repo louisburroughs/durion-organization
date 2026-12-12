@@ -1,0 +1,17 @@
+# Competency query tech-agent-identity-03 (template: impact; journey block)
+# If the rule that the retention schedule and legal holds reach everything changes for AI agent
+# logs, which capabilities of this journey have to be reviewed?
+# Start: bss:policy/retention-schedule-and-legal-holds-reach-everything;
+# journey bss:journey/agent-and-service-identity-lifecycle.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/retention-schedule-and-legal-holds-reach-everything> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/agent-and-service-identity-lifecycle> dv:uses ?answer .
+}

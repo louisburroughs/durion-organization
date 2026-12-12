@@ -1,0 +1,18 @@
+question: tech-external-training-01
+kind: dependency
+template: dependency
+start: tech:capability/external-training-and-certification
+must_contain:
+  - {node: tech:capability/development-planning, via: requires}
+  - {node: tech:capability/learning-effectiveness-review, via: precedes}
+  - {node: bss:capability/external-training-programme-sourcing, via: precedes}
+must_not_contain:
+  - {node: tech:capability/learning-effectiveness-review, via: requires}
+basis: Answer recorded 6 December 2026 (tech-external-training-01, answered partly)
+note: >-
+  Precondition 1 is the requires pair (Development planning). The finding that mentoring and
+  experiments do not cover the skill comes after Learning effectiveness review by precedes only,
+  and the Gap says no capability makes precondition 2 true, hence the must_not_contain pair.
+  Experiment-based learning points to this capability with no typed edge, so it is not expected.
+  The proposal, the Mentor's approval, the purchase route and every error code are contract and
+  tool-design text, not tested. Triggers, parallel, slot and onward blocks removed.

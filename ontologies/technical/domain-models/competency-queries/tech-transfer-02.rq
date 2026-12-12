@@ -1,0 +1,28 @@
+# Competency query tech-transfer-02 (template: placement; contributors block)
+# Where do the Technical Team's two capabilities of stage 1 sit, which role is accountable for each,
+# which roles contribute, and what may an AI agent do in each?
+# Starts: tech:capability/member-transfer-handover and tech:capability/membership-change-handling;
+# the ?start column says which start reached each node.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/member-transfer-handover> <https://ontology.durion.invalid/tech/capability/membership-change-handling> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

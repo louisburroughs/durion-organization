@@ -1,0 +1,36 @@
+# Competency query tech-help-content-accessibility-02 (template: placement; contributors and stage roles blocks)
+# Who is accountable for the accessibility check of help content at stage 4, what part does the
+# Technical Team play in it, and what may an AI agent do on the Technical Team's side?
+# Starts: tech:capability/accessibility-practice-guidance and pt:capability/accessibility-design;
+# ?start says which start reached each row. Stage roles: stage 4 of pt:journey/help-content-update.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via ?start
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/accessibility-practice-guidance> <https://ontology.durion.invalid/pt/capability/accessibility-design> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+  UNION
+  {
+    VALUES ?stageNo { 4 }
+    <https://ontology.durion.invalid/pt/journey/help-content-update> dvp:stage ?stageNode .
+    ?stageNode dvp:order ?stageNo ;
+               dvp:roles ?answer .
+    BIND("stage role" AS ?via)
+  }
+}

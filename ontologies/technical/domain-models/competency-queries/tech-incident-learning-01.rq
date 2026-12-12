@@ -1,0 +1,32 @@
+# Competency query tech-incident-learning-01 (template: dependency)
+# What must be true before a reliability practice revised at stage 4 is offered to every Product
+# Team at stage 5, and which capability makes each condition true?
+# Start: tech:capability/reliability-practice-guidance. Blocks kept: onward required by, onward
+# comes before (stage 4 to stage 5), owner.
+# Labels in ?via: requires, required by, comes before, owned_by.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/reliability-practice-guidance> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:requires ?start .
+    BIND("required by" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

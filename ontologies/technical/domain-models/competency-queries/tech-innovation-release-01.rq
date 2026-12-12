@@ -1,0 +1,24 @@
+# Competency query tech-innovation-release-01 (template: dependency; precedes and journey blocks)
+# What must be true before stage 7 can end with a proposed standard submitted to Standards, and
+# what does the packaged innovation from stages 1 to 6 contribute to it?
+# Start: tech:capability/standards-proposal-drafting, kept to rows of
+# tech:journey/innovation-packaging-and-release.
+# Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/tech/capability/standards-proposal-drafting> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  <https://ontology.durion.invalid/tech/journey/innovation-packaging-and-release> dv:uses ?start .
+  <https://ontology.durion.invalid/tech/journey/innovation-packaging-and-release> dv:uses ?answer .
+}

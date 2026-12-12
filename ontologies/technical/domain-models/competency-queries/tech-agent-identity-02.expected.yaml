@@ -1,0 +1,29 @@
+question: tech-agent-identity-02
+kind: placement
+template: custom
+start:
+  - tech:capability/agent-action-trail-tooling
+  - tech:capability/agent-confirmation-and-halt-controls
+  - tech:capability/agent-action-observability
+must_contain:
+  - {node: tech:subdomain/automation-agent-tooling, via: part_of (trail)}
+  - {node: tech:role/agent-tooling-engineer, via: owned_by (trail)}
+  - {node: tech:subdomain/automation-agent-tooling, via: part_of (controls)}
+  - {node: tech:role/agent-tooling-engineer, via: owned_by (controls)}
+  - {node: tech:role/mcp-generator-maintainer, via: contributes (controls)}
+  - {node: tech:subdomain/reliability-observability-practices, via: part_of (observability)}
+  - {node: tech:role/observability-tooling-engineer, via: owned_by (observability)}
+  - {node: tech:role/reliability-practice-engineer, via: contributes (observability)}
+  - {node: tech:role/agent-tooling-engineer, via: stage role (stage 3)}
+  - {node: pt:role/site-reliability-engineer, via: stage role (stage 3)}
+  - {node: bss:role/security-incident-responder, via: stage role (stage 5)}
+must_not_contain:
+  - {node: tech:role/observability-tooling-engineer, via: stage role (stage 5)}
+basis: Answer recorded 6 December 2026 (tech-agent-identity-02, answered yes)
+note: >-
+  Custom because the placement template's one "stage role" label cannot tell stage 3 from stage 5,
+  and the must_not_contain pair holds for stage 5 only. Labels are "part_of", "owned_by" and
+  "contributes", each followed by "(trail)", "(controls)" or "(observability)", and "stage role
+  (stage 3)" and "stage role (stage 5)". The Gap says stage 5 names only the Security incident responder
+  and not the Observability tooling engineer, hence the must_not_contain pair. Modes, what an AI
+  agent may do and realization are graph props and tool-design text, outside the graph test.

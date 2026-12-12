@@ -1,0 +1,27 @@
+question: tech-billing-integration-03
+kind: impact
+template: impact
+start: tech:policy/one-register-of-recommendations-and-adoptions
+must_contain:
+  - {node: tech:capability/recommendation-and-adoption-register, via: governed_by}
+  - {node: tech:specification/recommendation-and-adoption-register, via: documented_by}
+  - {node: tech:contract/recommendation-and-adoption-register, via: documented_by}
+  - {node: tech:journey/billing-service-sourcing-and-integration, via: used by journey}
+  - {node: tech:journey/shared-component-lifecycle, via: used by journey}
+  - {node: tech:journey/component-fault-advisory, via: used by journey}
+  - {node: tech:journey/recommendation-register-upkeep, via: used by journey}
+  - {node: tech:journey/innovation-packaging-and-release, via: used by journey}
+  - {node: bss:journey/vulnerability-remediation, via: used by journey}
+  - {node: bss:journey/open-source-licence-clearance, via: used by journey}
+  - {node: mgmt:journey/standard-retirement, via: used by journey}
+basis: Answer recorded 6 December 2026 (tech-billing-integration-03, answered partly)
+note: >-
+  The recorded answer names one governed capability (a closed list) and 29 journeys that use the
+  register (26 Technical, one each in Business Support and Management, and this one); it names
+  only some of the Technical ones, so only those are listed. A count of used-by-journey rows other
+  than 29 shows a change. The register policy may govern other nodes since; any governed_by row
+  beyond the register is a change to look at. The scenarios, guarantees and error codes are catalog
+  and tool-design text, which a query does not see. The last run (12 December 2026, wave 7 batch 4)
+  returned 251 rows against 11 entries. No journey or stage filter is added. The question asks
+  "in this journey and beyond it", and the template's journey and stage filters would drop the
+  documents and used-by-journey rows the answer lists.

@@ -1,0 +1,18 @@
+question: tech-local-innovation-02
+kind: placement
+template: placement
+start:
+  - tech:capability/innovation-generalization
+  - tech:capability/reuse-readiness-assessment
+must_contain:
+  - {node: tech:subdomain/generalization-validation, via: part_of, start: tech:capability/innovation-generalization}
+  - {node: tech:role/innovation-generalizer, via: owned_by, start: tech:capability/innovation-generalization}
+  - {node: tech:role/technology-researcher, via: contributes, start: tech:capability/innovation-generalization}
+  - {node: tech:subdomain/generalization-validation, via: part_of, start: tech:capability/reuse-readiness-assessment}
+  - {node: tech:role/innovation-generalizer, via: owned_by, start: tech:capability/reuse-readiness-assessment}
+  - {node: tech:role/innovation-disseminator, via: contributes, start: tech:capability/reuse-readiness-assessment}
+basis: Answer recorded 6 December 2026 (tech-local-innovation-02, answered yes)
+note: >-
+  Moved from custom to the placement template with the start column, 12 December 2026. Blocks
+  kept: contributors. Modes and what an AI agent may do are graph props and tool-design text
+  (callers, ai_agent, approval) and are not tested.
