@@ -19,7 +19,8 @@ difference.
 
 Usage:
   python3 scripts/compare_checks.py              the real graphs
-  python3 scripts/compare_checks.py --seeded     the seeded faults too (about four minutes)
+  python3 scripts/compare_checks.py --seeded     the seeded faults too (about ten minutes on four cores)
+  python3 scripts/compare_checks.py --seeded --only B3,C7    only the faults for these checks
 Exit status 1 if any finding differs or a seeded fault is missed. Needs PyYAML, Pydantic v2, rdflib and
 pySHACL.
 """
@@ -51,6 +52,8 @@ def python_findings(root: pathlib.Path):
     out = subprocess.run([sys.executable, str(root / "scripts" / "validate_graphs.py")],
                          capture_output=True, text=True, cwd=root).stdout
     found, format_only = set(), []
+    if "graph file(s)" not in out:
+        format_only.append("validate_graphs.py stopped before its summary line (it failed on the data)")
     for line in out.splitlines():
         level, _, msg = line.partition(": ")
         if level not in ("error", "warning"):
@@ -161,8 +164,9 @@ FAULTS = [
      lambda g: g["mgmt"]["edges"].append({"from": "mgmt:capability/common-need-identification", "type": "owned_by", "to": first(g, "mgmt", "Actor")})),
     ("B2", "a slot no capability fills",
      lambda g: g["mgmt"]["nodes"].append({"id": "mgmt:capability/common-seeded-slot", "type": "Capability", "label": "Seeded slot", "props": {"abstract": True}})),
-    ("B3", "a stage of the shape with no key",
-     lambda g: stages(g, SHAPE)[7].pop("key")),
+    ("B3", "a stage of an abstract journey with no key",
+     lambda g: g["mgmt"]["nodes"].append({"id": "mgmt:journey/common-seeded", "type": "Journey", "label": "Seeded",
+                                           "props": {"abstract": True, "stages": [{"name": "A", "key": "a"}, {"name": "B"}]}})),
     ("B3", "two stages of the shape with one key",
      lambda g: stages(g, SHAPE)[7].__setitem__("key", "employment")),
     ("B4", "a stage of the shape with a role",
@@ -303,10 +307,12 @@ def main() -> int:
     if "--seeded" not in sys.argv[1:]:
         return 1 if fails else 0
 
-    print(f"\nseeded faults: {len(FAULTS)}")
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
+    faults = [i for i, f in enumerate(FAULTS) if only is None or f[0] in only]
+    print(f"\nseeded faults: {len(faults)}")
     caught = collections.defaultdict(lambda: [0, 0])
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        results = list(pool.map(run_fault, range(len(FAULTS))))
+        results = list(pool.map(run_fault, faults))
     for code, what, py, format_only, sh in results:
         if sh is None:
             print(f"  {code} {what}: the graph does not load through the models (stays in Python)")
@@ -322,6 +328,8 @@ def main() -> int:
         print(f"  {code} {what}: {'ok' if ok else 'DIFFERENT'}; {len(same)} finding(s) the same "
               f"({', '.join(codes) or 'none'})" + (f"; {len(format_only)} about the format" if format_only else ""))
         if not ok:
+            for line in format_only:
+                print(f"    {line}")
             if not py_has:
                 print(f"    {code} found by Python: no")
             if not sh_has:

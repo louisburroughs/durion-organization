@@ -47,6 +47,8 @@ def findings(data: Graph, shapes: Graph):
                             allow_warnings=True, allow_infos=True)
     out = []
     for r in report.subjects(RDF.type, SH.ValidationResult):
+        if (None, SH.detail, r) in report:
+            continue    # the inner result of an sh:node: its outer result is the finding
         shape = report.value(r, SH.sourceShape)
         name = shapes.value(report.value(r, SH.sourceConstraint), SH.name) or shapes.value(shape, SH.name)
         if name is None:    # a property constraint: find the node shape that holds it

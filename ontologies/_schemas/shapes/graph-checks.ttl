@@ -274,8 +274,9 @@ dvs:C6 a sh:NodeShape ;
                 FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "omit-stage" ; dvp:stage ?as }
             }""" ] .
 
-# C7: the stages follow the shape's order, apart from those a move-stage deviation records (a stage of
-# the shape that appears twice is out of order too, as in the Python).
+# C7: the stages follow the shape's order, apart from those a move-stage deviation records. As in the
+# Python, a stage of the shape that appears twice is out of order too, and so is a stage following a key
+# the shape itself gives twice (B3).
 dvs:C7 a sh:NodeShape ;
     sh:name "C7" ;
     sh:severity sh:Warning ;
@@ -284,12 +285,17 @@ dvs:C7 a sh:NodeShape ;
         sh:message "stages are not in the abstract order (record a move-stage deviation)" ;
         sh:select """
             SELECT DISTINCT $this WHERE {
-                $this dvp:stage ?s1 , ?s2 .
-                ?s1 dvp:order ?o1 ; dvp:of ?a1 . ?s2 dvp:order ?o2 ; dvp:of ?a2 .
-                ?a1 dvp:order ?p1 . ?a2 dvp:order ?p2 .
-                FILTER (?o1 < ?o2 && ?p1 >= ?p2)
-                FILTER NOT EXISTS { $this dvp:deviation ?d1 . ?d1 dvp:kind "move-stage" ; dvp:stage ?a1 }
-                FILTER NOT EXISTS { $this dvp:deviation ?d2 . ?d2 dvp:kind "move-stage" ; dvp:stage ?a2 }
+                {
+                    $this dvp:stage ?s1 , ?s2 .
+                    ?s1 dvp:order ?o1 ; dvp:of ?a1 . ?s2 dvp:order ?o2 ; dvp:of ?a2 .
+                    ?a1 dvp:order ?p1 . ?a2 dvp:order ?p2 .
+                    FILTER (?o1 < ?o2 && ?p1 >= ?p2)
+                    FILTER NOT EXISTS { $this dvp:deviation ?d1 . ?d1 dvp:kind "move-stage" ; dvp:stage ?a1 }
+                    FILTER NOT EXISTS { $this dvp:deviation ?d2 . ?d2 dvp:kind "move-stage" ; dvp:stage ?a2 }
+                } UNION {   # the journey follows a shape stage whose key the shape gives twice
+                    $this dvp:stage ?s . ?s dvp:of ?a . ?a dvp:order ?x , ?y . FILTER (?x != ?y)
+                    FILTER NOT EXISTS { $this dvp:deviation ?d . ?d dvp:kind "move-stage" ; dvp:stage ?a }
+                }
             }""" ] .
 
 # C8: a stage with no `of` is recorded by an add-stage deviation of the same name.
