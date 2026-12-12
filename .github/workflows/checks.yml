@@ -98,9 +98,15 @@ jobs:
 
   seeded-faults:
     # Wave 8: each graph check and its shape must both catch every seeded fault (a copy of the graphs with one
-    # deliberate error). Its own job, because it takes several minutes; a report that never fails CI.
+    # deliberate error). Its own job, because it takes several minutes; a report that never fails CI. The
+    # faults are shared by four parallel jobs (--shard K/4); the real graphs are compared in shard 1 only.
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    name: seeded-faults (${{ matrix.shard }}/4)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -110,7 +116,7 @@ jobs:
         run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
       - name: Seeded faults caught by both (report only)
         continue-on-error: true
-        run: python scripts/compare_checks.py --seeded
+        run: python scripts/compare_checks.py --seeded --shard ${{ matrix.shard }}/4
 
   competency-queries:
     # The results of the competency queries never fail CI and run in their own job (Governance, 11 December

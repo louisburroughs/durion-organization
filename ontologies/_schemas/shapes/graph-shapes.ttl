@@ -96,17 +96,30 @@ dvs:S5 a sh:NodeShape ;
 # Speed: a SPARQL target picks out, in one pass, only the journeys with such an edge; the
 # constraints that write the message then run on those journeys alone. Run per journey over
 # all 545 journeys, the same constraints took several minutes in rdflib.
+# The target counts per journey instead of comparing edges pairwise, which rdflib's MINUS does
+# (12 December 2026; about a fifth faster, the same journeys on the graphs and on six planted
+# faults). It rests on two facts of the export: every staged uses edge also writes its plain
+# dv:uses triple, so a journey's staged values are a subset of its uses values; and a journey's
+# stages are numbered 1 to N by position, so a stage is one of its numbers exactly when it lies
+# between 1 and the highest.
 dvs:S6 a sh:NodeShape ;
     sh:name "S6" ;
     sh:target [ a sh:SPARQLTarget ;
         sh:prefixes dvs:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                { ?this a dv:Journey ; dv:uses ?value .
-                  MINUS { ?e dv:from ?this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?s } }
+                { { SELECT ?this (COUNT(DISTINCT ?v) AS ?uses)
+                    WHERE { ?this a dv:Journey ; dv:uses ?v } GROUP BY ?this }
+                  OPTIONAL { SELECT ?this (COUNT(DISTINCT ?w) AS ?staged)
+                             WHERE { ?e dv:from ?this ; dv:edgeType dv:uses ; dv:to ?w ; dvp:stage ?s }
+                             GROUP BY ?this }
+                  FILTER (!BOUND(?staged) || ?staged < ?uses) }
                 UNION
-                { ?e dv:edgeType dv:uses ; dv:from ?this ; dvp:stage ?stage .
-                  MINUS { ?this dvp:stage ?st . ?st dvp:order ?stage } }
+                { { SELECT ?this (MIN(?stage) AS ?lo) (MAX(?stage) AS ?hi)
+                    WHERE { ?e dv:edgeType dv:uses ; dv:from ?this ; dvp:stage ?stage } GROUP BY ?this }
+                  OPTIONAL { SELECT ?this (MAX(?o) AS ?last)
+                             WHERE { ?this dvp:stage ?st . ?st dvp:order ?o } GROUP BY ?this }
+                  FILTER (!BOUND(?last) || ?lo < 1 || ?hi > ?last) }
             }""" ] ;
     sh:severity sh:Warning ;
     sh:sparql [

@@ -30,14 +30,20 @@ errors, warnings, ids, graphs = [], [], {}, []
 for path in sorted(glob.glob(str(root / "*/knowledge-graph/*.yaml"))):
     rel = pathlib.Path(path).relative_to(root.parent)
     data = models.read_yaml(path) or {}
+    loaded = False
     try:
         model = models.load(data)
         data = models.dump(model)
+        loaded = True
         warnings.extend(f"{rel}: {msg}" for msg in models.unlisted_keys(model))
     except ValidationError as err:
         # Keep checking the raw data, so the other errors are still reported.
         errors.extend(f"{rel}: {msg}" for msg in models.validation_messages(err))
-    if jsonschema:
+    # The JSON Schema is generated from the same models (generate_schema.py --check), so a file the models
+    # accept passes it too: 16,000 random mutations of real nodes and edges found no file the models accepted
+    # and the schema rejected (The Board, 12 December 2026). It runs only when the models reject a file, to add
+    # its own messages; that saves about 12 seconds a run.
+    if jsonschema and not loaded:
         for e in jsonschema.Draft202012Validator(schema).iter_errors(data):
             errors.append(f"{rel}: {'/'.join(map(str, e.path))}: {e.message}")
     graphs.append((rel, data))

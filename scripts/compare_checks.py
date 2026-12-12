@@ -21,6 +21,9 @@ Usage:
   python3 scripts/compare_checks.py              the real graphs
   python3 scripts/compare_checks.py --seeded     the seeded faults too (about ten minutes on four cores)
   python3 scripts/compare_checks.py --seeded --only B3,C7    only the faults for these checks
+  python3 scripts/compare_checks.py --seeded --shard 2/4     every fourth fault, starting with the second,
+                                                             so N jobs share the faults; the real graphs
+                                                             are compared in shard 1 only
 Exit status 1 if any finding differs or a seeded fault is missed. Needs PyYAML, Pydantic v2, rdflib and
 pySHACL.
 """
@@ -293,7 +296,17 @@ def main() -> int:
     shapes = Graph().parse(CHECKS, format="turtle")
     names = sorted({str(n) for n in shapes.objects(None, vs.SH.name)}, key=vs.shape_order)
     fails = 0
+    shard = None
+    if "--shard" in sys.argv:
+        k, n = (int(x) for x in sys.argv[sys.argv.index("--shard") + 1].split("/"))
+        if not 1 <= k <= n:
+            print(f"--shard {k}/{n}: K must be between 1 and N")
+            return 1
+        shard = (k, n)
 
+    if shard and shard[0] != 1:
+        print(f"shard {shard[0]}/{shard[1]}: the real graphs are compared in shard 1")
+        return run_seeded(shapes, names, shard)
     py, format_only = python_findings(ROOT)
     sh = shacl_findings([models.read_yaml(p) for p in models.graph_paths()], shapes)
     if sh is None:
@@ -307,10 +320,16 @@ def main() -> int:
 
     if "--seeded" not in sys.argv[1:]:
         return 1 if fails else 0
+    return 1 if run_seeded(shapes, names, shard) or fails else 0
 
+
+def run_seeded(shapes, names, shard) -> int:
+    fails = 0
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     faults = [i for i, f in enumerate(FAULTS) if only is None or f[0] in only]
-    print(f"\nseeded faults: {len(faults)}")
+    if shard:
+        faults = faults[shard[0] - 1::shard[1]]
+    print(f"\nseeded faults: {len(faults)}" + (f" (shard {shard[0]}/{shard[1]})" if shard else ""))
     caught = collections.defaultdict(lambda: [0, 0])
     with concurrent.futures.ProcessPoolExecutor() as pool:
         results = list(pool.map(run_fault, faults))
@@ -340,7 +359,7 @@ def main() -> int:
     missing = [n for n in names if n not in caught]
     print("\nper check (faults caught by both with the same findings / faults): "
           + ", ".join(f"{n} {caught[n][1]}/{caught[n][0]}" for n in names if n in caught))
-    if missing:
+    if missing and not shard:
         print("checks with no seeded fault: " + ", ".join(missing))
     return 1 if fails else 0
 
