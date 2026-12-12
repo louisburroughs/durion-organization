@@ -1,0 +1,18 @@
+# Competency query pt-mandimpl-02 (template: impact, slot, documents and terms blocks removed)
+# If the Management Team's policy 'A mandatory cross-team change is declared and tracked in Shared
+# services management' changed, which capabilities used by this journey would an impact check
+# reach?
+# Start: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management. Follows
+# incoming `governed_by` in all graphs, kept where pt:journey/mandatory-change-implementation uses
+# the node. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/mandatory-cross-team-change-declared-in-shared-services-management> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/mandatory-change-implementation> dv:uses ?answer .
+}

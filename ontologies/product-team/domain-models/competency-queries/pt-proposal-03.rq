@@ -1,0 +1,23 @@
+# Competency query pt-proposal-03 (template: impact, slot, terms and journey blocks removed)
+# If Business Support's policy 'privacy requirements published once for every team' changed, which
+# capabilities, and which of their specifications and contracts, would have to be reviewed?
+# Start: bss:policy/privacy-requirements-published-once-for-every-team. Follows incoming
+# `governed_by` in all graphs and, from each governed node, `documented_by`. One node per row, in
+# ?answer. The journey block is removed so that the Business Support nodes and the documents,
+# which the recorded Answer names, can be returned.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/privacy-requirements-published-once-for-every-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  UNION
+  {
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    BIND("documented_by" AS ?via)
+  }
+}

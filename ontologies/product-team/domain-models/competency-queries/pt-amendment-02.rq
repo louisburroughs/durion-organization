@@ -1,0 +1,28 @@
+# Competency query pt-amendment-02 (template: custom)
+# What must be true before an expansion is brought to be agreed at stage 2, which capability makes
+# each true, and can the path from stage 1 to stage 4 be followed in the graph?
+# Start: pt:capability/account-expansion. Follows its outgoing `requires` and incoming `precedes`
+# (the dependency template) and, for the path, its outgoing `precedes` (as in the
+# reverse-dependency template). One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/account-expansion> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What the start comes before (the path to stages 2 and 4).
+    ?start dv:precedes ?answer .
+    BIND("comes before" AS ?via)
+  }
+}

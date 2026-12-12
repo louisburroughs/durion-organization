@@ -1,0 +1,11 @@
+question: pt-renewal-02
+kind: impact
+template: custom
+start: pt:capability/renewal-management
+must_contain:
+  - bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+  - pt:policy/team-keeps-its-customer-contract-register
+  - pt:policy/prices-and-plans-within-the-team-pricing-limit
+  - pt:policy/subscription-fees-by-card-on-file-or-prepayment
+basis: Answer recorded 5 December 2026
+note: Custom because the question starts from the capability and asks for the rules above it (outgoing governed_by), which the impact template, starting from a rule, does not follow; ?via label governs. The Answer is a closed list of four rules; expect 4 rows. Which guarantees, preconditions and error rows rest on each rule, and that the contract lists only three, is contract text and is not tested.

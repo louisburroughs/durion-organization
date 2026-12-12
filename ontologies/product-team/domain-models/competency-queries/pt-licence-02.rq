@@ -1,0 +1,21 @@
+# Competency query pt-licence-02 (template: dependency, triggers block removed)
+# What must be true before the inventory shows a component at stage 4, and does anything in the
+# graph require licence advice or a clearance record first?
+# Start: pt:capability/shipped-component-inventory. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/shipped-component-inventory> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

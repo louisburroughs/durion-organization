@@ -1,0 +1,10 @@
+question: pt-secproduct-01
+kind: dependency
+template: dependency
+start: pt:capability/secure-coding
+must_contain:
+  - pt:capability/incident-response
+  - bss:capability/security-policy-and-standards
+  - pt:capability/architecture-and-framework-selection
+basis: Answer recorded 6 December 2026
+note: Only Incident response is a requires edge today (precondition 4). Security policy and standards (precondition 2) and Architecture and framework selection (precondition 3, the route to a Standards exception) are kept although the recorded Gap says no typed edge joins them to Secure coding, so the run shows the gap. The Product engineer's approval is within the capability and is not tested.

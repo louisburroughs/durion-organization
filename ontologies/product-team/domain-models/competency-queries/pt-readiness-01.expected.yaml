@@ -1,0 +1,14 @@
+question: pt-readiness-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/technical-team-member-selection
+  - pt:capability/member-selection-and-hiring
+must_contain:
+  - {node: tech:capability/transfer-candidate-availability, via: requires}
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: pt:capability/team-rebuild-cooperation, via: precedes}
+must_not_contain:
+  - {node: pt:capability/team-rebuild-cooperation, via: requires}
+basis: Answer recorded 5 December 2026
+note: Two starts, so the result does not say which selection each row belongs to; the own-hire conditions are tested by pt-hiring-01 and pt-hiring-09. The formation or rebuild only comes before each selection ('mere order'; 'Not requires'), hence the pair in must_not_contain. Whether the team's own selections run during a formation or rebuild is undecided and is contract text; the Business Support capabilities of stages 2 to 4 have no typed edge to either selection (only the stage order), so they are not expected.

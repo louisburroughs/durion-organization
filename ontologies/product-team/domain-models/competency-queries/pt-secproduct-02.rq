@@ -1,0 +1,17 @@
+# Competency query pt-secproduct-02 (template: impact, slot, documents and terms blocks removed)
+# If Business Support's policy 'Security policies are published once, for every team, with help to
+# meet them' changed, which capabilities used by this journey would an impact check reach?
+# Start: bss:policy/security-policies-published-once-for-every-team. Follows incoming `governed_by`
+# in all graphs, kept where pt:journey/security-incident-product-side uses the node. One node per
+# row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/security-policies-published-once-for-every-team> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/security-incident-product-side> dv:uses ?answer .
+}

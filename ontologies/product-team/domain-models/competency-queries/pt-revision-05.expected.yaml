@@ -1,0 +1,14 @@
+question: pt-revision-05
+kind: impact
+template: impact
+start: pt:invariant/consensus-not-voting
+must_contain:
+  - pt:capability/budget-tracking-and-variance
+  - pt:capability/revenue-and-cost-forecasting
+  - pt:capability/operating-budget-planning
+  - pt:capability/consensus-decision-making
+  - pt:capability/trade-off-reporting
+  - pt:capability/product-results-reporting
+  - pt:capability/team-decision-record
+basis: Answer recorded 5 December 2026
+note: The answer's list is closed at seven Product Team capabilities; it says no edge from the Product Team graph ties the journey's four Business Support and Management capabilities to the invariant, but it does not speak for the other graphs, so they are not in must_not_contain. Slot, documents and terms blocks removed. Which guarantee of each rests on the invariant is contract text and is not tested.

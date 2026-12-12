@@ -1,0 +1,8 @@
+question: pt-transfer-01
+kind: dependency
+template: dependency
+start: pt:capability/member-exchange
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: requires}
+basis: Answer recorded 5 December 2026
+note: Precedes and triggers blocks removed, as the recorded answer asks for preconditions only. The answer calls this 'the only requires edge', a closed list of one; a second row would show a change. Precondition 1 (an exchange proposed) is an operation of the same capability and precondition 3 (the other team's agreement) has no capability in any graph (the recorded Gap), so neither can be expected here; both are contract and tool-design text.

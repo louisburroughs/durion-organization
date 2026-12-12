@@ -8,5 +8,5 @@ must_contain:
   - {node: mgmt:capability/joiner-and-leaver-setup, via: precedes}
 must_not_contain:
   - {node: mgmt:capability/joiner-and-leaver-setup, via: requires}
-basis: Answer recorded 5 December 2026
+basis: Answer recorded 4 December 2026
 note: The requires branch uses the bounded path dv:requires/dv:requires? because the recorded answer reaches member selection only by a second hop through intake (the contract's own choice), so both hops carry the label requires. Set-up of devices and accounts only comes before onboarding ('order only, no source makes it a condition'), hence the pair in must_not_contain. What stands in place of the two preconditions for a member arriving by transfer, exchange or rebuild is not in the graph and is not tested; the error code and the operation's preconditions are tool-design text.

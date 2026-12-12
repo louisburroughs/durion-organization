@@ -1,0 +1,8 @@
+question: pt-secproduct-02
+kind: impact
+template: impact
+start: bss:policy/security-policies-published-once-for-every-team
+must_contain:
+  - pt:capability/secure-coding
+basis: Answer recorded 6 December 2026
+note: Of this journey's capabilities the recorded answer reaches only Secure coding, so a result of more than one row is worth a look. The four capabilities outside the journey it also names are dropped by the journey block and are not tested. Live product maintenance is missed today; the recorded Gap says it needs 'an edge or a decision' (the hardening and maintenance boundary is undecided), so it is in neither set. Contract parts (preconditions, guarantees, operations, errors) are not tested.

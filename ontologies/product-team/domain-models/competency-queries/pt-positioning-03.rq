@@ -1,0 +1,17 @@
+# Competency query pt-positioning-03 (template: impact, slot, documents and terms blocks removed)
+# If the Management Team's policy 'outside communications in the corporation's name' changed, which
+# capabilities used by the journey Positioning the product would an impact check reach?
+# Start: mgmt:policy/outside-communications-in-the-corporations-name. Follows incoming
+# `governed_by`, kept where pt:journey/product-positioning `uses` the node. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/outside-communications-in-the-corporations-name> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/pt/journey/product-positioning> dv:uses ?answer .
+}

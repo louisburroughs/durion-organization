@@ -1,0 +1,19 @@
+question: pt-marketing-method-03
+kind: impact
+template: impact
+start: bss:policy/marketing-and-analytics-methods-and-training-only
+must_contain:
+  - pt:capability/product-positioning
+  - pt:capability/marketing-materials-production
+  - pt:capability/campaign-management
+  - pt:capability/commercial-results-reporting
+  - pt:capability/analytics-data-preparation
+  - pt:capability/channel-performance-analysis
+  - pt:capability/marketing-effectiveness-analysis
+  - pt:capability/marketing-goal-setting
+  - pt:capability/sales-target-setting
+  - mgmt:capability/brand-usage-rules
+  - mgmt:capability/corporate-brand-stewardship
+  - pt:capability/market-and-competitor-analysis
+basis: Answer recorded 6 December 2026
+note: Journey block removed ('in or beside this journey'). The recorded answer names a closed list of nine Product Team capabilities (the first nine) plus the two Management capabilities; the Business Support capabilities it names only as a group are not listed. Market and competitor analysis is what the recorded Gap says the check misses (no governed_by edge), kept to show the gap. Documents block removed: the answer names no document id; contracts, operations and error codes are catalog and tool-design text, not tested.

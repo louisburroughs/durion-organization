@@ -1,0 +1,25 @@
+# Competency query pt-proposal-02 (template: placement, contributors and stage-roles blocks removed)
+# Where does each of the four capabilities sit, and which role is accountable for it?
+# Start: the four capabilities of stages 1 to 3 of pt:journey/new-product-proposal. Follows
+# `part_of` up to the domain and `owned_by`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/new-product-idea-referral>
+    <https://ontology.durion.invalid/pt/capability/customer-discovery-research>
+    <https://ontology.durion.invalid/pt/capability/market-and-competitor-analysis>
+    <https://ontology.durion.invalid/pt/capability/strategic-domain-modeling>
+  }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+}

@@ -1,0 +1,11 @@
+question: pt-results-01
+kind: dependency
+template: dependency
+start: pt:capability/product-p-l-review
+must_contain:
+  - {node: bss:capability/product-results-explanation, via: requires}
+  - {node: bss:capability/profit-participation-calculation, via: requires}
+  - {node: bss:capability/product-p-l-reporting, via: precedes}
+  - mgmt:capability/period-close
+basis: Answer recorded 5 December 2026
+note: Bounded path requires/requires? because the answer names one extra step (Product results explanation requires Profit participation calculation). The recorded Gap (5 December 2026) says no requires edge reaches mgmt:capability/period-close, which makes 'the period is closed' true; it stays in must_contain to show the gap. The Gap also says Product P&L reporting should be a precondition and is only precedes; it is not put in must_not_contain so that closing that gap does not read as a failure.

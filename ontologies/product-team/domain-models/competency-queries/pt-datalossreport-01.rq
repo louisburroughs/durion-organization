@@ -1,0 +1,21 @@
+# Competency query pt-datalossreport-01 (template: dependency, triggers block removed)
+# What must be true before the team handles a loss of customer data and sends its report to
+# Enterprise risk, and which capability makes each of those things true?
+# Start: pt:capability/customer-data-loss-handling. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/customer-data-loss-handling> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

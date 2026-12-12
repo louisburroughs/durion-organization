@@ -1,0 +1,8 @@
+question: pt-prodincident-01
+kind: dependency
+template: dependency
+start: pt:capability/release-planning-and-rollback
+must_contain:
+  - pt:capability/incident-response
+basis: Answer recorded 6 December 2026
+note: The contract takes 'a call for a roll-back during an incident' from Incident response, but the recorded Gap says the only typed edge between the two is parallel_with, so a traversal cannot show that a roll-back starts from the incident; Incident response is kept here and the run shows the gap. The way back (precondition 3) is made by the capability itself and the approval (precondition 4) has no producing capability; neither is tested.

@@ -1,0 +1,24 @@
+# Competency query pt-portfolio-01 (template: dependency)
+# What must be true before a team's financial risk report and its health judgement stand at stage 1
+# of the portfolio review, and which capability makes each of those things true?
+# Start: pt:capability/financial-risk-reporting and pt:capability/product-health-assessment. Follows
+# their outgoing `requires` and incoming `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/financial-risk-reporting>
+    <https://ontology.durion.invalid/pt/capability/product-health-assessment>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

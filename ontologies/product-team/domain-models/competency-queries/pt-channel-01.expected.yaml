@@ -1,0 +1,11 @@
+question: pt-channel-01
+kind: dependency
+template: dependency
+start: pt:capability/sales-channel-selection
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: pt:capability/channel-performance-analysis, via: precedes}
+must_not_contain:
+  - {node: pt:capability/channel-performance-analysis, via: requires}
+basis: Answer recorded 6 December 2026
+note: Consensus decision-making makes precondition 2 true; the recorded Gap says the capability has no requires edge at all and its edge to consensus is precedes (selection before consensus, which this template does not follow), so the requires pair is kept to show the gap. The recorded proposal (precondition 1) is the capability's own step and not a node.
