@@ -11,7 +11,7 @@ An addendum to [the semantic-tooling proposal and migration plan](semantic-tooli
 
 ## The document compared
 
-*Ontology-Driven AI Orchestration with Jev and Semantic Web Technologies*, version 2.0, a proposed architecture given to the main session by The Board on 12 December 2026. It is **not stored** in this repository or its RAG: its licence is not known, and it is a proposal, not evidence.
+*Ontology-Driven AI Orchestration with Jev and Semantic Web Technologies*, version 2.0, a proposed architecture given to the main session by The Board on 12 December 2026. The document belongs to The Board, and at its request it is stored in the Technical Team's RAG as [`tech:rag/ontology-driven-ai-orchestration-v2`](../../rag/sources/architecture-proposals/ontology-driven-ai-orchestration-v2.md). Like everything in the RAG, it is evidence, not policy.
 
 In short, it proposes a **runtime** system that answers user requests. An ontology is at its centre. A semantic decision model (Jev) makes bounded choices, such as which intent, capability or tool fits a request. An LLM is used only where reasoning is needed, and application code decides what may run. Around this it places Pydantic, SHACL, SPARQL, SWRL (an if-then rule language for OWL), an RDF store and a local Neo4j database. A publication pipeline, with versioned revisions, feeds the RDF store and Neo4j.
 
@@ -29,13 +29,13 @@ Its aims (fewer LLM calls, choices bounded by the ontology, governed and testabl
 | The document says | What is recorded | Where |
 | --- | --- | --- |
 | SWRL is a required capability, with a dedicated reasoner (its §1.1 and §3.6) | **SWRL is left out.** It needs OWL and a reasoner, and nothing we need is missing without it. Revisit only if a needed inference cannot be written as a SPARQL query or a SHACL rule | [semantic-tooling.md](semantic-tooling.md), "Answer" and "Order of work", item 7; accepted by The Board, 11 December 2026 |
-| Local Neo4j is the main retrieval layer, filled from the RDF publication pipeline (§3.2) | **Neo4j is local only and never a gate.** It loads straight from `graph.yaml`, not from the RDF export. Whether its GPL licence is acceptable for local use is parked | "Neo4j's place"; Technical domain map, Decisions from review, 11 December 2026 (libraries) |
+| Local Neo4j is the main retrieval layer, filled from the RDF publication pipeline (§3.2) | **Neo4j is local only and never a gate.** It loads straight from `graph.yaml`, not from the RDF export. Whether its GPL licence is acceptable for local use is parked. *Since 12 December 2026:* Neo4j was named only for reference; an open-source tool with simpler licensing may replace it | "Neo4j's place"; Technical domain map, Decisions from review, 11 December 2026 (libraries) |
 | Governed RDF/OWL files in version control are the source (§3.2) | **`graph.yaml` is the only authored source.** The RDF is generated and never committed | "What does not migrate, and why"; waves 5 and 6 |
 | Capabilities link to operations and tools in the queryable layer and in Neo4j (§4.2, and its example shape) | **Tool-design facts stay private to the checks.** The competency queries and the Neo4j loader do not read them, they use no interface vocabulary (no MCP or OpenAPI terms), and no operation becomes a node in any `graph.yaml` | Technical domain map, Decisions from review, 12 December 2026 (the group F conditions) |
 | Stable absolute IRIs (web-style identifiers) are needed now (§3.2.1) | **The base IRI stays a placeholder** until the export is shared outside this repository | Decision 4, 11 December 2026 |
 | neosemantics (n10s, a Neo4j plugin for RDF) is an optional SHACL adapter (§3.2) | The plan advises against n10s SHACL: two SHACL engines over two shapes of the same data would give two reports to reconcile | "Neo4j's place". Close to the document, which also hedges; not a hard conflict |
 
-Adopting the document's SWRL or Neo4j choices here would mean The Board reopening the decisions of 11 and 12 December 2026.
+Adopting the document's SWRL choice, or giving a graph database the role the document gives Neo4j, would mean The Board reopening the decisions of 11 and 12 December 2026. Which product fills the local graph tool's role is a separate question: The Board decided on 12 December 2026 that it need not be Neo4j (Technical domain map, Decisions from review).
 
 ## Where it agrees
 

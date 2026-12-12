@@ -162,6 +162,28 @@ The starting analysis proposed marking such edges `props.basis: inferred`. We di
 
 *Proposal.*
 
+*Decided by The Board, 12 December 2026 (Technical domain map, Decisions from review):* Neo4j is named here only for reference. An open-source tool with simpler licensing may take its place; everything below applies to whichever local graph tool is chosen.
+
+**Component sourcing's proposal (12 December 2026, `tech-architecture-standards`; a Proposal, not decided).** Licences were read from each project's GitHub repository.
+
+| Tool | Licence | Query language | Verdict |
+| --- | --- | --- | --- |
+| Oxigraph | Apache-2.0 or MIT | SPARQL 1.1; the server has a browser query page | **Proposed** |
+| Apache AGE with AGE Viewer | Apache-2.0 | openCypher, inside PostgreSQL | Second choice: shows a node-and-edge picture, but needs a local PostgreSQL server |
+| Apache Jena Fuseki, Eclipse RDF4J | Apache-2.0; BSD-3-Clause | SPARQL | Open source; their browser pages were not checked |
+| Kuzu | MIT | Cypher | Ruled out: archived on 10 October 2025 |
+| Memgraph, ArangoDB | Business Source License 1.1 | Cypher; AQL | Ruled out: source-available, not open source |
+| FalkorDB | SSPLv1 or AGPLv3 | openCypher | Ruled out: AGPLv3 is stricter than the GPL, not simpler |
+
+What choosing Oxigraph would change:
+
+- It loads the Turtle files that `scripts/export_rdf.py` writes. There is no `graph.yaml` loader to write.
+- The side step's check becomes "the store's counts equal the export's".
+- A query tried in the browser is already SPARQL, so the Cypher stage disappears.
+- Results show as tables, not as a picture, so tracing impact by eye is weaker.
+
+Not verified: the year of the latest Oxigraph and AGE releases; whether the browser page can draw a graph; whether the licences suit Durion in law (not reviewed by `bss-legal`, as with Neo4j's).
+
 - **Local only, never a gate.** The Board has Neo4j in its local build environment. CI is GitHub Actions and has no Neo4j. A check that only runs on one machine cannot protect `main`. Our understanding is that GitHub Actions can start a Neo4j service container, but a server adds start-up time and gives nothing that an in-process RDF library does not give for a graph this size.
 - **Loaded straight from `graph.yaml`, not from the RDF export.** `graph.yaml` is already a property graph: nodes become Neo4j nodes and edges become relationships with their props, one to one, with no mapping decisions. Going through RDF and neosemantics (n10s, the Neo4j plugin for RDF) would turn every edge with props into an extra node and add a plugin whose fit with the installed Neo4j version we have not checked. The starting analysis suggested n10s SHACL validation locally. We advise against it: two SHACL engines over two shapes of the same data would give two reports to reconcile.
 - **What it is good for:** looking at the graph, tracing impact by eye, and trying out a competency query in Cypher before it is written in SPARQL.

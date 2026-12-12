@@ -47,3 +47,12 @@ sources:
     reviewed: 2026-12-11
     notes: "Evidence pass; row tech4-091. Paraphrase; verify wording before relying on it. Not policy."
 
+  - id: tech:rag/ontology-driven-ai-orchestration-v2
+    title: "Ontology-Driven AI Orchestration with Jev and Semantic Web Technologies (v2.0)"
+    kind: other
+    path: sources/architecture-proposals/ontology-driven-ai-orchestration-v2.md
+    area: knowledge-engineering
+    owner: The Board
+    licence: "Owned by The Board, who asked for it to be stored here (12 December 2026)"
+    reviewed: 2026-12-12
+    notes: "A proposed runtime architecture: an ontology at the centre, a semantic decision model (Jev) for bounded choices, an LLM only where reasoning is needed, with Pydantic, SHACL, SPARQL, SWRL and a graph database. Compared with the semantic-tooling migration in tech:domain-model/review/semantic-tooling-addendum-runtime-orchestration. A proposal, not policy."
