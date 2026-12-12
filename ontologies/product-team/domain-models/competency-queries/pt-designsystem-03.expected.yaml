@@ -1,0 +1,14 @@
+question: pt-designsystem-03
+kind: impact
+template: impact
+start: pt:policy/team-designs-its-own-product
+must_contain:
+  - pt:capability/product-design-system-upkeep
+  - pt:capability/customer-experience-design
+  - pt:capability/accessibility-design
+  - pt:capability/usability-testing
+  - tech:capability/accessibility-practice-guidance
+must_not_contain:
+  - tech:capability/design-system-maintenance
+basis: Answer recorded 6 December 2026
+note: The Answer is a closed list of five capabilities; expect 5 rows. pt:subdomain/product-design-ux is governed too but the journey block drops it, so it is not tested. The Technical Team's Design system maintenance is used by the journey and is not governed (Answer). The policy entry's graph_nodes list, guarantees and error codes are catalog and tool-design text.

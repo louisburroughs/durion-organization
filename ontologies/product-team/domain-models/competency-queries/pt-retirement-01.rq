@@ -1,0 +1,22 @@
+# Competency query pt-retirement-01 (template: dependency)
+# What must be true before the steps of a decided retirement become the team's planned work at
+# stage 2, which capability makes each of those things true, and does the graph hold each
+# dependency?
+# Start: pt:capability/work-planning. Follows its outgoing `requires` and incoming `precedes`. One
+# node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/work-planning> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

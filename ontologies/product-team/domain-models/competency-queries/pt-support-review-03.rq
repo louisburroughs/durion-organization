@@ -1,0 +1,13 @@
+# Competency query pt-support-review-03 (template: impact, slot, documents, terms and journey blocks removed)
+# If the policy 'the team owns and oversees its own AI agent' changed, which of the capabilities of
+# pt:journey/support-service-review, and of the support it designs, would have to be reviewed?
+# Start: pt:policy/team-owns-and-oversees-its-own-ai-agent. Follows incoming `governed_by`. One node
+# per row, in ?answer. The journey block is removed because the support the journey designs
+# (Support request handling) is not used by the journey.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/policy/team-owns-and-oversees-its-own-ai-agent> }
+  ?answer dv:governed_by ?start .
+  BIND("governed_by" AS ?via)
+}

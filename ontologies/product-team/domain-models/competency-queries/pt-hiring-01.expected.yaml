@@ -3,9 +3,11 @@ kind: dependency
 template: dependency
 start: pt:capability/member-selection-and-hiring
 must_contain:
-  - pt:capability/consensus-decision-making
-  - mgmt:capability/hiring-procedures
-  - bss:capability/preliminary-candidate-screening
-  - bss:capability/hiring-and-interviewing-training
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: mgmt:capability/hiring-procedures, via: requires}
+  - {node: bss:capability/preliminary-candidate-screening, via: precedes}
+  - {node: bss:capability/hiring-and-interviewing-training, via: precedes}
+must_not_contain:
+  - {node: bss:capability/preliminary-candidate-screening, via: requires}
 basis: Answer recorded 4 December 2026
-note: The first two are preconditions (requires); screening and hiring training only come before (precedes). The runner ignores ?via, so it cannot check that screening is not a precondition (bss:policy/screening-is-advisory). Precondition 3 (candidates interviewed) is in the contract only and is not tested here.
+note: The first two are preconditions (requires); screening and hiring training only come before (precedes), and screening is not a precondition (bss:policy/screening-is-advisory). Changed 12 December 2026 (pt-management) to {node, via} pairs under format 0.3.0, so the run now checks that screening arrives by precedes and not by requires, which the plain list could not; the query now names its start in VALUES as the template does. Precondition 3 (candidates interviewed) is in the contract only and is not tested.

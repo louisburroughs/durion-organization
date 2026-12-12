@@ -1,0 +1,10 @@
+question: pt-deadlock-02
+kind: impact
+template: impact
+start: mgmt:policy/escalated-deadlocks-resolved-in-governance
+must_contain:
+  - {node: mgmt:capability/escalated-deadlock-resolution, via: governed_by}
+  - {node: mgmt:subdomain/governance, via: governed_by}
+  - pt:capability/deadlock-escalation
+basis: Answer recorded 5 December 2026
+note: The recorded answer gives two governed nodes, a closed list. It says the team's Deadlock escalation is reached only in two hops through its triggers edge, and the recorded Gap says the capability has no governed_by edge to this policy although it enforces the same conditions; it is kept, by any path, to show that gap. The two decisions of 5 December 2026 are stated by this policy (points 3 and 4) and have no Rule node of their own. What rests on each (preconditions, guarantees, scenarios, error codes, operations) is contract and tool-design text, not tested.

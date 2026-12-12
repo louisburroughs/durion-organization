@@ -1,0 +1,17 @@
+# Competency query pt-emergency-03 (template: impact)
+# If the Management Team's policy 'Emergencies that cross teams are declared and coordinated in
+# Enterprise risk' changed, which Product Team capabilities would an impact check reach, and which
+# that rely on it would it miss?
+# Start: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk. Follows incoming
+# `governed_by` in all graphs; no journey filter, as the recorded answer counts nodes the journey
+# does not use. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/cross-team-emergencies-declared-in-enterprise-risk> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+}

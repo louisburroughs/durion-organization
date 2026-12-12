@@ -1,0 +1,22 @@
+question: pt-retirement-03
+kind: impact
+template: impact
+start: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+must_contain:
+  - mgmt:capability/product-succession-and-retirement
+  - pt:capability/product-retirement-execution
+  - pt:capability/work-planning
+  - pt:capability/customer-off-boarding
+  - pt:capability/customer-environment-closure
+  - bss:capability/contract-ending-and-transfer-support
+  - bss:capability/subscription-end-data-handling
+  - pt:capability/innovation-sharing
+  - pt:capability/production-infrastructure-operation
+must_not_contain:
+  - pt:capability/customer-contract-register
+  - pt:capability/team-vendor-exit-planning
+  - bss:capability/records-disposal
+  - tech:capability/product-team-innovation-intake
+  - pt:capability/product-results-reporting
+basis: Answer recorded 6 December 2026
+note: Journey pt:journey/product-retirement; slot, documents and terms blocks removed. The recorded answer reaches seven of the journey's fourteen capabilities (the first seven rows, a closed list). Innovation sharing and Production infrastructure operation are not reached, but the recorded Gap says both act on the retirement with no governed_by edge, so they are kept to show that gap. The other five unreached capabilities are in must_not_contain as the answer gives them. Error codes and operations are not graph nodes.

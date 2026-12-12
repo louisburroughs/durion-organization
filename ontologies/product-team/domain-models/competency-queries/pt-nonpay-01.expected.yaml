@@ -1,0 +1,9 @@
+question: pt-nonpay-01
+kind: dependency
+template: dependency
+start: pt:capability/stopped-service-customer-handling
+must_contain:
+  - {node: mgmt:capability/non-payment-service-stop, via: requires}
+  - {node: mgmt:capability/overdue-payment-follow-up, via: requires}
+basis: Answer recorded 6 December 2026
+note: The bounded path dv:requires/dv:requires? reaches the stop and, behind it, the follow-up the Answer calls 'Failed payment follow-up ending unpaid' (label 'Failed payment follow-up'). The result may also hold anything else the stop requires. The enquiry arriving through a support channel has no capability (Answer) and is not tested; the mismatched Links and Related capabilities between the two contracts are catalog text.

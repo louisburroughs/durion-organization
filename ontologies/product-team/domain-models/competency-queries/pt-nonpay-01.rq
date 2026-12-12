@@ -1,0 +1,16 @@
+# Competency query pt-nonpay-01 (template: dependency, precedes and triggers blocks removed)
+# What must be true before Customer support answers a customer whose service central billing has
+# stopped for non-payment (stage 4), and which capability makes each of those things true?
+# Start: pt:capability/stopped-service-customer-handling. Follows its outgoing `requires` and one
+# step further (`dv:requires/dv:requires?`), because the recorded answer names what lies behind the
+# stop. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/stopped-service-customer-handling> }
+  {
+    # What the start requires, and what that requires.
+    ?start dv:requires/dv:requires? ?answer .
+    BIND("requires" AS ?via)
+  }
+}

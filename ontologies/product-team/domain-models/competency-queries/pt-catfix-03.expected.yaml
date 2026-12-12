@@ -1,0 +1,15 @@
+question: pt-catfix-03
+kind: impact
+template: impact
+start: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+must_contain:
+  - pt:capability/support-issue-pattern-capture
+  - pt:capability/rule-correctness-review
+  - pt:capability/meaning-approval
+  - pt:capability/ontology-grounded-answering
+must_not_contain:
+  - pt:capability/catalog-error-correction
+  - pt:capability/catalog-version-history
+  - pt:capability/help-content-currency
+basis: Answer recorded 6 December 2026
+note: The Answer is a closed list of four capabilities; expect 4 rows. The Catalog stewardship & change control subdomain is governed too but is not used by the journey, so the journey block drops it and it is not tested. The three in must_not_contain are used by the journey and named in the Answer as not governed. 'The Technical Team's method' is also not governed, but the journey now uses two Technical methods (tech:capability/ontology-rule-correction-method and tech:capability/rule-correctness-review-method) and the Answer does not say which, so neither is listed; a row count above 4 would show if either became governed. Guarantees and operations are contract and tool-design text.

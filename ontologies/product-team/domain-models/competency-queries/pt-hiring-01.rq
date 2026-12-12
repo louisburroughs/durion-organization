@@ -6,15 +6,16 @@
 
 SELECT DISTINCT ?answer ?via
 WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring> }
   {
     # What the start requires.
-    <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring> dv:requires ?answer .
+    ?start dv:requires ?answer .
     BIND("requires" AS ?via)
   }
   UNION
   {
     # What comes before the start without being a precondition.
-    ?answer dv:precedes <https://ontology.durion.invalid/pt/capability/member-selection-and-hiring> .
+    ?answer dv:precedes ?start .
     BIND("precedes" AS ?via)
   }
 }

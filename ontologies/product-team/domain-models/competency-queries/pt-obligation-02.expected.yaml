@@ -1,0 +1,15 @@
+question: pt-obligation-02
+kind: placement
+template: placement
+start: pt:capability/mandatory-change-planning
+must_contain:
+  - {node: pt:subdomain/project-management, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/work-coordinator, via: owned_by}
+  - {node: pt:role/team-governance-liaison, via: contributes}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+  - {node: mgmt:role/shared-services-agreement-owner, via: stage role}
+must_not_contain:
+  - {node: pt:role/work-coordinator, via: stage role}
+basis: Answer recorded 6 December 2026
+note: Stage 6 of mgmt:journey/obligation-adoption, which the recorded Gap says names only the Shared services agreement owner and no Product Team role, hence the pair in must_not_contain. Who approves the plan and the progress report, and the AI-agent flags, are tool-design text, not tested.

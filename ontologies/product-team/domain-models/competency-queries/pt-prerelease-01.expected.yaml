@@ -4,5 +4,5 @@ template: dependency
 start: pt:capability/bundle-indexing-and-competency-testing
 must_contain:
   - pt:capability/support-issue-pattern-capture
-basis: Answer recorded 6 December 2026
+basis: Answer recorded 6 December 2026; retests of 11 December 2026 (pt4-017, pt5-012) still no
 note: Answered 'no'. The pattern capture supplies the unanswered question the competency question is drafted from, but the recorded Gap says the only edge between the two is parallel_with, which no template follows, so the node is kept to show the gap and will fail until a precedes, requires or triggers edge exists. The Catalog steward's approval and the missing context-map row are contract and tool-design text and are not tested.

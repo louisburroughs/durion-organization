@@ -16,4 +16,5 @@ must_contain:
   - mgmt:capability/corporate-brand-stewardship
   - pt:capability/market-and-competitor-analysis
 basis: Answer recorded 6 December 2026
-note: Journey block removed ('in or beside this journey'). The recorded answer names a closed list of nine Product Team capabilities (the first nine) plus the two Management capabilities; the Business Support capabilities it names only as a group are not listed. Market and competitor analysis is what the recorded Gap says the check misses (no governed_by edge), kept to show the gap. Documents block removed: the answer names no document id; contracts, operations and error codes are catalog and tool-design text, not tested.
+note: >-
+  Journey block removed ('in or beside this journey'). The recorded answer names a closed list of nine Product Team capabilities (the first nine) plus the two Management capabilities; the Business Support capabilities it names only as a group are not listed. Market and competitor analysis is what the recorded Gap says the check misses (no governed_by edge), kept to show the gap. Documents block removed: the answer names no document id; contracts, operations and error codes are catalog and tool-design text, not tested.

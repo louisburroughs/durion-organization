@@ -1,0 +1,10 @@
+question: pt-support-review-03
+kind: impact
+template: impact
+start: pt:policy/team-owns-and-oversees-its-own-ai-agent
+must_contain:
+  - pt:capability/support-service-design
+  - pt:capability/support-request-handling
+  - pt:capability/support-demand-planning
+basis: Answer recorded 6 December 2026
+note: Journey block removed (see the query), so the result holds every node the policy governs and a match proves only the named three. Support service design is governed (Answer). Support request handling would have to be reviewed (Answer) and Support demand planning runs an AI agent unattended (Gap), but the recorded Gap says neither has a governed_by edge, so both are kept to show the gap. An approved AI standard does not exist and is not a graph node; the open questions and ai_agent values are contract and tool-design text.

@@ -1,0 +1,13 @@
+question: pt-removal-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/tmlu-review
+  - pt:capability/member-removal-from-team
+must_contain:
+  - pt:capability/tmlu-record-keeping
+  - {node: pt:capability/tmlu-review, via: precedes}
+must_not_contain:
+  - {node: pt:capability/tmlu-review, via: requires}
+basis: Answer recorded 5 December 2026
+note: Two starts; the review row arrives from the removal decision. The recorded answer says the edge from the review to the removal is precedes, 'mere order', and the removal takes nothing it depends on, hence the pairs. It names TMLU record keeping as making precondition 1 true, while the recorded Gap says no typed edge joins the review to it; it is kept, by any path, to show that gap. The occasion (precondition 2) comes from a subdomain, and the review conversation (precondition 3) from people, so neither is a node; the mutual sources of the two tool designs are tool-design text, not tested.

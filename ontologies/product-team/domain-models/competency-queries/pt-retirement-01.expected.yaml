@@ -1,0 +1,11 @@
+question: pt-retirement-01
+kind: dependency
+template: dependency
+start: pt:capability/work-planning
+must_contain:
+  - {node: pt:capability/product-retirement-execution, via: requires}
+  - {node: mgmt:capability/product-succession-and-retirement, via: precedes}
+must_not_contain:
+  - {node: mgmt:capability/product-succession-and-retirement, via: requires}
+basis: Answer recorded 6 December 2026
+note: The recorded answer says the Management Team's decision reaches planning as precedes (mere order), through Product retirement execution, which planning requires; hence the pairs. The third precondition (a plan drafted and approved) is an input from a role, not a capability. Work planning serves other journeys, so the result holds more rows. Context-map rows, events and error codes are outside the graph, not tested.

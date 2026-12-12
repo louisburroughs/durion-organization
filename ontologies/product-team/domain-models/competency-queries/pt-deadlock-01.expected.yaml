@@ -1,0 +1,10 @@
+question: pt-deadlock-01
+kind: dependency
+template: dependency
+start: pt:capability/deadlock-escalation
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: bss:capability/consensus-facilitation, via: precedes}
+  - {node: pt:capability/facilitation-and-mediation-requests, via: precedes}
+basis: Answer recorded 5 December 2026
+note: Triggers block removed, as nothing in the answer sets the escalation off. The onward edges (the start triggers mgmt:capability/escalated-deadlock-resolution; bss:capability/escalation-process-history requires the start) and the parallel_with edge to escalation readiness guidance are outside this template. Precondition 2 (the members' own decision to escalate) is made true by no capability. The join between the two tool designs, the events and the error codes are tool-design text, not tested.

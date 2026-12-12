@@ -1,0 +1,28 @@
+# Competency query pt-removal-02 (template: placement)
+# Where does the review held at stage 1 sit, which role is accountable for it, which roles may call
+# each operation, what may an AI agent do when the review is held because a removal has been raised,
+# and through which capability is the coaching of the same stage asked for?
+# Start: pt:capability/tmlu-review. Follows `part_of` up to the domain, `owned_by` and contributing
+# roles. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/tmlu-review> }
+  {
+    # Where it sits: subdomain, then domain.
+    ?start dv:part_of+ ?answer .
+    BIND("part_of" AS ?via)
+  }
+  UNION
+  {
+    # The accountable role.
+    ?start dv:owned_by ?answer .
+    BIND("owned_by" AS ?via)
+  }
+  UNION
+  {
+    ?answer dv:relates_to ?start ;
+            a dv:Actor .
+    BIND("contributes" AS ?via)
+  }
+}

@@ -1,0 +1,21 @@
+# Competency query pt-support-review-01 (template: dependency, triggers block removed)
+# What must be true before a support service design takes effect, and which capability makes each
+# of those things true?
+# Start: pt:capability/support-service-design. Follows its outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/support-service-design> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}

@@ -1,0 +1,11 @@
+question: pt-removal-02
+kind: placement
+template: placement
+start: pt:capability/tmlu-review
+must_contain:
+  - {node: pt:subdomain/responsibilities-tmlus, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/tmlu-steward, via: owned_by}
+  - {node: pt:role/consensus-facilitator, via: contributes}
+basis: Answer recorded 5 December 2026
+note: Stage-roles block removed. The recorded answer names stage 1 of pt:journey/member-removal with the TMLU steward, the Self-management coach and a Conflict coach; the journey's props.stages have changed since (stage 1 now lists the Membership coordinator only; the TMLU steward, the Self-management coach and bss:role/mediator are on stage 2), and no bss:role/conflict-coach node exists, so a stage test would compare against a stage the answer did not read. Left for the owning agent to retest. The route for conflict coaching, callers, AI-agent flags and the governing rules are tool-design text or outside the placement template, not tested.

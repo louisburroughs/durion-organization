@@ -5,4 +5,5 @@ start: pt:capability/automated-testing
 must_contain:
   - {node: pt:capability/feature-implementation, via: requires}
 basis: Answer recorded 6 December 2026
-note: Only the graph half is tested: Automated testing requires Feature implementation (a built change exists). Its precedes edge to Release deployment is outgoing and not followed by this template. Whether the tests or the Product engineer's approval come first is a specification outcome in the contracts, scenarios and tool designs (the recorded Gap) and is not tested.
+note: >-
+  Only the graph half is tested: Automated testing requires Feature implementation (a built change exists). Its precedes edge to Release deployment is outgoing and not followed by this template. Whether the tests or the Product engineer's approval come first is a specification outcome in the contracts, scenarios and tool designs (the recorded Gap) and is not tested.

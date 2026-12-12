@@ -1,0 +1,20 @@
+question: pt-emergency-03
+kind: impact
+template: impact
+start: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+must_contain:
+  - pt:capability/emergency-referral-and-response
+  - pt:capability/incident-response
+  - pt:capability/post-incident-review
+  - pt:capability/incident-intake-and-reporting
+  - mgmt:capability/emergency-declaration-and-coordination
+  - mgmt:capability/continuity-plan-exercising
+  - mgmt:subdomain/enterprise-risk
+  - bss:capability/security-incident-escalation
+  - bss:capability/out-of-hours-security-response
+  - tech:capability/emergency-referral-and-response
+  - pt:capability/trade-off-reporting
+  - pt:capability/support-request-handling
+  - pt:capability/team-decision-record
+basis: Answer recorded 6 December 2026
+note: Documents block removed (the answer says each Product Team node reached is documented_by its specification and contract, but names no document ids). The first ten rows are the nodes the recorded answer says the check reaches, a closed list. Trade-off reporting, Support request handling and Team decision record are the ones it misses; the recorded Gap says they carry out what the policy sets in the team with no governed_by edge, so they are kept to show that gap.

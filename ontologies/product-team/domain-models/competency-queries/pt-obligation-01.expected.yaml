@@ -1,0 +1,14 @@
+question: pt-obligation-01
+kind: dependency
+template: dependency
+start:
+  - pt:capability/mandatory-change-planning
+  - mgmt:capability/mandatory-cross-team-change-coordination
+must_contain:
+  - {node: mgmt:capability/mandatory-cross-team-change-coordination, via: requires}
+  - {node: mgmt:capability/regulatory-requirements-translation, via: precedes}
+  - mgmt:capability/obligations-register-publication
+must_not_contain:
+  - {node: mgmt:capability/regulatory-requirements-translation, via: requires}
+basis: Answer recorded 6 December 2026
+note: Two starts, the plan and the coordination it requires, as the recorded How follows the edges of both. Regulatory requirements translation only precedes the coordination ('mere order'; 'only where one is needed'), hence the pairs. The recorded answer says no typed edge joins the obligations register publication to the coordination or the plan, and the Gap names the missing edge, so it is kept, by any path, to show that gap. The references the declared change carries are contract and tool-design text, not tested.

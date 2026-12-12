@@ -1,0 +1,26 @@
+# Competency query pt-removal-01 (template: dependency)
+# What must be true before a member's TMLU is reviewed at stage 1 because the member's leaving has
+# been raised, which capability makes each of those things true, and what does the removal decision
+# at stage 2 take from the review?
+# Start: pt:capability/tmlu-review (the review) and pt:capability/member-removal-from-team (the
+# removal decision, to see what it takes from the review). Follows outgoing `requires` and incoming
+# `precedes`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start {
+    <https://ontology.durion.invalid/pt/capability/tmlu-review>
+    <https://ontology.durion.invalid/pt/capability/member-removal-from-team>
+  }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+}
