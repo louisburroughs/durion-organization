@@ -1,6 +1,6 @@
 question: bss-work-planning-01
 kind: dependency
-template: custom
+template: dependency
 start: bss:capability/progress-tracking
 must_contain:
   - {node: bss:capability/team-work-planning, via: requires}
@@ -8,8 +8,7 @@ must_contain:
   - {node: bss:role/bss-work-coordinator, via: owned_by}
 basis: Answer recorded 6 December 2026 (bss-work-planning-01, competency-questions.md)
 note: >-
-  Custom because the question asks for preconditions and the accountable role together: the
-  dependency template with the placement template's owned_by block added (labels requires, owned_by).
+  Dependency template 0.5.0 with the owner block, since the question also asks who is accountable.
   A closed list of two requires edges and one owner; a rise shows a new precondition. Precondition 3
   (status can be gathered) rests on no capability (Gap 1), and the review after the effect is tool
   design side.

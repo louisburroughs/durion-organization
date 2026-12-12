@@ -562,6 +562,33 @@ Across all three teams' queries, 80 of 145 match; the pilot's Business Support a
 
 **Not done.** The recorded results are not re-graded; that is for the owners and The Board, with the contract side. Next: batch 2, Business Support (127 questions, 20 flagged for retest), then Management (145) and the Technical Team (164).
 
+### Wave 7 result: batch 2, Business Support (12 December 2026)
+
+**Queries.** Business Support's 127 remaining convertible questions went to its nine domain agents (Data Management & Security in two runs, for its 45 questions). Questions proposed under the earlier agent names `bss-coaching-mediation` and `bss-procurement-vendors` went to their domains' agents now, Coaching & Advice and Procurement Advisory. They wrote 123 queries and set 4 aside, each with its reason on its Query line:
+- `bss-marketing-lifecycle-03` and `bss-capacity-shortfall-03`: the answer rests on contract and tool-design text, or on a decision that is not a `Rule` node;
+- `bss-existing-ontology-03`: the rule it asks about is not a node;
+- `bss-product-purchase-01`: the recorded answer is that no link touches the capability, and an expected file must name at least one node.
+
+Business Support now has 127 queries (with the pilot's 4): 76 dependency, 30 impact, 16 placement, 1 reverse dependency and 4 custom. The custom ones each join two templates from one start, or collect every edge of one capability.
+
+**Knowledge Engineering's review.** It found few weak matches. `bss-separation-03` (75 rows for 3 named nodes) and `bss-onboarding-coaching-03` (29 for 4) now name each node with the link that reaches it. Four queries that return far more rows than they name (88 to 139) now record the count in their notes. Of the seven queries with more than one start, Knowledge Engineering judged six sound, because each start reaches different nodes. For `bss-strategy-01`, the note now says that a match cannot tell which start each link belongs to; that waits for the `?start` column.
+
+From the owners' nine proposals, Knowledge Engineering changed the templates (README version 0.5.0):
+- dependency: optional blocks for preconditions two steps back, the accountable role (`owned_by`), and a journey filter that keeps a row only when the journey uses both ends;
+- impact: an optional block that returns the journeys using the governed nodes;
+- the README: a fixed list of `kind` values, which the runner will check later.
+
+It declined a rules-only placement mode, because (node, via) pairs already pick out the rules. It left two changes for later because they need the runner to change: an expected file that lists only "must not contain" nodes, so that a "no link" answer can be tested; and the check on `kind`. A per-question "answered on" date belongs to the format of the competency-question files, not to the templates; it is not done. With the new blocks, four custom queries were rewritten from the templates, keeping their expected sets.
+
+**Result: 78 of 123 new Business Support queries match; every one of the 45 differences is explained.** The owners sorted each one:
+- 16 show only a graph gap that the recorded answer names, as intended.
+- 29 show that the graph has changed since the answers were recorded, mostly through the steward-survey decisions of 7 December carried through on 9 December. For example, some links between capabilities in the same journey were removed (People Enablement 3 and 5, Procurement Advisory 8), some "comes before" links became "requires" (Marketing & Analytics Enablement 1, Financial Advisory 1), and some journeys lost a stage (Financial Advisory 10). For each, the owner added a dated retest note under the question and in the expected file, and changed neither the expected sets nor the recorded result. Several recorded answers now need rewriting before their next test (among them `bss-intake-01` and `bss-upkeep-01`).
+- One expected file was wrong and was fixed (`bss-internal-system-01`).
+
+One change has no decision behind it that its owner could find: in `bss-rebuild-01`, a new `requires` link to TMLU procedure stewardship cites only a contract precondition. Its retest note says so; tracing it is left to Coaching & Advice. Across all three teams' queries, 158 of 268 match.
+
+**Not done.** The recorded results are not re-graded, as in batch 1. Next: batch 3, Management (145 questions, 22 flagged for retest), then the Technical Team (164).
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

@@ -1,9 +1,7 @@
-# Competency query bss-work-planning-01 (template: custom; the dependency template 0.4.0 with no
-# optional block, plus the placement template's owned_by block)
+# Competency query bss-work-planning-01 (template: dependency 0.5.0, blocks kept: owner)
 # What must be true before the progress of the team's work is tracked at stage 4, which capability
 # makes each condition true, and who is accountable for the tracked outcome?
 # Start: bss:capability/progress-tracking. Prefixes are declared by the runner.
-# Labels in ?via: requires, owned_by.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
@@ -15,7 +13,6 @@ WHERE {
   }
   UNION
   {
-    # The accountable role.
     ?start dv:owned_by ?answer .
     BIND("owned_by" AS ?via)
   }
