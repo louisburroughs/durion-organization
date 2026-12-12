@@ -1,0 +1,11 @@
+question: pt-facilitation-01
+kind: dependency
+template: dependency
+start: pt:capability/facilitation-and-mediation-requests
+must_contain:
+  - {node: pt:capability/consensus-decision-making, via: precedes}
+must_not_contain:
+  - {node: pt:capability/consensus-decision-making, via: requires}
+  - {node: pt:capability/consensus-decision-making, via: triggered by}
+basis: Answer recorded 5 December 2026
+note: Triggers block kept because the recorded answer quotes the graph's own reason, 'only when consensus fails, so not requires or triggers', hence the two pairs in must_not_contain. The onward edge (the start triggers bss:capability/consensus-facilitation) is outgoing and outside this template; the join between the two tool designs, precondition 2 and the error codes are tool-design and contract text, not tested.

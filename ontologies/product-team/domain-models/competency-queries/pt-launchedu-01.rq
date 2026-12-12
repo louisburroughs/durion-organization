@@ -1,0 +1,27 @@
+# Competency query pt-launchedu-01 (template: custom)
+# What must be true before launch readiness is confirmed at stage 4, and does a traversal from
+# Product launch coordination reach the capabilities that make education and support ready?
+# Start: pt:capability/product-launch-coordination. Follows its outgoing `requires`, incoming
+# `precedes` (the dependency template) and outgoing `triggers`. One node per row, in ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/pt/capability/product-launch-coordination> }
+  {
+    # What the start requires.
+    ?start dv:requires ?answer .
+    BIND("requires" AS ?via)
+  }
+  UNION
+  {
+    # What comes before the start without being a precondition.
+    ?answer dv:precedes ?start .
+    BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # What the start sets off.
+    ?start dv:triggers ?answer .
+    BIND("triggers" AS ?via)
+  }
+}

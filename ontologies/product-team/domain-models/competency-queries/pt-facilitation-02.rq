@@ -1,0 +1,19 @@
+# Competency query pt-facilitation-02 (template: impact)
+# If Business Support's policy 'coaching content stays behind the confidentiality wall' changed, or
+# the decisions that Business Support is never a go-between within a team and that a hiring decision
+# goes to consensus facilitation before escalation, would an impact check reach the team's requests
+# for help, and what in the team's files rests on each?
+# Start: bss:policy/coaching-content-stays-behind-confidentiality-wall. Follows incoming
+# `governed_by`, kept where bss:journey/consensus-facilitation uses the node. One node per row, in
+# ?answer.
+
+SELECT DISTINCT ?answer ?via
+WHERE {
+  VALUES ?start { <https://ontology.durion.invalid/bss/policy/coaching-content-stays-behind-confidentiality-wall> }
+  {
+    # A node the rule governs directly.
+    ?answer dv:governed_by ?start .
+    BIND("governed_by" AS ?via)
+  }
+  <https://ontology.durion.invalid/bss/journey/consensus-facilitation> dv:uses ?answer .
+}

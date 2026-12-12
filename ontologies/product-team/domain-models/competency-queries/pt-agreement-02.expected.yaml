@@ -1,0 +1,15 @@
+question: pt-agreement-02
+kind: placement
+template: placement
+start: pt:capability/conflict-of-interest-handling
+must_contain:
+  - {node: pt:subdomain/consensus-decisions-escalation, via: part_of}
+  - {node: pt:domain/management, via: part_of}
+  - {node: pt:role/consensus-facilitator, via: owned_by}
+  - {node: pt:role/membership-coordinator, via: contributes}
+  - {node: pt:role/tmlu-steward, via: contributes}
+  - {node: pt:role/profit-participation-steward, via: contributes}
+  - {node: pt:role/consensus-facilitator, via: stage role}
+  - {node: pt:role/tmlu-steward, via: stage role}
+basis: Answer recorded 5 December 2026
+note: Stage 3 of pt:journey/tmlu-agreement. The governing rules are in the answer but outside the placement template. Callers, modes, AI-agent flags and guarantees 3 and 5 are tool-design and contract text, not tested.

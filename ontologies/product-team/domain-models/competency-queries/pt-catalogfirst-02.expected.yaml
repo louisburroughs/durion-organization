@@ -1,0 +1,9 @@
+question: pt-catalogfirst-02
+kind: impact
+template: custom
+start: pt:capability/help-content-currency
+must_contain:
+  - pt:policy/catalog-updated-before-behavior-changes
+  - mgmt:policy/disclosure-gate-for-what-leaves-the-company
+basis: Answer recorded 6 December 2026
+note: Custom because the question starts from the capability and asks for the rules above it (outgoing governed_by), which the impact template, starting from a rule, does not follow; ?via label governs. The Answer is a closed list of two rules; expect 2 rows. That the contract does not apply the disclosure gate, and that guidelines rules 2 and 15 are not graph nodes, are catalog text and are not tested.
