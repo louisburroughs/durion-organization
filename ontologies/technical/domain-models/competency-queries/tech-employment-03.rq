@@ -11,21 +11,26 @@ SELECT DISTINCT ?answer ?via
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/hiring-within-corporate-procedures> }
   VALUES ?stageNo { 1 9 }
-  ?governed dv:governed_by ?start .
-  ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> ;
-           dv:edgeType dv:uses ;
-           dv:to ?governed ;
-           dvp:stage ?stageNo .
-  FILTER(STRSTARTS(STR(?governed), "https://ontology.durion.invalid/tech/"))
   {
     # A Technical node the rule governs directly, used at stage 1 or 9.
-    BIND(?governed AS ?answer)
+    ?answer dv:governed_by ?start .
+    ?useEdge dv:from <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> ;
+             dv:edgeType dv:uses ;
+             dv:to ?answer ;
+             dvp:stage ?stageNo .
+    FILTER(STRSTARTS(STR(?answer), "https://ontology.durion.invalid/tech/"))
     BIND("governed_by" AS ?via)
   }
   UNION
   {
-    # Its specification and contract.
-    ?governed dv:documented_by ?answer .
+    # The specification and contract of such a node.
+    ?governed dv:governed_by ?start ;
+              dv:documented_by ?answer .
+    ?docUseEdge dv:from <https://ontology.durion.invalid/mgmt/journey/new-hire-employment> ;
+                dv:edgeType dv:uses ;
+                dv:to ?governed ;
+                dvp:stage ?stageNo .
+    FILTER(STRSTARTS(STR(?governed), "https://ontology.durion.invalid/tech/"))
     BIND("documented_by" AS ?via)
   }
 }

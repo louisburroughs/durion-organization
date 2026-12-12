@@ -1,6 +1,6 @@
 question: tech-role-pay-02
 kind: impact
-template: impact
+template: custom
 start: mgmt:policy/published-roles-and-base-pay
 must_contain:
   - {node: tech:capability/technical-skills-framework, via: governed_by}
@@ -8,9 +8,11 @@ must_contain:
   - {node: tech:contract/technical-skills-framework, via: documented_by}
 basis: Answer recorded 5 December 2026 (tech-role-pay-02, answered yes)
 note: >-
-  No journey or stage block: the question is about the capability wherever it is used. The policy
-  governs many Management capabilities and their documents, so the result is long; the pairs name
-  only the Technical framework's nodes. The entry's sections, the scenario, guarantee 5, the 'Rules
+  Custom because the impact template has no team filter: the policy governs many Management nodes,
+  and the template returned 175 rows for 3 entries. The query keeps impact's governed_by and
+  documents blocks and their labels, and keeps only governed nodes in a Technical Team domain (a
+  capability part_of a subdomain part_of a domain owned_by tech:team). No journey filter, since the
+  question is about the capability wherever it is used. The entry's sections, the scenario, guarantee 5, the 'Rules
   enforced' row and the two operations the Answer lists are catalog, contract and tool-design text,
   not tested. The Answer's statement that no other rule governs the capability is not reachable
   from this start.

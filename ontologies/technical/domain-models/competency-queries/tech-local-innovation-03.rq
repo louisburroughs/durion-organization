@@ -4,8 +4,8 @@
 # have to be reviewed?
 # Starts: tech:policy/tools-development-sandboxes-are-non-production and
 # bss:policy/retention-schedule-and-legal-holds-reach-everything, narrowed to the five Technical
-# Team capabilities of pt:journey/local-innovation-sharing (stages 5 to 7). The label names the
-# rule each row came from. One node per row, in ?answer.
+# Team capabilities of pt:journey/local-innovation-sharing (stages 5 to 7). Each start has a fixed
+# label in VALUES naming the rule each row came from. One node per row, in ?answer.
 # Labels: "governed_by tools-development-sandboxes-are-non-production",
 # "governed_by retention-schedule-and-legal-holds-reach-everything".
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.

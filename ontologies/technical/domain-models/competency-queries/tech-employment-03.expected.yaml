@@ -1,6 +1,6 @@
 question: tech-employment-03
 kind: impact
-template: impact
+template: custom
 start: mgmt:policy/hiring-within-corporate-procedures
 must_contain:
   - {node: tech:capability/hiring-within-corporate-procedures, via: governed_by}
