@@ -2,7 +2,8 @@
 # What must be true before the Technical Team hands a person it has selected over to the
 # Management Team for employment?
 # Start: tech:capability/hiring-within-corporate-procedures. Follows its outgoing `requires` and
-# incoming `precedes`. One node per row, in ?answer.
+# incoming `precedes`, and the same edges on the common-hiring slot it fills. One node per row, in
+# ?answer.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
@@ -17,5 +18,19 @@ WHERE {
     # What comes before the start without being a precondition.
     ?answer dv:precedes ?start .
     BIND("precedes" AS ?via)
+  }
+  UNION
+  {
+    # The same edges on the slot the start fills (`is_a`
+    # mgmt:capability/common-hiring-within-corporate-procedures).
+    ?start dv:is_a ?slot .
+    ?slot dv:requires ?answer .
+    BIND("slot requires" AS ?via)
+  }
+  UNION
+  {
+    ?start dv:is_a ?slot .
+    ?answer dv:precedes ?slot .
+    BIND("slot precedes" AS ?via)
   }
 }

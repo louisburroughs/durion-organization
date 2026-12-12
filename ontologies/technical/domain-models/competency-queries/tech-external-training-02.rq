@@ -1,21 +1,27 @@
-# Competency query tech-external-training-02 (template: impact; documents block)
+# Competency query tech-external-training-02 (template: custom; impact's governed_by and documents
+# blocks, kept to the Technical Team's capabilities)
 # If the policy 'Buying for the corporation sits in Procurement' changes to say what the Technical
 # Team buys for itself, which Technical Team capabilities, specifications, contracts, error codes and
 # tool operations have to be reviewed?
-# Start: mgmt:policy/corporate-buying-sits-in-procurement; every node it governs, not one journey's.
+# Start: mgmt:policy/corporate-buying-sits-in-procurement. The governed node must sit in a Technical
+# Team domain (part_of subdomain, part_of domain, owned_by tech:team), because the question asks
+# for the Technical Team's capabilities only.
 # Prefixes dv:, dvp:, rdf:, rdfs: and xsd: are declared by scripts/run_competency_queries.py.
 
 SELECT DISTINCT ?answer ?via
 WHERE {
   VALUES ?start { <https://ontology.durion.invalid/mgmt/policy/corporate-buying-sits-in-procurement> }
   {
-    # A node the rule governs directly.
-    ?answer dv:governed_by ?start .
+    # A Technical Team node the rule governs directly.
+    ?answer dv:governed_by ?start ;
+            dv:part_of/dv:part_of/dv:owned_by <https://ontology.durion.invalid/tech/team> .
     BIND("governed_by" AS ?via)
   }
   UNION
   {
+    # The documents of a Technical Team node the rule governs.
     ?governed dv:governed_by ?start ;
+              dv:part_of/dv:part_of/dv:owned_by <https://ontology.durion.invalid/tech/team> ;
               dv:documented_by ?answer .
     BIND("documented_by" AS ?via)
   }
