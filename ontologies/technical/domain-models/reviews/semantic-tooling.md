@@ -690,7 +690,7 @@ All 559 queries are now 324 dependency, 122 impact, 77 placement, 7 reverse depe
 
 ### Wave 8 result: the graph checks, groups A to D (12 December 2026)
 
-Every check in `validate_graphs.py` that reads the graph's meaning now also exists as a SHACL shape, in `ontologies/_schemas/shapes/graph-checks.ttl`. The Python checks stay in force; the shapes run beside them. Groups E and F (catalog and tool design against the graph) are not started: see "Not done" below.
+Every check in `validate_graphs.py` that reads the graph's meaning now also exists as a SHACL shape, in `ontologies/_schemas/shapes/graph-checks.ttl`. The Python checks stay in force; the shapes run beside them. Groups E and F (catalog and tool design against the graph) followed later the same day: see their results below.
 
 - **40 shapes for 41 checks.** A1 to A3 (ids), B1 to B6 (abstract journeys and slots), C1 to C14 (concrete journeys and deviations), D1 to D17 (branches and variants). Each shape's name is its check's code, and each message is the Python message word for word, so a finding can be matched by its node and its text. A Python error is a SHACL warning, as Governance decided for new shapes; a Python warning (5 checks) is SHACL information. One Python check has no shape: an unknown deviation kind. The models in `scripts/models.py` already refuse it, so a file with one never reaches the export; it stays in Python with the other format checks.
 - **Two small additions to the export.** Branches and stage variants now carry their place in their list (`dvp:order`), as stages and deviations already did. In RDF, two branches with one key, or two variants for one branch, become one node; with an order each, they show as one node with two orders, and D1 and D13 count those. The export's counts and reverse check are unchanged.
@@ -748,9 +748,30 @@ What the work found:
 
 **Not done:**
 
-- **Group E.** It needs the export to write the catalog's front-matter facts into a named graph. Not started. Group F is done as a parallel run (above).
-- **Wave 8's exit.** This needs the five runs on `main` with the same findings, and every seeded fault caught in each.
+- **Wave 8's exit for groups E and F.** Each needs five clean runs in a row on `main` (see "Wave 8 exit: counting the clean runs" below).
 - **The six wave 6 findings.** They are unchanged and still with their owners.
+
+### Wave 8 result: group E, the catalog checks (12 December 2026)
+
+The checks in `validate_catalog.py` that test the graph now also exist as SHACL shapes, in `ontologies/_schemas/shapes/catalog-checks.ttl`. The Python checks stay in force; the shapes run beside them.
+
+- **9 shapes, E1 to E9.** A specification's capability is a graph node (E1); every node an entry names in `graph_nodes` is one (E2); a capability entry has its graph node (E3) and a specification, its own or the one of a slot it fills (E4); a capability contract's capability is a graph node (E5) and has a catalog entry (E6); every rule a contract enforces that is in the graph has its `governed_by` edge (E7); every catalog entry a graph node names as a source exists (E8); and a rule, document or concept in the graph names its sources (E9, a graph check that sits in `validate_catalog.py`). Each message is the Python message word for word.
+- **What stays in Python:** front matter that does not parse or that the models refuse, ids against their path, statuses, stewards, rule and contract kinds, sources in the RAG manifests or the catalog, source paths and links, an external constraint or invariant with no source, the error codes, and a graph node's RAG sources. They read the catalog's or the RAG's own text, not the graph.
+- **The catalogs' facts.** `scripts/catalog_facts.py` builds them in memory, in the named graph `<BASE>/catalog` the plan names for group E, with their own terms (`<BASE>/vocab/catalog#`). It carries only what the shapes read: each file's id (from its path), kind and team, its `graph_nodes`, a specification's or capability contract's capability, a contract's kind and the rules it enforces. It reads the front matter as `validate_catalog.py` does: through the models, or as written where a model refuses it. Group E had no conditions of its own; the facts are handled as group F's are (in memory, never written, not in `build/rdf/`, not read by the competency queries or the graph tool), so the published export does not change.
+- **The comparison:** `scripts/compare_catalog_checks.py`. On today's catalogs both give no finding. **All 10 seeded faults are caught by both, with the same findings.** A copy for a fault holds its own graphs and catalogs and links to the rest of the repository, so the catalogs' links resolve in it as they do here.
+- **In CI as a report:** a job of its own, `catalog-parity`, that never fails CI. `validate_shapes.py` now runs E1 to E9 with the other shapes.
+
+### Wave 8 exit: counting the clean runs (12 December 2026)
+
+`scripts/parity_runs.py` reads the logs of the parity jobs in `main`'s CI runs and counts, for each group, its clean runs in a row: every job finished, no difference on the real content, every seeded fault caught by both with the same findings, no step that failed. The parity jobs never fail CI, so a green job alone says nothing.
+
+| Group | Clean runs in a row on `main` | Wave 8 exit |
+| --- | --- | --- |
+| A to D (graph checks) | 5 of 5 (12 December 2026, from `66ba31ce` to `e68884f4`) | **Met.** Wave 9 may start for these groups once Governance decides to turn their shapes into errors |
+| F (tool designs) | 1 of 5 (`e68884f4`, its first run on `main`) | Waiting for runs |
+| E (catalogs) | 0 of 5: not yet on `main` | Waiting for runs |
+
+Runs come only from pushes to `main`; none is started just to add to the count.
 
 ### Converting the competency questions
 
