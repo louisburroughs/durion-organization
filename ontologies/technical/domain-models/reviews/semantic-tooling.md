@@ -16,6 +16,7 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 - 11 December 2026 (Technical domain map, Decisions from review): The Board answered the migration questions: M1 (a) and M2 (a) as recommended; on M3 it chose none of the options: the parallel run lasts **at most five runs**. Wave 8's exit criterion follows that answer where it differs from the text below.
 - 11 December 2026 (Technical domain map, Decisions from review): The Board set the plan's **scope**. A Product Team chooses whether its own product ontology uses this structure (the models, the RDF export, shapes and queries); it is optional. This repository's own Product Team ontology, `ontologies/product-team/` (prefix `pt`), the generic Product Team that serves as the default and example, is still migrated with the other three teams' content. See "Scope" in the migration plan.
 - 11 December 2026 (Management domain map, Decisions from review): Governance decided, and The Board confirmed, **when the checks join CI**. A generated-file `--check` blocks as soon as its wave is finished (`generate_schema.py --check` now); other new checks start as reports. A new shape becomes an error after five clean runs in a row on `main`; a rewritten Python check becomes a shape error in the pull request that retires it. Competency query results never fail CI and run in a separate job, but a query file that cannot run fails the main check.
+- 12 December 2026 (Management domain map, Decisions from review): The Board, deciding for Governance, **retired the graph checks (groups A to D) in wave 9** as soon as they met the exit, without waiting for groups E and F. See "Wave 9 result" below.
 
 ## Addenda
 
@@ -700,7 +701,7 @@ Every check in `validate_graphs.py` that reads the graph's meaning now also exis
 
 What the work found:
 
-- **A crash in the Python check.** If a stage of an abstract journey has no key, `validate_graphs.py` stops with an error at the line that lists the shape's keys (line 104), before it reports anything, whenever a journey follows that shape. The shape (B3) reports the missing key. The seeded fault for B3 therefore uses an abstract journey no journey follows, where Python reports it too. The Python check is not changed here, because it is the one in force; this is for `tech-knowledge-engineering` (Ontology quality & validation tooling), and the crash goes away when wave 9 retires the check.
+- **A crash in the Python check.** If a stage of an abstract journey has no key, `validate_graphs.py` stops with an error at the line that lists the shape's keys (line 104), before it reports anything, whenever a journey follows that shape. The shape (B3) reports the missing key. The seeded fault for B3 therefore uses an abstract journey no journey follows, where Python reports it too. The Python check is not changed here, because it is the one in force; this is for `tech-knowledge-engineering` (Ontology quality & validation tooling), and the crash goes away when wave 9 retires the check (it did, on 12 December 2026).
 - **What rdflib needs to run the shapes in reasonable time.** The first full run took nine minutes. Two causes, both fixed. rdflib starts a query from whichever triple looks most selective, and `?e dv:edgeType dv:uses` looks selective but matches about 11,000 edge nodes. The shapes now leave it out wherever another fact already marks a uses edge (only uses edges have a stage link, a branch or a stage number). The branch checks also now pick out their journeys in one pass. A whole run of all shapes, S1 to S6 included, takes about a minute.
 - **An rdflib limit.** When a nested group, such as a `UNION`, sits inside `FILTER NOT EXISTS`, rdflib loses the outer query's bindings, and every deviation was reported as matching nothing. C14 is therefore written as six constraints, one per kind of deviation, with the same name and message. The shapes are harder to read than the Python, as "What stays in Python" expected; the comments say what each query checks.
 - **Inner results.** A core shape that uses `sh:node` also returns the inner shape's results as details; `validate_shapes.py` now reports only the outer result.
@@ -767,11 +768,23 @@ The checks in `validate_catalog.py` that test the graph now also exist as SHACL 
 
 | Group | Clean runs in a row on `main` | Wave 8 exit |
 | --- | --- | --- |
-| A to D (graph checks) | 5 of 5 (12 December 2026, from `66ba31ce` to `e68884f4`) | **Met.** Wave 9 may start for these groups once Governance decides to turn their shapes into errors |
+| A to D (graph checks) | 5 of 5 (12 December 2026, from `66ba31ce` to `e68884f4`) | **Met.** Retired in wave 9 the same day (see below) |
 | F (tool designs) | 1 of 5 (`e68884f4`, its first run on `main`) | Waiting for runs |
 | E (catalogs) | 0 of 5: not yet on `main` | Waiting for runs |
 
 Runs come only from pushes to `main`; none is started just to add to the count.
+
+### Wave 9 result: the graph checks, groups A to D, retired (12 December 2026)
+
+The Board, deciding for Governance, retired groups A to D as soon as they met the wave 8 exit (Management domain map, Decisions from review). Groups E and F stay in their parallel run.
+
+- **`validate_graphs.py` has two steps now.** First the format, in Python: each file loads through the models, and where the models reject a file the JSON Schema adds its messages. Then, if every file loaded, the graph checks as shapes (`graph-checks.ttl`) over the RDF export, built in memory. The Python code of the 41 checks is gone. The command, its message form (`error: <node>: <text>`) and its summary line are unchanged, so the skills, agents and READMEs that tell people to run it still hold.
+- **The shapes are errors.** A former Python error is now `sh:Violation` and fails the script and CI; a former Python warning is `sh:Warning`. In `validate_shapes.py`'s report, which never fails CI, the graph checks now show as violations.
+- **Same output.** On today's graphs the new script prints what the old one did: 4 files, 5,096 nodes, no warning, no error. A run takes about 14 seconds instead of about 3, because it builds the export; CI already installed rdflib and pySHACL for this job.
+- **The seeded faults stay, as a test of the shapes.** The Python checks' findings for each of the 49 faults, from their last run (against `main` at `40d10f24`), are kept in `ontologies/_schemas/shapes/graph-checks.seeded.yaml`. `scripts/seeded_graph_checks.py` (formerly `compare_checks.py`) plants each fault again and checks that the shapes give exactly those findings. It runs in the `seeded-faults` job, as a report that does not fail CI. The `graph-parity` job is removed: there is no Python left to compare.
+- **`parity_runs.py`** no longer counts groups A to D.
+- **One pull request for the four groups,** not one each as "Rollback" planned: their Python was one script, with groups B and C in one loop, and they met the exit together. Reverting the pull request restores all four, and `compare_checks.py` with it.
+- **The B3 crash is gone** with the Python check.
 
 ### Converting the competency questions
 

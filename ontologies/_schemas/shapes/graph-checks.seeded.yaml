@@ -1,0 +1,360 @@
+# The findings the graph checks' Python versions gave for each seeded fault, in their last run (against main
+# at 40d10f24, 12 December 2026, before wave 9 retired them). Keyed by the fault's check and description, as
+# in scripts/seeded_graph_checks.py; each finding is [level, node, text]. The shapes in graph-checks.ttl gave
+# the same findings for all 49. scripts/seeded_graph_checks.py checks that they still do. Do not edit by hand:
+# a new fault's findings are added with --record, and reviewed before they are committed.
+A1 a node whose id uses another file's prefix:
+- - error
+  - mgmt:concept/seeded-fault
+  - node mgmt:concept/seeded-fault does not use prefix 'pt:'
+A2 a node defined twice:
+- - error
+  - pt:capability/responsibility-allocation
+  - duplicate node id
+A3 an edge to a node no graph defines:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'edge pt:capability/responsibility-allocation -[relates_to]-> pt:concept/seeded-missing: unknown to node'
+A3 an edge from a node no graph defines:
+- - error
+  - pt:concept/seeded-missing
+  - 'edge pt:concept/seeded-missing -[relates_to]-> pt:capability/responsibility-allocation: unknown from node'
+B1 a slot part_of a subdomain:
+- - error
+  - mgmt:capability/common-need-identification
+  - a slot (abstract capability) is not part_of a subdomain and has no owner
+B1 a slot with an owner:
+- - error
+  - mgmt:capability/common-need-identification
+  - a slot (abstract capability) is not part_of a subdomain and has no owner
+B2 a slot no capability fills:
+- - warning
+  - mgmt:capability/common-seeded-slot
+  - slot filled by 0 capability(ies)
+B3 a stage of an abstract journey with no key:
+- - error
+  - mgmt:journey/common-seeded
+  - every stage of an abstract journey needs a unique key
+B3 two stages of the shape with one key:
+- - error
+  - bss:journey/member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/applicant-record-keeping is not used and no omit-capability deviation records it'
+- - error
+  - bss:journey/member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/non-hire-record-disposal is not used and no omit-capability deviation records it'
+- - error
+  - bss:journey/member-hiring
+  - 'stage 8: ''of: close'' is not a stage of mgmt:journey/common-member-hiring'
+- - error
+  - bss:journey/member-hiring
+  - stages are not in the abstract order (record a move-stage deviation)
+- - error
+  - mgmt:journey/common-member-hiring
+  - every stage of an abstract journey needs a unique key
+- - error
+  - mgmt:journey/mgmt-member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/applicant-record-keeping is not used and no omit-capability deviation records it'
+- - error
+  - mgmt:journey/mgmt-member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/non-hire-record-disposal is not used and no omit-capability deviation records it'
+- - error
+  - mgmt:journey/mgmt-member-hiring
+  - 'stage 8: ''of: close'' is not a stage of mgmt:journey/common-member-hiring'
+- - error
+  - mgmt:journey/mgmt-member-hiring
+  - stages are not in the abstract order (record a move-stage deviation)
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/applicant-record-keeping is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/non-hire-record-disposal is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8: ''of: close'' is not a stage of mgmt:journey/common-member-hiring'
+- - error
+  - pt:journey/member-hiring
+  - stages are not in the abstract order (record a move-stage deviation)
+- - error
+  - tech:journey/member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/applicant-record-keeping is not used and no omit-capability deviation records it'
+- - error
+  - tech:journey/member-hiring
+  - 'stage 7 (employment): shared capability bss:capability/non-hire-record-disposal is not used and no omit-capability deviation records it'
+- - error
+  - tech:journey/member-hiring
+  - 'stage 8: ''of: close'' is not a stage of mgmt:journey/common-member-hiring'
+- - error
+  - tech:journey/member-hiring
+  - stages are not in the abstract order (record a move-stage deviation)
+B4 a stage of the shape with a role:
+- - error
+  - mgmt:journey/common-member-hiring
+  - an abstract journey's stages carry no roles
+B5 a shape with a home domain:
+- - error
+  - mgmt:journey/common-member-hiring
+  - an abstract journey has no home domain
+B6 a shape that is_a another journey:
+- - error
+  - mgmt:journey/common-member-hiring
+  - an abstract journey is_a nothing
+C1 a stage `of` key in a journey that follows no shape:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - has deviations or stage 'of' keys but is_a no abstract journey
+C2 a journey that is_a two journeys:
+- - error
+  - pt:journey/member-hiring
+  - a journey is_a at most one journey, and that journey is abstract
+C2 a journey that is_a a journey that is not abstract:
+- - error
+  - pt:journey/member-hiring
+  - a journey is_a at most one journey, and that journey is abstract
+C3 a deviation with an empty reason:
+- - error
+  - pt:journey/member-hiring
+  - 'deviation 1: no reason'
+C4 a deviation with an empty decision:
+- - warning
+  - pt:journey/member-hiring
+  - add-capability at 'need' (pt:capability/responsibility-allocation) is proposed, no decision yet
+C5 a stage of the shape that appears twice:
+- - error
+  - pt:journey/member-hiring
+  - abstract stage 'budget' is neither present nor in an omit-stage deviation
+- - error
+  - pt:journey/member-hiring
+  - abstract stage 'need' appears 2 times
+- - error
+  - pt:journey/member-hiring
+  - 'stage 2 (need): bss:capability/budget-planning-advice is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 2 (need): pt:capability/operating-budget-planning is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 2 (need): slot mgmt:capability/common-need-identification is not filled by a capability of this team and no slot-unfilled deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - stages are not in the abstract order (record a move-stage deviation)
+C6 a stage of the shape that is missing:
+- - error
+  - pt:journey/member-hiring
+  - abstract stage 'close' is neither present nor in an omit-stage deviation
+- - error
+  - pt:journey/member-hiring
+  - abstract stage 'employment' appears 2 times
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): bss:capability/applicant-record-keeping is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): bss:capability/non-hire-record-disposal is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/employment-agreements is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/employment-eligibility-verification is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/new-hire-intake is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/offer-of-employment is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/pre-employment-background-check is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): slot mgmt:capability/common-hiring-within-corporate-procedures is not filled by a capability of this team and no slot-unfilled deviation records it'
+C7 two stages in the wrong order:
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): mgmt:capability/employment-agreements is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): mgmt:capability/employment-eligibility-verification is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): mgmt:capability/new-hire-intake is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): mgmt:capability/offer-of-employment is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): mgmt:capability/pre-employment-background-check is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): pt:capability/member-selection-and-hiring is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): shared capability bss:capability/applicant-record-keeping is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 7 (close): shared capability bss:capability/non-hire-record-disposal is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): bss:capability/applicant-record-keeping is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): bss:capability/non-hire-record-disposal is not in the shape and no add-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/employment-agreements is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/employment-eligibility-verification is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/new-hire-intake is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/offer-of-employment is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): shared capability mgmt:capability/pre-employment-background-check is not used and no omit-capability deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8 (employment): slot mgmt:capability/common-hiring-within-corporate-procedures is not filled by a capability of this team and no slot-unfilled deviation records it'
+- - error
+  - pt:journey/member-hiring
+  - stages are not in the abstract order (record a move-stage deviation)
+C8 a stage with no `of` and no add-stage deviation:
+- - error
+  - pt:journey/member-hiring
+  - abstract stage 'close' is neither present nor in an omit-stage deviation
+- - error
+  - pt:journey/member-hiring
+  - stage 8 'Closing of the applicant record and disposal of unsuccessful candidates' records' has no 'of' and no add-stage deviation
+C9 a stage whose `of` is not a stage of the shape:
+- - error
+  - pt:journey/member-hiring
+  - abstract stage 'close' is neither present nor in an omit-stage deviation
+- - error
+  - pt:journey/member-hiring
+  - 'stage 8: ''of: seeded'' is not a stage of mgmt:journey/common-member-hiring'
+C10 a slot nothing of the team fills:
+- - error
+  - pt:journey/member-hiring
+  - 'stage 1 (need): slot mgmt:capability/common-need-identification is not filled by a capability of this team and no slot-unfilled deviation records it'
+C11 a slot-unfilled deviation for a slot that is filled:
+- - error
+  - pt:journey/member-hiring
+  - deviation 2 (slot-unfilled at 'need') matches no real difference
+- - error
+  - pt:journey/member-hiring
+  - 'stage 1 (need): slot mgmt:capability/common-need-identification is filled, but a slot-unfilled deviation still lists it'
+C12 a capability of the shape left out:
+- - error
+  - pt:journey/member-hiring
+  - 'stage 3 (open): shared capability mgmt:capability/hiring-procedures is not used and no omit-capability deviation records it'
+C13 a capability added with no deviation:
+- - error
+  - pt:journey/member-hiring
+  - 'stage 1 (need): pt:capability/budget-tracking-and-variance is not in the shape and no add-capability deviation records it'
+C14 an add-capability deviation for a capability not used:
+- - error
+  - pt:journey/member-hiring
+  - deviation 2 (add-capability at 'need') matches no real difference
+C14 a deviation recorded twice:
+- - error
+  - pt:journey/member-hiring
+  - deviation 2 (add-capability at 'need') matches no real difference
+C14 an omit-stage deviation for a stage that is present:
+- - error
+  - pt:journey/member-hiring
+  - deviation 2 (omit-stage at 'need') matches no real difference
+C14 an add-stage deviation for a stage that is not added:
+- - error
+  - pt:journey/member-hiring
+  - deviation 2 (add-stage at 'need') matches no real difference
+D1 a branch key that is not a slug:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - branch key 'Above Limit' is not a unique slug
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'stage 4: variant for undeclared branch ''above-limit-purchase'''
+- - warning
+  - pt:journey/product-purchase-to-payment
+  - uses mgmt:capability/above-limit-purchase-decision with branch text but the journey declares no branches
+D1 two branches with one key:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - branch key 'above-limit-purchase' is not a unique slug
+D2 a branch with an empty `when`:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - branch above-limit-purchase has no 'when'
+D3 a branch whose stages do not fit:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'branch above-limit-purchase: stages 9 to 4 do not fit the journey''s 7 stages'
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'stage 4: variant for undeclared branch ''above-limit-purchase'''
+- - warning
+  - pt:journey/product-purchase-to-payment
+  - uses mgmt:capability/above-limit-purchase-decision with branch text but the journey declares no branches
+D4 a branch that rejoins before its end:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'branch above-limit-purchase: rejoins must be false or a stage after 4'
+D5 a branch with an empty decision:
+- - warning
+  - pt:journey/product-purchase-to-payment
+  - branch above-limit-purchase is proposed, no decision yet
+D6 a branched edge in a journey with no branches:
+- - warning
+  - pt:journey/member-hiring
+  - uses bss:capability/application-intake with branch text but the journey declares no branches
+D7 a branched edge naming an undeclared branch:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'uses pt:capability/product-purchasing: branch ''seeded'' is not declared'
+D8 a branched edge outside its branch's stages:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'uses mgmt:capability/above-limit-purchase-decision: stage 2 is outside branch above-limit-purchase (4 to 4)'
+D9 a branched edge with neither `replaces` nor `adds`:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'uses mgmt:capability/above-limit-purchase-decision on branch above-limit-purchase: needs exactly one of ''replaces'' or ''adds: true'''
+D9 a branched edge with both `replaces` and `adds`:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'uses mgmt:capability/above-limit-purchase-decision on branch above-limit-purchase: needs exactly one of ''replaces'' or ''adds: true'''
+D10 a branched edge replacing what is not used at its stage:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'uses mgmt:capability/above-limit-purchase-decision on branch above-limit-purchase: replaces pt:capability/budget-tracking-and-variance, which is not used unbranched at stage 4'
+D11 a branch omitting what is not used in its stages:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - branch above-limit-purchase omits mgmt:capability/team-spend-reporting, which is not used unbranched in its stages
+D12 a variant for an undeclared branch:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'stage 4: variant for undeclared branch ''seeded'''
+D13 two variants for one branch:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'stage 4: two variants for branch above-limit-purchase'
+D14 a variant outside its branch's stages:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'stage 3: variant for branch above-limit-purchase is outside its stages'
+D15 a variant role that is not an Actor:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - 'stage 4: variant role pt:capability/product-purchasing is not an Actor node'
+D16 a variant that changes nothing:
+- - warning
+  - pt:journey/product-purchase-to-payment
+  - 'stage 4: variant for branch above-limit-purchase changes nothing'
+D17 a branch nothing uses:
+- - error
+  - pt:journey/product-purchase-to-payment
+  - branch seeded-branch is used by no edge, variant or omits

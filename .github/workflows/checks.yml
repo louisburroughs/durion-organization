@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           case "${{ matrix.group }}" in
-            graphs)  # knowledge graphs, schema, agents, capability maps
+            graphs)  # knowledge graphs (format, then the graph-check shapes), schema, agents, capability maps
               python scripts/validate_graphs.py
               python scripts/generate_schema.py --check
               python scripts/generate_agents.py --check
@@ -67,7 +67,8 @@ jobs:
 
   shacl-shapes:
     # New shapes start as warnings and never fail CI (Governance, 11 December 2026). A shape group becomes an
-    # error after five clean runs in a row on main.
+    # error after five clean runs in a row on main; the graph checks (A to D) did, and fail CI through
+    # validate_graphs.py in the checks job, so this report shows them as violations too.
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
     steps:
@@ -80,26 +81,12 @@ jobs:
       - name: SHACL shapes over the graphs, the catalogs and the tool designs (warnings, report only)
         run: python scripts/validate_shapes.py
 
-  graph-parity:
-    # Wave 8 of the semantic-tooling migration: the parallel run. The Python graph checks stay in force; this
-    # compares them with their SHACL versions on the graphs and does not fail CI. The Board set the parallel
-    # run at five runs at most (M3, 11 December 2026).
-    runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
-        run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
-      - name: Graph checks and their shapes give the same findings (report only)
-        run: python scripts/compare_checks.py
-
   seeded-faults:
-    # Wave 8: each graph check and its shape must both catch every seeded fault (a copy of the graphs with one
-    # deliberate error). Its own job, because it takes several minutes; a report that never fails CI. The
-    # faults are shared by four parallel jobs (--shard K/4); the real graphs are compared in shard 1 only.
+    # The graph checks (groups A to D) are SHACL shapes since wave 9 (The Board, for Governance, 12 December
+    # 2026); validate_graphs.py runs them in the checks job above. This job plants each seeded fault (a copy of
+    # the graphs with one deliberate error) and checks that the shapes still give the findings the retired
+    # Python checks gave (graph-checks.seeded.yaml). Its own job, because it takes a few minutes; a report
+    # that never fails CI. The faults are shared by four parallel jobs (--shard K/4).
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
     strategy:
@@ -114,9 +101,9 @@ jobs:
           python-version: "3.12"
       - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
         run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
-      - name: Seeded faults caught by both (report only)
+      - name: Seeded faults give the recorded findings (report only)
         continue-on-error: true
-        run: python scripts/compare_checks.py --seeded --shard ${{ matrix.shard }}/4
+        run: python scripts/seeded_graph_checks.py --shard ${{ matrix.shard }}/4
 
   catalog-parity:
     # Wave 8, group E: the checks of validate_catalog.py that test the graph, compared with their SHACL versions
