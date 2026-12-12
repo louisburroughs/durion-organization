@@ -786,6 +786,16 @@ The Board, deciding for Governance, retired groups A to D as soon as they met th
 - **One pull request for the four groups,** not one each as "Rollback" planned: their Python was one script, with groups B and C in one loop, and they met the exit together. Reverting the pull request restores all four, and `compare_checks.py` with it.
 - **The B3 crash is gone** with the Python check.
 
+### Side step result: the graph tool (12 December 2026)
+
+The side step is done: the RDF export loads into an Oxigraph store, and the store holds all of it.
+
+- **`scripts/graph_store.py`** writes the export as `export_rdf.py` does, loads `build/rdf/knowledge-graph.ttl` into a store in `build/oxigraph/` (not committed, replaced on each run), and compares 25 counts, each counted in the store with SPARQL and in the export with rdflib: every triple, the resources of each node type, the definition records, the qualified edge nodes and the triples of each edge type. Today: **154,560 triples and 5,096 nodes, all 25 counts equal.** It takes about 9 seconds. There is no separate loader.
+- **Only the published export is loaded.** The private facts of the tool designs and the catalogs are never in the store, as group F's third condition requires.
+- **Browsing.** With the Oxigraph command-line tool, `oxigraph serve-read-only --location build/oxigraph` opens a SPARQL query page at `http://localhost:7878`. The tool is not needed for the script; it is installed with `cargo install oxigraph-cli` or run from the project's Docker image, and its version should be a 0.5 release, as pyoxigraph's is (not tried here). Results show as tables, not as a picture, as Component sourcing noted.
+- **In CI as a report:** a job of its own, `graph-store`, that uses an in-memory store (`--memory`) and never fails CI, as Governance's rule for a new check asks. No check depends on it.
+- **The library:** pyoxigraph 0.5.14, the Python package of Oxigraph, licensed MIT or Apache-2.0 (read from its package metadata). Pinning that version is Component sourcing's call (`tech-architecture-standards`), as it was for rdflib and pySHACL; it is a point to confirm.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.

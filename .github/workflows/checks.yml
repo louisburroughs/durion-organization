@@ -65,6 +65,23 @@ jobs:
       - name: RDF export matches the graphs (report only)
         run: python scripts/export_rdf.py
 
+  graph-store:
+    # The graph tool (the semantic-tooling migration's side step): the RDF export loaded into an Oxigraph store,
+    # in memory, and its counts compared with the export's. The Board allowed it in CI (12 December 2026); as a
+    # new check it is a report that never fails CI (Governance, 11 December 2026). Only the published export is
+    # loaded, never the private tool-design or catalog facts.
+    runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML, Pydantic, rdflib and pyoxigraph
+        run: python -m pip install pyyaml "pydantic==2.13.5" "rdflib==7.6.0" "pyoxigraph==0.5.14"
+      - name: Oxigraph store holds the export (report only)
+        run: python scripts/graph_store.py --memory
+
   shacl-shapes:
     # New shapes start as warnings and never fail CI (Governance, 11 December 2026). A shape group becomes an
     # error after five clean runs in a row on main; the graph checks (A to D) did, and fail CI through
