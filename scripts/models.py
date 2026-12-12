@@ -255,6 +255,22 @@ def unlisted_keys(graph: GraphFile) -> list[str]:
     return found
 
 
+# PyYAML's C parser (libyaml) reads the graph files about six times faster than its
+# pure-Python one and gives the same data; fall back where libyaml is not built in.
+_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+_DUMPER = getattr(yaml, "CSafeDumper", yaml.SafeDumper)
+
+
+def read_yaml(path):
+    """The data of a YAML file, read with the fastest safe loader available."""
+    return yaml.load(pathlib.Path(path).read_text(), Loader=_LOADER)
+
+
+def write_yaml(data) -> str:
+    """YAML text for data, as yaml.safe_dump(sort_keys=False, allow_unicode=True) writes it."""
+    return yaml.dump(data, Dumper=_DUMPER, sort_keys=False, allow_unicode=True)
+
+
 def validation_messages(err: ValidationError) -> list[str]:
     return [f"{'/'.join(map(str, e['loc']))}: {e['msg']}" for e in err.errors()]
 
@@ -263,7 +279,7 @@ def main() -> int:
     failures, total_nodes, total_edges = 0, 0, 0
     for path in graph_paths():
         rel = path.relative_to(ROOT)
-        raw = yaml.safe_load(path.read_text()) or {}
+        raw = read_yaml(path) or {}
         try:
             g = load(raw)
         except ValidationError as err:
