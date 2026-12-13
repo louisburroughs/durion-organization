@@ -818,7 +818,7 @@ The Board asked for four things left after wave 9. What was done:
 3. **The runner changes left from wave 7** (competency-queries README, version 0.9.0): an expected file may leave `must_contain` empty when `must_not_contain` is filled (the "no link" form); `kind` must be `dependency`, `impact` or `placement` (five Business Support files used the question's own wording and now give the nearest kind, quoting it in the note); and `--check-files` warns when a journey filter names a journey that uses none of the starts. The `?start` column was already adopted in version 0.8.0. No expected file was rewritten into the "no link" form: that is for the owning agents (for example `bss-product-purchase-01`).
 4. **The guideline text is drafted**, all *Proposed*, citing The Board's decision of 11 December 2026: guide 3 ("Derived edges are not authored facts"), guide 6 (test by query where the kind allows; two new rows in "Checks to run"), guide 8 (step 10 item 4, step 18, step 20 item 5) and rule 25 on the one-page summary. It waits for the Standards subdomain's approval.
 
-Not done: the 303 group G findings are not reviewed; group G has no decision on when it becomes an error.
+**Review of the 303 findings (13 December 2026):** the 27 domain agents reviewed them in two rounds and The Board decided the graph changes; no group G finding is left. Group G becomes an error after five clean runs in a row on `main` (The Board, for Governance). The outcome and what is still open are in [`contract-tables/README.md`](contract-tables/README.md#outcome).
 
 ### Converting the competency questions
 

@@ -25250,12 +25250,6 @@ edges:
       basis: "ontologies/technical/domain-models/journey-map.md (transfer to a Product Team, stages 3 and 7); tech:catalog/policy/transfer-needs-selection-by-the-receiving-team"
       note: "The receiving team's selection comes before the transfer outcome is reported and taken in; mere order (intake does not test the selection)."
   - from: pt:capability/member-exchange
-    to: mgmt:capability/advancement-outcome-intake
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/employee-transfer-between-teams)"
-      note: "Stage 1 before stage 2 of mgmt:journey/employee-transfer-between-teams; mere order. The journey records that no Human Resources capability receives the move explicitly."
-  - from: pt:capability/member-exchange
     to: pt:capability/consensus-decision-making
     type: requires
     props:
@@ -26789,12 +26783,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md; both context maps, row 'coaching'"
       note: "Same stage, 'with coaching and advice where asked'; neither produces a precondition of the other."
-  - from: pt:capability/tmlu-review
-    to: bss:capability/disagreement-mediation
-    type: parallel_with
-    props:
-      basis: "plan for pt:journey/member-removal, stage 1"
-      note: "Same stage, where the members ask for conflict coaching and advice; neither produces a precondition of the other."
   - from: pt:subdomain/customer-success-accounts
     to: bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
     type: documented_by
@@ -29549,12 +29537,6 @@ edges:
       basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/existing-product-ontology-build stage 9)"
       note: "Both at stage 9, 'Reuse of shared semantic models'."
   - from: pt:capability/shared-asset-dependency-tracking
-    to: pt:capability/shared-model-registration
-    type: requires
-    props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/shared-asset-dependency-tracking.md"
-      note: "A dependency on a shared model is recorded only for an adoption approved in Shared model registration (precondition 1); tech:journey/shared-model-reuse records the dependency (stage 4) after adoption (stage 3)."
-  - from: pt:capability/shared-asset-dependency-tracking
     to: pt:capability/mcp-catalog-generation
     type: triggers
     props:
@@ -30176,12 +30158,6 @@ edges:
       basis: "ontologies/product-team/domain-models/journey-map.md (Choosing and reviewing sales channels); pt:catalog/contract/sales-channel-selection"
       note: "Stage 1 before stage 2; not requires, because the journey also starts for a new product when no findings can exist."
   - from: pt:capability/sales-channel-selection
-    to: pt:capability/consensus-decision-making
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/consensus-decision-making (Inputs)"
-      note: "Stage 2 before stage 3: the channel proposal is the matter the team decides; the consensus contract takes a matter from any domain, so not requires."
-  - from: pt:capability/sales-channel-selection
     to: pt:capability/campaign-management
     type: precedes
     props:
@@ -30401,12 +30377,6 @@ edges:
       note: "People inputs reach the draft budget through the forecast."
   - from: pt:capability/operating-budget-planning
     to: bss:capability/budget-and-limit-guidance
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)"
-      note: "The budget is drafted first; Business Support advises and gives limit guidance on the draft before the team's consensus."
-  - from: pt:capability/operating-budget-planning
-    to: bss:capability/budget-planning-advice
     type: precedes
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)"
@@ -31524,3 +31494,39 @@ edges:
   - from: pt:capability/marketing-material-compliance-check
     to: pt:specification/marketing-material-compliance-check
     type: documented_by
+  - from: pt:capability/member-exchange
+    to: mgmt:capability/advancement-outcome-intake
+    type: triggers
+    props:
+      basis: "Human Resources 10 (Management steward survey); member-exchange contract, guarantee 7"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-089, G2-264)"
+  - from: pt:capability/customer-off-boarding
+    to: bss:capability/subscription-end-data-handling
+    type: requires
+    props:
+      basis: "customer-off-boarding contract, precondition 3; agreed by Data Management & Security in round 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-083)"
+  - from: pt:capability/campaign-management
+    to: pt:capability/marketing-material-compliance-check
+    type: requires
+    props:
+      basis: "campaign-management contract, guarantee 10"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-088)"
+  - from: pt:capability/responsibility-allocation
+    to: pt:capability/consensus-decision-making
+    type: triggers
+    props:
+      basis: "responsibility-allocation contract, guarantee 2; context-map row commitments & gaps"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-099)"
+  - from: pt:capability/product-continuity-planning
+    to: pt:capability/team-vendor-exit-planning
+    type: triggers
+    props:
+      basis: "pt-111 (open register); edge type triggers chosen by The Board"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-094)"
+  - from: pt:capability/product-retirement-execution
+    to: bss:capability/contract-ending-and-transfer-support
+    type: requires
+    props:
+      basis: "Product Evolution 12 (Product Team steward survey)"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-096)"

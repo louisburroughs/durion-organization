@@ -133,7 +133,6 @@ Failures of the advice itself are defined by `bss:catalog/contract/budget-planni
 
 | `pt:capability/operating-budget-planning` | requires | `pt:capability/revenue-and-cost-forecasting` | Precondition 4: the draft is made from the forecast alone (Finance 6). Not yet in the graph |
 | `pt:capability/operating-budget-planning` | precedes | `bss:capability/budget-and-limit-guidance` | Guarantee 8: the guidance comes on the draft (Finance 5). Not yet in the graph |
-| `pt:capability/operating-budget-planning` | precedes | `bss:capability/budget-planning-advice` | The budget is drafted here, then Business Support advises on the draft, then the team agrees it by consensus (steward survey, Finance 5) |
 | `pt:capability/operating-budget-planning` | triggers | `mgmt:capability/team-and-consolidated-bookkeeping` | Guarantee 10: the agreed budget is sent to the books (Finance 8), as the event `agreed-budget-handed-over` (pt2-027). Not yet in the graph |
 
 Removed by the decision of 5 December 2026 (the need is not agreed by a consensus of its own before the check): the row in which this capability `requires` `pt:capability/consensus-decision-making`. No typed edge is reported to `bss:capability/budget-planning-advice` (same stage). The advice starts on the team's separate request, so it is not triggered; it works on this capability's draft, so the two are not parallel; and no source says the check cannot end without it. Left to Business Support's contract.

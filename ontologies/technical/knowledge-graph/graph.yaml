@@ -21892,12 +21892,6 @@ edges:
     props:
       basis: "tech:journey/shared-vendor-reselection"
       note: "Stage 4 before stage 6. Mere order."
-  - from: tech:capability/recommended-component-watch
-    to: mgmt:capability/supplier-risk-and-exit-planning
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 1)"
-      note: "Same stage 1 of tech:journey/shared-vendor-reselection; no source says either waits for or gives the other anything."
   - from: tech:capability/cross-team-migration-method
     to: tech:capability/mandatory-change-tooling
     type: precedes
@@ -22169,12 +22163,6 @@ edges:
       basis: "tech:catalog/contract/recommended-component-watch, Outputs ('for warning adopters'); bss journey-map stages"
       note: "Order only: stage 1 before stage 3; a fault can also come from Vulnerability tracking, so not requires."
   - from: tech:capability/component-advisory-and-withdrawal
-    to: bss:capability/vulnerability-tracking
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, Remediating a known vulnerability, stage 3"
-      note: "Same stage (3); no context-map row carries a confirmed fault between them."
-  - from: tech:capability/component-advisory-and-withdrawal
     to: bss:capability/security-risk-assessment
     type: parallel_with
     props:
@@ -22235,24 +22223,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: tech:capability/mcp-specification-tracking
-    to: tech:capability/technology-scouting
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/technology-scouting"
-      note: "Both in stage 1 of tech:journey/technology-scouting-to-experiment; no source shows either using the other's output."
-  - from: tech:capability/mcp-specification-tracking
-    to: tech:capability/model-provider-watch
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md"
-      note: "Both in stage 1, watching two different outside sources; no source shows either using the other's output."
-  - from: tech:capability/mcp-specification-tracking
-    to: tech:capability/research-agenda-setting
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md"
-      note: "Order only, stage 1 then stage 2; no context-map row carries a change from MCP tool generation to Technology research & experiments, so not requires or triggers."
   - from: tech:capability/technology-scouting
     to: tech:capability/research-agenda-setting
     type: precedes
@@ -26207,3 +26177,21 @@ edges:
   - from: tech:capability/placed-person-admission
     to: tech:specification/placed-person-admission
     type: documented_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: bss:capability/off-boarding-process-development
+    type: requires
+    props:
+      basis: "customer-off-boarding-automation-tooling contract, precondition 1; agreed by Business Support Legal in round 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-112)"
+  - from: tech:capability/cross-context-validation
+    to: tech:capability/reuse-readiness-assessment
+    type: precedes
+    props:
+      basis: "cross-context-validation contract, guarantee 7; AI & Agent Engineering 11; journey innovation-generalization-and-validation, stage 3 before stage 4"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-109)"
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:capability/team-process-improvement
+    type: requires
+    props:
+      basis: "Team Management 13 (Technical steward survey); cross-team-improvement-sharing contract, precondition 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-111)"
