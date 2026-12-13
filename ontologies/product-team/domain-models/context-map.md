@@ -231,7 +231,7 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 58 interfaces with 17 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 61 interfaces with 17 subdomains (1 more in the table not drawn)" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Management Team
@@ -290,6 +290,9 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Membership & hiring | Requests for an unpublished role | Out to the Management Team |
 | Membership & hiring | Notice that Product portfolio management is forming the team's first members or rebuilding the team, which starts the team's cooperation (The Board, 13 December 2026, contract-table review G1-104, G1-105) | Into the Product Team |
 | Membership & hiring | Members' objections to a rebuild, with reasons; answers on record | Two-way |
+| Membership & hiring | The team's account for a rebuild: how many members remain, which responsibilities are held or left uncovered, and what the product needs to stay supported; no member is named unless the account cannot be given otherwise (The Board, 13 December 2026) | Out to the Management Team |
+| Membership & hiring | Each formed member who has joined the team: the person's identity and published role, once the joining is recorded (The Board, 13 December 2026) | Into the Product Team |
+| Membership & hiring | Notice that the formation or rebuild has ended and membership decisions are the team's again: the team can reach consensus and the formed members' TMLUs are agreed (Strategy & Governance 12 and 4) (The Board, 13 December 2026) | Into the Product Team |
 | Membership & hiring | Notice of any departure (in a termination, when the member is told) | Into the Product Team |
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into the Product Team |
 | Responsibilities & TMLUs | The fact of a long absence, and notice of return or non-return (never the reason) | Into the Product Team |

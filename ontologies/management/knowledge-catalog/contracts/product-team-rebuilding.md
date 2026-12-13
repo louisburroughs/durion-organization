@@ -31,7 +31,7 @@ Promises a Product Team that has lost most of its people that members are chosen
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | That a Product Team has lost most of its people | A fact about a team. Open: what "most" means and who reports it | Open (Product portfolio management in the candidate journeys) | no | always |
-| What remains of the team | Which responsibilities and product knowledge are still covered, and by how many members | Product succession & continuity (Product Team); held there | yes (it concerns the remaining members) | always |
+| What remains of the team | Which responsibilities and product knowledge are still covered, and by how many members; no member is named unless the account cannot be given otherwise | Membership & hiring (Product Team), on the context-map row "The team's account for a rebuild" (The Board, 13 December 2026); held there | yes (it concerns the remaining members) | always |
 | The technical skills the product needs | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
 | Members available for transfer | The counts-and-consent view Transfer candidate availability gives a selecting team, for a team that has lost most of its people; the member must agree (Human Resources 10); it never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle; the Technical Team's policy point 3, tech3-049). The Chief technology officer asks for and reads the view, with the Portfolio steward contributing (The Board, R-54, 10 December 2026). The row Advancement & transfer pathways to Product portfolio management is drawn; its cross-domain contract and event are `tech-talent-development`'s to write (tech3-014) | Advancement & transfer pathways (Technical Team; `tech:capability/transfer-candidate-availability`); held there | yes | when a member is sought by transfer |
 
@@ -39,8 +39,8 @@ Promises a Product Team that has lost most of its people that members are chosen
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The member chosen for the team | The identity of the person chosen and the published role. Open: no context-map row carries it (open question 1) | Talent acquisition, when the person is not yet an employee; Membership & hiring (Product Team) | yes; held in Talent acquisition and in the team |
-| That the team has resumed its own selection and hiring | A fact about a team | Membership & hiring (Product Team) | no |
+| The member chosen for the team | The identity of the person chosen and the published role, once the joining is recorded; to the team on the context-map row "Each formed member who has joined the team" (The Board, 13 December 2026) | Talent acquisition, when the person is not yet an employee; Membership & hiring (Product Team) | yes; held in Talent acquisition and in the team |
+| That the team has resumed its own selection and hiring | The notice that the rebuild has ended: the team can reach consensus and the formed members' TMLUs are agreed (Strategy & Governance 12 and 4) | Membership & hiring (Product Team), on the context-map row "Notice that the formation or rebuild has ended" (The Board, 13 December 2026) | no |
 | Whether a team is being rebuilt or selects for itself | A fact about a team | Membership & hiring (Product Team); Product portfolio management | no |
 
 ## Preconditions
@@ -51,7 +51,7 @@ Promises a Product Team that has lost most of its people that members are chosen
 ## Guarantees
 
 1. Members are chosen for the team in Product portfolio management until the team can select and hire for itself again ("A team that has lost most of its people is rebuilt until it hires for itself again").
-2. When rebuilding ends, the team has enough members to run its product and has resumed its own selection and hiring (the same scenario). Open: what shows it.
+2. When rebuilding ends, the team has enough members to run its product and has resumed its own selection and hiring (the same scenario). The notice on the context-map row "Notice that the formation or rebuild has ended" shows it (The Board, 13 December 2026); who judges that the team can reach consensus is Open.
 3. Once the team has resumed its own selection and hiring, no further member is chosen for it ("Once the team hires for itself again, no further member is chosen for it").
 4. Rebuilding employs nobody and ends nobody's employment: a person chosen who is not yet an employee is taken on in Talent acquisition ("Rebuilding employs nobody and ends nobody's employment").
 5. The choice of a member is made by the holder of a role; no AI agent chooses a member ("The choice of a member is made by a person"; rests on the capability's candidate mode).
@@ -99,7 +99,7 @@ Outside this journey, and not reported as edges: the graph relates the capabilit
 
 ## Open questions
 
-1. Settled (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries it yet.
+1. Settled (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries that hand-over inside the Management Team yet. The member reaches the team on the row "Each formed member who has joined the team" (The Board, 13 December 2026).
 2. Settled in part (Strategy & Governance 12): the choice passes back to the team when it can reach consensus. Whether a decision to rebuild is taken as such is still open.
 3. Whether the remaining members take part in the choice (entry, open question 4).
 4. Whether the hire approval, the offer and the checks apply to a person chosen here or to a transfer (Management domain map, open question 8, fifth item).
