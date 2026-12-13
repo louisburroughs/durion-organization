@@ -1,5 +1,5 @@
 ---
-id: tech:rag/research-note-durion-workspace-reverse-engineering
+id: tech:rag/research-note-positivity-ontology-repository-reverse-engineering
 kind: research-note
 status: draft
 owner: TBD
@@ -7,11 +7,11 @@ reviewed: 2026-12-02
 journeys: []
 ---
 
-> **Evidence, not policy, and not a model to copy.** What reverse engineering the `durion` workspace (Positivity's hub) as a product ontology found, read on 2026-12-02 (durion `7506711`, backend `durion-positivity-backend` `f1b5223`). Counts drift; check before relying on one. It decides nothing and asks for no change to durion. Moved here from the product-ontology guidelines' appendix on 13 December 2026 (The Board): the guidelines may weigh it as evidence but do not point to Positivity as their example, because Positivity is to be improved by applying the guidelines, and citing it as the model would make the two rest on each other.
+> **Evidence, not policy, and not a model to copy.** What reverse engineering the `durion` repository, Positivity's ontology repository, as a product ontology found, read on 2026-12-02 (durion `7506711`, backend `durion-positivity-backend` `f1b5223`). Counts drift; check before relying on one. It decides nothing and asks for no change to durion. Moved here from the product-ontology guidelines' appendix on 13 December 2026 (The Board): the guidelines may weigh it as evidence but do not point to Positivity as their example, because Positivity is to be improved by applying the guidelines, and citing it as the model would make the two rest on each other.
 
-# Reverse engineering the durion workspace (Positivity)
+# Reverse engineering Positivity's ontology repository (durion)
 
-[durion](https://github.com/louisburroughs/durion) is the Positivity workspace: the hub for its ADRs, domain business rules, delivery capabilities, agent configuration and a generated navigation index. Its runtime assistant material lives in [durion-positivity-backend](https://github.com/louisburroughs/durion-positivity-backend). It predates the product-ontology guidelines, follows OKF v0.2 rather than v0.3, and mixes current, stale, generated and historical material.
+[durion](https://github.com/louisburroughs/durion) is Positivity's ontology repository, which is to be fixed by applying the product-ontology guidelines; its name is the repository's, not the company's (Durion, the company, manages all the repositories). It is the hub for Positivity's ADRs, domain business rules, delivery capabilities, agent configuration and a generated navigation index. Its runtime assistant material lives in [durion-positivity-backend](https://github.com/louisburroughs/durion-positivity-backend). It predates the product-ontology guidelines, follows OKF v0.2 rather than v0.3, and mixes current, stale, generated and historical material.
 
 ## Artifact map
 

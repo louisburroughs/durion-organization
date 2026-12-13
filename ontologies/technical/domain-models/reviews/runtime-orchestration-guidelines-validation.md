@@ -33,7 +33,7 @@ Three rules of this repository set the bar:
 | Feedback loop to the ontology (§8) | Guide 8, step 21; guide 3, change control; rule 5 | New: a decision's outcome can propose changes, never make them |
 | Evaluation metrics, shadow mode, rollout by risk (§9, §10) | Guide 6, measures; guide 8, step 22 | New |
 | Telemetry retention and data minimisation (§6, §12) | Guide 4 (research data rules), guide 6, record keeping | New: needs Business Support's security and privacy policies |
-| ADR-0068 in `durion` (Jev question tagging, accepted 30 September 2026) | None directly: evidence only (see below) | Not copied and not cited as a reference: it is checked as evidence in step 1 |
+| ADR-0068 in `durion`, Positivity's ontology repository (Jev question tagging, accepted 30 September 2026) | None directly: evidence only (see below) | Not copied and not cited as a reference: it is checked as evidence in step 1 |
 
 ## Validation steps
 
