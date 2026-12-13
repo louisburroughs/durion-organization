@@ -84,8 +84,8 @@ Report only; proposed, not in a graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/product-team-rebuilding` | triggers | `pt:capability/team-rebuild-cooperation` | Precondition 1: the trigger of `pt:journey/team-rebuild` is Product portfolio management rebuilding the team |
-| `mgmt:capability/venture-establishment` | triggers | `pt:capability/team-rebuild-cooperation` | Precondition 1: the same trigger, for a new team's first members |
+| `mgmt:capability/product-team-rebuilding` | triggers (proposal, not decided) | `pt:capability/team-rebuild-cooperation` | Precondition 1: the trigger of `pt:journey/team-rebuild` is Product portfolio management rebuilding the team |
+| `mgmt:capability/venture-establishment` | triggers (proposal, not decided) | `pt:capability/team-rebuild-cooperation` | Precondition 1: the same trigger, for a new team's first members |
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/member-selection-and-hiring` | Guarantee 4: the team's own selection and hiring resume after the return (`mgmt:journey/product-team-rebuild`, stage 6). Whether it also runs during the rebuild is open (open question 5), so not `requires` |
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/technical-team-member-selection` | Stage 1 before stage 5 of `bss:journey/new-team-hiring-readiness`; mere order |
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/new-member-onboarding` | Guarantee 3: formed members are passed on to onboarding (`pt:journey/team-rebuild`, stages 1 and 2) |

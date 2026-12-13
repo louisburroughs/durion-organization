@@ -87,11 +87,12 @@ Guarantees 2 and 3 rest on the graph's mode and mode reason, which are candidate
 
 ## Related capabilities
 
-Edges to capabilities of `mgmt:journey/long-absence` only.
+Edges to capabilities of `mgmt:journey/long-absence`, and one edge that rests on the steward survey (Team Management 9), at the end of the table.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `mgmt:capability/leave-administration` | precedes | `bss:capability/responsibility-cover-planning` | Notice of the absence and the leave rights (stages 1 and 2) come before cover in the team (stage 3); `bss:journey/long-absence-cover` "Comes from: Leave administration". Not `requires`: precondition 2 needs only that the team knows of the absence, and the leave administration contract leaves any notice to the team Open; the capability is also used with no absence |
+| `bss:capability/responsibility-cover-planning` | precedes | `bss:capability/operating-budget-management` | Guarantee 7: when no present member can cover, the team makes its own budget check before its consensus between a staffing need and outside help (steward survey, Team Management 9; graph edge resting on it). Mere order: this capability makes neither decision |
 
 Not reported: `parallel_with` the other teams' capabilities of stage 3 (`pt:capability/long-absence-cover`, `tech:capability/responsibility-cover-planning`, `mgmt:capability/responsibility-deputy-cover`). For one absence only the absent member's own team acts, so they are alternatives, not parallel work; no source relates them. No edge to `mgmt:capability/well-being-programmes`, `mgmt:capability/payroll-processing` or `mgmt:capability/benefits-administration`: nothing of the cover reaches them.
 

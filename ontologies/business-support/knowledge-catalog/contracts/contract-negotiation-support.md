@@ -73,6 +73,7 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | --- | --- | --- | --- |
 | `bss:capability/ip-assignment-preparation` | precedes | `bss:capability/contract-negotiation-support` | Stage 2 before stage 3. Order only |
 | `bss:capability/contract-negotiation-support` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature" |
+| `bss:capability/contract-negotiation-support` | precedes | `bss:capability/contract-drafting` | Steward survey Legal 5: drafting and negotiation alternate (first draft before negotiation, final draft after it); guarantee 6 |
 
 No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. With `bss:capability/contract-drafting`, Legal 5 settles that the two alternate (guarantee 6); the graph change this needs is in the survey knock-on notes for `bss-legal`.
 

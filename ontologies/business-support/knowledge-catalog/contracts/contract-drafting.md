@@ -95,10 +95,12 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | --- | --- | --- | --- |
 | `bss:capability/ip-assignment-preparation` | precedes | `bss:capability/contract-drafting` | Stage 2 before stage 3. Order only, and questioned (the IP clauses of a draft are an input to the assignment) |
 | `bss:capability/contract-drafting` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature". Not reported as `requires` from this side: that capability's contract is being written in the same run |
+| `bss:capability/contract-drafting` | requires | `mgmt:capability/sanctions-and-export-screening` | Steward survey Risk & Compliance 12: contract drafting requires the party's screening result. Applies in every journey that drafts, not only the one above |
+| `bss:capability/contract-negotiation-support` | precedes | `bss:capability/contract-drafting` | Steward survey Legal 5: drafting and negotiation alternate (first draft before negotiation, final draft after it); the graph records the order to the final draft |
 
 No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. Legal 5 settles the order with negotiation: drafting and negotiation alternate, so neither simply precedes the other; the graph change this needs is in the survey knock-on notes for `bss-legal`.
 
-Edges the graph does not yet hold, after pass 2 of the survey knock-on: this capability `requires` `mgmt:capability/sanctions-and-export-screening` (Risk & Compliance 12); and at stage 4 of `bss:journey/vendor-dependency-preparation` it sits beside `bss:capability/renewal-and-exit-advice` rather than `bss:capability/data-loss-recovery-support` (Procurement Advisory 8).
+Edges the graph does not yet hold, after pass 2 of the survey knock-on: at stage 4 of `bss:journey/vendor-dependency-preparation` it sits beside `bss:capability/renewal-and-exit-advice` rather than `bss:capability/data-loss-recovery-support` (Procurement Advisory 8).
 
 ## Links
 
