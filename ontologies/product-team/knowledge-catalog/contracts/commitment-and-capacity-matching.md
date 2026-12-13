@@ -97,9 +97,9 @@ Edges to capabilities of `pt:journey/operating-budget-setting` only.
 | --- | --- | --- | --- |
 | `pt:capability/roadmap-prioritization` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 1 before stage 2; the context map carries "roadmap items" from Product roadmap & improvement to Project management. Order only: the planned work is made in Work planning, which this journey does not use |
 | `pt:capability/commitment-and-capacity-matching` | parallel_with | `bss:capability/team-usage-reporting` | Both are in stage 2; no source orders them or relates them |
-| `pt:capability/commitment-and-capacity-matching` | precedes | `pt:capability/operating-budget-planning` | Stage 2 before stage 4. Order only: the draft budget takes the forecast, not the matching (steward survey, Finance 6) |
+| `pt:capability/commitment-and-capacity-matching` | precedes | `pt:capability/revenue-and-cost-forecasting` | People inputs reach the draft budget through the forecast, and Operating budget planning requires only the forecast (Product Team steward survey, Finance 6). Replaces the earlier `precedes` to `pt:capability/operating-budget-planning`. Order only |
 
-Not reported: an edge to `pt:capability/revenue-and-cost-forecasting`, `pt:capability/revenue-expectation-forecasting` or `pt:capability/capacity-and-cost-planning` (stage 1; the last is production capacity, in DevOps): no source relates them to the matching. No edge to the Business Support advice of stage 3.
+Not reported: an edge to `pt:capability/operating-budget-planning` (Finance 6: the matching reaches it only through the forecast), `pt:capability/revenue-expectation-forecasting` or `pt:capability/capacity-and-cost-planning` (stage 1; the last is production capacity, in DevOps): no source relates them to the matching. No edge to the Business Support advice of stage 3.
 
 ## Links
 

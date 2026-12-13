@@ -102,6 +102,7 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 | --- | --- | --- | --- |
 | Treasury controls administration | precedes | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | Both are in stage 7, "Receipt and recording of the capital": the receipt comes before its recording. The bookkeeping contract's inputs do not name capital received, so no `requires` is reported |
 | Treasury controls administration | precedes | Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | Order only: stage 7 before stage 8 |
+| Treasury controls administration | requires | Payment run planning (`mgmt:capability/payment-run-planning`) | This capability releases a run that payment run planning has scheduled (steward survey Finance & Investor Relations 4); not a stage of this journey |
 
 Edges of the journey *Managing cash and releasing payment runs* (`mgmt:journey/cash-and-payment-run-cycle`), proposed from Finance & Investor Relations 4 and not yet in the graph: Treasury controls administration `requires` Payment run planning (`mgmt:capability/payment-run-planning`; precondition 5); Supplier payment (`mgmt:capability/supplier-payment`) `requires` Treasury controls administration (a payment is made from a released run).
 

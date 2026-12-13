@@ -78,7 +78,7 @@ Only edges to capabilities of `tech:journey/build-or-buy-decision`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/licence-clearance-recording` | requires | `bss:capability/open-source-licence-advice` | Precondition 1 holds only because the advice was given and passed on (graph description; Open-source licence advice contract, "Keeping the advice as a record of clearance ... sits in" this capability) |
-| `bss:capability/open-source-licence-advice` | triggers | `bss:capability/licence-clearance-recording` | "Each piece of licence advice is logged automatically as it is received" (graph mode_reason) |
+| `bss:capability/open-source-licence-advice` | triggers (proposal, not decided) | `bss:capability/licence-clearance-recording` | "Each piece of licence advice is logged automatically as it is received" (graph mode_reason) |
 
 The edge to `tech:capability/licence-clearance-record-keeping` is now decided as `bss:capability/licence-clearance-recording` precedes it (the recording is made on receipt; Architecture & Standards 7 and 8), replacing the `parallel_with` edge; it is listed for the graph in the survey knock-on notes and not written here. No edge is reported to `bss:capability/contract-drafting` or `mgmt:capability/vendor-sourcing-and-selection` (stage 4; no source makes a clearance depend on a contract), or to `tech:capability/component-intake` (stage 6; no source says intake reads the clearance).
 

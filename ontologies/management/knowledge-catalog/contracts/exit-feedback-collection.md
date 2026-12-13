@@ -86,6 +86,8 @@ No catalog policy covers exit feedback. Recorded statements that show in this co
 | --- | --- | --- | --- |
 | Exit feedback collection | requires | Offboarding (`mgmt:capability/offboarding`) | Precondition 1 holds only because offboarding signals the departure (graph edge "signal of a departure during offboarding"; journey stages 2 and 6). Offboarding's contract names no such output yet; see Open questions |
 | Exit feedback collection | precedes | Employee record keeping (`mgmt:capability/employee-record-keeping`) | Order of `mgmt:journey/voluntary-separation` only (stages 6 and 7) |
+| Exit feedback collection | precedes | Retention risk review (`mgmt:capability/retention-risk-review`) | Stage 2 before stage 4 of `mgmt:journey/engagement-and-retention-review` (Management journey map); order only, whether the review draws on exit feedback is open (open question 5) |
+| Exit feedback collection | precedes | Access revocation (`bss:capability/access-revocation`) | Exit feedback is asked before access is recovered (Management steward survey, Human Resources 4) |
 
 No edge is reported to the capabilities of stage 5 (joiner and leaver setup, access revocation, workplace asset register): whether exit feedback follows the removal of access is an open question, not an order the sources explain.
 

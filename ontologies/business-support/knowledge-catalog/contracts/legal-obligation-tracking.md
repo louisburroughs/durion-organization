@@ -83,10 +83,10 @@ Only edges to capabilities of `bss:journey/contract-template-upkeep`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/outside-counsel-engagement` | Stage 1 (collection of changes) before stage 2 (specialist drafting where needed) |
-| `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 3; the context-map row "regulatory terms" (guarantee 6). Legal 4 makes a template carrying regulatory terms `require` this capability's assessment; the graph cannot scope an edge to those templates (survey knock-on notes) |
-| `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/privacy-requirements-publication` | Stage 1 before stage 3. After Legal 14 Privacy & data protection reads the register, so the edge runs through `mgmt:capability/obligations-register-publication`; the change is listed in the survey knock-on notes |
+| `bss:capability/contract-template-maintenance` | requires | `bss:capability/legal-obligation-tracking` | Stage 1 before stage 3; the context-map row "regulatory terms" (guarantee 6). Steward survey Legal 4 and 14: only a template carrying regulatory terms is held until the law change behind it is assessed (the graph edge's note scopes it so). Replaces the earlier `precedes` row |
+| `bss:capability/legal-obligation-tracking` | triggers | `mgmt:capability/obligations-register-publication` | Steward survey Legal 14: an assessed change in the law goes to Compliance, which updates the obligations register, the single source |
 
-After Legal 14 this capability `triggers` `mgmt:capability/obligations-register-publication` (an approved change goes to Compliance, which updates the register); the edge is listed in the survey knock-on notes. No edge is reported to `bss:capability/contract-negotiation-support`.
+No edge is reported to `bss:capability/privacy-requirements-publication`: after Legal 14 Privacy & data protection reads Compliance's register, so the link runs through `mgmt:capability/obligations-register-publication` (the earlier `precedes` row is removed). No edge is reported to `bss:capability/contract-negotiation-support`.
 
 ## Links
 

@@ -106,6 +106,10 @@ Edges to capabilities of this journey only.
 | Service request intake (`bss:capability/service-request-intake`) | precedes | Security incident response | Stage 1 comes before stage 2. Mere order: no precondition here rests on intake, and no row carries the report on from it (open question 1) |
 | Security incident response | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; stage 2 applies only when the failure is a security or data incident |
 | Security incident response | triggers | Identity lifecycle management (`bss:capability/identity-lifecycle-management`) | Guarantee 8: triage's confirmation of an incident involving an AI agent starts the suspension of its identity (Data Management & Security 3) |
+| Security incident response | precedes | Renewal and exit advice (`bss:capability/renewal-and-exit-advice`) | Journey `bss:journey/vendor-failure-advice`, stage 2 before stage 4: a summary of the incident's outcome passes on, without the incident record (Procurement Advisory 10). A conditional input, not a precondition |
+| Security incident response | precedes | Vendor dependency advice (`bss:capability/vendor-dependency-advice`) | As above (Procurement Advisory 10) |
+| Security incident response | precedes | Sourcing options advice (`bss:capability/sourcing-options-advice`) | As above (Procurement Advisory 10) |
+| Security incident response | precedes | Team vendor management (`pt:capability/team-vendor-management`) | Journey `bss:journey/vendor-failure-advice`, stage 2 before the team's decision at stage 6 (Procurement Advisory 10) |
 
 ## Links
 

@@ -109,6 +109,7 @@ Edges to other capabilities of the journey *Managing cash and releasing payment 
 | Supplier payment | parallel_with | Team purchase payment (`mgmt:capability/team-purchase-payment`) | Both are in stage 2; no source makes one wait for the other |
 | Supplier payment | parallel_with | Employee expense reimbursement (`mgmt:capability/employee-expense-reimbursement`) | Same stage; no source makes one wait for the other |
 | Supplier payment | parallel_with | Payroll processing (`mgmt:capability/payroll-processing`) | Same stage; no source makes one wait for the other. How a payroll reaches a run is open in payment run planning |
+| Supplier payment | requires | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | A payment is made only in a run released under the bank mandate (steward survey Finance & Investor Relations 4) |
 | Supplier payment | triggers | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | The payment is passed on for recording (context map: "Every payment is recorded"); stage 5 |
 
 The pair with payment run planning runs both ways: planning needs the payments due (above), and paying needs the approved run (precondition 3). One `requires` is reported, in the journey's order; the other is in the open questions. Proposed from Finance & Investor Relations 4 and not yet in the graph: Supplier payment `requires` Treasury controls administration (`mgmt:capability/treasury-controls-administration`; precondition 4).

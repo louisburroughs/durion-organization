@@ -107,10 +107,9 @@ Edges within `mgmt:journey/cross-team-emergency` only. The edge from Post-incide
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/incident-response` | triggers | `pt:capability/emergency-referral-and-response` | Passing on an incident that crosses teams or cannot wait for consensus starts the referral (graph description; `pt:journey/emergency-referral`, "Comes from: Incident response"; both stage 1) |
+| `pt:capability/incident-response` | triggers (proposal, not decided) | `pt:capability/emergency-referral-and-response` | No decision records this edge; the graph has the two `parallel_with` (Product Team domain map, "What is reserved to the Management Team in an emergency?") and Emergency referral and response `triggers` this capability (Product Development 1). Passing on an incident that crosses teams or cannot wait for consensus starts the referral (graph description; `pt:journey/emergency-referral`, "Comes from: Incident response"; both stage 1) |
 | `pt:capability/incident-response` | precedes | `mgmt:capability/emergency-declaration-and-coordination` | Stage 1 before stage 2. Mere order: the declaration's precondition is the referral, which Emergency referral and response makes |
-
-Not yet in the graph (Product Development 2): `pt:capability/incident-response` triggers `bss:capability/security-incident-response` (guarantee 7).
+| `pt:capability/incident-response` | triggers | `bss:capability/security-incident-response` | Outside this journey: a confirmed report goes into triage and starts Security incident response (guarantee 7; decisions-steward-survey, Product Development 2) |
 
 Not reported: an edge with `bss:capability/security-incident-escalation` (stage 1). Both lead to a referral, but no source shows either using the other's output.
 

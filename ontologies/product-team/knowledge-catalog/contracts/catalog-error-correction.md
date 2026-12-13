@@ -104,8 +104,7 @@ Edges to capabilities of `pt:journey/ai-agent-misbehaviour` only. Proposed; not 
 | `pt:capability/catalog-error-correction` | parallel_with | `pt:capability/agent-tool-exposure` | Both at stage 4, "Finding the cause: rule, tool exposure or model": the cause is looked for in the rule and in the tool's exposure side by side |
 | `pt:capability/catalog-error-correction` | precedes | `pt:capability/mcp-catalog-generation` | Stage 4 before stage 5; the catalog is corrected before tool metadata follows it (`pt:catalog/policy/catalog-updated-before-behavior-changes`, point 2). Not `requires`: the tools are regenerated only when the cause was the rule |
 | `pt:capability/catalog-error-correction` | precedes | `pt:capability/live-product-maintenance` | Stage 4 before stage 5; code follows the catalog (same policy); the Product engineer contributes "Correction of product behaviour built on the wrong entry" |
-
-Proposed from the steward survey (Product Ontology 13), outside this journey; graph not yet changed: `pt:capability/catalog-error-correction` triggers `pt:capability/support-request-handling` (the customers given a wrong answer are told there).
+| `pt:capability/catalog-error-correction` | triggers | `pt:capability/support-request-handling` | Support request handling tells the customers given a wrong answer (steward survey, Product Ontology 13); outside this journey, listed because the graph holds it |
 
 Outside this journey, Catalog version history establishes "since when" (precondition 4); that edge belongs to `pt:journey/catalog-error-correction` and is not reported here.
 

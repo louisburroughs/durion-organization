@@ -92,8 +92,9 @@ Edges to capabilities of `bss:journey/operating-budget-cycle`.
 | Budget-to-actuals tracking | requires | Team spend reporting (`mgmt:capability/team-spend-reporting`) | Precondition 2: the spend compared is the spend that capability reported (its guarantees 1 and 3; context-map row) |
 | Budget-to-actuals tracking | requires | Operating budget management (`bss:capability/operating-budget-management`) | Precondition 1: the budget the spend is compared with is set there (journey stages 1 and 2 before stage 4) |
 | Budget-to-actuals tracking | triggers | Team work planning (`bss:capability/team-work-planning`) | Stage 5, "Adjustment of plans where spending diverges": a divergence is the occasion for a revision of the plan (guarantee 5). That contract now names a spending divergence among its inputs (steward survey, Team Management 10) |
+| Budget-to-actuals tracking | requires | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | Stage 4: budget-to-actuals holds all actuals from the books, payroll cost, supplier, expense and card spend (steward survey, Team Management 11; graph edge resting on it). No context-map row yet brings the books beyond expense and card spend to this subdomain (open question 3) |
 
-Not yet reported: an edge to Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`), in the same stage 4. All actuals now come from the books (steward survey, Team Management 11), so a `requires` edge is implied, but no context-map row brings the books to this subdomain (open question 3). Nor an edge to Consensus decision-making: the budget's agreement is a precondition of the budget, carried by Operating budget management.
+No edge to Consensus decision-making: the budget's agreement is a precondition of the budget, carried by Operating budget management.
 
 ## Links
 

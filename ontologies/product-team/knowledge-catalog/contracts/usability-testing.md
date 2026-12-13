@@ -93,9 +93,8 @@ Edges within `pt:journey/feature-delivery`. The edges from User experience desig
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/usability-testing` | precedes | `pt:capability/feature-implementation` | Stage 4 before stage 5. Required order for a design that changes a user workflow (guarantee 4) |
-
-Not yet in the graph (Product Development 15): Usability testing `requires` Research privacy safeguards (`pt:capability/research-privacy-safeguards`) for keeping session material.
+| `pt:capability/feature-implementation` | requires | `pt:capability/usability-testing` | Stage 4 before stage 5. Usability testing is required for any change to a user workflow, otherwise at the team's choice (guarantee 4; decisions-steward-survey, Product Development 14, which replaced the order `precedes`) |
+| `pt:capability/usability-testing` | requires | `pt:capability/research-privacy-safeguards` | Session material is kept in the research repository with restricted access and its own retention (decisions-steward-survey, Product Development 15) |
 
 ## Links
 
