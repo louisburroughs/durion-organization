@@ -75,7 +75,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 | Above-limit price decision | relates_to | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | The limit it works within; changed only there |
 | Above-limit price decision | relates_to | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | The counterpart for a contract |
 | Price setting (`pt:capability/price-setting`) | precedes | Above-limit price decision | Only for a price, credit or refund outside the team pricing limit; not `requires`, as most prices never leave the team (open register 2, mgmt2-010; basis FINAL-SET pt-022) |
-| Service credit and refund decisions (`pt:capability/service-credit-and-refund-decisions`) | precedes | Above-limit price decision | Only for a credit or refund above the team pricing limit (Q-093; `pt-customer-experience`'s edge, not yet in the graph) |
+| Service credit and refund decisions (`pt:capability/service-credit-and-refund-decisions`) | precedes | Above-limit price decision | Only for a credit or refund above the team pricing limit (Q-093; `pt-customer-experience`'s edge, now in the graph) |
 
 ## Links
 

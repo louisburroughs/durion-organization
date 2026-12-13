@@ -66,8 +66,8 @@ New codes are listed as "Code needed" until they are in the team's `contracts/er
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/marketing-material-compliance-check` | requires | `bss:capability/marketing-compliance-guidance` | The check uses Business Support's guidance (Marketing & Analytics Enablement 8). Not yet in the graph |
-| `pt:capability/campaign-management` | requires | `pt:capability/marketing-material-compliance-check` | A campaign uses only checked material (that contract, guarantee 10). Proposed; not yet in the graph |
+| `pt:capability/marketing-material-compliance-check` | requires | `bss:capability/marketing-compliance-guidance` | The check uses Business Support's guidance (Marketing & Analytics Enablement 8). Now in the graph |
+| `pt:capability/campaign-management` | requires | `pt:capability/marketing-material-compliance-check` | A campaign uses only checked material (that contract, guarantee 10). Now in the graph |
 
 ## Links
 

@@ -102,7 +102,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Finance system configuration | parallel_with | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Both are used in stage 6. Whether recording an envelope always needs a configuration change first is open (entry, open question 4), so no `requires` is claimed |
-| Finance system configuration | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 4: a change is made only after the allocation is approved (Finance & Investor Relations 3). Replaces the earlier `precedes`; not yet in the graph. Configuration takes no envelope and sets none (guarantee 3) |
+| Finance system configuration | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 4: a change is made only after the allocation is approved (Finance & Investor Relations 3). Replaces the earlier `precedes`; now in the graph. Configuration takes no envelope and sets none (guarantee 3) |
 
 ## Links
 

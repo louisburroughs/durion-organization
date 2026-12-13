@@ -94,7 +94,7 @@ Edges to other capabilities of `mgmt:journey/new-venture-to-running-team` and `m
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Transfer candidate availability | parallel_with | Venture establishment (`mgmt:capability/venture-establishment`) | Both are used in stage 5, "Forming of the first members"; the Management graph relates Venture establishment to Advancement & transfer pathways as its "source of members available for transfer". Not `requires`: first members can also come through New-hire intake. What this capability gives Product portfolio management is now decided (guarantee 7, C-29); the edge type is unchanged |
-| Transfer candidate availability | parallel_with | Product Team rebuilding (`mgmt:capability/product-team-rebuilding`) | When Product portfolio management rebuilds a team, it is given the view of members available (guarantee 7, C-29). Not `requires`: a team can also be rebuilt from new hires (third open register, tech3-030). Proposed edge; not yet in the graph |
+| Transfer candidate availability | parallel_with | Product Team rebuilding (`mgmt:capability/product-team-rebuilding`) | When Product portfolio management rebuilds a team, it is given the view of members available (guarantee 7, C-29). Not `requires`: a team can also be rebuilt from new hires (third open register, tech3-030). Now in the graph |
 
 No edge to New-hire intake, Workforce planning or Member selection and hiring (Product Team) is reported: no source shows a member available for transfer passing through any of them.
 

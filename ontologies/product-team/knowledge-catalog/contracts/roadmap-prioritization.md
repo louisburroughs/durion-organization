@@ -107,7 +107,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/revenue-expectation-forecasting` | Both in stage 1, "Gathering of revenue expectations and planned spend"; no source shows either using the other's output |
-| `pt:capability/roadmap-prioritization` | precedes | `pt:capability/revenue-and-cost-forecasting` | The agreed roadmap feeds the forecast (guarantee 7; Finance 6). Replaces the earlier `parallel_with`; to be applied in the graph |
+| `pt:capability/roadmap-prioritization` | precedes | `pt:capability/revenue-and-cost-forecasting` | The agreed roadmap feeds the forecast (guarantee 7; Finance 6). Replaces the earlier `parallel_with`; now in the graph |
 | `pt:capability/imposed-change-assessment` | precedes | `pt:capability/roadmap-prioritization` | Stage 2 before stage 3 of `pt:journey/external-change-into-roadmap`: the assessment of an imposed change is the required input to re-prioritization (precondition 3; open register, pt-053); in the graph, carried on the existing row "Assessment of an imposed change" (open register 2, pt2-050) |
 | `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/capacity-and-cost-planning` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/roadmap-prioritization` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 1 before stage 2. Mere order |

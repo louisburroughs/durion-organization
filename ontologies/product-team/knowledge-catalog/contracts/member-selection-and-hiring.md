@@ -119,12 +119,12 @@ The earlier first row (the team has not agreed by consensus that it needs a new 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/member-selection-and-hiring` | requires | `pt:capability/consensus-decision-making` | Guarantee 1: the selection is that capability's stage 6 decision; and precondition 2: the vacancy was opened on its stage 3 decision. The need is not a consensus decision (decision of 5 December 2026) |
-| `pt:capability/member-selection-and-hiring` | requires | `pt:capability/vacancy-definition` | Precondition 2: the vacancy the candidates are for (as in the common contract). Proposed; not in the graph yet, and that capability has no catalog entry |
+| `pt:capability/member-selection-and-hiring` | requires | `pt:capability/vacancy-definition` | Precondition 2: the vacancy the candidates are for (as in the common contract). Now in the graph, and that capability has no catalog entry |
 | `pt:capability/member-selection-and-hiring` | requires | `mgmt:capability/hiring-procedures` | Precondition 2: the vacancy is opened within the procedures kept there |
 | `bss:capability/preliminary-candidate-screening` | precedes | `pt:capability/member-selection-and-hiring` | Stage 5 before stage 6; not required (precondition 4) |
 | `bss:capability/hiring-and-interviewing-training` | precedes | `pt:capability/member-selection-and-hiring` | Delivered when the team is about to interview (its specification, scenario 1); offered, not a condition |
 | `mgmt:capability/new-hire-intake` | requires | `pt:capability/member-selection-and-hiring` | Intake starts when the team passes on the person it has selected |
-| `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 9: the hand-over triggers the direct transfer of the selected person's applicant record to Human Resources (steward survey, Management 3). Not in the graph yet |
+| `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 9: the hand-over triggers the direct transfer of the selected person's applicant record to Human Resources (steward survey, Management 3). Now in the graph |
 | `pt:capability/member-selection-and-hiring` | precedes | `bss:capability/non-hire-record-disposal` | Stage 8 follows; disposal starts when the team's hiring has ended, told by `record-hiring-ended` (guarantee 11; Q-113). Not `triggers`: a hiring that ends with nobody selected and the vacancy given up has no end event yet (open question 8) |
 
 ## Links

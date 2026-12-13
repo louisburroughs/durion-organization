@@ -97,7 +97,6 @@ Edges to capabilities of `mgmt:journey/service-performance-review` only.
 | --- | --- | --- | --- |
 | `mgmt:capability/service-performance-review` | precedes | `tech:capability/team-process-improvement` | Stage 3 before stage 4. Order only: no context-map row carries the review's finding to the team, and whether it binds is undecided |
 | `tech:capability/team-process-improvement` | parallel_with | `bss:capability/team-process-improvement` | Both at stage 4; each team improves its own processes (Technical and Management domain maps) |
-| `tech:capability/team-process-improvement` | precedes (proposal, not decided) | `mgmt:capability/service-performance-review` | Stage 4 before stage 6, "Follow-up at the next review". Order only: how the improvements reach the follow-up is open |
 
 Not reported: an edge to `mgmt:capability/service-agreement-management` (stage 4): no source says the team's improvement rests on or changes the agreement. Edges to Consensus decision-making, Team decision record keeping, Team work planning and Cross-team improvement sharing belong to `tech:journey/team-process-improvement`, which was not taken through this run.
 

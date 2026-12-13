@@ -102,7 +102,6 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`, and the Pr
 | `bss:capability/contract-negotiation-support` | precedes | `bss:capability/signature-routing` | Stage 5, "Negotiation of terms with the counterparty", before stage 6. Order only: a contract may reach routing with no negotiation support |
 | `bss:capability/signature-routing` | triggers | `mgmt:capability/above-limit-contract-signature` | A contract found above the limit is sent to the Management Team for signature (guarantee 1). The Management contract reports no `requires` the other way, because a contract also reaches it from a Product Team |
 | `bss:capability/signature-routing` | precedes | `pt:capability/customer-contract-register` | Stages 6 and 7 before stage 8, "Filing of the signed contract". Order only |
-| `bss:capability/signature-routing` | precedes | `pt:capability/team-vendor-management` | As above |
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/shared-vendor-contract-ownership` | As above |
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/corporate-records-keeping` | As above |
 | `bss:capability/delegated-contract-signing` | requires | `bss:capability/signature-routing` | A contract is signed within the limit only on the result of the check (bss-013) |

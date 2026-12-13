@@ -96,7 +96,7 @@ Edges within `bss:journey/method-library-review`.
 | `bss:capability/marketing-method-library` | precedes | `bss:capability/service-catalog-publication` | The reviewed offer is reflected in the service catalog at stage 4; the review marks cross on the context-map row to Service catalog & service levels (Marketing & Analytics Enablement 4). The edge stays `precedes` as in the graph; no decision names another kind |
 | `bss:capability/marketing-template-provision` | parallel_with | `bss:capability/marketing-method-library` | Both review at stage 2 (Marketing & Analytics Enablement 5). Written in the graph's direction |
 | `bss:capability/marketing-method-library` | parallel_with | `bss:capability/analytics-training-delivery` | Both at stage 2; neither needs the other's output (Marketing & Analytics Enablement 5) |
-| `bss:capability/service-level-definition` | requires | `bss:capability/marketing-method-library` | Service level definition for the method offer needs an approved review (Marketing & Analytics Enablement 13). Not yet in the graph |
+| `bss:capability/service-level-definition` | requires | `bss:capability/marketing-method-library` | Service level definition for the method offer needs an approved review (Marketing & Analytics Enablement 13). Now in the graph |
 
 Within `bss:journey/marketing-method-lifecycle`: `bss:capability/marketing-method-library` `requires` `bss:capability/marketing-compliance-guidance` (publication waits for the check, Marketing & Analytics Enablement 1), replacing the graph's `precedes` from compliance guidance to this capability. Not yet in the graph.
 

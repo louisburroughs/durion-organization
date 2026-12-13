@@ -73,7 +73,7 @@ Promises a team training in how to hire and interview, and the current materials
 | `bss:capability/hiring-and-interviewing-training` | requires | `mgmt:capability/role-and-pay-frameworks` | Materials can match the frameworks only once they are published (specification, third scenario) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 before stage 5; alignment corrects the materials where they differ |
 | `bss:capability/hiring-and-interviewing-training` | precedes | `pt:capability/member-selection-and-hiring` | Same stage; the entry reads the trainer as equipping the team before it interviews. Not `requires`: training is offered, not a condition |
-| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/hiring-and-interviewing-training` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Not yet a graph edge |
+| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/hiring-and-interviewing-training` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Now a graph edge |
 
 The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` and `bss:capability/privacy-requirements-publication` to this capability state an order the decisions of 7 December 2026 remove: Legal's explanation is on request and revision does not wait for it (People Enablement 3), and privacy is checked at approval, with revision going ahead while nothing is published (People Enablement 4). Their removal is listed for the graph.
 

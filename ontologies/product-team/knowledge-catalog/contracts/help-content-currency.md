@@ -102,7 +102,6 @@ Edges within `pt:journey/catalog-first-behavior-change` only. Proposed; not in a
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/help-content-currency` | requires | `pt:capability/approved-knowledge-publishing` | Precondition 2: what an update says holds only because Approved knowledge publishing made the changed meaning part of the published language (its guarantees 1 and 4) |
-| `pt:capability/approved-knowledge-publishing` | triggers (proposal, not decided) | `pt:capability/help-content-currency` | Its output "That the published language has changed" reaches Customer onboarding & education over the approved-knowledge row, which may "bring them up to date when it changes" (cross-domain contract) |
 | `pt:capability/change-impact-tracing` | precedes | `pt:capability/help-content-currency` | Order only: stage 2 before stage 8. The impact report reaches the Education content author (its guarantee 2) but is not a condition of the check |
 | `pt:capability/feature-implementation` | precedes | `pt:capability/help-content-currency` | Order only: stage 7 before stage 8. Whether content waits for the release is open (entry, open question 2) |
 

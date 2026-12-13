@@ -79,7 +79,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 | `bss:capability/non-hire-record-disposal` | requires | `bss:capability/applicant-record-keeping` | The disposal contract's input "Non-hire records ... already held in Candidate screening support" holds only because the record was kept (guarantee 5) |
 | `bss:capability/applicant-record-keeping` | parallel_with | `bss:capability/preliminary-candidate-screening` | Screening steps are recorded as they happen (graph mode reason) |
 | `bss:capability/member-selection` | precedes | `bss:capability/applicant-record-keeping` | Only for its end: who was not hired is known once the team has selected (stage 6 before stage 8) |
-| `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 8: the team's hand-over notice triggers the transfer of the selected person's record (Management 3; proposed by `pt-management`, not yet in the graph) |
+| `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 8: the team's hand-over notice triggers the transfer of the selected person's record (Management 3; proposed by `pt-management`, now in the graph) |
 
 ## Links
 

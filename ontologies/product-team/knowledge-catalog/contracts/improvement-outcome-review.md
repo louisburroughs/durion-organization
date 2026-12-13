@@ -100,7 +100,7 @@ Edges within `pt:journey/roadmap-cycle` only. Proposed, not in a graph.
 | `pt:capability/improvement-outcome-review` | precedes | `pt:capability/operating-budget-planning` | Stage 4 before stage 5. Mere order |
 | `pt:capability/improvement-outcome-review` | precedes | `pt:capability/r-d-fund-allocation` | Stage 4 before stage 5. Mere order |
 
-| `pt:capability/improvement-outcome-review` | requires | `pt:capability/roadmap-item-handoff` | Precondition 2: the measurable intended result is stated in every item handed on (Product Evolution 18); stage 1 of `pt:journey/improvement-outcome-review`. To be applied in the graph |
+| `pt:capability/improvement-outcome-review` | requires | `pt:capability/roadmap-item-handoff` | Precondition 2: the measurable intended result is stated in every item handed on (Product Evolution 18); stage 1 of `pt:journey/improvement-outcome-review`. Now in the graph |
 
 Not reported: `requires` from Roadmap prioritization (no source makes a judgement a condition of an order; that contract, open question 4).
 

@@ -105,7 +105,7 @@ Edges within `pt:journey/product-positioning` only.
 | `pt:capability/product-brand-management` | parallel_with | `mgmt:capability/corporate-brand-stewardship` | Same stage (4); the brand is shaped beside the corporate brand; no agreed message links them |
 | `pt:capability/product-brand-management` | parallel_with | `mgmt:capability/brand-usage-rules` | Same stage (4); the rules do not bind the product brand (Go-to-Market 12) |
 | `pt:capability/product-brand-management` | requires | `pt:capability/consensus-decision-making` | Precondition 2: the product brand stands only on the team's consensus (stage 5; journey outcome) |
-| `pt:capability/product-brand-management` | requires | `pt:capability/team-decision-record` | Precondition 2: the brand stands only once the consensus is recorded there (Go-to-Market 12). Replaces `precedes`; not yet in the graph |
+| `pt:capability/product-brand-management` | requires | `pt:capability/team-decision-record` | Precondition 2: the brand stands only once the consensus is recorded there (Go-to-Market 12). Replaces `precedes`; now in the graph |
 
 ## Links
 

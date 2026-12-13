@@ -127,7 +127,7 @@ Edges within `pt:journey/product-launch` only.
 | `pt:capability/product-launch-coordination` | triggers | `pt:capability/user-guide-and-help-content-authoring` | Launch coordination asks Customer Experience to prepare guides for the release (`pt:journey/release-education-readiness`, trigger and stage 2; graph relation "preparation of guides and training for the release"). Since Customer Experience 10 the launch reaches this content only through release education readiness; whether this edge stays is for the graph (Customer Experience's notes) |
 | `pt:capability/product-launch-coordination` | precedes | `pt:capability/campaign-management` | Stage 4 before stage 5, "Market launch" |
 | `pt:capability/product-launch-coordination` | precedes | `pt:capability/lead-generation` | Stage 4 before stage 5 |
-| `pt:capability/product-launch-coordination` | requires | `pt:capability/team-decision-record` | Precondition 5: the market launch needs the team's consensus recorded (Go-to-Market 10). Not yet in the graph |
+| `pt:capability/product-launch-coordination` | requires | `pt:capability/team-decision-record` | Precondition 5: the market launch needs the team's consensus recorded (Go-to-Market 10). Now in the graph |
 
 ## Links
 

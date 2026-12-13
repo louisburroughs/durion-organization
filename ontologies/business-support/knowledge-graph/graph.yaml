@@ -24460,12 +24460,6 @@ edges:
       basis: "journey-map.md stages 7 and 8"
       note: "Stages 6 and 7 before stage 8 (filing of the signed contract). Order only."
   - from: bss:capability/signature-routing
-    to: pt:capability/team-vendor-management
-    type: precedes
-    props:
-      basis: "journey-map.md stages 7 and 8"
-      note: "Stages 6 and 7 before stage 8. Order only."
-  - from: bss:capability/signature-routing
     to: mgmt:capability/shared-vendor-contract-ownership
     type: precedes
     props:
@@ -25718,18 +25712,6 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges, stage 2)"
       note: "Same stage 2; neither is named as the other's input"
-  - from: bss:capability/credit-and-refund-advice
-    to: pt:capability/budget-tracking-and-variance
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges); pt:catalog/contract/budget-tracking-and-variance question 3"
-      note: "Stage 2 before stage 3; not requires, because no context-map row carries anything from this capability to the comparison"
-  - from: bss:capability/team-usage-reporting
-    to: bss:capability/credit-and-refund-advice
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
-      note: "Stage 1 before stage 2; order only"
   - from: bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
     to: bss:term/team-pricing-limit
     type: relates_to

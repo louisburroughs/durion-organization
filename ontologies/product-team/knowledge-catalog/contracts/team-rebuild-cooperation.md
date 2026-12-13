@@ -27,20 +27,20 @@ Promises Product portfolio management (Management Team) that, while it forms a t
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Notice of the formation or rebuild | That Product portfolio management is forming the team's first members or rebuilding the team | Product portfolio management, Management Team (`mgmt:capability/venture-establishment`, `mgmt:capability/product-team-rebuilding`). No context-map row carries it (open question 1) | no | always |
+| Notice of the formation or rebuild | That Product portfolio management is forming the team's first members or rebuilding the team | Product portfolio management, Management Team (`mgmt:capability/venture-establishment`, `mgmt:capability/product-team-rebuilding`). Carried by the context-map row "Notice that Product portfolio management is forming the team's first members or rebuilding the team" (The Board, 13 December 2026, contract-table review G1-104, G1-105) | no | always |
 | The team's remaining membership | Who remains in the team and which responsibilities are held or left uncovered | Membership & hiring and Responsibilities & TMLUs (the team's own) | yes; held in the team's own records | when a team is rebuilt |
 | The product's continuity needs | What the product needs to stay supported during the rebuild | Product succession & continuity (Continuity steward) | no | when a team is rebuilt |
 | The formed members | The identity of each person chosen, once the person has joined the team | Product portfolio management, Management Team. How it reaches the team is Open (open question 1) | yes; held in Human Resources (Management Team), and in Membership & hiring once the person has joined | always |
 | The return of membership decisions | That membership decisions have passed back to the team | Product portfolio management, Management Team. What shows it is Open (open question 3) | no | to end the capability |
 | A remaining member's objection | A remaining member's objection, with reasons, to a person proposed to join | The remaining members (the team's own) | yes; held in the team's own records, and in Product portfolio management once given | when a member objects in a rebuild (steward survey, Management 5) |
-| The answer to an objection | Product portfolio management's answer on record to each objection | Product portfolio management, Management Team. No context-map row carries it (open question 1) | yes | for each objection made |
+| The answer to an objection | Product portfolio management's answer on record to each objection | Product portfolio management, Management Team. Carried by the two-way context-map row "Members' objections to a rebuild, with reasons; answers on record" | yes | for each objection made |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The team's account for the rebuild | The team's remaining membership and the product's continuity needs | Portfolio steward, Product portfolio management, Management Team. No context-map row carries it (open question 1) | yes; held in the team's own records, and in Product portfolio management once given |
-| Members' objections | Each remaining member's objection, with reasons, to a person proposed to join | Portfolio steward, Product portfolio management, Management Team. No context-map row carries it (open question 1) | yes |
+| Members' objections | Each remaining member's objection, with reasons, to a person proposed to join | Portfolio steward, Product portfolio management, Management Team. Carried by the two-way context-map row "Members' objections to a rebuild, with reasons; answers on record" | yes |
 | New members | That a formed member has joined the team | Responsibilities & TMLUs (context map, "new members"); New member onboarding, in Membership & hiring | yes; held in Membership & hiring |
 | Membership back in the team's hands | That the team holds its own membership again | Membership & hiring (the team) | no |
 
@@ -96,12 +96,12 @@ Report only; proposed, not in a graph.
 - Specification: [`../specifications/team-rebuild-cooperation.feature`](../specifications/team-rebuild-cooperation.feature)
 - Rules: [`../policies/team-selects-its-own-members.md`](../policies/team-selects-its-own-members.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
 - Decisions: Product Team domain map and Management domain map, Decisions from review, "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people?"
-- Cross-domain contracts it relies on: none. No context-map row links Membership & hiring and Product portfolio management, so none could be written (open question 1). The Management Team's side is `mgmt:catalog/contract/product-team-rebuilding` and `mgmt:catalog/contract/venture-establishment`, written in the same run.
+- Cross-domain contracts it relies on: none. Context-map rows now link Membership & hiring and Product portfolio management (the notice and the objections), but no cross-domain contract is written for them yet (open question 1). The Management Team's side is `mgmt:catalog/contract/product-team-rebuilding` and `mgmt:catalog/contract/venture-establishment`, written in the same run.
 
 ## Open questions
 
-1. No context-map row carries the notice of a formation or rebuild, the team's account, the formed members or the return of membership between Membership & hiring and Product portfolio management; and no agreed message tells Business Support that a team is being established or rebuilt (gap on stage 1 of `bss:journey/new-team-hiring-readiness`).
-2. Settled; no longer open: the remaining members are consulted and may object with reasons; Product portfolio management answers each objection on record and decides (guarantee 6; steward survey, Management 5). Still open: the message that carries objections and answers (open question 1).
+1. The notice of a formation or rebuild now has a context-map row (The Board, 13 December 2026), and objections and answers travel on the two-way objections row. No context-map row carries the team's account, the formed members or the return of membership between Membership & hiring and Product portfolio management; and no agreed message tells Business Support that a team is being established or rebuilt (gap on stage 1 of `bss:journey/new-team-hiring-readiness`).
+2. Settled; no longer open: the remaining members are consulted and may object with reasons; Product portfolio management answers each objection on record and decides (guarantee 6; steward survey, Management 5). The objections and answers travel on the two-way context-map row "Members' objections to a rebuild, with reasons; answers on record".
 3. The point at which membership decisions pass back to the team, and what shows it, are not defined (gaps in `pt:journey/team-rebuild`, stage 4, and `mgmt:journey/product-team-rebuild`, stage 6).
 4. Who holds the team's side when a new team has no members yet or most have left, and who makes hiring decisions before a new team has enough members to reach consensus (gap on stage 5 of `bss:journey/new-team-hiring-readiness`).
 5. Whether the team's own selection and hiring run while a formation or a rebuild is under way: the Management capability chooses members "until the team can select and hire for itself again"; the Business Support journey has the team make its own hiring decisions meanwhile.

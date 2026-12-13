@@ -288,7 +288,7 @@ The Management Team publishes stable services and messages for the other teams. 
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 55 interfaces with 18 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 56 interfaces with 18 subdomains" width="100%"></a>
 
 **Business Support Team**
 
@@ -346,6 +346,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Revenue collection & billing operations | End of a subscription stopped past the set period, for off-boarding | Out to the team |
 | Product Teams | Revenue collection & billing operations | A customer's dispute of a stop | Into the Management Team |
 | Product Teams | Payables | Final invoices of ended vendors, and the cards that pay them | Into the Management Team |
+| Product Teams | Product portfolio management | Notice that Product portfolio management is forming the team's first members or rebuilding the team, which starts the team's cooperation (The Board, 13 December 2026, contract-table review G1-104, G1-105) | Out to the team |
 | Product Teams | Product portfolio management | Members' objections to a rebuild, with reasons; the answers on record | Two-way |
 | Product Teams | Employment & separation | Notice of any departure (in a termination, when the member is told) | Out to the team |
 | Product Teams | Talent acquisition | The hire handed over on the first day, to the team's Membership & hiring | Out to the team |

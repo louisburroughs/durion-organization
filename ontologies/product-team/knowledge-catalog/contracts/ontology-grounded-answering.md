@@ -99,7 +99,6 @@ Edges within `pt:journey/catalog-error-correction` only. Proposed; not in a grap
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/ontology-grounded-answering` | requires | `pt:capability/catalog-error-correction` | Precondition 3: reusable answers follow a correction only because Catalog error correction approved it and told Customer support (its guarantees 1 and 3) |
-| `pt:capability/catalog-error-correction` | triggers (proposal, not decided) | `pt:capability/ontology-grounded-answering` | Its correction notice goes to Customer support (its output table, row "grounded answers"); the row carries it (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`)) |
 | `pt:capability/ontology-grounded-answering` | parallel_with | `pt:capability/help-content-currency` | Both at stage 7, "Correction of support answers and help content"; one follows the correction in support answers, the other in help content |
 
 Outside this journey, answering requires Approved knowledge publishing (precondition 2); that edge belongs to `pt:journey/support-request-resolution` and is not reported here.

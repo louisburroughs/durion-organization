@@ -27271,12 +27271,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both in stage 1; no source shows either using the other's output."
-  - from: pt:capability/reliability-monitoring
-    to: pt:capability/team-vendor-exit-planning
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 1 before stage 2. Mere order: no context-map row carries the notice, so not triggers."
   - from: pt:capability/outside-service-contracting
     to: pt:capability/vendor-data-recovery
     type: precedes
@@ -30859,12 +30853,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
       note: "Capturing the innovation comes before it is shared; the harvest in a retirement follows the same order."
-  - from: pt:capability/product-retirement-execution
-    to: mgmt:capability/company-card-administration
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
-      note: "Vendors are ended in the retirement first; then the cards that pay them are dealt with in Company card administration."
   - from: pt:capability/catalog-error-correction
     to: pt:capability/scope-change-initiation
     type: triggers
@@ -30940,7 +30928,7 @@ edges:
     to: tech:capability/documentation-and-permissions-checks
     type: precedes
     props:
-      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)"
+      basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)"
       note: "Stage 4 before stage 5."
   - from: tech:capability/documentation-and-permissions-checks
     to: pt:capability/release-deployment
@@ -30957,7 +30945,7 @@ edges:
     to: tech:capability/domain-modeling-and-context-mapping-method
     type: parallel_with
     props:
-      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)"
+      basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)"
       note: "The method and the capability run together."
   - from: pt:capability/marketing-material-compliance-check
     to: bss:policy/marketing-and-analytics-methods-and-training-only
