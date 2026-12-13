@@ -106,8 +106,9 @@ Edges within `pt:journey/security-incident-product-side` only.
 | `pt:capability/secure-coding` | parallel_with | `pt:capability/live-product-maintenance` | Both at stage 5; no source orders them |
 | `pt:capability/secure-coding` | parallel_with | `pt:capability/backup-and-restore-operation` | Both at stage 5; no source orders recovery and hardening |
 | `pt:capability/secure-coding` | precedes | `pt:capability/post-incident-review` | Stage 5 before stage 7; mere order, no precondition of the review names a hardening change |
+| `pt:capability/secure-coding` | requires | `bss:capability/security-incident-response` | Only while a security incident is open: Security operations confirms that a hardening closes the cause before release (precondition 5; decisions-steward-survey, Product Development 2) |
 
-Not yet in the graph (decided 7 December 2026, Product Development 2): `pt:capability/secure-coding` requires `bss:capability/security-incident-response` (precondition 5, confirmation of a hardening while the incident is open), and `pt:capability/post-incident-review` precedes `pt:capability/secure-coding` in a new stage of `pt:journey/security-incident-product-side` after the joint review.
+The edge `pt:capability/post-incident-review` precedes this capability (Product Development 2, a new stage after the joint review) is listed in the [post-incident review contract](post-incident-review.md).
 
 ## Links
 

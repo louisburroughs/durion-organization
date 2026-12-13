@@ -1,0 +1,59 @@
+agent: bss-legal
+items:
+  - id: G1-009
+    verdict: graph-change
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 15 ("intake runs beside Legal's first reading"); mgmt:catalog/contract/lawsuit-and-claim-intake also lists parallel_with (guarantee 8)
+    change: retype the graph edge bss:capability/dispute-case-support requires mgmt:capability/lawsuit-and-claim-intake to parallel_with (same change as G2-141); table unchanged
+  - id: G1-011
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Legal 4 and Legal 14; graph edge contract-template-maintenance requires legal-obligation-tracking
+    change: replaced the precedes row in legal-obligation-tracking with "contract-template-maintenance requires legal-obligation-tracking" (scoped in the Why to templates carrying regulatory terms)
+  - id: G1-012
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Legal 14 (Privacy & data protection reads Compliance's register; the register is the single source)
+    change: removed the precedes row to privacy-requirements-publication from legal-obligation-tracking; replaced by the triggers row to mgmt:capability/obligations-register-publication; note below the table explains
+  - id: G1-013
+    verdict: proposal-marked
+    basis: only the graph's mode_reason supports it; no decision row or precondition states the trigger
+    change: Edge cell in licence-clearance-recording now "triggers (proposal, not decided)"
+  - id: G2-133
+    verdict: table-fixed
+    basis: mgmt and bss decisions-steward-survey.md, Risk & Compliance 12 ("contract drafting requires the party's screening result")
+    change: added the requires row to contract-drafting; removed it from the "edges the graph does not yet hold" note
+  - id: G2-134
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Legal 5 (drafting and negotiation alternate)
+    change: added the precedes row to contract-negotiation-support (from side) and to contract-drafting
+  - id: G2-135
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Legal 7 (a contract-obligation question that becomes a dispute passes whole to Disputes & claims)
+    change: added the triggers row to contract-obligation-advice
+  - id: G2-136
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Legal 4 and Legal 14
+    change: added the requires row to contract-template-maintenance (from side); also listed in legal-obligation-tracking (G1-011)
+  - id: G2-141
+    verdict: graph-change
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 15; both contracts (bss dispute-case-support, mgmt lawsuit-and-claim-intake) list parallel_with
+    change: retype bss:capability/dispute-case-support requires mgmt:capability/lawsuit-and-claim-intake to parallel_with
+  - id: G2-146
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Strategy & Governance 13 (a filing waits for an executed assignment; registrations approved in Product portfolio management)
+    change: added the requires row to ip-registration-preparation; kept the journey-order precedes row with a shortened Why
+  - id: G2-147
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Legal 14
+    change: added the triggers row to legal-obligation-tracking (moved from the note into the table)
+  - id: G2-152
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Service Management 1 (purchase stage with contract and signature routing before the engagement)
+    change: added the requires row to outside-counsel-engagement
+  - id: G2-153
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Service Management 2 (a provider that does not deliver returns the matter to the choice of remedy, stage 3)
+    change: added the triggers row to outside-counsel-engagement
+  - id: G2-169
+    verdict: graph-change
+    basis: bss decisions-steward-survey.md, bss-013 (Signature routing stays deterministic and only routes; the signer comes from the signing-authority-register in delegated-contract-signing, which already requires the register); signature-routing contract, note below the table
+    change: remove the graph edge bss:capability/signature-routing requires mgmt:capability/signing-authority-register (its basis, Legal 1, predates bss-013); table unchanged
+conflicts: []

@@ -1,0 +1,69 @@
+agent: pt-management
+items:
+  - id: G1-080
+    verdict: table-fixed
+    basis: Product Team decisions-steward-survey.md, Finance 6 (people inputs reach the draft budget through Revenue and cost forecasting); graph edge commitment-and-capacity-matching precedes revenue-and-cost-forecasting cites it
+    change: replaced the row with pt:capability/commitment-and-capacity-matching precedes pt:capability/revenue-and-cost-forecasting, and moved operating-budget-planning into the "Not reported" sentence (also settles G2-251)
+  - id: G1-081
+    verdict: table-fixed
+    basis: Product Team decisions-steward-survey.md, Management 11 (every request for help in a disagreement goes through Facilitation and mediation requests); graph edge consensus-decision-making precedes facilitation-and-mediation-requests
+    change: replaced the row with pt:capability/consensus-decision-making precedes pt:capability/facilitation-and-mediation-requests
+  - id: G1-082
+    verdict: table-fixed
+    basis: Business Support decisions-steward-survey.md, Coaching & Advice 9 and 10 (a team's offer or request starts a walk; only what a team offers reaches a walk); graph edge is triggers with that basis
+    change: retyped the row from requires to triggers (also settles G2-252)
+  - id: G1-085
+    verdict: table-fixed
+    basis: bss:catalog/contract/escalation-process-history, precondition 1; graph edge bss:capability/escalation-process-history requires pt:capability/deadlock-escalation
+    change: replaced the row with bss:capability/escalation-process-history requires pt:capability/deadlock-escalation (the edge runs the other way and is requires)
+  - id: G1-089
+    verdict: graph-change
+    basis: Management decisions-steward-survey.md, Human Resources 10 (Advancement outcome intake receives every agreed move between teams, exchanges included); pt:catalog/contract/member-exchange, guarantee 7
+    change: retype the graph edge pt:capability/member-exchange precedes mgmt:capability/advancement-outcome-intake to triggers (basis now only "journey stage order")
+  - id: G1-099
+    verdict: graph-change
+    basis: pt:catalog/contract/responsibility-allocation, guarantee 2 (a responsibility no present member takes is brought to the team for a collective decision); context map row "commitments & gaps" (Responsibilities & TMLUs to Consensus decisions & escalation); journey stage 1
+    change: add pt:capability/responsibility-allocation triggers pt:capability/consensus-decision-making to the Product Team graph
+  - id: G1-104
+    verdict: proposal-marked
+    basis: no decision sets the edge type; the Product Team decision "Who forms the first members of a new Product Team, or rebuilds a team..." names only Product portfolio management
+    change: marked the row "triggers (proposal, not decided)"; the graph and mgmt:catalog/contract/product-team-rebuilding have parallel_with (see conflicts)
+  - id: G1-105
+    verdict: proposal-marked
+    basis: same as G1-104
+    change: marked the row "triggers (proposal, not decided)"; the graph and mgmt:catalog/contract/venture-establishment have parallel_with (see conflicts)
+  - id: G2-251
+    verdict: table-fixed
+    basis: Product Team decisions-steward-survey.md, Finance 6
+    change: added the edge as the corrected G1-080 row in commitment-and-capacity-matching.md
+  - id: G2-252
+    verdict: table-fixed
+    basis: Business Support decisions-steward-survey.md, Coaching & Advice 9 and 10
+    change: listed as the retyped G1-082 row in cross-team-improvement-sharing.md
+  - id: G2-263
+    verdict: table-fixed
+    basis: open register pt-074 (open-register/FINAL-SET.md; bss-data-management-security adds the edge, the team sends no leaver signal)
+    change: added the row pt:capability/member-departure-handling precedes bss:capability/access-revocation to member-departure-handling.md and removed access-revocation from its "Not reported" sentence
+  - id: G2-264
+    verdict: graph-change
+    basis: Management decisions-steward-survey.md, Human Resources 10; pt:catalog/contract/member-exchange, guarantee 7
+    change: same pair as G1-089; the contract already lists it as triggers. Retype the graph edge from precedes to triggers
+  - id: G2-286
+    verdict: table-fixed
+    basis: Product Team decisions-steward-survey.md, Management 6; contract precondition 2
+    change: moved the edge from the prose note under the table into a table row in team-process-improvement.md
+  - id: G2-288
+    verdict: table-fixed
+    basis: tech:journey/transfer-to-product-team stages 3 and 7; tech:catalog/policy/transfer-needs-selection-by-the-receiving-team (the graph edge's own basis)
+    change: added the row pt:capability/technical-team-member-selection precedes mgmt:capability/advancement-outcome-intake to technical-team-member-selection.md
+  - id: G2-289
+    verdict: table-fixed
+    basis: Business Support decisions-steward-survey.md, Coaching & Advice 8 (TMLU commitment mediation folded into conflict coaching); open register bss-085 (register-business-support.md) moved the edge
+    change: added the row pt:capability/tmlu-negotiation precedes bss:capability/disagreement-mediation to tmlu-negotiation.md
+  - id: G2-290
+    verdict: table-fixed
+    basis: Business Support decisions-steward-survey.md, Coaching & Advice 8 (the graph edge's basis)
+    change: added the row pt:capability/tmlu-review precedes bss:capability/disagreement-mediation to tmlu-review.md, noting that the graph also holds a parallel_with for the same pair and which stands is open
+conflicts:
+  - "G1-104, G1-105: pt team-rebuild-cooperation.md (precondition 1, made true by Product Team rebuilding or Venture establishment) reads the link as triggers; mgmt product-team-rebuilding.md and venture-establishment.md and the Management graph have parallel_with. Changes a specification's outcome only if the type changes what starts cooperation; otherwise none, park in the Product Team domain map's open questions. Needs agreement from mgmt-strategy-governance."
+  - "G2-290: the graph holds both tmlu-review parallel_with and precedes bss:capability/disagreement-mediation; bss disagreement-mediation.md lists only parallel_with. Changes no journey stage, owner or outcome; park in the Product Team domain map's open questions. Needs agreement from bss-coaching-advice."

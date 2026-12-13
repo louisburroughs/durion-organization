@@ -87,6 +87,7 @@ All codes are in [`errors.md`](errors.md); those first proposed for this contrac
 | --- | --- | --- | --- |
 | Offer of employment | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The offer carries the published role and rate (decision) |
 | Offer of employment | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The offer carries the published conditions (decision) |
+| Offer of employment | precedes | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | The check runs once the conditional offer is accepted (open register FINAL-SET mgmt-094, conditional offer first) |
 | Offer of employment | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The offer is made before the agreement (conditional offer first, mgmt-094); the agreement still requires the approval |
 
 New-hire intake `triggers` this capability (receipt of the selected hire starts the offer); that edge is in the intake contract. Employment eligibility verification `requires` this capability (it starts only after the offer is accepted, by decision); that edge is in its contract.

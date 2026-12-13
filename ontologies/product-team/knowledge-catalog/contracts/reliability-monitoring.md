@@ -101,7 +101,8 @@ Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a
 | --- | --- | --- | --- |
 | `pt:capability/reliability-monitoring` | parallel_with | `pt:capability/key-dependency-tracking` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/reliability-monitoring` | parallel_with | `tech:capability/model-provider-watch` | Both in stage 1; no source shows either using the other's output |
-| `pt:capability/reliability-monitoring` | precedes | `pt:capability/team-vendor-exit-planning` | Stage 1 before stage 2. Proposed to become `triggers` (Product Development 11: failure notice goes to Purchasing & outside services); not yet in the graph |
+| `pt:capability/reliability-monitoring` | precedes | `pt:capability/team-vendor-exit-planning` | Stage 1 before stage 2. Mere order; the graph also has the `triggers` edge below |
+| `pt:capability/reliability-monitoring` | triggers | `pt:capability/team-vendor-exit-planning` | Failure notice of a vendor service the product depends on goes to Purchasing & outside services (decisions-steward-survey, Product Development 11) |
 
 Not reported: `requires` on `pt:capability/production-infrastructure-operation` or `pt:capability/customer-contract-register` (preconditions 1 and 3). Neither is in this journey's stages.
 
