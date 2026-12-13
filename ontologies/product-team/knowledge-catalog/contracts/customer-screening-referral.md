@@ -82,7 +82,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Customer screening referral | triggers | Sanctions and export screening (`mgmt:capability/sanctions-and-export-screening`) | The referral starts the screening (Management journey map, stages 1 and 2) |
+| Sanctions and export screening (`mgmt:capability/sanctions-and-export-screening`) | requires | Customer screening referral | For a prospective customer, screening starts only on the team's referral (Management contract `sanctions-and-export-screening`, precondition 1 and its Related capabilities row). Replaces the earlier `triggers` from this capability |
 | Opportunity management (`pt:capability/opportunity-management`) | precedes | Customer screening referral | Stage 1 comes before stage 2; a referral needs a known prospect |
 | Customer screening referral | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | The referral comes before the contract is signed; negotiation may go on while a match is pending, so the edge is order only (steward survey, Go-to-Market 2) |
 | Contract signature routing (`pt:capability/contract-signature-routing`) | requires | Customer screening referral | No contract is signed until the result is clear (guarantee 4) |

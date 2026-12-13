@@ -1,0 +1,31 @@
+agent: bss-people-enablement
+items:
+  - id: G1-004
+    verdict: table-fixed
+    basis: graph edge bss:capability/application-intake triggers bss:capability/applicant-record-keeping (basis bss:journey/applicant-record-lifecycle, trigger); contract precondition 2
+    change: in the applicant-record-keeping contract, replaced the row "applicant-record-keeping requires application-intake" with "application-intake triggers applicant-record-keeping"
+  - id: G1-019
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, People Enablement 3 (7 December 2026), revision does not wait for Legal's explanation; the contract's own row already said the order no longer holds
+    change: removed the row "legal-constraint-explanation precedes onboarding-and-feedback-materials" from the onboarding-and-feedback-materials contract and added a sentence under the table giving the reason; bss-legal's contract (legal-constraint-explanation.md) already says the edge no longer holds, so the two sides agree
+  - id: G1-020
+    verdict: table-fixed
+    basis: graph edge bss:capability/applicant-record-keeping parallel_with bss:capability/preliminary-candidate-screening (graph mode reason of applicant-record-keeping), the same basis the old row cited; the applicant-record-keeping contract lists the parallel_with row
+    change: in the preliminary-candidate-screening contract, replaced "preliminary-candidate-screening triggers applicant-record-keeping" with "applicant-record-keeping parallel_with preliminary-candidate-screening"
+  - id: G1-026
+    verdict: table-fixed
+    basis: graph edge bss:capability/preliminary-candidate-screening parallel_with bss:capability/recruiting-partner-search (stage 4); the screening contract lists it in that direction
+    change: in the recruiting-partner-search contract, rewrote the row in the graph edge's direction (preliminary-candidate-screening parallel_with recruiting-partner-search); the link is unchanged
+  - id: G2-144
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, People Enablement 7 (7 December 2026); graph edge basis cites it
+    change: added the row "external-training-programme-sourcing parallel_with sourcing-options-advice" to the external-training-programme-sourcing contract; whether bss-procurement-advisory's sourcing-options-advice contract also lists it was not checked
+  - id: G2-145
+    verdict: table-fixed
+    basis: external-training-programme-sourcing contract, precondition 5 (already stated in prose under the table); graph edge basis bss:catalog/policy/people-practice-materials-follow-management-frameworks
+    change: added the row "external-training-programme-sourcing requires mgmt:capability/role-and-pay-frameworks" to the table; nothing needed from mgmt-human-resources
+  - id: G2-154
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, People Enablement 1 (7 December 2026), Service usage recording records a screening request after delivery
+    change: added the row "preliminary-candidate-screening triggers service-usage-recording" to the preliminary-candidate-screening contract; nothing needed from bss-service-management
+conflicts: []

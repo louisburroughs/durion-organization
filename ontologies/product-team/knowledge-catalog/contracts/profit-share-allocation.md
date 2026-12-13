@@ -122,6 +122,7 @@ Edges within `mgmt:journey/profit-share-bonus-payout` only.
 | `pt:capability/profit-share-allocation` | requires | `bss:capability/profit-participation-calculation` | Precondition 1 holds only because the calculation at stage 1 produced the team's profit participation |
 | `mgmt:capability/profit-participation-rule-setting` | precedes | `pt:capability/profit-share-allocation` | Stage 1 before stage 2. Mere order: the rules reach the team only through the calculation |
 | `pt:capability/bonus-structure-design` | requires | `pt:capability/profit-share-allocation` | Precondition 4 of `pt:catalog/contract/bonus-structure-design` (the agreed bonus portion) holds only because this capability produced it; both are in stage 2 |
+| `pt:capability/profit-share-allocation` | requires | `pt:capability/consensus-decision-making` | The period's profit-share split binds the team, so consensus is a precondition (steward survey, Management 6, as amended in review) |
 | `pt:capability/profit-share-allocation` | precedes | `mgmt:capability/bonus-payout` | Stage 2 before stage 3. Not `requires`: the payout receives bonus allocations from Bonus structure design, not the split |
 
 Not reported: edges to the other teams' profit-share allocation capabilities in stage 2 (`bss:`, `tech:` and `mgmt:capability/profit-share-allocation`): each team allocates its own share and no source shows one using another's output or waiting for it.

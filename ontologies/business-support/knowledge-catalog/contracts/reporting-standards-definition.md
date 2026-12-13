@@ -80,6 +80,9 @@ Edges within `bss:journey/product-pl-explanation`.
 | --- | --- | --- | --- |
 | `bss:capability/reporting-standards-definition` | precedes | `bss:capability/product-p-l-reporting` | The context-map row carries the standards into Product economics & profit participation, and the Product P&L reporting contract names them as an input. Not `requires`: that contract leaves whether the input is needed Open (its open question 3) |
 | `bss:capability/reporting-standards-definition` | precedes | `bss:capability/cost-driver-analysis` | Stage 3 before stage 4; order only |
+| `bss:capability/reporting-standards-definition` | parallel_with | `bss:capability/marketing-template-provision` | In `bss:journey/method-library-review`, both at stage 2; neither needs the other's output (Marketing & Analytics Enablement 5) |
+| `bss:capability/reporting-standards-definition` | parallel_with | `bss:capability/marketing-training-delivery` | Same journey and stage; same reason (Marketing & Analytics Enablement 5) |
+| `bss:capability/reporting-standards-definition` | parallel_with | `bss:capability/analytics-training-delivery` | Same journey and stage; same reason (Marketing & Analytics Enablement 5) |
 
 The Cost allocation contract also names the reporting standards as an input (Open), while the journey puts Cost allocation at stage 2, before this capability; no edge is reported for that pair (entry, open question 4).
 

@@ -94,6 +94,7 @@ Edges to other capabilities of `mgmt:journey/corporate-brand-change` only. Repor
 | --- | --- | --- | --- |
 | Corporate brand stewardship (`mgmt:capability/corporate-brand-stewardship`) | precedes | Design system maintenance | The brand change is designed at stages 1 and 2 and published and rolled out at stage 5. Order only: whether a corporate change reaches the Technical Team's design systems at all is undecided (precondition 3) |
 | Design system maintenance | parallel_with | Internal corporate announcements (`mgmt:capability/internal-corporate-announcements`) | Both sit in stage 5, "Publication and roll-out"; neither contract takes the other's output |
+| Design system maintenance | precedes | Component maintenance and release (`tech:capability/component-maintenance-and-release`) | Outside this journey: the design system is released in Component maintenance and release, and this capability prepares it and checks design quality before the release approval (open register, tech-048). Added from the graph (contract-table review, 13 December 2026) |
 
 No `requires` edge is reported: no precondition here holds because another capability of this journey produced it. No edge to Marketing method library, Brand usage rules or Consensus decision-making: no source links them to the design system.
 

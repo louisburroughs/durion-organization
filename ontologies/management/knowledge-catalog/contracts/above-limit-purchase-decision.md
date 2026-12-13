@@ -77,7 +77,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 | Above-limit purchase decision | relates_to | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | The counterpart for a contract; a purchase that also needs a contract above the signature limit is signed there |
 | Team purchase payment (`mgmt:capability/team-purchase-payment`) | requires | Above-limit purchase decision | Condition "only above the outside-buying limit; the decision comes with the purchase from Purchasing & outside services" (mgmt3-029); listed for the graph |
 | Product purchasing (`pt:capability/product-purchasing`) | precedes | Above-limit purchase decision | Only for a purchase above the outside-buying limit; in the Product Team graph (The Board, D-06) |
-| Above-limit purchase decision | precedes | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | Optional, condition "at the limit's review" (mgmt3-062, accepted with or without the edge); listed for the graph |
+| Above-limit purchase decision | precedes (proposal, not decided) | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | Optional, condition "at the limit's review" (mgmt3-062, accepted with or without the edge); listed for the graph |
 
 ## Links
 

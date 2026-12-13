@@ -94,7 +94,8 @@ No output states the pay of a named person: the rate belongs to the role.
 | Role and pay framework alignment (`bss:capability/role-and-pay-framework-alignment`) | requires | Role and pay frameworks | Materials are aligned to what the Management Team has published (Business Support entry; `bss:catalog/policy/people-practice-materials-follow-management-frameworks`) |
 | New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Role and pay frameworks | The employee holds the published role at its published rate (intake specification, "The new employee's role and base pay are the published ones") |
 | Employment agreements (`mgmt:capability/employment-agreements`) | requires | Role and pay frameworks | The agreement carries the published role and rate (agreements specification, first scenario) |
-| Role and pay frameworks | parallel_with | Hiring procedures (`mgmt:capability/hiring-procedures`) | Both are published for stage 3; neither is produced from the other |
+| Hiring procedures (`mgmt:capability/hiring-procedures`) | parallel_with | Role and pay frameworks | Written in the graph edge's direction. Both are published for stage 3; neither is produced from the other |
+| Role and pay frameworks | requires | Role competency definition (`mgmt:capability/role-competency-definition`) | Competencies are published with each role, so a role is published only with its competencies (Management steward survey, Human Resources 12) |
 | Advancement criteria definition (`tech:capability/advancement-criteria-definition`) | requires | Role and pay frameworks | Criteria are published only after the role and pay framework is published, and read it (Talent Development 2; edge proposed in the Technical notes) |
 
 The frameworks and the Technical Team's skills framework are drafted in parallel; neither waits for the other (Talent Development 2). Only publication is ordered: the frameworks are published before the advancement criteria.

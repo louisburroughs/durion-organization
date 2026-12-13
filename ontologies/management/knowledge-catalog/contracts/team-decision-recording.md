@@ -84,7 +84,8 @@ Codes already in `errors.md` are reused; one is new and proposed in this contrac
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Consensus decision-making (`mgmt:capability/consensus-decision-making`) | triggers (to confirm; `requires` also named) | Team decision recording | The consensus outcome is the entry (conflict 8, A). Graph edge needed; the earlier `requires` from this capability to Consensus decision-making stays |
+| Consensus decision-making (`mgmt:capability/consensus-decision-making`) | triggers | Team decision recording | The consensus outcome is the entry, with an edge from consensus-decision-making (steward survey decision, conflict 8, option A); the graph holds it as `triggers` |
+| Team decision recording | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 1: only a decision the team reached by consensus is recorded (common consensus decision-making contract, guarantee 1); kept alongside the `triggers` row above |
 | Team decision recording | precedes | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | Stage 5 before stage 6 (journey map). Mere order |
 | Team decision recording | precedes | Hiring procedures (`mgmt:capability/hiring-procedures`) | As above |
 | Team decision recording | precedes | Pay and reward decisions (`mgmt:capability/pay-and-reward-decisions`) | As above |

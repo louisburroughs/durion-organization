@@ -1,0 +1,27 @@
+agent: tech-team-management
+items:
+  - id: G1-110
+    verdict: table-fixed
+    basis: "Technical domain map, Decisions from review, 'Who organizes the kaizen and gemba walks'; Business Support steward survey, Coaching & Advice 9 and 10 (as applied in bss:catalog/contract/kaizen-and-gemba-walk-organization: sharing triggers the walk, replacing requires, because a walk is optional); graph edge is triggers"
+    change: "retyped the row from requires to triggers and rewrote its Why cell"
+  - id: G1-111
+    verdict: graph-change
+    basis: "tech:catalog/contract/cross-team-improvement-sharing precondition 2 (only an agreed change Team process improvement made available is shown); tech:catalog/contract/team-process-improvement guarantee 4. The graph's own triggers edge cites the same precondition in its note"
+    change: "add tech:capability/cross-team-improvement-sharing requires tech:capability/team-process-improvement, keeping the existing triggers edge (Team Management 13: a lesson brought back goes first to Team process improvement)"
+  - id: G1-118
+    verdict: proposal-marked
+    basis: "No decision; the row rests only on journey order (mgmt:journey/service-performance-review stage 4 before stage 6, a follow-up by the same capability as stage 3). The Management graph and contract have only service-performance-review precedes team-process-improvement"
+    change: "Edge cell marked 'precedes (proposal, not decided)'"
+  - id: G2-294
+    verdict: table-fixed
+    basis: "Technical steward survey, Team Management 3 (an overspend the team cannot cover goes through facilitation to escalation); graph edge basis TM3"
+    change: "added row Budget tracking triggers Escalation to management to tech:catalog/contract/budget-tracking"
+  - id: G2-296
+    verdict: table-fixed
+    basis: "Same as G1-110"
+    change: "covered by the retyped row of G1-110 (cross-team-improvement-sharing triggers bss:capability/kaizen-and-gemba-walk-organization)"
+  - id: G2-305
+    verdict: table-fixed
+    basis: "Technical steward survey, Team Management 14 (replan, then report a remaining gap to Team risk reporting); graph edge basis TM14"
+    change: "added row team-work-planning triggers team-risk-reporting to tech:catalog/contract/team-work-planning; also removed a blank line that split the table in two"
+conflicts: []

@@ -105,8 +105,14 @@ Edges inside `mgmt:journey/product-sale-or-spin-off`.
 | Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | requires | Above-limit contract signature | The closing is recorded only when the transaction contracts are signed by someone who may bind the company (that contract's precondition 5) |
 | Contract drafting (`bss:capability/contract-drafting`) | precedes | Above-limit contract signature | The transaction contracts are drafted in stage 3 and signed in stage 4. Not `requires`: in other journeys the contract reaches signature from a Product Team or by Business Support's signature routing |
 | Above-limit contract signature | precedes | Product handover (`pt:capability/product-handover`) | Signature is stage 4 and the transfer of the product stage 5; no source makes the hand-over a precondition's product |
-| Above-limit contract signature | precedes | Corporate communications (`mgmt:capability/corporate-communications`) | Signature is stage 4 and the announcement stage 7. Nothing is announced before signature (Strategy & Governance 9); whether this should be `requires` is reported in the survey knock-on notes |
+| Corporate communications (`mgmt:capability/corporate-communications`) | requires | Above-limit contract signature | Signature is stage 4 and the announcement stage 7. Nothing is announced before signature, so notices are sent only after signing (Strategy & Governance 9; the graph's edge). Retyped from "precedes" (contract-tables review, 13 December 2026) |
 | Above-limit contract signature | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 5: the board's resolution comes before a transaction is signed (Strategy & Governance 9) |
+
+Outside this journey:
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Above-limit contract signature | precedes | Outside service contracting (`pt:capability/outside-service-contracting`) | The signature result (signed, or returned with reasons) goes to Outside service contracting (Product Team decisions-steward-survey, Finance 12; the Product Team graph's edge) |
 
 ## Links
 

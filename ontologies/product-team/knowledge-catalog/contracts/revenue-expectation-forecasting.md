@@ -96,7 +96,8 @@ Edges within `pt:journey/operating-budget-setting` only.
 | `pt:capability/revenue-and-cost-forecasting` | requires | `pt:capability/revenue-expectation-forecasting` | Both in stage 1. That contract's precondition 1 (revenue expectations are available) is "made true by" this capability, over the context-map row "revenue expectations" |
 | `pt:capability/revenue-expectation-forecasting` | parallel_with | `pt:capability/capacity-and-cost-planning` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/revenue-expectation-forecasting` | parallel_with | `pt:capability/roadmap-prioritization` | Both in stage 1; no source shows either using the other's output |
-| `pt:capability/revenue-expectation-forecasting` | precedes | `pt:capability/operating-budget-planning` | No longer holds (steward survey, Finance 6): the expectations reach the draft budget only through Revenue and cost forecasting, and Operating budget planning requires only the forecast. Removal listed in pt-finance's notes |
+
+The earlier `precedes` edge to `pt:capability/operating-budget-planning` no longer holds (steward survey, Finance 6): the expectations reach the draft budget only through Revenue and cost forecasting, and Operating budget planning requires only the forecast.
 
 Not reported: edges to the capabilities of stages 2, 3, 5 and 6. Nothing but stage order links them to this capability.
 
