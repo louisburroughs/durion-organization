@@ -1,5 +1,5 @@
 question: bss-purchase-01
-kind: dependency and boundary
+kind: dependency
 template: dependency
 start: bss:capability/quote-comparison
 must_contain:
@@ -16,6 +16,7 @@ must_not_contain:
   - {node: pt:capability/consensus-decision-making, via: required by}
 basis: Answer recorded for bss-purchase-01 in competency-questions.md (Procurement Advisory, December 2026)
 note: >-
+  The question's Kind line says "dependency and boundary"; the nearest kind a query tests is dependency.
   Flagged for retest (third open register P-08, bss3-055, 10 December 2026): the expected sets are
   still taken from the recorded answer, so the run shows what the later decisions changed. The
   recorded answer says requirements definition, sourcing options advice and budget and limit

@@ -10,10 +10,12 @@ catalog-checks.ttl those of validate_catalog.py (E1 to E9, group E), which repla
 wave 9 on the same day: validate_tools.py and validate_catalog.py run them, and here they show as
 violations (F17, a former Python warning, as a warning). For those, the tool designs' private facts
 (scripts/tool_facts.py) and the catalogs' facts (scripts/catalog_facts.py) are added to the export in
-memory; they are never written. The new rules (S1 to S6) are warnings (Governance, 11 December 2026). The
-export is built in memory by export_rdf.py, so nothing is written. Each finding is printed as
-`<severity>: <shape> <node id>: <message>`; the script fails on a shape of severity Violation, which only
-the retired checks' shapes (groups A to F) have.
+memory; they are never written. The new rules (S1 to S6) started as warnings (Governance, 11 December
+2026) and are violations since 13 December 2026 (The Board, for Governance): validate_graphs.py runs them.
+contract-checks.ttl (G1 and G2, a contract's "Related capabilities" table against the graph's typed
+edges) are warnings, run by validate_catalog.py over the catalogs' facts. The export is built in memory by
+export_rdf.py, so nothing is written. Each finding is printed as `<severity>: <shape> <node id>:
+<message>`; the script fails on a shape of severity Violation (groups A to F and S1 to S6).
 
 Usage:
   python3 scripts/validate_shapes.py                       every finding, then a count per shape

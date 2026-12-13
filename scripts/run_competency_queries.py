@@ -16,7 +16,9 @@ Usage:
   python3 scripts/run_competency_queries.py --check-files   check that every query and expected file
                                                             can run (syntax, ids, pairs); fast, no export.
                                                             Exits 1 on a broken file (Governance: a query
-                                                            file that cannot run fails the main check)
+                                                            file that cannot run fails the main check);
+                                                            warns when a journey filter names a journey
+                                                            that uses none of the starts
   python3 scripts/run_competency_queries.py                 the files check, then run every query and
                                                             print the results; writes the report to
                                                             build/competency-queries/report.md (not
@@ -67,16 +69,23 @@ Entry = models.NodeId | ViaEntry
 
 class Expected(BaseModel):
     """One `<question id>.expected.yaml`. An entry of `must_contain` or `must_not_contain` is a node id
-    (the node, by any path) or `{node, via}` (the node with exactly that `?via` label)."""
+    (the node, by any path) or `{node, via}` (the node with exactly that `?via` label). Either list may be
+    empty, not both: `must_not_contain` alone tests an answer of "no such link"."""
     model_config = ConfigDict(extra="forbid")
     question: str
-    kind: str
+    kind: Lit["dependency", "impact", "placement"]
     template: Lit["dependency", "reverse-dependency", "impact", "placement", "custom"]
     start: models.NodeId | list[models.NodeId]
-    must_contain: list[Entry] = Field(min_length=1)
+    must_contain: list[Entry] = []
     must_not_contain: list[Entry] = []
     basis: str = Field(min_length=1)
     note: str | None = None
+
+    @model_validator(mode="after")
+    def something_to_test(self):
+        if not self.must_contain and not self.must_not_contain:
+            raise ValueError("`must_contain` and `must_not_contain` are both empty: there is nothing to test")
+        return self
 
     def pairs(self) -> list[ViaEntry]:
         return [e for e in [*self.must_contain, *self.must_not_contain] if isinstance(e, ViaEntry)]
@@ -121,6 +130,21 @@ def node_ids() -> set[str]:
     return ids
 
 
+def journey_uses() -> dict[str, set[str]]:
+    """Each journey's id and the ids of the nodes it `uses`, with the slots those nodes fill (`is_a`)."""
+    uses, fills = {}, {}
+    for path in models.graph_paths():
+        for e in models.load(yaml.safe_load(path.read_text())).edges:
+            if e.type == "uses":
+                uses.setdefault(e.from_, set()).add(e.to)
+            elif e.type == "is_a":
+                fills.setdefault(e.from_, set()).add(e.to)
+    return {j: used | {s for n in used for s in fills.get(n, ())} for j, used in uses.items()}
+
+
+JOURNEY_FILTER = re.compile(r"<(" + re.escape(ex.BASE) + r"/[a-z]+/journey/[^>]+)>\s+dv:uses\s+\?start\b")
+
+
 def check_templates() -> list[str]:
     """A template, with its placeholders filled by a dummy node, must parse."""
     problems = []
@@ -134,9 +158,9 @@ def check_templates() -> list[str]:
 
 
 def load_pairs(only: set[str]):
-    """Each query with its expected file, and every problem that would stop it running."""
-    problems, pairs = check_templates(), []
-    ids = node_ids()
+    """Each query with its expected file, every problem that would stop it running, and warnings."""
+    problems, warnings, pairs = check_templates(), [], []
+    ids, journeys = node_ids(), journey_uses()
     for folder in query_dirs():
         team_dir = folder.parent.parent
         known = question_ids(team_dir)
@@ -180,11 +204,16 @@ def load_pairs(only: set[str]):
                 for e in expected.pairs():
                     if e.start is not None and e.start not in starts:
                         problems.append(f"{where}.expected.yaml: {e.node} names start {e.start}, which is not in `start`")
+            for iri in JOURNEY_FILTER.findall(text):
+                journey = ex.to_id(iri)
+                if not any(s in journeys.get(journey, ()) for s in starts):
+                    warnings.append(f"{where}.rq: the journey filter names {journey}, which uses none of the starts, "
+                                    "so the filter drops every row")
             for node in [*starts, *map(node_of, expected.must_contain), *map(node_of, expected.must_not_contain)]:
                 if node not in ids:
                     problems.append(f"{where}.expected.yaml: no graph node {node}")
             pairs.append((stem, where, query, expected))
-    return pairs, problems
+    return pairs, problems, warnings
 
 
 def run(pairs):
@@ -223,11 +252,13 @@ def report(results) -> str:
 
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pairs, problems = load_pairs(set(args))
+    pairs, problems, warnings = load_pairs(set(args))
+    for warning in warnings:
+        print(f"warning: {warning}")
     for problem in problems:
         print(f"error: {problem}")
     if "--check-files" in sys.argv:
-        print(f"{len(pairs)} competency queries can run; {len(problems)} problem(s)")
+        print(f"{len(pairs)} competency queries can run; {len(warnings)} warning(s), {len(problems)} problem(s)")
         return 1 if problems else 0
     results = run(pairs)
     for stem, _, expected, got, missing, unwanted, seconds in results:

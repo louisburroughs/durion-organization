@@ -1,5 +1,5 @@
 question: bss-outside-service-security-03
-kind: change impact
+kind: impact
 template: impact
 start: bss:policy/procurement-advice-is-advisory
 must_contain:
@@ -7,6 +7,7 @@ must_contain:
   - bss:capability/vendor-selection-guidance
 basis: Answer recorded 5 December 2026 (bss-outside-service-security-03, competency-questions.md)
 note: >-
+  The question's Kind line says "change impact"; the nearest kind a query tests is impact.
   Only the two stage 2 capabilities were traced in the Answer, so other governed capabilities the
   journey uses may appear and are not a failure. The second half of the question (a decision that a
   check must come first) turns on error codes, typed edges to be changed and missing scenarios; the

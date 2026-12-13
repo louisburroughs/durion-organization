@@ -1,5 +1,5 @@
 question: bss-recruiting-partner-privacy-03
-kind: change impact
+kind: impact
 template: impact
 start: bss:policy/privacy-requirements-published-once-for-every-team
 must_contain:
@@ -7,6 +7,7 @@ must_contain:
   - bss:capability/vendor-security-requirements-guidance
 basis: Answer recorded 5 December 2026 (bss-recruiting-partner-privacy-03, competency-questions.md)
 note: >-
+  The question's Kind line says "change impact"; the nearest kind a query tests is impact.
   The Answer names two capabilities of the journey governed by the policy; Records disposal is
   governed too but is outside the journey, so the filter drops it. How a change reaches a check
   already made (Gap 1, no event or typed edge to Privacy requirements publication) and the partner

@@ -1,0 +1,35 @@
+# The findings each seeded fault of group G (contract-checks.ttl) adds to and removes from those of an
+# unchanged copy of the catalogs and graphs, recorded from the shapes on 13 December 2026, when group G was
+# added, and reviewed by hand. Keyed by the fault's check and description, as in
+# scripts/seeded_contract_checks.py; each finding is [level, subject, text]. Do not edit by hand: a new
+# fault's findings are added with --record, and reviewed before they are committed.
+G1 a row, by id, that the graph does not have:
+  added:
+  - - warning
+    - pt:catalog/contract/responsibility-allocation
+    - Related capabilities lists pt:capability/responsibility-allocation requires pt:capability/member-exchange, which is not an edge of the graph
+  removed: []
+G1 a row, by label and title, that the graph does not have:
+  added:
+  - - warning
+    - pt:catalog/contract/responsibility-allocation
+    - Related capabilities lists pt:capability/responsibility-allocation precedes pt:capability/member-exchange, which is not an edge of the graph
+  removed: []
+G2 an edge no contract lists:
+  added:
+  - - warning
+    - pt:capability/responsibility-allocation
+    - pt:capability/responsibility-allocation requires pt:capability/member-exchange is an edge of the graph that neither capability's contract lists under Related capabilities
+  removed: []
+G2 an edge whose only listing is a proposal:
+  added:
+  - - warning
+    - pt:capability/responsibility-allocation
+    - pt:capability/responsibility-allocation triggers pt:capability/member-exchange is an edge of the graph that neither capability's contract lists under Related capabilities
+  removed: []
+G1 a row naming two capabilities in one cell, one of them not an edge:
+  added:
+  - - warning
+    - pt:catalog/contract/responsibility-allocation
+    - Related capabilities lists pt:capability/responsibility-allocation precedes pt:capability/member-exchange, which is not an edge of the graph
+  removed: []

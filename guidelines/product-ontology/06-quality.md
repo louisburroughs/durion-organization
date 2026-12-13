@@ -38,6 +38,8 @@ Write the questions the ontology must be able to answer, and test against them. 
 
 A competency question the ontology can't answer is a gap to fill. Where useful, express constraints in machine-interpretable form so agents can check them.
 
+**Test by query where the kind allows.** *(Proposed)* A question of kind *dependency*, *impact* or *placement* asks only what the graph holds, so it carries an executable query (for example SPARQL over the graph's RDF export) and an expected answer: what the result must contain and, where the answer says so, what it must not contain. A question of any other kind (an exception, a hand-over) turns on contract text and is tested by reading. A query's result never changes the question's recorded result: a difference goes to the domain agent that owns the question, who decides what is wrong. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026; the format in this repository is [`ontologies/_schemas/competency-queries/README.md`](../../ontologies/_schemas/competency-queries/README.md).*
+
 ## Checks to run
 
 | Check | When |
@@ -48,6 +50,8 @@ A competency question the ontology can't answer is a gap to fill. Where useful, 
 | Contract compatibility | Every build |
 | Coverage, freshness and consistency report | Regularly, and before a release |
 | Competency questions | Before a release |
+| Shape validation of the graph: the structural rules over the graph's RDF export, for example that every capability belongs to one subdomain and has one accountable role (rule 20), every journey's stages are complete (rule 23), and catalog concepts resolve *(Proposed)* | Every change to the graph |
+| Executable competency queries: each query runs and its result is compared with its expected answer; a query that cannot run fails the check, a different result does not *(Proposed)* | Every change to the graph, and before a release |
 | Generated domain agents match the domain map, as in [`scripts/generate_agents.py`](../../scripts/generate_agents.py) `--check` | Every change to the domain map |
 | Generated capability and role maps match the graph, as in [`scripts/generate_capability_maps.py`](../../scripts/generate_capability_maps.py) `--check` | Every change to the graph |
 | Catalog consistency (ids match paths, links and sources resolve, graph nodes exist, a capability entry has its specification, error codes are defined) and coverage, as in [`scripts/validate_catalog.py`](../../scripts/validate_catalog.py) | Every change to the catalog or the graph |

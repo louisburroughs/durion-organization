@@ -17,6 +17,11 @@ semantic-tooling migration retired them (The Board, for Governance, 12 December 
 runs them as errors over the RDF export of the graphs and the catalogs' facts (scripts/catalog_facts.py),
 both built in memory and never written; scripts/seeded_catalog_checks.py checks that they still catch
 every seeded fault.
+
+Warnings (printed, do not fail): a capability contract's "Related capabilities" table against the graph's
+typed edges (group G, ontologies/_schemas/shapes/contract-checks.ttl, added 13 December 2026 as a new
+check: a row the graph does not have, G1; an edge neither capability's contract lists, G2), and a row of
+that table that cannot be read.
 Prints a coverage summary. Usage: python3 scripts/validate_catalog.py
 (needs PyYAML, Pydantic v2, rdflib and pySHACL)
 """
@@ -33,7 +38,7 @@ import validate_shapes as vs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
-CHECKS = ONT / "_schemas" / "shapes" / "catalog-checks.ttl"
+CHECKS = [ONT / "_schemas" / "shapes" / "catalog-checks.ttl", ONT / "_schemas" / "shapes" / "contract-checks.ttl"]
 KINDS = {"capabilities": "capability", "policies": "policy", "invariants": "invariant",
          "state-models": "state-model", "contracts": "contract", "specifications": "specification"}
 STATUSES = {"draft", "proposed", "accepted", "retired"}
@@ -166,9 +171,18 @@ for g, nid, s in graph_sources:
     if re.match(r"^[a-z]+:rag/", s) and s not in rag_ids:
         err(g, f"node {nid} names source {s}, which is not in a RAG manifest")
 
+# a "Related capabilities" row that cannot be read is a warning: group G (contract-checks.ttl) cannot check it
+labels = cf.capability_labels(ONT)
+warnings = []
+for path, (kind, meta, text, p, slug) in files.items():
+    if kind == "contract" and meta.get("contract_kind") == "capability":
+        for row, reason in cf.related_rows(text, str(meta.get("capability")), labels)[1]:
+            warnings.append(f"{pathlib.Path(path).relative_to(ROOT)}: Related capabilities row cannot be read ({reason}): {row}")
+
 
 def graph_checks():
-    """The checks that test the graph (E1 to E9), as shapes over the export and the catalogs' facts. A graph
+    """The checks that test the graph (E1 to E9, errors; G1 and G2, warnings), as shapes over the export and
+    the catalogs' facts. A graph
     file the models refuse is reported by validate_graphs.py; then the shapes cannot run, and that is said."""
     graphs = []
     for g in models.graph_paths():
@@ -182,11 +196,13 @@ def graph_checks():
     e.run(graphs)
     for t in cf.build(prefixes, ONT):
         e.g.add(t)
-    for name, severity, focus, message in vs.findings(e.g, Graph().parse(CHECKS, format="turtle")):
+    shapes = Graph()
+    for path in CHECKS:
+        shapes.parse(path, format="turtle")
+    for name, severity, focus, message in vs.findings(e.g, shapes):
         (errors if severity == "Violation" else warnings).append(f"{focus}: {message} ({name})")
 
 
-warnings = []
 graph_checks()
 for msg in warnings:
     print("warning:", msg)
@@ -200,5 +216,5 @@ print(f"coverage: {count.get('capability', 0) - slots} of {caps} capabilities ha
       f"{count.get('specification', 0) - slots} a specification, "
       f"{sum(1 for k, m, *_ in files.values() if k == 'contract' and m.get('contract_kind') == 'capability') - slots} a contract"
       + (f"; {slots} slot(s) of common journey shapes are written once" if slots else ""))
-print(f"{len(errors)} error(s)")
+print(f"{len(warnings)} warning(s), {len(errors)} error(s)")
 sys.exit(1 if errors else 0)

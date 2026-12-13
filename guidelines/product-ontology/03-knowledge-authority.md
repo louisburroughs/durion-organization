@@ -48,6 +48,10 @@ Before the catalog holds much, most decisions are about structure: where a capab
 
 Decisions that change product behaviour later become DDRs (above).
 
+## Derived edges are not authored facts (Proposed)
+
+A derived edge is one a query or rule computes, such as "A requires B by way of C". It is not an authored fact. It lives only in the export's separate inferred graph, never in the authored graph. To adopt one as an authored edge, propose it like any other change, for the steward to decide. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.*
+
 ## Change control (Established)
 
 When behavior is inconsistent, or business meaning needs to change, work knowledge-first:

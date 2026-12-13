@@ -1,5 +1,5 @@
 question: bss-vendor-exit-01
-kind: dependency and boundary
+kind: dependency
 template: dependency
 start: bss:capability/vendor-dependency-advice
 must_contain:
@@ -18,6 +18,7 @@ must_not_contain:
   - {node: pt:capability/outside-service-contracting, via: required by}
 basis: Answer recorded 6 December 2026 (bss-vendor-exit-01, competency-questions.md)
 note: >-
+  The question's Kind line says "dependency and boundary"; the nearest kind a query tests is dependency.
   The Answer says no capability of the journey makes a precondition true: the three stage-1
   capabilities only precede the advice (not requires), hence the requires pairs in must_not_contain.
   Neither the team's exit plan nor the contracting of a replacement waits: the plan runs beside the
