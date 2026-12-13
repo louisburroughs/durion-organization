@@ -33,7 +33,7 @@ Three rules of this repository set the bar:
 | Feedback loop to the ontology (§8) | Guide 8, step 21; guide 3, change control; rule 5 | New: a decision's outcome can propose changes, never make them |
 | Evaluation metrics, shadow mode, rollout by risk (§9, §10) | Guide 6, measures; guide 8, step 22 | New |
 | Telemetry retention and data minimisation (§6, §12) | Guide 4 (research data rules), guide 6, record keeping | New: needs Business Support's security and privacy policies |
-| The `durion` reference (ADR-0068, Jev question tagging, accepted 30 September 2026) | Appendix, durion reference map; guide 8, "Reference: durion" | New reference: a real product already uses the pattern |
+| ADR-0068 in `durion` (Jev question tagging, accepted 30 September 2026) | None directly: evidence only (see below) | Not copied and not cited as a reference: it is checked as evidence in step 1 |
 
 ## Validation steps
 
@@ -42,7 +42,7 @@ Each step names who does it, what it produces, and when it is done. They run in 
 ### 1. Check the evidence
 
 - **Who:** `research-librarian`, using only the allow-listed sites.
-- **What:** confirm what the proposal's primary sources say (W3C SHACL, SPARQL 1.1 and SWRL, Pydantic strict mode, pySHACL, RDFLib, Jena), and what is publicly known about Jev: its interface, the meaning of its scores, its data handling, deployment and licence. Read ADR-0068 in `durion` as the one real use.
+- **What:** confirm what the proposal's primary sources say (W3C SHACL, SPARQL 1.1 and SWRL, Pydantic strict mode, pySHACL, RDFLib, Jena), and what is publicly known about Jev: its interface, the meaning of its scores, its data handling, deployment and licence. Read ADR-0068 in `durion` as evidence of one real use: what it found, not what it chose.
 - **Output:** a short research note in the Technical RAG, with each claim marked confirmed, not found, or contradicted.
 - **Done when:** every source the guidelines would cite is confirmed, and every Jev point the proposal leaves open is either answered or listed as open.
 
@@ -77,9 +77,9 @@ The addendum lists six. Each needs one answer: does the guidance for products di
 
 ### 5. Show it working before it is recommended
 
-The guidelines rest each rule on a reference ("Reference: this repository", "Reference: durion"). The runtime parts have none in this repository, where nothing runs.
+The guidelines rest each rule on a reference. The runtime parts have none in this repository, where nothing runs.
 
-- **Reference already available:** ADR-0068 in `durion` shows a decision model behind one interface, heuristics as fallback, local hosting, data minimisation, and rollout from off to shadow to enforce, with thresholds calibrated from shadow data. It can be cited for guide 5 and step 22 as soon as its own evidence (its Changelog's bake-off and promotion records) is read.
+- **`durion` is evidence, not a reference.** ADR-0068 shows a decision model behind one interface, heuristics as fallback, local hosting, data minimisation, and rollout from off to shadow to enforce, with thresholds calibrated from shadow data. Its findings (its Changelog's bake-off and promotion records) may be weighed in step 1. The guidelines must not copy its design or point to it as the worked example: Positivity is to be improved by this ontology process, so citing it as the model would make the guidelines and the product rest on each other (The Board, 13 December 2026).
 - **Open:** whether anything else needs a reference before the text goes in, for example the publication pipeline, the decision catalog or the feedback loop. The proposal's own phase 0 asks for a labelled evaluation corpus and a baseline. That belongs in a product, and the Product Team decides (The Board, 11 December 2026, on the plan's scope).
 - **Build-time parts this repository can show:** fixing the two script points from the addendum, and writing down, beside the shapes, that they run before inference.
 - **Done when:** every new *Proposed* item cites a reference or says plainly that none exists yet.
@@ -94,11 +94,12 @@ The proposal's §12 lists 15 open architecture decisions (for example the reason
 ### 7. Approve and record
 
 - **Who:** The Board, then Standards (Management Team), which approves the guidelines.
-- **What:** one decision row with the wording agreed, recorded in the Technical domain map; then the guideline edits in one pull request: guides 5 and 8 first, then guides 1, 3, 6 and 9, the rules list (a new rule if needed, with its source in "Status"), and the durion appendix.
+- **What:** one decision row with the wording agreed, recorded in the Technical domain map; then the guideline edits in one pull request: guides 5 and 8 first, then guides 1, 3, 6 and 9, the rules list (a new rule if needed, with its source in "Status"). No new entry in the durion appendix.
 - **Knock-on effects:** CLAUDE.md's guideline paragraph, the addendum (its "Suggested next steps") and the semantic-tooling plan, if a script changes.
 
 ## What this validation does not do
 
 - It does not change this repository's own tooling decisions. Those stand unless The Board reopens them.
 - It does not build a runtime here. The organisation ontology holds no instance data and runs nothing.
+- It does not copy `durion`. That repository is evidence only; Positivity will be improved by applying the guidelines to it, not the other way round.
 - It does not choose a product for the guidelines. Each Product Team decides whether its product ontology uses this structure.
