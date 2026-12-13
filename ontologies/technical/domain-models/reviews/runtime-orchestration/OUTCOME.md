@@ -25,7 +25,7 @@ Architecture & Standards made no change; the merge is joint wording of its round
 
 | Conflict | Team answer |
 | --- | --- |
-| (a) SWRL | Optional, only where a SPARQL CONSTRUCT or SHACL rule cannot express the inference; recorded in a decision record with its limits; results in a separate inferred graph. This repository's "no SWRL" stands. |
+| (a) SWRL | Optional, only where a SPARQL CONSTRUCT or SHACL rule cannot express the inference; recorded in a decision record with its limits; results in a separate inferred graph. This repository's plan, which leaves SWRL out (semantic-tooling proposal, "SWRL: none", accepted by The Board on 11 December 2026), is unchanged. |
 | (b) Graph store fed from the export | Allowed: read-only, rebuilt by the pipeline from the published export, pinned to a revision, never the source. Queries run with the caller's authorization and tenant scope; no personal data leaves the Product Team's environment. |
 | (c) Authored source | Exactly one authored source; `graph.yaml` is the default. Where it is not RDF, the RDF is generated and never committed. |
 | (d) Operation and permission nodes | Generated from OpenAPI and `permissions.yaml`, never hand-authored, into their own named graph released in the same revision. They name permissions only, never who holds them. This repository's tool-design facts stay private as decided. |
