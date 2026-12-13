@@ -83,6 +83,10 @@ Promises every employee and every team that employment is ended by the corporati
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Collective separation measures (`mgmt:capability/collective-separation-measures`) | precedes | Termination decision | In `mgmt:journey/collective-separation` the measure passes the people affected on once the notices and consultation are done (stages 4 and 5). Not `requires`: outside a collective separation a decision needs no measure |
+| Termination decision | triggers | Member TMLU record keeping (`mgmt:capability/member-tmlu-record-keeping`) | The case-start notice to the member's team, never the grounds (open register 3 FINAL-SET, mgmt3-015; C-01, D-05, D-08) |
+| Termination decision | triggers | TMLU record keeping (`pt:capability/tmlu-record-keeping`) | Same case-start notice, for a Product Team member (open register 3 FINAL-SET, mgmt3-015 and pt3-013) |
+| Termination decision | triggers | TMLU record keeping (`bss:capability/tmlu-record-keeping`) | Same case-start notice, for a Business Support Team member (open register 3 FINAL-SET, mgmt3-015 and bss3-015) |
+| Termination decision | triggers | TMLU record keeping (`tech:capability/tmlu-record-keeping`) | Same case-start notice, for a Technical Team member (open register 3 FINAL-SET, mgmt3-015 and tech3-015) |
 
 The edge from termination execution to this capability is in that contract.
 
