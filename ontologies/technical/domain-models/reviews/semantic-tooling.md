@@ -17,6 +17,7 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 - 11 December 2026 (Technical domain map, Decisions from review): The Board set the plan's **scope**. A Product Team chooses whether its own product ontology uses this structure (the models, the RDF export, shapes and queries); it is optional. This repository's own Product Team ontology, `ontologies/product-team/` (prefix `pt`), the generic Product Team that serves as the default and example, is still migrated with the other three teams' content. See "Scope" in the migration plan.
 - 11 December 2026 (Management domain map, Decisions from review): Governance decided, and The Board confirmed, **when the checks join CI**. A generated-file `--check` blocks as soon as its wave is finished (`generate_schema.py --check` now); other new checks start as reports. A new shape becomes an error after five clean runs in a row on `main`; a rewritten Python check becomes a shape error in the pull request that retires it. Competency query results never fail CI and run in a separate job, but a query file that cannot run fails the main check.
 - 12 December 2026 (Management domain map, Decisions from review): The Board, deciding for Governance, **retired the graph checks (groups A to D) in wave 9** as soon as they met the exit, without waiting for groups E and F. See "Wave 9 result" below.
+- 12 December 2026, the same day (Management domain map, Decisions from review): The Board, deciding for Governance, **retired groups E and F too**, waiving the five clean runs for these two groups only, after AI & Agent Engineering agreed for group F with five conditions. See "Wave 9 result: groups E and F retired" below. The six wave 6 findings were fixed in the same pull request, with The Board's answers on the two that needed a choice (Management and Product Team domain maps, Decisions from review).
 
 ## Addenda
 
@@ -538,7 +539,7 @@ The six shapes of the first slice are written in `ontologies/_schemas/shapes/gra
 | S5 | `pt:capability/marketing-material-compliance-check` | The same, for `marketing-material-compliance-check.feature` | `pt-go-to-market` |
 | S5 | `tech:capability/placed-person-admission` | The same, for `placed-person-admission.feature` | `tech-team-management` (Membership & hiring) |
 
-These are listed, not fixed: the plan's exit asks that each finding be sorted, and changing a graph is the owning agent's work. Under Governance's rule a finding closes only when it is fixed or recorded with an owner; the table records the owners.
+**All six fixed, 12 December 2026** (see "Wave 9 result: groups E and F retired"): the four S5 findings by a specification node and its `documented_by` edge each, as the other specifications have; S2 by an `owned_by` edge to the Employment and separation officer (The Board's answer, Management domain map); S4 by using the capability at stage 2 of *Changing a price or plan* (`pt:journey/price-and-plan-change`), as an optional step (The Board's answer, Product Team domain map). `validate_shapes.py` now gives no S finding. When the table was written they were listed, not fixed: the plan's exit asks that each finding be sorted, and changing a graph is the owning agent's work. Under Governance's rule a finding closes only when it is fixed or recorded with an owner; the table records the owners.
 
 **In CI as a report.** The run is a step that does not fail CI, as Governance decided for new shapes; CI installs pySHACL 0.40.2 for it. A shape group becomes an error after five clean runs in a row on `main`; with the six findings above still open, no group is clean yet except S1, S3 and S6.
 
@@ -749,8 +750,8 @@ What the work found:
 
 **Not done:**
 
-- **Wave 8's exit for groups E and F.** Each needs five clean runs in a row on `main` (see "Wave 8 exit: counting the clean runs" below).
-- **The six wave 6 findings.** They are unchanged and still with their owners.
+- **Wave 8's exit for groups E and F.** Each needs five clean runs in a row on `main` (see "Wave 8 exit: counting the clean runs" below). *Since done another way: The Board waived the five runs and both groups were retired (see "Wave 9 result: groups E and F retired").*
+- **The six wave 6 findings.** They are unchanged and still with their owners. *Since fixed (see "Wave 6 result").*
 
 ### Wave 8 result: group E, the catalog checks (12 December 2026)
 
@@ -769,10 +770,10 @@ The checks in `validate_catalog.py` that test the graph now also exist as SHACL 
 | Group | Clean runs in a row on `main` | Wave 8 exit |
 | --- | --- | --- |
 | A to D (graph checks) | 5 of 5 (12 December 2026, from `66ba31ce` to `e68884f4`) | **Met.** Retired in wave 9 the same day (see below) |
-| F (tool designs) | 1 of 5 (`e68884f4`, its first run on `main`) | Waiting for runs |
-| E (catalogs) | 0 of 5: not yet on `main` | Waiting for runs |
+| F (tool designs) | 1 of 5 (`e68884f4`, its first run on `main`; `40d10f24` was then in progress) | **Waived by The Board.** Retired in wave 9 the same day (see below) |
+| E (catalogs) | 1 of 5 (`40d10f24`, its first run on `main`) | **Waived by The Board.** Retired in wave 9 the same day (see below) |
 
-Runs come only from pushes to `main`; none is started just to add to the count.
+Runs come only from pushes to `main`; none is started just to add to the count. With every group retired, there is nothing left to count: `parity_runs.py` was removed with the parity jobs.
 
 ### Wave 9 result: the graph checks, groups A to D, retired (12 December 2026)
 
@@ -785,6 +786,16 @@ The Board, deciding for Governance, retired groups A to D as soon as they met th
 - **`parity_runs.py`** no longer counts groups A to D.
 - **One pull request for the four groups,** not one each as "Rollback" planned: their Python was one script, with groups B and C in one loop, and they met the exit together. Reverting the pull request restores all four, and `compare_checks.py` with it.
 - **The B3 crash is gone** with the Python check.
+
+### Wave 9 result: groups E and F retired (12 December 2026)
+
+The Board, deciding for Governance, retired the catalog checks (group E) and the tool-design checks (group F) the same day, waiving the rule of five clean runs for these two groups only (Management domain map, Decisions from review). Each had one clean run on `main` and gave the same findings as its Python on the real content and on every seeded fault. For group F, AI & Agent Engineering was consulted first, as P3 requires; it agreed, with five conditions, all kept here.
+
+- **`validate_catalog.py` and `validate_tools.py` run the shapes as errors.** Each first does its own checks in Python (format, front matter, ids, prose, contracts, error codes; what "What stays in Python" lists), then builds the RDF export with its facts in memory (`catalog_facts.py` or `tool_facts.py`; never written) and runs its shapes (`catalog-checks.ttl`, `tool-checks.ttl`). A former Python error is now `sh:Violation` and fails the script and CI; F17, the one former Python warning (an event the other side does not mirror), is `sh:Warning`. The Python code of the 31 checks is gone. A shape's finding prints as `error: <subject>: <message> (<check>)`; the subject is the id the shape reports (a catalog file's id, a node, a tool design, an operation, or a file's event or access capability), not the file path the Python printed.
+- **Same results.** On today's content both scripts pass, with the same counts and coverage lines. `validate_tools.py` prints 77 warnings instead of 83: an event listed several times in one tool design (by several operations) was warned about once per listing, and is now warned about once. The runs take longer, because each builds the export: about 26 seconds for the catalogs and 53 for the tool designs, instead of a few seconds. CI already installed rdflib and pySHACL for both.
+- **The seeded faults stay, as a test of the shapes** (condition 4). The Python checks' findings for each fault, from their last run (12 December 2026, on this pull request's branch before the checks were removed), are kept in `catalog-checks.seeded.yaml` (10 faults) and `tool-checks.seeded.yaml` (26 faults). `seeded_catalog_checks.py` and `seeded_tool_checks.py` (formerly `compare_catalog_checks.py` and `compare_tool_checks.py`) plant each fault again and check that the shapes give exactly those findings. They run in the `seeded-faults` job, beside the graph checks' faults, one step per group so each result shows, as a report that does not fail CI. The `catalog-parity` and `tool-parity` jobs are removed, and with them `parity_runs.py`.
+- **AI & Agent Engineering's conditions for group F:** (1) the tool facts carry only P1's fields; the list in `tool_facts.py` is fixed, and a new fact needs a decision of its own; (2) `tool_facts.py` names its callers (`validate_tools.py`, `validate_shapes.py`, `seeded_tool_checks.py`) and stays private: never written, not in `build/rdf/`, not read by the competency queries or the graph tool; (3) a tool design the models refuse is still reported, as an error by `validate_tools.py`, though it is left out of the facts; (4) the seeded faults stay in CI and visible; (5) no operation becomes a graph node (condition 4 and P2 still bind).
+- **One pull request for both groups**, as for A to D. Reverting it restores the Python checks, the parity jobs and `parity_runs.py`.
 
 ### Side step result: the graph tool (12 December 2026)
 

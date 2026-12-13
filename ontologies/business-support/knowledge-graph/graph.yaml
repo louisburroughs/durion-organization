@@ -11330,6 +11330,21 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/people-practice-materials-feedback
+    type: Document
+    label: "People-practice materials feedback (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/people-practice-materials-feedback"]
+  - id: bss:specification/training-provider-review
+    type: Document
+    label: "Training provider review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/training-provider-review"]
+
 edges:
   - from: bss:domain/service-management
     to: bss:team
@@ -28506,3 +28521,9 @@ edges:
     type: relates_to
     props:
       role: "source of the count of deal requests per team per period"
+  - from: bss:capability/people-practice-materials-feedback
+    to: bss:specification/people-practice-materials-feedback
+    type: documented_by
+  - from: bss:capability/training-provider-review
+    to: bss:specification/training-provider-review
+    type: documented_by

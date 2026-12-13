@@ -1,0 +1,69 @@
+# The findings the E1 to E9 checks' Python versions in validate_catalog.py gave for each seeded fault, in their last
+# run (12 December 2026, before wave 9 retired them). Keyed by the fault's check and description, as in
+# scripts/seeded_catalog_checks.py; each finding is [level, subject, text]. The shapes in catalog-checks.ttl gave the same
+# findings for every fault. scripts/seeded_catalog_checks.py checks that they still do. Do not edit by hand: a new
+# fault's findings are added with --record, and reviewed before they are committed.
+E1 a specification whose capability is not a graph node:
+- - error
+  - pt:catalog/specification/accessibility-design
+  - capability pt:capability/seeded-missing is not a graph node
+E2 an entry naming a graph node that does not exist:
+- - error
+  - pt:catalog/capability/accessibility-design
+  - graph_nodes names pt:capability/seeded-missing, which is not a graph node
+E3 a capability entry with no graph node:
+- - error
+  - pt:catalog/capability/seeded-orphan
+  - capability entry has no specification
+- - error
+  - pt:catalog/capability/seeded-orphan
+  - no graph node pt:capability/seeded-orphan
+E4 a capability entry whose specification is gone:
+- - error
+  - pt:catalog/capability/accessibility-design
+  - capability entry has no specification
+- - error
+  - pt:specification/accessibility-design
+  - node pt:specification/accessibility-design names source pt:catalog/specification/accessibility-design, which is not a catalog entry
+E4 a slot's specification gone, so the capabilities that fill it have none:
+- - error
+  - mgmt:catalog/capability/common-need-identification
+  - capability entry has no specification
+- - error
+  - mgmt:catalog/capability/membership-needs-assessment
+  - capability entry has no specification
+- - error
+  - mgmt:specification/common-need-identification
+  - node mgmt:specification/common-need-identification names source mgmt:catalog/specification/common-need-identification, which is not a catalog entry
+- - error
+  - pt:catalog/capability/membership-need-identification
+  - capability entry has no specification
+- - error
+  - tech:catalog/capability/staffing-needs-planning
+  - capability entry has no specification
+E5 a capability contract whose capability is not a graph node:
+- - error
+  - pt:catalog/contract/accessibility-design
+  - capability pt:capability/seeded-missing is not a graph node
+- - error
+  - pt:catalog/contract/accessibility-design
+  - enforces pt:policy/team-designs-its-own-product, but the graph has no governed_by edge from pt:capability/seeded-missing
+E6 a contract whose capability entry is gone:
+- - error
+  - pt:capability/accessibility-design
+  - node pt:capability/accessibility-design names source pt:catalog/capability/accessibility-design, which is not a catalog entry
+- - error
+  - pt:catalog/contract/accessibility-design
+  - contract for pt:capability/accessibility-design, which has no capability entry
+E7 an enforced rule whose governed_by edge is gone:
+- - error
+  - pt:catalog/contract/accessibility-design
+  - enforces pt:policy/team-designs-its-own-product, but the graph has no governed_by edge from pt:capability/accessibility-design
+E8 a graph node naming a catalog entry that does not exist:
+- - error
+  - pt:policy/team-selects-its-own-members
+  - node pt:policy/team-selects-its-own-members names source pt:catalog/policy/seeded-missing, which is not a catalog entry
+E9 a rule with no sources:
+- - error
+  - pt:policy/team-selects-its-own-members
+  - node pt:policy/team-selects-its-own-members (Rule) has no sources

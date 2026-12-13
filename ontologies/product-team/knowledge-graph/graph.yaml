@@ -3370,7 +3370,7 @@ nodes:
         - name: "Gathering of market, usage and cost evidence"
           roles: ["pt:role/business-analyst", "pt:role/pricing-steward"]
         - name: "Design of the plans and their service levels"
-          roles: ["pt:role/pricing-steward", "pt:role/account-executive", "pt:role/business-analyst"]
+          roles: ["pt:role/pricing-steward", "pt:role/account-executive", "pt:role/business-analyst", "pt:role/site-reliability-engineer"]
         - name: "Setting of prices with pricing advice"
           roles: ["pt:role/pricing-steward", "bss:role/pricing-and-budget-advisor"]
         - name: "Check against the team pricing limit"
@@ -12154,6 +12154,14 @@ nodes:
       kind: policy
       rule_kind: application-policy
     sources: ["pt:catalog/policy/launch-ready-means-minimum-lists-met"]
+  - id: pt:specification/marketing-material-compliance-check
+    type: Document
+    label: "Marketing material compliance check (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/marketing-material-compliance-check"]
+
 edges:
   - from: pt:domain/product-development
     to: pt:team
@@ -18702,6 +18710,12 @@ edges:
     type: uses
     props:
       stage: 2
+  - from: pt:journey/price-and-plan-change
+    to: pt:capability/plan-service-level-confirmation
+    type: uses
+    props:
+      stage: 2
+      optional: true
   - from: pt:journey/price-and-plan-change
     to: pt:capability/customer-contract-register
     type: uses
@@ -31507,3 +31521,6 @@ edges:
     type: relates_to
     props:
       role: "runs the consensus on an allocation (K-13)"
+  - from: pt:capability/marketing-material-compliance-check
+    to: pt:specification/marketing-material-compliance-check
+    type: documented_by

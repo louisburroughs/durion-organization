@@ -11081,6 +11081,13 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"]
+  - id: tech:specification/placed-person-admission
+    type: Document
+    label: "Placed person admission (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/placed-person-admission"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -26196,4 +26203,7 @@ edges:
     type: documented_by
   - from: tech:subdomain/team-budget-profit-share-allocation
     to: bss:contract/service-usage-demand-reporting-to-tech-team-budget-profit-share-allocation-usage-reports
+    type: documented_by
+  - from: tech:capability/placed-person-admission
+    to: tech:specification/placed-person-admission
     type: documented_by
