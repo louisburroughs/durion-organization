@@ -7,9 +7,9 @@ must_contain:
   - {node: mgmt:capability/common-operating-budget-planning, via: slot requires}
   - {node: mgmt:capability/hiring-procedures, via: slot requires}
   - {node: mgmt:capability/role-and-pay-frameworks, via: slot requires}
-  - {node: mgmt:capability/common-consensus-decision-making, via: slot precedes}
-must_not_contain:
   - {node: mgmt:capability/common-consensus-decision-making, via: slot requires}
+must_not_contain:
+  - {node: mgmt:capability/common-consensus-decision-making, via: slot precedes}
 basis: Answer recorded 5 December 2026 (mgmt-ownhiring-01, partly)
 note: >-
   The answer names the slots and then the Management Team's fillers (membership-needs-assessment,
@@ -17,4 +17,4 @@ note: >-
   the template stops at the slots, so the fillers are not in the expected sets (the Gap says the filler
   has no typed edge of its own). The consensus to open the vacancy is only an order in the graph (the
   slot contract lists requires; the Gap), hence the must_not_contain pair. The approved role description
-  (contract guarantee 3) and the error codes are contract text, not tested here.
+  (contract guarantee 3) and the error codes are contract text, not tested here. The Board's contract-table decision of 13 December 2026 changed this edge in the graph (Vacancy definition (common) now requires Consensus decision-making (common), G1-039); the expected sets follow it.

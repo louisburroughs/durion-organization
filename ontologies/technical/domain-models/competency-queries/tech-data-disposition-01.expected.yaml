@@ -3,7 +3,7 @@ kind: dependency
 template: dependency
 start: tech:capability/customer-off-boarding-automation-tooling
 must_contain:
-  - {node: bss:capability/off-boarding-process-development, via: precedes}
+  - {node: bss:capability/off-boarding-process-development, via: requires}
   - {node: tech:policy/tools-development-sandboxes-are-non-production, via: governs}
   - {node: tech:role/off-boarding-automation-engineer, via: owned_by}
 must_not_contain:
@@ -16,4 +16,4 @@ note: >-
   accountable role. "Nothing joins" Subscription end data handling "to the tooling directly", so it
   must not appear by any of the followed edges. Preconditions, error codes, the cross-domain
   contract's event and the tools-file inputs are outside the graph test; the ready sandbox comes
-  from a subdomain, not a capability, so no node stands for it.
+  from a subdomain, not a capability, so no node stands for it. The Board's contract-table decision of 13 December 2026 changed this edge in the graph (the tooling now requires Off-boarding process development, G1-112); the expected sets follow it.
