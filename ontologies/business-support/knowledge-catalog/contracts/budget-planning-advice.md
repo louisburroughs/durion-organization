@@ -92,6 +92,7 @@ Edges within `pt:journey/member-hiring` only.
 | From | Edge | To | Why |
 | --- | --- | --- | --- |
 | `bss:capability/budget-planning-advice` | requires | `pt:capability/operating-budget-planning` | The draft operating budget with the planned hire in it (precondition 2) comes from it. It has started, not finished: it ends after the advice (its entry, "Ends when") |
+| `pt:capability/operating-budget-planning` | precedes | `bss:capability/budget-planning-advice` | Held in the Product Team graph: the budget is drafted first, then advised on (Product Team decisions, Finance 5). It says the same order as the `requires` row above, which also names the draft as an input |
 | `bss:capability/budget-planning-advice` | requires | `pt:capability/consensus-decision-making` | The need for a new member is identified by consensus at stage 1 (precondition 3) |
 | `pt:capability/responsibility-allocation` | precedes | `bss:capability/budget-planning-advice` | Stage 1 comes before stage 2; no output of it is named as a precondition |
 | `bss:capability/budget-planning-advice` | precedes | `mgmt:capability/hiring-procedures` | Stage 2 comes before stage 3. Not `requires`: no source says the advice must be taken before a vacancy opens (Open question 1) |
