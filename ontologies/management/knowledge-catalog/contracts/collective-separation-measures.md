@@ -89,7 +89,11 @@ Promises the Management Team that, when many people leave at once, the measure i
 
 ## Related capabilities
 
-No edge from this capability to another capability of the journey *Setting the people strategy and workforce plan* is shown by the sources. Workforce planning (`mgmt:capability/workforce-planning`) `precedes` this capability there (stages 4 and 6; graph: "source of the workforce plan behind the measure"); it is not `requires`, because a signal from Product portfolio management or Strategy can also be the cause (precondition 1). The Management Team's agreement of the plan (stage 5, `mgmt:capability/consensus-decision-making`) also comes before it. Both are reported in the run notes.
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Consensus decision-making (`mgmt:capability/consensus-decision-making`) | precedes | This capability | The Management Team's agreement of the plan (journey stage 5) comes before any collective measure it calls for (stage 6). Mere order. Listed here because consensus decision-making fills a slot and has no contract of its own |
+
+Workforce planning (`mgmt:capability/workforce-planning`) `precedes` this capability there (stages 4 and 6; graph: "source of the workforce plan behind the measure"); it is not `requires`, because a signal from Product portfolio management or Strategy can also be the cause (precondition 1). The Management Team's agreement of the plan (stage 5, `mgmt:capability/consensus-decision-making`) also comes before it. Both are reported in the run notes.
 
 Outside this journey (`mgmt:journey/collective-separation`): employee record keeping and obligations register publication come before the notices, and termination decision, termination execution, payroll processing, benefits administration, outplacement support and offboarding follow. Those edges belong to that journey's run.
 

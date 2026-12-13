@@ -1,0 +1,7 @@
+agent: bss-coaching-advice
+items:
+  - id: G2-290
+    verdict: table-fixed
+    basis: "bss decisions-steward-survey.md, Coaching & Advice 8 (the precedes edge moved from the folded TMLU commitment conflict coaching) and Coaching & Advice 1 (earlier steps are information only); pt graph pt:journey/tmlu-review uses tmlu-review in stages 1-2 and disagreement-mediation in stage 3; the parallel_with edge's basis cites 'member-removal stage 1', an older stage plan (both now stage 2)"
+    change: "added the row pt:capability/tmlu-review precedes bss:capability/disagreement-mediation (mere order) to bss contract disagreement-mediation. Proposal (needs agreement from pt-management; The Board confirms): yes, one edge should go: drop the graph's tmlu-review parallel_with disagreement-mediation and keep precedes; the parallel_with row stays in the table, marked as proposed for removal, until the graph changes"
+conflicts: []

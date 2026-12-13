@@ -1,0 +1,10 @@
+agent: bss-legal
+items:
+  - id: G1-106
+    verdict: no-change
+    basis: The edge is still in a graph. ontologies/business-support/knowledge-graph/graph.yaml holds bss:capability/signature-routing precedes pt:capability/team-vendor-management (note "Stages 6 and 7 before stage 8. Order only."), so the row matches it. Finance 12 (Product Team decisions-steward-survey) is already carried by a separate row, pt:capability/outside-service-contracting requires bss:capability/signature-routing, and by guarantee 10 (the signature outcome of a vendor contract returns to Outside service contracting). Finance 12 also says a provider becomes a team vendor only once the contract is signed, so the order edge to Team vendor management still holds. Finance 12 adds a destination; it does not remove the filing step.
+    change: none. If pt-finance wants the precedes edge removed from the Business Support graph, that is a graph change for The Board. It would change no journey stage, owner or specification outcome; if it is not taken up, park it in the Business Support domain map's open questions.
+  - id: G1-112
+    verdict: agree
+    basis: The tooling's contract (tech:catalog/contract/customer-off-boarding-automation-tooling) depends on the process in its precondition 1 ("The customer off-boarding process has been supplied from Contract support"). The tools also consume the published process (event bss:event/off-boarding-process-development/off-boarding-process-for-automation). The note on my own row (line 98) left the type to that contract, so requires is the right type.
+    change: none yet. Once The Board confirms the graph change (tech:capability/customer-off-boarding-automation-tooling requires bss:capability/off-boarding-process-development, replacing the precedes edge from the process to the tooling), I will rewrite the row at line 98 of bss:catalog/contract/off-boarding-process-development in that direction and type. Changing the row before the graph changes would raise a G1 finding.
