@@ -74,7 +74,7 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Team decision log | requires | Consensus decision-making (`bss:capability/consensus-decision-making`) | Precondition 1: only a decision the team reached by consensus is recorded (stage 2) |
+| Consensus decision-making (`bss:capability/consensus-decision-making`) | triggers | Team decision log | Precondition 1 (only a decision the team reached by consensus is recorded) holds because the consensus sets off the entry: recording a consensus and its log entry are one act (guarantee 5; steward survey, Team Management 4). Same edge as the graph and `bss:catalog/contract/consensus-decision-making`; replaces the earlier `requires` row from this capability |
 | Team decision log | precedes | Vacancy definition (`bss:capability/vacancy-definition`) | Stage 2 before stage 3. Mere order: the vacancy rests on the consensus decision, not on its entry in the log |
 
 ## Links

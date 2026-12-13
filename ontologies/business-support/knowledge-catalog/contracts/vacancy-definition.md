@@ -101,7 +101,7 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 | Vacancy definition | requires | Operating budget management (`bss:capability/operating-budget-management`) | Precondition 5: the vacancy cannot be opened until the team's own check gives "fits" against the existing budget (stage 2 before stage 3; decision of 5 December 2026). It depends on the result of the check, not on a confirmation. The pair is not `parallel_with`: the check is a stage earlier |
 | Team decision log (`bss:capability/team-decision-log`) | precedes | Vacancy definition | Same stage 3, the decision and its record first; mere order |
 | Hiring under corporate procedures (`bss:capability/hiring-under-corporate-procedures`) | requires | Vacancy definition | That contract's precondition 2: the person was selected for a vacancy opened within corporate hiring procedures |
-| Vacancy definition | precedes | Member selection (`bss:capability/member-selection`) | Stage 3 before stage 6. Mere order here: that contract is written by another run and says whether it requires the vacancy |
+| Member selection (`bss:capability/member-selection`) | requires | Vacancy definition | Stage 3 before stage 6. That contract's precondition 1 (the vacancy the candidates are for) makes it `requires` from its side, as in the graph; replaces the earlier `precedes` row |
 | Vacancy definition | precedes | Screening criteria definition (`bss:capability/screening-criteria-definition`) | Graph edge to Candidate screening support, "destination of the role's requirements when screening is requested"; on request, so not required (stage 5) |
 
 ## Links

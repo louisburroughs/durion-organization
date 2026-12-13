@@ -108,7 +108,7 @@ Edges to other capabilities of the journey *Producing the annual financial state
 | Statutory financial filing | requires | Period close (`mgmt:capability/period-close`) | Precondition 2 holds only because the period close has closed the books the filing covers |
 | Board reporting (`mgmt:capability/board-reporting`) | precedes | Statutory financial filing | Order only: stage 4 before stage 5. The board's approval reaches this capability with the statements (precondition 7) |
 | Statutory financial filing | requires | Financial statement preparation (`mgmt:capability/financial-statement-preparation`) | *Proposed after Finance & Investor Relations 12* (the graph is not changed here): a filing that needs final figures requires the board-approved statements |
-| Statutory financial filing | parallel_with | Tax return preparation (`mgmt:capability/tax-return-preparation`) | Both are in stage 5 here and in stage 3 of the filing cycle; no source orders them |
+| Tax return preparation (`mgmt:capability/tax-return-preparation`) | parallel_with | Statutory financial filing | Both are in stage 5 here and in stage 3 of the filing cycle; no source orders them. Written in the graph edge's direction |
 | Statutory financial filing | parallel_with | Investor reporting (`mgmt:capability/investor-reporting`) | Both are in stage 5; no source orders them |
 
 The edge to Financial statement preparation replaces the earlier note that none was reported (Finance & Investor Relations 12).

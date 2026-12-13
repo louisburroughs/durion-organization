@@ -117,8 +117,8 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 | Dispute settlement and resolution | precedes | Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | Order only: stage 7 before stage 8; no context-map row carries the settlement or award |
 | Dispute settlement and resolution | precedes | Supplier payment (`mgmt:capability/supplier-payment`) | Order only: stage 8 names supplier payment as the nearest fit for paying a settlement (journey gap) |
 | Dispute settlement and resolution | precedes | Board reporting (`mgmt:capability/board-reporting`) | Order only: stage 7 before stage 8; no context-map row carries the outcome to Governance |
-
-Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`), which shares stage 7: a settlement above a limit is signed there (steward survey Risk & Compliance 13), so a `triggers` edge from this capability is proposed in the steward-survey knock-on notes.
+| Dispute settlement and resolution | triggers | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | A settlement above a delegated limit is signed in Governance (steward survey Risk & Compliance 13; graph edge); both share stage 7 |
+| Dispute settlement and resolution | requires | Insurance programme management (`mgmt:capability/insurance-programme-management`) | Where a claim is insured, settlement follows the policy's consent terms, checked through Insurance programme management (steward survey Risk & Compliance 14) |
 
 ## Links
 

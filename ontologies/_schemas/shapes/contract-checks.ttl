@@ -16,6 +16,8 @@
 #     capabilities) is listed in the table of at least one of their capability
 #     contracts (the template reports an edge in either side's contract). An edge between two capabilities
 #     neither of which has a capability contract (a capability that fills a slot) is not checked.
+# parallel_with has no direction: in both checks a parallel_with row or edge matches either way round
+# (13 December 2026, found in the domain agents' review).
 #
 # Draft: a Technical Team proposal, not an approved standard. The base IRI is the export's placeholder.
 
@@ -39,6 +41,7 @@ dvs:G1 a sh:NodeShape ;
                 ?this dvc:related ?r .
                 ?r dvc:fromCapability ?a ; dvc:edgeType ?t ; dvc:toCapability ?b .
                 FILTER NOT EXISTS { ?a ?t ?b }
+                FILTER (?t != dv:parallel_with || NOT EXISTS { ?b ?t ?a })
             }""" ] ;
     sh:severity sh:Warning ;
     sh:sparql [
@@ -49,6 +52,7 @@ dvs:G1 a sh:NodeShape ;
                 $this dvc:related ?r .
                 ?r dvc:fromCapability ?a ; dvc:edgeType ?t ; dvc:toCapability ?b .
                 FILTER NOT EXISTS { ?a ?t ?b }
+                FILTER (?t != dv:parallel_with || NOT EXISTS { ?b ?t ?a })
                 BIND (CONCAT(REPLACE(STR(?a), "^https://ontology.durion.invalid/([a-z]+)/", "$1:"), " ",
                              STRAFTER(STR(?t), "#"), " ",
                              REPLACE(STR(?b), "^https://ontology.durion.invalid/([a-z]+)/", "$1:")) AS ?value)
@@ -65,6 +69,7 @@ dvs:G2 a sh:NodeShape ;
                                       (dv:triggers dvc:listed_triggers) (dv:parallel_with dvc:listed_parallel_with) }
                 ?this ?t ?b .
                 FILTER NOT EXISTS { ?this ?listed ?b }
+                FILTER (?t != dv:parallel_with || NOT EXISTS { ?b ?listed ?this })
                 FILTER (EXISTS { ?this dvc:capabilityContract ?c } || EXISTS { ?b dvc:capabilityContract ?c })
             }""" ] ;
     sh:severity sh:Warning ;
@@ -77,6 +82,7 @@ dvs:G2 a sh:NodeShape ;
                 FILTER (?t IN (dv:requires, dv:precedes, dv:triggers, dv:parallel_with))
                 FILTER NOT EXISTS { $this ?listed ?b .
                     FILTER (?listed = IRI(CONCAT("https://ontology.durion.invalid/vocab/catalog#listed_", STRAFTER(STR(?t), "#")))) }
+                FILTER (?t != dv:parallel_with || NOT EXISTS { ?b dvc:listed_parallel_with $this })
                 FILTER (EXISTS { $this dvc:capabilityContract ?c } || EXISTS { ?b dvc:capabilityContract ?c })
                 BIND (CONCAT(REPLACE(STR($this), "^https://ontology.durion.invalid/([a-z]+)/", "$1:"), " ",
                              STRAFTER(STR(?t), "#"), " ",

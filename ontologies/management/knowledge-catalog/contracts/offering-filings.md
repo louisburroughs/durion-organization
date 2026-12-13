@@ -104,10 +104,8 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Offering filings | parallel_with | Regulatory filings and inspections (`mgmt:capability/regulatory-filings-and-inspections`) | Both are in stage 6. *Proposed after Finance & Investor Relations 14* (the graph is not changed here): this edge goes, and stage 6 drops Regulatory filings and inspections unless another notice falls due |
-| Offering filings | requires | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | *Proposed after Finance & Investor Relations 14*: the gate clears the filing before it is submitted (precondition 6) |
-| Offering filings | precedes | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | Order only: stage 6 before stage 7 |
-| Offering filings | requires | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | *Proposed after Finance & Investor Relations 15*: the handover (stage 8) requires the capital received (stage 7) |
+| Offering filings | requires | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | The gate clears the filing before it is submitted (precondition 6; steward survey Finance & Investor Relations 14) |
+| Offering filings | requires | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | The handover (stage 8) requires the capital received (stage 7) (steward survey Finance & Investor Relations 15). Replaces the earlier `precedes` |
 | Offering filings | precedes | Investor reporting (`mgmt:capability/investor-reporting`) | Order only: stage 6 before stage 8. The handover follows the receipt of the capital (Finance & Investor Relations 15) |
 
 The edge from Term sheet negotiation (`precedes`) is in that capability's contract. No edge is reported to Financial statement preparation: the Financial controller supplies "financial information", and no source says it is the statements.

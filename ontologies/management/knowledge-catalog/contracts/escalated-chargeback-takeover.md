@@ -88,7 +88,7 @@ Edges inside `pt:journey/customer-dispute-referral`, only where the sources show
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Escalated chargeback takeover | requires | Payment dispute handling (`mgmt:capability/payment-dispute-handling`) | Precondition 1 holds only because Revenue collection & billing operations, in that capability, handed the chargeback over with the evidence gathered (context-map row; graph relates_to; both in stage 2) |
+| Payment dispute handling (`mgmt:capability/payment-dispute-handling`) | triggers | Escalated chargeback takeover | The provider's hand-back, passed on by Revenue collection & billing operations with the evidence gathered, starts the takeover (precondition 1; context-map row Revenue collection & billing operations to Disputes & claims; domain map Decisions from review, "When does a card chargeback become a legal claim?"; graph edge and that contract). Replaces an earlier `requires` |
 | Escalated chargeback takeover | triggers | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | The hand-back is recorded as a claim there on the hand-back alone (guarantee 1; steward survey, Product Team, Go-to-Market 17) |
 | Escalated chargeback takeover | precedes | Dispute settlement and resolution (`mgmt:capability/dispute-settlement-and-resolution`) | Stage 2 before stage 5. That contract's precondition 1 rests on a claim recorded by Lawsuit and claim intake, which now records the taken-over chargeback |
 

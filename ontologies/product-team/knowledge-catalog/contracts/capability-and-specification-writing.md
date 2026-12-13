@@ -79,7 +79,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/capability-and-specification-writing` | requires | `pt:capability/actor-role-and-journey-modeling` | The traceability record links actors and journeys (guarantee 2), which stage 11 produces |
+| `pt:capability/actor-role-and-journey-modeling` | precedes | `pt:capability/capability-and-specification-writing` | Stage 11 before stage 12; the missing capabilities the journeys find are passed on (`pt:catalog/contract/actor-role-and-journey-modeling`, guarantee 4). Order only, as in the graph: no precondition of this contract rests on the journeys (preconditions 1 to 3); earlier shown as `requires` |
 | `pt:capability/capability-and-specification-writing` | parallel_with | `tech:capability/story-to-capability-decomposition-method` | Both at stage 12 with no order given |
 | `pt:capability/capability-and-specification-writing` | parallel_with | `tech:capability/gherkin-acceptance-criteria-method` | Both at stage 12 with no order given |
 | `pt:capability/capability-and-specification-writing` | parallel_with | `tech:capability/reverse-engineer-existing-product` | Both at stage 12 with no order given |

@@ -1,0 +1,39 @@
+agent: pt-go-to-market
+items:
+  - id: U-002
+    verdict: table-fixed
+    basis: Product Team graph, label of pt:capability/billing-service-configuration is "Agreed price and plan handover"; Management graph edge mgmt:capability/billing-service-configuration requires pt:capability/billing-service-configuration (steward survey, Go-to-Market 5)
+    change: rewrote the Other capability cell as "Agreed price and plan handover (`pt:capability/billing-service-configuration`)" so the check can read it; the edge is unchanged
+  - id: G1-084
+    verdict: table-fixed
+    basis: Management contract sanctions-and-export-screening, precondition 1 and its Related capabilities row (Sanctions and export screening requires Customer screening referral), which matches the Management graph edge; steward survey, Go-to-Market 2
+    change: replaced the row "Customer screening referral triggers Sanctions and export screening" with "Sanctions and export screening requires Customer screening referral", noting it replaces the earlier triggers
+  - id: G1-088
+    verdict: graph-change
+    basis: pt contract campaign-management, precondition 3 and guarantee 10 (a campaign uses only material that has passed Marketing material compliance check), error pt.not-ready.marketing-material-compliance-not-checked; steward survey, Marketing & Analytics Enablement 8
+    change: none in the contract; add edge pt:capability/campaign-management requires pt:capability/marketing-material-compliance-check to the Product Team graph
+  - id: G1-100
+    verdict: table-fixed
+    basis: steward survey, Finance 6 (expectations reach the draft budget only through Revenue and cost forecasting; Operating budget planning requires only the forecast); the row itself said the link no longer holds
+    change: removed the row; kept a sentence below the table saying the earlier precedes edge to operating-budget-planning no longer holds
+  - id: G1-102
+    verdict: table-fixed
+    basis: Product Team graph edge pt:capability/marketing-goal-setting parallel_with pt:capability/sales-target-setting (same stage 3); the table had the same link written in the other direction
+    change: rewrote the row in the graph edge's direction (marketing-goal-setting parallel_with sales-target-setting)
+  - id: G2-253
+    verdict: table-fixed
+    basis: pt contract customer-analysis, precondition 1 (data prepared in pt:capability/analytics-data-preparation) and error pt.not-ready.analytics-data-not-prepared
+    change: added the row "Customer analysis requires Analytics data preparation" to the customer-analysis contract
+  - id: G2-267
+    verdict: table-fixed
+    basis: pt contract opportunity-management, guarantee 6 and its input row "The team's consensus to pursue an expansion that commits capacity"; steward survey, Go-to-Market 15
+    change: added the row "Opportunity management requires Consensus decision-making", stating it holds only for an expansion opportunity that commits capacity
+  - id: G2-283
+    verdict: graph-change
+    basis: pt contract sales-channel-selection, precondition 2 and its Related capabilities row (requires replaces the precedes read from stage order); steward survey, Management 6
+    change: none in the contract; remove the edge pt:capability/sales-channel-selection precedes pt:capability/consensus-decision-making from the Product Team graph (the requires edge between them stays)
+  - id: G2-292
+    verdict: table-fixed
+    basis: pt contract usage-analysis, precondition 1 (data prepared in pt:capability/analytics-data-preparation) and error pt.not-ready.analytics-data-not-prepared
+    change: added the row "Usage analysis requires Analytics data preparation" to the usage-analysis contract
+conflicts: []

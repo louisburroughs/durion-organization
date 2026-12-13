@@ -101,8 +101,8 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Outside counsel instruction | requires | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Precondition 1 holds only because intake recorded the claim |
-| Insurance programme management (`mgmt:capability/insurance-programme-management`) | precedes | Outside counsel instruction | Order only: stage 4 before stage 5. Reported in that contract |
-| Outside counsel instruction | parallel_with | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | Both are used at stage 5; the engagement is bought through Corporate purchasing (steward survey Risk & Compliance 14). Whether the edge becomes `triggers` is proposed in the steward-survey knock-on notes |
+| Outside counsel instruction | requires | Insurance programme management (`mgmt:capability/insurance-programme-management`) | Where a claim is insured, counsel follows the policy's consent terms, checked through Insurance programme management (steward survey Risk & Compliance 14). Replaces the earlier order-only `precedes` from that capability |
+| Outside counsel instruction | triggers | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | The engagement of counsel is bought through Corporate purchasing in Procurement (steward survey Risk & Compliance 14; graph edge). Replaces the earlier `parallel_with` |
 | Defence direction (`mgmt:capability/defence-direction`) | requires | Outside counsel instruction | Defence direction's precondition 2 holds only because counsel was instructed (guarantee 1). Reported in that contract |
 | Outside counsel instruction | precedes | Dispute case support (`bss:capability/dispute-case-support`) | Order only: stage 5 before its stage 6 use. Reported by `bss-legal` |
 | Outside counsel instruction | precedes | Supplier invoice processing (`mgmt:capability/supplier-invoice-processing`) | Order only: stage 5 before stage 9, "Payment of counsel"; how the reviewed bill reaches Payables is open |

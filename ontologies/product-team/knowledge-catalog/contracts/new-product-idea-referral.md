@@ -84,8 +84,8 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Opportunity assessment (`pt:capability/opportunity-assessment`) | requires | New product idea referral | Its precondition 1 ("a new product idea has been referred") holds only because the referral was approved (guarantee 1) |
-| Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | requires | New product idea referral | Its precondition 1 names this capability. The one end point is take-up (Product Evolution 7), so `pt.not-ready.new-product-idea-not-taken-up` is the code that stands; for an idea from a customer need or a scope review the requirement is on New product & ontology proposals, not on this capability |
+| New product idea referral | precedes | Opportunity assessment (`pt:capability/opportunity-assessment`) | Order only, replacing the earlier `requires`: ideas from a local innovation come through the referral, but ideas from a customer need or a scope review go straight to New product & ontology proposals (Product Evolution 7; opportunity assessment contract, precondition 1; graph edge) |
+| New product idea referral | precedes | Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | Order only, replacing the earlier `requires`, for the same reason (Product Evolution 7; graph edge). The one end point is take-up, so `pt.not-ready.new-product-idea-not-taken-up` is the code that stands; for an idea from a customer need or a scope review the requirement is on New product & ontology proposals, not on this capability |
 | New product idea referral | precedes | Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | Journey stage 1 before stage 2. Mere order |
 | New product idea referral | precedes | Customer discovery research (`pt:capability/customer-discovery-research`) | Journey stage 1 before stage 2. Mere order |
 

@@ -82,13 +82,11 @@ Only edges to capabilities of `bss:journey/people-practice-materials-upkeep`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/privacy-requirements-publication` | Stage 2 (review against procedures and frameworks) before stage 3 |
 | `mgmt:capability/hiring-procedures` | precedes | `bss:capability/privacy-requirements-publication` | Stage 2 before stage 3 |
 | `mgmt:capability/role-and-pay-frameworks` | precedes | `bss:capability/privacy-requirements-publication` | Stage 2 before stage 3 |
 | `bss:capability/privacy-requirements-publication` | parallel_with | `bss:capability/legal-constraint-explanation` | Both at stage 3, "Legal and privacy check"; no source orders them |
-| `bss:capability/privacy-requirements-publication` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 before stage 4 (revision). Not `requires`: no context-map row carries the requirements to People-practice training & materials |
-| `bss:capability/privacy-requirements-publication` | precedes | `bss:capability/onboarding-and-feedback-materials` | Stage 3 before stage 4 |
-| `bss:capability/privacy-requirements-publication` | precedes | `bss:capability/screening-criteria-definition` | Stage 3 before stage 4 |
+
+Removed (contract-table review G1-021 to G1-024): the rows Role and pay framework alignment `precedes` this capability, and this capability `precedes` Hiring and interviewing training, Onboarding and feedback materials and Screening criteria definition. People Enablement 4 removed those edges: the trainer reads the published requirements and revision does not wait for publication (survey knock-on, `bss-people-enablement.md`, People Enablement 4, applied).
 
 ## Links
 

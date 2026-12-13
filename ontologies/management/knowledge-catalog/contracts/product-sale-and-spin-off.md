@@ -103,9 +103,13 @@ Edges inside `mgmt:journey/collective-separation`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Product sale and spin-off | triggers | Collective separation measures (`mgmt:capability/collective-separation-measures`) | A sale that means many people leave is one of the causes the measure is planned from (journey trigger and `hands_from`; that contract's precondition 1). Not `requires`: another cause can stand in its place |
-| Product sale and spin-off | precedes | Internal corporate announcements (`mgmt:capability/internal-corporate-announcements`) | The change is signalled in stage 1 and communicated to the company in stage 4 |
+| Internal corporate announcements (`mgmt:capability/internal-corporate-announcements`) | requires | Product sale and spin-off | The change is signalled in stage 1 and communicated to the company in stage 4; nothing is announced before signature (Strategy & Governance 9; the graph's edge). Retyped from "precedes" (contract-tables review, 13 December 2026) |
 
-Outside this journey: IP ownership and assignment approval comes before the closing (precondition 5); that edge belongs to the run of `mgmt:journey/product-sale-or-spin-off`.
+Outside this journey: IP ownership and assignment approval comes before the closing (precondition 5); that edge belongs to the run of `mgmt:journey/product-sale-or-spin-off`. In that journey:
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Product sale and spin-off | requires | Board reporting (`mgmt:capability/board-reporting`) | A product sale is signed only on the board's resolution (Strategy & Governance 9; the graph's edge) |
 
 ## Links
 

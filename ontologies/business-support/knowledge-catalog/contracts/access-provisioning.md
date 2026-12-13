@@ -82,7 +82,7 @@ Edges to capabilities of this journey only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Access provisioning | triggered by (graph edge: `mgmt:capability/joiner-and-leaver-setup` triggers this capability) | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | Business Support domain map, Decisions from review, 4 December 2026: Workplace technology & support creates the accounts and issues the device as part of joiner setup, and joiner setup triggers access provisioning. Both are used at stage 8, "Provision of devices and accounts" |
+| Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | triggers | Access provisioning (`bss:capability/access-provisioning`) | Row rewritten as the graph edge reads (Management graph; contract-table review U-001). Business Support domain map, Decisions from review, 4 December 2026: Workplace technology & support creates the accounts and issues the device as part of joiner setup, and joiner setup triggers access provisioning. Both are used at stage 8, "Provision of devices and accounts" |
 | Access provisioning | parallel_with | Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`) | Both are used at stage 8; no source orders them |
 | Access provisioning | precedes | New member onboarding (`pt:capability/new-member-onboarding`) | Stage 8 comes before stage 9, "Handover to the team for onboarding"; the journey's outcome is a person "equipped, and handed to the team on the first day" |
 | Access provisioning | precedes | New member onboarding (`bss:capability/new-member-onboarding`) | As above, for a Business Support Team hire |

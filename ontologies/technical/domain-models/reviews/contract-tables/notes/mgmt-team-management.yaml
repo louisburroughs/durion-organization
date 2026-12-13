@@ -1,0 +1,55 @@
+agent: mgmt-team-management
+items:
+  - id: G1-038
+    verdict: table-fixed
+    basis: graph edge common-member-selection requires common-vacancy-definition (basis bss:catalog/contract/member-selection); same pair, the graph holds the stronger link in the other direction
+    change: replaced the row "common-vacancy-definition precedes common-member-selection" with "common-member-selection requires common-vacancy-definition" in common-vacancy-definition.md
+  - id: G1-039
+    verdict: graph-change
+    basis: common-vacancy-definition contract precondition 1 ("made true by mgmt:capability/common-consensus-decision-making"); Management domain map, Decisions from review, 5 December 2026 (the only consensus before selection is the one to open the vacancy)
+    change: retype the graph edge common-consensus-decision-making precedes common-vacancy-definition to common-vacancy-definition requires common-consensus-decision-making
+  - id: G2-179
+    verdict: other-agent
+    basis: mgmt:capability/consensus-decision-making fills a slot and has no contract of its own; the edge belongs in the benefits-programme-design contract
+    change: none; mgmt-human-resources to list "Consensus decision-making precedes Benefits programme design" (journey-map stages 5 and 6)
+  - id: G2-180
+    verdict: other-agent
+    basis: as G2-179
+    change: none; mgmt-human-resources to list the row in the collective-separation-measures contract
+  - id: G2-181
+    verdict: other-agent
+    basis: as G2-179
+    change: none; mgmt-human-resources to list the row in the pay-and-reward-decisions contract
+  - id: G2-182
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Conflict 8, option A ("with an edge from consensus-decision-making"); graph holds it as triggers
+    change: in team-decision-recording.md, the Edge cell "triggers (to confirm; requires also named)" rewritten as "triggers" so the check can read it
+  - id: G2-183
+    verdict: graph-change
+    basis: decisions-steward-survey.md, Shared Operations 9; corporate-capital-spending-planning contract row "Corporate purchasing requires ... Replaces the earlier precedes"
+    change: remove the graph edge corporate-capital-spending-planning precedes corporate-purchasing; the edge corporate-purchasing requires corporate-capital-spending-planning already exists and stays
+  - id: G2-188
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Team Management 4; contract guarantee 6
+    change: added the row "cross-team-improvement-sharing requires consensus-decision-making" to cross-team-improvement-sharing.md
+  - id: G2-220
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Team Management 5 ("the handover lists and carries out")
+    change: added the row "Responsibility allocation precedes Member departure handover" to responsibility-allocation.md; with the existing reverse precedes row this is a two-way order (list, decide, carry out), which The Board may want shown as stages instead
+  - id: G2-221
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Team Management 5 and 6 (only a gap reallocation has not closed goes to Membership & hiring)
+    change: added the row "Responsibility allocation precedes Membership needs assessment" to responsibility-allocation.md
+  - id: G2-222
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Team Management 5 and 6; contract precondition 1
+    change: added the row "Responsibility coverage review precedes Responsibility allocation" to responsibility-coverage-review.md and rewrote the paragraph that said the edge was not yet in the graph
+  - id: G2-231
+    verdict: table-fixed
+    basis: team-decision-recording contract precondition 1; common-consensus-decision-making contract guarantee 1 (the row already said the requires stays)
+    change: added the row "Team decision recording requires Consensus decision-making" to team-decision-recording.md
+  - id: G2-232
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Team Management 3 (the work plan is approved by the members' consensus); the graph edge's basis cites Team Management 2, which should read 3
+    change: added the row "Team work planning requires Consensus decision-making" to team-work-planning.md
+conflicts: []

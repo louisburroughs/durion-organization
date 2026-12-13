@@ -95,6 +95,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/pr
 | `pt:capability/key-dependency-tracking` | precedes | `mgmt:capability/product-team-rebuilding` | Output "What remains covered" is an input of rebuilding (`mgmt:catalog/contract/product-team-rebuilding`, Inputs; journey stage 1). Not `requires`: it is an input, not a precondition, and no context-map row carries it |
 | `pt:capability/key-dependency-tracking` | precedes | `pt:capability/team-risk-reporting` | The residual key-person dependency, as an aggregate with no personal data, is an input to the team's risk report (open register, pt-030); to be applied in the graph |
 | `pt:capability/key-dependency-tracking` | precedes | `pt:capability/product-handover` | Journey stage 1 before stage 4; the single holders identified show what knowledge must be handed over (`pt:journey/ontology-handover-readiness`, stages 1 and 4). Mere order |
+| `pt:capability/key-dependency-tracking` | precedes | `bss:capability/renewal-and-exit-advice` | In `pt:journey/team-vendor-exit`, stage 1 before stage 2; the team states the dependency itself and no context-map row carries it (steward survey, Finance 15; graph edge). Mere order |
 
 ## Links
 

@@ -88,10 +88,11 @@ All codes below with the prefix `pt` are new with this contract, except `pt.not-
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/contract-request-to-signature`.
+Edges to capabilities of `bss:journey/contract-request-to-signature`, and the edge that guarantee 6 states.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
+| Opportunity management | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Only for an expansion opportunity that commits capacity: it is pursued only once the team has reached consensus (guarantee 6; steward survey, Go-to-Market 15) |
 | Opportunity management | precedes | Contract drafting (`bss:capability/contract-drafting`) | Stage 1 before stage 4. Not `requires`: drafting is also asked for by Procurement and for purchases. The contract request for a deal goes straight to Contract support (bss3-047); this edge carries the hand-off on its own (fourth open register, pt4-046) |
 | Opportunity management | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Stage 1 before stage 5. Not `requires`: a renewal or expansion is negotiated with no new opportunity |
 

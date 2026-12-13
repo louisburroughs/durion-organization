@@ -91,12 +91,10 @@ Only capabilities of `mgmt:journey/new-venture-to-running-team` are listed.
 | --- | --- | --- | --- |
 | Opportunity assessment (`pt:capability/opportunity-assessment`) | precedes | Proposed ontology drafting | Order only: `pt:journey/new-product-proposal` has the assessment at stage 2 and the drafting at stage 3. The assessment states "why it falls outside the existing product's scope", but no source makes it a condition of drafting |
 | Proposed ontology drafting | precedes | Product business model outline (`pt:capability/product-business-model-outline`) | Order only: stages 3 and 4 of `pt:journey/new-product-proposal` |
-| Proposed ontology drafting | precedes | New venture proposal (`pt:capability/new-venture-proposal`) | The approved outline supports the proposal (graph mode reason; stages 3 and 6). Reported as order, not `requires`: whether every proposal needs a proposed ontology is Open (entry, open question 9) |
-
 | Proposed ontology drafting | requires | Strategic domain modeling (`pt:capability/strategic-domain-modeling`) | Strategic domain modeling drafts the outline this capability has approved (Product Evolution 2; stage 3 of `pt:journey/new-product-proposal`); to be applied in the graph |
-| New product idea referral (`pt:capability/new-product-idea-referral`) | precedes (replacing `requires`) | Proposed ontology drafting | The graph has this capability `requires` the referral; an idea from a customer need or a scope review does not pass through it (Product Evolution 7), so the edge becomes the referral `precedes` this capability; to be applied in the graph |
+| New product idea referral (`pt:capability/new-product-idea-referral`) | precedes | Proposed ontology drafting | Order only, replacing the earlier `requires`: an idea from a customer need or a scope review does not pass through the referral (Product Evolution 7); in the graph |
 
-Not reported from this side: Authorized venture handover passes on "the drafted ontology" (its own contract reports that edge).
+Not reported from this side: Authorized venture handover passes on "the drafted ontology" (its own contract reports that edge). The edge New venture proposal `requires` this capability is in the graph and reported in the [new venture proposal contract](new-venture-proposal.md) (its precondition 1; "A new product starts with a proposed ontology", context map); whether every proposal needs a proposed ontology stays open there (its open question 2) and in this entry (open question 9).
 
 ## Links
 

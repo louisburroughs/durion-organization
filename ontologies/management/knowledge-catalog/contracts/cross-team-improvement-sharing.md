@@ -93,6 +93,7 @@ Edges to capabilities of `bss:journey/team-process-improvement` only.
 | --- | --- | --- | --- |
 | `mgmt:capability/cross-team-improvement-sharing` | triggers | `bss:capability/kaizen-and-gemba-walk-organization` | The team's offer starts a walk organized in Team & individual coaching (guarantees 8 and 9; steward survey decisions, Coaching & Advice 9 and 10). Replaces `requires`; the graph edge is for the steward |
 | `mgmt:capability/cross-team-improvement-sharing` | parallel_with | `bss:capability/cross-team-improvement-sharing` | Same stage 4; each team shares its own improvements and takes up others' at the same walk (domain map, Decisions from review) |
+| `mgmt:capability/cross-team-improvement-sharing` | requires | `mgmt:capability/consensus-decision-making` | The team decides by consensus which of its improvements are shown (steward survey decision, Team Management 4; guarantee 6). Outside this journey's edges, kept here because the graph holds it |
 
 Outside this journey: `mgmt:capability/cross-team-improvement-sharing` requires `mgmt:capability/team-process-improvement` (precondition 1) and triggers it with an improvement taken back; not reported as edges here, because the Management capability is not used in this journey and has no contract (open question 4).
 

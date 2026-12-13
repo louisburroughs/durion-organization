@@ -1,0 +1,27 @@
+agent: bss-procurement-advisory
+items:
+  - id: G1-025
+    verdict: graph-change
+    basis: bss:catalog/contract/purchase-requirements-definition, precondition 3 ("made true by Vendor security requirements"); bss:journey/contract-request-to-signature, stage 3 before stage 4
+    change: >-
+      Nothing changed. Add to the Business Support graph bss:capability/purchase-requirements-definition requires
+      bss:capability/vendor-security-requirements (conditional: only where the request must carry vendor security
+      requirements). The graph has no edge of any type between the two today. Note for bss-data-management-security:
+      the Vendor security requirements contract lists the same pair as precedes (stage 3 before stage 4); The Board
+      should confirm one type, and that contract's row follows it (same team, not a cross-team conflict).
+  - id: G1-031
+    verdict: table-fixed
+    basis: Product Team decisions-steward-survey.md, Finance 15 (Renewal and exit advice covers a vendor already failing); graph edge pt:capability/key-dependency-tracking precedes bss:capability/renewal-and-exit-advice, which cites Finance 15; pt:journey/team-vendor-exit stage 2 uses Renewal and exit advice, not Vendor dependency advice
+    change: >-
+      Removed the row from bss:catalog/contract/vendor-dependency-advice and added a line under the table giving the
+      basis. Left for a later pass (not in this worklist): the remaining rows of that table still describe
+      pt:journey/team-vendor-exit, which no longer uses this capability; the graph keeps those edges.
+  - id: G2-130
+    verdict: table-fixed
+    basis: Business Support decisions-steward-survey.md, Procurement Advisory 2; bss:journey/purchase-advice stage 6 before stage 7 (graph edge basis)
+    change: Added the row budget-and-limit-guidance precedes pt:capability/consensus-decision-making to bss:catalog/contract/budget-and-limit-guidance, and widened the table's opening line to the two purchase-advice rows.
+  - id: G2-131
+    verdict: table-fixed
+    basis: Business Support decisions-steward-survey.md, Procurement Advisory 2; bss:journey/purchase-advice stage 6 before stage 7; consistent with pt:catalog/contract/product-purchasing (guidance "never a precondition")
+    change: Added the row budget-and-limit-guidance precedes pt:capability/product-purchasing to bss:catalog/contract/budget-and-limit-guidance.
+conflicts: []
