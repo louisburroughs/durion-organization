@@ -100,7 +100,7 @@ Edges to capabilities of `bss:journey/consensus-facilitation` only. Proposed; no
 | --- | --- | --- | --- |
 | `pt:capability/consensus-decision-making` | precedes | `pt:capability/facilitation-and-mediation-requests` | Precondition 1: help is asked for after the team has not reached consensus (that contract's error row for `pt.declined.consensus-not-reached` names this capability). Only when consensus fails, so not `requires` or `triggers`. The journey lists the request (stage 1) before the facilitated decision-making (stage 3), which is the team's next attempt |
 | `pt:capability/facilitation-and-mediation-requests` | triggers | `bss:capability/consensus-facilitation` | Journey trigger "A team asks for help reaching consensus on a decision"; `bss:catalog/contract/consensus-facilitation`, precondition 1 |
-| `pt:capability/facilitation-and-mediation-requests` | triggers | `bss:capability/escalation-readiness-guidance` | Guarantee 8: the check of remaining steps is asked for through this capability (steward survey, Management 11). Not in the graph yet |
+| `pt:capability/facilitation-and-mediation-requests` | triggers | `bss:capability/escalation-readiness-guidance` | Guarantee 8: the check of remaining steps is asked for through this capability (steward survey, Management 11). Now in the graph |
 
 No edge to `bss:capability/service-request-intake` (same stage) is proposed here: the request passes through intake (Coaching & Advice 4), but whether that is an edge of this capability or of Business Support's is for `bss-coaching-advice`. No edge to the capabilities of stages 4 to 6 beyond the order of the stages.
 

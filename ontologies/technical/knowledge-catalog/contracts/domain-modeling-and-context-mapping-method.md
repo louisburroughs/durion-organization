@@ -88,7 +88,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 | --- | --- | --- | --- |
 | `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/strategic-domain-modeling` | Both at stage 7, "Drawing of the domain map", with no order given. Not `requires`: the Product Team's contract leaves the methods open as a condition (`pt:catalog/contract/strategic-domain-modeling`, input "Ontology methods and coaching") |
 | `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/model-decision-record` | Both at stage 7, with no order given |
-| `pt:capability/bounded-context-mapping` | parallel_with | `tech:capability/domain-modeling-and-context-mapping-method` | Both at stage 8, "Drawing of the context map": the method and the capability run together (Product Team `decisions-steward-survey.md`, Knowledge Engineering 12; written in the graph's direction) |
+| `pt:capability/bounded-context-mapping` | parallel_with | `tech:capability/domain-modeling-and-context-mapping-method` | Both at stage 8, "Drawing of the context map": the method and the capability run together (Technical Team `decisions-steward-survey.md`, Knowledge Engineering 12; written in the graph's direction) |
 | `tech:capability/domain-modeling-and-context-mapping-method` | precedes | `tech:capability/gherkin-acceptance-criteria-method` | Technical context map, row "specification practice": "Specifications follow from the domain model"; stage 7, then stage 12 |
 
 ## Links

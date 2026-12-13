@@ -81,7 +81,7 @@ Edges within `bss:journey/framework-or-law-change-realignment`.
 | --- | --- | --- | --- |
 | `bss:capability/onboarding-and-feedback-materials` | requires | `mgmt:capability/role-and-pay-frameworks` | Materials can match the frameworks only once they are published (precondition 1) |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/onboarding-and-feedback-materials` | Stage 2 (assessment of the materials affected) before stage 3 (update) |
-| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/onboarding-and-feedback-materials` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Not yet a graph edge |
+| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/onboarding-and-feedback-materials` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Now a graph edge |
 | `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/hiring-and-interviewing-training` | Both at stage 3; no source orders them |
 | `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/screening-criteria-definition` | Both at stage 3; no source orders them |
 

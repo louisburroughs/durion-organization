@@ -107,7 +107,7 @@ Edges to other capabilities of `tech:journey/product-technology-transfer-support
 | --- | --- | --- | --- |
 | `tech:capability/technology-transfer-support` | precedes | `tech:capability/ontology-consistency-checking` | Journey order (stage 4, then stage 5). Not `requires`: no precondition here holds because support was given, and no context-map row links Technology portability & migration methods with this subdomain |
 | `tech:capability/ontology-consistency-checking` | parallel_with | `pt:capability/change-impact-tracing` | Both used at stage 5, "Check of the product ontology after the transfer", with no order given |
-| `tech:capability/ontology-consistency-checking` | parallel_with | `tech:capability/ontology-coverage-measurement` | Both used at stage 5 once Knowledge Engineering 12 is carried into the journey (coverage with consistency after the transfer is released); proposed, not yet in the graph |
+| `tech:capability/ontology-consistency-checking` | parallel_with | `tech:capability/ontology-coverage-measurement` | Both used at stage 5 once Knowledge Engineering 12 is carried into the journey (coverage with consistency after the transfer is released); now in the graph |
 | `tech:capability/ontology-consistency-checking` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 5, then stage 6). Not `requires`: no context-map row carries check results to Technology portability & migration methods (entry, open question 3) |
 
 ## Links

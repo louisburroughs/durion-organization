@@ -96,8 +96,8 @@ Edges within `pt:journey/product-scope-change` only.
 | `pt:capability/scope-change-initiation` | triggers | `pt:capability/scope-change-modeling` | The confirmed scope change handed over the row "scope changes" starts the modelling (context map, "A change of scope starts with the model"; trigger of `pt:journey/scope-change-remodeling`) |
 | `pt:capability/scope-change-initiation` | precedes | `pt:capability/bounded-context-mapping` | Stage 1 before stage 2. Mere order |
 | `pt:capability/scope-change-initiation` | precedes | `pt:capability/change-impact-tracing` | Stage 1 before stage 2. Mere order |
-| `pt:capability/catalog-error-correction` | triggers | `pt:capability/scope-change-initiation` | A rule needing remodeling goes in as a scope change (guarantee 8; Product Ontology 13); to be applied in the graph |
-| `pt:capability/rule-correctness-review` | triggers | `pt:capability/scope-change-initiation` | As above (Product Ontology 13); to be applied in the graph |
+| `pt:capability/catalog-error-correction` | triggers | `pt:capability/scope-change-initiation` | A rule needing remodeling goes in as a scope change (guarantee 8; Product Ontology 13); now in the graph |
+| `pt:capability/rule-correctness-review` | triggers | `pt:capability/scope-change-initiation` | As above (Product Ontology 13); now in the graph |
 
 Not reported: edges to stages 3 to 6 (not adjacent; no contract shows them using this capability's output directly).
 

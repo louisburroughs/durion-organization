@@ -34597,24 +34597,6 @@ edges:
     props:
       basis: "ontologies/management/knowledge-catalog/contracts/control-testing.md precondition 4"
       note: "Its precondition 4 (for the outside auditor's testing, Governance has arranged the outside auditor) holds only because of this capability."
-  - from: mgmt:capability/budget-spend-tracking
-    to: bss:capability/credit-and-refund-advice
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
-      note: "Stage 1 before stage 2; order only"
-  - from: mgmt:capability/company-card-administration
-    to: bss:capability/credit-and-refund-advice
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
-      note: "Stage 1 before stage 2; order only"
-  - from: mgmt:capability/employee-expense-reimbursement
-    to: bss:capability/credit-and-refund-advice
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
-      note: "Stage 1 before stage 2; order only"
   - from: mgmt:capability/refund-and-credit-issuance
     to: pt:capability/service-credit-and-refund-decisions
     type: requires
@@ -35993,7 +35975,7 @@ edges:
     type: precedes
     props:
       basis: "ontologies/management/domain-models/journey-map.md (mgmt-member-departure-handover); mgmt:catalog/contract/member-departure-handover output 2"
-      note: "Stage 3 before stage 4; the handover passes who is to hold each responsibility to Responsibility allocation. Not requires: which of the two decides is open (mgmt.undecided.handover-and-allocation-division)."
+      note: "Stage 3 before stage 4; the handover passes who is to hold each responsibility to Responsibility allocation. Not requires: which of the two decides is open (mgmt.undecided.handover-and-allocation-division). Kept with the edge the other way as a loop (list, decide, carry out), as Team Management 5 states it; decided by The Board, 13 December 2026 (contract-table review, G2-220)."
   - from: mgmt:capability/responsibility-allocation
     to: mgmt:capability/consensus-decision-making
     type: requires
@@ -37122,14 +37104,14 @@ edges:
     to: mgmt:capability/consensus-decision-making
     type: requires
     props:
-      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 3)"
       note: "The work plan is approved by the members' consensus."
   - from: mgmt:capability/responsibility-allocation
     to: mgmt:capability/member-departure-handover
     type: precedes
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)"
-      note: "Responsibilities & TMLUs decides by consensus who takes each responsibility; the handover lists and carries out."
+      note: "Responsibilities & TMLUs decides by consensus who takes each responsibility; the handover lists and carries out. Kept with the edge the other way as a loop (list, decide, carry out), as Team Management 5 states it; decided by The Board, 13 December 2026 (contract-table review, G2-220)."
   - from: mgmt:capability/responsibility-coverage-review
     to: mgmt:capability/responsibility-allocation
     type: precedes

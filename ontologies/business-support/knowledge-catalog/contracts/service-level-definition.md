@@ -99,7 +99,7 @@ Edges inside `bss:journey/method-library-review` only.
 | --- | --- | --- | --- |
 | Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | precedes | Service level definition | Stage 3 comes before stage 4; the graph names demand evidence as a contribution to the review of service levels. Not `requires`: no source makes the capacity plan a condition of a level (open question 5) |
 | Service level definition | parallel_with | Service catalog publication (`bss:capability/service-catalog-publication`) | Both are named in stage 4; service levels are "published with the service catalog" (glossary, "Service level"). No source orders them within the stage |
-| Service level definition | requires | Marketing method library (`bss:capability/marketing-method-library`) and Analytics method library (`bss:capability/analytics-method-library`) | Precondition 2: the level rests on an approved method library review (Marketing & Analytics Enablement 13). Not yet in the graph; listed in the Marketing & Analytics Enablement pass 1 notes, agreed by `bss-service-management` |
+| Service level definition | requires | Marketing method library (`bss:capability/marketing-method-library`) and Analytics method library (`bss:capability/analytics-method-library`) | Precondition 2: the level rests on an approved method library review (Marketing & Analytics Enablement 13). Now in the graph; listed in the Marketing & Analytics Enablement pass 1 notes, agreed by `bss-service-management` |
 
 ## Links
 

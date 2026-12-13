@@ -88,7 +88,7 @@ Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
 | Authorized venture handover | requires | New venture authorization (`mgmt:capability/new-venture-authorization`) | Precondition 1: it starts "once the Management Team has authorized it" (graph description) |
 | Authorized venture handover | requires | New venture proposal (`pt:capability/new-venture-proposal`) | Precondition 2 |
 | Authorized venture handover | requires | Venture establishment (`mgmt:capability/venture-establishment`) | Precondition 3: the first members who take the venture up are formed there (stage 5; graph edge "formation of the first members who take it up"). Venture establishment is also used at stage 7, after the hand-over; the edge concerns stage 5 only |
-| Authorized venture handover | requires | IP ownership and assignment approval (`mgmt:capability/ip-ownership-and-assignment-approval`) | Precondition 4: the hand-over waits for the executed assignment of IP from outside Durion (Strategy & Governance 13). Replaces the earlier `precedes` in the other direction (stage 3 before stage 4 of `pt:journey/authorized-venture-handover`); to be applied in the graph |
+| Authorized venture handover | requires | IP ownership and assignment approval (`mgmt:capability/ip-ownership-and-assignment-approval`) | Precondition 4: the hand-over waits for the executed assignment of IP from outside Durion (Strategy & Governance 13). Replaces the earlier `precedes` in the other direction (stage 3 before stage 4 of `pt:journey/authorized-venture-handover`); now in the graph |
 
 ## Links
 

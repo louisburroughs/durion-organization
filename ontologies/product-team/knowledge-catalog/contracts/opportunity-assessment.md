@@ -85,7 +85,7 @@ Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
 | New venture proposal (`pt:capability/new-venture-proposal`) | requires | Opportunity assessment | The proposal rests on the approved case (its contract, precondition 1) |
 | Opportunity assessment | precedes | Proposed ontology drafting (`pt:capability/proposed-ontology-drafting`) | `pt:journey/new-product-proposal`, stage 2 before stage 3. Mere order |
 | Customer discovery research (`pt:capability/customer-discovery-research`) and Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | parallel_with | Opportunity assessment | Stage 2. Kept as `parallel_with`, not `requires`: evidence may come from feedback already held, and a market study is not a condition (Product Evolution 8) |
-| New product idea referral (`pt:capability/new-product-idea-referral`) | precedes | Opportunity assessment | Replaces the graph's `requires` from this capability to the referral: an idea from a customer need or a scope review does not pass through the referral (Product Evolution 7); to be applied in the graph |
+| New product idea referral (`pt:capability/new-product-idea-referral`) | precedes | Opportunity assessment | Replaces the graph's `requires` from this capability to the referral: an idea from a customer need or a scope review does not pass through the referral (Product Evolution 7); now in the graph |
 | Opportunity assessment | precedes | Product business model outline (`pt:capability/product-business-model-outline`) | Same journey, stage 2 before stage 4. Mere order: no source says the outline rests on the assessment |
 
 ## Links

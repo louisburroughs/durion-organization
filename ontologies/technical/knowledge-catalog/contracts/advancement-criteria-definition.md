@@ -104,7 +104,7 @@ Edges to other capabilities of `tech:journey/advancement-criteria-setting` only.
 | Advancement criteria definition | requires | Technical skills framework (`tech:capability/technical-skills-framework`) | Precondition 1: criteria are drafted from the approved framework (stage 1; that contract's precondition 1 and guarantee 2) |
 | Advancement criteria definition | requires | Consensus decision-making (`tech:capability/consensus-decision-making`) | Precondition 3: publication holds only on the team's consensus (stage 4, candidate) |
 | Team decision record keeping (`tech:capability/team-decision-record-keeping`) | precedes | Advancement criteria definition | Stage 4 before stage 5: the agreement is recorded before publication. Not `requires`: precondition 3 rests on the consensus, not on the record |
-| Advancement criteria definition | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | Precondition 6: publication reads the published role and pay framework (Talent Development 2). Proposed with the decision; not yet in the graph |
+| Advancement criteria definition | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | Precondition 6: publication reads the published role and pay framework (Talent Development 2). Now in the graph |
 
 No edge is reported to the stage 2 capabilities (Member selection, Business Support; Technical Team member selection, Product Team): they select members; the views on the criteria are invited inside this capability (Talent Development 1), so stage 2 needs no capability of its own. No edge is reported to Advancement outcome intake (stage 3): it receives outcomes, not criteria (its open question 6).
 

@@ -66,12 +66,15 @@ conflicts: []                     # cross-team conflicts, one line each
 
 The 15 contract rows that still described the old edges were then brought into line with the decision, citing it. `contract-checks.ttl` now matches `parallel_with` in either direction, so a pair listed one way is not reported against an edge drawn the other.
 
-**Still open** (no decision; none gives a finding):
+**What was still open** after that is settled in the next section.
 
-- Product retirement execution `precedes` Company card administration sits in the graph beside Company card administration `requires` Product retirement execution. The Product Team's contract now lists it and says whether it is a duplicate is open.
-- Financial Advisory: the graph's other Credit and refund advice edges for stages 1 to 3 (Finance 10). Product Development: Reliability monitoring `precedes` Team vendor exit planning, beside a `triggers` edge for the same pair.
-- G1-106 (Signature routing `precedes` Team vendor management: Legal says keep, Product Team Finance disagrees) and G1-049 (the Hiring procedures row marked as a proposal against Business Support's `precedes`) are parked. G1-104 and G1-105 need a context-map row for the rebuild notice (Product Team and Management).
-- G2-220 gives a two-way `precedes` between Responsibility allocation and Member departure handover, as Team Management 5 states it.
-- Citation slips: the edge for G2-232 cites Team Management 2 instead of 3; the Technical method contract and the basis of G2-241 cite the Product Team survey for Knowledge Engineering 12 and Delivery Practices & Tooling 5, which are in the Technical survey.
-- Prose that says an edge is "not yet in the graph" is stale in several Management finance contracts and in Business Support's vendor dependency advice and budget and limit guidance. The check reads only the tables.
-- The 10 rows marked as proposals wait for their owners' decisions.
+### The points left open (13 December 2026)
+
+The Board took the recommended option on each (Management domain map, Decisions from review):
+
+- **Graph:** removed Product retirement execution `precedes` Company card administration (a duplicate of the `requires` the other way), Reliability monitoring `precedes` Team vendor exit planning (beside its `triggers`), the five edges to and from Credit and refund advice that rested only on the budget-tracking journey (Finance 10), and Signature routing `precedes` Team vendor management (G1-106, Finance 12). Both `precedes` edges between Member departure handover and Responsibility allocation stay as a loop, with a note on each (G2-220).
+- **Contract rows:** the rows for the removed edges went, and the eight rows proposing an edge no decision supports were dropped (G1-013, G1-033, G1-049, G1-086, G1-087, G1-093, G1-097, G1-118). No row is marked as a proposal any more.
+- **Context maps:** the rebuild notice the `triggers` decision implies now has a row in both teams' maps ("Notice that Product portfolio management is forming the team's first members or rebuilding the team"), and the Product Team's Team rebuild cooperation contract points to it and to the objections row (G1-104, G1-105). Its account of the rebuild, the formed members and the return of membership still have no row.
+- **Without a decision** (mechanical): 62 rows that said an edge was "not yet in the graph" or "to be applied in the graph" now say it is in the graph; the edge citation for G2-232 now reads Team Management 3; the edges for G2-241 and Knowledge Engineering 12 and the Technical method contract now cite the Technical Team's survey.
+
+Nothing from the review is left open.

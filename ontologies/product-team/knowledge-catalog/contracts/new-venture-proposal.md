@@ -90,7 +90,7 @@ Edges to capabilities of `mgmt:journey/new-venture-to-running-team` only.
 | New venture authorization (`mgmt:capability/new-venture-authorization`) | requires | New venture proposal | It "decides whether a proposed new product or ontology becomes a funded venture" (Management graph); guarantee 1 gives it the proposal |
 | New venture proposal | precedes | Investment case management (`mgmt:capability/investment-case-management`) | Stage 1 before stage 2. Mere order |
 | Authorized venture handover (`pt:capability/authorized-venture-handover`) | requires | New venture proposal | The hand-over passes on the proposal (its contract, precondition 2) |
-| New venture proposal | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Precondition 2: a product proposal binds the team, so its consensus is a precondition, not mere order (decisions from the steward survey, Management 6). In `pt:journey/new-product-proposal` (stage 5); to be applied in the graph |
+| New venture proposal | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Precondition 2: a product proposal binds the team, so its consensus is a precondition, not mere order (decisions from the steward survey, Management 6). In `pt:journey/new-product-proposal` (stage 5); now in the graph |
 
 The Management Team's consensus decision-making at stage 3 of `mgmt:journey/new-venture-to-running-team` is not the Product Team's; the team's own consensus has no stage in that journey (open question 6).
 

@@ -105,8 +105,8 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 | Term sheet negotiation | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 2 (the capital plan shows the funding need) holds only because the capital plan produced it (stage 1) |
 | Due diligence support (`mgmt:capability/due-diligence-support`) | precedes | Term sheet negotiation | Order only: stage 4 before stage 5. No source says terms wait for every answer |
 | Term sheet negotiation | precedes | Offering filings (`mgmt:capability/offering-filings`) | Order only: stage 5 before stage 6. That a filing rests on an agreed term sheet is likely but stated in no source, so no `requires` |
-| Term sheet negotiation | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 5 (Finance & Investor Relations 2). Proposed; not yet in the graph |
-| Term sheet negotiation | requires | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | Precondition 6 (Finance & Investor Relations 14). Proposed; not yet in the graph |
+| Term sheet negotiation | requires | Board reporting (`mgmt:capability/board-reporting`) | Precondition 5 (Finance & Investor Relations 2). Now in the graph |
+| Term sheet negotiation | requires | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | Precondition 6 (Finance & Investor Relations 14). Now in the graph |
 
 No edge is reported to Signing authority register (`mgmt:capability/signing-authority-register`): precondition 4 rests on it, but it is not a capability of this journey.
 

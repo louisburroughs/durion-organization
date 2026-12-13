@@ -126,7 +126,7 @@ Edges within `bss:journey/retention-and-disposal-cycle` only. The `parallel_with
 | --- | --- | --- | --- |
 | `pt:capability/production-ai-agent-oversight` | requires | `bss:capability/retention-schedule-management` | Precondition 2: a disposal rests on the published period |
 | `pt:capability/production-ai-agent-oversight` | requires | `bss:capability/legal-hold-handling` | Precondition 3: that no hold covers the entries comes from the check (stage 4 before stage 5) |
-| `pt:capability/production-ai-agent-oversight` | precedes | `pt:capability/team-risk-reporting` | Guarantee 11: "An input to the team's risk report." (basis FINAL-SET pt-029; open register 2, pt2-036; not yet in the graph) |
+| `pt:capability/production-ai-agent-oversight` | precedes | `pt:capability/team-risk-reporting` | Guarantee 11: "An input to the team's risk report." (basis FINAL-SET pt-029; open register 2, pt2-036; now in the graph) |
 
 Not reported: an edge with `bss:capability/records-disposal` (stages 3, 5 and 6), for the same reason as in the Live product maintenance contract.
 

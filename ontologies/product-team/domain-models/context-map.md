@@ -231,7 +231,7 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 57 interfaces with 17 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Product Team interfaces with the Management Team: 58 interfaces with 17 subdomains (1 more in the table not drawn)" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Management Team
@@ -288,6 +288,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Membership & hiring | Exit feedback in aggregate | Into the Product Team |
 | Membership & hiring | An agreed move between teams, the member's agreement, or its withdrawal | Out to the Management Team |
 | Membership & hiring | Requests for an unpublished role | Out to the Management Team |
+| Membership & hiring | Notice that Product portfolio management is forming the team's first members or rebuilding the team, which starts the team's cooperation (The Board, 13 December 2026, contract-table review G1-104, G1-105) | Into the Product Team |
 | Membership & hiring | Members' objections to a rebuild, with reasons; answers on record | Two-way |
 | Membership & hiring | Notice of any departure (in a termination, when the member is told) | Into the Product Team |
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into the Product Team |

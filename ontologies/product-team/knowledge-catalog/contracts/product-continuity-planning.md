@@ -104,10 +104,10 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/product-handover` | requires | `pt:capability/product-continuity-planning` | The handover's confirmation requires the agreed transfer plan, which is part of the continuity plan (Product Evolution 14). Replaces the earlier `parallel_with`; stage 1 of `pt:journey/product-transfer` then uses this capability only. To be applied in the graph |
+| `pt:capability/product-handover` | requires | `pt:capability/product-continuity-planning` | The handover's confirmation requires the agreed transfer plan, which is part of the continuity plan (Product Evolution 14). Replaces the earlier `parallel_with`; stage 1 of `pt:journey/product-transfer` then uses this capability only. Now in the graph |
 | `pt:capability/product-continuity-planning` | precedes | `pt:capability/approved-knowledge-publishing` | Stage 1 before stage 2. Mere order |
 | `pt:capability/product-continuity-planning` | precedes | `pt:capability/catalog-version-history` | Stage 1 before stage 2. Mere order |
-| `pt:capability/product-continuity-planning` | triggers | `pt:capability/team-vendor-exit-planning` | Where the team leaves a vendor after a failure notice, the plan hands over to exit planning (guarantee 8; open register, pt-111); the exit starts only on the team's consensus. To be applied in the graph if the steward confirms the edge type |
+| `pt:capability/product-continuity-planning` | triggers | `pt:capability/team-vendor-exit-planning` | Where the team leaves a vendor after a failure notice, the plan hands over to exit planning (guarantee 8; open register, pt-111); the exit starts only on the team's consensus. In the graph: `triggers` (The Board, 13 December 2026) |
 
 Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retirement` (precondition 2 rests on its decision, but that capability is the journey's trigger, not one of its stages), and an edge to `pt:capability/key-dependency-tracking` (an input, in another journey).
 

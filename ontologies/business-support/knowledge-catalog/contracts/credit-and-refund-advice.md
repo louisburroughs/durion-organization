@@ -110,11 +110,6 @@ Edges within `pt:journey/budget-tracking-and-variance` only. The capability leav
 | --- | --- | --- | --- |
 | `bss:capability/credit-and-refund-advice` | parallel_with | `pt:capability/service-credit-and-refund-decisions` | Same stage 2, "Inclusion of service credit and refund costs"; this journey gives no order between them. Not `requires` either way: the decision does not wait on the advice (guarantee 3), and the advice is on a credit or refund still considered or only promised |
 | `bss:capability/credit-and-refund-advice` | parallel_with | `mgmt:capability/refund-and-credit-issuance` | Same stage 2; neither is named as the other's input |
-| `bss:capability/credit-and-refund-advice` | precedes | `pt:capability/budget-tracking-and-variance` | Stage 2 comes before stage 3. To be removed: the comparison takes the cost of credits and refunds from the books, not from this capability (Finance 10) |
-| `mgmt:capability/budget-spend-tracking` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
-| `mgmt:capability/company-card-administration` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
-| `mgmt:capability/employee-expense-reimbursement` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
-| `bss:capability/team-usage-reporting` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
 
 Not reported: `requires` on `bss:capability/product-p-l-reporting` (product results are no longer a precondition, Q-090, and it is not a capability of this journey). No edge is reported to `mgmt:capability/above-limit-price-decision`: the request goes from the team's `pt:capability/service-credit-and-refund-decisions`, not from this advice (Q-093; that edge is `pt-customer-experience`'s).
 

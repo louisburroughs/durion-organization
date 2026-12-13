@@ -122,8 +122,8 @@ Edges to capabilities of `pt:journey/member-removal` only. Proposed; not in a gr
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/member-removal-from-team` | requires | `pt:capability/tmlu-review` | Guarantee 8: a review, or a direct renegotiation, is a condition before a removal is decided (steward survey, Management 10). Replaces the graph's `precedes` edge; not in the graph yet |
-| `pt:capability/member-removal-from-team` | triggers | `pt:capability/tmlu-review` | Guarantee 9: the recorded raising of a removal is the occasion of the review (steward survey, Management 12). Not in the graph yet |
+| `pt:capability/member-removal-from-team` | requires | `pt:capability/tmlu-review` | Guarantee 8: a review, or a direct renegotiation, is a condition before a removal is decided (steward survey, Management 10). Replaces the graph's `precedes` edge; now in the graph |
+| `pt:capability/member-removal-from-team` | triggers | `pt:capability/tmlu-review` | Guarantee 9: the recorded raising of a removal is the occasion of the review (steward survey, Management 12). Now in the graph |
 | `pt:capability/tmlu-review` | precedes | `pt:capability/deadlock-escalation` | For an unfulfilled commitment only, not `requires` (guarantee 8; open register, pt-073). The edge is not drawn the other way round |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/team-coaching` | Same stage: "with coaching and advice where asked"; both context maps, "coaching". Neither produces a precondition of the other |
 | `pt:capability/tmlu-review` | precedes | `bss:capability/disagreement-mediation` | Review before mediation for a disputed commitment; the edge to the folded TMLU commitment mediation moved here (Business Support steward survey, Coaching & Advice 8). Order only. The `parallel_with` edge for the same pair was removed as a duplicate (Decided by The Board, 13 December 2026 (contract-table review, G2-290)) |

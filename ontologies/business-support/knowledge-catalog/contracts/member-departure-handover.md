@@ -103,8 +103,8 @@ Edges to capabilities of `bss:journey/person-access-lifecycle`, and the consensu
 | `bss:capability/member-departure-handover` | parallel_with | `bss:capability/identity-lifecycle-management` | Both are used at stage 6, "Retirement of the identity and handover of shared secrets"; no source orders them or makes either a condition of the other |
 | `bss:capability/member-departure-handover` | parallel_with | `bss:capability/privileged-access-register` | Same stage; no source orders them |
 
-| `bss:capability/member-departure-handover` | precedes | `bss:capability/access-revocation` | Guarantee 9: the team's handover comes first, then revocation (steward survey, Data Management & Security 8). Not yet in the graph; `bss:journey/person-access-lifecycle` still puts revocation (stage 5) before the handover (stage 6), which the decision reverses; listed for the graph |
-| `bss:capability/member-departure-handover` | requires | `bss:capability/consensus-decision-making` | Guarantee 10: a departing member's responsibilities are reallocated by the team's consensus (steward survey, Data Management & Security 8). Not yet in the graph; listed for it |
+| `bss:capability/member-departure-handover` | precedes | `bss:capability/access-revocation` | Guarantee 9: the team's handover comes first, then revocation (steward survey, Data Management & Security 8). Now in the graph; `bss:journey/person-access-lifecycle` still puts revocation (stage 5) before the handover (stage 6), which the decision reverses; listed for the graph |
+| `bss:capability/member-departure-handover` | requires | `bss:capability/consensus-decision-making` | Guarantee 10: a departing member's responsibilities are reallocated by the team's consensus (steward survey, Data Management & Security 8). Now in the graph |
 
 Not reported, because the sources do not show it:
 
