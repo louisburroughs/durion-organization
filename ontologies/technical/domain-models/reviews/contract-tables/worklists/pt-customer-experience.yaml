@@ -1,0 +1,31 @@
+agent: pt-customer-experience
+items:
+- id: G1-083
+  check: G1
+  contract: pt:catalog/contract/customer-off-boarding
+  row: pt:capability/customer-off-boarding requires bss:capability/subscription-end-data-handling
+  other_agents:
+  - bss-data-management-security
+- id: G1-086
+  check: G1
+  contract: pt:catalog/contract/help-content-currency
+  row: pt:capability/approved-knowledge-publishing triggers pt:capability/help-content-currency
+  other_agents:
+  - pt-product-ontology
+- id: G1-093
+  check: G1
+  contract: pt:catalog/contract/ontology-grounded-answering
+  row: pt:capability/catalog-error-correction triggers pt:capability/ontology-grounded-answering
+  other_agents:
+  - pt-product-ontology
+- id: G1-103
+  check: G1
+  contract: pt:catalog/contract/service-credit-and-refund-decisions
+  row: pt:capability/service-credit-and-refund-decisions parallel_with bss:capability/credit-and-refund-advice
+  other_agents:
+  - bss-financial-advisory
+- id: G2-282
+  check: G2
+  edge: pt:capability/renewal-management precedes pt:capability/subscription-order-handling
+  other_agents:
+  - pt-go-to-market

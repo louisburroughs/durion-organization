@@ -1,0 +1,60 @@
+agent: mgmt-team-management
+items:
+- id: G1-038
+  check: G1
+  contract: mgmt:catalog/contract/common-vacancy-definition
+  row: mgmt:capability/common-vacancy-definition precedes mgmt:capability/common-member-selection
+  other_agents: []
+- id: G1-039
+  check: G1
+  contract: mgmt:catalog/contract/common-vacancy-definition
+  row: mgmt:capability/common-vacancy-definition requires mgmt:capability/common-consensus-decision-making
+  other_agents: []
+- id: G2-179
+  check: G2
+  edge: mgmt:capability/consensus-decision-making precedes mgmt:capability/benefits-programme-design
+  other_agents:
+  - mgmt-human-resources
+- id: G2-180
+  check: G2
+  edge: mgmt:capability/consensus-decision-making precedes mgmt:capability/collective-separation-measures
+  other_agents:
+  - mgmt-human-resources
+- id: G2-181
+  check: G2
+  edge: mgmt:capability/consensus-decision-making precedes mgmt:capability/pay-and-reward-decisions
+  other_agents:
+  - mgmt-human-resources
+- id: G2-182
+  check: G2
+  edge: mgmt:capability/consensus-decision-making triggers mgmt:capability/team-decision-recording
+  other_agents: []
+- id: G2-183
+  check: G2
+  edge: mgmt:capability/corporate-capital-spending-planning precedes mgmt:capability/corporate-purchasing
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-188
+  check: G2
+  edge: mgmt:capability/cross-team-improvement-sharing requires mgmt:capability/consensus-decision-making
+  other_agents: []
+- id: G2-220
+  check: G2
+  edge: mgmt:capability/responsibility-allocation precedes mgmt:capability/member-departure-handover
+  other_agents: []
+- id: G2-221
+  check: G2
+  edge: mgmt:capability/responsibility-allocation precedes mgmt:capability/membership-needs-assessment
+  other_agents: []
+- id: G2-222
+  check: G2
+  edge: mgmt:capability/responsibility-coverage-review precedes mgmt:capability/responsibility-allocation
+  other_agents: []
+- id: G2-231
+  check: G2
+  edge: mgmt:capability/team-decision-recording requires mgmt:capability/consensus-decision-making
+  other_agents: []
+- id: G2-232
+  check: G2
+  edge: mgmt:capability/team-work-planning requires mgmt:capability/consensus-decision-making
+  other_agents: []

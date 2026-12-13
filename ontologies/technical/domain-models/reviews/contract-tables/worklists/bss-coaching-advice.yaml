@@ -1,0 +1,31 @@
+agent: bss-coaching-advice
+items:
+- id: G2-138
+  check: G2
+  edge: bss:capability/disagreement-mediation precedes pt:capability/deadlock-escalation
+  other_agents:
+  - pt-management
+- id: G2-139
+  check: G2
+  edge: bss:capability/disagreement-mediation precedes pt:capability/tmlu-record-keeping
+  other_agents:
+  - pt-management
+- id: G2-140
+  check: G2
+  edge: bss:capability/disagreement-mediation requires pt:capability/facilitation-and-mediation-requests
+  other_agents:
+  - pt-management
+- id: G2-142
+  check: G2
+  edge: bss:capability/external-coach-engagement requires bss:capability/signature-routing
+  other_agents:
+  - bss-legal
+- id: G2-143
+  check: G2
+  edge: bss:capability/external-coach-engagement triggers bss:capability/consensus-decision-making
+  other_agents:
+  - bss-team-management
+- id: G2-171
+  check: G2
+  edge: bss:capability/tmlu-commitment-negotiation-support precedes bss:capability/disagreement-mediation
+  other_agents: []

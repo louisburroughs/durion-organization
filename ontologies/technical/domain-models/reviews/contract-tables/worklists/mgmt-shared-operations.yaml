@@ -1,0 +1,44 @@
+agent: mgmt-shared-operations
+items:
+- id: G1-054
+  check: G1
+  contract: mgmt:catalog/contract/mandatory-cross-team-change-coordination
+  row: mgmt:capability/consensus-decision-making precedes mgmt:capability/mandatory-cross-team-change-coordination
+  other_agents:
+  - mgmt-team-management
+- id: G1-075
+  check: G1
+  contract: mgmt:catalog/contract/workplace-technology-planning
+  row: mgmt:capability/workplace-technology-planning precedes mgmt:capability/vendor-sourcing-and-selection
+  other_agents: []
+- id: G2-190
+  check: G2
+  edge: mgmt:capability/device-provisioning-and-lifecycle triggers mgmt:capability/offboarding
+  other_agents:
+  - mgmt-human-resources
+- id: G2-201
+  check: G2
+  edge: mgmt:capability/joiner-and-leaver-setup requires bss:capability/legal-hold-handling
+  other_agents:
+  - bss-data-management-security
+- id: G2-202
+  check: G2
+  edge: mgmt:capability/joiner-and-leaver-setup triggers mgmt:capability/break-glass-access-custody
+  other_agents: []
+- id: G2-203
+  check: G2
+  edge: mgmt:capability/joiner-and-leaver-setup triggers mgmt:capability/corporate-purchasing
+  other_agents: []
+- id: G2-204
+  check: G2
+  edge: mgmt:capability/mandatory-cross-team-change-coordination requires mgmt:capability/consensus-decision-making
+  other_agents:
+  - mgmt-team-management
+- id: G2-229
+  check: G2
+  edge: mgmt:capability/service-performance-review triggers mgmt:capability/service-agreement-management
+  other_agents: []
+- id: G2-238
+  check: G2
+  edge: mgmt:capability/vendor-sourcing-and-selection requires mgmt:capability/workplace-technology-planning
+  other_agents: []

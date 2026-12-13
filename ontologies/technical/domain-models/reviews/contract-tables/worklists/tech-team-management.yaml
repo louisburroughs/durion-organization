@@ -1,0 +1,32 @@
+agent: tech-team-management
+items:
+- id: G1-110
+  check: G1
+  contract: tech:catalog/contract/cross-team-improvement-sharing
+  row: tech:capability/cross-team-improvement-sharing requires bss:capability/kaizen-and-gemba-walk-organization
+  other_agents:
+  - bss-coaching-advice
+- id: G1-111
+  check: G1
+  contract: tech:catalog/contract/cross-team-improvement-sharing
+  row: tech:capability/cross-team-improvement-sharing requires tech:capability/team-process-improvement
+  other_agents: []
+- id: G1-118
+  check: G1
+  contract: tech:catalog/contract/team-process-improvement
+  row: tech:capability/team-process-improvement precedes mgmt:capability/service-performance-review
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-294
+  check: G2
+  edge: tech:capability/budget-tracking triggers tech:capability/escalation-to-management
+  other_agents: []
+- id: G2-296
+  check: G2
+  edge: tech:capability/cross-team-improvement-sharing triggers bss:capability/kaizen-and-gemba-walk-organization
+  other_agents:
+  - bss-coaching-advice
+- id: G2-305
+  check: G2
+  edge: tech:capability/team-work-planning triggers tech:capability/team-risk-reporting
+  other_agents: []

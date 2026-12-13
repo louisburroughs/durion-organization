@@ -1,0 +1,30 @@
+agent: tech-knowledge-engineering
+items:
+- id: G1-113
+  check: G1
+  contract: tech:catalog/contract/domain-modeling-and-context-mapping-method
+  row: tech:capability/domain-modeling-and-context-mapping-method parallel_with pt:capability/bounded-context-mapping
+  other_agents:
+  - pt-product-ontology
+- id: G1-114
+  check: G1
+  contract: tech:catalog/contract/model-reuse-compatibility-assessment
+  row: tech:capability/model-reuse-compatibility-assessment parallel_with pt:capability/shared-model-registration
+  other_agents:
+  - pt-product-ontology
+- id: G1-115
+  check: G1
+  contract: tech:catalog/contract/ontology-method-coaching
+  row: tech:capability/ontology-method-coaching parallel_with tech:capability/knowledge-graph-and-catalog-method
+  other_agents: []
+- id: G1-117
+  check: G1
+  contract: tech:catalog/contract/story-to-capability-decomposition-method
+  row: tech:capability/story-to-capability-decomposition-method precedes pt:capability/capability-and-specification-writing
+  other_agents:
+  - pt-product-ontology
+- id: G2-302
+  check: G2
+  edge: tech:capability/product-ontology-guideline-drafting precedes tech:capability/standards-proposal-drafting
+  other_agents:
+  - tech-architecture-standards

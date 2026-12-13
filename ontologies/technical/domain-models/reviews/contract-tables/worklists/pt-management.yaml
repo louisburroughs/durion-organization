@@ -1,0 +1,88 @@
+agent: pt-management
+items:
+- id: G1-080
+  check: G1
+  contract: pt:catalog/contract/commitment-and-capacity-matching
+  row: pt:capability/commitment-and-capacity-matching precedes pt:capability/operating-budget-planning
+  other_agents:
+  - pt-finance
+- id: G1-081
+  check: G1
+  contract: pt:catalog/contract/consensus-decision-making
+  row: pt:capability/consensus-decision-making precedes bss:capability/consensus-facilitation
+  other_agents:
+  - bss-coaching-advice
+- id: G1-082
+  check: G1
+  contract: pt:catalog/contract/cross-team-improvement-sharing
+  row: pt:capability/cross-team-improvement-sharing requires bss:capability/kaizen-and-gemba-walk-organization
+  other_agents:
+  - bss-coaching-advice
+- id: G1-085
+  check: G1
+  contract: pt:catalog/contract/deadlock-escalation
+  row: pt:capability/deadlock-escalation precedes bss:capability/escalation-process-history
+  other_agents:
+  - bss-coaching-advice
+- id: G1-089
+  check: G1
+  contract: pt:catalog/contract/member-exchange
+  row: pt:capability/member-exchange triggers mgmt:capability/advancement-outcome-intake
+  other_agents:
+  - mgmt-human-resources
+- id: G1-099
+  check: G1
+  contract: pt:catalog/contract/responsibility-allocation
+  row: pt:capability/responsibility-allocation triggers pt:capability/consensus-decision-making
+  other_agents: []
+- id: G1-104
+  check: G1
+  contract: pt:catalog/contract/team-rebuild-cooperation
+  row: mgmt:capability/product-team-rebuilding triggers pt:capability/team-rebuild-cooperation
+  other_agents:
+  - mgmt-strategy-governance
+- id: G1-105
+  check: G1
+  contract: pt:catalog/contract/team-rebuild-cooperation
+  row: mgmt:capability/venture-establishment triggers pt:capability/team-rebuild-cooperation
+  other_agents:
+  - mgmt-strategy-governance
+- id: G2-251
+  check: G2
+  edge: pt:capability/commitment-and-capacity-matching precedes pt:capability/revenue-and-cost-forecasting
+  other_agents:
+  - pt-finance
+- id: G2-252
+  check: G2
+  edge: pt:capability/cross-team-improvement-sharing triggers bss:capability/kaizen-and-gemba-walk-organization
+  other_agents:
+  - bss-coaching-advice
+- id: G2-263
+  check: G2
+  edge: pt:capability/member-departure-handling precedes bss:capability/access-revocation
+  other_agents:
+  - bss-data-management-security
+- id: G2-264
+  check: G2
+  edge: pt:capability/member-exchange precedes mgmt:capability/advancement-outcome-intake
+  other_agents:
+  - mgmt-human-resources
+- id: G2-286
+  check: G2
+  edge: pt:capability/team-process-improvement requires pt:capability/consensus-decision-making
+  other_agents: []
+- id: G2-288
+  check: G2
+  edge: pt:capability/technical-team-member-selection precedes mgmt:capability/advancement-outcome-intake
+  other_agents:
+  - mgmt-human-resources
+- id: G2-289
+  check: G2
+  edge: pt:capability/tmlu-negotiation precedes bss:capability/disagreement-mediation
+  other_agents:
+  - bss-coaching-advice
+- id: G2-290
+  check: G2
+  edge: pt:capability/tmlu-review precedes bss:capability/disagreement-mediation
+  other_agents:
+  - bss-coaching-advice

@@ -1,0 +1,49 @@
+agent: pt-product-evolution
+items:
+- id: G1-091
+  check: G1
+  contract: pt:catalog/contract/new-product-idea-referral
+  row: pt:capability/opportunity-assessment requires pt:capability/new-product-idea-referral
+  other_agents: []
+- id: G1-092
+  check: G1
+  contract: pt:catalog/contract/new-product-idea-referral
+  row: pt:capability/proposed-ontology-drafting requires pt:capability/new-product-idea-referral
+  other_agents: []
+- id: G1-094
+  check: G1
+  contract: pt:catalog/contract/product-continuity-planning
+  row: pt:capability/product-continuity-planning triggers pt:capability/team-vendor-exit-planning
+  other_agents:
+  - pt-finance
+- id: G1-095
+  check: G1
+  contract: pt:catalog/contract/product-handover
+  row: bss:capability/access-revocation parallel_with pt:capability/product-handover
+  other_agents:
+  - bss-data-management-security
+- id: G1-096
+  check: G1
+  contract: pt:catalog/contract/product-retirement-execution
+  row: pt:capability/product-retirement-execution requires bss:capability/contract-ending-and-transfer-support
+  other_agents:
+  - bss-legal
+- id: G1-098
+  check: G1
+  contract: pt:catalog/contract/proposed-ontology-drafting
+  row: pt:capability/proposed-ontology-drafting precedes pt:capability/new-venture-proposal
+  other_agents: []
+- id: G2-262
+  check: G2
+  edge: pt:capability/key-dependency-tracking precedes bss:capability/renewal-and-exit-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-265
+  check: G2
+  edge: pt:capability/new-product-idea-referral precedes pt:capability/proposed-ontology-drafting
+  other_agents: []
+- id: G2-277
+  check: G2
+  edge: pt:capability/product-handover parallel_with bss:capability/access-revocation
+  other_agents:
+  - bss-data-management-security

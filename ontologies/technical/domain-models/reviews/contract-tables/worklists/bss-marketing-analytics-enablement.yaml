@@ -1,0 +1,67 @@
+agent: bss-marketing-analytics-enablement
+items:
+- id: G1-003
+  check: G1
+  contract: bss:catalog/contract/analytics-data-use-guidance
+  row: bss:capability/analytics-method-library precedes bss:capability/analytics-data-use-guidance
+  other_agents: []
+- id: G1-014
+  check: G1
+  contract: bss:catalog/contract/market-and-competitor-research-methods
+  row: bss:capability/market-and-competitor-research-methods parallel_with bss:capability/analytics-method-library
+  other_agents: []
+- id: G1-015
+  check: G1
+  contract: bss:catalog/contract/marketing-compliance-guidance
+  row: bss:capability/marketing-template-provision precedes bss:capability/marketing-compliance-guidance
+  other_agents: []
+- id: G1-016
+  check: G1
+  contract: bss:catalog/contract/marketing-method-library
+  row: bss:capability/marketing-method-library parallel_with bss:capability/marketing-template-provision
+  other_agents: []
+- id: G1-017
+  check: G1
+  contract: bss:catalog/contract/marketing-template-provision
+  row: bss:capability/marketing-template-provision precedes bss:capability/marketing-compliance-guidance
+  other_agents: []
+- id: G2-122
+  check: G2
+  edge: bss:capability/analytics-method-library parallel_with bss:capability/marketing-template-provision
+  other_agents: []
+- id: G2-123
+  check: G2
+  edge: bss:capability/analytics-method-library parallel_with bss:capability/marketing-training-delivery
+  other_agents: []
+- id: G2-124
+  check: G2
+  edge: bss:capability/analytics-method-library parallel_with bss:capability/reporting-standards-definition
+  other_agents: []
+- id: G2-125
+  check: G2
+  edge: bss:capability/analytics-method-library requires bss:capability/analytics-data-use-guidance
+  other_agents: []
+- id: G2-148
+  check: G2
+  edge: bss:capability/marketing-method-library parallel_with bss:capability/analytics-training-delivery
+  other_agents: []
+- id: G2-149
+  check: G2
+  edge: bss:capability/marketing-template-provision parallel_with bss:capability/analytics-training-delivery
+  other_agents: []
+- id: G2-150
+  check: G2
+  edge: bss:capability/marketing-template-provision parallel_with bss:capability/marketing-training-delivery
+  other_agents: []
+- id: G2-159
+  check: G2
+  edge: bss:capability/reporting-standards-definition parallel_with bss:capability/analytics-training-delivery
+  other_agents: []
+- id: G2-160
+  check: G2
+  edge: bss:capability/reporting-standards-definition parallel_with bss:capability/marketing-template-provision
+  other_agents: []
+- id: G2-161
+  check: G2
+  edge: bss:capability/reporting-standards-definition parallel_with bss:capability/marketing-training-delivery
+  other_agents: []

@@ -1,0 +1,86 @@
+agent: mgmt-finance-investor-relations
+items:
+- id: G1-034
+  check: G1
+  contract: mgmt:catalog/contract/billing-provider-management
+  row: mgmt:capability/billing-provider-management parallel_with mgmt:capability/billing-service-configuration
+  other_agents: []
+- id: G1-035
+  check: G1
+  contract: mgmt:catalog/contract/billing-service-configuration
+  row: mgmt:capability/billing-service-configuration parallel_with pt:capability/billing-service-configuration
+  other_agents:
+  - pt-go-to-market
+- id: G1-057
+  check: G1
+  contract: mgmt:catalog/contract/offering-filings
+  row: mgmt:capability/offering-filings parallel_with mgmt:capability/regulatory-filings-and-inspections
+  other_agents:
+  - mgmt-risk-compliance
+- id: G1-058
+  check: G1
+  contract: mgmt:catalog/contract/offering-filings
+  row: mgmt:capability/offering-filings precedes mgmt:capability/treasury-controls-administration
+  other_agents: []
+- id: G1-064
+  check: G1
+  contract: mgmt:catalog/contract/refund-and-credit-issuance
+  row: mgmt:capability/product-succession-and-retirement precedes mgmt:capability/refund-and-credit-issuance
+  other_agents:
+  - mgmt-strategy-governance
+- id: G1-069
+  check: G1
+  contract: mgmt:catalog/contract/sales-tax-oversight
+  row: mgmt:capability/finance-system-configuration precedes mgmt:capability/sales-tax-oversight
+  other_agents: []
+- id: G1-070
+  check: G1
+  contract: mgmt:catalog/contract/sales-tax-oversight
+  row: mgmt:capability/sales-tax-oversight parallel_with mgmt:capability/billing-provider-management
+  other_agents: []
+- id: G1-071
+  check: G1
+  contract: mgmt:catalog/contract/statutory-financial-filing
+  row: mgmt:capability/statutory-financial-filing parallel_with mgmt:capability/tax-return-preparation
+  other_agents: []
+- id: G2-175
+  check: G2
+  edge: mgmt:capability/billing-service-configuration requires pt:capability/billing-service-configuration
+  other_agents:
+  - pt-go-to-market
+- id: G2-176
+  check: G2
+  edge: mgmt:capability/cash-flow-and-treasury-management precedes mgmt:capability/risk-appetite-reporting
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-177
+  check: G2
+  edge: mgmt:capability/company-card-administration requires mgmt:capability/financial-fraud-controls
+  other_agents: []
+- id: G2-178
+  check: G2
+  edge: mgmt:capability/company-card-administration requires pt:capability/product-retirement-execution
+  other_agents:
+  - pt-product-evolution
+- id: G2-193
+  check: G2
+  edge: mgmt:capability/employee-expense-reimbursement requires mgmt:capability/financial-fraud-controls
+  other_agents: []
+- id: G2-208
+  check: G2
+  edge: mgmt:capability/non-payment-service-stop requires pt:capability/billing-integration-operation
+  other_agents:
+  - pt-product-development
+- id: G2-209
+  check: G2
+  edge: mgmt:capability/non-payment-service-stop triggers pt:capability/customer-off-boarding
+  other_agents:
+  - pt-customer-experience
+- id: G2-230
+  check: G2
+  edge: mgmt:capability/supplier-payment requires mgmt:capability/treasury-controls-administration
+  other_agents: []
+- id: G2-237
+  check: G2
+  edge: mgmt:capability/treasury-controls-administration requires mgmt:capability/payment-run-planning
+  other_agents: []

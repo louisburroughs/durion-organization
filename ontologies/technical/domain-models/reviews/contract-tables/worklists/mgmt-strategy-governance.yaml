@@ -1,0 +1,119 @@
+agent: mgmt-strategy-governance
+items:
+- id: G1-032
+  check: G1
+  contract: mgmt:catalog/contract/above-limit-contract-signature
+  row: mgmt:capability/above-limit-contract-signature precedes mgmt:capability/corporate-communications
+  other_agents: []
+- id: G1-033
+  check: G1
+  contract: mgmt:catalog/contract/above-limit-purchase-decision
+  row: mgmt:capability/above-limit-purchase-decision precedes mgmt:capability/delegated-limit-setting
+  other_agents: []
+- id: G1-036
+  check: G1
+  contract: mgmt:catalog/contract/board-reporting
+  row: mgmt:capability/capital-allocation precedes mgmt:capability/board-reporting
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G1-041
+  check: G1
+  contract: mgmt:catalog/contract/corporate-communications
+  row: mgmt:capability/product-sale-and-spin-off precedes mgmt:capability/corporate-communications
+  other_agents: []
+- id: G1-042
+  check: G1
+  contract: mgmt:catalog/contract/corporate-restructuring-and-transactions
+  row: mgmt:capability/corporate-restructuring-and-transactions precedes mgmt:capability/internal-corporate-announcements
+  other_agents: []
+- id: G1-043
+  check: G1
+  contract: mgmt:catalog/contract/delegated-limit-setting
+  row: mgmt:capability/risk-assessment-and-treatment precedes mgmt:capability/delegated-limit-setting
+  other_agents:
+  - mgmt-risk-compliance
+- id: G1-048
+  check: G1
+  contract: mgmt:catalog/contract/escalated-deadlock-resolution
+  row: bss:capability/escalation-to-management-team triggers mgmt:capability/escalated-deadlock-resolution
+  other_agents:
+  - bss-team-management
+- id: G1-051
+  check: G1
+  contract: mgmt:catalog/contract/investor-feedback-intake
+  row: mgmt:capability/investor-feedback-intake requires mgmt:capability/investor-feedback-handling
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G1-060
+  check: G1
+  contract: mgmt:catalog/contract/outside-auditor-arrangement
+  row: mgmt:capability/outside-auditor-arrangement precedes mgmt:capability/board-reporting
+  other_agents: []
+- id: G1-063
+  check: G1
+  contract: mgmt:catalog/contract/product-sale-and-spin-off
+  row: mgmt:capability/product-sale-and-spin-off precedes mgmt:capability/internal-corporate-announcements
+  other_agents: []
+- id: G2-174
+  check: G2
+  edge: mgmt:capability/above-limit-contract-signature precedes pt:capability/outside-service-contracting
+  other_agents:
+  - pt-finance
+- id: G2-184
+  check: G2
+  edge: mgmt:capability/corporate-communications requires mgmt:capability/above-limit-contract-signature
+  other_agents: []
+- id: G2-185
+  check: G2
+  edge: mgmt:capability/corporate-communications requires mgmt:capability/product-sale-and-spin-off
+  other_agents: []
+- id: G2-186
+  check: G2
+  edge: mgmt:capability/corporate-restructuring-and-transactions requires mgmt:capability/board-reporting
+  other_agents: []
+- id: G2-187
+  check: G2
+  edge: mgmt:capability/corporate-restructuring-and-transactions requires mgmt:capability/due-diligence-support
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G2-189
+  check: G2
+  edge: mgmt:capability/delegated-limit-setting requires mgmt:capability/risk-assessment-and-treatment
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-198
+  check: G2
+  edge: mgmt:capability/internal-corporate-announcements requires mgmt:capability/corporate-restructuring-and-transactions
+  other_agents: []
+- id: G2-199
+  check: G2
+  edge: mgmt:capability/internal-corporate-announcements requires mgmt:capability/product-sale-and-spin-off
+  other_agents: []
+- id: G2-200
+  check: G2
+  edge: mgmt:capability/ip-ownership-and-assignment-approval requires mgmt:capability/product-sale-and-spin-off
+  other_agents: []
+- id: G2-217
+  check: G2
+  edge: mgmt:capability/product-sale-and-spin-off requires mgmt:capability/board-reporting
+  other_agents: []
+- id: G2-218
+  check: G2
+  edge: mgmt:capability/product-team-rebuilding precedes bss:capability/hiring-and-interviewing-training
+  other_agents:
+  - bss-people-enablement
+- id: G2-219
+  check: G2
+  edge: mgmt:capability/product-team-rebuilding precedes bss:capability/onboarding-and-feedback-materials
+  other_agents:
+  - bss-people-enablement
+- id: G2-239
+  check: G2
+  edge: mgmt:capability/venture-establishment precedes bss:capability/hiring-and-interviewing-training
+  other_agents:
+  - bss-people-enablement
+- id: G2-240
+  check: G2
+  edge: mgmt:capability/venture-establishment precedes bss:capability/onboarding-and-feedback-materials
+  other_agents:
+  - bss-people-enablement

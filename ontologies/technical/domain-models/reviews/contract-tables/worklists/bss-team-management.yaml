@@ -1,0 +1,58 @@
+agent: bss-team-management
+items:
+- id: G1-006
+  check: G1
+  contract: bss:catalog/contract/consensus-decision-making
+  row: bss:capability/consensus-decision-making precedes bss:capability/consensus-facilitation
+  other_agents:
+  - bss-coaching-advice
+- id: G1-010
+  check: G1
+  contract: bss:catalog/contract/escalation-to-management-team
+  row: bss:capability/escalation-to-management-team precedes bss:capability/escalation-process-history
+  other_agents:
+  - bss-coaching-advice
+- id: G1-018
+  check: G1
+  contract: bss:catalog/contract/member-departure-handover
+  row: bss:capability/member-departure-handover requires bss:capability/consensus-decision-making
+  other_agents: []
+- id: G1-027
+  check: G1
+  contract: bss:catalog/contract/staffing-needs-identification
+  row: bss:capability/demand-and-capacity-planning precedes bss:capability/staffing-needs-identification
+  other_agents:
+  - bss-service-management
+- id: G1-028
+  check: G1
+  contract: bss:catalog/contract/team-decision-log
+  row: bss:capability/team-decision-log requires bss:capability/consensus-decision-making
+  other_agents: []
+- id: G1-029
+  check: G1
+  contract: bss:catalog/contract/vacancy-definition
+  row: bss:capability/vacancy-definition precedes bss:capability/member-selection
+  other_agents: []
+- id: G1-030
+  check: G1
+  contract: bss:catalog/contract/vacancy-definition
+  row: bss:capability/vacancy-definition requires bss:capability/consensus-decision-making
+  other_agents: []
+- id: G2-132
+  check: G2
+  edge: bss:capability/budget-to-actuals-tracking requires mgmt:capability/team-and-consolidated-bookkeeping
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G2-151
+  check: G2
+  edge: bss:capability/operating-budget-management precedes bss:capability/sourcing-options-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-162
+  check: G2
+  edge: bss:capability/responsibility-cover-planning precedes bss:capability/operating-budget-management
+  other_agents: []
+- id: G2-170
+  check: G2
+  edge: bss:capability/team-capacity-planning precedes bss:capability/operating-budget-management
+  other_agents: []

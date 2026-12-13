@@ -1,0 +1,37 @@
+agent: pt-finance
+items:
+- id: G1-106
+  check: G1
+  contract: pt:catalog/contract/team-vendor-management
+  row: pt:capability/team-vendor-management requires bss:capability/signature-routing
+  other_agents:
+  - bss-legal
+- id: G2-247
+  check: G2
+  edge: pt:capability/budget-tracking-and-variance requires mgmt:capability/team-and-consolidated-bookkeeping
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G2-266
+  check: G2
+  edge: pt:capability/operating-budget-planning precedes bss:capability/budget-planning-advice
+  other_agents:
+  - bss-financial-advisory
+- id: G2-268
+  check: G2
+  edge: pt:capability/outside-service-contracting precedes pt:capability/team-vendor-management
+  other_agents: []
+- id: G2-269
+  check: G2
+  edge: pt:capability/outside-service-contracting requires mgmt:capability/sanctions-and-export-screening
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-280
+  check: G2
+  edge: pt:capability/profit-share-allocation requires pt:capability/consensus-decision-making
+  other_agents:
+  - pt-management
+- id: G2-287
+  check: G2
+  edge: pt:capability/team-vendor-management precedes pt:capability/team-risk-reporting
+  other_agents:
+  - pt-management

@@ -1,0 +1,80 @@
+agent: mgmt-risk-compliance
+items:
+- id: G1-046
+  check: G1
+  contract: mgmt:catalog/contract/escalated-chargeback-takeover
+  row: mgmt:capability/escalated-chargeback-takeover requires mgmt:capability/payment-dispute-handling
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G1-047
+  check: G1
+  contract: mgmt:catalog/contract/escalated-chargeback-takeover
+  row: mgmt:capability/escalated-chargeback-takeover triggers mgmt:capability/lawsuit-and-claim-intake
+  other_agents: []
+- id: G1-050
+  check: G1
+  contract: mgmt:catalog/contract/insurance-programme-management
+  row: mgmt:capability/insurance-programme-management precedes mgmt:capability/outside-counsel-instruction
+  other_agents: []
+- id: G1-052
+  check: G1
+  contract: mgmt:catalog/contract/lawsuit-and-claim-intake
+  row: mgmt:capability/lawsuit-and-claim-intake parallel_with bss:capability/dispute-case-support
+  other_agents:
+  - bss-legal
+- id: G1-059
+  check: G1
+  contract: mgmt:catalog/contract/outbound-disclosure-compliance-check
+  row: mgmt:capability/investor-pitching requires mgmt:capability/outbound-disclosure-compliance-check
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G1-061
+  check: G1
+  contract: mgmt:catalog/contract/outside-counsel-instruction
+  row: mgmt:capability/insurance-programme-management precedes mgmt:capability/outside-counsel-instruction
+  other_agents: []
+- id: G1-062
+  check: G1
+  contract: mgmt:catalog/contract/outside-counsel-instruction
+  row: mgmt:capability/outside-counsel-instruction parallel_with mgmt:capability/corporate-purchasing
+  other_agents:
+  - mgmt-shared-operations
+- id: G1-065
+  check: G1
+  contract: mgmt:catalog/contract/risk-appetite-reporting
+  row: mgmt:capability/cash-flow-and-treasury-management triggers mgmt:capability/risk-appetite-reporting
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G1-066
+  check: G1
+  contract: mgmt:catalog/contract/risk-assessment-and-treatment
+  row: mgmt:capability/risk-assessment-and-treatment precedes mgmt:capability/delegated-limit-setting
+  other_agents:
+  - mgmt-strategy-governance
+- id: G2-191
+  check: G2
+  edge: mgmt:capability/dispute-settlement-and-resolution requires mgmt:capability/insurance-programme-management
+  other_agents: []
+- id: G2-192
+  check: G2
+  edge: mgmt:capability/dispute-settlement-and-resolution triggers mgmt:capability/above-limit-contract-signature
+  other_agents:
+  - mgmt-strategy-governance
+- id: G2-210
+  check: G2
+  edge: mgmt:capability/obligations-register-publication triggers mgmt:capability/mandatory-cross-team-change-coordination
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-215
+  check: G2
+  edge: mgmt:capability/outside-counsel-instruction requires mgmt:capability/insurance-programme-management
+  other_agents: []
+- id: G2-216
+  check: G2
+  edge: mgmt:capability/outside-counsel-instruction triggers mgmt:capability/corporate-purchasing
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-227
+  check: G2
+  edge: mgmt:capability/risk-assessment-and-treatment requires mgmt:capability/enterprise-risk-register
+  other_agents: []
