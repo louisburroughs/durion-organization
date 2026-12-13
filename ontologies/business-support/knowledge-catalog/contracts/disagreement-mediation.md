@@ -81,10 +81,14 @@ A resolution is **not** an output of this capability. It is the people's own. A 
 
 ## Related capabilities
 
-Edges to capabilities of `pt:journey/member-removal` only.
+Edges to capabilities of `pt:journey/member-removal`, and the edges moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey, Coaching & Advice 8).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
+| `bss:capability/disagreement-mediation` | requires | `pt:capability/facilitation-and-mediation-requests` | Precondition 1: for a Product Team the request for conflict coaching is that capability's output, reaching Business Support through Service request intake (steward survey, Coaching & Advice 4; context-map row "conflict coaching"). Moved from the folded capability (Coaching & Advice 8) |
+| `bss:capability/tmlu-commitment-negotiation-support` | precedes | `bss:capability/disagreement-mediation` | Where the renegotiation was facilitated, TMLU facilitation hands the unfulfilled commitment over without the TMLU record (context-map row "TMLU facilitation, Conflict coaching & advice, unfulfilled commitments"; input "That a TMLU commitment is unfulfilled"). Mere order: a team may renegotiate without facilitation. Moved from the folded capability (Coaching & Advice 8) |
+| `bss:capability/disagreement-mediation` | precedes | `pt:capability/tmlu-record-keeping` | The team records its own outcome; nothing from conflict coaching is passed to it (guarantee 10). Mere order. Moved from the folded capability (Coaching & Advice 8) |
+| `bss:capability/disagreement-mediation` | precedes | `pt:capability/deadlock-escalation` | A commitment that stays unresolved is the team's to take to consensus facilitation and then to escalation (guarantee 11; steward survey, Coaching & Advice 1). Mere order: conflict coaching is not a condition of escalating. Moved from the folded capability (Coaching & Advice 8) |
 | `bss:capability/disagreement-mediation` | parallel_with | `bss:capability/team-coaching` | Both are in stage 1, "Attempt to resolve the concern, with coaching and advice where asked" (journey map); neither produces a precondition of the other. The context map links the two subdomains both ways ("anonymised patterns") |
 | `bss:capability/disagreement-mediation` | parallel_with | `pt:capability/tmlu-review` | Both are in stage 1; the team's TMLU review is its own and rests on nothing from conflict coaching (guarantee 5: nothing said is passed on) |
 | `bss:capability/disagreement-mediation` | precedes | `pt:capability/member-removal-from-team` | Stage 1 before stage 2. Mere order: the removal contract's input "That resolution was attempted" is Open, and whether resolution must be attempted is not defined, so no precondition of the removal rests on conflict coaching (guarantee 4) |

@@ -82,7 +82,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/shared-model-adoption-support` | requires | `tech:capability/model-reuse-compatibility-assessment` | Adoption help's precondition 3 holds only because the judgement has been made (`tech:catalog/contract/shared-model-adoption-support`); the same edge is reported by that run |
-| `tech:capability/model-reuse-compatibility-assessment` | parallel_with | `pt:capability/shared-model-registration` | Both used at stage 9, "Reuse of shared semantic models", with no order given |
+| `pt:capability/shared-model-registration` | requires | `tech:capability/model-reuse-compatibility-assessment` | Adoption holds only on a compatibility judgement made with this method (`pt:catalog/contract/shared-model-registration`, precondition 3); in `tech:journey/shared-model-reuse` the assessment (stage 2) comes before adoption (stage 3). Replaces an earlier `parallel_with` row |
 | `pt:capability/bounded-context-mapping` | precedes | `tech:capability/model-reuse-compatibility-assessment` | Journey order (stage 8, then stage 9); precondition 2 names the drawn maps but no recorded rule makes the context map a condition |
 
 ## Links

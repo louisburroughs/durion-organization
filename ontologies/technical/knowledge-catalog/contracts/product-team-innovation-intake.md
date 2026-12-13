@@ -111,7 +111,7 @@ Edges to other capabilities of `pt:journey/product-retirement` only. Report only
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `tech:capability/product-team-innovation-intake` | requires | `pt:capability/innovation-sharing` | Precondition 1 holds only because Innovation sharing has handed the innovation over (context-map row "innovations discovered locally"; stage 8 uses both) |
+| `pt:capability/innovation-sharing` | triggers | `tech:capability/product-team-innovation-intake` | Precondition 1: the approved hand-over (Innovation sharing, guarantee 1) is what this intake receives (context-map row "innovations discovered locally", both teams' maps; the graph and `pt:catalog/contract/innovation-sharing` give it as `triggers`) |
 
 No edge is reported to the capabilities of stages 6, 7 and 9. The journey puts the harvest after the disposal of records and the switching off of the product and before the report of completion, but whether the harvest depends on either, or the report on the harvest, is not recorded (open question 3 below); an order resting on that is not reported as `precedes`.
 

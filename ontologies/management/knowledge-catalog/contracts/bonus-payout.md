@@ -98,7 +98,7 @@ Promises every team that the bonuses it has allocated from its profit participat
 | Bonus payout | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | The allocations paid are those the team agreed by consensus at stage 3 (precondition 1) |
 | Bonus payout | requires | Payroll processing (`mgmt:capability/payroll-processing`) | Each person named is on payroll (precondition 2; payroll processing, guarantee 1) |
 | Team decision record (`pt:capability/team-decision-record`) | precedes | Bonus payout | Stage 3 before stage 4; no source makes the record a precondition of the payout |
-| Bonus structure design (`pt:capability/bonus-structure-design`) | precedes | Bonus payout | Stage 2 before stage 4; the payout does not test the structure (guarantee 2) |
+| Bonus structure design (`pt:capability/bonus-structure-design`) | triggers | Bonus payout | Sending the allocations starts the payout (Product Team steward survey Finance 4; the graph's edge and `pt:catalog/contract/bonus-structure-design` guarantee 7); the payout does not test the structure (guarantee 2) |
 | Bonus payout | parallel_with | Payroll tax withholding (`mgmt:capability/payroll-tax-withholding`) | Both are in stage 4; no source orders them |
 
 ## Links

@@ -1,0 +1,11 @@
+agent: tech-delivery-practices-tooling
+items:
+  - id: G2-293
+    verdict: table-fixed
+    basis: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, row tech-042 (Reliability & observability practices drafts the requirements in backup-and-recovery-practice; backup-and-recovery-requirements-proposal only submits); the graph edge cites the same row
+    change: added the row "Backup and recovery practice precedes Backup and recovery requirements proposal" to the contract of the from capability (tech/knowledge-catalog/contracts/backup-and-recovery-practice.md). The proposal contract (tech-architecture-standards) agrees in prose (drafting sits in the practice; the proposal only submits) and does not contradict it.
+  - id: G2-298
+    verdict: table-fixed
+    basis: ontologies/product-team/domain-models/decisions-steward-survey.md, Delivery Practices & Tooling 5 (the graph edge's basis); pt contract release-deployment, guarantee 7
+    change: added the row "Documentation and permissions checks precedes Release deployment" to tech/knowledge-catalog/contracts/documentation-and-permissions-checks.md; the link was stated only in prose under the table. The Release deployment contract (pt-product-development) agrees (checks run before deployment, not a gate).
+conflicts: []

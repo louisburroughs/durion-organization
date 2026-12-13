@@ -121,6 +121,7 @@ Edges to other capabilities of `pt:journey/backup-and-recovery-assurance`. Repor
 | Backup and recovery requirements approval (`mgmt:capability/backup-and-recovery-requirements-approval`) | precedes | Backup and recovery practice | Stage 2 before stage 3; precondition 3 holds only once requirements are approved, but they reach teams through Standards publication and versioning, outside this journey, and the route to this subdomain is open. Not `requires` |
 | Backup and recovery practice | parallel_with | Standards check definition (`tech:capability/standards-check-definition`) | Both in stage 3; neither's contract lists an input from the other on a recorded row |
 | Backup and recovery practice | precedes | Backup and restore operation (`pt:capability/backup-and-restore-operation`) | Stage 4 before stage 5. A team uses a practice by choice (guarantee 6) and that contract lists no input from this capability, so not `requires` |
+| Backup and recovery practice | precedes | Backup and recovery requirements proposal (`tech:capability/backup-and-recovery-requirements-proposal`) | This capability drafts the requirements and the proposal capability only submits the draft to Standards (open register FINAL-SET.md, tech-042) |
 
 Not reported: an edge with Recovery exercising (`pt:capability/recovery-exercising`); its contract takes "Recovery exercise practice and tooling" only "when it exists", and Backup and restore operation already comes between them.
 

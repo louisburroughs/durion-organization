@@ -84,6 +84,8 @@ Edges to capabilities of `bss:journey/capacity-shortfall-response` only.
 | `bss:capability/team-capacity-planning` | precedes | `bss:capability/external-coach-engagement` | Same stages; the capacity balance shows the shortfall the remedy answers (`bss:catalog/contract/team-capacity-planning`). Mere order |
 | `bss:capability/external-coach-engagement` | parallel_with | `bss:capability/responsibility-allocation` | Both are in stage 4; reallocation and outside help are remedies beside each other and neither produces a precondition of the other |
 | `bss:capability/external-coach-engagement` | parallel_with | `bss:capability/outside-counsel-engagement` | Both are in stage 4, outside help for different services; neither produces a precondition of the other |
+| `bss:capability/external-coach-engagement` | requires | `bss:capability/signature-routing` | A provider is under a signed contract before the engagement: Business Support buys outside help through a purchase stage (sourcing advice, contract, signature routing) before the engagement (steward survey, Service Management 1) |
+| `bss:capability/external-coach-engagement` | triggers | `bss:capability/consensus-decision-making` | A provider that does not deliver returns the matter to the choice of remedy, stage 3 (steward survey, Service Management 2) |
 
 No edge to the capabilities of stages 1, 2 or 5 is reported: only the order of the stages links them.
 
