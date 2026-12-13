@@ -13,7 +13,8 @@ the way group F's tool facts are (scripts/tool_facts.py):
   stay in validate_catalog.py.
 - Their own terms, in their own namespace, <BASE>/vocab/catalog#.
 - Built in memory and never written: not part of build/rdf/knowledge-graph.ttl, the competency queries or
-  the graph tool's loader. Only validate_shapes.py and compare_catalog_checks.py call it.
+  the graph tool's loader. Only validate_catalog.py (which runs the group E shapes as its checks since
+  wave 9, 12 December 2026), validate_shapes.py and seeded_catalog_checks.py call it.
 - No graph.yaml changes.
 
 The front matter is read as validate_catalog.py reads it: through the models in catalog_models.py, or as

@@ -1,37 +1,28 @@
 #!/usr/bin/env python3
-"""Compare the checks of validate_tools.py that test the graph with the same checks written as SHACL shapes
-(wave 8 of the semantic-tooling migration, group F: the parallel run).
+"""The seeded faults for the checks of validate_tools.py that test the graph (group F, F1 to F22, in
+ontologies/_schemas/shapes/tool-checks.ttl).
 
-The shapes are in ontologies/_schemas/shapes/tool-checks.ttl (F1 to F22). They run over the RDF export of the
-graphs together with the tool designs' private facts (scripts/tool_facts.py), built in memory and never
-written. Each shape's message is the Python message without what the Python puts in front of it, so a finding
-is matched by its level, what it is about and its text. "What it is about" is the tool design, the operation
-or the permission named, or, for an event or an access capability, the file and the entry's id. A Python
-error is a shape of severity Warning, a Python warning one of severity Info.
-
-Two runs:
-- on the real tool designs: every Python message of a group F check has a SHACL finding with the same subject
-  and text, and the other way round;
-- on the seeded faults (--seeded): a copy of the designs with one deliberate fault each, one or more per
-  check. Each fault must be caught by its check in both, and the two must report the same findings.
-
-Messages of the checks that stay in Python (format, prose, contracts, error codes, `realization` and the
-action in an operation's id; P3, 12 December 2026) are counted and listed for a seeded fault, not compared.
-Every message about a file the models refuse stays in Python too.
+Those checks were Python in validate_tools.py until wave 9 of the semantic-tooling migration retired them (The
+Board, for Governance, 12 December 2026); validate_tools.py now runs them as shapes, over the RDF export of the
+graphs and the tool designs' private facts (scripts/tool_facts.py), built in memory and never written. In wave 8 each Python check and its shape
+caught every fault below with the same findings. The Python checks' findings for each fault, from their
+last run (12 December 2026, on the branch that retired them), are kept in
+ontologies/_schemas/shapes/tool-checks.seeded.yaml. This script plants each fault in a copy of the tool designs and graphs
+and checks that the shapes still give exactly those findings, so a change to a shape, to the facts or
+to the export that loses or adds a finding shows at once.
 
 Usage:
-  python3 scripts/compare_tool_checks.py              the real tool designs
-  python3 scripts/compare_tool_checks.py --seeded     the seeded faults too
-  python3 scripts/compare_tool_checks.py --seeded --only F4,F21
-  python3 scripts/compare_tool_checks.py --seeded --shard 2/2   every second fault, starting with the second,
-                                                                so N jobs share the faults; the real designs
-                                                                are compared in shard 1 only
-Exit status 1 if any finding differs or a seeded fault is missed. Needs PyYAML, Pydantic v2, rdflib and
+  python3 scripts/seeded_tool_checks.py                    every fault
+  python3 scripts/seeded_tool_checks.py --only F1,F4     only the faults for these checks
+  python3 scripts/seeded_tool_checks.py --shard 2/4        every fourth fault, starting with the second
+  python3 scripts/seeded_tool_checks.py --record           write the findings of faults with none recorded
+                                                                  (a new fault only; review them before committing)
+Exit status 1 if a fault's findings differ from the recorded ones. Needs PyYAML, Pydantic v2, rdflib and
 pySHACL.
 """
 from __future__ import annotations
 
-import collections, concurrent.futures, pathlib, re, shutil, subprocess, sys, tempfile
+import collections, concurrent.futures, pathlib, shutil, sys, tempfile
 
 import yaml
 from pyshacl import validate
@@ -44,77 +35,21 @@ import validate_shapes as vs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHECKS = ROOT / "ontologies" / "_schemas" / "shapes" / "tool-checks.ttl"
-LEVEL = {"Warning": "error", "Info": "warning"}
-LINE = re.compile(r"^(ontologies/([a-z-]+)/tools/(operations/)?([a-z0-9-]+)\.yaml): (.*)$")
-
-# The group F messages, as validate_tools.py writes them after the subject.
-MOVED = [re.compile(p) for p in (
-    r"^capability .* is not this team's graph node for ", r"^mode .* differs from the graph \(",
-    r"^provider .* differs from the graph \(", r"^input from .* is not a graph node, an external party or open$",
-    r"^output to .* is not a graph node, an external party or open$", r"^caller .* is not a role in a graph$",
-    r"^no calling role$", r"^approver .* is not a role in a graph$",
-    r"^mode .* is neither the capability's mode nor one of its secondary modes$", r"^a query has no approval$",
-    r"^an AI-led, human-approved command needs approval before effect$",
-    r"^an AI-autonomous command is unattended with review after effect$",
-    r"^an AI-assisted command is never unattended$", r"^a human-only capability allows no AI agent$",
-    r"^counterpart .* is not a graph node$", r"^operation is not one of this file's$", r"^no tool design (emits|consumes) it$",
-    r"^permission .* is not in permissions\.yaml$", r"^no role holds it$", r"^\S+ is not a role in a graph$",
-    r"^permission .* is missing \(run scripts/generate_tools\.py\)$", r"^permission .* is in no access capability$",
-)]
+EXPECTED = ROOT / "ontologies" / "_schemas" / "shapes" / "tool-checks.seeded.yaml"
+LEVEL = {"Violation": "error", "Warning": "warning"}
+HEADER = """\
+# The findings the F1 to F22 checks' Python versions in validate_tools.py gave for each seeded fault, in their last
+# run (12 December 2026, before wave 9 retired them). Keyed by the fault's check and description, as in
+# scripts/seeded_tool_checks.py; each finding is [level, subject, text]. The shapes in tool-checks.ttl gave the same
+# findings for every fault. scripts/seeded_tool_checks.py checks that they still do. Do not edit by hand: a new
+# fault's findings are added with --record, and reviewed before they are committed.
+"""
 
 
 def prefixes(root: pathlib.Path) -> dict[str, str]:
     return {p.parts[-3]: models.read_yaml(p)["prefix"]
             for p in sorted(root.glob("ontologies/*/knowledge-graph/graph.yaml"))}
 
-
-# The Python side ---------------------------------------------------------------------------------------
-
-def subject(team_prefix, kind, name, text):
-    """(subject, text) of one message, as the shapes report it."""
-    if kind == "operations/":
-        fid = f"{team_prefix}:tools/operations/{name}"
-        m = re.match(r"^([a-z]+:operation/[a-z0-9-]+/[a-z0-9-]+): (.*)$", text)
-        if m:
-            return m.group(1), m.group(2)
-        m = re.match(r"^event (\S+): (.*)$", text)
-        if m:
-            return f"{fid}#{m.group(1)}", m.group(2)
-        return fid, text
-    m = re.match(r"^permission (\S+) is (missing|in no access capability)", text)
-    if m:
-        return m.group(1), text
-    m = re.match(r"^(\S+): (.*)$", text)
-    if m and name == "access-capabilities":
-        return f"{team_prefix}:tools/access-capabilities#{m.group(1)}", m.group(2)
-    return f"{team_prefix}:tools/{name}", text
-
-
-def python_findings(root: pathlib.Path):
-    """(level, subject, text) for every group F message of validate_tools.py run in `root`, and the other
-    messages, which stay in Python."""
-    out = subprocess.run([sys.executable, str(root / "scripts" / "validate_tools.py")],
-                         capture_output=True, text=True, cwd=root).stdout
-    pre = prefixes(root)
-    lines = []
-    for line in out.splitlines():
-        level, msg = ("warning", line[len("warning: "):]) if line.startswith("warning: ") else ("error", line)
-        m = LINE.match(msg)
-        if m:
-            lines.append((level, m))
-    refused = {m.group(1) for _, m in lines if m.group(5).startswith(("model: ", "does not parse"))}
-    found, python_only = set(), []
-    for level, m in lines:
-        path, team, kind, name, text = m.groups()
-        subj, rest = subject(pre.get(team, "?"), kind or "", name, text)
-        if path in refused or not any(p.match(rest) for p in MOVED):
-            python_only.append(f"{level}: {m.group(0)}")
-        else:
-            found.add((level, subj, rest))
-    return found, python_only
-
-
-# The SHACL side ----------------------------------------------------------------------------------------
 
 def shacl_findings(root: pathlib.Path, shapes: Graph):
     """{(level, subject, text): check code} for every finding of the tool-check shapes over `root`."""
@@ -136,18 +71,6 @@ def shacl_findings(root: pathlib.Path, shapes: Graph):
         level = LEVEL.get(str(report.value(r, vs.SH.resultSeverity)).rsplit("#", 1)[-1], "?")
         found[(level, tf.subject(tools, focus), str(report.value(r, vs.SH.resultMessage)))] = str(name)
     return found
-
-
-def compare(py, sh):
-    shs = set(sh)
-    return py & shs, py - shs, shs - py
-
-
-def report_differences(py_only, sh_only, sh):
-    for f in sorted(py_only):
-        print(f"    Python only: {f[0]}: {f[1]}: {f[2]}")
-    for f in sorted(sh_only):
-        print(f"    SHACL only ({sh[f]}): {f[0]}: {f[1]}: {f[2]}")
 
 
 # Seeded faults -----------------------------------------------------------------------------------------
@@ -301,6 +224,7 @@ def copy_tree(tmp: pathlib.Path):
 
 
 def run_fault(i):
+    """The shapes' findings for fault i: {(level, subject, text): check}."""
     code, what, plant = FAULTS[i]
     shapes = Graph().parse(CHECKS, format="turtle")
     with tempfile.TemporaryDirectory() as d:
@@ -309,68 +233,63 @@ def run_fault(i):
         t = Tree(tmp)
         plant(t)
         t.write()
-        py, python_only = python_findings(tmp)
-        sh = shacl_findings(tmp, shapes)
-    return code, what, py, python_only, sh
+        return shacl_findings(tmp, shapes)
+
+
+def key(i):
+    return f"{FAULTS[i][0]} {FAULTS[i][1]}"
 
 
 def main() -> int:
-    shapes = Graph().parse(CHECKS, format="turtle")
-    names = sorted({str(n) for n in shapes.objects(None, vs.SH.name)}, key=vs.shape_order)
+    args = sys.argv[1:]
+    expected = yaml.safe_load(EXPECTED.read_text()) if EXPECTED.exists() else {}
+    only = args[args.index("--only") + 1].split(",") if "--only" in args else None
+    faults = [i for i, f in enumerate(FAULTS) if only is None or f[0] in only]
     shard = None
-    if "--shard" in sys.argv:
-        k, n = (int(x) for x in sys.argv[sys.argv.index("--shard") + 1].split("/"))
+    if "--shard" in args:
+        k, n = (int(x) for x in args[args.index("--shard") + 1].split("/"))
         if not 1 <= k <= n:
             print(f"--shard {k}/{n}: K must be between 1 and N")
             return 1
         shard = (k, n)
-    if shard and shard[0] != 1:
-        print(f"shard {shard[0]}/{shard[1]}: the real tool designs are compared in shard 1")
-        return run_seeded(names, shard)
-    py, python_only = python_findings(ROOT)
-    sh = shacl_findings(ROOT, shapes)
-    same, py_only, sh_only = compare(py, sh)
-    print(f"real tool designs: {len(py)} Python finding(s), {len(sh)} SHACL finding(s), {len(same)} the same, "
-          f"{len(py_only)} Python only, {len(sh_only)} SHACL only; {len(python_only)} message(s) of checks that "
-          f"stay in Python")
-    report_differences(py_only, sh_only, sh)
-    fails = bool(py_only or sh_only)
-    if "--seeded" not in sys.argv[1:]:
-        return 1 if fails else 0
-    return 1 if run_seeded(names, shard) or fails else 0
-
-
-def run_seeded(names, shard) -> int:
-    fails = False
-    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
-    faults = [i for i, f in enumerate(FAULTS) if only is None or f[0] in only]
-    if shard:
-        faults = faults[shard[0] - 1::shard[1]]
-    print(f"\nseeded faults: {len(faults)}" + (f" (shard {shard[0]}/{shard[1]})" if shard else ""))
-    caught = collections.defaultdict(lambda: [0, 0])
+        faults = faults[k - 1::n]
+    if "--record" in args:
+        faults = [i for i in faults if key(i) not in expected]
+    print(f"seeded faults: {len(faults)}" + (f" (shard {shard[0]}/{shard[1]})" if shard else ""))
     with concurrent.futures.ProcessPoolExecutor() as pool:
         results = list(pool.map(run_fault, faults))
-    for code, what, py, python_only, sh in results:
-        same, py_only, sh_only = compare(py, sh)
-        py_has = any(sh.get(f) == code for f in same)
-        sh_has = any(v == code for v in sh.values())
-        ok = py_has and sh_has and not py_only and not sh_only
+    if "--record" in args:
+        for i, found in zip(faults, results):
+            expected[key(i)] = sorted([list(f) for f in found])
+            print(f"  recorded {key(i)}: {len(found)} finding(s)")
+        EXPECTED.write_text(HEADER + yaml.safe_dump(expected, sort_keys=False, allow_unicode=True, width=200))
+        return 0
+    fails = 0
+    caught = collections.defaultdict(lambda: [0, 0])
+    for i, found in zip(faults, results):
+        code, what, _ = FAULTS[i]
+        want = {tuple(f) for f in expected.get(key(i), [])}
+        got = set(found)
+        ok = bool(want) and got == want and code in found.values()
         caught[code][0] += 1
         caught[code][1] += ok
-        codes = sorted({sh[f] for f in same}, key=vs.shape_order)
-        print(f"  {code} {what}: {'ok' if ok else 'DIFFERENT'}; {len(same)} finding(s) the same "
-              f"({', '.join(codes) or 'none'})")
+        codes = sorted(set(found.values()), key=vs.shape_order)
+        print(f"  {code} {what}: {'ok' if ok else 'DIFFERENT'}; {len(got)} finding(s) ({', '.join(codes) or 'none'})")
         if not ok:
-            if not py_has:
-                print(f"    {code} found by Python: no")
-            if not sh_has:
-                print(f"    {code} found by SHACL: no")
-            report_differences(py_only, sh_only, sh)
-            fails = True
-    missing = [n for n in names if n not in caught]
-    print("\nper check (faults caught by both with the same findings / faults): "
+            if not want:
+                print("    no findings recorded for this fault")
+            if code not in found.values():
+                print(f"    {code} did not catch it")
+            for f in sorted(want - got):
+                print(f"    recorded, not found: {f[0]}: {f[1]}: {f[2]}")
+            for f in sorted(got - want):
+                print(f"    found, not recorded ({found[f]}): {f[0]}: {f[1]}: {f[2]}")
+            fails += 1
+    names = sorted({str(n) for n in Graph().parse(CHECKS, format="turtle").objects(None, vs.SH.name)}, key=vs.shape_order)
+    print("\nper check (faults with the recorded findings / faults): "
           + ", ".join(f"{n} {caught[n][1]}/{caught[n][0]}" for n in names if n in caught))
-    if missing and not only and not shard:
+    missing = [n for n in names if n not in caught]
+    if missing and not shard and not only:
         print("checks with no seeded fault: " + ", ".join(missing))
     return 1 if fails else 0
 

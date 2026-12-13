@@ -3,23 +3,37 @@
 
 Errors: front matter that does not parse or lacks id, status or steward; an id that does not
 match the file's path; an unknown status or rule kind; an accepted entry with no steward; a
-graph node, catalog id or RAG id that does not exist; a relative link that does not resolve;
-a capability entry without its specification (its own, or that of the slot it fills); a contract for a capability with no entry; an
-external constraint or invariant with no source; an error code used but not defined; a rule a
-capability contract enforces with no governed_by edge in the graph; a graph
-node whose `sources` name a catalog entry that does not exist.
+catalog id or RAG id that does not exist; a relative link that does not resolve; an external
+constraint or invariant with no source; an error code used but not defined or not well formed.
 Front matter and specification headers are read through the models in catalog_models.py
 (wave 3 of the semantic-tooling migration); what a model refuses is reported as an error.
-Prints a coverage summary. Usage: python3 scripts/validate_catalog.py   (needs PyYAML and Pydantic)
+
+The checks that test the graph (E1 to E9: a graph node a specification, an entry or a contract names
+that does not exist; a capability entry with no graph node or no specification; a contract for a
+capability with no entry; a rule a contract enforces with no governed_by edge; a graph node whose
+sources name no catalog entry, or that has no sources) are SHACL shapes, in
+ontologies/_schemas/shapes/catalog-checks.ttl. They were Python here until wave 9 of the
+semantic-tooling migration retired them (The Board, for Governance, 12 December 2026). This script
+runs them as errors over the RDF export of the graphs and the catalogs' facts (scripts/catalog_facts.py),
+both built in memory and never written; scripts/seeded_catalog_checks.py checks that they still catch
+every seeded fault.
+Prints a coverage summary. Usage: python3 scripts/validate_catalog.py
+(needs PyYAML, Pydantic v2, rdflib and pySHACL)
 """
 import glob, os, pathlib, re, sys
 import yaml
 from pydantic import ValidationError
+from rdflib import Graph
 
+import catalog_facts as cf
 import catalog_models as cm
+import export_rdf as ex
+import models
+import validate_shapes as vs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
+CHECKS = ONT / "_schemas" / "shapes" / "catalog-checks.ttl"
 KINDS = {"capabilities": "capability", "policies": "policy", "invariants": "invariant",
          "state-models": "state-model", "contracts": "contract", "specifications": "specification"}
 STATUSES = {"draft", "proposed", "accepted", "retired"}
@@ -55,17 +69,12 @@ def front_matter(path, text, kind):
         return raw
 
 
-graph_ids, graph_sources, prefixes, caps = set(), [], {}, 0
-graph_edges = set()
+graph_sources, prefixes, caps = [], {}, 0
 for g in sorted(glob.glob(str(ONT / "*/knowledge-graph/graph.yaml"))):
     data = yaml.safe_load(open(g))
     prefixes[pathlib.Path(g).parts[-3]] = data["prefix"]
-    graph_edges |= {(e["from"], e["type"], e["to"]) for e in data["edges"]}
     for n in data["nodes"]:
-        graph_ids.add(n["id"])
         caps += n["type"] == "Capability" and not (n.get("props") or {}).get("abstract")
-        if n["type"] in ("Rule", "Document", "Concept") and not n.get("sources"):
-            err(g, f"node {n['id']} ({n['type']}) has no sources")
         for s in n.get("sources") or []:
             graph_sources.append((g, n["id"], s))
 
@@ -88,8 +97,6 @@ for team, p in prefixes.items():
         if name.endswith(".feature"):
             kind, want = "specification", f"{p}:catalog/specification/{slug}"
             meta = front_matter(path, text, kind)
-            if meta.get("capability") not in graph_ids:
-                err(path, f"capability {meta.get('capability')} is not a graph node")
         elif name.endswith(".md"):
             kind = cm.kind_of(path)
             if kind is None:
@@ -116,9 +123,6 @@ for team, p in prefixes.items():
 
 for path, (kind, meta, text, p, slug) in files.items():
     here = os.path.dirname(path)
-    for n in meta.get("graph_nodes") or [] if isinstance(meta.get("graph_nodes"), list) else []:
-        if n not in graph_ids:
-            err(path, f"graph_nodes names {n}, which is not a graph node")
     srcs = meta.get("sources") if isinstance(meta.get("sources"), list) else []
     for s in srcs:
         s = str(s)
@@ -132,15 +136,6 @@ for path, (kind, meta, text, p, slug) in files.items():
     for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", text):
         if not re.match(r"^[a-z]+:", link) and not os.path.exists(os.path.join(here, link)):
             err(path, f"link {link} does not resolve")
-    cat = pathlib.Path(path).parents[1] if kind != "glossary" else pathlib.Path(here)
-    if kind == "capability":
-        if f"{p}:capability/{slug}" not in graph_ids:
-            err(path, f"no graph node {p}:capability/{slug}")
-        slot_specs = [ONT / "management" / "knowledge-catalog" / "specifications" / f"{t.split('/')[-1]}.feature"
-                      for f, ty, t in graph_edges if f == f"{p}:capability/{slug}" and ty == "is_a"]
-        # a capability that fills a slot needs only its own entry: the slot's specification covers it
-        if not (cat / "specifications" / f"{slug}.feature").exists() and not any(x.exists() for x in slot_specs):
-            err(path, "capability entry has no specification")
     if kind in ("policy", "invariant"):
         rk = meta.get("rule_kind")
         if rk not in RULE_KINDS:
@@ -151,17 +146,6 @@ for path, (kind, meta, text, p, slug) in files.items():
         ck = meta.get("contract_kind")
         if ck not in ("capability", "cross-domain"):
             err(path, f"unknown contract_kind {ck!r}")
-        if ck == "capability":
-            c = meta.get("capability")
-            if c not in graph_ids:
-                err(path, f"capability {c} is not a graph node")
-            elif f"{c.split(':')[0]}:catalog/capability/{c.split('/')[-1]}" not in entries:
-                err(path, f"contract for {c}, which has no capability entry")
-            sec = re.search(r"## Rules enforced\n(.*?)(?=\n## )", text, re.S)
-            for rp, rkind, rslug in re.findall(r"`([a-z]+):catalog/(policy|invariant)/([a-z0-9-]+)`", sec.group(1) if sec else ""):
-                rule = f"{rp}:{rkind}/{rslug}"
-                if rule in graph_ids and (c, "governed_by", rule) not in graph_edges:
-                    err(path, f"enforces {rule}, but the graph has no governed_by edge from {c}")
 
 defined = {}
 for path, (kind, meta, text, p, slug) in files.items():
@@ -179,11 +163,33 @@ for path, (kind, meta, text, p, slug) in files.items():
                 err(path, f"error code {code} is not defined in an errors.md")
 
 for g, nid, s in graph_sources:
-    if re.match(r"^[a-z]+:catalog/", s) and s not in entries:
-        err(g, f"node {nid} names source {s}, which is not a catalog entry")
     if re.match(r"^[a-z]+:rag/", s) and s not in rag_ids:
         err(g, f"node {nid} names source {s}, which is not in a RAG manifest")
 
+
+def graph_checks():
+    """The checks that test the graph (E1 to E9), as shapes over the export and the catalogs' facts. A graph
+    file the models refuse is reported by validate_graphs.py; then the shapes cannot run, and that is said."""
+    graphs = []
+    for g in models.graph_paths():
+        try:
+            graphs.append((models.read_yaml(g)["prefix"], models.load(models.read_yaml(g))))
+        except Exception as e:      # noqa: BLE001 - any refusal: validate_graphs.py names it
+            errors.append(f"{g.relative_to(ROOT)}: does not load ({type(e).__name__}), so the graph checks "
+                          f"of the catalog did not run; see validate_graphs.py")
+            return
+    e = ex.Exporter()
+    e.run(graphs)
+    for t in cf.build(prefixes, ONT):
+        e.g.add(t)
+    for name, severity, focus, message in vs.findings(e.g, Graph().parse(CHECKS, format="turtle")):
+        (errors if severity == "Violation" else warnings).append(f"{focus}: {message} ({name})")
+
+
+warnings = []
+graph_checks()
+for msg in warnings:
+    print("warning:", msg)
 for msg in errors:
     print("error:", msg)
 accepted = sum(1 for k, m, *_ in files.values() if m.get("status") == "accepted")

@@ -4,22 +4,24 @@
 # ontologies/technical/domain-models/reviews/semantic-tooling.md, under the four conditions The Board
 # confirmed on 12 December 2026 (Technical domain map, Decisions from review).
 #
-# The Python checks stay in force: these shapes run beside them, and scripts/compare_tool_checks.py shows
-# that both report the same findings, on the real tool designs and on a set of seeded faults. Each shape's
-# name is its check's code (F1 ... F22); each message is the Python message, word for word, without what
-# the Python puts in front of it (the operation id, "event <id>: " or the access capability's id).
+# Wave 9 (The Board, for Governance, 12 December 2026, on AI & Agent Engineering's conditions) retired the
+# Python checks: scripts/validate_tools.py now runs these shapes, a Violation as an error and a Warning as a
+# warning, and scripts/seeded_tool_checks.py checks that they still give, for every seeded fault, the
+# findings the Python gave in its last run (tool-checks.seeded.yaml). Each shape's name is its check's code
+# (F1 ... F22); each message is the Python message, word for word, without what the Python put in front of
+# it (the operation id, "event <id>: " or the access capability's id).
 #
-# Severity: a Python error is sh:Warning here, as Governance decided for new shapes (11 December 2026); a
-# Python warning is sh:Info. Run with: python3 scripts/validate_shapes.py
+# Severity: a former Python error is sh:Violation; the one former Python warning (F17) is sh:Warning.
+# Run with: python3 scripts/validate_tools.py, or every shape with python3 scripts/validate_shapes.py
 #
-# Not here, and staying in validate_tools.py (P3, 12 December 2026): the format checks (a file that does
+# Not here, and still Python in validate_tools.py (P3, 12 December 2026): the format checks (a file that does
 # not parse or that the models refuse, ids that do not match their path or pattern, unknown values, a
 # duplicate operation id, the assembled files missing), the prose checks (when-to-use, `open` without a
 # note, descriptions still TODO), the contract checks (a contract or cross-domain contract the catalog
 # does not have, precondition and guarantee numbers), the error-code check, and the checks that read
 # `realization` or the action in an operation's id (the verb, the permission's name, approving or
 # declining unattended, a provider hand-over). A file the models refuse is not in the private facts, so
-# all its findings stay in Python.
+# all its findings are Python's.
 #
 # As in the Python, a tool design whose capability fails F1 is not checked further, and an operation whose
 # id does not start with its design's operation prefix is not checked: each query below repeats those two
@@ -49,7 +51,7 @@ dvs:toolPrefixes sh:declare
 # this one is not checked further, as in the Python).
 dvs:F1 a sh:NodeShape ;
     sh:name "F1" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -73,7 +75,7 @@ dvs:F1 a sh:NodeShape ;
 # F2: a tool design's mode is the graph's mode for its capability.
 dvs:F2 a sh:NodeShape ;
     sh:name "F2" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -101,7 +103,7 @@ dvs:F2 a sh:NodeShape ;
 # F3: a tool design's provider is the graph's provider for its capability.
 dvs:F3 a sh:NodeShape ;
     sh:name "F3" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -132,7 +134,7 @@ dvs:F3 a sh:NodeShape ;
 # F4: an operation's input comes from a graph node, an external party or an open point.
 dvs:F4 a sh:NodeShape ;
     sh:name "F4" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -162,7 +164,7 @@ dvs:F4 a sh:NodeShape ;
 # F5: an operation's output goes to a graph node, an external party or an open point.
 dvs:F5 a sh:NodeShape ;
     sh:name "F5" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -192,7 +194,7 @@ dvs:F5 a sh:NodeShape ;
 # F6: every calling role of an operation is a role (an Actor) in a graph.
 dvs:F6 a sh:NodeShape ;
     sh:name "F6" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -220,7 +222,7 @@ dvs:F6 a sh:NodeShape ;
 # F7: an operation has at least one calling role.
 dvs:F7 a sh:NodeShape ;
     sh:name "F7" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -246,7 +248,7 @@ dvs:F7 a sh:NodeShape ;
 # F8: an approval's approver is a role in a graph, unless the approver is named only in words.
 dvs:F8 a sh:NodeShape ;
     sh:name "F8" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -279,7 +281,7 @@ dvs:F8 a sh:NodeShape ;
 # for that capability (open register mgmt-082).
 dvs:F9 a sh:NodeShape ;
     sh:name "F9" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -307,7 +309,7 @@ dvs:F9 a sh:NodeShape ;
 # F10: a query has no approval.
 dvs:F10 a sh:NodeShape ;
     sh:name "F10" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -334,7 +336,7 @@ dvs:F10 a sh:NodeShape ;
 # operation's own, or else the design's.
 dvs:F11 a sh:NodeShape ;
     sh:name "F11" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -364,7 +366,7 @@ dvs:F11 a sh:NodeShape ;
 # F12: an AI-autonomous command runs unattended, with review after it takes effect.
 dvs:F12 a sh:NodeShape ;
     sh:name "F12" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -394,7 +396,7 @@ dvs:F12 a sh:NodeShape ;
 # F13: an AI-assisted command is never unattended.
 dvs:F13 a sh:NodeShape ;
     sh:name "F13" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -422,7 +424,7 @@ dvs:F13 a sh:NodeShape ;
 # F14: a human-only operation allows no AI agent (any kind of operation).
 dvs:F14 a sh:NodeShape ;
     sh:name "F14" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -453,7 +455,7 @@ dvs:F14 a sh:NodeShape ;
 # F15: an event's counterpart is a graph node.
 dvs:F15 a sh:NodeShape ;
     sh:name "F15" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -482,7 +484,7 @@ dvs:F15 a sh:NodeShape ;
 # for an event the design emits, the design lists it (open register 5, tech5-015).
 dvs:F16 a sh:NodeShape ;
     sh:name "F16" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -512,7 +514,7 @@ dvs:F16 a sh:NodeShape ;
 # run only on the entries the target picks, says which side is missing.
 dvs:F17 a sh:NodeShape ;
     sh:name "F17" ;
-    sh:severity sh:Info ;
+    sh:severity sh:Warning ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -554,7 +556,7 @@ dvs:F17 a sh:NodeShape ;
 # F18: every permission an access capability grants is in the team's permissions.yaml.
 dvs:F18 a sh:NodeShape ;
     sh:name "F18" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -576,7 +578,7 @@ dvs:F18 a sh:NodeShape ;
 # F19: some role holds every access capability.
 dvs:F19 a sh:NodeShape ;
     sh:name "F19" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -594,7 +596,7 @@ dvs:F19 a sh:NodeShape ;
 # F20: every role that holds an access capability is a role in a graph.
 dvs:F20 a sh:NodeShape ;
     sh:name "F20" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -614,7 +616,7 @@ dvs:F20 a sh:NodeShape ;
 # F21: every permission an operation names is in its team's permissions.yaml.
 dvs:F21 a sh:NodeShape ;
     sh:name "F21" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
@@ -646,7 +648,7 @@ dvs:F21 a sh:NodeShape ;
 # F22: every permission an operation names is in one of its team's access capabilities.
 dvs:F22 a sh:NodeShape ;
     sh:name "F22" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes dvs:toolPrefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {

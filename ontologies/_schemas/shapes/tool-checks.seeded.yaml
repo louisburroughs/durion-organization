@@ -1,0 +1,1534 @@
+# The findings the F1 to F22 checks' Python versions in validate_tools.py gave for each seeded fault, in their last
+# run (12 December 2026, before wave 9 retired them). Keyed by the fault's check and description, as in
+# scripts/seeded_tool_checks.py; each finding is [level, subject, text]. The shapes in tool-checks.ttl gave the same
+# findings for every fault. scripts/seeded_tool_checks.py checks that they still do. Do not edit by hand: a new
+# fault's findings are added with --record, and reviewed before they are committed.
+F1 a design whose capability no graph defines:
+- - error
+  - bss:tools/operations/access-provisioning
+  - capability bss:capability/seeded-missing is not this team's graph node for access-provisioning
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F1 a design whose capability is another capability:
+- - error
+  - bss:tools/operations/access-provisioning
+  - capability bss:capability/service-catalog-publication is not this team's graph node for access-provisioning
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F2 a design whose mode differs from the graph:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - a human-only capability allows no AI agent
+- - error
+  - bss:operation/access-provisioning/issue-access
+  - a human-only capability allows no AI agent
+- - error
+  - bss:operation/access-provisioning/request-access
+  - a human-only capability allows no AI agent
+- - error
+  - bss:tools/operations/access-provisioning
+  - mode human-only differs from the graph (deterministic)
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F3 a design whose provider differs from the graph:
+- - error
+  - bss:tools/operations/access-provisioning
+  - provider third-party differs from the graph (in-house)
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F4 an input from a node no graph defines:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - input from 'bss:concept/seeded-missing' is not a graph node, an external party or open
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F4 an input from something that is neither an id, open nor an external party:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - input from 'somewhere' is not a graph node, an external party or open
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F5 an output to a node no graph defines:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - output to 'bss:concept/seeded-missing' is not a graph node, an external party or open
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F6 a calling role that is a capability:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - caller bss:capability/access-provisioning is not a role in a graph
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F7 an operation with no calling role:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - no calling role
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F8 an approver role that is not a role:
+- - error
+  - bss:operation/access-provisioning/approve-access-exception
+  - approver bss:concept/seeded-missing is not a role in a graph
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F8 an approval with no approver at all:
+- - error
+  - bss:operation/access-provisioning/approve-access-exception
+  - approver None is not a role in a graph
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F9 an operation mode that is neither the capability's nor a secondary one:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - a human-only capability allows no AI agent
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - mode human-only is neither the capability's mode nor one of its secondary modes
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F10 a query with an approval:
+- - error
+  - bss:operation/access-provisioning/check-standard-access
+  - a query has no approval
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F11 an AI-led, human-approved command approved after effect:
+- - error
+  - bss:operation/access-review/propose-access-review-result
+  - an AI-led, human-approved command needs approval before effect
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F12 an AI-autonomous command with a person present:
+- - error
+  - bss:operation/credit-and-refund-advice/issue-financial-effect-advice
+  - an AI-autonomous command is unattended with review after effect
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F13 an AI-assisted command run unattended:
+- - error
+  - bss:operation/anonymised-pattern-sharing/propose-pattern-wording
+  - an AI-assisted command is never unattended
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F14 a human-only operation an AI agent may call:
+- - error
+  - bss:operation/consensus-decision-making/request-team-decision
+  - a human-only capability allows no AI agent
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F15 an event counterpart no graph defines:
+- - error
+  - bss:tools/operations/analytics-method-library#bss:event/analytics-method-library/analytics-method-published
+  - counterpart bss:concept/seeded-missing is not a graph node
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F16 an event operation of another design:
+- - error
+  - bss:tools/operations/analytics-method-library#bss:event/analytics-method-library/analytics-method-published
+  - operation is not one of this file's
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F16 an emitted event whose operation the design does not list:
+- - error
+  - bss:tools/operations/analytics-method-library#bss:event/analytics-method-library/analytics-method-published
+  - operation is not one of this file's
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F17 an emitted event nobody consumes:
+- - warning
+  - bss:tools/operations/analytics-method-library#bss:event/analytics-method-library/seeded-fact
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F18 an access capability granting a permission permissions.yaml does not list:
+- - error
+  - bss:tools/access-capabilities#bss:access/access-exception-decision
+  - permission bss:permission/seeded/missing is not in permissions.yaml
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F19 an access capability no role holds:
+- - error
+  - bss:tools/access-capabilities#bss:access/access-exception-decision
+  - no role holds it
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F20 an access capability held by something that is not a role:
+- - error
+  - bss:tools/access-capabilities#bss:access/access-exception-decision
+  - bss:concept/seeded-missing is not a role in a graph
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F21 a permission an operation names, missing from permissions.yaml:
+- - error
+  - bss:permission/access-provisioning/check-standard-access
+  - permission bss:permission/access-provisioning/check-standard-access is missing (run scripts/generate_tools.py)
+- - error
+  - bss:tools/access-capabilities#bss:access/access-policy-check
+  - permission bss:permission/access-provisioning/check-standard-access is not in permissions.yaml
+- - error
+  - bss:tools/access-capabilities#bss:access/new-employee-access-granting
+  - permission bss:permission/access-provisioning/check-standard-access is not in permissions.yaml
+- - error
+  - bss:tools/access-capabilities#bss:access/new-employee-access-requesting
+  - permission bss:permission/access-provisioning/check-standard-access is not in permissions.yaml
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it
+F22 a permission an operation names, in no access capability:
+- - error
+  - bss:permission/access-provisioning/check-standard-access
+  - permission bss:permission/access-provisioning/check-standard-access is in no access capability
+- - warning
+  - bss:tools/operations/dispute-case-support#bss:event/dispute-case-support/case-support-handed-over
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/escalation-to-management-team#bss:event/escalation-to-management-team/matter-escalated
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/expense-advice#bss:event/expense-advice/team-budget-for-sourcing
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/current-materials
+  - no tool design consumes it
+- - warning
+  - bss:tools/operations/hiring-and-interviewing-training#bss:event/hiring-and-interviewing-training/training-delivered
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/conditions-of-employment-publication#mgmt:event/conditions-of-employment-publication/conditions-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-answer-released
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/due-diligence-support#mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/financial-fraud-investigation#mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/hiring-procedures#mgmt:event/hiring-procedures/hiring-procedures-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/profit-participation-rule-setting#mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/role-and-pay-frameworks#mgmt:event/role-and-pay-frameworks/roles-and-rates-published
+  - no tool design consumes it
+- - warning
+  - mgmt:tools/operations/team-and-consolidated-bookkeeping#mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/product-results-reporting#pt:event/product-results-reporting/product-results-reported
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/team-risk-reporting#pt:event/team-risk-reporting/team-risk-report-handed-over
+  - no tool design consumes it
+- - warning
+  - pt:tools/operations/tmlu-negotiation#pt:event/tmlu-negotiation/facilitation-requested
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/contract-compatibility-checking#tech:event/contract-compatibility-checking/fault-warning-issued
+  - no tool design consumes it
+- - warning
+  - tech:tools/operations/transfer-candidate-availability#tech:event/transfer-candidate-availability/members-available-for-forming-or-rebuilding
+  - no tool design consumes it

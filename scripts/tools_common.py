@@ -27,7 +27,7 @@ def load_graphs():
 
 def load_operations(team, ont=ONT):
     """Return [(path, data or None, error or None, refusals)] for a team's operations files, sorted.
-    `ont` is the ontologies folder (another one for the seeded faults of compare_tool_checks.py).
+    `ont` is the ontologies folder (another one for the seeded faults of seeded_tool_checks.py).
 
     data is the file read through tool_models.OperationsFile. Where the model refuses it, refusals
     lists the reasons and data is the file as YAML reads it, so the other checks still run."""

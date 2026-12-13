@@ -19,13 +19,16 @@ plan's "Group F"):
 2. No vocabulary that looks like an interface: the terms are the repository's own (design,
    operation, event entry, access capability), in their own namespace, <BASE>/vocab/design#.
 3. Private to the checks: built in memory, never written to a file, never part of
-   build/rdf/knowledge-graph.ttl, the competency queries or the graph tool's loader. Only
-   validate_shapes.py and compare_tool_checks.py call it.
+   build/rdf/knowledge-graph.ttl, the competency queries or the graph tool's loader
+   (scripts/graph_store.py). Only validate_tools.py (which runs the group F shapes as its checks
+   since wave 9, 12 December 2026), validate_shapes.py and seeded_tool_checks.py call it.
+   The list of facts in 1 is fixed: a new fact needs a decision of its own (AI & Agent
+   Engineering's conditions for wave 9, the first of which keeps P1).
 4. No operation becomes a node in any graph.yaml. Here operations are resources, because a shape needs
    something to check.
 
-A file the models in tool_models.py refuse is left out: its findings stay in Python, as a graph file
-that does not load stays out of the graph export.
+A file the models in tool_models.py refuse is left out: validate_tools.py reports the refusal as an
+error, as a graph file that does not load stays out of the graph export and validate_graphs.py reports it.
 
 Needs PyYAML, Pydantic v2 and rdflib.
 """
