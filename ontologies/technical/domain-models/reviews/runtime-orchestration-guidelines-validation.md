@@ -79,7 +79,7 @@ The addendum lists six. Each needs one answer: does the guidance for products di
 
 The guidelines rest each rule on a reference. The runtime parts have none in this repository, where nothing runs.
 
-- **`durion` is evidence, not a reference.** ADR-0068 shows a decision model behind one interface, heuristics as fallback, local hosting, data minimisation, and rollout from off to shadow to enforce, with thresholds calibrated from shadow data. Its findings (its Changelog's bake-off and promotion records) may be weighed in step 1. The guidelines must not copy its design or point to it as the worked example: Positivity is to be improved by this ontology process, so citing it as the model would make the guidelines and the product rest on each other (The Board, 13 December 2026).
+- **`durion` is evidence, not a reference.** ADR-0068 shows a decision model behind one interface, heuristics as fallback, local hosting, data minimisation, and rollout from off to shadow to enforce, with thresholds calibrated from shadow data. Its findings (its Changelog's bake-off and promotion records) may be weighed in step 1. The guidelines must not copy its design or point to it as the worked example: Positivity is to be improved by this ontology process, so citing it as the model would make the guidelines and the product rest on each other (The Board, 13 December 2026). The same day The Board moved the guidelines' durion appendix to the Technical RAG as evidence, turned guide 8's "Reference: durion" notes into general lessons, and replaced the Positivity examples with an invented product (Technical domain map, Decisions from review).
 - **Open:** whether anything else needs a reference before the text goes in, for example the publication pipeline, the decision catalog or the feedback loop. The proposal's own phase 0 asks for a labelled evaluation corpus and a baseline. That belongs in a product, and the Product Team decides (The Board, 11 December 2026, on the plan's scope).
 - **Build-time parts this repository can show:** fixing the two script points from the addendum, and writing down, beside the shapes, that they run before inference.
 - **Done when:** every new *Proposed* item cites a reference or says plainly that none exists yet.
@@ -94,7 +94,7 @@ The proposal's §12 lists 15 open architecture decisions (for example the reason
 ### 7. Approve and record
 
 - **Who:** The Board, then Standards (Management Team), which approves the guidelines.
-- **What:** one decision row with the wording agreed, recorded in the Technical domain map; then the guideline edits in one pull request: guides 5 and 8 first, then guides 1, 3, 6 and 9, the rules list (a new rule if needed, with its source in "Status"). No new entry in the durion appendix.
+- **What:** one decision row with the wording agreed, recorded in the Technical domain map; then the guideline edits in one pull request: guides 5 and 8 first, then guides 1, 3, 6 and 9, the rules list (a new rule if needed, with its source in "Status").
 - **Knock-on effects:** CLAUDE.md's guideline paragraph, the addendum (its "Suggested next steps") and the semantic-tooling plan, if a script changes.
 
 ## What this validation does not do

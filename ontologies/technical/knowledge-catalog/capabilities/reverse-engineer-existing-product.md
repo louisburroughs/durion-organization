@@ -13,7 +13,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method, stage 3)
   - guidelines/product-ontology/README.md (rules 2, 5, 6, 10 and 11)
   - guidelines/product-ontology/08-how-to-build.md (step 3, inventory columns and currency; step 16, separating business meaning from technical choice)
-  - guidelines/product-ontology/appendix-durion-reference-map.md (what reverse engineering the Positivity workspace found)
+  - tech:rag/research-note-durion-workspace-reverse-engineering (what reverse engineering the Positivity workspace found; evidence only)
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
