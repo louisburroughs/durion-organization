@@ -127,6 +127,7 @@ Edges to capabilities of `pt:journey/member-removal` only. Proposed; not in a gr
 | `pt:capability/tmlu-review` | precedes | `pt:capability/deadlock-escalation` | For an unfulfilled commitment only, not `requires` (guarantee 8; open register, pt-073). The edge is not drawn the other way round |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/team-coaching` | Same stage: "with coaching and advice where asked"; both context maps, "coaching". Neither produces a precondition of the other |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/disagreement-mediation` | Same stage, where the members ask for conflict coaching and advice. Neither produces a precondition of the other |
+| `pt:capability/tmlu-review` | precedes | `bss:capability/disagreement-mediation` | Review before mediation for a disputed commitment; the edge to the folded TMLU commitment mediation moved here (Business Support steward survey, Coaching & Advice 8). Order only. The graph holds this edge and the `parallel_with` above for the same pair; which one stands is open |
 
 No edge to `pt:capability/consensus-decision-making` or `pt:capability/conflict-of-interest-handling` (stage 2) beyond the order of the stages: a review's result is not an input of the removal decision in any source. No edge to `pt:capability/responsibility-allocation` (stage 4): in this journey it follows the removal, not the review.
 

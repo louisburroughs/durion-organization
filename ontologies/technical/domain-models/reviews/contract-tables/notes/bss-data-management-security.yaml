@@ -1,0 +1,84 @@
+agent: bss-data-management-security
+items:
+  - id: U-001
+    verdict: table-fixed
+    basis: Business Support domain map, Decisions from review, 4 December 2026 ("Where does granting a new employee's access to company systems sit"); Management graph edge mgmt:capability/joiner-and-leaver-setup triggers bss:capability/access-provisioning
+    change: rewrote the row as "Joiner and leaver setup (mgmt:capability/joiner-and-leaver-setup) | triggers | Access provisioning (bss:capability/access-provisioning)" in access-provisioning.md
+  - id: G1-005
+    verdict: table-fixed
+    basis: context-map row "Security operations & incident response -> Privacy & data protection, breach notification triggers"; graph edge bss:capability/security-incident-response triggers bss:capability/breach-notification
+    change: replaced the row "Breach notification requires Security incident response" with "Security incident response triggers Breach notification" in breach-notification.md; the link is one edge, not a second requires the other way
+  - id: G1-008
+    verdict: table-fixed
+    basis: open-register-3 FINAL-SET bss3-021 (C-27); graph edge bss:capability/vendor-security-requirements parallel_with bss:capability/data-protection-impact-checks (the check reads edges by direction)
+    change: wrote the row in the graph's direction (vendor-security-requirements parallel_with data-protection-impact-checks) in data-protection-impact-checks.md
+  - id: G1-021
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, People Enablement 4; survey-knock-on/bss-people-enablement.md row People Enablement 4 ("Remove typed edges ... (applied)")
+    change: removed the row privacy-requirements-publication precedes hiring-and-interviewing-training from privacy-requirements-publication.md, with a note under the table
+  - id: G1-022
+    verdict: table-fixed
+    basis: as G1-021 (People Enablement 4)
+    change: removed the row privacy-requirements-publication precedes onboarding-and-feedback-materials
+  - id: G1-023
+    verdict: table-fixed
+    basis: as G1-021 (People Enablement 4)
+    change: removed the row privacy-requirements-publication precedes screening-criteria-definition
+  - id: G1-024
+    verdict: table-fixed
+    basis: as G1-021 (People Enablement 4)
+    change: removed the row role-and-pay-framework-alignment precedes privacy-requirements-publication
+  - id: G2-121
+    verdict: graph-change
+    basis: decisions-steward-survey.md, Data Management & Security 8 (joiner and leaver setup triggers access revocation for a leaver, a move and a hire that does not go ahead); access-revocation contract precondition 1 and its row "replaces the earlier parallel_with"; Management graph already has mgmt:capability/joiner-and-leaver-setup triggers bss:capability/access-revocation
+    change: remove the stale Business Support graph edge bss:capability/access-revocation parallel_with mgmt:capability/joiner-and-leaver-setup
+  - id: G2-126
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Procurement Advisory 10; bss:journey/vendor-failure-advice stage 2 before stage 4
+    change: added the row Breach notification precedes Renewal and exit advice to breach-notification.md
+  - id: G2-127
+    verdict: table-fixed
+    basis: as G2-126 (Procurement Advisory 10)
+    change: added the row Breach notification precedes Sourcing options advice to breach-notification.md
+  - id: G2-128
+    verdict: table-fixed
+    basis: as G2-126 (Procurement Advisory 10)
+    change: added the row Breach notification precedes Vendor dependency advice to breach-notification.md
+  - id: G2-129
+    verdict: table-fixed
+    basis: Procurement Advisory 10; bss:journey/vendor-failure-advice stage 2 before stage 6
+    change: added the row Breach notification precedes Team vendor management (pt:capability/team-vendor-management) to breach-notification.md
+  - id: G2-163
+    verdict: graph-change
+    basis: decisions-steward-survey.md, People Enablement 2 (Candidate screening support holds the applicant record; the capability leaves stage 1 of bss:journey/applicant-record-lifecycle); restricted-repository-management contract, Related capabilities ("None stands")
+    change: remove the graph edge bss:capability/restricted-repository-management parallel_with bss:capability/access-provisioning
+  - id: G2-164
+    verdict: graph-change
+    basis: as G2-163 (People Enablement 2)
+    change: remove the graph edge bss:capability/restricted-repository-management precedes bss:capability/access-review
+  - id: G2-165
+    verdict: table-fixed
+    basis: decisions-steward-survey.md, Procurement Advisory 10; bss:journey/vendor-failure-advice stage 2 before stage 4
+    change: added the row Security incident response precedes Renewal and exit advice to security-incident-response.md
+  - id: G2-166
+    verdict: table-fixed
+    basis: as G2-165 (Procurement Advisory 10)
+    change: added the row Security incident response precedes Sourcing options advice to security-incident-response.md
+  - id: G2-167
+    verdict: table-fixed
+    basis: as G2-165 (Procurement Advisory 10)
+    change: added the row Security incident response precedes Vendor dependency advice to security-incident-response.md
+  - id: G2-168
+    verdict: table-fixed
+    basis: Procurement Advisory 10; bss:journey/vendor-failure-advice stage 2 before stage 6
+    change: added the row Security incident response precedes Team vendor management (pt:capability/team-vendor-management) to security-incident-response.md
+  - id: G2-172
+    verdict: graph-change
+    basis: decisions-steward-survey.md, Data Management & Security 6 (the dependency-watch finding goes to vulnerability tracking); vulnerability-tracking contract row "replaces the earlier parallel_with"; Technical graph already has tech:capability/dependency-watch-tooling triggers bss:capability/vulnerability-tracking
+    change: remove the stale Business Support graph edge bss:capability/vulnerability-tracking parallel_with tech:capability/dependency-watch-tooling
+  - id: G2-173
+    verdict: table-fixed
+    basis: open register bss-057 (BOARD-ANSWERS, option A; applied in open-register/apply/stage2-business-support.md); Data Management & Security 6
+    change: added the row Vulnerability tracking triggers Component advisory and withdrawal to vulnerability-tracking.md. The older parallel_with row and edge (bss graph and the Technical graph's component-advisory-and-withdrawal parallel_with vulnerability-tracking) were kept; whether they should go now that triggers is decided is left to the steward
+conflicts:
+  - "G2-173: tech component-advisory-and-withdrawal.md lists only parallel_with vulnerability-tracking and says no context-map row carries a confirmed fault between them, while bss-057 (Board answer A) drew that row and the triggers edge; tech-architecture-standards' table is out of date. Changes no journey stage, owner or specification outcome; park in the Technical domain map's open questions."

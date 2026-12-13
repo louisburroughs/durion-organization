@@ -87,6 +87,7 @@ Only edges to capabilities of `bss:journey/contract-ending-on-product-retirement
 | `pt:capability/team-vendor-management` | precedes | `bss:capability/contract-obligation-advice` | Stage 2 before stage 3; as above |
 | `pt:capability/key-dependency-tracking` | precedes | `bss:capability/contract-obligation-advice` | Stage 2 before stage 3 |
 | `bss:capability/contract-obligation-advice` | precedes | `bss:capability/ip-assignment-preparation` | Stage 3 before stage 4 |
+| `bss:capability/contract-obligation-advice` | triggers | `mgmt:capability/lawsuit-and-claim-intake` | Steward survey Legal 7: when a contract-obligation question becomes a dispute it passes whole to Disputes & claims; Contract support continues only as dispute case support. Outside the journey above |
 
 No edge is reported to `bss:capability/contract-ending-and-transfer-support`: the two share stage 3 and no source says whether they run together or in an order (entry, open question 3).
 

@@ -84,6 +84,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 | --- | --- | --- | --- |
 | `bss:capability/service-request-intake` | precedes | `bss:capability/contract-template-maintenance` | Stage 1, "Intake of the contract request", before stage 2, "Choice of a starting template". Order only |
 | `bss:capability/contract-template-maintenance` | precedes | `bss:capability/contract-drafting` | Stage 2 before stage 4, "Drafting of the contract". Not `requires`: no template is a precondition of drafting (Legal 4) |
+| `bss:capability/contract-template-maintenance` | requires | `bss:capability/legal-obligation-tracking` | Steward survey Legal 4 and 14: a template carrying regulatory terms is held until the law change behind it is assessed (only those templates; the graph edge's note scopes it). From `bss:journey/contract-template-upkeep`, stage 1 before stage 3 |
 
 No edge is reported to the capabilities of stage 3 (`bss:capability/legal-constraint-explanation`, `bss:capability/trade-compliance-advice`, `bss:capability/privacy-requirements-publication`, `bss:capability/vendor-security-requirements`): no source says whether the terms a contract must carry are identified after the template is chosen or independently of it.
 

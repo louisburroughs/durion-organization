@@ -85,6 +85,8 @@ Only edges to capabilities of `bss:journey/capacity-shortfall-response`.
 | --- | --- | --- | --- |
 | `bss:capability/consensus-decision-making` | precedes | `bss:capability/outside-counsel-engagement` | Stage 3, "Choice of remedy", before stage 4, "Reallocation or outside help". Not `requires`: precondition 4 holds only in this journey, and the capability is used in five others with no choice of remedy |
 | `bss:capability/team-capacity-planning` | precedes | `bss:capability/outside-counsel-engagement` | Stage 3 before stage 4. Order only |
+| `bss:capability/outside-counsel-engagement` | requires | `bss:capability/signature-routing` | Steward survey Service Management 1: outside help is bought through a purchase stage (sourcing advice, contract, signature routing) before the engagement; the provider is under a signed contract first |
+| `bss:capability/outside-counsel-engagement` | triggers | `bss:capability/consensus-decision-making` | Steward survey Service Management 2: a provider that does not deliver returns the matter to the choice of remedy (stage 3) |
 
 No edge is reported to `bss:capability/responsibility-allocation` or `bss:capability/external-coach-engagement`, which share stage 4: they are other remedies, and no source orders them. None is reported to the capabilities of stage 5 (`bss:capability/staffing-needs-identification`, `bss:capability/vacancy-definition`): hiring "where the shortfall is lasting" is another remedy, not a step that outside help leads to.
 

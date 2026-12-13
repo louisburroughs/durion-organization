@@ -64,6 +64,10 @@ New codes are listed in the notes of the open-register apply (`apply/pt-product-
 
 Graph edges decided in the open register (pt-053): `imposed-change-assessment` `requires` `change-impact-tracing` (added here); `precedes` `pt:capability/roadmap-prioritization`, owner `pt:role/product-engineer` and a use of `pt:capability/production-ai-agent-oversight` at stage 2 (added by `pt-product-evolution`).
 
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/imposed-change-assessment` | requires | `pt:capability/change-impact-tracing` | The assessment rests on the traced impact of the change (open register, FINAL-SET pt-053) |
+
 ## Links
 
 - Capability entry: [`../capabilities/imposed-change-assessment.md`](../capabilities/imposed-change-assessment.md)

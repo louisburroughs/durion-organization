@@ -85,7 +85,6 @@ No input or output is about a named person. The plan is of roles; the people who
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Workforce planning | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Was: the plan must fit the funding envelopes. Steward survey Human Resources 15 removes the envelopes as an input, so this edge is to be removed (listed for the graph in the knock-on notes) |
 | Investment case management (`mgmt:capability/investment-case-management`) | precedes | Workforce planning | Journey stage 1 before stage 4. Which Product portfolio management capability supplies the team capacity needs is not stated (open question 2) |
 | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | precedes | Workforce planning | Journey stage 1 before stage 4 |
 | Membership needs assessment (`mgmt:capability/membership-needs-assessment`) | precedes | Workforce planning | Journey stage 2 before stage 4; how intentions are gathered is open, so no `requires` |
