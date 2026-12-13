@@ -1,0 +1,7 @@
+agent: bss-team-management
+items:
+  - id: G1-048
+    verdict: agree
+    basis: "mgmt:catalog/contract/escalated-deadlock-resolution, precondition 1 (made true by bss:capability/escalation-to-management-team); bss:catalog/contract/escalation-to-management-team, guarantee 1 (the consensus steward sends the issue to the Management Team for a decision) and its own row, which leaves the type to the resolution's contract; the Product Team's and Technical Team's escalation edges into the same capability are already triggers; The Board, E-0 to E-3, 10 December 2026 (one route for every team)"
+    change: "Agree that the bss graph edge bss:capability/escalation-to-management-team precedes mgmt:capability/escalated-deadlock-resolution be retyped to triggers (The Board confirms). Proposal: triggers, not requires, because the escalation is the act that starts the resolution, as for the other two teams; the emergency referral this capability also makes goes to Enterprise risk, not this capability, so it is no exception. No contract changed now, so the table keeps matching the graph; once the edge is retyped, the row in escalation-to-management-team.md (Related capabilities, second row) is to be rewritten as triggers, citing guarantee 1 and the resolution's precondition 1, and its sentence 'Whether resolution requires this capability's output is for that capability's contract' dropped (same agent)."
+conflicts: []

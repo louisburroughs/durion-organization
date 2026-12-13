@@ -103,6 +103,7 @@ Only capabilities of `mgmt:journey/service-performance-review`, and only what th
 | --- | --- | --- | --- |
 | Service performance review | requires | Service level performance reporting (`bss:capability/service-level-performance-reporting`) | Precondition 2 holds only because that capability issued the report |
 | Service performance review | requires | Service agreement management (`mgmt:capability/service-agreement-management`) | Precondition 1 (an agreement in force) holds only because that capability produced it; also stage 3 comes before stage 4 |
+| Service performance review | triggers | Service agreement management (`mgmt:capability/service-agreement-management`) | Shared Operations 11: a lasting shortfall feeds an agreement change (Management `decisions-steward-survey.md`; graph edge) |
 | Team usage reporting (`bss:capability/team-usage-reporting`) | precedes | Service performance review | Stage 1 then stage 3; the usage reports are an input, and whether they reach here over a row is open |
 | Service satisfaction measurement (`bss:capability/service-satisfaction-measurement`) | precedes | Service performance review | Stage 2 then stage 3; whether the review needs a satisfaction result is open (entry, open question 6) |
 | Service performance review | precedes | Team work planning (`bss:capability/team-work-planning`) | Stage 3 then stage 4 (journey order only) |

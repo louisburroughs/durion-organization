@@ -1,0 +1,43 @@
+agent: pt-product-ontology
+items:
+  - id: G1-078
+    verdict: table-fixed
+    basis: graph edge actor-role-and-journey-modeling precedes capability-and-specification-writing (pt:catalog/contract/actor-role-and-journey-modeling guarantee 4; stage 11 before stage 12); no precondition of pt:catalog/contract/capability-and-specification-writing (1 to 3) rests on the journeys, so requires had no basis
+    change: replaced the requires row with "pt:capability/actor-role-and-journey-modeling precedes pt:capability/capability-and-specification-writing" in capability-and-specification-writing.md
+  - id: G1-079
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Evolution 14 ("handover requires ... complete version history"); graph edge product-handover requires catalog-version-history; pt:catalog/contract/product-handover precondition 3 lists the same row
+    change: replaced the parallel_with row with "pt:capability/product-handover requires pt:capability/catalog-version-history" in catalog-version-history.md
+  - id: G1-090
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Ontology 3 (each business rule's decision held in Model decision record as a DDR); graph edge rule-classification-and-state-modeling triggers model-decision-record
+    change: replaced the parallel_with row with "pt:capability/rule-classification-and-state-modeling triggers pt:capability/model-decision-record" in model-decision-record.md
+  - id: G1-101
+    verdict: table-fixed
+    basis: open register pt-007 (FINAL-SET, 9 December 2026) withdrew parallel_with; open register 2 pt2-006 decided precedes, which the graph holds and the next row already lists
+    change: removed the withdrawn parallel_with row in rule-correctness-review.md and noted the withdrawal in the precedes row's Why cell
+  - id: G2-241
+    verdict: table-fixed
+    basis: technical decisions-steward-survey.md, Delivery Practices & Tooling 5 (checks run after the documentation update and before deployment); graph basis cites the pt survey, but the row is in the technical survey
+    change: added "pt:capability/api-documentation precedes tech:capability/documentation-and-permissions-checks" to api-documentation.md
+  - id: G2-246
+    verdict: table-fixed
+    basis: technical decisions-steward-survey.md, Knowledge Engineering 12 (context mapping method used when drawing the map); tech:catalog/contract/domain-modeling-and-context-mapping-method already lists the same edge
+    change: added "Bounded context mapping parallel_with tech:capability/domain-modeling-and-context-mapping-method" to bounded-context-mapping.md
+  - id: G2-248
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Ontology 13 (Support request handling tells affected customers)
+    change: added "pt:capability/catalog-error-correction triggers pt:capability/support-request-handling" to catalog-error-correction.md and removed the prose line saying the graph was not yet changed
+  - id: G2-249
+    verdict: table-fixed
+    basis: open register pt-077 (precedes was the owning agent's reading), confirmed by The Board in open-register/CONFIRMATIONS.md row 15
+    change: added "pt:capability/catalog-version-history precedes pt:capability/approved-knowledge-publishing" to catalog-version-history.md
+  - id: G2-250
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Ontology 14 (Help content currency finds affected content when the catalog changes ahead of behaviour)
+    change: added "pt:capability/change-impact-tracing triggers pt:capability/help-content-currency" to change-impact-tracing.md. The graph also holds a precedes edge for the same pair (order only, stage 2 before stage 8), which pt:catalog/contract/help-content-currency lists; not changed
+  - id: G2-285
+    verdict: graph-change
+    basis: pt decisions-steward-survey.md, Product Ontology 16 ("recording the dependency is order only"); the graph already holds shared-model-registration precedes shared-asset-dependency-tracking on that basis, and the contract's table lists that precedes row "in place of the earlier proposed requires"
+    change: remove the graph edge pt:capability/shared-asset-dependency-tracking requires pt:capability/shared-model-registration (graph.yaml, basis the contract only); keep the precedes edge
+conflicts: []

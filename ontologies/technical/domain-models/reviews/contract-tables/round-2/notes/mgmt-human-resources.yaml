@@ -1,0 +1,14 @@
+agent: mgmt-human-resources
+items:
+  - id: G2-179
+    verdict: table-fixed
+    basis: Management graph edge consensus-decision-making precedes benefits-programme-design (basis journey-map.md stages 5 and 6, "Mere order"); consensus-decision-making fills a slot and has no contract of its own (mgmt-team-management, first pass)
+    change: benefits-programme-design.md, Related capabilities, replaced the prose with a table holding the row "Consensus decision-making (mgmt:capability/consensus-decision-making) precedes this capability"
+  - id: G2-180
+    verdict: table-fixed
+    basis: Management graph edge consensus-decision-making precedes collective-separation-measures (basis journey-map.md stages 5 and 6, "Mere order"); as G2-179
+    change: collective-separation-measures.md, Related capabilities, added a table with the row "Consensus decision-making (mgmt:capability/consensus-decision-making) precedes this capability"; the prose on workforce planning is kept
+  - id: G2-181
+    verdict: table-fixed
+    basis: Management graph edge consensus-decision-making precedes pay-and-reward-decisions (basis journey-map.md stages 5 and 6, "Mere order"); as G2-179
+    change: pay-and-reward-decisions.md, Related capabilities, added the row "Consensus decision-making (mgmt:capability/consensus-decision-making) precedes this capability" and removed the sentence that only reported it

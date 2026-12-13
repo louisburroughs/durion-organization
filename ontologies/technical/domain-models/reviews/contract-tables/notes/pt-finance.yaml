@@ -1,0 +1,33 @@
+agent: pt-finance
+items:
+  - id: G1-106
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Finance 12 (the signature result goes to Outside service contracting; a provider becomes a team vendor only once signed); survey-knock-on/conflicts/OUTCOME.md, conflict 10 (Outside service contracting requires Signature routing, as the graph has)
+    change: in pt:catalog/contract/team-vendor-management, replaced the row "team-vendor-management requires bss:capability/signature-routing" with "outside-service-contracting precedes team-vendor-management", and dropped that edge from the "Not reported" line
+  - id: G2-247
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Finance 8 (revenue and cost actuals come back from the books)
+    change: added the row "budget-tracking-and-variance requires mgmt:capability/team-and-consolidated-bookkeeping" to pt:catalog/contract/budget-tracking-and-variance
+  - id: G2-266
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Finance 5 (drafted here, then Business Support advises on the draft, then consensus)
+    change: added the row "operating-budget-planning precedes bss:capability/budget-planning-advice" to pt:catalog/contract/operating-budget-planning
+  - id: G2-268
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Finance 12
+    change: added the row "outside-service-contracting precedes team-vendor-management" to pt:catalog/contract/outside-service-contracting (the from side) and also to pt:catalog/contract/team-vendor-management (see G1-106); removed the "Not reported" mention of that edge
+  - id: G2-269
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 12 (a team's vendor is screened at selection on request to Compliance; the step relying on it waits)
+    change: added the row "outside-service-contracting requires mgmt:capability/sanctions-and-export-screening" to pt:catalog/contract/outside-service-contracting
+  - id: G2-280
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Management 6 as amended in review (consensus is a precondition for the period's profit-share split)
+    change: added the row "profit-share-allocation requires pt:capability/consensus-decision-making" to pt:catalog/contract/profit-share-allocation
+  - id: G2-287
+    verdict: table-fixed
+    basis: the graph edge's basis, pt:catalog/contract/team-risk-reporting and leftovers L3 (survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md)
+    change: added the row "team-vendor-management precedes pt:capability/team-risk-reporting" to pt:catalog/contract/team-vendor-management (the from side)
+conflicts:
+  - "G1-106: bss:catalog/contract/signature-routing (bss-legal) lists 'signature-routing precedes pt:capability/team-vendor-management', an edge neither the graph nor the Product Team contract now has; under Finance 12 the signature result reaches Outside service contracting, not Team vendor management. Changes none of a journey's stages, an owner or a specification's outcome; park in the Business Support domain map's open questions for bss-legal."
+  - "G2-266: bss:catalog/contract/budget-planning-advice (bss-financial-advisory) lists 'budget-planning-advice requires pt:capability/operating-budget-planning', while the graph has 'operating-budget-planning precedes budget-planning-advice' (Finance 5). Same order, different edge type and direction; changes none of a journey's stages, an owner or a specification's outcome; park in the Business Support domain map's open questions."

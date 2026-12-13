@@ -81,7 +81,7 @@ Only edges to capabilities of `bss:journey/recruiting-partner-engagement`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/data-protection-impact-checks` | parallel_with | `bss:capability/vendor-security-requirements` | Both at stage 3; no source orders them. Redrawn from `vendor-security-requirements-guidance`, which no longer holds the vendor check (third open register, bss3-021 option A; C-27). In the graph (fourth open register, bss4-028) |
+| `bss:capability/vendor-security-requirements` | parallel_with | `bss:capability/data-protection-impact-checks` | Written in the graph's direction (contract-table review G1-008). Both at stage 3; no source orders them. Redrawn from `vendor-security-requirements-guidance`, which no longer holds the vendor check (third open register, bss3-021 option A; C-27). In the graph (fourth open register, bss4-028) |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4: the check comes before the choice (Data Management & Security 12). Not `requires`: the team still chooses |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/contract-drafting` | Results reach drafting as recommended terms (Data Management & Security 12). In the graph |
 | `bss:capability/data-protection-impact-checks` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4 (choice of partner by the team) |

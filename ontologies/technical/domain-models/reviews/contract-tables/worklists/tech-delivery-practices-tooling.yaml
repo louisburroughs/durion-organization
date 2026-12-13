@@ -1,0 +1,12 @@
+agent: tech-delivery-practices-tooling
+items:
+- id: G2-293
+  check: G2
+  edge: tech:capability/backup-and-recovery-practice precedes tech:capability/backup-and-recovery-requirements-proposal
+  other_agents:
+  - tech-architecture-standards
+- id: G2-298
+  check: G2
+  edge: tech:capability/documentation-and-permissions-checks precedes pt:capability/release-deployment
+  other_agents:
+  - pt-product-development

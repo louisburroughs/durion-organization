@@ -104,6 +104,8 @@ Edges to other capabilities of the journey *Setting and managing the team's oper
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Company card administration | triggers | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | Settled and reconciled card spend is passed on for recording by team (graph edge; context map: "Every payment is recorded"); stage 3 to stage 4 |
+| Company card administration | requires | Financial fraud controls (`mgmt:capability/financial-fraud-controls`) | A held payment or claim is released by a role other than the requester (steward survey Finance & Investor Relations 9) |
+| Company card administration | requires | Product retirement execution (`pt:capability/product-retirement-execution`) | At a product's end, product retirement execution hands the paying cards to this capability (steward survey Finance & Investor Relations 8); not a stage of this journey |
 | Team spend reporting (`mgmt:capability/team-spend-reporting`) | requires | Company card administration | Its precondition 2 (the spend that belongs to the team is recorded in its books) names this capability's description as what produces the card spend; stage 4 |
 
 *Proposed after Finance & Investor Relations 8 and 9* (the graph is not changed here; see the knock-on notes): at a product's end, Company card administration `requires` Product retirement execution (`pt:capability/product-retirement-execution`) for the cards to withdraw; and its settlement `requires` Financial fraud controls (`mgmt:capability/financial-fraud-controls`) for the release of a hold.

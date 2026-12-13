@@ -91,7 +91,7 @@ Edges to other capabilities of `mgmt:journey/shared-vendor-contracting`. Report 
 | --- | --- | --- | --- |
 | Vendor and licence assessment | precedes | Shared vendor selection (`tech:capability/shared-vendor-selection`) | Order only, from `tech:journey/billing-service-sourcing-and-integration` (stage 2 before stage 3); in this journey both are in stage 1. Not `requires`: the selection contract names an analysis of candidate vendors, not this assessment, as its input |
 | Vendor and licence assessment | precedes | Build-or-buy evaluation (`tech:capability/build-or-buy-evaluation`) | Order only, from `tech:journey/build-or-buy-decision` (stage 2 before stage 3). Reported in that contract too |
-| Vendor and licence assessment | parallel_with | Billing service sourcing (`tech:capability/billing-service-sourcing`) | Same stage here and in `tech:journey/billing-service-sourcing-and-integration`, stage 2; no source makes one wait for the other. Reported in that contract too |
+| Billing service sourcing (`tech:capability/billing-service-sourcing`) | parallel_with | Vendor and licence assessment | Written in the graph's direction (contract-table review, 13 December 2026). Same stage here and in `tech:journey/billing-service-sourcing-and-integration`, stage 2; no source makes one wait for the other. Reported in that contract too |
 
 No edge to Vendor security requirements, Sanctions and export screening or Supplier risk and exit planning (stage 2) is reported: guarantee 5 keeps them apart, and the journeys order the security check differently (entry, open question 7).
 

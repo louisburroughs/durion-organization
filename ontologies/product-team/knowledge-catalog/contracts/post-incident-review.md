@@ -92,6 +92,9 @@ Edges within `mgmt:journey/cross-team-emergency` only.
 | `pt:capability/post-incident-review` | requires | `pt:capability/incident-response` | Precondition 1 holds only because Incident response has handled the incident (its guarantee 1) |
 | `mgmt:capability/emergency-declaration-and-coordination` | precedes | `pt:capability/post-incident-review` | Stage 6 (closure) before stage 7. Mere order: how closure is made known is open, so not `requires` |
 | `pt:capability/post-incident-review` | parallel_with | `bss:capability/post-incident-review` | Both in stage 7; in a security incident the product side is reviewed jointly with the Security incident responder (`pt:journey/security-incident-product-side`, stage 7, "Joint post-incident review") |
+| `pt:capability/post-incident-review` | precedes | `pt:capability/secure-coding` | Outside this journey: review fixes are built in a new stage of `pt:journey/security-incident-product-side`, after the joint review, through Secure coding (decisions-steward-survey, Product Development 2) |
+| `pt:capability/post-incident-review` | triggers | `tech:capability/incident-practice-guidance` | Outside this journey: the review passes its findings directly to Incident practice guidance (decisions-steward-survey, Delivery Practices & Tooling 3) |
+| `pt:capability/post-incident-review` | triggers | `tech:capability/release-and-roll-back-practice` | Outside this journey: a lesson from a release or roll-back incident, the same route as Delivery Practices & Tooling 3 (open register, FINAL-SET tech-075) |
 
 Not reported: edges with `mgmt:capability/continuity-plan-exercising` and `mgmt:capability/enterprise-risk-register` (stage 7). No source shows the team's lessons reaching either (open question 1).
 

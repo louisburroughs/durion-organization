@@ -82,7 +82,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | --- | --- | --- | --- |
 | `pt:capability/model-decision-record` | parallel_with | `pt:capability/strategic-domain-modeling` | Both at stage 7 with no order given; precondition 1 needs a choice, but the journey does not say the record waits for the whole domain map |
 | `pt:capability/model-decision-record` | parallel_with | `pt:capability/bounded-context-mapping` | Both at stage 8 with no order given |
-| `pt:capability/model-decision-record` | parallel_with | `pt:capability/rule-classification-and-state-modeling` | Both at stage 13 with no order given; each business rule's decision is recorded here as a DDR (Product Ontology 3), but the journey does not say the record waits for the whole classification |
+| `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/model-decision-record` | Each business rule's decision is held here as a Domain Decision Record (steward survey, Product Ontology 3). Earlier shown as `parallel_with` (both at stage 13) |
 
 ## Links
 

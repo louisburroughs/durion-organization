@@ -99,6 +99,10 @@ Edges to other capabilities of `tech:journey/unselected-ready-member`. Report on
 | --- | --- | --- | --- |
 | Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`) | triggers | Retention risk review | The approved report of ready members long unselected starts the review (Technical journey map, "Leads to: Management Team: retention risk review"; reporting contract, third output, to Talent retention). Not `requires`: the review also starts from engagement signals in other journeys |
 | Individual management coaching (`bss:capability/individual-management-coaching`) | precedes | Retention risk review | Order only: stage 4 before stage 5. Nothing from coaching reaches the review (guarantee 7) |
+| Retention risk review | precedes | Pay and reward decisions (`mgmt:capability/pay-and-reward-decisions`) | Stage 4 before stage 5 of `mgmt:journey/engagement-and-retention-review` (Management journey map); the review suggests and decides no pay (guarantee 3) |
+| Retention risk review | precedes | Well-being programmes (`mgmt:capability/well-being-programmes`) | Stage 4 before stage 5 of `mgmt:journey/engagement-and-retention-review` (Management journey map); order only |
+| Retention risk review | precedes | Benefits programme design (`mgmt:capability/benefits-programme-design`) | Stage 4 before stage 5 of `mgmt:journey/engagement-and-retention-review` (Management journey map); order only |
+| Retention risk review | precedes | Aggregate people-risk reporting (`mgmt:capability/aggregate-people-risk-reporting`) | Its retention-risk trends are an input of aggregate people-risk reporting (that contract's inputs; Management glossary, Retention-risk trends); not `requires`, since the report can be made from other signals |
 
 No edge to Transfer candidate availability, Development planning, Readiness review or Advancement criteria definition: they reach the review only through the report.
 

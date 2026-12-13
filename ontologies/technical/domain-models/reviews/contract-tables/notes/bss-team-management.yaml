@@ -1,0 +1,47 @@
+agent: bss-team-management
+items:
+  - id: G1-006
+    verdict: graph-change
+    basis: bss:catalog/contract/consensus-decision-making, guarantee 8 and its error row bss.declined.own-consensus-not-reached; Management domain map, Decisions from review, 5 December 2026 ("A hiring decision without consensus goes to consensus facilitation first, then to the Management Team"); Strategy & Governance 7 and The Board, E-0 to E-3 (every other matter)
+    change: "Add the edge bss:capability/consensus-decision-making precedes bss:capability/consensus-facilitation (mere order: only when consensus fails). No contract changed. The table's text 'Parked: ... open question 6' is out of date (settled by Coaching & Advice 6) and can be dropped when the edge is added."
+  - id: G1-010
+    verdict: table-fixed
+    basis: bss:catalog/contract/escalation-process-history, precondition 1, and the graph edge bss:capability/escalation-process-history requires bss:capability/escalation-to-management-team resting on it
+    change: "Rewrote the row as escalation-process-history requires escalation-to-management-team (it was escalation-to-management-team precedes escalation-process-history, the same pair as mere order and the wrong way round)."
+  - id: G1-018
+    verdict: graph-change
+    basis: bss decisions-steward-survey.md, Data Management & Security 8 ("the team reallocates responsibilities by consensus"); bss:catalog/contract/member-departure-handover, guarantee 10
+    change: "Add the edge bss:capability/member-departure-handover requires bss:capability/consensus-decision-making. No contract changed. (The same table's row member-departure-handover precedes access-revocation, from the same decision, is in the graph.)"
+  - id: G1-027
+    verdict: table-fixed
+    basis: bss:catalog/contract/staffing-needs-identification, precondition 1 and Inputs ("The demand view", from Service usage & demand reporting); graph edge staffing-needs-identification requires demand-and-capacity-planning
+    change: "Rewrote the row as staffing-needs-identification requires demand-and-capacity-planning (it was demand-and-capacity-planning precedes staffing-needs-identification)."
+  - id: G1-028
+    verdict: table-fixed
+    basis: bss:catalog/contract/team-decision-log, precondition 1 and guarantee 5 (recording a consensus and its log entry are one act; steward survey, Team Management 4); graph edge consensus-decision-making triggers team-decision-log, also listed in bss:catalog/contract/consensus-decision-making
+    change: "Rewrote the row as consensus-decision-making triggers team-decision-log (it was team-decision-log requires consensus-decision-making); precondition 1 holds through the trigger."
+  - id: G1-029
+    verdict: table-fixed
+    basis: bss:catalog/contract/member-selection, precondition 1; graph edge member-selection requires vacancy-definition
+    change: "Rewrote the row in the vacancy-definition contract as member-selection requires vacancy-definition (it was vacancy-definition precedes member-selection)."
+  - id: G1-030
+    verdict: graph-change
+    basis: bss:catalog/contract/vacancy-definition, precondition 1 (made true by consensus-decision-making); bss:catalog/contract/consensus-decision-making, guarantee 4 (no vacancy is defined while consensus is not reached); Management domain map, Decisions from review, 5 December 2026 (the consensus to open the vacancy). The graph edge's own note leaves the type to this contract.
+    change: "Retype the graph edge bss:capability/consensus-decision-making precedes bss:capability/vacancy-definition to bss:capability/vacancy-definition requires bss:capability/consensus-decision-making. No contract changed; once retyped, the consensus-decision-making contract's row 'precedes Vacancy definition' must be rewritten to match (same agent)."
+  - id: G2-132
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Team Management 11 (budget-to-actuals holds all actuals from the books)
+    change: "Added the row budget-to-actuals-tracking requires mgmt:capability/team-and-consolidated-bookkeeping to the budget-to-actuals-tracking contract and removed the 'Not yet reported' sentence about it; the missing context-map row stays its open question 3."
+  - id: G2-151
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Service Management 1; bss:catalog/contract/operating-budget-management, guarantee 12
+    change: "Added the row operating-budget-management precedes sourcing-options-advice to the operating-budget-management contract (the from side, ours), and noted in the table's lead-in that its last rows rest on the steward survey."
+  - id: G2-162
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Team Management 9; bss:catalog/contract/responsibility-cover-planning, guarantee 7; bss:catalog/contract/operating-budget-management, guarantee 7
+    change: "Added the row responsibility-cover-planning precedes operating-budget-management to the responsibility-cover-planning contract (from side) and to the operating-budget-management contract."
+  - id: G2-170
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Team Management 9; bss:catalog/contract/team-capacity-planning, guarantee 5; bss:catalog/contract/operating-budget-management, guarantee 7
+    change: "Added the row team-capacity-planning precedes operating-budget-management to the team-capacity-planning contract (from side) and to the operating-budget-management contract; marked that contract's open question 6 partly settled."
+conflicts: []

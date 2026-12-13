@@ -78,6 +78,7 @@ The agreed commitments and the TMLU are **not** outputs of this capability. They
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/tmlu-commitment-negotiation-support` | parallel_with | `pt:capability/tmlu-negotiation` | The facilitation runs alongside the team's own negotiation, in the same stage (Management journey map, *Rebuilding a Product Team*, stage 5); neither produces a precondition of the other, since a team may negotiate without facilitation (guarantee 5) |
+| `bss:capability/tmlu-commitment-negotiation-support` | precedes | `bss:capability/disagreement-mediation` | Where the renegotiation of an unfulfilled commitment was facilitated, TMLU facilitation hands it over to conflict coaching without the TMLU record (context-map row "TMLU facilitation, Conflict coaching & advice, unfulfilled commitments"; steward survey, Coaching & Advice 8). Mere order: a team may renegotiate without facilitation |
 
 No edge to the capabilities of stages 3, 4 or 6 is reported: only the order of the journey's stages links them, and no source makes any of them a precondition of facilitation.
 

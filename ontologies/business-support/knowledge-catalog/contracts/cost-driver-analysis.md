@@ -92,8 +92,8 @@ Edges within `bss:journey/pricing-advice` only.
 | --- | --- | --- | --- |
 | `bss:capability/service-request-intake` | precedes | `bss:capability/cost-driver-analysis` | Stage 1 comes before stage 3. Not `requires`: nothing says an analysis is made only on a recorded request |
 | `bss:capability/delegated-limits-publication` | precedes | `bss:capability/cost-driver-analysis` | Stage 2 comes before stage 3; the analysis uses no limit |
-| `bss:capability/cost-driver-analysis` | requires (proposed; the graph has `parallel_with`) | `bss:capability/product-p-l-reporting` | Precondition 3: the view is the standing basis of the analysis (Financial Advisory 1) |
-| `bss:capability/pricing-advice` | requires (proposed; the graph has this capability `precedes` it) | `bss:capability/cost-driver-analysis` | Pricing advice requires the analysis (Financial Advisory 1) |
+| `bss:capability/cost-driver-analysis` | requires | `bss:capability/product-p-l-reporting` | Precondition 3: the view is the standing basis of the analysis (Financial Advisory 1; in the graph) |
+| `bss:capability/pricing-advice` | requires | `bss:capability/cost-driver-analysis` | Pricing advice requires the analysis (Financial Advisory 1; in the graph) |
 
 No edge is reported to `mgmt:capability/delegated-limit-setting` (stage 2) or to the Product Team capabilities of stages 4 and 5: no source relates them to this capability beyond the order of the stages.
 

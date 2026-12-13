@@ -99,7 +99,13 @@ Edges inside `mgmt:journey/new-venture-to-running-team` only.
 | New venture authorization (`mgmt:capability/new-venture-authorization`) | precedes | IP ownership and assignment approval | Order only: journey stage 3 before stage 6. No source makes the authorization a condition of approving an assignment |
 | Authorized venture handover (`pt:capability/authorized-venture-handover`) | requires | IP ownership and assignment approval | Guarantee 9: the hand-over waits for the assignment of IP from outside Durion (Strategy & Governance 13) |
 
-Edges in other journeys implied by Strategy & Governance 13, reported in the survey knock-on notes: in `mgmt:journey/product-sale-or-spin-off`, this capability `requires` Product sale and spin-off (the decision to sell); in `bss:journey/ip-registration`, the filing `requires` this capability. The preparing capability, `bss:capability/ip-assignment-preparation`, which precondition 1 rests on, is not used by this journey.
+Edges in other journeys implied by Strategy & Governance 13:
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| IP ownership and assignment approval | requires | Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | In `mgmt:journey/product-sale-or-spin-off`, a sale's assignments wait for the decision to sell and the draft IP clauses (Strategy & Governance 13; the graph's edge) |
+
+In `bss:journey/ip-registration`, the filing `requires` this capability (reported in the survey knock-on notes). The preparing capability, `bss:capability/ip-assignment-preparation`, which precondition 1 rests on, is not used by this journey.
 
 ## Links
 

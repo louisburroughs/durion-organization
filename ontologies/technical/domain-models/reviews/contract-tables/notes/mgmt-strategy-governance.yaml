@@ -1,0 +1,100 @@
+agent: mgmt-strategy-governance
+items:
+  - id: G1-032
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Strategy & Governance 9 ("nothing is announced before signature"); graph edge corporate-communications requires above-limit-contract-signature
+    change: in above-limit-contract-signature.md, retyped the row to "Corporate communications requires Above-limit contract signature" (also settles G2-184)
+  - id: G1-033
+    verdict: proposal-marked
+    basis: mgmt decisions-steward-survey.md, mgmt3-062 (option (a) accepted "with or without" the optional edge, so the edge itself is not decided)
+    change: in above-limit-purchase-decision.md, Edge cell now "precedes (proposal, not decided)"
+  - id: G1-036
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Finance & Investor Relations 2; graph edge capital-allocation requires board-reporting
+    change: in board-reporting.md, retyped the row from precedes to requires
+  - id: G1-041
+    verdict: table-fixed
+    basis: Strategy & Governance 9; graph edge corporate-communications requires product-sale-and-spin-off
+    change: in corporate-communications.md, rewrote the row as "Corporate communications requires Product sale and spin-off" (also settles G2-185); updated the sentence on the signature edge
+  - id: G1-042
+    verdict: table-fixed
+    basis: Strategy & Governance 9; graph edge internal-corporate-announcements requires corporate-restructuring-and-transactions
+    change: in corporate-restructuring-and-transactions.md, rewrote the row as "Internal corporate announcements requires Corporate restructuring and transactions" (also settles G2-198)
+  - id: G1-043
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 3; graph edge delegated-limit-setting requires risk-assessment-and-treatment
+    change: in delegated-limit-setting.md, rewrote the row as "Delegated limit setting requires Risk assessment and treatment" (also settles G2-189)
+  - id: G1-048
+    verdict: graph-change
+    basis: escalated-deadlock-resolution contract precondition 1 (the Business Support Team's escalation starts the resolution); the Product Team and Technical Team escalation edges into the same capability are already "triggers"
+    change: retype bss graph edge bss:capability/escalation-to-management-team -> mgmt:capability/escalated-deadlock-resolution from precedes to triggers (needs agreement from bss-team-management; see conflicts)
+  - id: G1-051
+    verdict: table-fixed
+    basis: graph edge investor-feedback-handling triggers investor-feedback-intake (context map, Existing investor relations to Strategy, "Investor feedback"; corporate-strategy-cycle stage 2)
+    change: in investor-feedback-intake.md, rewrote the row as "Investor feedback handling triggers Investor feedback intake"; precondition 1 still cited
+  - id: G1-060
+    verdict: table-fixed
+    basis: Strategy & Governance 1 and 8; graph holds only outside-auditor-arrangement requires board-reporting
+    change: in outside-auditor-arrangement.md, removed the redundant precedes row and folded its reason into the requires row
+  - id: G1-063
+    verdict: table-fixed
+    basis: Strategy & Governance 9; graph edge internal-corporate-announcements requires product-sale-and-spin-off
+    change: in product-sale-and-spin-off.md, rewrote the row as "Internal corporate announcements requires Product sale and spin-off" (also settles G2-199)
+  - id: G2-174
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Finance 12; Product Team graph edge above-limit-contract-signature precedes pt:capability/outside-service-contracting
+    change: in above-limit-contract-signature.md, added an "Outside this journey" table with the row
+  - id: G2-184
+    verdict: table-fixed
+    basis: Strategy & Governance 9
+    change: listed in above-limit-contract-signature.md by the G1-032 rewrite
+  - id: G2-185
+    verdict: table-fixed
+    basis: Strategy & Governance 9
+    change: listed in corporate-communications.md by the G1-041 rewrite
+  - id: G2-186
+    verdict: table-fixed
+    basis: Strategy & Governance 9 (a company-level transaction is signed only on the board's resolution)
+    change: in corporate-restructuring-and-transactions.md, turned the prose note into a table with the row "requires Board reporting"
+  - id: G2-187
+    verdict: table-fixed
+    basis: Strategy & Governance 9 (counterparty diligence with Due diligence support)
+    change: in corporate-restructuring-and-transactions.md, added the row "requires Due diligence support" in the same table
+  - id: G2-189
+    verdict: table-fixed
+    basis: Risk & Compliance 3
+    change: listed in delegated-limit-setting.md by the G1-043 rewrite
+  - id: G2-198
+    verdict: table-fixed
+    basis: Strategy & Governance 9
+    change: listed in corporate-restructuring-and-transactions.md by the G1-042 rewrite
+  - id: G2-199
+    verdict: table-fixed
+    basis: Strategy & Governance 9
+    change: listed in product-sale-and-spin-off.md by the G1-063 rewrite
+  - id: G2-200
+    verdict: table-fixed
+    basis: Strategy & Governance 13
+    change: in ip-ownership-and-assignment-approval.md, turned the prose note into a table row "requires Product sale and spin-off"
+  - id: G2-217
+    verdict: table-fixed
+    basis: Strategy & Governance 9
+    change: in product-sale-and-spin-off.md, added a table for mgmt:journey/product-sale-or-spin-off with the row "requires Board reporting"
+  - id: G2-218
+    verdict: graph-change
+    basis: bss decisions-steward-survey.md, People Enablement 13 (hiring readiness starts with the team's own request; bss:journey/new-team-hiring-readiness no longer uses product-team-rebuilding, per its contract)
+    change: remove mgmt graph edge mgmt:capability/product-team-rebuilding precedes bss:capability/hiring-and-interviewing-training
+  - id: G2-219
+    verdict: graph-change
+    basis: bss People Enablement 13
+    change: remove mgmt graph edge mgmt:capability/product-team-rebuilding precedes bss:capability/onboarding-and-feedback-materials
+  - id: G2-239
+    verdict: graph-change
+    basis: bss People Enablement 13
+    change: remove mgmt graph edge mgmt:capability/venture-establishment precedes bss:capability/hiring-and-interviewing-training
+  - id: G2-240
+    verdict: graph-change
+    basis: bss People Enablement 13
+    change: remove mgmt graph edge mgmt:capability/venture-establishment precedes bss:capability/onboarding-and-feedback-materials
+conflicts:
+  - "G1-048: mgmt contract escalated-deadlock-resolution.md lists bss escalation-to-management-team 'triggers' the resolution (precondition 1); bss contract escalation-to-management-team.md and the bss graph give 'precedes'. Would change a specification's outcome (whether the escalation starts the resolution); not resolved here, for bss-team-management and The Board."

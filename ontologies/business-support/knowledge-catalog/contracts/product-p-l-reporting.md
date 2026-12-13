@@ -91,9 +91,9 @@ Edges within `bss:journey/budget-planning-advice` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/service-request-intake` | precedes | `bss:capability/product-p-l-reporting` | Stage 1 comes before stage 2. Not `requires`: the view is built once for each closed period, not on a request (Financial Advisory 1) |
-| `bss:capability/budget-planning-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | Product results are used when the team has them; without them partial advice still goes out (Financial Advisory 5). The graph change is listed in the survey knock-on notes |
-| `bss:capability/expense-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | The same (Financial Advisory 5) |
-| `bss:capability/cost-driver-analysis` | requires (proposed; outside this journey) | `bss:capability/product-p-l-reporting` | The view is the standing basis for cost driver analysis (Financial Advisory 1) |
+| `bss:capability/product-p-l-reporting` | precedes | `bss:capability/budget-planning-advice` | Product results come first when the team has them; without them partial advice still goes out, so not `requires` (Financial Advisory 5; in the graph) |
+| `bss:capability/product-p-l-reporting` | precedes | `bss:capability/expense-advice` | The same (Financial Advisory 5; in the graph) |
+| `bss:capability/cost-driver-analysis` | requires | `bss:capability/product-p-l-reporting` | Outside this journey: the view is the standing basis for cost driver analysis (Financial Advisory 1; in the graph) |
 | `bss:capability/product-p-l-reporting` | parallel_with | `pt:capability/revenue-and-cost-forecasting` | Same stage 2; neither is named as the other's input |
 | `bss:capability/product-p-l-reporting` | parallel_with | `mgmt:capability/team-spend-reporting` | Same stage 2; neither is named as the other's input |
 

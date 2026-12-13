@@ -1,0 +1,63 @@
+agent: bss-marketing-analytics-enablement
+items:
+  - id: G1-003
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Marketing & Analytics Enablement 1 (publication only after the data-use check passes); graph edge analytics-method-library requires analytics-data-use-guidance
+    change: retyped the row in analytics-data-use-guidance.md from precedes to requires and removed the "not yet in the graph" paragraph's both-ways wording
+  - id: G1-014
+    verdict: table-fixed
+    basis: graph edge analytics-method-library parallel_with market-and-competitor-research-methods (mgmt:journey/corporate-strategy-cycle, stage 1)
+    change: rewrote the row in market-and-competitor-research-methods.md in the graph's direction (from analytics-method-library); same edge type
+  - id: G1-015
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 1 and 5; graph edge marketing-template-provision requires marketing-compliance-guidance, which the contract already lists
+    change: removed the stage-2 precedes row from marketing-compliance-guidance.md; updated the Why cells of the two requires rows (now in the graph)
+  - id: G1-016
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5; graph edge marketing-template-provision parallel_with marketing-method-library
+    change: rewrote the row in marketing-method-library.md in the graph's direction (from marketing-template-provision) and dropped "not yet in the graph"
+  - id: G1-017
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 1 and 5; graph edge marketing-template-provision requires marketing-compliance-guidance, which the contract already lists
+    change: removed the precedes row (and its now-contradicted "not requires" reason) from marketing-template-provision.md; the requires row's Why now says it replaces it
+  - id: G2-122
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to analytics-method-library.md
+  - id: G2-123
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to analytics-method-library.md
+  - id: G2-124
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to analytics-method-library.md
+  - id: G2-125
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 1 (graph edge basis)
+    change: added the row to analytics-method-library.md (removing the paragraph that said it was not in the graph); also listed in analytics-data-use-guidance.md by G1-003
+  - id: G2-148
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to marketing-method-library.md
+  - id: G2-149
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to marketing-template-provision.md
+  - id: G2-150
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to marketing-template-provision.md
+  - id: G2-159
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to reporting-standards-definition.md
+  - id: G2-160
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to reporting-standards-definition.md
+  - id: G2-161
+    verdict: table-fixed
+    basis: Marketing & Analytics Enablement 5 (graph edge basis)
+    change: added the row to reporting-standards-definition.md
+conflicts: []

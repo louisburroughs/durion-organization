@@ -98,6 +98,7 @@ Edges to capabilities of `mgmt:journey/mgmt-own-deadlock` only.
 | --- | --- | --- | --- |
 | Team decision recording (`mgmt:capability/team-decision-recording`) | precedes | Team work planning | Stage 5 before stage 6; the recorded decision passes "as work to plan" (team decision recording contract, second output). Mere order, not `requires`: whether the work rests on the consensus or on the confirmed record is open there (its open question 6) |
 | Progress tracking (`mgmt:capability/progress-tracking`) | requires | Team work planning | Both in stage 6; there is a plan to track against only because planning made it the current plan (guarantee 1). Reported in the progress tracking contract |
+| Team work planning | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The work plan is approved by the members' consensus (steward survey decision, Team Management 3; open question 2). Outside this journey's edges, kept here because the graph holds it |
 
 No edge to Own-deadlock handling: it comes before recording (stage 4 before stage 5), not before this capability directly.
 

@@ -92,8 +92,8 @@ Edges within `pt:journey/lead-to-signed-contract` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/billing-integration-operation` | requires | `pt:capability/subscription-order-handling` | Both in stage 7. The graph still has this edge; since Go-to-Market 3 Subscription order handling puts the subscription in place and this capability only keeps the integration running, so the edge no longer holds (listed for the graph) |
-| `pt:capability/billing-integration-operation` | parallel_with | `pt:capability/payment-terms-and-service-suspension` | Both in stage 7; no source shows either using the other's output |
+| `pt:capability/subscription-order-handling` | requires | `pt:capability/billing-integration-operation` | Both in stage 7. Since Go-to-Market 3 Subscription order handling puts the subscription in place and the order passes through the embedded integration this capability keeps running (`pt:catalog/contract/subscription-order-handling` precondition 4); the graph's edge runs this way |
+| `pt:capability/payment-terms-and-service-suspension` | requires | `pt:capability/billing-integration-operation` | Both in stage 7. The terms are a setting in the billing service, reached through the embedded integration (`pt:catalog/contract/payment-terms-and-service-suspension` precondition 3; the graph's edge) |
 | `pt:capability/customer-contract-register` | precedes | `pt:capability/billing-integration-operation` | Stage 6 before stage 7. Mere order |
 | `pt:capability/billing-integration-operation` | precedes | `pt:capability/new-account-handover` | Stage 7 before stage 8. Mere order |
 

@@ -1,0 +1,24 @@
+agent: pt-customer-experience
+items:
+  - id: G1-083
+    verdict: graph-change
+    basis: pt:catalog/contract/customer-off-boarding precondition 3 (data rules available before customer data is returned or deleted; names bss:capability/subscription-end-data-handling); the Business Support edge's own note says it "may be requires if the customer off-boarding contract makes the data rules a precondition"; the parallel edges pt:capability/product-retirement-execution requires and pt:capability/customer-environment-closure requires bss:capability/subscription-end-data-handling already rest on the same precondition
+    change: none to the table. Proposed graph change (Business Support graph) - retype bss:capability/subscription-end-data-handling precedes pt:capability/customer-off-boarding to pt:capability/customer-off-boarding requires bss:capability/subscription-end-data-handling, for The Board to confirm.
+  - id: G1-086
+    verdict: proposal-marked
+    basis: no decision names approved-knowledge-publishing as the trigger; Product Ontology 14 (pt decisions-steward-survey.md) gives the trigger to change impact (graph edge pt:capability/change-impact-tracing triggers pt:capability/help-content-currency); the requires edge to approved-knowledge-publishing (precondition 2) is already in the graph
+    change: marked the Edge cell "triggers (proposal, not decided)" in help-content-currency.md.
+  - id: G1-093
+    verdict: proposal-marked
+    basis: Product Ontology 13 (pt decisions-steward-survey.md) and open register pt-106 settle that the correction notice crosses on "grounded answers", but no decision sets a triggers edge; the dependency is already in the graph as ontology-grounded-answering requires catalog-error-correction (precondition 3), and the catalog-error-correction contract lists no edge to answering
+    change: marked the Edge cell "triggers (proposal, not decided)" in ontology-grounded-answering.md.
+  - id: G1-103
+    verdict: table-fixed
+    basis: Business Support graph edge bss:capability/credit-and-refund-advice parallel_with pt:capability/service-credit-and-refund-decisions (stage 2 of pt:journey/budget-tracking-and-variance); bss:catalog/contract/credit-and-refund-advice lists it in the same direction
+    change: rewrote the row in the graph's direction (advice parallel_with decisions); meaning unchanged. The G1 shape may want to treat parallel_with as symmetric.
+  - id: G2-282
+    verdict: table-fixed
+    basis: graph edge pt:capability/renewal-management precedes pt:capability/subscription-order-handling, basis journey map "Amending a customer contract for renewal or expansion" (pt:journey/contract-amendment, stage 1 before stage 4)
+    change: added the row to renewal-management.md (the edge's from capability, Customer success & accounts), noting it belongs to pt:journey/contract-amendment.
+conflicts:
+  - "G1-083: bss:catalog/contract/subscription-end-data-handling lists the link as precedes, pt:catalog/contract/customer-off-boarding as requires (precondition 3); needs agreement from bss-data-management-security. Answer changes a specification's outcome (whether off-boarding may proceed without the data rules) only in name, since precondition 3 already blocks it; otherwise none."

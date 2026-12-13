@@ -1,0 +1,73 @@
+agent: mgmt-finance-investor-relations
+items:
+  - id: G1-034
+    verdict: graph-change
+    basis: "graph, mgmt:journey/shared-vendor-contracting: Billing provider management and Billing service configuration both use stage 6; the graph already has parallel_with from Billing provider management to the other stage-6 capabilities (company software administration, standard billing integration, billing integration operation)"
+    change: "Proposed graph change: add mgmt:capability/billing-provider-management parallel_with mgmt:capability/billing-service-configuration (basis: journey shared-vendor-contracting, stage 6). Contract unchanged."
+  - id: G1-035
+    verdict: table-fixed
+    basis: "Product Team decisions-steward-survey.md, Go-to-Market 5 (the team hands over agreed prices and plans; Revenue collection configures them without re-checking); graph edge basis cites it"
+    change: "billing-service-configuration contract: row retyped from parallel_with to requires (pt:capability/billing-service-configuration), Why cell cites Go-to-Market 5. Agrees with the pt contract (pt-go-to-market), which already lists requires. This row also settles G2-175."
+  - id: G1-057
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 14 (New investor relations submits offering filings after the compliance gate; Compliance takes over any regulator inquiry); the contract's own note said this edge goes after that decision, and the graph has no such edge"
+    change: "offering-filings contract: removed the parallel_with row to Regulatory filings and inspections; the requires row to the outbound disclosure compliance check now cites FIR 14 as decided (it is in the graph). Note: the graph still places regulatory-filings-and-inspections in stage 6 of mgmt:journey/capital-raise (term-sheet precedes it, it precedes treasury controls); whether stage 6 keeps it is for mgmt-risk-compliance."
+  - id: G1-058
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 15 (the investor is handed over after the capital is received); graph has offering-filings requires treasury-controls-administration with that basis"
+    change: "offering-filings contract: removed the precedes row to Treasury controls administration (superseded); the requires row is kept and cites FIR 15 as decided."
+  - id: G1-064
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 7 (unused prepayments are refunded by rule under the retirement decision); graph has refund-and-credit-issuance requires product-succession-and-retirement with that basis"
+    change: "refund-and-credit-issuance contract: removed the row Product succession and retirement precedes Refund and credit issuance; the requires row (FIR 7) stays. The product-succession-and-retirement contract (mgmt-strategy-governance) lists neither link, so no disagreement."
+  - id: G1-069
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 13 (Billing service configuration sets a new plan's sales tax treatment; sales tax oversight works in the filing cycle); graph: sales-tax-oversight is no longer in mgmt:journey/product-billing-setup, whose stage 5 now uses billing-service-configuration"
+    change: "sales-tax-oversight contract: removed the row Finance system configuration precedes Sales tax oversight; the table is replaced by a sentence saying the capability has left the set-up journey (FIR 13)."
+  - id: G1-070
+    verdict: table-fixed
+    basis: "Same as G1-069 (Finance & Investor Relations 13): the row's stage 5 was the set-up journey, which the capability has left"
+    change: "sales-tax-oversight contract: removed the parallel_with row to Billing provider management. Both capabilities do share stage 2 of mgmt:journey/tax-and-statutory-filing-cycle, but no edge there is recorded; a parallel_with there would be a Proposal only."
+  - id: G1-071
+    verdict: table-fixed
+    basis: "graph edge mgmt:capability/tax-return-preparation parallel_with mgmt:capability/statutory-financial-filing (filing cycle stage 3); same link, opposite direction"
+    change: "statutory-financial-filing contract: row rewritten in the graph edge's direction (Tax return preparation parallel_with Statutory financial filing). The check reads parallel_with as directed; the Technical Team may want it to treat parallel_with as symmetric."
+  - id: G2-175
+    verdict: table-fixed
+    basis: "Product Team decisions-steward-survey.md, Go-to-Market 5"
+    change: "Settled by the G1-035 edit: the billing-service-configuration contract now lists requires pt:capability/billing-service-configuration."
+  - id: G2-176
+    verdict: graph-change
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 4 ('a shortfall above appetite triggers the immediate report'); the risk-appetite-reporting contract (mgmt-risk-compliance) lists Cash flow and treasury management triggers Risk appetite reporting, replacing precedes"
+    change: "Proposed graph change: retype mgmt:capability/cash-flow-and-treasury-management precedes mgmt:capability/risk-appetite-reporting to triggers (basis FIR 4). No edit to my contract: the risk-appetite-reporting contract already lists the link as triggers."
+  - id: G2-177
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 9 (a held payment or claim is released by a role other than the requester); graph edge cites it"
+    change: "company-card-administration contract: added row Company card administration requires Financial fraud controls."
+  - id: G2-178
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 8 (product retirement execution hands the paying cards to company card administration); graph edge cites it"
+    change: "company-card-administration contract: added row Company card administration requires Product retirement execution (pt). The pt contract disagrees on the type (see conflicts)."
+  - id: G2-193
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 9; graph edge cites it"
+    change: "employee-expense-reimbursement contract: added row Employee expense reimbursement requires Financial fraud controls."
+  - id: G2-208
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 5 (Revenue collection sets the stop or resumption; the product's billing integration applies it and reports back); graph edge cites it"
+    change: "non-payment-service-stop contract: added row Non-payment service stop requires Billing integration operation (pt)."
+  - id: G2-209
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 6 (a subscription stopped past a set period ends and Customer success & accounts carries out off-boarding); graph edge cites it"
+    change: "non-payment-service-stop contract: added row Non-payment service stop triggers Customer off-boarding (pt)."
+  - id: G2-230
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 4 (Treasury controls administration releases the run under the bank mandate); graph edge cites it"
+    change: "supplier-payment contract: added row Supplier payment requires Treasury controls administration."
+  - id: G2-237
+    verdict: table-fixed
+    basis: "Management decisions-steward-survey.md, Finance & Investor Relations 4; graph edge cites it"
+    change: "treasury-controls-administration contract: added row Treasury controls administration requires Payment run planning."
+conflicts:
+  - "G2-178: ontologies/product-team/knowledge-catalog/contracts/product-retirement-execution.md lists pt:capability/product-retirement-execution precedes mgmt:capability/company-card-administration (FIR 8), while the graph and mgmt company-card-administration contract have company-card-administration requires product-retirement-execution (FIR 8). Changes a specification's outcome only if the type matters (hand-over vs order); for pt-product-evolution and the steward."
+  - "G2-176 (within the Management Team): graph has cash-flow-and-treasury-management precedes risk-appetite-reporting; mgmt-risk-compliance's risk-appetite-reporting contract has triggers (FIR 4). Proposed as a graph retype; no capability owner or stage changes."

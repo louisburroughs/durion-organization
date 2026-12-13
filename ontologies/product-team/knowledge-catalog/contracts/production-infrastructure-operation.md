@@ -106,8 +106,10 @@ Edges within `pt:journey/product-transfer` only. The `parallel_with` edge to `pt
 | `pt:capability/production-infrastructure-operation` | precedes | `pt:capability/customer-contract-register` | Stage 3 before stage 4. Mere order |
 | `pt:capability/production-infrastructure-operation` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4. Mere order; whether provider arrangements pass here or there is open (open question 3) |
 | `pt:capability/production-infrastructure-operation` | precedes | `bss:capability/contract-ending-and-transfer-support` | Stage 3 before stage 4. Mere order |
+| `pt:capability/production-infrastructure-operation` | requires | `pt:capability/customer-environment-closure` | In `pt:journey/product-retirement`: switch-off requires every customer environment closure confirmed or recorded as an exception (precondition 4; decisions-steward-survey, Product Development 12) |
+| `pt:capability/production-infrastructure-operation` | requires | `bss:capability/legal-hold-handling` | In `pt:journey/product-retirement`: data under legal hold is preserved before switch-off (Product Development 12) |
 
-Not yet in the graph (Product Development 12): in `pt:journey/product-retirement`, `pt:capability/production-infrastructure-operation` requires `pt:capability/customer-environment-closure` (precondition 4), replacing the mere order `precedes`, and requires `bss:capability/legal-hold-handling`. Precondition 5 (Product Evolution 13) rests on Product retirement execution's order; whether the graph has a `triggers` edge from it is for the graph's steward.
+Precondition 5 (Product Evolution 13) rests on Product retirement execution's order; whether the graph has a `triggers` edge from it is for the graph's steward.
 
 Not reported: an edge to `bss:capability/access-provisioning` or `bss:capability/access-revocation`. Guarantee 3 hands an access request to Identity & access management, but neither capability is in this journey's stages (open question 6).
 

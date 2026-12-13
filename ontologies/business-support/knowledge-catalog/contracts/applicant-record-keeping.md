@@ -75,7 +75,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/applicant-record-keeping` | requires | `bss:capability/application-intake` | Precondition 2: there is a record only because applications were received |
+| `bss:capability/application-intake` | triggers | `bss:capability/applicant-record-keeping` | Precondition 2: there is a record only because applications were received; the record is opened when they are (trigger of `bss:journey/applicant-record-lifecycle`, as in the graph edge) |
 | `bss:capability/non-hire-record-disposal` | requires | `bss:capability/applicant-record-keeping` | The disposal contract's input "Non-hire records ... already held in Candidate screening support" holds only because the record was kept (guarantee 5) |
 | `bss:capability/applicant-record-keeping` | parallel_with | `bss:capability/preliminary-candidate-screening` | Screening steps are recorded as they happen (graph mode reason) |
 | `bss:capability/member-selection` | precedes | `bss:capability/applicant-record-keeping` | Only for its end: who was not hired is known once the team has selected (stage 6 before stage 8) |

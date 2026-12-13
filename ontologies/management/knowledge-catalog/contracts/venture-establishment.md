@@ -94,7 +94,7 @@ Strategy & Governance 12 settled how members of the proposing team join, how a c
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Venture establishment | parallel_with | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | The Product Team capability covers cooperating "when the team's first members are formed" (Product Team graph; journey stage 1) |
+| Venture establishment | triggers | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | Retyped from `parallel_with` (Decided by The Board, 13 December 2026 (contract-table review, graph-change)). The Product Team capability covers cooperating "when the team's first members are formed" (Product Team graph; journey stage 1) |
 | Venture establishment | precedes | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | The team's own selection and hiring is taken over once the first members are formed (graph edge to Membership & hiring; journey stage 5) |
 
 Outside this journey, and not reported as edges: the capability rests on New venture authorization (precondition 1) and Capital allocation (precondition 2), and the graph relates it to new-hire intake and workforce planning in Talent acquisition and to the Technical Team's transfer candidates.

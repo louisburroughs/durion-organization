@@ -1,0 +1,23 @@
+agent: tech-knowledge-engineering
+items:
+  - id: G1-113
+    verdict: table-fixed
+    basis: Product Team decisions-steward-survey.md, Knowledge Engineering 12; graph edge pt:capability/bounded-context-mapping parallel_with tech:capability/domain-modeling-and-context-mapping-method (product-team graph.yaml) carries it
+    change: the edge is now in the graph, written from the Product Team side; rewrote the row in the graph's direction and removed "proposed, not yet in the graph" from its Why
+  - id: G1-114
+    verdict: table-fixed
+    basis: pt:catalog/contract/shared-model-registration, precondition 3 and its Related capabilities row; graph edge pt:capability/shared-model-registration requires tech:capability/model-reuse-compatibility-assessment; tech:journey/shared-model-reuse stages 2 and 3
+    change: replaced the parallel_with row with "pt:capability/shared-model-registration requires tech:capability/model-reuse-compatibility-assessment"
+  - id: G1-115
+    verdict: table-fixed
+    basis: graph edge tech:capability/knowledge-graph-and-catalog-method parallel_with tech:capability/ontology-method-coaching (stage 3 of pt:journey/existing-product-ontology-build)
+    change: same link, written the other way round; rewrote the row in the graph's direction
+  - id: G1-117
+    verdict: table-fixed
+    basis: pt:journey/existing-product-ontology-build stage 12 (the journey the table is limited to); pt:catalog/contract/capability-and-specification-writing Related capabilities; graph edge pt:capability/capability-and-specification-writing parallel_with tech:capability/story-to-capability-decomposition-method
+    change: replaced the precedes row (drawn from tech:journey/specification-method-release, outside the table's journey) with "pt:capability/capability-and-specification-writing parallel_with tech:capability/story-to-capability-decomposition-method"
+  - id: G2-302
+    verdict: table-fixed
+    basis: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043), the edge's own basis in the Technical graph
+    change: added the row "tech:capability/product-ontology-guideline-drafting precedes tech:capability/standards-proposal-drafting" to tech:catalog/contract/product-ontology-guideline-drafting (the edge's from capability)
+conflicts: []

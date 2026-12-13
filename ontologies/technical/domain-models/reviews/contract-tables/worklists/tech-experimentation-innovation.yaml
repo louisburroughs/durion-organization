@@ -1,0 +1,13 @@
+agent: tech-experimentation-innovation
+items:
+- id: G1-109
+  check: G1
+  contract: tech:catalog/contract/cross-context-validation
+  row: tech:capability/cross-context-validation precedes tech:capability/reuse-readiness-assessment
+  other_agents: []
+- id: G1-116
+  check: G1
+  contract: tech:catalog/contract/product-team-innovation-intake
+  row: tech:capability/product-team-innovation-intake requires pt:capability/innovation-sharing
+  other_agents:
+  - pt-product-evolution

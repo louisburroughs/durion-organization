@@ -94,7 +94,7 @@ A budget the team has not shared is not an error either: `bss.undecided.team-bud
 
 ## Related capabilities
 
-Edges within `pt:journey/operating-budget-setting` only.
+Edges within `pt:journey/operating-budget-setting`, and the two rows marked for `bss:journey/purchase-advice`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -104,6 +104,8 @@ Edges within `pt:journey/operating-budget-setting` only.
 | `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/operating-budget-planning` | As the graph has it: stage 3 before stage 4, "Drafting of the operating budget". Finance 5 puts the guidance on the draft, so the edge is to be reversed with the journey's stages (a Product Team graph change, not made here) |
 | `pt:capability/commitment-and-capacity-matching` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
 | `bss:capability/team-usage-reporting` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
+| `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/product-purchasing` | `bss:journey/purchase-advice`: guidance on limits (stage 6) before the team places its order (stage 7). Basis: decisions-steward-survey.md, Procurement Advisory 2 (guidance is its own stage after the comparison; if values are missing it is recorded as "not given, values missing" and the journey goes on), so not `requires` |
+| `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/consensus-decision-making` | `bss:journey/purchase-advice`: guidance on limits (stage 6) before the team decides (stage 7). Basis: decisions-steward-survey.md, Procurement Advisory 2; the decision stays the team's, so not `requires` |
 
 In `bss:journey/purchase-advice` the guidance is its own stage after the comparison of vendor quotes (Procurement Advisory 2): `bss:capability/quote-comparison` precedes this capability there. The graph still has the opposite edge; the change is listed for the graph.
 

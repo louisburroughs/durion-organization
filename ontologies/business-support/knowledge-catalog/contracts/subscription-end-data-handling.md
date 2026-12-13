@@ -107,7 +107,7 @@ Edges to capabilities of `mgmt:journey/product-succession-or-retirement` only.
 | `mgmt:capability/product-succession-and-retirement` | precedes | `bss:capability/subscription-end-data-handling` | Stage 2 before stage 3. Not `requires`: no context-map row carries the decision here, and the rules can be drafted when the off-boarding process is developed |
 | `bss:capability/subscription-end-data-handling` | parallel_with | `bss:capability/contract-ending-and-transfer-support` | Both are used at stage 3; no source orders them |
 | `pt:capability/product-retirement-execution` | requires | `bss:capability/subscription-end-data-handling` | Its precondition 3 ("the data rules are available") holds only because the rules were supplied (`pt:catalog/contract/product-retirement-execution`) |
-| `bss:capability/subscription-end-data-handling` | precedes | `pt:capability/customer-off-boarding` | Stage 3 before stage 4; the context-map row carries the data rules into Customer success & accounts. Whether it is `requires` depends on that capability's contract, written in the same run |
+| `pt:capability/customer-off-boarding` | requires | `bss:capability/subscription-end-data-handling` | The off-boarding applies the approved data rules, carried into Customer success & accounts by the context-map row. Replaces the earlier `precedes` edge (Decided by The Board, 13 December 2026 (contract-table review, G1-083)) |
 
 No edge is reported to `pt:capability/product-handover`: what applies to customer data on a transfer is open (open question 2).
 

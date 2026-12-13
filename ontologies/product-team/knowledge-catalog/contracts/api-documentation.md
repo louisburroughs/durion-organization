@@ -81,6 +81,7 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/api-documentation` | requires | `pt:capability/contract-definition` | Precondition 1: the documentation is kept in step with approved contracts, which come only from Contract definition |
+| `pt:capability/api-documentation` | precedes | `tech:capability/documentation-and-permissions-checks` | Stage 4 before stage 5 of the contract-change journey: the checks run after the documentation update and before deployment (Technical steward survey, Delivery Practices & Tooling 5) |
 
 ## Links
 

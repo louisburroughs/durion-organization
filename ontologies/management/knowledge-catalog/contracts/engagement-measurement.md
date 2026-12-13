@@ -91,6 +91,7 @@ No catalog policy covers engagement measurement. Recorded statements that show i
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Engagement measurement | precedes | Benefits programme design (`mgmt:capability/benefits-programme-design`) | Both are in stage 1 of `mgmt:journey/benefits-programme-renewal`; the design's contract takes engagement signals as an input "when a programme already exists". Not `requires`: no precondition of the design rests on them |
+| Engagement measurement | precedes | Retention risk review (`mgmt:capability/retention-risk-review`) | Stage 1 before stage 4 of `mgmt:journey/engagement-and-retention-review` (Management journey map); the shared engagement signals (guarantee 1) are one input that can meet the review's precondition 2, so not `requires` |
 
 No edge is reported to the other capabilities of the journey (obligations register publication, vendor sourcing and selection, corporate purchasing, corporate vendor management, renewal and licence tracking, benefits administration, HR/payroll system configuration, internal corporate announcements): the sources show none. Whether take-up of the benefit plans comes to this capability from benefits administration is open (Inputs, last row).
 

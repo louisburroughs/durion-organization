@@ -1,0 +1,38 @@
+agent: bss-people-enablement
+items:
+- id: G1-004
+  check: G1
+  contract: bss:catalog/contract/applicant-record-keeping
+  row: bss:capability/applicant-record-keeping requires bss:capability/application-intake
+  other_agents: []
+- id: G1-019
+  check: G1
+  contract: bss:catalog/contract/onboarding-and-feedback-materials
+  row: bss:capability/legal-constraint-explanation precedes bss:capability/onboarding-and-feedback-materials
+  other_agents:
+  - bss-legal
+- id: G1-020
+  check: G1
+  contract: bss:catalog/contract/preliminary-candidate-screening
+  row: bss:capability/preliminary-candidate-screening triggers bss:capability/applicant-record-keeping
+  other_agents: []
+- id: G1-026
+  check: G1
+  contract: bss:catalog/contract/recruiting-partner-search
+  row: bss:capability/recruiting-partner-search parallel_with bss:capability/preliminary-candidate-screening
+  other_agents: []
+- id: G2-144
+  check: G2
+  edge: bss:capability/external-training-programme-sourcing parallel_with bss:capability/sourcing-options-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-145
+  check: G2
+  edge: bss:capability/external-training-programme-sourcing requires mgmt:capability/role-and-pay-frameworks
+  other_agents:
+  - mgmt-human-resources
+- id: G2-154
+  check: G2
+  edge: bss:capability/preliminary-candidate-screening triggers bss:capability/service-usage-recording
+  other_agents:
+  - bss-service-management

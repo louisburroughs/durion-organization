@@ -94,7 +94,7 @@ The result is the only output of the check. There is no budget confirmation: no 
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/member-hiring`.
+Edges to capabilities of `bss:journey/member-hiring`, and three edges that rest on the steward survey (Team Management 9 and Service Management 1), at the end of the table.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -102,6 +102,9 @@ Edges to capabilities of `bss:journey/member-hiring`.
 | Operating budget management | precedes | Consensus decision-making (`bss:capability/consensus-decision-making`) | Stage 2 before stage 3: the team decides by consensus whether to open the vacancy knowing the result of the check, and can take that decision only on a result of "fits" (decisions of 5 December 2026; guarantee 6). `precedes`, not `requires`: Consensus decision-making is used in other journeys, where it does not depend on a budget check |
 | Vacancy definition (`bss:capability/vacancy-definition`) | requires | Operating budget management | Guarantee 6: the vacancy cannot be opened until the team's own check gives "fits" against the existing budget (that contract's precondition 5; decision of 5 December 2026). It depends on the result of the check, not on a confirmation |
 | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | precedes | Operating budget management | The published role and base pay rate the cost rests on (precondition 2). Mere order: how a vacancy is costed is open. The Product Team's contract has the opposite order (Operating budget planning (common), entry, Differences, 9); not decided |
+| Operating budget management | precedes | Sourcing options advice (`bss:capability/sourcing-options-advice`) | Guarantee 12: outside help in a shortfall is bought from the team's own budget, within its limits and after its own budget check, through a purchase stage that starts with sourcing advice (steward survey, Service Management 1; graph edge resting on it). Mere order |
+| Team capacity planning (`bss:capability/team-capacity-planning`) | precedes | Operating budget management | Guarantee 7: when the team is short of capacity, its own budget check comes before its consensus between a staffing need and outside help (steward survey, Team Management 9; graph edge resting on it). Mere order |
+| Responsibility cover planning (`bss:capability/responsibility-cover-planning`) | precedes | Operating budget management | Guarantee 7: when no present member can cover a responsibility, the same budget check comes before the same consensus (steward survey, Team Management 9; graph edge resting on it). Mere order |
 
 Removed by the decisions of 5 December 2026: the row in which this capability `requires` Consensus decision-making (the check no longer starts from a consensus decision); the row in which it is `parallel_with` Vacancy definition (the check is at stage 2, the vacancy at stage 3, and no confirmation is contributed to it); and the row in which Hiring under corporate procedures `requires` this capability (the hand-over has no budget condition; it depends on the vacancy having been opened, not on this capability directly).
 

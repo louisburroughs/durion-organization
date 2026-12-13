@@ -1,0 +1,7 @@
+agent: tech-architecture-standards
+items:
+  - id: G2-173
+    verdict: table-fixed
+    basis: business-support decisions-steward-survey.md, open register bss-057 (The Board, option A - the single vulnerability notice goes to Reusable frameworks & components through component-advisory-and-withdrawal); Business Support graph edge bss:capability/vulnerability-tracking triggers tech:capability/component-advisory-and-withdrawal (basis "open register bss-057"); Technical context map row "A single vulnerability notice ... Into the Technical Team"
+    change: in tech:catalog/contract/component-advisory-and-withdrawal, Related capabilities, replaced the stale row "Component advisory and withdrawal parallel_with Vulnerability tracking" (its Why said no context-map row carried the fault, no longer true) with "Vulnerability tracking triggers Component advisory and withdrawal". Proposal (graph change, not made) - remove the two stale parallel_with edges between the pair (Technical graph, from component-advisory-and-withdrawal; Business Support graph, from vulnerability-tracking, basis this contract's old table), since the decided triggers edge supersedes them; needs agreement from bss-data-management-security
+conflicts: []

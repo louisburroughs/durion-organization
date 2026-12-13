@@ -69,12 +69,13 @@ No policy or invariant in a catalog states that the balance is agreed by consens
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/member-hiring` only.
+Edges to capabilities of `bss:journey/member-hiring`, and one edge that rests on the steward survey (Team Management 9), at the end of the table.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team capacity planning | requires | Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | Precondition 1: the view of expected demand is produced there (graph edge to Service usage & demand reporting, "source of demand for capacity planning") |
 | Team capacity planning | precedes | Staffing needs identification (`bss:capability/staffing-needs-identification`) | Guarantee 1; `bss:journey/capacity-and-staffing-review`, stages 1 and 2. Mere order here: that capability's contract is written by another run and says whether it requires the shortfall |
+| Team capacity planning | precedes | Operating budget management (`bss:capability/operating-budget-management`) | Guarantee 5: a shortfall is met only by the team's consensus choice between a staffing need and outside help, after its own budget check (steward survey, Team Management 9; graph edge resting on it). Mere order |
 
 ## Links
 
@@ -91,4 +92,4 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 3. How capacity and demand are measured, and when a difference is a shortfall or a lasting one.
 4. Settled; no longer open: the balance is agreed by the team's consensus, and the work coordinator confirms that the record matches it (steward survey, Team Management 4). The tool design names the work coordinator as the role that confirms the record.
 5. The shortfall goes to Membership & hiring inside Team Management, where subdomains may share a model; no agreed message is defined.
-6. Guarantee 5 has no typed edge to Operating budget management (`bss:capability/operating-budget-management`) or to the outside-help capabilities in the graph; listed for the graph.
+6. Partly settled: guarantee 5's edge to Operating budget management (`bss:capability/operating-budget-management`) is now in the graph and the table (contract-tables review, G2-170). Still no typed edge to the outside-help capabilities; listed for the graph.

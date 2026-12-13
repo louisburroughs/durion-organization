@@ -1,0 +1,119 @@
+agent: pt-product-development
+items:
+  - id: G1-076
+    verdict: table-fixed
+    basis: graph edge pt:capability/payment-terms-and-service-suspension requires pt:capability/billing-integration-operation (pt:catalog/contract/payment-terms-and-service-suspension precondition 3)
+    change: replaced the parallel_with row with payment-terms-and-service-suspension requires billing-integration-operation in billing-integration-operation.md
+  - id: G1-077
+    verdict: table-fixed
+    basis: decisions-steward-survey, Go-to-Market 3; pt:catalog/contract/subscription-order-handling precondition 4 (the graph's edge runs subscription-order-handling requires billing-integration-operation)
+    change: reversed the row to subscription-order-handling requires billing-integration-operation in billing-integration-operation.md
+  - id: G1-087
+    verdict: proposal-marked
+    basis: no decision records incident-response triggers emergency-referral-and-response; the graph has parallel_with (Product Team domain map, "What is reserved to the Management Team in an emergency?") and the reverse triggers (Product Development 1)
+    change: marked the Edge cell "triggers (proposal, not decided)" in incident-response.md
+  - id: G1-097
+    verdict: proposal-marked
+    basis: the graph has product-trade-classification requires mgmt:capability/trade-compliance-programme (mgmt policy trade-compliance-programme-and-screening-sit-in-compliance point 2); the hand-over order (stage 4 before 5) is recorded in no decision and runs opposite to that edge
+    change: added the graph's requires row; kept the precedes row marked "precedes (proposal, not decided)"; rewrote the note on the guidance in product-trade-classification.md
+  - id: G1-107
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 14 (graph edge feature-implementation requires usability-testing)
+    change: retyped the row to feature-implementation requires usability-testing in usability-testing.md
+  - id: G2-242
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 16
+    change: added the row to architecture-and-framework-selection.md; removed the "not yet in the graph" note
+  - id: G2-243
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 16
+    change: added the row to architecture-and-framework-selection.md
+  - id: G2-244
+    verdict: table-fixed
+    basis: open register FINAL-SET bss-039
+    change: added the row to backup-and-restore-operation.md
+  - id: G2-245
+    verdict: table-fixed
+    basis: open register FINAL-SET bss-039
+    change: added the row to backup-and-restore-operation.md
+  - id: G2-254
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 9
+    change: added the row to customer-integration-building.md
+  - id: G2-255
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 14
+    change: added the row to feature-implementation.md
+  - id: G2-256
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 7; feature-implementation precondition 5
+    change: added the row to feature-implementation.md; removed the "not yet in the graph" note
+  - id: G2-257
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 14
+    change: added the row to feature-implementation.md (also in usability-testing.md, G1-107)
+  - id: G2-258
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 6
+    change: turned the prose into a table row in go-live-readiness-check.md
+  - id: G2-259
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 6
+    change: added the row to go-live-readiness-check.md
+  - id: G2-260
+    verdict: table-fixed
+    basis: open register FINAL-SET pt-053
+    change: added a table with the requires row to imposed-change-assessment.md
+  - id: G2-261
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 2; incident-response guarantee 7
+    change: added the row to incident-response.md; removed the "not yet in the graph" note
+  - id: G2-270
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 2
+    change: added the row to post-incident-review.md; secure-coding.md now points to it
+  - id: G2-271
+    verdict: table-fixed
+    basis: decisions-steward-survey, Delivery Practices & Tooling 3
+    change: added the row to post-incident-review.md
+  - id: G2-272
+    verdict: table-fixed
+    basis: open register FINAL-SET tech-075
+    change: added the row to post-incident-review.md
+  - id: G2-273
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 13
+    change: added the row to product-design-system-upkeep.md; removed the "not yet in the graph" note
+  - id: G2-274
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 13; precondition 4
+    change: added the row to product-design-system-upkeep.md
+  - id: G2-275
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 13; precondition 4
+    change: added the row to product-design-system-upkeep.md
+  - id: G2-276
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 13; precondition 4
+    change: added the row to product-design-system-upkeep.md
+  - id: G2-278
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 12
+    change: added the row to production-infrastructure-operation.md
+  - id: G2-279
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 12; precondition 4
+    change: added the row to production-infrastructure-operation.md; removed the "not yet in the graph" note
+  - id: G2-281
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 11
+    change: added the triggers row to reliability-monitoring.md and kept the precedes row, since the graph has both (whether the older precedes edge should go is for the graph's steward)
+  - id: G2-284
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 2; secure-coding precondition 5
+    change: added the row to secure-coding.md; removed the "not yet in the graph" note
+  - id: G2-291
+    verdict: table-fixed
+    basis: decisions-steward-survey, Product Development 15
+    change: added the row to usability-testing.md; removed the "not yet in the graph" note
+conflicts: []

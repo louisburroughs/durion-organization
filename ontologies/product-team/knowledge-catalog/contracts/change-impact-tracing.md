@@ -95,6 +95,7 @@ Edges to capabilities of `pt:journey/external-change-into-roadmap` only. Propose
 | `mgmt:capability/standards-publication-and-versioning` | precedes | `pt:capability/change-impact-tracing` | Order only: stage 1 before stage 2 |
 | `tech:capability/model-provider-watch` | precedes | `pt:capability/change-impact-tracing` | Order only: stage 1 before stage 2; the notice lands in Product engineering, not here, so not `triggers` |
 | `pt:capability/change-impact-tracing` | parallel_with | `pt:capability/production-ai-agent-oversight` | Both used at stage 2, with no order given |
+| `pt:capability/change-impact-tracing` | triggers | `pt:capability/help-content-currency` | When the catalog changes ahead of behaviour, Help content currency finds the affected content (steward survey, Product Ontology 14); outside this journey, listed because the graph holds it |
 
 The earlier proposed edge `pt:capability/change-impact-tracing` precedes `pt:capability/roadmap-prioritization` is withdrawn: Product engineering's assessment of an imposed change, not the impact report, is the input to re-prioritization (Product Evolution 3; the graph change is listed in the Product Evolution survey knock-on notes).
 

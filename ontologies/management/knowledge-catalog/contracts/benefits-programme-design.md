@@ -82,7 +82,11 @@ Promises Payroll & benefits, and through it every employee, that a plan is on of
 
 ## Related capabilities
 
-No edge from this capability to another capability of the journey *Setting the people strategy and workforce plan* is shown by the sources. People strategy `precedes` this capability; the edge is in the [people strategy contract](people-strategy.md). The Management Team's agreement (stage 5, `mgmt:capability/consensus-decision-making`) comes before the carrying into benefits (stage 6); it is reported as `precedes` in the run notes.
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Consensus decision-making (`mgmt:capability/consensus-decision-making`) | precedes | This capability | The Management Team's agreement (journey stage 5) comes before the carrying into benefits (stage 6). Mere order. Listed here because consensus decision-making fills a slot and has no contract of its own |
+
+People strategy `precedes` this capability; the edge is in the [people strategy contract](people-strategy.md).
 
 Outside this journey: Benefits administration (`mgmt:capability/benefits-administration`) relies on the plans on offer (its precondition 2); that edge belongs to its own contract and journey.
 

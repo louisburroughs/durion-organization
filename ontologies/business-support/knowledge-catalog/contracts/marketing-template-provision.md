@@ -83,11 +83,12 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 | `bss:capability/service-request-intake` | precedes | `bss:capability/marketing-template-provision` | Stage 1 (intake of the need) before stage 2. Not `requires`: no context-map row carries the need from Service request intake to this subdomain (entry, open question 8) |
 | `bss:capability/marketing-template-provision` | parallel_with | `bss:capability/marketing-method-library` | Both at stage 2; no source orders them |
 | `bss:capability/marketing-template-provision` | parallel_with | `bss:capability/market-and-competitor-research-methods` | Both at stage 2; no source orders them |
-| `bss:capability/marketing-template-provision` | precedes | `bss:capability/marketing-compliance-guidance` | Stage 2 (drafting) before stage 3 (building in the constraints). Not `requires`: compliance guidance also works on methods from the library, so a template is not its condition |
 | `bss:capability/marketing-template-provision` | precedes | `pt:capability/marketing-materials-production` | Stage 2 before stage 6, use by teams; in `pt:journey/marketing-campaign`, stage 2 before stage 3. Not `requires`: no team needs a template to produce its material |
 | `bss:capability/marketing-template-provision` | precedes | `pt:capability/campaign-management` | Stage 2 before stage 6; campaign outlines are among the templates (graph description). Not `requires`, same reason |
-| `bss:capability/marketing-template-provision` | requires | `bss:capability/marketing-compliance-guidance` | Publication at stage 5 waits for the check to pass (precondition 2; Marketing & Analytics Enablement 1 and 5). Not yet in the graph |
+| `bss:capability/marketing-template-provision` | requires | `bss:capability/marketing-compliance-guidance` | Publication at stage 5 waits for the check to pass (precondition 2; Marketing & Analytics Enablement 1 and 5). Replaces the earlier `precedes` row for this pair, as the graph does |
 | `bss:capability/marketing-template-provision` | parallel_with | `bss:capability/marketing-method-library` | Also both at stage 5 (publication) and at review stage 2 (Marketing & Analytics Enablement 5); the graph has the edge from stage 2 |
+| `bss:capability/marketing-template-provision` | parallel_with | `bss:capability/marketing-training-delivery` | Both at stage 2 of `bss:journey/method-library-review`; neither needs the other's output (Marketing & Analytics Enablement 5) |
+| `bss:capability/marketing-template-provision` | parallel_with | `bss:capability/analytics-training-delivery` | Both at stage 2 of `bss:journey/method-library-review`; same reason (Marketing & Analytics Enablement 5) |
 
 ## Links
 

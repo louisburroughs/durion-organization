@@ -84,7 +84,8 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 | `bss:capability/preliminary-candidate-screening` | parallel_with | `bss:capability/recruiting-partner-search` | Both at stage 4; screening can run on direct applications alone |
 | `mgmt:capability/hiring-procedures` | precedes | `bss:capability/preliminary-candidate-screening` | The vacancy is opened at stage 3 |
 | `bss:capability/preliminary-candidate-screening` | precedes | `bss:capability/member-selection` | In `bss:journey/member-hiring`, stage 5 before stage 6. Not `requires`: the team needs no shortlist to select (guarantee 4) |
-| `bss:capability/preliminary-candidate-screening` | triggers | `bss:capability/applicant-record-keeping` | The handover is a screening outcome the applicant record keeps (graph description of applicant record keeping) |
+| `bss:capability/applicant-record-keeping` | parallel_with | `bss:capability/preliminary-candidate-screening` | Screening steps, the handover among them, are recorded as they happen (graph mode reason of applicant record keeping; same row in its contract) |
+| `bss:capability/preliminary-candidate-screening` | triggers | `bss:capability/service-usage-recording` | A screening request is recorded as usage after delivery; the service desk holds no candidate data (People Enablement 1, decided 7 December 2026) |
 
 ## Links
 

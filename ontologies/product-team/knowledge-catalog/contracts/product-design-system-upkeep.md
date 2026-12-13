@@ -98,8 +98,12 @@ Edges within `pt:journey/design-system-upkeep`. Report only; proposed.
 | Product design system upkeep | precedes | Accessibility design (`pt:capability/accessibility-design`) | Stage 2 before stage 3, "Accessibility review of the interface" |
 | Product design system upkeep | precedes | Usability testing (`pt:capability/usability-testing`) | Stage 2 before stage 3 |
 | Product design system upkeep | precedes | Feature implementation (`pt:capability/feature-implementation`) | Guarantee 4: the approved change is implemented in stage 5 by Product engineering; order only, as feature implementation also builds other planned work |
+| Product design system upkeep | requires | Accessibility design (`pt:capability/accessibility-design`) | A change is passed on only after accessibility review (precondition 4; decisions-steward-survey, Product Development 13) |
+| Product design system upkeep | requires | Usability testing (`pt:capability/usability-testing`) | A change is passed on only after usability testing (precondition 4; Product Development 13) |
+| Product design system upkeep | requires | Customer experience design (`pt:capability/customer-experience-design`) | A change is passed on only after alignment with the customer experience (precondition 4; Product Development 13) |
+| Product design system upkeep | precedes | Work planning (`pt:capability/work-planning`) | A change becomes planned work through Work planning in a new step before stage 5 (Product Development 13) |
 
-Not yet in the graph (Product Development 13): Product design system upkeep `requires` Accessibility design, Usability testing and Customer experience design (`pt:capability/customer-experience-design`) for passing a change on (precondition 4), and `precedes` Work planning (`pt:capability/work-planning`) in a new step before stage 5. No context-map row yet joins Product design & UX with Customer success & accounts or Project management for this (open question 4).
+No context-map row yet joins Product design & UX with Customer success & accounts or Project management for this (open question 4).
 
 ## Links
 

@@ -1,0 +1,136 @@
+agent: mgmt-human-resources
+items:
+  - id: G1-037
+    verdict: table-fixed
+    basis: Product Team steward survey Finance 4 (graph edge basis); pt:catalog/contract/bonus-structure-design guarantee 7 and its table already list triggers
+    change: retyped the row in bonus-payout.md from precedes to triggers (Bonus structure design triggers Bonus payout)
+  - id: G1-040
+    verdict: table-fixed
+    basis: graph edge complainant-protection-and-support parallel_with complaint-investigation (same link, opposite direction)
+    change: rewrote the row in complaint-investigation.md in the graph edge's direction (protection parallel_with investigation)
+  - id: G1-044
+    verdict: table-fixed
+    basis: open register FINAL-SET mgmt-094 (conditional offer first; checks and approval before the agreement)
+    change: removed the row "Employment agreements precedes Employment eligibility verification" from employment-agreements.md, replaced by a note pointing to the verification contract, which now lists the reverse edge (see G2-194)
+  - id: G1-045
+    verdict: table-fixed
+    basis: graph edge pre-employment-background-check parallel_with employment-eligibility-verification (same link, opposite direction)
+    change: rewrote the row in employment-eligibility-verification.md in the graph edge's direction
+  - id: G1-049
+    verdict: proposal-marked
+    basis: no decision makes screening require the procedures; the row rests only on a scenario of the hiring-procedures specification; the graph and bss:catalog/contract/preliminary-candidate-screening hold hiring-procedures precedes screening
+    change: Edge cell in hiring-procedures.md now reads "requires (proposal, not decided)"
+  - id: G1-053
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2 (termination execution only carries out a recorded termination; nothing after a resignation)
+    change: removed the row "Leave administration parallel_with Termination execution" from leave-administration.md
+  - id: G1-055
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2 (offboarding hands final pay to Payroll & benefits for every leaver)
+    change: removed the row "Benefits administration precedes Offboarding" from offboarding.md; replaced by Offboarding triggers Payroll processing (see G2-213)
+  - id: G1-056
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2
+    change: removed the row "Payroll processing precedes Offboarding" from offboarding.md; replaced by Offboarding triggers Payroll processing
+  - id: G1-067
+    verdict: table-fixed
+    basis: graph edge hiring-procedures parallel_with role-and-pay-frameworks (pt:journey/member-hiring stage 3; same link, opposite direction)
+    change: rewrote the row in role-and-pay-frameworks.md in the graph edge's direction
+  - id: G1-068
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 12 (competencies are published with each role); graph edge role-and-pay-frameworks requires role-competency-definition
+    change: replaced the precedes row in role-competency-definition.md with Role and pay frameworks requires Role competency definition
+  - id: G1-072
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2 (final pay is handed over by offboarding, not termination execution)
+    change: removed the row "Termination execution triggers Benefits administration" from termination-execution.md
+  - id: G1-073
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2
+    change: removed the row "Termination execution triggers Payroll processing" from termination-execution.md
+  - id: G1-074
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 15 (funding envelopes removed as an input of workforce planning); no graph edge; capital-allocation contract does not list it
+    change: removed the row "Workforce planning requires Capital allocation" from workforce-planning.md
+  - id: G2-194
+    verdict: table-fixed
+    basis: open register FINAL-SET mgmt-094 (graph edge basis)
+    change: added "Employment eligibility verification precedes Employment agreements" to employment-eligibility-verification.md
+  - id: G2-195
+    verdict: table-fixed
+    basis: Management journey map, mgmt:journey/engagement-and-retention-review stages 1 and 4; engagement-measurement contract guarantee 1 (graph edge basis)
+    change: added "Engagement measurement precedes Retention risk review" to engagement-measurement.md
+  - id: G2-196
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 4 (exit feedback is asked before access is recovered)
+    change: added "Exit feedback collection precedes Access revocation (bss)" to exit-feedback-collection.md and updated the note below the table; bss access-revocation contract does not list it (no disagreement, just silent)
+  - id: G2-197
+    verdict: table-fixed
+    basis: Management journey map, mgmt:journey/engagement-and-retention-review stages 2 and 4 (order only; exit-feedback-collection open question 5)
+    change: added "Exit feedback collection precedes Retention risk review" to exit-feedback-collection.md
+  - id: G2-205
+    verdict: table-fixed
+    basis: open register 3 FINAL-SET mgmt3-057 and mgmt3-058 (graph edge basis)
+    change: added "New-hire intake triggers Hiring under corporate procedures (bss)" to new-hire-intake.md
+  - id: G2-206
+    verdict: table-fixed
+    basis: open register 4 apply-4, mgmt-human-resources notes, mgmt4-054 (graph edge basis)
+    change: added "New-hire intake triggers Team hiring within procedures" to new-hire-intake.md
+  - id: G2-207
+    verdict: table-fixed
+    basis: open register 3 FINAL-SET A7 (graph edge basis)
+    change: added "New-hire intake triggers Hiring within corporate procedures (tech)" to new-hire-intake.md
+  - id: G2-211
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2 (offboarding starts device recovery)
+    change: added "Offboarding triggers Device provisioning and lifecycle" to offboarding.md
+  - id: G2-212
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2 (offboarding triggers joiner-and-leaver setup)
+    change: added "Offboarding triggers Joiner and leaver setup" to offboarding.md
+  - id: G2-213
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 2 (offboarding hands final pay to Payroll & benefits)
+    change: added "Offboarding triggers Payroll processing" to offboarding.md
+  - id: G2-214
+    verdict: table-fixed
+    basis: open register FINAL-SET mgmt-094 (conditional offer first; graph edge basis)
+    change: added "Offer of employment precedes Pre-employment background check" to offer-of-employment.md
+  - id: G2-223
+    verdict: table-fixed
+    basis: aggregate-people-risk-reporting contract input "Retention-risk trends"; Management glossary (graph edge basis)
+    change: added "Retention risk review precedes Aggregate people-risk reporting" to retention-risk-review.md
+  - id: G2-224
+    verdict: table-fixed
+    basis: Management journey map, mgmt:journey/engagement-and-retention-review stages 4 and 5
+    change: added "Retention risk review precedes Benefits programme design" to retention-risk-review.md
+  - id: G2-225
+    verdict: table-fixed
+    basis: Management journey map, mgmt:journey/engagement-and-retention-review stages 4 and 5; retention-risk-review guarantee 3
+    change: added "Retention risk review precedes Pay and reward decisions" to retention-risk-review.md
+  - id: G2-226
+    verdict: table-fixed
+    basis: Management journey map, mgmt:journey/engagement-and-retention-review stages 4 and 5
+    change: added "Retention risk review precedes Well-being programmes" to retention-risk-review.md
+  - id: G2-228
+    verdict: table-fixed
+    basis: Management steward survey Human Resources 12
+    change: added "Role and pay frameworks requires Role competency definition" to role-and-pay-frameworks.md (and the same row replaces the old precedes row in role-competency-definition.md, G1-068)
+  - id: G2-233
+    verdict: table-fixed
+    basis: open register 3 FINAL-SET mgmt3-015 and bss3-015 (case-start notice, never the grounds)
+    change: added "Termination decision triggers TMLU record keeping (bss)" to termination-decision.md
+  - id: G2-234
+    verdict: table-fixed
+    basis: open register 3 FINAL-SET mgmt3-015
+    change: added "Termination decision triggers Member TMLU record keeping" to termination-decision.md
+  - id: G2-235
+    verdict: table-fixed
+    basis: open register 3 FINAL-SET mgmt3-015 and pt3-013
+    change: added "Termination decision triggers TMLU record keeping (pt)" to termination-decision.md
+  - id: G2-236
+    verdict: table-fixed
+    basis: open register 3 FINAL-SET mgmt3-015 and tech3-015
+    change: added "Termination decision triggers TMLU record keeping (tech)" to termination-decision.md
+conflicts:
+  - "G1-049: mgmt:catalog/contract/hiring-procedures states screening requires the procedures (now marked proposal); bss:catalog/contract/preliminary-candidate-screening and the graph hold only hiring-procedures precedes screening (bss-people-enablement). Changes no journey stage, owner or specification outcome; park in the Management domain map open questions."

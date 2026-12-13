@@ -91,12 +91,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 
 Edges to other capabilities of the journey *Setting up a product or plan in central billing* (`mgmt:journey/product-billing-setup`).
 
-| This capability | Edge | Other capability | Why |
-| --- | --- | --- | --- |
-| Sales tax oversight | parallel_with | Billing provider management (`mgmt:capability/billing-provider-management`) | Both are in stage 5; no source says which waits for the other. Precondition 1 is met from that capability's output in the filing cycle |
-| Finance system configuration (`mgmt:capability/finance-system-configuration`) | precedes | Sales tax oversight | Order only: stage 4 (mapping of the plan's revenue in the finance system) before stage 5 |
-
-*Proposed after Finance & Investor Relations 13* (the graph is not changed here; see the knock-on notes): this capability leaves stage 5 of the set-up journey, which billing service configuration takes for the plan's sales tax treatment; the two edges above would then be removed, and in the filing cycle billing service configuration `requires` this capability's decided correction for a sales tax fix.
+None in this journey. After steward survey Finance & Investor Relations 13, this capability works in the filing cycle and has left stage 5 of the set-up journey, which billing service configuration now takes for the plan's sales tax treatment (graph: `mgmt:journey/product-billing-setup`). Its earlier rows here (`parallel_with` Billing provider management, and Finance system configuration `precedes` it) were removed with it. Whether billing service configuration `requires` this capability's decided correction in the filing cycle is not yet an edge of the graph.
 
 ## Links
 

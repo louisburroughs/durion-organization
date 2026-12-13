@@ -91,6 +91,7 @@ Promises the joiner setup that a new employee is issued a working workplace devi
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | triggers | Device provisioning and lifecycle | The joiner setup asks for the device and then waits for the outcome, so the pair is reported as `triggers`, not a two-way `requires` (graph: the joiner setup is "a fixed checklist of devices and accounts"; journey stage 8) |
+| Device provisioning and lifecycle | triggers | Offboarding (`mgmt:capability/offboarding`) | A leaver's device not returned after the return period is passed to Employment & separation, and only the device id and its asset status come back (open register 3, `FINAL-SET.md`, mgmt3-042 option B; cross-domain contract `mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned`; graph edge) |
 
 Corporate purchasing (`mgmt:capability/corporate-purchasing`) and the Workplace asset register (`mgmt:capability/workplace-asset-register`) are related in *Equipping a new joiner* but are not capabilities of this journey, so no edge is reported.
 

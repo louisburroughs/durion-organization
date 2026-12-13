@@ -84,7 +84,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/work-planning` | precedes | `tech:capability/ontology-method-coaching` | Journey order (stage 2, then stage 3). Not `requires`: no precondition here rests on the team's plan |
-| `tech:capability/ontology-method-coaching` | parallel_with | `tech:capability/knowledge-graph-and-catalog-method` | Both used at stage 3, with no order given |
+| `tech:capability/knowledge-graph-and-catalog-method` | parallel_with | `tech:capability/ontology-method-coaching` | Both used at stage 3, "Coaching in the ontology methods", with no order given (written in the graph's direction) |
 | `tech:capability/ontology-method-coaching` | precedes | `pt:capability/ontology-bundle-setup` | Journey order (stage 3, then stage 4). Not `requires`: coaching is no condition of the team's work (guarantee 3) |
 
 ## Links

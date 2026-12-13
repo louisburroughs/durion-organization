@@ -4,7 +4,7 @@ template: dependency
 start: bss:capability/disagreement-mediation
 must_contain:
   - {node: bss:capability/team-coaching, via: parallel with}
-  - {node: pt:capability/tmlu-review, via: parallel with}
+  - {node: pt:capability/tmlu-review, via: precedes}
   - {node: pt:capability/member-removal-from-team, via: comes before}
 must_not_contain:
   - {node: pt:capability/member-removal-from-team, via: required by}
@@ -18,4 +18,4 @@ note: >-
   run is expected to return extra rows, among them requires edges to
   pt:capability/facilitation-and-mediation-requests and bss:capability/mediation-suitability-screening
   that Gaps 2 and 3 say were missing then; they are not failures. Flagged for retest. Triggers and
-  slot blocks removed.
+  slot blocks removed. The Board's contract-table decision of 13 December 2026 changed this edge in the graph (the parallel_with pair with TMLU review was removed as a duplicate, G2-290; TMLU review precedes Disagreement mediation stays); the expected sets follow it.

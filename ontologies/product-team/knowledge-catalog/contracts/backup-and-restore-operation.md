@@ -104,6 +104,8 @@ Edges within `pt:journey/production-environment-establishment` only. The edge to
 | --- | --- | --- | --- |
 | `pt:capability/backup-and-restore-operation` | requires | `pt:capability/production-infrastructure-operation` | Precondition 1 holds only because Production infrastructure operation has production running (its guarantee 1) |
 | `pt:capability/reliability-monitoring` | precedes | `pt:capability/backup-and-restore-operation` | Stage 3 before stage 4. Mere order |
+| `pt:capability/backup-and-restore-operation` | requires | `bss:capability/retention-schedule-management` | Outside this journey: disposal of product records held in production, backups included, rests on the published retention period (open register, FINAL-SET bss-039) |
+| `pt:capability/backup-and-restore-operation` | requires | `bss:capability/legal-hold-handling` | Outside this journey: disposal follows a fresh check for legal holds (open register, FINAL-SET bss-039) |
 
 ## Links
 

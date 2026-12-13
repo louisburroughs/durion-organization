@@ -1,0 +1,27 @@
+agent: bss-financial-advisory
+items:
+  - id: G1-007
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Finance 10 ("Credit and refund advice leaves the budget-tracking stage"); the pt graph has no uses edge from pt:journey/budget-tracking-and-variance to this capability
+    change: removed the row "pt:capability/commercial-results-reporting precedes bss:capability/credit-and-refund-advice" from bss contracts/credit-and-refund-advice.md. The other stage-order rows of that journey (from mgmt budget-spend-tracking, company-card-administration, employee-expense-reimbursement, bss team-usage-reporting, and to pt budget-tracking-and-variance) are still edges in the graphs, though by Finance 10 they should go too; left as they are, since the check does not flag them (removing them is a graph change for The Board)
+  - id: G2-137
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Financial Advisory 1; graph edge props cite it
+    change: in contracts/cost-driver-analysis.md (the from capability), the row's Edge cell "requires (proposed; the graph has parallel_with)" became "requires"; the same in contracts/product-p-l-reporting.md
+  - id: G2-155
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Financial Advisory 1; graph edge props cite it
+    change: in contracts/cost-driver-analysis.md the row's Edge cell "requires (proposed; ...)" became "requires". pricing-advice.md (the from capability) mentions it in prose only, outside its journey's table; not added
+  - id: G2-156
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Financial Advisory 5; graph edge props cite it
+    change: in contracts/product-p-l-reporting.md (the from capability) the row "budget-planning-advice precedes (proposed) product-p-l-reporting" was turned round to "product-p-l-reporting precedes budget-planning-advice", as in the graph
+  - id: G2-157
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Financial Advisory 5; graph edge props cite it
+    change: the row was turned round to "product-p-l-reporting precedes expense-advice" in contracts/product-p-l-reporting.md and contracts/expense-advice.md
+  - id: G2-158
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Financial Advisory 11; graph edge props cite it
+    change: in contracts/product-results-explanation.md the row's Edge cell "precedes (proposed; replaces ...)" became "precedes". profit-participation-calculation.md (the from capability) lists only new-product-economics edges; not added
+conflicts: []

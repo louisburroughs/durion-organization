@@ -1,0 +1,106 @@
+agent: bss-data-management-security
+items:
+- id: U-001
+  check: unreadable
+  contract: ontologies/business-support/knowledge-catalog/contracts/access-provisioning.md
+  reason: 'edge type ''triggered by (graph edge: mgmt:capability/joiner-and-leaver-setup triggers this capability)'' is not one of requires, precedes, triggers, parallel_with'
+  row: '| Access provisioning | triggered by (graph edge: `mgmt:capability/joiner-and-leaver-setup` triggers this capability) | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | Business
+    Support domain map, Decisions from review, 4 December 2026: Workplace technology & support creates the accounts and issues the device as part of joiner setup, and joiner setup triggers access provisioning.
+    Both are used at stage 8, "Provision of devices and accounts" |'
+- id: G1-005
+  check: G1
+  contract: bss:catalog/contract/breach-notification
+  row: bss:capability/breach-notification requires bss:capability/security-incident-response
+  other_agents: []
+- id: G1-008
+  check: G1
+  contract: bss:catalog/contract/data-protection-impact-checks
+  row: bss:capability/data-protection-impact-checks parallel_with bss:capability/vendor-security-requirements
+  other_agents: []
+- id: G1-021
+  check: G1
+  contract: bss:catalog/contract/privacy-requirements-publication
+  row: bss:capability/privacy-requirements-publication precedes bss:capability/hiring-and-interviewing-training
+  other_agents:
+  - bss-people-enablement
+- id: G1-022
+  check: G1
+  contract: bss:catalog/contract/privacy-requirements-publication
+  row: bss:capability/privacy-requirements-publication precedes bss:capability/onboarding-and-feedback-materials
+  other_agents:
+  - bss-people-enablement
+- id: G1-023
+  check: G1
+  contract: bss:catalog/contract/privacy-requirements-publication
+  row: bss:capability/privacy-requirements-publication precedes bss:capability/screening-criteria-definition
+  other_agents:
+  - bss-people-enablement
+- id: G1-024
+  check: G1
+  contract: bss:catalog/contract/privacy-requirements-publication
+  row: bss:capability/role-and-pay-framework-alignment precedes bss:capability/privacy-requirements-publication
+  other_agents:
+  - bss-people-enablement
+- id: G2-121
+  check: G2
+  edge: bss:capability/access-revocation parallel_with mgmt:capability/joiner-and-leaver-setup
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-126
+  check: G2
+  edge: bss:capability/breach-notification precedes bss:capability/renewal-and-exit-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-127
+  check: G2
+  edge: bss:capability/breach-notification precedes bss:capability/sourcing-options-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-128
+  check: G2
+  edge: bss:capability/breach-notification precedes bss:capability/vendor-dependency-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-129
+  check: G2
+  edge: bss:capability/breach-notification precedes pt:capability/team-vendor-management
+  other_agents:
+  - pt-finance
+- id: G2-163
+  check: G2
+  edge: bss:capability/restricted-repository-management parallel_with bss:capability/access-provisioning
+  other_agents: []
+- id: G2-164
+  check: G2
+  edge: bss:capability/restricted-repository-management precedes bss:capability/access-review
+  other_agents: []
+- id: G2-165
+  check: G2
+  edge: bss:capability/security-incident-response precedes bss:capability/renewal-and-exit-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-166
+  check: G2
+  edge: bss:capability/security-incident-response precedes bss:capability/sourcing-options-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-167
+  check: G2
+  edge: bss:capability/security-incident-response precedes bss:capability/vendor-dependency-advice
+  other_agents:
+  - bss-procurement-advisory
+- id: G2-168
+  check: G2
+  edge: bss:capability/security-incident-response precedes pt:capability/team-vendor-management
+  other_agents:
+  - pt-finance
+- id: G2-172
+  check: G2
+  edge: bss:capability/vulnerability-tracking parallel_with tech:capability/dependency-watch-tooling
+  other_agents:
+  - tech-delivery-practices-tooling
+- id: G2-173
+  check: G2
+  edge: bss:capability/vulnerability-tracking triggers tech:capability/component-advisory-and-withdrawal
+  other_agents:
+  - tech-architecture-standards

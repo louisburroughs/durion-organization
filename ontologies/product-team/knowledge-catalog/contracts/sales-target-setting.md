@@ -91,7 +91,7 @@ Edges within `bss:journey/method-application-help` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/goal-and-measure-setting-methods` | precedes | `pt:capability/sales-target-setting` | Stage 2 before stage 3. Not `requires`: the team needs no method to set targets (Business Support context map, design principles 1 and 2) |
-| `pt:capability/sales-target-setting` | parallel_with | `pt:capability/marketing-goal-setting` | Same stage (3); no source orders them |
+| `pt:capability/marketing-goal-setting` | parallel_with | `pt:capability/sales-target-setting` | Same stage (3); no source orders them. Written in the graph edge's direction |
 | `pt:capability/sales-target-setting` | parallel_with | `pt:capability/market-and-competitor-analysis` | Same stage (3); no source makes either use the other's output |
 
 Not reported: edges to the stage 4 referrals (conditional on a question arising); `pt:capability/consensus-decision-making` and `pt:capability/revenue-expectation-forecasting` (not capabilities of this journey; in `pt:journey/commercial-goal-setting` this capability precedes both).

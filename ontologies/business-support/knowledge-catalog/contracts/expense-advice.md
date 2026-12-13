@@ -98,7 +98,7 @@ Edges within `bss:journey/budget-planning-advice` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/expense-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | Product results are used when the team has them and are no longer a precondition (Financial Advisory 5) |
+| `bss:capability/product-p-l-reporting` | precedes | `bss:capability/expense-advice` | Product results come first when the team has them and are no longer a precondition (Financial Advisory 5; in the graph) |
 | `bss:capability/expense-advice` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Review of the draft budget"; two capabilities, one spend decision and the whole plan (Financial Advisory 4) |
 | `bss:capability/expense-advice` | precedes | `bss:capability/funding-and-phasing-options` | Stage 3 comes before stage 4. Not `triggers`: asking for alternatives is the team's choice (that contract's precondition 1) |
 | `bss:capability/expense-advice` | precedes | `pt:capability/operating-budget-planning` | Stage 3 comes before the team's decision at stage 5. The draft budget (precondition 3) comes from the same capability, which has started and not finished; not `requires`, to keep the stage order |

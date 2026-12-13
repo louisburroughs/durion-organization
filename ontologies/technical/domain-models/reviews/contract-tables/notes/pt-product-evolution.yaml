@@ -1,0 +1,39 @@
+agent: pt-product-evolution
+items:
+  - id: G1-091
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Evolution 7 (ideas from a customer need or a scope review go straight to New product & ontology proposals); opportunity assessment contract, precondition 1 and its own table row; graph edge new-product-idea-referral precedes opportunity-assessment
+    change: in new-product-idea-referral.md, rewrote the row as New product idea referral precedes Opportunity assessment (was opportunity-assessment requires the referral)
+  - id: G1-092
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Evolution 7; graph edge new-product-idea-referral precedes proposed-ontology-drafting; proposed ontology drafting contract's own row
+    change: in new-product-idea-referral.md, rewrote the row as New product idea referral precedes Proposed ontology drafting (was proposed-ontology-drafting requires the referral)
+  - id: G1-094
+    verdict: graph-change
+    basis: pt decisions-steward-survey.md, pt-111 (Option B, chosen by The Board; readings confirmed, row 15) - "where the team leaves the vendor the plan hands over to pt:capability/team-vendor-exit-planning"; product continuity planning contract, guarantee 8
+    change: add the edge pt:capability/product-continuity-planning triggers pt:capability/team-vendor-exit-planning. The link is decided; the edge type is the contract's reading (pt-111 says "hands over"; exit planning starts only on the team's consensus), so The Board should confirm triggers rather than precedes
+  - id: G1-095
+    verdict: table-fixed
+    basis: graph edge pt:capability/product-handover parallel_with bss:capability/access-revocation (Product Evolution 15); product handover contract, guarantee 7
+    change: in product-handover.md, rewrote the row with product-handover as the from capability, matching the graph's direction
+  - id: G1-096
+    verdict: graph-change
+    basis: pt decisions-steward-survey.md, Product Evolution 12 (a contract is ended only on a prepared, approved and signed notice); product retirement execution contract, precondition 2
+    change: add the edge pt:capability/product-retirement-execution requires bss:capability/contract-ending-and-transfer-support (the graph has no edge between them; the earlier precedes from that capability is already gone)
+  - id: G1-098
+    verdict: table-fixed
+    basis: graph edge pt:capability/new-venture-proposal requires pt:capability/proposed-ontology-drafting; new venture proposal contract, precondition 1 and its table row ("A new product starts with a proposed ontology", context map)
+    change: in proposed-ontology-drafting.md, removed the precedes row to New venture proposal and added a line pointing to the new venture proposal contract, which reports the requires edge; whether every proposal needs a proposed ontology stays open (new venture proposal open question 2; drafting entry open question 9). Also rewrote the unreadable Edge cell "precedes (replacing requires)" on the referral row as plain precedes, and joined the two halves of the table
+  - id: G2-262
+    verdict: table-fixed
+    basis: graph edge props (steward survey Finance 15; pt:journey/team-vendor-exit, stage 1 before stage 2)
+    change: added the row key-dependency-tracking precedes bss:capability/renewal-and-exit-advice to key-dependency-tracking.md
+  - id: G2-265
+    verdict: table-fixed
+    basis: pt decisions-steward-survey.md, Product Evolution 7; graph edge
+    change: the row now reads New product idea referral precedes Proposed ontology drafting in both new-product-idea-referral.md (from side) and proposed-ontology-drafting.md
+  - id: G2-277
+    verdict: table-fixed
+    basis: Product Evolution 15; graph edge
+    change: same row as G1-095, now written from product-handover in product-handover.md
+conflicts: []

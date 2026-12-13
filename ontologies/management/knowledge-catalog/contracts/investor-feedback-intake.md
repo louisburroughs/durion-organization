@@ -79,7 +79,7 @@ Edges to capabilities of `mgmt:journey/corporate-strategy-cycle` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Investor feedback intake | requires | Investor feedback handling (`mgmt:capability/investor-feedback-handling`) | Precondition 1: there is feedback to take in only because Existing investor relations collected it and handed it over (context map, Existing investor relations to Strategy, "Investor feedback") |
+| Investor feedback handling (`mgmt:capability/investor-feedback-handling`) | triggers | Investor feedback intake | Precondition 1: there is feedback to take in only because Existing investor relations collected it and handed it over; the hand-over starts the intake (context map, Existing investor relations to Strategy, "Investor feedback"; the graph's edge, stage 2). Retyped from "Investor feedback intake requires" (contract-tables review, 13 December 2026) |
 | Investor feedback intake | precedes | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | Stage 2 before stage 5: the feedback informs the drafting (guarantee 1). Not `requires`: theme setting takes it "when there is any" |
 
 ## Links

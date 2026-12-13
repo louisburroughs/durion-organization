@@ -91,10 +91,11 @@ Only edges to capabilities of `bss:journey/trade-compliance-advice`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/trade-compliance-advice` | precedes | `pt:capability/product-trade-classification` | Advice at stage 2, classification at stage 3 (`bss:journey/trade-compliance-advice`); in `pt:journey/product-trade-classification` advice (stage 3) comes before classification and recording (stage 4). Not `requires`: the team classifies with or without advice (input needed only "when the team asked for it") |
-| `pt:capability/product-trade-classification` | precedes | `mgmt:capability/trade-compliance-programme` | Classification at stage 3, the programme at stage 4; in `pt:journey/product-trade-classification` the hand-over to Compliance and its recording (stage 5) follow the team's recording (stage 4). What the programme does with it is open |
+| `pt:capability/product-trade-classification` | requires | `mgmt:capability/trade-compliance-programme` | A team classifies its product under the published programme, with the guidance it publishes (`mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance` point 2; `pt:journey/product-trade-classification` stage 1 before stage 4; the graph's edge) |
+| `pt:capability/product-trade-classification` | precedes (proposal, not decided) | `mgmt:capability/trade-compliance-programme` | Not in the graph, which has the `requires` above in the opposite order. Classification at stage 3, the programme at stage 4; in `pt:journey/product-trade-classification` the hand-over to Compliance and its recording (stage 5) follow the team's recording (stage 4). What the programme does with it is open |
 | `pt:capability/product-trade-classification` | precedes | `mgmt:capability/sanctions-and-export-screening` | Stage 3 before stage 4; the screening contract needs "the product's classification" but says how it is used is open, so not `requires` |
 
-No edge is reported to the programme's publication of classification guidance (`pt:journey/product-trade-classification`, stage 1): it would run the other way from the edge above and no source says whether the guidance is a precondition (precondition 4, open).
+The programme's publication of classification guidance (`pt:journey/product-trade-classification`, stage 1) is the `requires` row above, on the basis of the Compliance policy's point 2; whether precondition 4 makes it a hard precondition is still open.
 
 ## Links
 

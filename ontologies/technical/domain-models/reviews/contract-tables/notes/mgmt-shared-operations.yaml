@@ -1,0 +1,39 @@
+agent: mgmt-shared-operations
+items:
+  - id: G1-054
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 4 and 5, and mgmt-072 (the requires edge from mandatory-cross-team-change-coordination to consensus-decision-making stands; no edge from consensus to the exit)
+    change: replaced the row "consensus-decision-making precedes mandatory-cross-team-change-coordination" with "mandatory-cross-team-change-coordination requires consensus-decision-making" in the mandatory-cross-team-change-coordination contract
+  - id: G1-075
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 12 (the owning function states and accepts requirements before sourcing); graph edge vendor-sourcing-and-selection requires workplace-technology-planning
+    change: replaced the row "workplace-technology-planning precedes vendor-sourcing-and-selection" with "vendor-sourcing-and-selection requires workplace-technology-planning" in the workplace-technology-planning contract
+  - id: G2-190
+    verdict: table-fixed
+    basis: open-register-3/FINAL-SET.md, mgmt3-042 option B (a device not returned goes to Employment & separation; only device id and asset status come back); cross-domain contract workplace-technology-support-to-employment-separation-device-not-returned
+    change: added the row "device-provisioning-and-lifecycle triggers offboarding" to the device-provisioning-and-lifecycle contract
+  - id: G2-201
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 14 (no account closed, licence released or device wiped until the legal hold check clears)
+    change: added the row "joiner-and-leaver-setup requires bss:capability/legal-hold-handling" to the joiner-and-leaver-setup contract; the legal-hold-handling contract does not list the link, no disagreement
+  - id: G2-202
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 14 (a sole-held account goes into break-glass custody first)
+    change: added the row "joiner-and-leaver-setup triggers break-glass-access-custody" to the joiner-and-leaver-setup contract
+  - id: G2-203
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 13 (a missing licence starts a corporate purchase and set-up waits for it)
+    change: added the row "joiner-and-leaver-setup triggers corporate-purchasing" to the joiner-and-leaver-setup contract
+  - id: G2-204
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 4 and 5, and mgmt-072
+    change: covered by the G1-054 fix; the mandatory-cross-team-change-coordination contract now lists "requires consensus-decision-making"
+  - id: G2-229
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 11 (lasting shortfalls feed an agreement change)
+    change: added the row "service-performance-review triggers service-agreement-management" to the service-performance-review contract (beside the existing requires row)
+  - id: G2-238
+    verdict: table-fixed
+    basis: Management decisions-steward-survey.md, Shared Operations 12
+    change: added the row "vendor-sourcing-and-selection requires workplace-technology-planning" to the vendor-sourcing-and-selection contract, marked as outside the benefits journey the table otherwise covers
+conflicts: []

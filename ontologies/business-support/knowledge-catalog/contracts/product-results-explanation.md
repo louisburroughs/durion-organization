@@ -108,7 +108,7 @@ Edges within `bss:journey/profit-rule-or-limit-change-impact` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/profit-participation-calculation` | precedes (proposed; replaces the graph's `product-results-explanation requires profit-participation-calculation`) | `bss:capability/product-results-explanation` | A calculated participation is required only for a profit-rule change, not for a change to the pricing limit (Financial Advisory 11), so the edge cannot be `requires` for the journey as a whole; listed in the survey knock-on notes |
+| `bss:capability/profit-participation-calculation` | precedes | `bss:capability/product-results-explanation` | A calculated participation is required only for a profit-rule change, not for a change to the pricing limit (Financial Advisory 11), so the edge is not `requires` for the journey as a whole (in the graph) |
 | `bss:capability/pricing-advice` | precedes | `bss:capability/product-results-explanation` | Stage 2 comes before stage 3. Not `requires`: no source says what Pricing advice hands to the explanation (Open question 1) |
 | `bss:capability/budget-planning-advice` | precedes | `bss:capability/product-results-explanation` | Stage 2 comes before stage 3; the same |
 | `bss:capability/product-results-explanation` | precedes | `pt:capability/price-setting` | Stage 3 comes before stage 4. Not `requires`: the team may set its prices without the explanation (guarantee 4) |

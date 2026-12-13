@@ -1,0 +1,27 @@
+agent: tech-architecture-standards
+items:
+  - id: G1-119
+    verdict: table-fixed
+    basis: graph edge tech:capability/technical-risk-reporting triggers mgmt:capability/enterprise-risk-register (basis Management context map, Technical Team to Enterprise risk, "Technical risk"; tech:journey/technical-risk-reporting stage 2); contract guarantee 2; mgmt:catalog/contract/enterprise-risk-register lists the same row as triggers
+    change: changed the row's edge from precedes to triggers and rewrote its Why cell; the two contracts now agree
+  - id: G1-120
+    verdict: table-fixed
+    basis: graph edge tech:capability/billing-service-sourcing parallel_with tech:capability/vendor-and-licence-assessment (technical journey map, Sourcing and integrating the standard billing service, stage 2); same link, opposite direction
+    change: rewrote the row in the graph's direction (Billing service sourcing parallel_with Vendor and licence assessment)
+  - id: G2-295
+    verdict: table-fixed
+    basis: tech:catalog/contract/component-maintenance-and-release precondition 1; tech:catalog/contract/component-intake guarantee 1 (the graph edge's own basis)
+    change: added the row Component maintenance and release requires Component intake to the component-maintenance-and-release contract
+  - id: G2-297
+    verdict: table-fixed
+    basis: technical decisions-steward-survey.md, open register tech-048 (the design system is released in Component maintenance and release; design-system-maintenance checks design quality before the release approval)
+    change: added the row Design system maintenance precedes Component maintenance and release to the design-system-maintenance contract (from side), and the same row to the component-maintenance-and-release contract
+  - id: G2-303
+    verdict: graph-change
+    basis: technical decisions-steward-survey.md, Architecture & Standards 13 (Supplier risk and exit planning feeds findings into the watch); the Management graph already holds mgmt:capability/supplier-risk-and-exit-planning precedes tech:capability/recommended-component-watch on that basis; the watch contract lists that precedes row and says it replaces the earlier parallel_with
+    change: remove the stale edge tech:capability/recommended-component-watch parallel_with mgmt:capability/supplier-risk-and-exit-planning from the Technical graph (it contradicts the decided precedes edge); needs agreement from mgmt-shared-operations, whose contract (supplier-risk-and-exit-planning, outputs) is consistent with precedes
+  - id: G2-304
+    verdict: table-fixed
+    basis: technical decisions-steward-survey.md, open register tech-049 (pattern-catalog-curation decides to revise or withdraw the matching pattern on notice from reference-architecture-publication)
+    change: added the row Reference architecture publication triggers Pattern catalog curation to the reference-architecture-publication contract
+conflicts: []

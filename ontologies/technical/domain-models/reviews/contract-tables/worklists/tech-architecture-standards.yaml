@@ -1,0 +1,30 @@
+agent: tech-architecture-standards
+items:
+- id: G1-119
+  check: G1
+  contract: tech:catalog/contract/technical-risk-reporting
+  row: tech:capability/technical-risk-reporting precedes mgmt:capability/enterprise-risk-register
+  other_agents:
+  - mgmt-risk-compliance
+- id: G1-120
+  check: G1
+  contract: tech:catalog/contract/vendor-and-licence-assessment
+  row: tech:capability/vendor-and-licence-assessment parallel_with tech:capability/billing-service-sourcing
+  other_agents: []
+- id: G2-295
+  check: G2
+  edge: tech:capability/component-maintenance-and-release requires tech:capability/component-intake
+  other_agents: []
+- id: G2-297
+  check: G2
+  edge: tech:capability/design-system-maintenance precedes tech:capability/component-maintenance-and-release
+  other_agents: []
+- id: G2-303
+  check: G2
+  edge: tech:capability/recommended-component-watch parallel_with mgmt:capability/supplier-risk-and-exit-planning
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-304
+  check: G2
+  edge: tech:capability/reference-architecture-publication triggers tech:capability/pattern-catalog-curation
+  other_agents: []

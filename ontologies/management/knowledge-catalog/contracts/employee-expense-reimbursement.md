@@ -103,6 +103,7 @@ Edges to other capabilities of the journey *Setting and managing the team's oper
 | --- | --- | --- | --- |
 | Employee expense reimbursement | parallel_with | Company card administration (`mgmt:capability/company-card-administration`) | Both are in stage 3; no source makes one wait for the other |
 | Employee expense reimbursement | triggers | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | A reimbursed expense is passed on for recording by team (graph edge; context map: "Every payment is recorded"); stage 3 to stage 4 |
+| Employee expense reimbursement | requires | Financial fraud controls (`mgmt:capability/financial-fraud-controls`) | A held payment or claim is released by a role other than the requester (steward survey Finance & Investor Relations 9) |
 | Team spend reporting (`mgmt:capability/team-spend-reporting`) | requires | Employee expense reimbursement | Its precondition 2 (the spend that belongs to the team is recorded in its books) names this capability's description as what produces the expense spend; stage 4 |
 
 The edge with Team purchase payment (`parallel_with`) is in that capability's contract. No edge is reported to Operating budget management (`bss:capability/operating-budget-management`, stage 3): whether the team confirms a claim is open.

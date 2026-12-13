@@ -131,7 +131,7 @@ Edges in `pt:journey/product-transfer` implied by Product Evolution 14 and 15, t
 | `pt:capability/product-handover` | requires | `pt:capability/catalog-version-history` | The complete version history (precondition 3; guarantee 8) |
 | `pt:capability/product-handover` | requires | `pt:capability/on-call-and-operating-procedures` | Approved runbooks and receiving members on call (precondition 3). In the Product Team graph (basis Product Evolution 14); confirmed for a transfer's handover only, not for the cover handover (open register 2, Q-049) |
 | `pt:capability/product-handover` | requires | `bss:capability/access-provisioning` | Receiving members' production access, granted by Identity & access management (precondition 3; guarantee 7) |
-| `bss:capability/access-revocation` | parallel_with | `pt:capability/product-handover` | The handing-over team's access is revoked after the overlap (guarantee 7) |
+| `pt:capability/product-handover` | parallel_with | `bss:capability/access-revocation` | The handing-over team's access is revoked after the overlap (guarantee 7); both teams hold on-call and access for an overlap during a transfer (Product Evolution 15; graph edge, written from this capability) |
 
 ## Links
 

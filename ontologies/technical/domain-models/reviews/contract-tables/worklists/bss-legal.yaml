@@ -1,0 +1,71 @@
+agent: bss-legal
+items:
+- id: G1-009
+  check: G1
+  contract: bss:catalog/contract/dispute-case-support
+  row: bss:capability/dispute-case-support parallel_with mgmt:capability/lawsuit-and-claim-intake
+  other_agents:
+  - mgmt-risk-compliance
+- id: G1-011
+  check: G1
+  contract: bss:catalog/contract/legal-obligation-tracking
+  row: bss:capability/legal-obligation-tracking precedes bss:capability/contract-template-maintenance
+  other_agents: []
+- id: G1-012
+  check: G1
+  contract: bss:catalog/contract/legal-obligation-tracking
+  row: bss:capability/legal-obligation-tracking precedes bss:capability/privacy-requirements-publication
+  other_agents:
+  - bss-data-management-security
+- id: G1-013
+  check: G1
+  contract: bss:catalog/contract/licence-clearance-recording
+  row: bss:capability/open-source-licence-advice triggers bss:capability/licence-clearance-recording
+  other_agents: []
+- id: G2-133
+  check: G2
+  edge: bss:capability/contract-drafting requires mgmt:capability/sanctions-and-export-screening
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-134
+  check: G2
+  edge: bss:capability/contract-negotiation-support precedes bss:capability/contract-drafting
+  other_agents: []
+- id: G2-135
+  check: G2
+  edge: bss:capability/contract-obligation-advice triggers mgmt:capability/lawsuit-and-claim-intake
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-136
+  check: G2
+  edge: bss:capability/contract-template-maintenance requires bss:capability/legal-obligation-tracking
+  other_agents: []
+- id: G2-141
+  check: G2
+  edge: bss:capability/dispute-case-support requires mgmt:capability/lawsuit-and-claim-intake
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-146
+  check: G2
+  edge: bss:capability/ip-registration-preparation requires mgmt:capability/ip-ownership-and-assignment-approval
+  other_agents:
+  - mgmt-strategy-governance
+- id: G2-147
+  check: G2
+  edge: bss:capability/legal-obligation-tracking triggers mgmt:capability/obligations-register-publication
+  other_agents:
+  - mgmt-risk-compliance
+- id: G2-152
+  check: G2
+  edge: bss:capability/outside-counsel-engagement requires bss:capability/signature-routing
+  other_agents: []
+- id: G2-153
+  check: G2
+  edge: bss:capability/outside-counsel-engagement triggers bss:capability/consensus-decision-making
+  other_agents:
+  - bss-team-management
+- id: G2-169
+  check: G2
+  edge: bss:capability/signature-routing requires mgmt:capability/signing-authority-register
+  other_agents:
+  - mgmt-strategy-governance

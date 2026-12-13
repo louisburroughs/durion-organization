@@ -101,6 +101,7 @@ Report only; proposed, not in a graph (the second row is already a typed edge in
 | `pt:capability/new-member-onboarding` | precedes | `pt:capability/tmlu-negotiation` | Precondition 1: the new member is passed on to negotiate first commitments (that contract's guarantee 2); `mgmt:journey/product-team-rebuild`, stages 4 and 5. Not `requires`: a formed member may also be passed on by Team rebuild cooperation |
 | `pt:capability/tmlu-negotiation` | parallel_with | `bss:capability/tmlu-commitment-negotiation-support` | Guarantee 3: same stage (stage 5), the facilitation supports the negotiation while it is open; both context maps, "TMLU negotiation & reviews" |
 | `pt:capability/tmlu-negotiation` | precedes | `pt:capability/member-selection-and-hiring` | Stage 5 before stage 6 of `mgmt:journey/product-team-rebuild`; mere order. No source makes agreed TMLUs a condition of the return of hiring (open question 8) |
+| `pt:capability/tmlu-negotiation` | precedes | `bss:capability/disagreement-mediation` | A disputed commitment goes to conflict coaching only after direct discussion and renegotiation (Business Support steward survey, Coaching & Advice 8, which folded TMLU commitment mediation into conflict coaching; open register bss-085 moved the edge here). Order only |
 
 ## Links
 

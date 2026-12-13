@@ -83,7 +83,7 @@ Strategy & Governance 12 settled the test for the return of hiring (the team can
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Product Team rebuilding | parallel_with | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | The team cooperates while it is rebuilt (journey stage 1; `mgmt:journey/product-team-rebuild`, stage 2; `pt:journey/team-rebuild`, stage 1) |
+| Product Team rebuilding | triggers | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | The rebuild starts the team's cooperation; retyped from `parallel_with` (Decided by The Board, 13 December 2026 (contract-table review, graph-change)). The team cooperates while it is rebuilt (journey stage 1; `mgmt:journey/product-team-rebuild`, stage 2; `pt:journey/team-rebuild`, stage 1) |
 | Product Team rebuilding | precedes | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | The team's own selection and hiring is resumed once rebuilt (graph edge to Membership & hiring; journey stage 5) |
 | Transfer candidate availability (`tech:capability/transfer-candidate-availability`) | parallel_with | Product Team rebuilding | A rebuild may draw on the view of members available for transfer, alongside new hires; not `requires`, since a team can also be rebuilt from new hires only (open register 3, tech3-030); listed for the graph |
 

@@ -1,0 +1,48 @@
+agent: pt-go-to-market
+items:
+- id: U-002
+  check: unreadable
+  contract: ontologies/product-team/knowledge-catalog/contracts/billing-service-configuration.md
+  reason: a capability it names is not a capability id or label
+  row: '| Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Agreed price and plan handover (Product Team) | Revenue collection & billing operations configures
+    what the team hands over (steward survey, Go-to-Market 5). Replaces the earlier `parallel_with` |'
+- id: G1-084
+  check: G1
+  contract: pt:catalog/contract/customer-screening-referral
+  row: pt:capability/customer-screening-referral triggers mgmt:capability/sanctions-and-export-screening
+  other_agents:
+  - mgmt-risk-compliance
+- id: G1-088
+  check: G1
+  contract: pt:catalog/contract/marketing-material-compliance-check
+  row: pt:capability/campaign-management requires pt:capability/marketing-material-compliance-check
+  other_agents: []
+- id: G1-100
+  check: G1
+  contract: pt:catalog/contract/revenue-expectation-forecasting
+  row: pt:capability/revenue-expectation-forecasting precedes pt:capability/operating-budget-planning
+  other_agents:
+  - pt-finance
+- id: G1-102
+  check: G1
+  contract: pt:catalog/contract/sales-target-setting
+  row: pt:capability/sales-target-setting parallel_with pt:capability/marketing-goal-setting
+  other_agents: []
+- id: G2-253
+  check: G2
+  edge: pt:capability/customer-analysis requires pt:capability/analytics-data-preparation
+  other_agents: []
+- id: G2-267
+  check: G2
+  edge: pt:capability/opportunity-management requires pt:capability/consensus-decision-making
+  other_agents:
+  - pt-management
+- id: G2-283
+  check: G2
+  edge: pt:capability/sales-channel-selection precedes pt:capability/consensus-decision-making
+  other_agents:
+  - pt-management
+- id: G2-292
+  check: G2
+  edge: pt:capability/usage-analysis requires pt:capability/analytics-data-preparation
+  other_agents: []

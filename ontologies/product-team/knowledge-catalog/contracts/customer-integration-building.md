@@ -101,6 +101,7 @@ Edges within `pt:journey/customer-environment-setup`. Report only; proposed, not
 | `pt:capability/customer-integration-building` | requires | `pt:capability/customer-onboarding` | Precondition 1 holds only because Customer onboarding stated the integrations (stage 1; graph edge to Customer onboarding & education) |
 | `pt:capability/customer-integration-building` | requires | `pt:capability/customer-environment-and-data-migration` | Precondition 2 holds only because that capability provided the environment the integrations run in (its contract's output; graph edge to DevOps) |
 | `pt:capability/customer-integration-building` | precedes | `pt:capability/billing-integration-operation` | Stage 4 before stage 5. Mere order |
+| `pt:capability/customer-integration-building` | requires | `pt:capability/release-deployment` | Every change bound for production, customer integrations included, is deployed through Release deployment before hand-back (decisions-steward-survey, Product Development 9; the graph's edge) |
 
 Not yet in the graph (Product Development 9): a release stage in `pt:journey/customer-environment-setup` before the hand-back, using `pt:capability/release-deployment`; `pt:capability/customer-integration-building` precedes `pt:capability/release-deployment`, and `pt:capability/customer-onboarding` (hand-back) requires `pt:capability/release-deployment`.
 

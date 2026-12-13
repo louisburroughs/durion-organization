@@ -90,9 +90,9 @@ Edges inside `mgmt:journey/product-sale-or-spin-off`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Corporate communications | requires | Disclosure policy (`mgmt:capability/disclosure-policy`) | Precondition 3: a communication is released only when it has passed the disclosure gate, whose Governance half is the check against the disclosure policy (both in stage 7) |
-| Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | precedes | Corporate communications | The sale is decided and led from stage 1; it is announced in stage 7, after signature (Strategy & Governance 9). The graph's edge to the signature is in the graph notes of the Strategy & Governance pass 1 |
+| Corporate communications | requires | Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | The sale is decided and led from stage 1; it is announced in stage 7, after signature: nothing is announced before signature (Strategy & Governance 9; the graph's edge). Retyped from "Product sale and spin-off precedes" (contract-tables review, 13 December 2026) |
 
-The edge from Above-limit contract signature (precedes) is in that capability's contract.
+The edge to Above-limit contract signature (this capability `requires` it) is in that capability's contract.
 
 ## Links
 

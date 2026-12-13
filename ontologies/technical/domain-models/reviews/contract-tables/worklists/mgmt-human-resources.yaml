@@ -1,0 +1,160 @@
+agent: mgmt-human-resources
+items:
+- id: G1-037
+  check: G1
+  contract: mgmt:catalog/contract/bonus-payout
+  row: pt:capability/bonus-structure-design precedes mgmt:capability/bonus-payout
+  other_agents:
+  - pt-finance
+- id: G1-040
+  check: G1
+  contract: mgmt:catalog/contract/complaint-investigation
+  row: mgmt:capability/complaint-investigation parallel_with mgmt:capability/complainant-protection-and-support
+  other_agents: []
+- id: G1-044
+  check: G1
+  contract: mgmt:catalog/contract/employment-agreements
+  row: mgmt:capability/employment-agreements precedes mgmt:capability/employment-eligibility-verification
+  other_agents: []
+- id: G1-045
+  check: G1
+  contract: mgmt:catalog/contract/employment-eligibility-verification
+  row: mgmt:capability/employment-eligibility-verification parallel_with mgmt:capability/pre-employment-background-check
+  other_agents: []
+- id: G1-049
+  check: G1
+  contract: mgmt:catalog/contract/hiring-procedures
+  row: bss:capability/preliminary-candidate-screening requires mgmt:capability/hiring-procedures
+  other_agents:
+  - bss-people-enablement
+- id: G1-053
+  check: G1
+  contract: mgmt:catalog/contract/leave-administration
+  row: mgmt:capability/leave-administration parallel_with mgmt:capability/termination-execution
+  other_agents: []
+- id: G1-055
+  check: G1
+  contract: mgmt:catalog/contract/offboarding
+  row: mgmt:capability/benefits-administration precedes mgmt:capability/offboarding
+  other_agents: []
+- id: G1-056
+  check: G1
+  contract: mgmt:catalog/contract/offboarding
+  row: mgmt:capability/payroll-processing precedes mgmt:capability/offboarding
+  other_agents: []
+- id: G1-067
+  check: G1
+  contract: mgmt:catalog/contract/role-and-pay-frameworks
+  row: mgmt:capability/role-and-pay-frameworks parallel_with mgmt:capability/hiring-procedures
+  other_agents: []
+- id: G1-068
+  check: G1
+  contract: mgmt:catalog/contract/role-competency-definition
+  row: mgmt:capability/role-competency-definition precedes mgmt:capability/role-and-pay-frameworks
+  other_agents: []
+- id: G1-072
+  check: G1
+  contract: mgmt:catalog/contract/termination-execution
+  row: mgmt:capability/termination-execution triggers mgmt:capability/benefits-administration
+  other_agents: []
+- id: G1-073
+  check: G1
+  contract: mgmt:catalog/contract/termination-execution
+  row: mgmt:capability/termination-execution triggers mgmt:capability/payroll-processing
+  other_agents: []
+- id: G1-074
+  check: G1
+  contract: mgmt:catalog/contract/workforce-planning
+  row: mgmt:capability/workforce-planning requires mgmt:capability/capital-allocation
+  other_agents:
+  - mgmt-finance-investor-relations
+- id: G2-194
+  check: G2
+  edge: mgmt:capability/employment-eligibility-verification precedes mgmt:capability/employment-agreements
+  other_agents: []
+- id: G2-195
+  check: G2
+  edge: mgmt:capability/engagement-measurement precedes mgmt:capability/retention-risk-review
+  other_agents: []
+- id: G2-196
+  check: G2
+  edge: mgmt:capability/exit-feedback-collection precedes bss:capability/access-revocation
+  other_agents:
+  - bss-data-management-security
+- id: G2-197
+  check: G2
+  edge: mgmt:capability/exit-feedback-collection precedes mgmt:capability/retention-risk-review
+  other_agents: []
+- id: G2-205
+  check: G2
+  edge: mgmt:capability/new-hire-intake triggers bss:capability/hiring-under-corporate-procedures
+  other_agents:
+  - bss-team-management
+- id: G2-206
+  check: G2
+  edge: mgmt:capability/new-hire-intake triggers mgmt:capability/team-hiring-within-procedures
+  other_agents:
+  - mgmt-team-management
+- id: G2-207
+  check: G2
+  edge: mgmt:capability/new-hire-intake triggers tech:capability/hiring-within-corporate-procedures
+  other_agents:
+  - tech-team-management
+- id: G2-211
+  check: G2
+  edge: mgmt:capability/offboarding triggers mgmt:capability/device-provisioning-and-lifecycle
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-212
+  check: G2
+  edge: mgmt:capability/offboarding triggers mgmt:capability/joiner-and-leaver-setup
+  other_agents:
+  - mgmt-shared-operations
+- id: G2-213
+  check: G2
+  edge: mgmt:capability/offboarding triggers mgmt:capability/payroll-processing
+  other_agents: []
+- id: G2-214
+  check: G2
+  edge: mgmt:capability/offer-of-employment precedes mgmt:capability/pre-employment-background-check
+  other_agents: []
+- id: G2-223
+  check: G2
+  edge: mgmt:capability/retention-risk-review precedes mgmt:capability/aggregate-people-risk-reporting
+  other_agents: []
+- id: G2-224
+  check: G2
+  edge: mgmt:capability/retention-risk-review precedes mgmt:capability/benefits-programme-design
+  other_agents: []
+- id: G2-225
+  check: G2
+  edge: mgmt:capability/retention-risk-review precedes mgmt:capability/pay-and-reward-decisions
+  other_agents: []
+- id: G2-226
+  check: G2
+  edge: mgmt:capability/retention-risk-review precedes mgmt:capability/well-being-programmes
+  other_agents: []
+- id: G2-228
+  check: G2
+  edge: mgmt:capability/role-and-pay-frameworks requires mgmt:capability/role-competency-definition
+  other_agents: []
+- id: G2-233
+  check: G2
+  edge: mgmt:capability/termination-decision triggers bss:capability/tmlu-record-keeping
+  other_agents:
+  - bss-team-management
+- id: G2-234
+  check: G2
+  edge: mgmt:capability/termination-decision triggers mgmt:capability/member-tmlu-record-keeping
+  other_agents:
+  - mgmt-team-management
+- id: G2-235
+  check: G2
+  edge: mgmt:capability/termination-decision triggers pt:capability/tmlu-record-keeping
+  other_agents:
+  - pt-management
+- id: G2-236
+  check: G2
+  edge: mgmt:capability/termination-decision triggers tech:capability/tmlu-record-keeping
+  other_agents:
+  - tech-team-management

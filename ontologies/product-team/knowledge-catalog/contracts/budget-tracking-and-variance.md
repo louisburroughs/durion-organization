@@ -119,6 +119,7 @@ Edges within `pt:journey/budget-revision` only.
 | `pt:capability/budget-tracking-and-variance` | parallel_with | `pt:capability/revenue-and-cost-forecasting` | Both in stage 1, "Statement of the unplanned need and its cost"; no source shows either using the other's output |
 | `pt:capability/budget-tracking-and-variance` | precedes | `bss:capability/funding-and-phasing-options` | Stage 1 before stage 2. Mere order: nothing requires the team to ask for advice |
 | `pt:capability/budget-tracking-and-variance` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 1 before stage 2 |
+| `pt:capability/budget-tracking-and-variance` | requires | `mgmt:capability/team-and-consolidated-bookkeeping` | Revenue and cost actuals for the comparison come back from the books, and remaining budget is worked out from the latest actuals (steward survey, Finance 8). Not in this journey; listed for the graph |
 
 Not reported: `requires` on `pt:capability/operating-budget-planning` (it makes precondition 1 true, but in this journey it is used at stage 3, after this capability; the edge would contradict the stage order).
 

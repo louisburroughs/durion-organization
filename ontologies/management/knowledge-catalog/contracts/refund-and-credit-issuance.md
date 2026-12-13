@@ -96,7 +96,6 @@ Edges to other capabilities of the journey *Financial wind-down of a retired, so
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Product succession and retirement (`mgmt:capability/product-succession-and-retirement`) | precedes | Refund and credit issuance | Order only: stage 1 (receipt of the decision) before stage 2. The decision to retire is not the decision on a credit or refund, so no `requires` is reported |
 | Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | precedes | Refund and credit issuance | Order only: stage 1 before stage 2 |
 | Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Refund and credit issuance | *Proposed after Finance & Investor Relations 7*, replacing `parallel_with` (the graph is not changed here): billing ends only after the refunds are issued |
 | Refund and credit issuance | requires | Product succession and retirement (`mgmt:capability/product-succession-and-retirement`) | *Proposed after Finance & Investor Relations 7*, for the refunds of unused prepayments only: they are made under the retirement decision (precondition 4) |

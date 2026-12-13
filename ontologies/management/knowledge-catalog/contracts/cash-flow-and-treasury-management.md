@@ -88,7 +88,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Capital allocation (`mgmt:capability/capital-allocation`) | requires | Cash flow and treasury management | Its precondition 3 (a forecast of available cash and funding sources exists) holds only because this capability produced the approved forecast (capital allocation contract; journey stage 2) |
-| Cash flow and treasury management | requires | Credit facility management (`mgmt:capability/credit-facility-management`) | Precondition 4: the forecast takes in facility headroom (Finance & Investor Relations 4). Replaces the earlier `parallel_with`; not yet in the graph |
+| Cash flow and treasury management | requires | Credit facility management (`mgmt:capability/credit-facility-management`) | Precondition 4: the forecast takes in facility headroom (Finance & Investor Relations 4). Replaces the earlier `parallel_with` |
 | Investment case management (`mgmt:capability/investment-case-management`) | precedes | Cash flow and treasury management | Order only: stage 1 comes before stage 2 in the journey map; nothing is handed over |
 
 ## Links

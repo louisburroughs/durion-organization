@@ -89,7 +89,7 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Risk appetite setting (`mgmt:capability/risk-appetite-setting`) | precedes (Delegated limit setting `requires` it) | Delegated limit setting | The board-approved risk appetite is a precondition (precondition 3; Strategy & Governance 5); Risk appetite setting in Governance supplies it (open register item mgmt-066) |
-| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3. It gives Enterprise risk's input to the appetite; the appetite itself comes from Risk appetite setting |
+| Delegated limit setting | requires | Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | Stage 2 comes before stage 3. Risk assessment and treatment supplies the conditions the risk position requires (Risk & Compliance 3; the graph's edge); the appetite itself comes from Risk appetite setting. Retyped from "Risk assessment and treatment precedes" (contract-tables review, 13 December 2026) |
 | Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Delegated limit setting | The same |
 | Delegated limit setting | parallel_with | Reserved authority definition (`mgmt:capability/reserved-authority-definition`) | Both are in stage 3, "Drafting of the limits"; no source gives an order |
 | Delegated limit setting | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The limit is drafted (stage 3) before the decision (stage 4) |

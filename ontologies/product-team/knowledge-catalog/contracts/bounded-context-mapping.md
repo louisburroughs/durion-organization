@@ -91,6 +91,7 @@ Only capabilities of `pt:journey/existing-product-ontology-build` are listed.
 | --- | --- | --- | --- |
 | Strategic domain modeling (`pt:capability/strategic-domain-modeling`) | precedes | Bounded context mapping | Stage 7 before stage 8; guide 2 step 1 before step 2. Not `requires`: the lifecycle is iterative (rule 4) and precondition 1 asks only for a model, draft or agreed |
 | Bounded context mapping | parallel_with | Model decision record (`pt:capability/model-decision-record`) | Both at stage 8, no order; the record holds the reasons for context-boundary choices (graph description), including a departure's reason (precondition 3) |
+| Bounded context mapping | parallel_with | `tech:capability/domain-modeling-and-context-mapping-method` | Both at stage 8, "Drawing of the context map": the method and the capability run together (Technical steward survey, Knowledge Engineering 12) |
 | Bounded context mapping | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | Order only: the map drawn at stage 8 is agreed at stage 15, "Team agreement of the model" |
 
 Not reported: `tech:capability/reverse-engineer-existing-product` (also at stage 8) is the Technical Team's method; whether it is a condition of the drawing is not recorded.

@@ -99,7 +99,7 @@ Only edges between capabilities of `mgmt:journey/common-member-hiring`, and only
 | `mgmt:capability/common-vacancy-definition` | requires | `mgmt:capability/hiring-procedures` | Precondition 3: the vacancy is opened within the published procedures (stage 3) |
 | `mgmt:capability/common-vacancy-definition` | requires | `mgmt:capability/role-and-pay-frameworks` | Precondition 4: the vacancy is for a published role (stage 3) |
 | `mgmt:capability/common-hiring-within-corporate-procedures` | requires | `mgmt:capability/common-vacancy-definition` | The hand-over's precondition that the person was selected for a vacancy opened within corporate hiring procedures (Business Support contracts) |
-| `mgmt:capability/common-vacancy-definition` | precedes | `mgmt:capability/common-member-selection` | Stage 3 before stage 6; mere order |
+| `mgmt:capability/common-member-selection` | requires | `mgmt:capability/common-vacancy-definition` | A person is selected only for an opened vacancy (stage 3 before stage 6; Business Support member selection contract, the only team with a filler for that slot when the graph edge was drawn). Replaces an earlier `precedes` row |
 | `mgmt:capability/common-vacancy-definition` | precedes | `bss:capability/screening-criteria-definition` | Destination of the role's requirements when screening is requested; on request, so not required (stage 5) |
 
 ## Links

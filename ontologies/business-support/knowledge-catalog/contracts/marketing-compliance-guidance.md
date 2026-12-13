@@ -80,12 +80,11 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/marketing-template-provision` | precedes | `bss:capability/marketing-compliance-guidance` | Stage 2 (drafting) before stage 3 |
 | `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/legal-constraint-explanation` | Both at stage 3. The explanation is the source of the legal constraints (precondition 2); it now crosses on the widened row (bss3-041). The edge stays `parallel_with` as in the graph: Legal explains only on request, so the check does not always wait for it |
 | `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/privacy-requirements-publication` | Both at stage 3. The published requirements are the source of the privacy constraints (precondition 3); they now cross on the widened row (bss3-041). The edge stays `parallel_with` as in the graph: kept `parallel_with` (fourth open register, bss4-052), because the privacy requirements are needed only when a method or template touches personal data, and precondition 3 enforces that case |
 | `bss:capability/marketing-compliance-guidance` | precedes | `mgmt:capability/brand-usage-rules` | Stage 3 before stage 4; order only |
-| `bss:capability/marketing-method-library` | requires | `bss:capability/marketing-compliance-guidance` | Publication (stage 5) waits for this check to pass (guarantee 6; Marketing & Analytics Enablement 1). Replaces the graph's `precedes` from this capability to the library; not yet in the graph |
-| `bss:capability/marketing-template-provision` | requires | `bss:capability/marketing-compliance-guidance` | A template is published at stage 5 by its own capability only after this check passes (Marketing & Analytics Enablement 1 and 5). Not yet in the graph |
+| `bss:capability/marketing-method-library` | requires | `bss:capability/marketing-compliance-guidance` | Publication (stage 5) waits for this check to pass (guarantee 6; Marketing & Analytics Enablement 1). In the graph |
+| `bss:capability/marketing-template-provision` | requires | `bss:capability/marketing-compliance-guidance` | A template is drafted at stage 2 and published at stage 5 by its own capability only after this check passes (Marketing & Analytics Enablement 1 and 5). In the graph; replaces the earlier stage-2 `precedes` row for this pair |
 | `pt:capability/marketing-material-compliance-check` (new, proposed id) | requires | `bss:capability/marketing-compliance-guidance` | The team's own check of its material uses this guidance (Marketing & Analytics Enablement 8). Not yet in the Product Team graph; needs agreement from `pt-go-to-market` |
 | `bss:capability/marketing-compliance-guidance` | precedes | `pt:capability/marketing-materials-production` | Stage 3 before use by teams (stage 6). In `pt:journey/marketing-campaign` both sit at stage 3 (entry, open question 8) |
 

@@ -73,10 +73,11 @@ The first five codes are new with this contract; the first, third and fourth are
 
 ## Related capabilities
 
-Edges to capabilities of `pt:journey/price-and-plan-change`.
+Edges to capabilities of `pt:journey/price-and-plan-change`, and the edge that precondition 1 states.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
+| Customer analysis | requires | Analytics data preparation (`pt:capability/analytics-data-preparation`) | No findings without prepared data (precondition 1; error `pt.not-ready.analytics-data-not-prepared`) |
 | Customer analysis | parallel_with | Usage analysis (`pt:capability/usage-analysis`) | Both are stage 1 and neither needs the other |
 | Customer analysis | parallel_with | Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | As above |
 

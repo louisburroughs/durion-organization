@@ -74,7 +74,7 @@ Edges to capabilities of `bss:journey/member-hiring`. The last row rests on the 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team capacity planning (`bss:capability/team-capacity-planning`) | precedes | Staffing needs identification | Same stage here; in `bss:journey/capacity-and-staffing-review`, which this journey comes from, the comparison of demand with capacity (stage 1) comes before the staffing need (stage 2). Mere order: no source says which capability supplies the view in precondition 2 |
-| Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | precedes | Staffing needs identification | The same two stages; the graph relates this capability to Service usage & demand reporting as "source of demand". Mere order, for the same reason |
+| Staffing needs identification | requires | Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | Precondition 1: a view of the demand for the team's services exists, and it comes from Service usage & demand reporting, where this capability sits (Inputs, "The demand view"; graph edge of the same type). Replaces the earlier `precedes` row, which treated the pair as mere order |
 | Staffing needs identification | precedes | Operating budget management (`bss:capability/operating-budget-management`) | Guarantee 1: the stated need goes to the budget check (stage 1 before stage 2); the consensus on opening a vacancy follows the check, at stage 3 |
 
 ## Links

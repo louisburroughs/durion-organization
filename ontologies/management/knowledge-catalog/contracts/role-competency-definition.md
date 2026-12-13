@@ -82,7 +82,7 @@ Edges to capabilities of `mgmt:journey/new-role-request`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Role competency definition | precedes | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | Competencies are defined before the role is priced and published (`mgmt:journey/role-and-pay-framework-publication`, stage 2 before stages 3 and 6; `mgmt:journey/new-role-request`, stages 2 and 3 before stage 4). No precondition of the frameworks contract names the competencies, so not `requires` |
+| Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | requires | Role competency definition | Competencies are published with each role, so a role is published only with its competencies (Management steward survey, Human Resources 12); replaces the earlier `precedes` row |
 
 No edge is reported to the stage 1 capabilities (`bss:capability/vacancy-definition`, `mgmt:capability/membership-needs-assessment`, `pt:capability/member-selection-and-hiring`, `tech:capability/staffing-needs-planning`): the order holds only in this journey, which rests on an undecided question, and elsewhere a vacancy is defined for a role already published. No edge is reported to `bss:capability/role-and-pay-framework-alignment`: its contract requires the published frameworks, not the competencies as such.
 

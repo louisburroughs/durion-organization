@@ -102,6 +102,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/con
 | --- | --- | --- | --- |
 | Renewal management | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Stage 1 before stage 4; a renewal is brought to be agreed there (that contract's precondition 2). Not `requires`: that precondition also holds for a qualified opportunity |
 | Renewal management | precedes | Customer contract register (`pt:capability/customer-contract-register`) | Stage 1 before stage 6: the register is updated with the renewed terms. Mere order in this journey |
+| Renewal management | precedes | Subscription order handling (`pt:capability/subscription-order-handling`) | Outside the journey above: stage 1 before stage 4 of `pt:journey/contract-amendment`, where the subscription is renewed once the amendment is signed. Mere order (journey map, "Amending a customer contract for renewal or expansion"; graph edge of the same basis) |
 
 Not reported: an edge with Renewal and licence tracking (`mgmt:capability/renewal-and-licence-tracking`) or Team vendor management (`pt:capability/team-vendor-management`). All three are at stage 1, but for different contracts (a customer's, the corporation's, a team vendor's), as alternatives and not in parallel. None is reported with Renewal and exit advice (`bss:capability/renewal-and-exit-advice`): the journey's stage 2 records that renewal advice is framed for vendors only.
 

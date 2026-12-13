@@ -104,8 +104,8 @@ Edges within `pt:journey/production-environment-establishment` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/architecture-and-framework-selection` | precedes | `pt:capability/production-infrastructure-operation` | Stage 1 before stage 2. Mere order: no precondition of Production infrastructure operation names a recorded choice (`pt:catalog/contract/production-infrastructure-operation`) |
-
-Not yet in the graph (Product Development 16): Architecture and framework selection `precedes` Product purchasing (`pt:capability/product-purchasing`) and Outside service contracting (`pt:capability/outside-service-contracting`) for hosting and providers: the choice is made here, then bought. Needs agreement from `pt-finance`.
+| `pt:capability/architecture-and-framework-selection` | precedes | `pt:capability/product-purchasing` | Hosting and providers are an architecture choice made here, then bought through Purchasing & outside services (decisions-steward-survey, Product Development 16) |
+| `pt:capability/architecture-and-framework-selection` | precedes | `pt:capability/outside-service-contracting` | Same basis (Product Development 16) |
 
 ## Links
 

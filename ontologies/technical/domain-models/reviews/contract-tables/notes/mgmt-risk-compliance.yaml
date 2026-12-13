@@ -1,0 +1,64 @@
+agent: mgmt-risk-compliance
+items:
+  - id: G1-046
+    verdict: table-fixed
+    basis: graph edge payment-dispute-handling triggers escalated-chargeback-takeover (Management context map, Revenue collection & billing operations to Disputes & claims; mgmt domain map Decisions from review, "When does a card chargeback become a legal claim?"); the payment-dispute-handling contract lists the same triggers
+    change: rewrote the row in escalated-chargeback-takeover as "Payment dispute handling triggers Escalated chargeback takeover", replacing the earlier requires
+  - id: G1-047
+    verdict: graph-change
+    basis: pt decisions-steward-survey.md, Go-to-Market 17 (Lawsuit and claim intake records a handed-back chargeback as a claim on the hand-back alone); escalated-chargeback-takeover contract guarantee 1
+    change: add edge mgmt:capability/escalated-chargeback-takeover triggers mgmt:capability/lawsuit-and-claim-intake
+  - id: G1-050
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 14 (counsel and settlement follow the insurer's consent terms, checked through Insurance programme management); graph edge outside-counsel-instruction requires insurance-programme-management
+    change: in insurance-programme-management, replaced "Insurance programme management precedes Outside counsel instruction" with "Outside counsel instruction requires Insurance programme management" and added "Dispute settlement and resolution requires Insurance programme management" (both reported in those contracts)
+  - id: G1-052
+    verdict: graph-change
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 15 ("intake runs beside Legal's first reading"); lawsuit-and-claim-intake guarantee 8; bss dispute-case-support contract lists the same parallel_with
+    change: add edge mgmt:capability/lawsuit-and-claim-intake parallel_with bss:capability/dispute-case-support (or the reverse direction, as bss-legal's contract writes it)
+  - id: G1-059
+    verdict: table-fixed
+    basis: graph edge investor-pitching triggers outbound-disclosure-compliance-check (journey stage 3; Management context map section 3); the investor-pitching contract lists the same triggers
+    change: retyped the row in outbound-disclosure-compliance-check from requires to triggers
+  - id: G1-061
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 14; graph edge outside-counsel-instruction requires insurance-programme-management
+    change: in outside-counsel-instruction, replaced "Insurance programme management precedes Outside counsel instruction" with "Outside counsel instruction requires Insurance programme management" (also settles G2-215)
+  - id: G1-062
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 14 (counsel engaged through Corporate purchasing in Procurement); graph edge outside-counsel-instruction triggers corporate-purchasing
+    change: retyped the row in outside-counsel-instruction from parallel_with to triggers (also settles G2-216)
+  - id: G1-065
+    verdict: graph-change
+    basis: mgmt decisions-steward-survey.md, Finance & Investor Relations 4 ("a shortfall above appetite triggers the immediate report"); risk-appetite-reporting guarantee 6
+    change: retype edge mgmt:capability/cash-flow-and-treasury-management -> mgmt:capability/risk-appetite-reporting from precedes to triggers (the graph's basis still cites the older stage order)
+  - id: G1-066
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 3 (Risk assessment and treatment supplies the conditions the risk position requires); graph edge delegated-limit-setting requires risk-assessment-and-treatment
+    change: in risk-assessment-and-treatment, replaced "Risk assessment and treatment precedes Delegated limit setting" with "Delegated limit setting requires Risk assessment and treatment"; the delegated-limit-setting contract (mgmt-strategy-governance) still lists the old precedes
+  - id: G2-191
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 14; graph edge
+    change: added "Dispute settlement and resolution requires Insurance programme management" to dispute-settlement-and-resolution
+  - id: G2-192
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 13 (a settlement above a limit is signed in Governance); graph edge
+    change: added "Dispute settlement and resolution triggers Above-limit contract signature" to dispute-settlement-and-resolution, replacing the paragraph that called the edge proposed
+  - id: G2-210
+    verdict: table-fixed
+    basis: survey-knock-on/conflicts/OUTCOME.md, conflict 13; graph edge
+    change: added "Obligations register publication triggers Mandatory cross-team change coordination" to obligations-register-publication
+  - id: G2-215
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 14; graph edge
+    change: added "Outside counsel instruction requires Insurance programme management" to outside-counsel-instruction (replacing the old precedes row, see G1-061)
+  - id: G2-216
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 14; graph edge
+    change: retyped the existing parallel_with row in outside-counsel-instruction to triggers (see G1-062)
+  - id: G2-227
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 6 (a risk is entered in the register before it is assessed); graph edge
+    change: added "Risk assessment and treatment requires Enterprise risk register" to risk-assessment-and-treatment
+conflicts:
+  - "G1-066: the delegated-limit-setting contract (mgmt-strategy-governance) still lists Risk assessment and treatment precedes Delegated limit setting, against the graph's requires (Risk & Compliance 3) now listed in risk-assessment-and-treatment; same team, not cross-team, for mgmt-strategy-governance to fix in its own table."

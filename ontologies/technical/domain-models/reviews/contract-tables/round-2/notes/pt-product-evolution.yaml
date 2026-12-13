@@ -1,0 +1,6 @@
+agent: pt-product-evolution
+items:
+  - id: G2-178
+    verdict: table-fixed
+    basis: mgmt decisions-steward-survey.md, Finance & Investor Relations 8; Management graph edge mgmt:capability/company-card-administration requires pt:capability/product-retirement-execution (already applied, so the row's "to be applied in the graphs" was out of date); product retirement execution contract, guarantee 11
+    change: in ontologies/product-team/knowledge-catalog/contracts/product-retirement-execution.md, rewrote the row as Company card administration requires Product retirement execution (was product-retirement-execution precedes company-card-administration)

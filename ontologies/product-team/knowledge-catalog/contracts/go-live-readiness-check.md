@@ -79,7 +79,12 @@ None in the catalog. Guarantees 2 and 4 rest on the Product Development 6 decisi
 
 ## Related capabilities
 
-Edges in the Product Team graph: `go-live-readiness-check` `requires` `recovery-exercising` and `requires` `reliability-monitoring` (Product Development 6). Used at stage 6 of `pt:journey/production-environment-establishment`.
+Used at stage 6 of `pt:journey/production-environment-establishment`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/go-live-readiness-check` | requires | `pt:capability/recovery-exercising` | Before first customers, the check requires a passed recovery rehearsal (decisions-steward-survey, Product Development 6) |
+| `pt:capability/go-live-readiness-check` | requires | `pt:capability/reliability-monitoring` | Before first customers, the check requires working monitoring (decisions-steward-survey, Product Development 6) |
 
 ## Links
 

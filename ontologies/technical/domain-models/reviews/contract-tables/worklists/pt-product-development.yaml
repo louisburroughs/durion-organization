@@ -1,0 +1,141 @@
+agent: pt-product-development
+items:
+- id: G1-076
+  check: G1
+  contract: pt:catalog/contract/billing-integration-operation
+  row: pt:capability/billing-integration-operation parallel_with pt:capability/payment-terms-and-service-suspension
+  other_agents:
+  - pt-go-to-market
+- id: G1-077
+  check: G1
+  contract: pt:catalog/contract/billing-integration-operation
+  row: pt:capability/billing-integration-operation requires pt:capability/subscription-order-handling
+  other_agents:
+  - pt-go-to-market
+- id: G1-087
+  check: G1
+  contract: pt:catalog/contract/incident-response
+  row: pt:capability/incident-response triggers pt:capability/emergency-referral-and-response
+  other_agents:
+  - pt-management
+- id: G1-097
+  check: G1
+  contract: pt:catalog/contract/product-trade-classification
+  row: pt:capability/product-trade-classification precedes mgmt:capability/trade-compliance-programme
+  other_agents:
+  - mgmt-risk-compliance
+- id: G1-107
+  check: G1
+  contract: pt:catalog/contract/usability-testing
+  row: pt:capability/usability-testing precedes pt:capability/feature-implementation
+  other_agents: []
+- id: G2-242
+  check: G2
+  edge: pt:capability/architecture-and-framework-selection precedes pt:capability/outside-service-contracting
+  other_agents:
+  - pt-finance
+- id: G2-243
+  check: G2
+  edge: pt:capability/architecture-and-framework-selection precedes pt:capability/product-purchasing
+  other_agents:
+  - pt-finance
+- id: G2-244
+  check: G2
+  edge: pt:capability/backup-and-restore-operation requires bss:capability/legal-hold-handling
+  other_agents:
+  - bss-data-management-security
+- id: G2-245
+  check: G2
+  edge: pt:capability/backup-and-restore-operation requires bss:capability/retention-schedule-management
+  other_agents:
+  - bss-data-management-security
+- id: G2-254
+  check: G2
+  edge: pt:capability/customer-integration-building requires pt:capability/release-deployment
+  other_agents: []
+- id: G2-255
+  check: G2
+  edge: pt:capability/feature-implementation requires pt:capability/accessibility-design
+  other_agents: []
+- id: G2-256
+  check: G2
+  edge: pt:capability/feature-implementation requires pt:capability/automated-testing
+  other_agents: []
+- id: G2-257
+  check: G2
+  edge: pt:capability/feature-implementation requires pt:capability/usability-testing
+  other_agents: []
+- id: G2-258
+  check: G2
+  edge: pt:capability/go-live-readiness-check requires pt:capability/recovery-exercising
+  other_agents: []
+- id: G2-259
+  check: G2
+  edge: pt:capability/go-live-readiness-check requires pt:capability/reliability-monitoring
+  other_agents: []
+- id: G2-260
+  check: G2
+  edge: pt:capability/imposed-change-assessment requires pt:capability/change-impact-tracing
+  other_agents:
+  - pt-product-ontology
+- id: G2-261
+  check: G2
+  edge: pt:capability/incident-response triggers bss:capability/security-incident-response
+  other_agents:
+  - bss-data-management-security
+- id: G2-270
+  check: G2
+  edge: pt:capability/post-incident-review precedes pt:capability/secure-coding
+  other_agents: []
+- id: G2-271
+  check: G2
+  edge: pt:capability/post-incident-review triggers tech:capability/incident-practice-guidance
+  other_agents:
+  - tech-delivery-practices-tooling
+- id: G2-272
+  check: G2
+  edge: pt:capability/post-incident-review triggers tech:capability/release-and-roll-back-practice
+  other_agents:
+  - tech-delivery-practices-tooling
+- id: G2-273
+  check: G2
+  edge: pt:capability/product-design-system-upkeep precedes pt:capability/work-planning
+  other_agents:
+  - pt-management
+- id: G2-274
+  check: G2
+  edge: pt:capability/product-design-system-upkeep requires pt:capability/accessibility-design
+  other_agents: []
+- id: G2-275
+  check: G2
+  edge: pt:capability/product-design-system-upkeep requires pt:capability/customer-experience-design
+  other_agents:
+  - pt-customer-experience
+- id: G2-276
+  check: G2
+  edge: pt:capability/product-design-system-upkeep requires pt:capability/usability-testing
+  other_agents: []
+- id: G2-278
+  check: G2
+  edge: pt:capability/production-infrastructure-operation requires bss:capability/legal-hold-handling
+  other_agents:
+  - bss-data-management-security
+- id: G2-279
+  check: G2
+  edge: pt:capability/production-infrastructure-operation requires pt:capability/customer-environment-closure
+  other_agents: []
+- id: G2-281
+  check: G2
+  edge: pt:capability/reliability-monitoring triggers pt:capability/team-vendor-exit-planning
+  other_agents:
+  - pt-finance
+- id: G2-284
+  check: G2
+  edge: pt:capability/secure-coding requires bss:capability/security-incident-response
+  other_agents:
+  - bss-data-management-security
+- id: G2-291
+  check: G2
+  edge: pt:capability/usability-testing requires pt:capability/research-privacy-safeguards
+  other_agents:
+  - pt-product-ontology

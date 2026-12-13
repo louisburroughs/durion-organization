@@ -89,7 +89,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/cross-team-improvement-sharing` | requires | `pt:capability/team-process-improvement` | Precondition 1: the team offers only process changes it agreed there |
-| `pt:capability/cross-team-improvement-sharing` | requires | `bss:capability/kaizen-and-gemba-walk-organization` | Precondition 2: the team takes part only in a walk organized there (stage 2 planning before stage 3) |
+| `pt:capability/cross-team-improvement-sharing` | triggers | `bss:capability/kaizen-and-gemba-walk-organization` | A team's offer or request starts a walk, and only what a team offers here reaches a walk (Business Support steward survey, Coaching & Advice 9 and 10). Replaces the earlier `requires`; precondition 2 (the team takes part only in a walk organized there) still holds for taking part |
 | `pt:capability/cross-team-improvement-sharing` | precedes | `pt:capability/consensus-decision-making` | Stage 3 before stage 4: a lesson brought back goes to the team's decision on what to adopt (guarantee 3). Not `triggers`: no source says every lesson must be decided |
 | `pt:capability/cross-team-improvement-sharing` | parallel_with | `bss:capability/cross-team-improvement-sharing` | Same stage; each team takes part for itself |
 | `pt:capability/cross-team-improvement-sharing` | parallel_with | `tech:capability/cross-team-improvement-sharing` | Same stage; same reason |

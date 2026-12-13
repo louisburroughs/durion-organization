@@ -76,9 +76,8 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | Employment eligibility verification | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | It tests the condition attached to an approval given at intake |
 | Employment eligibility verification | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | It starts only where a published condition calls for it |
 | Employment eligibility verification | requires | Offer of employment (`mgmt:capability/offer-of-employment`; proposed capability) | It starts only after the offer is accepted (precondition 3; decisions of 4 December 2026) |
-| Employment eligibility verification | parallel_with | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Neither uses the other's outcome; each reports only to intake |
-
-Employment agreements `precedes` this capability; that edge is in the agreements contract.
+| Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | parallel_with | Employment eligibility verification | Written in the graph edge's direction. Neither uses the other's outcome; each reports only to intake |
+| Employment eligibility verification | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The checks and the approval come before the agreement (open register FINAL-SET mgmt-094, conditional offer first); replaces the earlier row in the agreements contract that had the opposite order |
 
 ## Links
 

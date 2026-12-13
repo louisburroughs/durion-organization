@@ -1,0 +1,11 @@
+agent: bss-data-management-security
+items:
+  - id: G1-083
+    verdict: agree
+    basis: pt customer-off-boarding.md precondition 3 (to return or delete customer data, the data rules are available) names bss:capability/subscription-end-data-handling as what makes it true, and its error pt.not-ready.off-boarding-data-rules-not-available stops the data step without them; context-map row "Data rules for customer off-boarding". My own row left the type to that contract ("Whether it is requires depends on that capability's contract"), which now answers it
+    change: none yet. Proposed graph change (The Board confirms) - replace bss:capability/subscription-end-data-handling precedes pt:capability/customer-off-boarding with pt:capability/customer-off-boarding requires bss:capability/subscription-end-data-handling. Once confirmed, retype the row in subscription-end-data-handling.md (line 110) to match; until then it stays precedes, as the graph has it
+  - id: G1-025
+    verdict: agree
+    basis: purchase-requirements-definition.md precondition 3 (where the request must carry vendor security requirements, they are published) is made true by bss:capability/vendor-security-requirements; stage 3 before stage 4 of bss:journey/contract-request-to-signature. Unlike contract-drafting (row 97, recommended terms the team may decline), here the published requirements are carried unchanged, so the dependency is real, though conditional
+    change: none yet. Proposed graph change (The Board confirms) - add the edge bss:capability/purchase-requirements-definition requires bss:capability/vendor-security-requirements (the graph has no edge today). Once confirmed, retype the row in vendor-security-requirements.md (line 99) from precedes to requires, noting it holds only where the request must carry the requirements
+conflicts: []

@@ -1,0 +1,24 @@
+agent: bss-procurement-advisory
+items:
+- id: G1-025
+  check: G1
+  contract: bss:catalog/contract/purchase-requirements-definition
+  row: bss:capability/purchase-requirements-definition requires bss:capability/vendor-security-requirements
+  other_agents:
+  - bss-data-management-security
+- id: G1-031
+  check: G1
+  contract: bss:catalog/contract/vendor-dependency-advice
+  row: pt:capability/key-dependency-tracking precedes bss:capability/vendor-dependency-advice
+  other_agents:
+  - pt-product-evolution
+- id: G2-130
+  check: G2
+  edge: bss:capability/budget-and-limit-guidance precedes pt:capability/consensus-decision-making
+  other_agents:
+  - pt-management
+- id: G2-131
+  check: G2
+  edge: bss:capability/budget-and-limit-guidance precedes pt:capability/product-purchasing
+  other_agents:
+  - pt-finance

@@ -86,8 +86,9 @@ Promises Payroll & benefits that every pay and reward decision it is asked to pa
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Pay and reward decisions | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | A decision stays within the published pay rates, which exist only because the frameworks publish them (precondition 1) |
+| Consensus decision-making (`mgmt:capability/consensus-decision-making`) | precedes | This capability | The Management Team's agreement (journey stage 5) comes before the carrying into reward (stage 6). Mere order. Listed here because consensus decision-making fills a slot and has no contract of its own |
 
-People strategy `precedes` this capability; the edge is in the [people strategy contract](people-strategy.md). In the journey, the Management Team's agreement (stage 5, `mgmt:capability/consensus-decision-making`) comes before the carrying into reward (stage 6); it is reported as `precedes` in the run notes.
+People strategy `precedes` this capability; the edge is in the [people strategy contract](people-strategy.md).
 
 ## Links
 

@@ -101,9 +101,16 @@ Edges inside `mgmt:journey/collective-separation`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Corporate restructuring and transactions | triggers | Collective separation measures (`mgmt:capability/collective-separation-measures`) | A company restructuring that means many people leave is one of the causes the measure is planned from (journey trigger and `hands_from`; that contract's precondition 1; graph edge to Employment & separation). Not `requires`: another cause can stand in its place |
-| Corporate restructuring and transactions | precedes | Internal corporate announcements (`mgmt:capability/internal-corporate-announcements`) | The change is signalled in stage 1 and communicated to the company in stage 4 |
+| Internal corporate announcements (`mgmt:capability/internal-corporate-announcements`) | requires | Corporate restructuring and transactions | The change is signalled in stage 1 and communicated to the company in stage 4; nothing is announced before signature (Strategy & Governance 9; the graph's edge). Retyped from "precedes" (contract-tables review, 13 December 2026) |
 
-Edges in `mgmt:journey/company-restructuring-or-transaction` implied by Strategy & Governance 9, reported in the survey knock-on notes: this capability `requires` Due diligence support (`mgmt:capability/due-diligence-support`) for counterparty diligence, and Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) `requires` Board reporting (`mgmt:capability/board-reporting`) before signature.
+Edges in `mgmt:journey/company-restructuring-or-transaction` (Strategy & Governance 9; the graph's edges):
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Corporate restructuring and transactions | requires | Due diligence support (`mgmt:capability/due-diligence-support`) | Counterparty diligence is led from Strategy with Due diligence support (Strategy & Governance 9) |
+| Corporate restructuring and transactions | requires | Board reporting (`mgmt:capability/board-reporting`) | A company-level transaction is signed only on the board's resolution (Strategy & Governance 9) |
+
+Above-limit contract signature `requires` Board reporting as well; that row is in the signature's contract.
 
 No edge to Product sale and spin-off or Product succession and retirement inside this journey: the three are alternative sources of the same signal.
 

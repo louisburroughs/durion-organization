@@ -1,0 +1,28 @@
+agent: bss-financial-advisory
+items:
+- id: G1-007
+  check: G1
+  contract: bss:catalog/contract/credit-and-refund-advice
+  row: pt:capability/commercial-results-reporting precedes bss:capability/credit-and-refund-advice
+  other_agents:
+  - pt-go-to-market
+- id: G2-137
+  check: G2
+  edge: bss:capability/cost-driver-analysis requires bss:capability/product-p-l-reporting
+  other_agents: []
+- id: G2-155
+  check: G2
+  edge: bss:capability/pricing-advice requires bss:capability/cost-driver-analysis
+  other_agents: []
+- id: G2-156
+  check: G2
+  edge: bss:capability/product-p-l-reporting precedes bss:capability/budget-planning-advice
+  other_agents: []
+- id: G2-157
+  check: G2
+  edge: bss:capability/product-p-l-reporting precedes bss:capability/expense-advice
+  other_agents: []
+- id: G2-158
+  check: G2
+  edge: bss:capability/profit-participation-calculation precedes bss:capability/product-results-explanation
+  other_agents: []

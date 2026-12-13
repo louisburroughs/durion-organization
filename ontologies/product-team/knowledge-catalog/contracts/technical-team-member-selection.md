@@ -87,6 +87,7 @@ Report only; proposed, not in a graph.
 | `pt:capability/technical-team-member-selection` | requires | `pt:capability/consensus-decision-making` | Precondition 2 and guarantee 1: the selection is that capability's decision (`pt:journey/technical-team-member-selection`, stage 2) |
 | `pt:capability/technical-team-member-selection` | precedes | `tech:capability/member-transfer-handover` | Guarantee 5: the hand-over follows the selection (`pt:journey/technical-team-member-selection`, stage 3; `tech:journey/transfer-to-product-team`, stages 3 and 4) |
 | `pt:capability/technical-team-member-selection` | precedes | `pt:capability/new-member-onboarding` | Guarantee 5: the person is brought into the team after the transfer |
+| `pt:capability/technical-team-member-selection` | precedes | `mgmt:capability/advancement-outcome-intake` | The receiving team's selection comes before the transfer outcome is reported and taken in (`tech:journey/transfer-to-product-team`, stages 3 and 7; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`). Order only: intake does not test the selection |
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/technical-team-member-selection` | Stage 1 before stage 5 of `bss:journey/new-team-hiring-readiness`; mere order |
 
 Not reported: an edge to `pt:capability/member-selection-and-hiring`. The two share stage 5 of `bss:journey/new-team-hiring-readiness` as different ways of gaining a member; no source orders them or makes one depend on the other.

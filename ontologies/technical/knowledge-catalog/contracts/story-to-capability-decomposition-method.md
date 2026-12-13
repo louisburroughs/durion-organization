@@ -83,7 +83,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `tech:capability/story-to-capability-decomposition-method` | precedes | `pt:capability/capability-and-specification-writing` | The approved templates are offered before a team applies them (`tech:journey/specification-method-release`, stages 2 and 5; graph "application of the templates to the product"). Not `requires`: the link is an open host service and a team may organize its capabilities without the templates |
+| `pt:capability/capability-and-specification-writing` | parallel_with | `tech:capability/story-to-capability-decomposition-method` | Both at stage 12 of this journey with no order given (`pt:catalog/contract/capability-and-specification-writing`, Related capabilities). Not `requires`: the link is an open host service and a team may organize its capabilities without the templates. Replaces an earlier `precedes` row drawn from `tech:journey/specification-method-release`, outside this journey |
 | `tech:capability/story-to-capability-decomposition-method` | parallel_with | `tech:capability/gherkin-acceptance-criteria-method` | Drafted together in `tech:journey/specification-method-release`, stage 2, and used together in stage 12 of this journey |
 
 ## Links

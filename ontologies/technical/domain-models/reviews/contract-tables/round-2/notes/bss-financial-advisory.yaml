@@ -1,0 +1,6 @@
+agent: bss-financial-advisory
+items:
+  - id: G2-266
+    verdict: table-fixed
+    basis: both edges are in the graphs. bss graph.yaml has budget-planning-advice requires pt operating-budget-planning (the draft budget is precondition 2). pt graph.yaml has operating-budget-planning precedes budget-planning-advice. pt decisions-steward-survey.md, Finance 5 ("The budget is drafted in Team budget & P&L, then Business Support advises ... on the draft") supports both. The table listed only the requires edge.
+    change: added the row "pt:capability/operating-budget-planning precedes bss:capability/budget-planning-advice" to bss contracts/budget-planning-advice.md and kept the requires row. Proposal (needs agreement from pt-finance; a graph change for The Board) - the requires edge already implies this order, so the pt graph's precedes edge could go. No graph was changed.

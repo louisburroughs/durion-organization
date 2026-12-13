@@ -97,6 +97,8 @@ Edges to capabilities of `mgmt:journey/mgmt-member-departure-handover` only.
 | --- | --- | --- | --- |
 | Member departure handover (`mgmt:capability/member-departure-handover`) | precedes | Responsibility allocation | Stage 3 before stage 4: the handover lists the departing member's responsibilities for Responsibility allocation, which decides (steward survey decision, Team Management 5). Mere order: the handover then carries the decision out |
 | Responsibility allocation | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 3: an allocation stands only on the team's consensus, which Consensus decision-making produces (journey stage 4; graph mode reason "the team must agree") |
+| Responsibility allocation | precedes | Member departure handover (`mgmt:capability/member-departure-handover`) | The handover carries out the allocation once decided (steward survey decision, Team Management 5: "the handover lists and carries out"). Mere order; with the row above, the handover comes both before (listing) and after (carrying out) the decision |
+| Responsibility allocation | precedes | Membership needs assessment (`mgmt:capability/membership-needs-assessment`) | Only a gap reallocation has not closed goes to Membership & hiring (steward survey decisions, Team Management 5 and 6). Outside this journey's edges, kept here because the graph holds it. Mere order |
 
 
 Commitment matching (`mgmt:capability/commitment-matching`, stage 5) `requires` this capability; that edge is reported in the commitment matching contract and no `precedes` edge is added for the same pair.

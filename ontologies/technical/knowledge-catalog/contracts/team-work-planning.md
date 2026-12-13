@@ -119,8 +119,8 @@ Edges to capabilities of `tech:journey/membership-adjustment-after-transfer` onl
 | --- | --- | --- | --- |
 | `tech:capability/team-work-planning` | requires | `tech:capability/responsibility-allocation` | Replanning requires reallocation (Team Management 6; precondition 4). Replaces the `precedes` edge from stage order; the graph change is for pass 2. It binds replanning after a membership change only: planning is used in many journeys that do not use the allocation |
 | `tech:capability/team-work-planning` | parallel_with | `tech:capability/staffing-needs-planning` | Both are in stage 5; the Work coordinator contributes the "Workload view from the team's planned work" to Staffing needs planning (graph). No fixed order between them: `tech:journey/staffing-plan-review` puts Staffing needs planning (stage 1) before this capability (stage 2) |
-
 | `tech:capability/team-work-planning` | triggers | `tech:capability/commitment-matching` | The planned work is handed on to be matched to members' commitments (open register tech-069; the graph change is listed in the notes) |
+| `tech:capability/team-work-planning` | triggers | `tech:capability/team-risk-reporting` | When something the plan counts on cannot be met in time, the team replans and reports a remaining gap to Team risk reporting (Technical steward survey, Team Management 14). Outside this journey |
 
 Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `tech:capability/responsibility-cover-planning` (stage 3): no source relates either to the planning beyond the order of the stages. No edge from `tech:capability/membership-change-handling` (stage 2): its notice goes to the TMLU steward, not to planning.
 

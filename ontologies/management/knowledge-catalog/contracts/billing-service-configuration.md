@@ -113,7 +113,7 @@ Edges to other capabilities of the journey *Introducing or changing prices and p
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team decision record (`pt:capability/team-decision-record`) | precedes | Billing service configuration | Order only: stage 5 (team agreement of prices and plans) comes before stage 6. No row carries the agreed prices and plans to this capability, so no `requires` is reported |
-| Billing service configuration | parallel_with | Billing service configuration (Product Team) (`pt:capability/billing-service-configuration`) | Both are in stage 6; the split between them is not drawn, so no source makes one wait for the other |
+| Billing service configuration | requires | Billing service configuration (Product Team) (`pt:capability/billing-service-configuration`) | Revenue collection & billing operations configures the prices and plans the team agrees, publishes and hands over, without re-checking the price (Product Team steward survey, Go-to-Market 5). Replaces the earlier `parallel_with` |
 | Billing service configuration | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage; no source makes one wait for the other |
 | Billing service configuration | precedes | Subscription order handling (`pt:capability/subscription-order-handling`) | Order only: stage 6 before stage 7 |
 

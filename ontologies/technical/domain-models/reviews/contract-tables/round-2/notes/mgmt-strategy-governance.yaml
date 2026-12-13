@@ -1,0 +1,16 @@
+agent: mgmt-strategy-governance
+items:
+  - id: G1-066
+    verdict: no-change
+    basis: mgmt decisions-steward-survey.md, Risk & Compliance 3; graph edge delegated-limit-setting requires risk-assessment-and-treatment
+    change: none; the first pass (G1-043) already retyped the row in delegated-limit-setting.md (line 92) to "Delegated limit setting requires Risk assessment and treatment", so the table and graph agree
+  - id: G1-104
+    verdict: agree
+    basis: _schemas/README.md defines triggers as "starting this starts the target"; pt team-rebuild-cooperation.md precondition 1 says the cooperation exists only because Product portfolio management is rebuilding the team (mgmt:journey/product-team-rebuild stage 2, pt:journey/team-rebuild stage 1). No recorded decision fixes the type.
+    change: Proposal, for The Board to confirm. Retype the Management graph edge mgmt:capability/product-team-rebuilding -> pt:capability/team-rebuild-cooperation from parallel_with to triggers; the two still run at the same time, which the stage numbers already show. My table in product-team-rebuilding.md is left as parallel_with until the graph changes. Condition - a triggers edge implies a message, so the "notice of the formation or rebuild" needs a context-map row (Product portfolio management to Membership & hiring, both teams' maps; pt contract open question 1), needs agreement from pt-management.
+  - id: G1-105
+    verdict: agree
+    basis: the same definition and precondition 1 of pt team-rebuild-cooperation.md, for a new team's first members (venture-establishment)
+    change: Proposal, for The Board to confirm. Retype the Management graph edge mgmt:capability/venture-establishment -> pt:capability/team-rebuild-cooperation from parallel_with to triggers; venture-establishment.md row left as parallel_with until the graph changes. Same condition on the context-map row for the notice.
+conflicts:
+  - "G1-104, G1-105: Management contracts product-team-rebuilding.md and venture-establishment.md and the Management graph say parallel_with; Product Team contract team-rebuild-cooperation.md proposes triggers. I agree with triggers, so no conflict is left between the agents; it changes no journey stage or owner, only the edge type and a context-map row for the notice. For The Board to confirm."

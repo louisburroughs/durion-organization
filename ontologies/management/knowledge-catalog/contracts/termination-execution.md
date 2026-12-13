@@ -77,8 +77,6 @@ Promises an employee that a termination is carried out only on a recorded decisi
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Termination execution | requires | Termination decision (`mgmt:capability/termination-decision`) | Precondition 1 holds only because a decision is recorded (invariant; `mgmt:journey/collective-separation`, stage 5) |
-| Termination execution | triggers | Payroll processing (`mgmt:capability/payroll-processing`) | Graph edge to Payroll & benefits, "settlement of final pay and benefits"; `mgmt:journey/collective-separation`, stage 6. Steward survey Human Resources 2 removes it: final pay is handed over by offboarding (listed for the graph in the knock-on notes) |
-| Termination execution | triggers | Benefits administration (`mgmt:capability/benefits-administration`) | Same; to be removed for the same reason |
 | Termination execution | precedes | Outplacement support (`mgmt:capability/outplacement-support`) | Order of the journey only (stages 5 and 7) |
 | Termination execution | precedes | Offboarding (`mgmt:capability/offboarding`) | Order of the journeys (stages 5 and 8; `mgmt:journey/termination`, stages 5 and 6); offboarding also starts from other departures, so it is not `requires` |
 

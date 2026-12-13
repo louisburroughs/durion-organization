@@ -86,7 +86,8 @@ Only edges to capabilities of `mgmt:journey/ip-assignment-approval`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/ip-registration-preparation` | requires | `bss:capability/ip-recording` | Precondition 1: the asset proposed is in the IP record only because IP recording recorded it (`bss:journey/ip-registration`, trigger "A recorded asset is proposed for registration"). Stage 1 before stage 4 |
-| `mgmt:capability/ip-ownership-and-assignment-approval` | precedes | `bss:capability/ip-registration-preparation` | Stage 2 before stage 4. A filing waits for an executed assignment and registrations are approved there (Strategy & Governance 13), so this is `requires` where an assignment is needed; the change is listed for the graph in the survey knock-on notes for `bss-legal` |
+| `mgmt:capability/ip-ownership-and-assignment-approval` | precedes | `bss:capability/ip-registration-preparation` | Stage 2 before stage 4. Order in the journey |
+| `bss:capability/ip-registration-preparation` | requires | `mgmt:capability/ip-ownership-and-assignment-approval` | Steward survey Strategy & Governance 13: registrations are approved in Product portfolio management and a filing waits for an executed assignment |
 | `mgmt:capability/above-limit-contract-signature` | precedes | `bss:capability/ip-registration-preparation` | Stage 3 before stage 4. Order only: no source says an assignment is signed in that capability |
 
 No edge is reported to `bss:capability/ip-assignment-preparation` (stage 1) beyond the order the journey gives, nor to `mgmt:capability/signing-authority-register` (stage 3): no source ties either to this capability's preconditions.

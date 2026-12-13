@@ -104,8 +104,9 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Payroll processing (`mgmt:capability/payroll-processing`) | precedes | Offboarding | Order of `mgmt:journey/collective-separation` only (stages 6 and 8). Steward survey Human Resources 2 reverses it: offboarding hands final pay to Payroll & benefits, so the edge should become Offboarding `precedes` Payroll processing (listed for the graph in the knock-on notes) |
-| Benefits administration (`mgmt:capability/benefits-administration`) | precedes | Offboarding | Same |
+| Offboarding | triggers | Payroll processing (`mgmt:capability/payroll-processing`) | Offboarding hands final pay to Payroll & benefits for every leaver (steward survey Human Resources 2); replaces the earlier rows "Payroll processing / Benefits administration `precedes` Offboarding" |
+| Offboarding | triggers | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | Offboarding gives the leaver signal that starts the leaver side of joiner and leaver setup (steward survey Human Resources 2; `mgmt:journey/workplace-leaver-recovery`, stage 1) |
+| Offboarding | triggers | Device provisioning and lifecycle (`mgmt:capability/device-provisioning-and-lifecycle`) | Offboarding starts the recovery of the leaver's devices (steward survey Human Resources 2) |
 
 The edges from termination execution and from outplacement support to this capability are in those contracts. Outside this journey: offboarding gives the signal that starts the leaver side of joiner and leaver setup (`mgmt:journey/workplace-leaver-recovery`, stage 1); that edge belongs to that journey's run.
 

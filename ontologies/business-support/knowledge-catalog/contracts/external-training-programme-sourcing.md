@@ -83,6 +83,8 @@ Edges within `bss:journey/external-training-programme-adoption`. This capability
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/quote-comparison` | Both at stage 2; no source orders them |
+| `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/sourcing-options-advice` | Both at stage 2 once gap identification leaves this capability (People Enablement 7, decided 7 December 2026) |
+| `bss:capability/external-training-programme-sourcing` | requires | `mgmt:capability/role-and-pay-frameworks` | Outside this journey: an adapted programme can match the frameworks only once they are published (precondition 5) |
 | `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-security-requirements-guidance` | Search and comparison at stage 2 before the explanation of the check at stage 3 |
 | `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-security-requirements` | Stage 2 before stage 3 (`external-training-programme-adoption`; stage 1 before stage 2 of `external-programme-adoption`). A judgment that no provider fits needs no check (Q-101), so this is not `requires`. *Confirmed 10 December 2026 (C-27 A, C-31 B); for the graph* |
 | `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/role-and-pay-framework-alignment` | Both at stage 5; no source orders them |

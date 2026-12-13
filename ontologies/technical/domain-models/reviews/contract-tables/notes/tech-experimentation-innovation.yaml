@@ -1,0 +1,11 @@
+agent: tech-experimentation-innovation
+items:
+  - id: G1-109
+    verdict: graph-change
+    basis: tech:catalog/contract/cross-context-validation guarantee 7; Technical decisions-steward-survey.md, AI & Agent Engineering 11 ("Agent tooling not shown to work beyond its origin is returned"); tech:journey/innovation-generalization-and-validation uses Cross-context validation at stage 3 and Reuse readiness assessment at stage 4
+    change: none in the contract. Add edge tech:capability/cross-context-validation precedes tech:capability/reuse-readiness-assessment to the Technical graph (an approved validation result passes on to reuse readiness).
+  - id: G1-116
+    verdict: table-fixed
+    basis: Technical and Product Team context maps, row "innovations discovered locally"; pt:catalog/contract/innovation-sharing guarantee 1 and its Related capabilities row; graph edge pt:capability/innovation-sharing triggers tech:capability/product-team-innovation-intake
+    change: retyped the row from "intake requires Innovation sharing" to "pt:capability/innovation-sharing triggers tech:capability/product-team-innovation-intake", as the brief asks for a triggered-by link; Why cell cites the basis.
+conflicts: []

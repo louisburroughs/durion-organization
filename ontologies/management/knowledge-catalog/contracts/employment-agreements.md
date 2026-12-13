@@ -77,7 +77,8 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 | --- | --- | --- | --- |
 | Employment agreements | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | An agreement is prepared only for a hire approved at intake |
 | Employment agreements | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The agreement carries the published role and rate |
-| Employment agreements | precedes | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | Agreement is stage 4 and verification stage 5 of `mgmt:journey/new-hire-employment`; no source says the verification needs the signed agreement |
+
+Employment eligibility verification `precedes` this capability (open register FINAL-SET mgmt-094: the checks and the approval come before the agreement); that edge is in the verification contract.
 
 ## Links
 

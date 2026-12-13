@@ -30086,12 +30086,6 @@ edges:
   - from: mgmt:capability/common-vacancy-definition
     to: mgmt:contract/common-vacancy-definition
     type: documented_by
-  - from: mgmt:capability/common-consensus-decision-making
-    to: mgmt:capability/common-vacancy-definition
-    type: precedes
-    props:
-      basis: "bss:catalog/contract/consensus-decision-making"
-      note: "No vacancy is defined before the consensus to open"
   - from: mgmt:capability/common-member-selection
     to: mgmt:capability/common-consensus-decision-making
     type: requires
@@ -30884,47 +30878,11 @@ edges:
       basis: "bss:journey/people-practice-materials-upkeep stage order (graph)"
       note: "Stage 2 before stage 3"
   - from: mgmt:capability/product-team-rebuilding
-    to: pt:capability/team-rebuild-cooperation
-    type: parallel_with
-    props:
-      basis: "bss:journey/new-team-hiring-readiness stage 1; mgmt:journey/product-team-rebuild stage 2; pt:journey/team-rebuild stage 1"
-      note: "The team cooperates while it is rebuilt."
-  - from: mgmt:capability/product-team-rebuilding
-    to: bss:capability/hiring-and-interviewing-training
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
-      note: "Journey stages 1 and 2; order only, since no agreed message tells Business Support."
-  - from: mgmt:capability/product-team-rebuilding
-    to: bss:capability/onboarding-and-feedback-materials
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
-      note: "Journey stages 1 and 2; order only."
-  - from: mgmt:capability/product-team-rebuilding
     to: pt:capability/member-selection-and-hiring
     type: precedes
     props:
       basis: "Management graph edge product-team-rebuilding to pt:subdomain/membership-hiring; journey stage 5"
       note: "The team's own selection and hiring is resumed once rebuilt."
-  - from: mgmt:capability/venture-establishment
-    to: pt:capability/team-rebuild-cooperation
-    type: parallel_with
-    props:
-      basis: "Product Team graph, description of pt:capability/team-rebuild-cooperation; bss:journey/new-team-hiring-readiness stage 1"
-      note: "The Product Team capability covers cooperating when the team's first members are formed."
-  - from: mgmt:capability/venture-establishment
-    to: bss:capability/hiring-and-interviewing-training
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
-      note: "Journey stages 1 and 2: the founding members are trained; order only."
-  - from: mgmt:capability/venture-establishment
-    to: bss:capability/onboarding-and-feedback-materials
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Equipping a new or rebuilding team to hire)"
-      note: "Journey stages 1 and 2; order only."
   - from: mgmt:capability/venture-establishment
     to: pt:capability/member-selection-and-hiring
     type: precedes
@@ -33493,12 +33451,6 @@ edges:
     props:
       basis: "Management context map, Payables to Accounting & financial reporting"
       note: "The payment is passed on for recording ('Every payment is recorded'); stage 5."
-  - from: mgmt:capability/cash-flow-and-treasury-management
-    to: mgmt:capability/risk-appetite-reporting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Managing cash and releasing payment runs, stages 1 and 6); mgmt:catalog/contract/cash-flow-and-treasury-management guarantee 5"
-      note: "Stage 1 before stage 6: the approved forecast shows the shortfall and passes it to Enterprise risk as financial exposure before the position is reported. The report does not depend on a shortfall, so not requires."
   - from: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
     to: mgmt:term/risk-appetite
     type: relates_to
@@ -34273,12 +34225,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (corporate-purchase)"
       note: "Confirmation of need and budget (stage 1) comes before the choice of supplier (stage 2). Mere order."
-  - from: mgmt:capability/corporate-capital-spending-planning
-    to: mgmt:capability/corporate-purchasing
-    type: precedes
-    props:
-      basis: "ontologies/management/knowledge-graph/graph.yaml; mgmt:catalog/contract/corporate-capital-spending-planning guarantee 4"
-      note: "What the plan provides for is bought in Procurement (graph relation), stage 1 before stage 4. Not requires: corporate purchasing's contract leaves 'that the need and budget are confirmed' as an open input."
   - from: mgmt:capability/outside-auditor-arrangement
     to: mgmt:policy/outside-audit-arranged-in-governance
     type: governed_by
@@ -38310,3 +38256,39 @@ edges:
     props:
       role: "Gives the Management Team's member count at the end of the reporting period (R-01; bss5-070)"
       basis: "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-01)"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/risk-appetite-reporting
+    type: triggers
+    props:
+      basis: "Finance & Investor Relations 4 (Management steward survey)"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-065, G2-176)"
+  - from: mgmt:capability/product-team-rebuilding
+    to: pt:capability/team-rebuild-cooperation
+    type: triggers
+    props:
+      basis: "team-rebuild-cooperation contract, precondition 1; agreed by Strategy & Governance in round 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-104)"
+  - from: mgmt:capability/venture-establishment
+    to: pt:capability/team-rebuild-cooperation
+    type: triggers
+    props:
+      basis: "team-rebuild-cooperation contract, precondition 1; agreed by Strategy & Governance in round 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-105)"
+  - from: mgmt:capability/common-vacancy-definition
+    to: mgmt:capability/common-consensus-decision-making
+    type: requires
+    props:
+      basis: "common-vacancy-definition contract, precondition 1"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-039)"
+  - from: mgmt:capability/billing-provider-management
+    to: mgmt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "journey shared-vendor-contracting, stage 6"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-034)"
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: triggers
+    props:
+      basis: "Go-to-Market 17 (steward survey)"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-047)"

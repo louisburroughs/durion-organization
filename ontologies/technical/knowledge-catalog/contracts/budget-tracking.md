@@ -102,6 +102,7 @@ Edges to other capabilities of `mgmt:journey/team-spend-and-results-reporting` o
 | Budget tracking | parallel_with | Budget-to-actuals tracking (`bss:capability/budget-to-actuals-tracking`) | Same reason |
 | External training and certification (`tech:capability/external-training-and-certification`) | requires (proposed) | Budget tracking | Guarantee 9: paid training is checked against the agreed budget (Talent Development 8; the edge is listed in Talent Development's pass 1 notes for the graph). Outside this journey |
 | Budget tracking | parallel_with | Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) | Same reason |
+| Budget tracking | triggers | Escalation to management (`tech:capability/escalation-to-management`) | An overspend the team cannot cover goes on the consensus route, through facilitation, to escalation (Technical steward survey, Team Management 3). Outside this journey |
 
 No edge is reported with Funding envelope accounting (stage 2) or Product P&L reporting (stage 3): no input of this contract names an envelope or a product result (open question 4).
 

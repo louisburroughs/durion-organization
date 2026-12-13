@@ -111,13 +111,14 @@ Edges within `pt:journey/team-vendor-exit` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/key-dependency-tracking` | precedes | `bss:capability/vendor-dependency-advice` | Stage 1 ("Notice of vendor failure or service end") before stage 2. Not `requires`: the team states the dependency itself; no row carries it (Open question 7) |
 | `pt:capability/reliability-monitoring` | precedes | `bss:capability/vendor-dependency-advice` | Stage 1 before stage 2 |
 | `tech:capability/model-provider-watch` | precedes | `bss:capability/vendor-dependency-advice` | Stage 1 before stage 2 |
 | `bss:capability/vendor-dependency-advice` | parallel_with | `pt:capability/team-vendor-exit-planning` | Same stage 2. That capability's contract takes this advice as an input only "when the team asks for it", so not `requires` in either direction |
 | `bss:capability/vendor-dependency-advice` | parallel_with | `bss:capability/sourcing-options-advice` | Same stage 2; the Sourcing advisor contributes the fallback sources, and no source orders the two |
 | `bss:capability/vendor-dependency-advice` | parallel_with | `tech:capability/build-or-buy-evaluation` | Same stage 2; no source orders them |
 | `bss:capability/vendor-dependency-advice` | precedes | `pt:capability/outside-service-contracting` | Stage 2 before stage 3 ("Contracting of the replacement"). Not `requires`: the team may contract a replacement without the advice |
+
+No edge from `pt:capability/key-dependency-tracking`: for a vendor already failing, Renewal and exit advice covers stage 2 (Product Team decisions-steward-survey.md, Finance 15), so the graph has `pt:capability/key-dependency-tracking` precedes `bss:capability/renewal-and-exit-advice` instead (contract-tables review, G1-031).
 
 ## Links
 

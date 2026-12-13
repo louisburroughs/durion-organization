@@ -96,7 +96,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/catalog-version-history` | parallel_with | `pt:capability/product-handover` | Both at stage 2 of `pt:journey/product-transfer`; the Continuity steward contributes "Completeness of the history for handover". In `pt:journey/ontology-handover-readiness` the history (stage 2) comes before the hand-over (stage 4), so the steward may prefer `precedes`. The Product Evolution survey knock-on notes propose `pt:capability/product-handover` requires this capability (Product Evolution 15) |
+| `pt:capability/product-handover` | requires | `pt:capability/catalog-version-history` | Handover requires complete version history (steward survey, Product Evolution 14; `pt:catalog/contract/product-handover`, precondition 3). Earlier shown as `parallel_with` |
+| `pt:capability/catalog-version-history` | precedes | `pt:capability/approved-knowledge-publishing` | The version is recorded at approval, before publishing; in force from release (stage 2 of `pt:journey/product-transfer`; open register pt-077, confirmed in `open-register/CONFIRMATIONS.md`, row 15) |
 
 The edge `pt:capability/approved-knowledge-publishing` requires `pt:capability/catalog-version-history` is reported in the [approved knowledge publishing contract](approved-knowledge-publishing.md).
 

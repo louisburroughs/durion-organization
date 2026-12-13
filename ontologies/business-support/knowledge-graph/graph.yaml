@@ -22718,12 +22718,6 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md; graph description of bss:capability/team-decision-log"
       note: "Stage 2 lists both; the log records the team's collective decisions and their status. Written by run bss-team-management-2, whose contract may state it as requires from its side."
-  - from: bss:capability/consensus-decision-making
-    to: bss:capability/vacancy-definition
-    type: precedes
-    props:
-      basis: "bss:catalog/contract/consensus-decision-making guarantee 4; journey map"
-      note: "Stage 2 before stage 3; no vacancy is defined while consensus is not reached (guarantee 4). Whether vacancy definition's own precondition makes this requires is for run bss-team-management-2."
   - from: bss:capability/member-selection
     to: bss:capability/consensus-decision-making
     type: requires
@@ -23123,12 +23117,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 5)"
       note: "Both are used at stage 5, 'Change of access for the new team'; no source orders them."
-  - from: bss:capability/access-revocation
-    to: mgmt:capability/joiner-and-leaver-setup
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 5)"
-      note: "Both are used at stage 5; no source orders them or says one triggers the other on a move."
   - from: bss:capability/service-usage-recording
     to: bss:capability/service-request-intake
     type: requires
@@ -24911,12 +24899,6 @@ edges:
       basis: "ontologies/product-team/domain-models/journey-map.md; Business Support context map, section 1 (anonymised patterns, both ways)"
       note: "Both in stage 1 of pt:journey/member-removal; neither produces a precondition of the other."
   - from: bss:capability/disagreement-mediation
-    to: pt:capability/tmlu-review
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; bss:catalog/contract/disagreement-mediation guarantee 5"
-      note: "Both in stage 1 of pt:journey/member-removal; the team's TMLU review rests on nothing from conflict coaching."
-  - from: bss:capability/disagreement-mediation
     to: pt:capability/member-removal-from-team
     type: precedes
     props:
@@ -25276,18 +25258,6 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/financial-advice-is-advisory"
       note: "Stage 3 comes before stage 4; the team may plan its budget without the explanation."
-  - from: bss:capability/restricted-repository-management
-    to: bss:capability/access-provisioning
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, stage 1; ontologies/business-support/domain-models/context-map.md, section 1"
-      note: "Both are used at stage 1; no source orders them. The context-map row carries access to restricted records from Identity & access management."
-  - from: bss:capability/restricted-repository-management
-    to: bss:capability/access-review
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, Keeping and disposing of applicant records"
-      note: "Stage 1 before stage 3."
   - from: bss:capability/escalation-process-history
     to: pt:capability/deadlock-escalation
     type: requires
@@ -25366,12 +25336,6 @@ edges:
     props:
       basis: "Business Support domain map, Decisions from review, 5 December 2026; bss:catalog/contract/escalation-to-management-team precondition 3; ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7); open-register-2 FINAL-SET pt2-039"
       note: "Direct discussion and consensus facilitation come before escalation on every matter (Strategy & Governance 7); the team's own disagreement is facilitated by a Coaching & Advice member not party to it (Coaching & Advice 6). Not requires: an emergency referral, which this capability also makes, does not wait for facilitation."
-  - from: bss:capability/escalation-to-management-team
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: precedes
-    props:
-      basis: "Management domain map, Governance, 'resolving escalated deadlocks'; bss:catalog/contract/escalation-to-management-team guarantees 1 and 8"
-      note: "The issue is taken to Governance, where the resolution sits (stage 3 before stage 6)."
   - from: bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
     to: bss:term/steps-already-taken
     type: relates_to
@@ -25436,12 +25400,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, stage 3"
       note: "Both are used at stage 3; no source orders them."
-  - from: bss:capability/subscription-end-data-handling
-    to: pt:capability/customer-off-boarding
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/context-map.md, Product Teams, Data rules for customer off-boarding"
-      note: "Stage 3 before stage 4; the context-map row carries the data rules into Customer success & accounts. May be requires if the customer off-boarding contract (written in the same run by pt-customer-experience) makes the data rules a precondition."
   - from: bss:capability/contract-ending-and-transfer-support
     to: pt:capability/customer-off-boarding
     type: precedes
@@ -25626,12 +25584,6 @@ edges:
       basis: "ontologies/business-support/knowledge-catalog/contracts/off-boarding-process-development.md; bss:catalog/contract/subscription-end-data-handling (guarantee 1); domain map decision 'Which subdomains hold customer off-boarding in each team?'"
       note: "Precondition 3 (the approved data rules are available for anything the process says about data) holds only because subscription-end data handling supplied them; both at stage 1."
   - from: bss:capability/off-boarding-process-development
-    to: tech:capability/customer-off-boarding-automation-tooling
-    type: precedes
-    props:
-      basis: "context-map row 'The customer off-boarding process the tools automate'; plan for bss:journey/subscription-end-data-disposition"
-      note: "Stage 1 before stage 3; the context-map row carries the process to Automation & agent tooling. Whether it is requires depends on that capability's contract, written in the same run."
-  - from: bss:capability/off-boarding-process-development
     to: pt:capability/customer-environment-closure
     type: precedes
     props:
@@ -25662,12 +25614,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: bss:capability/dispute-case-support
-    to: mgmt:capability/lawsuit-and-claim-intake
-    type: requires
-    props:
-      basis: "ontologies/business-support/knowledge-catalog/contracts/dispute-case-support.md precondition 1; mgmt:journey/lawsuit-defence stages 2 and 6"
-      note: "Precondition 1 (Disputes & claims runs a dispute or claim) holds in this journey only because intake took the claim in. They share stage 2; what support is given during intake itself is open."
   - from: bss:capability/dispute-case-support
     to: mgmt:capability/defence-direction
     type: parallel_with
@@ -26802,23 +26748,11 @@ edges:
       basis: "ontologies/business-support/domain-models/journey-map.md, Remediating a known vulnerability"
       note: "Both at stage 1, intake of the advisory; no row carries advisories between them."
   - from: bss:capability/vulnerability-tracking
-    to: tech:capability/dependency-watch-tooling
-    type: parallel_with
-    props:
-      basis: "journey map"
-      note: "Both at stage 1; no row carries advisories or findings between them."
-  - from: bss:capability/vulnerability-tracking
     to: tech:capability/recommendation-and-adoption-register
     type: parallel_with
     props:
       basis: "journey map; graph edge to tech:subdomain/reusable-frameworks-components"
       note: "Both at stage 2; as above."
-  - from: bss:capability/vulnerability-tracking
-    to: tech:capability/component-advisory-and-withdrawal
-    type: parallel_with
-    props:
-      basis: "tech:catalog/contract/component-advisory-and-withdrawal, Related capabilities"
-      note: "Both at stage 3; mirrors the Technical Team's contract."
   - from: bss:capability/vulnerability-tracking
     to: pt:capability/live-product-maintenance
     type: precedes
@@ -27602,12 +27536,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: bss:capability/signature-routing
-    to: mgmt:capability/signing-authority-register
-    type: requires
-    props:
-      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md"
-      note: "Within the limit a Contract support role on Governance's list of signatories signs; the check reads that list."
   - from: bss:capability/contract-template-maintenance
     to: bss:capability/legal-obligation-tracking
     type: requires
@@ -28527,3 +28455,39 @@ edges:
   - from: bss:capability/training-provider-review
     to: bss:specification/training-provider-review
     type: documented_by
+  - from: bss:capability/escalation-to-management-team
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: triggers
+    props:
+      basis: "escalated-deadlock-resolution contract, precondition 1; agreed by Business Support Team Management in round 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-048)"
+  - from: bss:capability/dispute-case-support
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: parallel_with
+    props:
+      basis: "Risk & Compliance 15 (Management steward survey); both contracts list parallel_with"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-009, G1-052, G2-141)"
+  - from: bss:capability/vacancy-definition
+    to: bss:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "vacancy-definition contract, precondition 1; the common shape (decided 5 December 2026: the only consensus before selection opens the vacancy)"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-030)"
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:capability/vendor-security-requirements
+    type: requires
+    props:
+      basis: "purchase-requirements-definition contract, precondition 3 (only where the request must carry vendor security requirements); agreed by Data Management & Security in round 2"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-025)"
+  - from: bss:capability/consensus-decision-making
+    to: bss:capability/consensus-facilitation
+    type: precedes
+    props:
+      basis: "Coaching & Advice 6 (Business Support steward survey): facilitation follows only when consensus fails; order only"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-006)"
+  - from: bss:capability/member-departure-handover
+    to: bss:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "member-departure-handover contract; Team Management 9 (Business Support steward survey)"
+      note: "Decided by The Board, 13 December 2026, contract-table review (G1-018)"

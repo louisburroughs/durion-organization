@@ -106,9 +106,13 @@ Edges to capabilities of this journey only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Breach notification | requires | Security incident response (`bss:capability/security-incident-response`) | Precondition 1 holds only because Security incident response handed on the triggers (context-map row "breach notification triggers"). Reported also, from the other side, as Security incident response `triggers` Breach notification |
+| Security incident response (`bss:capability/security-incident-response`) | triggers | Breach notification | Precondition 1 holds only because Security incident response handed on the triggers (context-map row "breach notification triggers"). The graph carries this one edge, not a second `requires` the other way (contract-table review G1-005) |
 | Breach notification | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; who notifies under a contract (open question 3) is not shown to rest on that stage's advice in this journey |
 | Customer breach notice delivery (`pt:capability/customer-breach-notice-delivery`, Product Team) | requires | Breach notification | Delivery rests on the notice approved in Privacy & data protection (precondition 5; open register-2 pt2-001, decided 10 December 2026, drawn in the Product Team graph). It replaces the older Business Support edge Breach notification `precedes` `pt:capability/support-request-handling`, which is retired |
+| Breach notification | precedes | Renewal and exit advice (`bss:capability/renewal-and-exit-advice`) | Journey `bss:journey/vendor-failure-advice`, stage 2 before stage 4: a summary of the notification decision passes on, without the incident record (Procurement Advisory 10). A conditional input, not a precondition |
+| Breach notification | precedes | Vendor dependency advice (`bss:capability/vendor-dependency-advice`) | As above (Procurement Advisory 10) |
+| Breach notification | precedes | Sourcing options advice (`bss:capability/sourcing-options-advice`) | As above (Procurement Advisory 10) |
+| Breach notification | precedes | Team vendor management (`pt:capability/team-vendor-management`) | Journey `bss:journey/vendor-failure-advice`, stage 2 before the team's decision at stage 6 (Procurement Advisory 10) |
 
 ## Links
 

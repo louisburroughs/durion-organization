@@ -95,8 +95,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 | `pt:capability/team-process-improvement` | parallel_with | `bss:capability/team-process-improvement` | Same stage; each team improves its own processes (domain maps, Decisions from review) |
 | `pt:capability/team-process-improvement` | parallel_with | `tech:capability/team-process-improvement` | Same stage; same reason |
 | `pt:capability/team-process-improvement` | parallel_with | `mgmt:capability/team-process-improvement` | Same stage; same reason |
-
-Added by the steward survey decision Management 6 (7 December 2026), not in the graph yet: `pt:capability/team-process-improvement` requires `pt:capability/consensus-decision-making` (precondition 2), because a process change binds the team.
+| `pt:capability/team-process-improvement` | requires | `pt:capability/consensus-decision-making` | Precondition 2: a process change binds the team, so the team's consensus is a precondition (Product Team steward survey, Management 6, 7 December 2026; now in the graph) |
 
 Not reported: `pt:capability/team-process-improvement` triggers Team decision record and Responsibility allocation (guarantee 3); they belong to `pt:journey/team-process-improvement`, not taken through this run. A lesson adopted at stage 4 coming back here starts a new cycle and is not an edge of this journey.
 

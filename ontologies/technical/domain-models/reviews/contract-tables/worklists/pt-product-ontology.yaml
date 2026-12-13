@@ -1,0 +1,52 @@
+agent: pt-product-ontology
+items:
+- id: G1-078
+  check: G1
+  contract: pt:catalog/contract/capability-and-specification-writing
+  row: pt:capability/capability-and-specification-writing requires pt:capability/actor-role-and-journey-modeling
+  other_agents: []
+- id: G1-079
+  check: G1
+  contract: pt:catalog/contract/catalog-version-history
+  row: pt:capability/catalog-version-history parallel_with pt:capability/product-handover
+  other_agents:
+  - pt-product-evolution
+- id: G1-090
+  check: G1
+  contract: pt:catalog/contract/model-decision-record
+  row: pt:capability/model-decision-record parallel_with pt:capability/rule-classification-and-state-modeling
+  other_agents: []
+- id: G1-101
+  check: G1
+  contract: pt:catalog/contract/rule-correctness-review
+  row: pt:capability/rule-correctness-review parallel_with tech:capability/ontology-rule-correction-method
+  other_agents:
+  - tech-knowledge-engineering
+- id: G2-241
+  check: G2
+  edge: pt:capability/api-documentation precedes tech:capability/documentation-and-permissions-checks
+  other_agents:
+  - tech-delivery-practices-tooling
+- id: G2-246
+  check: G2
+  edge: pt:capability/bounded-context-mapping parallel_with tech:capability/domain-modeling-and-context-mapping-method
+  other_agents:
+  - tech-knowledge-engineering
+- id: G2-248
+  check: G2
+  edge: pt:capability/catalog-error-correction triggers pt:capability/support-request-handling
+  other_agents:
+  - pt-customer-experience
+- id: G2-249
+  check: G2
+  edge: pt:capability/catalog-version-history precedes pt:capability/approved-knowledge-publishing
+  other_agents: []
+- id: G2-250
+  check: G2
+  edge: pt:capability/change-impact-tracing triggers pt:capability/help-content-currency
+  other_agents:
+  - pt-customer-experience
+- id: G2-285
+  check: G2
+  edge: pt:capability/shared-asset-dependency-tracking requires pt:capability/shared-model-registration
+  other_agents: []

@@ -118,8 +118,9 @@ Edges within `tech:journey/mandatory-change-method-supply` only.
 | `pt:capability/feature-implementation` | requires | `pt:capability/mandatory-change-planning` | Precondition 4: a mandatory change is built only once it is the team's approved planned work (its guarantee 1); same stage 6 |
 | `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/feature-implementation` | Stage 4 before stage 6. Mere order: the tooling is an optional input (Product Development 3) |
 | `tech:capability/cross-team-migration-method` | precedes | `pt:capability/feature-implementation` | Stage 5 (publication of the method) before stage 6. Mere order: the method is an optional input (Product Development 3) |
-
-Not yet in the graph (Product Development 7): `pt:capability/feature-implementation` requires `pt:capability/automated-testing` for passing a change to DevOps (precondition 5), replacing the order that has Automated testing require Feature implementation only.
+| `pt:capability/feature-implementation` | requires | `pt:capability/automated-testing` | Outside this journey: a change passes to DevOps only after its automated tests pass (precondition 5; decisions-steward-survey, Product Development 7) |
+| `pt:capability/feature-implementation` | requires | `pt:capability/accessibility-design` | Outside this journey: a known accessibility barrier holds the design (decisions-steward-survey, Product Development 14) |
+| `pt:capability/feature-implementation` | requires | `pt:capability/usability-testing` | Outside this journey: usability testing is required for any change to a user workflow, otherwise at the team's choice (decisions-steward-survey, Product Development 14) |
 
 Not reported: an edge with `tech:capability/technology-transfer-support` or `tech:capability/adoption-support` (stage 7, support to teams applying the method). The row "Product engineering | technology transfer support | Two-way" exists, but no source says what passes on it for a mandatory change.
 
