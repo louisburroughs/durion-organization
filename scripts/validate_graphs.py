@@ -13,8 +13,10 @@ Two steps:
    uses edges and stage variants agree (see "Abstract and concrete journeys" and "Branches" in
    _schemas/README.md). These checks were Python until wave 9 of the semantic-tooling migration retired
    them (The Board, for Governance, 12 December 2026): a shape of severity Violation is an error, one of
-   severity Warning a warning. The shapes run only when every file loads, because the export is built
-   from the loaded models.
+   severity Warning a warning. With them run the new rules (graph-shapes.ttl, S1 to S6: a capability's
+   subdomain, owner, mode and provider, a journey that uses it, its specification and contract, and the
+   stages of uses edges), errors since 13 December 2026 (The Board, for Governance). The shapes run only
+   when every file loads, because the export is built from the loaded models.
 
 Each message is `error: <node or file>: <text>` or `warning: ...`; the script fails on any error.
 Usage: python3 scripts/validate_graphs.py   (needs PyYAML, Pydantic v2, rdflib and pySHACL; uses jsonschema
@@ -31,7 +33,7 @@ import validate_shapes as vs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 root = ROOT / "ontologies"
-CHECKS = root / "_schemas" / "shapes" / "graph-checks.ttl"
+CHECKS = [root / "_schemas" / "shapes" / "graph-checks.ttl", root / "_schemas" / "shapes" / "graph-shapes.ttl"]
 schema = json.loads((root / "_schemas/knowledge-graph.schema.json").read_text())
 try:
     import jsonschema
@@ -62,7 +64,10 @@ if errors:
 else:
     e = ex.Exporter()
     e.run(graphs)
-    for name, severity, focus, message in vs.findings(e.g, Graph().parse(CHECKS, format="turtle")):
+    shapes = Graph()
+    for path in CHECKS:
+        shapes.parse(path, format="turtle")
+    for name, severity, focus, message in vs.findings(e.g, shapes):
         (errors if severity == "Violation" else warnings).append(f"{focus}: {message}")
 
 for msg in warnings:

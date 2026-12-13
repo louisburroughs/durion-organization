@@ -1,0 +1,84 @@
+# Group G: a capability contract's "Related capabilities" table against the graph's typed edges between
+# capabilities (requires, precedes, triggers, parallel_with). SHACL shapes over the RDF export
+# (scripts/export_rdf.py) and the knowledge catalogs' facts (scripts/catalog_facts.py, the named graph
+# <BASE>/catalog, built in memory and never written). Added on 13 December 2026 as a new check, so both shapes
+# start as warnings (sh:Warning), as Governance decided for new shapes (11 December 2026); they become errors
+# by a decision of their own. scripts/validate_catalog.py runs them with the catalog checks;
+# scripts/seeded_catalog_checks.py plants a fault for each.
+#
+# The table is read by catalog_facts.related_rows: a cell is read from the capability ids it names, or from a
+# capability's current label, the contract's own title or "this capability". A row whose edge type carries a
+# note in brackets (proposed, to be removed, to confirm) is a proposal and is not read; nor are relates_to rows.
+# A row that cannot be read at all is a warning in validate_catalog.py, which reads the contract's text.
+#
+# G1: every row of the table is an edge of the graph.
+# G2: every typed edge between two capabilities (both ends capabilities, since typed edges join only
+#     capabilities) is listed in the table of at least one of their capability
+#     contracts (the template reports an edge in either side's contract). An edge between two capabilities
+#     neither of which has a capability contract (a capability that fills a slot) is not checked.
+#
+# Draft: a Technical Team proposal, not an approved standard. The base IRI is the export's placeholder.
+
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dv:  <https://ontology.durion.invalid/vocab#> .
+@prefix dvc: <https://ontology.durion.invalid/vocab/catalog#> .
+@prefix dvs: <https://ontology.durion.invalid/shapes#> .
+
+dvs:contractPrefixes sh:declare
+    [ sh:prefix "dv" ; sh:namespace "https://ontology.durion.invalid/vocab#"^^xsd:anyURI ] ,
+    [ sh:prefix "dvc" ; sh:namespace "https://ontology.durion.invalid/vocab/catalog#"^^xsd:anyURI ] .
+
+# G1: a row of a contract's Related capabilities table that the graph does not have.
+dvs:G1 a sh:NodeShape ;
+    sh:name "G1" ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:prefixes dvs:contractPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                ?this dvc:related ?r .
+                ?r dvc:fromCapability ?a ; dvc:edgeType ?t ; dvc:toCapability ?b .
+                FILTER NOT EXISTS { ?a ?t ?b }
+            }""" ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "Related capabilities lists {?value}, which is not an edge of the graph" ;
+        sh:prefixes dvs:contractPrefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this dvc:related ?r .
+                ?r dvc:fromCapability ?a ; dvc:edgeType ?t ; dvc:toCapability ?b .
+                FILTER NOT EXISTS { ?a ?t ?b }
+                BIND (CONCAT(REPLACE(STR(?a), "^https://ontology.durion.invalid/([a-z]+)/", "$1:"), " ",
+                             STRAFTER(STR(?t), "#"), " ",
+                             REPLACE(STR(?b), "^https://ontology.durion.invalid/([a-z]+)/", "$1:")) AS ?value)
+            }""" ] .
+
+# G2: a typed edge between two capabilities that neither capability's contract lists.
+dvs:G2 a sh:NodeShape ;
+    sh:name "G2" ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:prefixes dvs:contractPrefixes ;
+        sh:select """
+            SELECT DISTINCT ?this WHERE {
+                VALUES (?t ?listed) { (dv:requires dvc:listed_requires) (dv:precedes dvc:listed_precedes)
+                                      (dv:triggers dvc:listed_triggers) (dv:parallel_with dvc:listed_parallel_with) }
+                ?this ?t ?b .
+                FILTER NOT EXISTS { ?this ?listed ?b }
+                FILTER (EXISTS { ?this dvc:capabilityContract ?c } || EXISTS { ?b dvc:capabilityContract ?c })
+            }""" ] ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "{?value} is an edge of the graph that neither capability's contract lists under Related capabilities" ;
+        sh:prefixes dvs:contractPrefixes ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this ?t ?b .
+                FILTER (?t IN (dv:requires, dv:precedes, dv:triggers, dv:parallel_with))
+                FILTER NOT EXISTS { $this ?listed ?b .
+                    FILTER (?listed = IRI(CONCAT("https://ontology.durion.invalid/vocab/catalog#listed_", STRAFTER(STR(?t), "#")))) }
+                FILTER (EXISTS { $this dvc:capabilityContract ?c } || EXISTS { ?b dvc:capabilityContract ?c })
+                BIND (CONCAT(REPLACE(STR($this), "^https://ontology.durion.invalid/([a-z]+)/", "$1:"), " ",
+                             STRAFTER(STR(?t), "#"), " ",
+                             REPLACE(STR(?b), "^https://ontology.durion.invalid/([a-z]+)/", "$1:")) AS ?value)
+            }""" ] .

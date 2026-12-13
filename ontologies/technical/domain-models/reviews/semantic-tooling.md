@@ -19,6 +19,8 @@ From `tech-knowledge-engineering`, subdomains *Ontology quality & validation too
 - 12 December 2026 (Management domain map, Decisions from review): The Board, deciding for Governance, **retired the graph checks (groups A to D) in wave 9** as soon as they met the exit, without waiting for groups E and F. See "Wave 9 result" below.
 - 12 December 2026, the same day (Management domain map, Decisions from review): The Board, deciding for Governance, **retired groups E and F too**, waiving the five clean runs for these two groups only, after AI & Agent Engineering agreed for group F with five conditions. See "Wave 9 result: groups E and F retired" below. The six wave 6 findings were fixed in the same pull request, with The Board's answers on the two that needed a choice (Management and Product Team domain maps, Decisions from review).
 
+- 13 December 2026 (Management domain map, Decisions from review): The Board, deciding for Governance, **made the new shapes S1 to S6 errors now**, without waiting for five clean runs. See "After wave 9" below.
+
 ## Addenda
 
 - 12 December 2026: [a runtime orchestration architecture compared with this plan](semantic-tooling-addendum-runtime-orchestration.md). It finds that the architecture does not fit this plan and contradicts the decisions on SWRL, Neo4j, the authored source and the group F conditions. It changes no decision.
@@ -807,6 +809,17 @@ The side step is done: the RDF export loads into an Oxigraph store, and the stor
 - **In CI as a report:** a job of its own, `graph-store`, that uses an in-memory store (`--memory`) and never fails CI, as Governance's rule for a new check asks. No check depends on it.
 - **The library:** pyoxigraph 0.5.14, the Python package of Oxigraph, licensed MIT or Apache-2.0 (read from its package metadata). Pinning that version is Component sourcing's call (`tech-architecture-standards`), as it was for rdflib and pySHACL; it is a point to confirm.
 
+### After wave 9: the new shapes, the contract tables and the runner (13 December 2026)
+
+The Board asked for four things left after wave 9. What was done:
+
+1. **S1 to S6 are errors** (The Board, for Governance). `validate_graphs.py` runs `graph-shapes.ttl` with the graph checks, as errors; it reports nothing on the real graphs. Each shape's message now gives ids, not IRIs. S6's target no longer counts stages in a subquery (about 25 seconds on rdflib); it looks for a `uses` edge with no stage directly, and all six shapes now take about 8 seconds. `seeded_graph_checks.py` plants ten new faults, at least one per shape, and records their findings in `graph-checks.seeded.yaml`; two older faults (B2, C10) now also give an S finding, recorded there.
+2. **A check that a contract's "Related capabilities" table matches the graph's typed edges** (group G, `contract-checks.ttl`, warnings). `catalog_facts.py` reads each capability contract's table into the catalog's private facts: a row's two capabilities, found by id, by label or by the contract's own title, and its edge type (`requires`, `precedes`, `triggers`, `parallel_with`). A row marked as a proposal in brackets is skipped. G1 reports a row that is not an edge of the graph; G2 reports a typed edge that neither capability's contract lists. `validate_catalog.py` runs them as warnings, with a warning for each row it cannot read: on 13 December 2026, 118 G1 and 185 G2 findings and 2 rows it could not read. They are differences for the owning agents to review, not errors: either the table or the graph is out of date. `seeded_contract_checks.py` plants five faults and checks each gives its one finding (`contract-checks.seeded.yaml`); it runs in CI as a report.
+3. **The runner changes left from wave 7** (competency-queries README, version 0.9.0): an expected file may leave `must_contain` empty when `must_not_contain` is filled (the "no link" form); `kind` must be `dependency`, `impact` or `placement` (five Business Support files used the question's own wording and now give the nearest kind, quoting it in the note); and `--check-files` warns when a journey filter names a journey that uses none of the starts. The `?start` column was already adopted in version 0.8.0. No expected file was rewritten into the "no link" form: that is for the owning agents (for example `bss-product-purchase-01`).
+4. **The guideline text is drafted**, all *Proposed*, citing The Board's decision of 11 December 2026: guide 3 ("Derived edges are not authored facts"), guide 6 (test by query where the kind allows; two new rows in "Checks to run"), guide 8 (step 10 item 4, step 18, step 20 item 5) and rule 25 on the one-page summary. It waits for the Standards subdomain's approval.
+
+Not done: the 303 group G findings are not reviewed; group G has no decision on when it becomes an error.
+
 ### Converting the competency questions
 
 - **Knowledge Engineering writes the templates:** one SPARQL template per kind (dependency: outgoing `requires`, incoming `precedes`; impact: incoming `governed_by` crossed with a journey's `uses`; placement: `part_of` and `owned_by` up to the domain). It also writes the expected-answer format: a "must contain" set and, where the recorded answer says so, a "must not contain" set.
@@ -858,7 +871,7 @@ Only questions whose answer changes the plan.
 
 ## Changes to the guidelines this would need
 
-All **Proposed**, none Established. Each needs the Management Team's Standards subdomain (needs agreement from `mgmt-shared-operations`).
+All **Proposed**, none Established. Drafted in the guides on 13 December 2026 (see "After wave 9"). Each needs the Management Team's Standards subdomain (needs agreement from `mgmt-shared-operations`).
 
 - **Guide 6, "Checks to run":** add "Shape validation of the graph (rules 20 and 23 and catalog concepts)" on every change to the graph, and "Executable competency queries" before a release and on every change to the graph. *Proposed.*
 - **Guide 6, "Competency questions":** a question of kind dependency, impact or placement carries an executable query and a "must contain" expected answer; the other kinds are tested by reading. *Proposed.*

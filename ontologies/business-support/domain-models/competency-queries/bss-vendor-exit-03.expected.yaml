@@ -1,5 +1,5 @@
 question: bss-vendor-exit-03
-kind: change impact
+kind: impact
 template: custom
 start: bss:capability/vendor-dependency-advice
 must_contain:
@@ -14,6 +14,7 @@ must_contain:
   - {node: bss:contract/vendor-dependency-advice, via: documented_by}
 basis: Answer recorded 6 December 2026 (bss-vendor-exit-03, competency-questions.md)
 note: >-
+  The question's Kind line says "change impact"; the nearest kind a query tests is impact.
   Stays custom (12 December 2026): no template follows documented_by from a capability beside its
   journeys and typed edges (impact does so only from a rule). Labels are used by journey,
   requires, required by, precedes, comes before, parallel with, triggers, triggered by, governed_by and

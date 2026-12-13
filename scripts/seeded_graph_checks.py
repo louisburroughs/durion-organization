@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The seeded faults for the graph checks (groups A to D, A1 to D17, in
-ontologies/_schemas/shapes/graph-checks.ttl).
+ontologies/_schemas/shapes/graph-checks.ttl) and the new rules (S1 to S6, in graph-shapes.ttl).
 
 The graph checks were Python in scripts/validate_graphs.py until wave 9 of the semantic-tooling migration
 retired them (The Board, for Governance, 12 December 2026); validate_graphs.py now runs them as shapes. In
@@ -9,6 +9,10 @@ on main. The Python checks' findings for each fault, from their last run, are ke
 ontologies/_schemas/shapes/graph-checks.seeded.yaml. This script plants each fault in a copy of the
 graphs and checks that the shapes still give exactly those findings, so a change to a shape that loses or
 adds a finding shows at once.
+
+The S1 to S6 faults are wave 6's (11 December 2026), when those shapes were warnings. They had no Python
+version: their findings were recorded from the shapes themselves on 13 December 2026, when The Board made
+S1 to S6 errors (Management domain map, Decisions from review), and reviewed by hand before commit.
 
 A fault is a copy of the graphs with one deliberate error. A fault often sets off other checks too (a stage
 out of order also leaves capabilities in the wrong stage); those findings must match as well.
@@ -34,9 +38,19 @@ import models
 import validate_shapes as vs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHECKS = ROOT / "ontologies" / "_schemas" / "shapes" / "graph-checks.ttl"
+SHAPES_DIR = ROOT / "ontologies" / "_schemas" / "shapes"
+CHECKS = [SHAPES_DIR / "graph-checks.ttl", SHAPES_DIR / "graph-shapes.ttl"]
 EXPECTED = ROOT / "ontologies" / "_schemas" / "shapes" / "graph-checks.seeded.yaml"
 LEVEL = {"Violation": "error", "Warning": "warning"}
+HEADER = """\
+# The findings the graph checks' Python versions gave for each seeded fault, in their last run (against main
+# at 40d10f24, 12 December 2026, before wave 9 retired them), and, for the new rules S1 to S6, the shapes' own
+# findings, recorded on 13 December 2026 when they became errors; a fault of A to D that also breaks one of
+# the new rules (B2, C10) has that S finding too, added the same day. Keyed by the fault's check and description,
+# as in scripts/seeded_graph_checks.py; each finding is [level, node, text]. The shapes in graph-checks.ttl
+# and graph-shapes.ttl give these findings. scripts/seeded_graph_checks.py checks that they still do. Do not
+# edit by hand: a new fault's findings are added with --record, and reviewed before they are committed.
+"""
 
 
 # Seeded faults -----------------------------------------------------------------------------------------
@@ -70,6 +84,22 @@ def drop_edge(g, e):
 
 def first(g, prefix, typ):
     return next(n["id"] for n in g[prefix]["nodes"] if n["type"] == typ)
+
+
+CAP = "pt:capability/responsibility-allocation"
+ONE_USE = "pt:capability/support-demand-planning"   # used by one journey only, one that follows no shape
+
+
+def edge_of(g, frm, typ, to=None):
+    return next(e for d in g.values() for e in d["edges"]
+                if e["from"] == frm and e["type"] == typ and (to is None or e["to"] == to))
+
+
+def load_shapes():
+    shapes = Graph()
+    for path in CHECKS:
+        shapes.parse(path, format="turtle")
+    return shapes
 
 
 def branched(g):
@@ -181,13 +211,33 @@ FAULTS = [
      lambda g: variant(g).__setitem__("roles", list(stages(g, BR)[3]["roles"]))),
     ("D17", "a branch nothing uses",
      lambda g: node(g, BR)["props"]["branches"].append({"key": "seeded-branch", "when": "seeded", "from_stage": 1, "rejoins": False, "decision": "Seeded fault."})),
+    ("S1", "a capability with no subdomain",
+     lambda g: drop_edge(g, edge_of(g, CAP, "part_of"))),
+    ("S1", "a capability in two subdomains",
+     lambda g: g["pt"]["edges"].append({"from": CAP, "type": "part_of", "to": "pt:subdomain/project-management"})),
+    ("S2", "a capability with no owner",
+     lambda g: drop_edge(g, edge_of(g, CAP, "owned_by"))),
+    ("S2", "a capability owned by a role of another team",
+     lambda g: edge_of(g, CAP, "owned_by").__setitem__("to", "mgmt:role/chief-executive-officer")),
+    ("S3", "a capability with no provider",
+     lambda g: node(g, CAP)["props"].pop("provider")),
+    ("S4", "a capability no journey uses",
+     lambda g: drop_edge(g, uses(g, "pt:journey/support-service-review", ONE_USE))),
+    ("S5", "a capability with no specification",
+     lambda g: drop_edge(g, edge_of(g, CAP, "documented_by", "pt:specification/responsibility-allocation"))),
+    ("S5", "a capability with two capability contracts",
+     lambda g: g["pt"]["edges"].append({"from": CAP, "type": "documented_by", "to": "pt:contract/member-exchange"})),
+    ("S6", "a uses edge with no stage",
+     lambda g: uses(g, "pt:journey/tmlu-agreement", CAP)["props"].pop("stage")),
+    ("S6", "a uses edge at stage 99",
+     lambda g: uses(g, "pt:journey/tmlu-agreement", CAP)["props"].__setitem__("stage", 99)),
 ]
 
 
 def run_fault(i):
     """The shapes' findings for fault i: {(level, node, text): check}."""
     code, what, plant = FAULTS[i]
-    shapes = Graph().parse(CHECKS, format="turtle")
+    shapes = load_shapes()
     data = {}
     for p in models.graph_paths():
         raw = models.read_yaml(p)
@@ -231,7 +281,7 @@ def main() -> int:
         for i, found in zip(faults, results):
             expected[key(i)] = sorted([list(f) for f in found])
             print(f"  recorded {key(i)}: {len(found)} finding(s)")
-        EXPECTED.write_text(yaml.safe_dump(expected, sort_keys=False, allow_unicode=True, width=200))
+        EXPECTED.write_text(HEADER + yaml.safe_dump(expected, sort_keys=False, allow_unicode=True, width=200))
         return 0
     fails = 0
     caught = collections.defaultdict(lambda: [0, 0])
@@ -254,7 +304,7 @@ def main() -> int:
             for f in sorted(got - want):
                 print(f"    found, not recorded ({found[f]}): {f[0]}: {f[1]}: {f[2]}")
             fails += 1
-    names = sorted({str(n) for n in Graph().parse(CHECKS, format="turtle").objects(None, vs.SH.name)}, key=vs.shape_order)
+    names = sorted({str(n) for n in load_shapes().objects(None, vs.SH.name)}, key=vs.shape_order)
     print("\nper check (faults with the recorded findings / faults): "
           + ", ".join(f"{n} {caught[n][1]}/{caught[n][0]}" for n in names if n in caught))
     missing = [n for n in names if n not in caught]

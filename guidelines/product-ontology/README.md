@@ -71,6 +71,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 22. Readable views (capability, role and journey maps, domain agents, indexes) are generated from the graph and the domain map, never edited by hand, and CI checks that they are current. *(Proposed)*
 23. **Journeys show how work flows** from a trigger to an outcome through stages that use capabilities and involve roles from any team. Each journey sits in the domain that answers for its outcome, there is one journey per flow, every capability is used by at least one journey, and a stage with no fitting capability or an open question is marked as a gap. *(Proposed)*
 24. **Describe a journey that several groups run once, as an abstract journey, and each group's own journey as a kind of it.** The abstract journey names shared capabilities and *slots*; each group fills a slot with its own capability. Any other difference is recorded on the group's journey with a reason and a decision, and a difference that is not recorded is treated as drift and fails the check. *(Proposed)*
+25. A product ontology's graph can be exported to RDF by a published mapping, and checks that span the graph can be written in a form any stack can run (for example SHACL shapes or SPARQL queries). The Technical Team supplies the mapping, shapes and query templates as a service; a Product Team may use its own tooling. *(Proposed)*
 
 ## Status
 
@@ -81,3 +82,5 @@ Rules 16 to 18 don't come from the operating model. They come from decisions mad
 Rules 19 to 23 don't come from the operating model either. They come from how this repository's own ontology was built in December 2026: the candidate capabilities, roles and journeys in the team graphs, the decisions recorded in the team domain maps (including the Management Team's "Does a subdomain say who does the work?"), and the working agreements in [`CLAUDE.md`](../../CLAUDE.md). Guides [3](03-knowledge-authority.md), [7](07-domain-agents.md) and [9](09-capabilities-and-roles.md) describe them.
 
 Rule 24 comes from the Management Team's decisions of 4 and 5 December 2026 (one hiring journey shape for all four teams; abstract shapes held in the Management Team's graph) and the method the Technical Team's Knowledge Engineering domain proposed for them. [Guide 9](09-capabilities-and-roles.md) describes it.
+
+Rule 25 comes from The Board's decision of 11 December 2026 on the Technical Team's semantic-tooling proposal (Technical domain map, Decisions from review), in the wording the reviewers suggested. It names no tool a Product Team must use. Guides [3](03-knowledge-authority.md), [6](06-quality.md) and [8](08-how-to-build.md) describe it. Like every proposed rule, it waits for the Standards subdomain's approval.

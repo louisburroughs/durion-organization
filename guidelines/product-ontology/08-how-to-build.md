@@ -388,10 +388,11 @@ Add the automatic checks as soon as there is a graph and a generated file, not a
 1. Validate every graph: schema, id prefixes, duplicate ids, edges to missing nodes ([guide 6](06-quality.md)).
 2. Check that every generated view (agents, indexes, capability, role and journey maps) matches its source.
 3. Run both on every pull request and on the main branch.
+4. *Proposed:* export the graph to RDF by the published mapping (step 18) and add the first shapes, the checks that span the graph ([guide 6](06-quality.md)). Start each new shape as a warning; make it an error once it has run cleanly or the stewards decide so. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.*
 
 Step 20 adds the OKF and ontology checks once the catalog has content.
 
-> **Reference: this repository.** Three checks run in CI: `validate_graphs.py`, `generate_agents.py --check` and `generate_capability_maps.py --check`.
+> **Reference: this repository.** Three checks run in CI: `validate_graphs.py`, `generate_agents.py --check` and `generate_capability_maps.py --check`. Since December 2026 the graph checks are SHACL shapes over the RDF export (`ontologies/_schemas/shapes/`); new shapes started as warnings and became errors by Governance's rule.
 
 ---
 
@@ -596,6 +597,8 @@ OKF links are untyped, and OKF has deferred typed relationships. The knowledge g
 
 Author the graph from the catalog. Runtime artifacts that need graph-like data are generated from the graph and glossary (step 22), never kept beside them by hand.
 
+*Proposed:* **the RDF export is generated, never authored.** The graph can be exported to RDF by a published mapping (in this repository, "The RDF mapping" in [`semantic-tooling.md`](../../ontologies/technical/domain-models/reviews/semantic-tooling.md) and [`scripts/export_rdf.py`](../../scripts/export_rdf.py)), so that shapes and queries any stack can run work on it. Edit the graph, never the export. An edge a query or rule derives is not an authored fact ([guide 3](03-knowledge-authority.md)). *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.*
+
 > **Reference: this repository.** For the first slice (the journey *Hiring a team member*) no type was added to the schema: policies and invariants became `Rule` nodes, specifications and contracts `Document` nodes with a `kind` property, glossary terms `Concept` nodes, and the edges were `governed_by`, `documented_by` and `relates_to`. The Technical Team's agent proposed that representation and listed the types to ask for later. The typed edges between capabilities came from the contracts of step 19, so the two steps ran together: 43 edges from 19 contracts, with two pairs where the agents disagreed kept in the review notes.
 
 > **Reference: durion.** No product graph. Two partial ones show the need: the navigation generator links domains, modules and ADRs, and the assistant's entity lexicon links entities to each other and to schemas, tools and screens. Both are evidence for nodes and edges; neither is a source of meaning.
@@ -631,7 +634,7 @@ Write the contract from the business side. The OpenAPI document describes the ex
 2. **Validate OKF conformance:** front matter parses as YAML; `index.md` and `log.md` follow OKF; every concept has `type`, `title`, `description`; every path field resolves.
 3. **Validate the ontology rules:** every concept's path matches a kind in the id table; every graph node resolves to a concept or has `sources`; every `stable` concept in the catalog has a steward and a current `human:` verification; every external constraint and invariant cites a source; no concept is past its `stale_after` at release.
 4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility, and that generated views (indexes, capability and role maps, agents) are current. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere.
-5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release.
+5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release. *Proposed:* test a question by query where its kind allows (dependency, impact or placement), and by reading otherwise ([guide 6](06-quality.md)).
 
 > **Reference: this repository.** For the first slice, two scripts were added to CI: `validate_catalog.py` (ids against paths, links, sources, graph nodes, error codes, and that every rule a contract enforces has a `governed_by` edge) and `generate_catalog_index.py` (an `index.md` per catalog and per folder, each entry described by its own first sentence, since the entries have no `description` field). Three domain agents then proposed 24 competency questions for the journey and tested them: 5 answered, 16 partly, 3 not. The questions found what the checks could not: contracts and graph that disagreed on an edge, a rule enforced in a contract but missing from the graph, stale stage numbers, and hand-overs with no agreed message. The repository's front matter is not OKF's (`id`, `status`, `steward` in place of `type`, `title`, `description`), and no `stable` status, `stale_after` or verification record is in use yet.
 

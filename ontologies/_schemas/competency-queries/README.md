@@ -2,8 +2,8 @@
 id: tech:schema/competency-queries
 status: draft
 owner: Technical Team (Knowledge Engineering)
-version: 0.8.0
-date: 2026-12-12
+version: 0.9.0
+date: 2026-12-13
 sources:
   - ontologies/technical/domain-models/reviews/semantic-tooling.md
 ---
@@ -44,6 +44,12 @@ In dependency, the journey filter drops the rows of the owner, contributors, rul
 
 **Labels in a custom query.** A `?via` label contains no commas: a comma breaks the YAML flow mapping (`{node: ..., via: ...}`) that an expected file uses for a pair. A label built from the start's id with `STRAFTER` on a path (for example `STRAFTER(STR(?start), "/capability/")`) is empty when a start is of another kind (a policy, an invariant, a journey), and an empty label can still match a plain-id entry; check each start's kind, or write the label by hand.
 
+**Adopted in version 0.9.0** (13 December 2026, The Board's request to finish the runner changes left for later):
+
+- The "no link" form of the expected file. `must_contain` may be empty when `must_not_contain` is filled, so an answer of "there is no such link" can be tested on its own. A file with both lists empty is refused: it tests nothing.
+- The check on `kind`. The runner refuses a `kind` other than `dependency`, `impact` or `placement`. The five files that had the question's own wording ("change impact", "dependency and boundary") now give the nearest of the three and quote the wording in the `note`.
+- A warning for a journey filter that cannot match. `--check-files` warns when a query keeps only the rows a journey uses (`<journey> dv:uses ?start`) and that journey uses none of the starts, directly or through the slot a start fills. Such a filter drops every row without anyone noticing. It is a warning, not an error, because the question may be about a journey change still to be made.
+
 **Adopted in version 0.8.0** (12 December 2026, The Board's request after batch 4):
 
 - The `?start` column. Every template selects `?start` beside `?answer` and `?via`, and a pair in the expected file may name the start that must reach the node (`{node: ..., via: ..., start: ...}`). A query with several starts can now tell them apart with a template, so it no longer needs to be custom for that reason alone. The custom queries written before this version keep working unchanged; their owners may move them to a template.
@@ -72,11 +78,11 @@ In dependency, the journey filter drops the rows of the owner, contributors, rul
 - Declined: a block in impact that returns a team's fillers of the slots the rule governs. The slot block already returns them, labelled `is_a slot`.
 - Declined: a `triggers` block in impact. What a governed capability sets off is a reverse-dependency question; ask it from that capability.
 - Declined: the start's name inside a label (for example "required by (backup)"). Labels must be fixed for the templates to stay shared. Use the `?start` column when it comes, and a custom query until then.
-- Later, needs a runner change: `--check-files` warns when a journey filter names a journey that does not use the start, because such a filter can drop every row without anyone noticing.
+- Later, needs a runner change: `--check-files` warns when a journey filter names a journey that does not use the start, because such a filter can drop every row without anyone noticing. (Adopted in version 0.9.0.)
 - Declined: a block that follows `triggers` one step back from the start and then its preconditions. One question needs it, and a custom query serves it.
 - Declined: a rules-only mode for placement, or a separate "rules of a capability" template. Pairs with the label `governs` already pick out the rules from the other rows.
 - Later, needs a runner change: a `?start` column, which would say which start a row came from when a query has several. Until then, a match with several starts proves only that one of them reaches each node, so say so in the `note`. (Adopted in version 0.8.0.)
-- Later, needs a runner change: an empty `must_contain` when `must_not_contain` is filled, so an answer of "no such edge" can be tested on its own.
+- Later, needs a runner change: an empty `must_contain` when `must_not_contain` is filled, so an answer of "no such edge" can be tested on its own. (Adopted in version 0.9.0.)
 - Not done here: an "answered on" date for each question. It belongs to the format of `competency-questions.md`, not to these templates.
 
 To fill one in:
@@ -100,7 +106,7 @@ question: pt-hiring-01          # the question id
 kind: dependency                # dependency, impact or placement (see below)
 template: dependency            # dependency, reverse-dependency, impact or placement; or custom
 start: pt:capability/member-selection-and-hiring   # node id, not IRI (or a list of ids)
-must_contain:                   # what the result must include
+must_contain:                   # what the result must include (may be empty if must_not_contain is not)
   - pt:capability/consensus-decision-making         # by any path
   - mgmt:capability/hiring-procedures
   - {node: bss:capability/preliminary-candidate-screening, via: precedes}   # with exactly this label
@@ -111,10 +117,10 @@ basis: Answer recorded 4 December 2026   # one line: where the sets come from
 note: Optional free text. With template custom, say here in one line why no template fits.
 ```
 
-- **`kind` is one of three words:** `dependency`, `impact` or `placement`, the kinds a query can test. If the question's own **Kind** line says something else (for example "change impact" or "dependency and boundary"), write the nearest of the three in `kind` and quote the question's wording in the `note`. The runner does not check this yet; it will later.
+- **`kind` is one of three words:** `dependency`, `impact` or `placement`, the kinds a query can test. If the question's own **Kind** line says something else (for example "change impact" or "dependency and boundary"), write the nearest of the three in `kind` and quote the question's wording in the `note`. The runner refuses any other word (since version 0.9.0).
 - Take the sets from the question's recorded **Answer**, and say so with its date in `basis`.
 - `must_contain` lists only what the answer names. The result may hold more; that is not a failure.
-- Use `must_not_contain` only where the recorded answer says something is *not* part of the answer.
+- Use `must_not_contain` only where the recorded answer says something is *not* part of the answer. Where the whole answer is "there is no such link", leave `must_contain` empty (`must_contain: []`) and list the link in `must_not_contain`.
 - **A recorded gap stays in `must_contain`.** Where the answer names a node and its Gap says the graph does not reach it (a missing edge), keep the node in `must_contain`: the run shows it as missing, which is the gap, and the difference disappears when the edge is added. Say so in the `note`.
 - **The one exception: questions about what a traversal misses.** Where the question itself asks which nodes a traversal would miss (for example "which capabilities would a `governed_by` check miss?"), the recorded answer is about the graph, and the missed nodes are what the query must *not* return. Put them in `must_not_contain`. Everywhere else, the rule above holds.
 - Write ids, not IRIs. The runner turns each result IRI back into its id and compares the sets.

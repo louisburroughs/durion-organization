@@ -1,7 +1,9 @@
 # SHACL shapes over the RDF export of the knowledge graphs (scripts/export_rdf.py).
-# Wave 6 of the semantic-tooling migration: new rules only, all warnings (sh:Warning), as Governance
-# decided on 11 December 2026. A shape group becomes an error only after five runs in a row on main with
-# no open finding. Run with: python3 scripts/validate_shapes.py
+# Wave 6 of the semantic-tooling migration: new rules only. They began as warnings, as Governance decided on
+# 11 December 2026; The Board, deciding for Governance, made them errors (sh:Violation) on 13 December 2026,
+# once the six wave 6 findings were fixed and the shapes reported nothing (Management domain map, Decisions
+# from review). scripts/validate_graphs.py runs them with the graph checks, and scripts/seeded_graph_checks.py
+# checks their seeded faults. Run with: python3 scripts/validate_graphs.py
 # Draft: a Technical Team proposal (ontologies/technical/domain-models/reviews/semantic-tooling.md,
 # "First slice"), not an approved standard. The base IRI is the export's placeholder (decision 4).
 
@@ -18,7 +20,7 @@ dvs:Slot sh:property [ sh:path dvp:abstract ; sh:hasValue true ] .
 dvs:S1 a sh:NodeShape ;
     sh:name "S1" ;
     sh:targetClass dv:Capability ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:or ( dvs:Slot [
         sh:property [
             sh:path dv:part_of ;
@@ -30,7 +32,7 @@ dvs:S1 a sh:NodeShape ;
 dvs:S2 a sh:NodeShape ;
     sh:name "S2" ;
     sh:targetClass dv:Capability ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:or ( dvs:Slot [
         sh:property [
             sh:path dv:owned_by ;
@@ -53,7 +55,7 @@ dvs:S2 a sh:NodeShape ;
 dvs:S3 a sh:NodeShape ;
     sh:name "S3" ;
     sh:targetClass dv:Capability ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:or ( dvs:Slot [
         sh:property [ sh:path dvp:mode ; sh:minCount 1 ; sh:maxCount 1 ;
             sh:in ( "deterministic" "ai-autonomous" "ai-led-human-approved" "ai-assisted" "human-only" ) ] ;
@@ -65,7 +67,7 @@ dvs:S3 a sh:NodeShape ;
 dvs:S4 a sh:NodeShape ;
     sh:name "S4" ;
     sh:targetClass dv:Capability ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:or ( dvs:Slot [
         sh:property [
             sh:path [ sh:inversePath dv:uses ] ;
@@ -79,7 +81,7 @@ dvs:Filler sh:property [ sh:path dv:is_a ; sh:minCount 1 ] .
 dvs:S5 a sh:NodeShape ;
     sh:name "S5" ;
     sh:targetClass dv:Capability ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:or ( dvs:Filler [
         sh:property [
             sh:path dv:documented_by ;
@@ -92,28 +94,25 @@ dvs:S5 a sh:NodeShape ;
     sh:message "S5: a capability that fills no slot is documented_by exactly one specification and one capability contract" .
 
 # S6: every uses edge of a journey has a stage, and the journey has a stage of that number
-# (stages are numbered 1 to n in order, so this is the same as "between 1 and n").
+# (stages are numbered 1 to n in order, so this is the same as "between 1 and n"). The message names the
+# capability by its id, not its IRI.
 # Speed: a SPARQL target picks out, in one pass, only the journeys with such an edge; the
 # constraints that write the message then run on those journeys alone. Run per journey over
 # all 545 journeys, the same constraints took several minutes in rdflib.
-# The target counts per journey instead of comparing edges pairwise, which rdflib's MINUS does
-# (12 December 2026; about a fifth faster, the same journeys on the graphs and on six planted
-# faults). It rests on two facts of the export: every staged uses edge also writes its plain
-# dv:uses triple, so a journey's staged values are a subset of its uses values; and a journey's
-# stages are numbered 1 to N by position, so a stage is one of its numbers exactly when it lies
-# between 1 and the highest.
+# The target has two parts. A journey with a uses edge that has no stage: looked up from each uses triple
+# (13 December 2026: about 25 times faster than counting each journey's uses and staged edges, which it
+# replaced, and the same journeys on the graphs and the seeded faults; it starts from the plain dv:uses
+# triple, which every uses edge writes, and asks for a qualified edge with a stage). A journey with a stage
+# outside its numbers: counted per journey, which rests on a journey's stages being numbered 1 to N by
+# position, so a stage is one of its numbers exactly when it lies between 1 and the highest.
 dvs:S6 a sh:NodeShape ;
     sh:name "S6" ;
     sh:target [ a sh:SPARQLTarget ;
         sh:prefixes dvs:prefixes ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
-                { { SELECT ?this (COUNT(DISTINCT ?v) AS ?uses)
-                    WHERE { ?this a dv:Journey ; dv:uses ?v } GROUP BY ?this }
-                  OPTIONAL { SELECT ?this (COUNT(DISTINCT ?w) AS ?staged)
-                             WHERE { ?e dv:from ?this ; dv:edgeType dv:uses ; dv:to ?w ; dvp:stage ?s }
-                             GROUP BY ?this }
-                  FILTER (!BOUND(?staged) || ?staged < ?uses) }
+                { ?this a dv:Journey ; dv:uses ?v .
+                  FILTER NOT EXISTS { ?e dv:to ?v ; dv:from ?this ; dvp:stage ?s } }
                 UNION
                 { { SELECT ?this (MIN(?stage) AS ?lo) (MAX(?stage) AS ?hi)
                     WHERE { ?e dv:edgeType dv:uses ; dv:from ?this ; dvp:stage ?stage } GROUP BY ?this }
@@ -121,22 +120,24 @@ dvs:S6 a sh:NodeShape ;
                              WHERE { ?this dvp:stage ?st . ?st dvp:order ?o } GROUP BY ?this }
                   FILTER (!BOUND(?last) || ?lo < 1 || ?hi > ?last) }
             }""" ] ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     sh:sparql [
         sh:message "S6: uses {?value} with no stage" ;
         sh:prefixes dvs:prefixes ;
         sh:select """
             SELECT $this ?value WHERE {
-                $this dv:uses ?value .
-                FILTER NOT EXISTS { ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?s }
+                $this dv:uses ?v .
+                FILTER NOT EXISTS { ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?v ; dvp:stage ?s }
+                BIND (REPLACE(STR(?v), "^https://ontology.durion.invalid/([a-z]+)/", "$1:") AS ?value)
             }""" ] ;
     sh:sparql [
         sh:message "S6: uses {?value} at stage {?stage}, outside 1 to the journey's stages" ;
         sh:prefixes dvs:prefixes ;
         sh:select """
             SELECT $this ?value ?stage WHERE {
-                ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?value ; dvp:stage ?stage .
+                ?e dv:from $this ; dv:edgeType dv:uses ; dv:to ?v ; dvp:stage ?stage .
                 FILTER NOT EXISTS { $this dvp:stage ?st . ?st dvp:order ?stage }
+                BIND (REPLACE(STR(?v), "^https://ontology.durion.invalid/([a-z]+)/", "$1:") AS ?value)
             }""" ] .
 
 dvs:prefixes sh:declare

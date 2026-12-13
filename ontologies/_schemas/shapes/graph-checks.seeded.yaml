@@ -1,8 +1,10 @@
 # The findings the graph checks' Python versions gave for each seeded fault, in their last run (against main
-# at 40d10f24, 12 December 2026, before wave 9 retired them). Keyed by the fault's check and description, as
-# in scripts/seeded_graph_checks.py; each finding is [level, node, text]. The shapes in graph-checks.ttl gave
-# the same findings for all 49. scripts/seeded_graph_checks.py checks that they still do. Do not edit by hand:
-# a new fault's findings are added with --record, and reviewed before they are committed.
+# at 40d10f24, 12 December 2026, before wave 9 retired them), and, for the new rules S1 to S6, the shapes' own
+# findings, recorded on 13 December 2026 when they became errors; a fault of A to D that also breaks one of
+# the new rules (B2, C10) has that S finding too, added the same day. Keyed by the fault's check and description,
+# as in scripts/seeded_graph_checks.py; each finding is [level, node, text]. The shapes in graph-checks.ttl
+# and graph-shapes.ttl give these findings. scripts/seeded_graph_checks.py checks that they still do. Do not
+# edit by hand: a new fault's findings are added with --record, and reviewed before they are committed.
 A1 a node whose id uses another file's prefix:
 - - error
   - mgmt:concept/seeded-fault
@@ -28,6 +30,9 @@ B1 a slot with an owner:
   - mgmt:capability/common-need-identification
   - a slot (abstract capability) is not part_of a subdomain and has no owner
 B2 a slot no capability fills:
+- - error
+  - mgmt:capability/common-seeded-slot
+  - 'S5: a capability that fills no slot is documented_by exactly one specification and one capability contract'
 - - warning
   - mgmt:capability/common-seeded-slot
   - slot filled by 0 capability(ies)
@@ -237,6 +242,9 @@ C9 a stage whose `of` is not a stage of the shape:
   - 'stage 8: ''of: seeded'' is not a stage of mgmt:journey/common-member-hiring'
 C10 a slot nothing of the team fills:
 - - error
+  - pt:capability/membership-need-identification
+  - 'S4: a capability that is not a slot is used by at least one journey'
+- - error
   - pt:journey/member-hiring
   - 'stage 1 (need): slot mgmt:capability/common-need-identification is not filled by a capability of this team and no slot-unfilled deviation records it'
 C11 a slot-unfilled deviation for a slot that is filled:
@@ -358,3 +366,43 @@ D17 a branch nothing uses:
 - - error
   - pt:journey/product-purchase-to-payment
   - branch seeded-branch is used by no edge, variant or omits
+S1 a capability with no subdomain:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S1: a capability that is not a slot is part_of exactly one Subdomain'
+S1 a capability in two subdomains:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S1: a capability that is not a slot is part_of exactly one Subdomain'
+S2 a capability with no owner:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S2: a capability that is not a slot is owned_by exactly one Actor'
+S2 a capability owned by a role of another team:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S2: owned_by a role of another team'
+S3 a capability with no provider:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S3: a capability that is not a slot has one mode of the five and one provider of the two'
+S4 a capability no journey uses:
+- - error
+  - pt:capability/support-demand-planning
+  - 'S4: a capability that is not a slot is used by at least one journey'
+S5 a capability with no specification:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S5: a capability that fills no slot is documented_by exactly one specification and one capability contract'
+S5 a capability with two capability contracts:
+- - error
+  - pt:capability/responsibility-allocation
+  - 'S5: a capability that fills no slot is documented_by exactly one specification and one capability contract'
+S6 a uses edge with no stage:
+- - error
+  - pt:journey/tmlu-agreement
+  - 'S6: uses pt:capability/responsibility-allocation with no stage'
+S6 a uses edge at stage 99:
+- - error
+  - pt:journey/tmlu-agreement
+  - 'S6: uses pt:capability/responsibility-allocation at stage 99, outside 1 to the journey''s stages'

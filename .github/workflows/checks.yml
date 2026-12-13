@@ -86,7 +86,9 @@ jobs:
     # New shapes start as warnings and never fail CI (Governance, 11 December 2026). A shape group becomes an
     # error when its Python checks are retired (wave 9): the graph checks (A to D) fail CI through
     # validate_graphs.py, the catalog checks (E) through validate_catalog.py and the tool-design checks (F)
-    # through validate_tools.py, all in the checks job, so this report shows them as violations too.
+    # through validate_tools.py, all in the checks job, so this report shows them as violations too. The new
+    # rules S1 to S6 became errors on 13 December 2026 (The Board, for Governance) and fail CI through
+    # validate_graphs.py; the contract-table checks (G1, G2), new that day, are warnings.
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     continue-on-error: true
     steps:
@@ -105,7 +107,9 @@ jobs:
     # validate_tools.py run them in the checks job above. This job plants each seeded fault (a copy of the
     # graphs, catalogs or tool designs with one deliberate error) and checks that the shapes still give the
     # findings the retired Python checks gave (graph-checks.seeded.yaml, catalog-checks.seeded.yaml,
-    # tool-checks.seeded.yaml). Its own job, because it takes a few minutes; a report that never fails CI,
+    # tool-checks.seeded.yaml; the S faults' own findings are in graph-checks.seeded.yaml, and group G's, which
+    # are a few against today's warnings, in contract-checks.seeded.yaml, run in shard 1 only). Its own job,
+    # because it takes a few minutes; a report that never fails CI,
     # one step per group so each result shows (AI & Agent Engineering's condition for retiring group F).
     # The faults are shared by four parallel jobs (--shard K/4).
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
@@ -131,6 +135,10 @@ jobs:
       - name: Tool-design checks (F) give the recorded findings for their seeded faults (report only)
         continue-on-error: true
         run: python scripts/seeded_tool_checks.py --shard ${{ matrix.shard }}/4
+      - name: Contract-table checks (G) give the recorded findings for their seeded faults (report only)
+        if: matrix.shard == 1
+        continue-on-error: true
+        run: python scripts/seeded_contract_checks.py
 
   competency-queries:
     # The results of the competency queries never fail CI and run in their own job (Governance, 11 December
