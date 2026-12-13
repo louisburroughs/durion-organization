@@ -1,0 +1,27 @@
+agent: bss-coaching-advice
+items:
+  - id: G2-138
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Coaching & Advice 8 (TMLU commitment conflict coaching folded into disagreement-mediation) and Coaching & Advice 1; contract guarantee 11; graph edge moved from the folded capability
+    change: added the row disagreement-mediation precedes pt:capability/deadlock-escalation to bss contract disagreement-mediation, and widened the table's opening line to the edges moved from the folded capability
+  - id: G2-139
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Coaching & Advice 8; contract guarantee 10 (the team records its own outcome)
+    change: added the row disagreement-mediation precedes pt:capability/tmlu-record-keeping to bss contract disagreement-mediation
+  - id: G2-140
+    verdict: table-fixed
+    basis: contract precondition 1 and input "Request for conflict coaching"; bss decisions-steward-survey.md, Coaching & Advice 4 and 8; context-map row "conflict coaching"
+    change: added the row disagreement-mediation requires pt:capability/facilitation-and-mediation-requests to bss contract disagreement-mediation
+  - id: G2-142
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Service Management 1 (purchase stage with sourcing advice, contract and signature routing before the engagement)
+    change: added the row external-coach-engagement requires bss:capability/signature-routing to bss contract external-coach-engagement
+  - id: G2-143
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Service Management 2 (a provider that does not deliver returns the matter to the choice of remedy, stage 3)
+    change: added the row external-coach-engagement triggers bss:capability/consensus-decision-making to bss contract external-coach-engagement
+  - id: G2-171
+    verdict: table-fixed
+    basis: bss decisions-steward-survey.md, Coaching & Advice 8; context-map row "TMLU facilitation | Conflict coaching & advice | unfulfilled commitments"; contract disagreement-mediation input "That a TMLU commitment is unfulfilled"
+    change: added the row tmlu-commitment-negotiation-support precedes bss:capability/disagreement-mediation to bss contract tmlu-commitment-negotiation-support (from capability), and the same row to bss contract disagreement-mediation
+conflicts: []

@@ -88,7 +88,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `tech:capability/cross-team-improvement-sharing` | requires | `bss:capability/kaizen-and-gemba-walk-organization` | Precondition 1: the walk exists only because it was organized and planned there (Technical domain map, Decisions from review; journey stage 2 before 3) |
+| `tech:capability/cross-team-improvement-sharing` | triggers | `bss:capability/kaizen-and-gemba-walk-organization` | A team's offer starts a walk, which Coaching & Advice organizes (Technical domain map, Decisions from review, "Who organizes the kaizen and gemba walks"; Business Support steward survey, Coaching & Advice 9 and 10, as in `bss:catalog/contract/kaizen-and-gemba-walk-organization`). Replaces the earlier `requires`: a walk is optional |
 | `tech:capability/cross-team-improvement-sharing` | requires | `tech:capability/team-process-improvement` | Precondition 2: only an agreed change Team process improvement made available is shown (its guarantee 4; journey stage 1) |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `pt:capability/cross-team-improvement-sharing` | Same stage 3; each team's own side of the walk (graph relations; "Each team improves its own processes") |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `mgmt:capability/cross-team-improvement-sharing` | As above |

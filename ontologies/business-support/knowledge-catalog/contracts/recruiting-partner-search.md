@@ -66,7 +66,7 @@ No rule entry of People Enablement's own (entry, "Rules it depends on"). The rul
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/recruiting-partner-engagement-support` | The entry ends with the team's choice; "engaging the chosen partner is" engagement support. No source says a team cannot choose a partner without a search, so it is not `requires` |
-| `bss:capability/recruiting-partner-search` | parallel_with | `bss:capability/preliminary-candidate-screening` | Both at stage 4; neither needs the other's output |
+| `bss:capability/preliminary-candidate-screening` | parallel_with | `bss:capability/recruiting-partner-search` | Both at stage 4; neither needs the other's output (written in the graph edge's direction, as in the screening contract) |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3 of `bss:journey/recruiting-partner-engagement`; the guidance explains the check there. Already in the graph |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements` | The search's stage before the check at stage 3 (stage 2 of `bss:journey/recruiting-partner-engagement`, stage 1 of `bss:journey/recruiting-partner-sourcing-advice`). The partners to check come from the search, but a team may name a vendor itself, so this is not `requires`. *Confirmed 10 December 2026 (C-27 A, C-31 B); wording from the third open register, bss3-026 B* |
 

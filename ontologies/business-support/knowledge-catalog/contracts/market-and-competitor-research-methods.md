@@ -65,7 +65,7 @@ Edges within `mgmt:journey/corporate-strategy-cycle`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/market-and-competitor-research-methods` | precedes | `mgmt:capability/market-intelligence-gathering` | The methods are selected before the Management Team uses them (`bss:journey/management-team-method-support`, stage 2 before stage 4). Not `requires`: no source makes a method a condition. The capability serves corporate market intelligence (Marketing & Analytics Enablement 12) |
-| `bss:capability/market-and-competitor-research-methods` | parallel_with | `bss:capability/analytics-method-library` | Both at stage 1; no source orders them |
+| `bss:capability/analytics-method-library` | parallel_with | `bss:capability/market-and-competitor-research-methods` | Both at stage 1; no source orders them. Written in the graph's direction |
 
 ## Links
 

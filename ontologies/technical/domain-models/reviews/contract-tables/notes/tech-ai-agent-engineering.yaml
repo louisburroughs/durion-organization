@@ -1,0 +1,24 @@
+agent: tech-ai-agent-engineering
+items:
+  - id: G1-108
+    verdict: table-fixed
+    basis: Technical graph edge tech:capability/agent-action-trail-tooling parallel_with tech:capability/agent-confirmation-and-halt-controls (basis bss journey-map stage 3); tech:catalog/contract/agent-action-trail-tooling lists the same edge in that direction
+    change: rewrote the row in the graph's direction (Agent action trail tooling parallel_with Agent confirmation and halt controls); same link, only the direction the check reads was reversed
+  - id: G1-112
+    verdict: graph-change
+    basis: tech:catalog/contract/customer-off-boarding-automation-tooling precondition 1 (the process has been supplied from Contract support, bss:capability/off-boarding-process-development); the bss graph edge's own note says "whether it is requires depends on that capability's contract, written in the same run"
+    change: in the Business Support graph, replace bss:capability/off-boarding-process-development precedes tech:capability/customer-off-boarding-automation-tooling with tech:capability/customer-off-boarding-automation-tooling requires bss:capability/off-boarding-process-development (basis precondition 1; context-map row "The customer off-boarding process the tools automate"); bss:catalog/contract/off-boarding-process-development's table row (precedes) then needs updating by bss-legal
+  - id: G2-299
+    verdict: graph-change
+    basis: Technical decisions-steward-survey, Experimentation & Innovation 13 (MCP specification tracking leaves stage 1 of tech:journey/technology-scouting-to-experiment); tech:catalog/contract/mcp-specification-tracking, Related capabilities, withdraws the edge; the graph no longer has the capability in that journey
+    change: remove tech:capability/mcp-specification-tracking parallel_with tech:capability/model-provider-watch (its basis was the old stage 1)
+  - id: G2-300
+    verdict: graph-change
+    basis: Technical decisions-steward-survey, Experimentation & Innovation 13; tech:catalog/contract/mcp-specification-tracking, Related capabilities, withdraws the edge
+    change: remove tech:capability/mcp-specification-tracking parallel_with tech:capability/technology-scouting (its basis was stage 1 of tech:journey/technology-scouting-to-experiment)
+  - id: G2-301
+    verdict: graph-change
+    basis: Technical decisions-steward-survey, Experimentation & Innovation 13; tech:catalog/contract/mcp-specification-tracking, Related capabilities, withdraws the edge
+    change: remove tech:capability/mcp-specification-tracking precedes tech:capability/research-agenda-setting (its basis was stage 1 then 2 of tech:journey/technology-scouting-to-experiment)
+conflicts:
+  - "G1-112: tech:catalog/contract/customer-off-boarding-automation-tooling lists requires to bss:capability/off-boarding-process-development, while bss:catalog/contract/off-boarding-process-development (row line 98) and the bss graph give precedes from the process to the tooling; left for bss-legal and The Board. Would change no journey stage, owner or specification outcome; park in the Business Support domain map's open questions if not confirmed."

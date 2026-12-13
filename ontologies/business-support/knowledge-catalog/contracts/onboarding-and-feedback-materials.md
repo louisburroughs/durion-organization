@@ -85,6 +85,8 @@ Edges within `bss:journey/framework-or-law-change-realignment`.
 | `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/hiring-and-interviewing-training` | Both at stage 3; no source orders them |
 | `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/screening-criteria-definition` | Both at stage 3; no source orders them |
 
+No edge from `bss:capability/legal-constraint-explanation`: the explanation is on request and revision does not wait for it (People Enablement 3, decided 7 December 2026), so the former `precedes` row was removed; the graph has no such edge.
+
 ## Links
 
 - Capability entry: [`../capabilities/onboarding-and-feedback-materials.md`](../capabilities/onboarding-and-feedback-materials.md)

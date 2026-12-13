@@ -94,7 +94,7 @@ Edges to other capabilities of `bss:journey/agent-and-service-identity-lifecycle
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Agent confirmation and halt controls | parallel_with | Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | Both in stage 3, both built in Automation & agent tooling for a team's agent; no source shows either using the other's output |
+| Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | parallel_with | Agent confirmation and halt controls | Both in stage 3, both built in Automation & agent tooling for a team's agent; no source shows either using the other's output. Written in the graph's direction (the edge runs from Agent action trail tooling; journey-map stage 3), as that capability's contract lists it |
 | Agent confirmation and halt controls | parallel_with | Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | Both in stage 3; the graph relates the controls to SRE's "operation of the controls", but no context-map row carries them to the team, so not `requires` (entry, open question 1) |
 
 Not reported: an edge with Permissions catalog maintenance and Permissions file tooling (stage 2); confirmation needs are now declared in `permissions.yaml` (Data Management & Security 3), so an edge there is for the graph to consider; with Agent tool exposure (stage 1), which no source in this journey shows handing anything to the controls; and with Access revocation (stage 6): the halt comes first and Identity & access management suspends the identity once triage confirms an incident (Data Management & Security 3), but no source names the capability that suspends, so no edge is reported.

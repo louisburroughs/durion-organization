@@ -94,7 +94,7 @@ A budget the team has not shared is not an error either: `bss.undecided.team-bud
 
 ## Related capabilities
 
-Edges within `pt:journey/operating-budget-setting` only.
+Edges within `pt:journey/operating-budget-setting`, and the two rows marked for `bss:journey/purchase-advice`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

@@ -80,7 +80,6 @@ Edges within `bss:journey/marketing-method-lifecycle`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/marketing-template-provision` | precedes | `bss:capability/marketing-compliance-guidance` | Stage 2 (drafting) before stage 3 |
 | `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/legal-constraint-explanation` | Both at stage 3. The explanation is the source of the legal constraints (precondition 2); it now crosses on the widened row (bss3-041). The edge stays `parallel_with` as in the graph: Legal explains only on request, so the check does not always wait for it |
 | `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/privacy-requirements-publication` | Both at stage 3. The published requirements are the source of the privacy constraints (precondition 3); they now cross on the widened row (bss3-041). The edge stays `parallel_with` as in the graph: kept `parallel_with` (fourth open register, bss4-052), because the privacy requirements are needed only when a method or template touches personal data, and precondition 3 enforces that case |
 | `bss:capability/marketing-compliance-guidance` | precedes | `mgmt:capability/brand-usage-rules` | Stage 3 before stage 4; order only |

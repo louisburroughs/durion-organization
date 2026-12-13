@@ -84,13 +84,13 @@ Edges within `bss:journey/analytics-method-lifecycle`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/analytics-data-use-guidance` | requires | `bss:capability/privacy-requirements-publication` | Precondition 2 holds only because the privacy requirements are published (its guarantee 1) |
-| `bss:capability/analytics-method-library` | precedes | `bss:capability/analytics-data-use-guidance` | A method is drafted (stage 2) before it is checked (stage 3) |
+| `bss:capability/analytics-method-library` | requires | `bss:capability/analytics-data-use-guidance` | A method is drafted (stage 2) and checked (stage 3), and is published (stage 4) only after the check passes (Marketing & Analytics Enablement 1). The graph holds this pair as `requires`, not `precedes` |
 | `bss:capability/goal-and-measure-setting-methods` | precedes | `bss:capability/analytics-data-use-guidance` | Stage 2 before stage 3; order only |
 | `bss:capability/analytics-data-use-guidance` | parallel_with | `bss:capability/data-catalog-maintenance` | Same stage 3; its contract is being written in the same run and no source yet makes its output a precondition here |
 | `bss:capability/analytics-data-use-guidance` | parallel_with | `bss:capability/data-classification` | Same stage 3; as above |
 | `bss:capability/analytics-data-use-guidance` | precedes | `bss:capability/service-catalog-publication` | Stage 3 before stage 4; order only |
 
-The check now binds publication (Marketing & Analytics Enablement 1): `bss:capability/analytics-method-library` `requires` this capability for publication at stage 4. That edge is not yet in the graph; with the stage-2 `precedes` it runs both ways between the two capabilities, one for drafting and one for publication.
+The check now binds publication (Marketing & Analytics Enablement 1): `bss:capability/analytics-method-library` `requires` this capability for publication at stage 4, as the graph records.
 
 ## Links
 

@@ -85,8 +85,12 @@ Edges within `mgmt:journey/corporate-strategy-cycle`.
 | --- | --- | --- | --- |
 | `bss:capability/analytics-method-library` | precedes | `mgmt:capability/market-intelligence-gathering` | The methods are selected before the Management Team uses them (`bss:journey/management-team-method-support`, stage 2 before stage 4). Not `requires`: no source makes a published method a condition of gathering market intelligence |
 | `bss:capability/analytics-method-library` | parallel_with | `bss:capability/market-and-competitor-research-methods` | Both at stage 1; no source orders them |
+| `bss:capability/analytics-method-library` | requires | `bss:capability/analytics-data-use-guidance` | In `bss:journey/analytics-method-lifecycle`, publication at stage 4 waits for the data-use check at stage 3 (Marketing & Analytics Enablement 1) |
+| `bss:capability/analytics-method-library` | parallel_with | `bss:capability/marketing-template-provision` | Both at stage 2 of `bss:journey/method-library-review`; neither needs the other's output (Marketing & Analytics Enablement 5) |
+| `bss:capability/analytics-method-library` | parallel_with | `bss:capability/marketing-training-delivery` | Both at stage 2 of `bss:journey/method-library-review`; same reason (Marketing & Analytics Enablement 5) |
+| `bss:capability/analytics-method-library` | parallel_with | `bss:capability/reporting-standards-definition` | Both at stage 2 of `bss:journey/method-library-review`; same reason (Marketing & Analytics Enablement 5) |
 
-Within `bss:journey/analytics-method-lifecycle`: `bss:capability/analytics-method-library` `requires` `bss:capability/analytics-data-use-guidance` (publication at stage 4 waits for the check at stage 3; Marketing & Analytics Enablement 1), beside the graph's `precedes` from drafting at stage 2. Within `bss:journey/method-library-review`: `bss:capability/service-level-definition` `requires` `bss:capability/analytics-method-library` (Marketing & Analytics Enablement 13). Neither is in the graph yet.
+Within `bss:journey/method-library-review`: `bss:capability/service-level-definition` `requires` `bss:capability/analytics-method-library` (Marketing & Analytics Enablement 13). It is not in the graph yet.
 
 ## Links
 

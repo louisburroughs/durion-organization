@@ -101,7 +101,7 @@ Edges to other capabilities of the journey *Introducing, running and retiring an
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Workplace technology planning (`mgmt:capability/workplace-technology-planning`) | precedes | Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-and-selection`) | Order of the journey: requirements at stage 1, sourcing and contracting at stage 2. The sourcing contract's precondition 1 is "a need for a purchase has been stated", and the glossary lets the workplace technology plan state one; Shared Operations 12 makes the owning function's accepted requirements a condition of sourcing, so *Proposed:* Vendor sourcing and selection `requires` Workplace technology planning in place of this edge (reported in the knock-on notes; the graph is not changed here) |
+| Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-and-selection`) | requires | Workplace technology planning (`mgmt:capability/workplace-technology-planning`) | Shared Operations 12: the owning function states and accepts an internal system's or device's requirements before sourcing (Management `decisions-steward-survey.md`); the graph holds this `requires` edge in place of the earlier `precedes`. The edge starts at Vendor sourcing and selection, whose contract also lists it |
 | Workplace technology planning | parallel_with | HR/payroll system configuration (`mgmt:capability/hr-payroll-system-configuration`) | Same stage, "Requirements with the owning function"; the owning function states its needs while the requirements are gathered |
 | Workplace technology planning | parallel_with | Finance system configuration (`mgmt:capability/finance-system-configuration`) | Same stage, for the same reason |
 

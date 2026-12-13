@@ -88,7 +88,7 @@ Edges to other capabilities of `mgmt:journey/portfolio-review-cycle` only. Repor
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Technical risk reporting | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Both are in stage 2; the reported risk is what the register takes in (guarantee 2; `tech:journey/technical-risk-reporting`, outcome "The risk is in the enterprise risk register"). Left as `precedes`: the register draws risk from every domain and team, so no precondition of it holds only because of this capability. The register's contract is being written in the same run and may show more |
+| Technical risk reporting | triggers | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | A technical risk report is taken into the register (guarantee 2; Management context map, Technical Team to Enterprise risk, "Technical risk"; `tech:journey/technical-risk-reporting`, stage 2, outcome "The risk is in the enterprise risk register"). Not `requires`: the register draws risk from every domain and team. Corrected from `precedes` to match the graph and the register's contract (contract-table review, 13 December 2026) |
 
 No edge to Revenue concentration monitoring, in the same stage, is reported: no source relates the two. No edge to Product results reporting, Product health assessment, Financial risk reporting, Product P&L reporting, Company benchmarking, Investment case management, Capital allocation, Funding envelope accounting, Product succession and retirement, Team failure determination, Board reporting or Investor reporting is reported: no source shows a technical risk report reaching any of them except through Enterprise risk.
 

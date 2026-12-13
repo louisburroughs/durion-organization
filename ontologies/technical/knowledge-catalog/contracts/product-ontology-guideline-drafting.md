@@ -100,6 +100,7 @@ Edges to other capabilities of `pt:journey/guideline-change-adoption` only. Repo
 | --- | --- | --- | --- |
 | `tech:capability/ontology-practice-assessment` | precedes | `tech:capability/product-ontology-guideline-drafting` | Practice assessment findings are one trigger of guideline revision and stage 1 comes before drafting at stage 2 (`tech:journey/product-ontology-guideline-revision`); its contract outputs "A finding for the guidelines" to this capability. One of four triggers, so not `requires` |
 | `tech:capability/product-ontology-guideline-drafting` | precedes | `mgmt:capability/standards-publication-and-versioning` | Drafting (stage 2) before publication (stage 5) in `tech:journey/product-ontology-guideline-revision`. Not `requires`: publication requires Standards' approval (`mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1), not the draft itself |
+| `tech:capability/product-ontology-guideline-drafting` | precedes | `tech:capability/standards-proposal-drafting` | The draft is handed to Standards proposal drafting, which submits it (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`, tech-043) |
 
 ## Links
 

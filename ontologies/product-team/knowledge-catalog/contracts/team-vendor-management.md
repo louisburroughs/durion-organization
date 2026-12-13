@@ -120,11 +120,12 @@ Edges within `bss:journey/contract-request-to-signature` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/team-vendor-management` | requires | `bss:capability/signature-routing` | Precondition 1 (a signed contract) holds, within the limits, only because of the signature at stage 7 |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/team-vendor-management` | The signature result goes to Outside service contracting, and a provider becomes a team vendor only once the contract is signed (steward survey, Finance 12). Replaces a `requires` on `bss:capability/signature-routing`: the signed contract (precondition 1) reaches this capability from Outside service contracting, not from Signature routing, which Outside service contracting `requires` (conflict 10). Not adjacent in this journey; listed for the graph |
+| `pt:capability/team-vendor-management` | precedes | `pt:capability/team-risk-reporting` | A vendor recorded here comes before the team's risk report on it (`pt:catalog/contract/team-risk-reporting`; leftovers L3). Not in this journey; listed for the graph |
 | `mgmt:capability/above-limit-contract-signature` | precedes | `pt:capability/team-vendor-management` | Stage 7 before stage 8; applies only to a contract above the limits, so not `requires` |
 | `pt:capability/team-vendor-management` | parallel_with | `mgmt:capability/corporate-records-keeping` | Both in stage 8, and both in stage 5 of `pt:journey/outside-service-contracting`; no source shows either using the other's output |
 
-Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capability/shared-vendor-contract-ownership` (same stage, but each files a different kind of contract; they are alternatives, not parallel work); an edge from `pt:capability/outside-service-contracting` (stage 1; not adjacent).
+Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capability/shared-vendor-contract-ownership` (same stage, but each files a different kind of contract; they are alternatives, not parallel work).
 
 ## Links
 
