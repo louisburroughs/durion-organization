@@ -45,8 +45,8 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 | --- | --- | --- | --- |
 | The established venture | That the venture stands as a product of the portfolio, with its mandate and funding envelope. Open: what a mandate holds | Product roadmap & improvement (Product Team; the Product Team context map's "portfolio decisions, funding, capacity"); Product portfolio management | no |
 | Team capacity needs | Roles, skills and timing; no named person | Talent acquisition | no |
-| The first member chosen | The identity of the person chosen and the published role. Open: no context-map row carries it (open question 1) | Talent acquisition, when the person is not yet an employee; Membership & hiring (Product Team) | yes; held in Talent acquisition and in the team |
-| That the first members are formed | A fact about a team: its selection and hiring is its own from now on | Membership & hiring (Product Team) | no |
+| The first member chosen | The identity of the person chosen and the published role, once the joining is recorded; to the team on the context-map row "Each formed member who has joined the team" (The Board, 13 December 2026) | Talent acquisition, when the person is not yet an employee; Membership & hiring (Product Team) | yes; held in Talent acquisition and in the team |
+| That the first members are formed | The notice that the formation has ended and selection and hiring are the team's own: the team can reach consensus and the formed members' TMLUs are agreed (Strategy & Governance 12 and 4) | Membership & hiring (Product Team), on the context-map row "Notice that the formation or rebuild has ended" (The Board, 13 December 2026) | no |
 | That the establishment has ended | A fact about a venture | Product portfolio management; Membership & hiring (Product Team) | no |
 
 ## Preconditions
@@ -109,7 +109,7 @@ Outside this journey, and not reported as edges: the capability rests on New ven
 
 ## Open questions
 
-1. Settled (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries it yet.
+1. Settled (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries that hand-over inside the Management Team yet. The member reaches the team on the row "Each formed member who has joined the team" (The Board, 13 December 2026).
 2. Settled in part (Strategy & Governance 12): the choice passes to the team when it can reach consensus. How many members are "first members" is still open.
 3. What a mandate holds (entry, open question 3).
 4. Which Product Team subdomain receives the established venture: the Product Team context map places "portfolio decisions, funding, capacity" at Product roadmap & improvement and "venture, succession & failure decisions" at New product & ontology proposals; a new team has neither running yet.

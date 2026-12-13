@@ -288,7 +288,7 @@ The Management Team publishes stable services and messages for the other teams. 
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 56 interfaces with 18 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Management Team interfaces with the Product Teams: 59 interfaces with 18 subdomains" width="100%"></a>
 
 **Business Support Team**
 
@@ -348,6 +348,9 @@ The Management Team publishes stable services and messages for the other teams. 
 | Product Teams | Payables | Final invoices of ended vendors, and the cards that pay them | Into the Management Team |
 | Product Teams | Product portfolio management | Notice that Product portfolio management is forming the team's first members or rebuilding the team, which starts the team's cooperation (The Board, 13 December 2026, contract-table review G1-104, G1-105) | Out to the team |
 | Product Teams | Product portfolio management | Members' objections to a rebuild, with reasons; the answers on record | Two-way |
+| Product Teams | Product portfolio management | The team's account for a rebuild: how many members remain, which responsibilities are held or left uncovered, and what the product needs to stay supported; no member is named unless the account cannot be given otherwise (The Board, 13 December 2026) | Into the Management Team |
+| Product Teams | Product portfolio management | Each formed member who has joined the team: the person's identity and published role, once the joining is recorded (The Board, 13 December 2026) | Out to the team |
+| Product Teams | Product portfolio management | Notice that the formation or rebuild has ended and membership decisions are the team's again: the team can reach consensus and the formed members' TMLUs are agreed (Strategy & Governance 12 and 4) (The Board, 13 December 2026) | Out to the team |
 | Product Teams | Employment & separation | Notice of any departure (in a termination, when the member is told) | Out to the team |
 | Product Teams | Talent acquisition | The hire handed over on the first day, to the team's Membership & hiring | Out to the team |
 | Product Teams | Workplace technology & support | Request for emergency (break-glass) access to a critical account, from the team's Responsibilities & TMLUs, authorised by a holder of a different role; the record of the use back (open register 3, mgmt3-041) | Two-way |
