@@ -41,7 +41,7 @@ Maintain **`permissions.yaml`**, listing the permissions each operation requires
 
 ## Runtime decisions over the ontology (Proposed)
 
-A product's runtime may use its ontology to choose an intent, a capability, a workflow or a tool, before or instead of calling a large language model. This is a reference pattern a Product Team may adopt, not a requirement, and it applies only to a product that chooses tools or decisions at run time. It names what a component must do, never which product, provider or library does it. If a product adopts it:
+A product's runtime may use its ontology to choose an intent, a capability, a workflow or a tool, before or instead of calling a large language model. The aim is to **cut the cost of large-language-model calls and make responses more predictable** (The Board, 14 December 2026). Where the decision model runs is a choice for each product: inside the product's own environment, on Durion's own machines, or as a hosted service; none is assumed. This is a reference pattern a Product Team may adopt, not a requirement, and it applies only to a product that chooses tools or decisions at run time. It names what a component must do, never which product, provider or library does it. If a product adopts it:
 
 1. **Choose a capability, then a tool.** Never map a request straight to a tool name. *(Proposed)*
 2. **Find candidates first, then choose.** Rules and queries find the candidates the ontology allows; a model only chooses among them, or answers "none fits". Test the two steps separately. *(Proposed)*
