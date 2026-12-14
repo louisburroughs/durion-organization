@@ -112,6 +112,11 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `owasp.github.io`: OWASP project pages (owasp.org redirects here; added by The Board 11 December 2026)
 - `eur-lex.europa.eu`: EUR-Lex (GDPR, EU AI Act and other EU law)
 - `commission.europa.eu`: European Commission (employment, data transfers, accessibility)
+- `typesafe.ai`: TypeSafe (Jev decision model: product, privacy and data terms)
+- `docs.typesafe.ai`: TypeSafe documentation (Jev API)
+- `ollama.com`: Ollama (local model serving, model library)
+- `docs.pydantic.dev`: Pydantic documentation
+- `pydantic.dev`: Pydantic (documentation and project site)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

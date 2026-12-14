@@ -115,7 +115,7 @@ Sources: S8, a public gist of the practitioner kind; also S9 and S10.
 
 ## Open points
 
-1. **Hosts that hold the primary text but are not on the allow-list:** `typesafe.ai`, `docs.typesafe.ai`, `jev101.org`, `befailproof.ai`, `ollama.com`, `pydantic.dev`, `jena.apache.org`, `rdflib.readthedocs.io` and `neo4j.com/labs` (`neo4j.com` itself is listed). Candidates to add: `typesafe.ai`, `docs.typesafe.ai`, `ollama.com`, `jena.apache.org`, `docs.pydantic.dev` or `pydantic.dev`, and `rdflib.readthedocs.io`. The vendor and Pydantic hosts are vendor documentation; the others are community or vendor blogs. The Board decides on additions.
+1. **Hosts that hold the primary text but are not on the allow-list:** `typesafe.ai`, `docs.typesafe.ai`, `jev101.org`, `befailproof.ai`, `ollama.com`, `pydantic.dev`, `jena.apache.org`, `rdflib.readthedocs.io` and `neo4j.com/labs` (`neo4j.com` itself is listed). Candidates to add: `typesafe.ai`, `docs.typesafe.ai`, `ollama.com`, `jena.apache.org`, `docs.pydantic.dev` or `pydantic.dev`, and `rdflib.readthedocs.io`. The vendor and Pydantic hosts are vendor documentation; the others are community or vendor blogs. The Board decides on additions. **Decided 14 December 2026:** all six were added (both Pydantic hosts); see the Technical domain map, Decisions from review.
 2. Jev's privacy and data processing statements are known only through the gist's summary. Read the vendor's privacy policy and data processing agreement before any use with real customer data.
 3. SHACL: the normative `sh:closed` text; pySHACL's SHACL-SPARQL coverage (`FEATURES.md`); Jena's SHACL coverage.
 4. SPARQL 1.1 Entailment Regimes, for what a false ASK means. It is on `www.w3.org`, so it can be read if asked.

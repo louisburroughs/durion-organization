@@ -108,6 +108,10 @@ Follow the `research-subdomain` skill. Cite every external fact with its URL, an
 - `arxiv.org`: arXiv preprints
 - `cucumber.io`: Cucumber / Gherkin reference
 - `ethics.gc.ca`: Panel on Research Ethics (TCPS2, research with people)
+- `rdflib.readthedocs.io`: RDFLib documentation
+- `jena.apache.org`: Apache Jena documentation (SPARQL, SHACL, Fuseki, TDB)
+- `docs.pydantic.dev`: Pydantic documentation
+- `pydantic.dev`: Pydantic (documentation and project site)
 
 If a source you need isn't on these lists, name it in your answer as a candidate for the allow-list and don't use it. For a broad search, ask for the `research-librarian` agent.
 

@@ -54,7 +54,7 @@ The knowledge graph should use the format in [`ontologies/_schemas/`](../../onto
 
 ## Identifiers (Proposed)
 
-- Give each product a short prefix (for example `plk` for Plotkeeper, the invented example product of [guide 8](08-how-to-build.md)) and use `<prefix>:<kind>/<slug>` ids, as in this repository.
+- Give each product a short prefix (for example `sg` for SilverGraph, the example product of [guide 8](08-how-to-build.md)) and use `<prefix>:<kind>/<slug>` ids, as in this repository.
 - Ids are **stable**. Rename labels, never ids, so links from specifications, contracts, tests and tool metadata don't break.
 - Roles use the kind `role` (`<prefix>:role/<slug>`) and are `Actor` nodes in the graph ([guide 9](09-capabilities-and-roles.md)).
 - Every catalog entry, graph node, specification and contract carries an id, so any one of them can be traced to the others.
