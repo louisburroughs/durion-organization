@@ -97,6 +97,7 @@ OKF identifies a concept by its path in the bundle, without `.md`. *Proposed:* t
 | `invariant` | `/knowledge-catalog/invariants/<slug>.md` | `Invariant` |
 | `state-model` | `/knowledge-catalog/state-models/<slug>.md` | `State Model` |
 | `decision` | `/knowledge-catalog/decisions/<slug>.md` | `Decision` |
+| `decision-definition` *(Proposed)* | `/knowledge-catalog/decision-definitions/<slug>.md` | `Decision Definition` (step 16) |
 | `contract` | `/contracts/<slug>.md` | `Capability Contract` or `Cross-Domain Contract` |
 | `rag` | `/rag/sources/<slug>.md` | `Reference` |
 
@@ -388,7 +389,11 @@ Add the automatic checks as soon as there is a graph and a generated file, not a
 1. Validate every graph: schema, id prefixes, duplicate ids, edges to missing nodes ([guide 6](06-quality.md)).
 2. Check that every generated view (agents, indexes, capability, role and journey maps) matches its source.
 3. Run both on every pull request and on the main branch.
-4. *Proposed:* export the graph to RDF by the published mapping (step 18) and add the first shapes, the checks that span the graph ([guide 6](06-quality.md)). Start each new shape as a warning; make it an error once it has run cleanly or the stewards decide so. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.*
+4. *Proposed:* export the graph to RDF by the published mapping (step 18) and add the first shapes, the checks that span the graph ([guide 6](06-quality.md)). Start each new shape as a warning; make it an error once it has run cleanly or the stewards decide so. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.* *Proposed:* write down, next to the shapes, that they run on the asserted graph (the authored facts, before any inference).
+5. *Proposed:* if the product uses the shared check tooling, give each check a time limit and three results: **passed**, **findings** or **could not run** ([guide 6](06-quality.md)). Only a passed run counts as a clean run when a shape is promoted from warning to error.
+6. *Proposed:* if the product will have a runtime that reads the ontology, decide now which checks the published revision must pass before the runtime may read it ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)).
+
+*Source for items 5 and 6: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
 
 Step 20 adds the OKF and ontology checks once the catalog has content.
 
@@ -465,6 +470,20 @@ Knowing how each capability would be done shows how much of people's time the pr
 3. For a third-party capability, the mode describes the team's own part in it.
 4. Ask each domain agent to classify its own capabilities, with a one-sentence reason each. The values are candidates.
 5. Record cross-cutting decisions (for example that legal advice comes from an outside service) in the decisions table, then reclassify what they touch.
+6. *Proposed:* **the mode also limits what a product's runtime may do without a person** ([guide 5](05-contracts-and-tools.md#runtime-decisions-over-the-ontology-proposed)):
+
+   | Mode | What a runtime may do |
+   | --- | --- |
+   | Deterministic | Rules choose and run the tool; no decision model or language model chooses |
+   | AI-autonomous | A model may choose and run the tool within set limits; the result is reviewed afterwards |
+   | AI-led and human-approved | A model may propose; the approval always comes before anything changes |
+   | AI-assisted | A model suggests; a person chooses |
+   | Human-only | No model chooses the tool |
+
+   An AI-led or AI-assisted choice records which outcomes need a person to confirm them (its acceptance policy).
+7. *Proposed:* a capability whose choice a runtime makes by machine (which intent, which capability, which tool) records that choice as a **decision definition** in the catalog (step 16): what is decided, where candidates come from (a named query), and what happens when no candidate fits. Its thresholds are `configurable-policy` rules, not code. For an AI-autonomous or AI-led capability, also name the measure that shows it is working (for example, how often the right tool is chosen, how often it abstains) before it gets a tool in step 22.
+
+*Source for items 6 and 7: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); the mode values are the Management Team's decision (below).*
 
 Bought software is not a provider value. Build or buy is a separate question for when applications are chosen.
 
@@ -507,7 +526,7 @@ Bought software is not a provider value. Build or buy is a separate question for
 
 ### Step 16. Classify rules, record decisions and model states
 
-**Outputs:** concepts in `policies/`, `invariants/`, `state-models/`, `decisions/`
+**Outputs:** concepts in `policies/`, `invariants/`, `state-models/`, `decisions/` (and, *Proposed*, `decision-definitions/`)
 
 **Adds to the ontology:** **Knowledge catalog:** policies, invariants, state models and decisions.
 

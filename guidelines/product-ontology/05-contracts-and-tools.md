@@ -71,3 +71,17 @@ Proposed CI controls:
 - refresh the catalog against the deployed API version.
 
 The Technical Team provides the generators and the pipeline tooling; each Product Team runs them in its own pipelines.
+
+## Publish the ontology as a revision (Proposed)
+
+When a product's runtime reads its ontology (the graph, its RDF export, a graph store or the tool catalog), publish the ontology as a numbered revision through the product's own delivery pipeline:
+
+1. **Generate every runtime artifact from the authored sources.** Never edit one by hand. Generated operation and permission facts and the decision definitions are released in the same revision as the rest. *(Proposed)*
+2. **Validate the staged revision.** If the product derives facts, derive them in a separate graph and validate that view too. Check that no identifier (IRI, the web-style address each id gets in the RDF export) in use was removed or changed without a new major version of the export, and that no IRI contains personal data. *(Proposed)*
+3. **Make the revision live only when every artifact it needs is ready,** by switching one pointer to it. Queries name the revision they use. *(Proposed)*
+4. **A failed publication keeps the previous good revision live.** Rolling back is switching the pointer back. *(Proposed)*
+5. **Rebuild after a change.** After a source deletion, a rule change or a mapping change, rebuild derived facts and projections; never serve a stale one for a decision that needs fresh evidence. *(Proposed)*
+
+A check that crashed or timed out is reported as "could not run", never as findings and never as a pass ([guide 6](06-quality.md)). *(Proposed)*
+
+*Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); evidence: `tech:rag/ontology-driven-ai-orchestration-v2`; this guide's "Keep the MCP catalog in sync" (Established).*
