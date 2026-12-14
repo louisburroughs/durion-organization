@@ -2,7 +2,7 @@
 id: mgmt:review/failing-team-signs
 status: draft
 owner: mgmt:domain/strategy-governance
-version: 0.2.0
+version: 0.3.0
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (P-31, P-30, Strategy & Governance 11)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md ("The signs of a failing team")
@@ -13,6 +13,8 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support)
   - ontologies/management/domain-models/reviews/failing-team-signs/check/bss-coaching-advice.md
   - ontologies/management/domain-models/reviews/failing-team-signs/check/pt-management.md
+  - ontologies/management/domain-models/reviews/failing-team-signs/check/mgmt-team-management.md
+  - ontologies/management/domain-models/reviews/failing-team-signs/check/pt-finance.md
 ---
 
 # The signs of a failing team
