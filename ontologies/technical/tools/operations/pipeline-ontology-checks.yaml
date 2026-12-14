@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/pipeline-ontology-checks"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source continuous-integration runner and the open-source validation libraries run the checks, and Durion supplies its own check scripts; no subscription beyond the pipeline already used."
 
 operations:
   - id: "tech:operation/pipeline-ontology-checks/publish-pipeline-ontology-checks"

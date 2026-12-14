@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/capital-allocation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): funding envelopes and allocations are budget data Durion should keep; an open-source budgeting or planning platform it runs, with the allocation rules added in Durion's own systems, avoids another subscription."
 
 operations:
   - id: "mgmt:operation/capital-allocation/read-funding-envelopes"

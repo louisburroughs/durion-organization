@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/recommended-component-watch"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source dependency and advisory monitoring tool does the watching; Durion adds its own matching to the recommended-component register in its systems. Plumbing is not distinctive, so building it all is not needed."
 
 operations:
   - id: "tech:operation/recommended-component-watch/record-outside-change"

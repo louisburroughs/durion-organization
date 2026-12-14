@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/cash-flow-and-treasury-management"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): cash forecasts and treasury positions come from the ledger and bank feeds; an open-source accounting platform Durion runs, plus its own forecasting views, keeps core financial data in Durion's hands. Payment execution stays with the bank."
 
 operations:
   - id: "mgmt:operation/cash-flow-and-treasury-management/read-cash-forecast"

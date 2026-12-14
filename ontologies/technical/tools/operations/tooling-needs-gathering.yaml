@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/tooling-needs-gathering"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): gathering needs is intake and listing, which an open-source form and work-tracking platform does; a custom register is not worth building."
 
 operations:
   - id: "tech:operation/tooling-needs-gathering/record-tooling-need"

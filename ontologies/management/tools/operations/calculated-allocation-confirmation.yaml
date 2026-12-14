@@ -16,8 +16,8 @@ contract: "mgmt:catalog/contract/calculated-allocation-confirmation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Not proposed by the Technical Team: this design follows the finance system and team budget application of its neighbours; to be confirmed by Component sourcing."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): confirming a calculated allocation is a step on Durion's own ledger data, so it belongs on an open-source accounting platform Durion runs, with the confirmation behaviour added in Durion's own systems; a full-featured SaaS would hold core financial data."
 
 operations:
   - id: "mgmt:operation/calculated-allocation-confirmation/check-allocation-against-books"

@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/user-experience-design"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product design workspace."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source design workspace keeps design files with the team and avoids a design-tool subscription; the design itself is the team's own work."
 
 operations:
   - id: "pt:operation/user-experience-design/propose-design"

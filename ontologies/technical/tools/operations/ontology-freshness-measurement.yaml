@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/ontology-freshness-measurement"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source RDF store and query engine plus a scheduler run the date checks, and Durion adds its own freshness rules in its own systems; no subscription."
 
 operations:
   - id: "tech:operation/ontology-freshness-measurement/check-ontology-freshness"

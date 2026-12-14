@@ -22,8 +22,8 @@ contract: "bss:catalog/contract/vacancy-definition"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (vacancy and role description with an approval step)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the vacancy and role description sit in the same open-source applicant-tracking or workflow platform as the hiring readiness check, run by Durion, so no separate subscription is added."
 
 operations:
   - id: "bss:operation/vacancy-definition/propose-role-description"

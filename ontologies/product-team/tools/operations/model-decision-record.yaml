@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/model-decision-record"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): decision records are plain documents in an open-source version-controlled repository, using an open decision-record format; Durion adds its own DDR template."
 
 operations:
   - id: "pt:operation/model-decision-record/propose-record"

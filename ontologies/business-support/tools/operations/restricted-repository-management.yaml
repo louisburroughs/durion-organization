@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/restricted-repository-management"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a restricted records repository."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source document store with fine-grained access control that Durion runs, so restricted company records stay in Durion's hands; access itself is granted through Identity and access management."
 
 operations:
   - id: "bss:operation/restricted-repository-management/check-repository-for-record-kind"

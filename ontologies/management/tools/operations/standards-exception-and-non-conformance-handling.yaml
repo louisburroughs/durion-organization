@@ -12,8 +12,8 @@ contract: "mgmt:catalog/contract/standards-exception-and-non-conformance-handlin
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): exception requests and non-conformances are tracked items with a decision, so an open-source issue and register platform Durion runs, with the exception rules added in Durion's own systems; no new subscription."
 
 operations:
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-request"

@@ -21,8 +21,8 @@ contract: "bss:catalog/contract/tmlu-record-keeping"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team TMLU record store."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a deterministic record store holding sensitive member agreements belongs in Durion's hands; an open-source document or record store with access control fits, with no SaaS holding the data."
 
 operations:
   - id: "bss:operation/tmlu-record-keeping/record-negotiated-tmlu"

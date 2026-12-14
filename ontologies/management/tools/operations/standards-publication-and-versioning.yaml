@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/standards-publication-and-versioning"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publishing with versions is what version-controlled open-source documentation platforms do; Durion runs one and adds only the approved-standard status and retirement rules."
 
 operations:
   - id: "mgmt:operation/standards-publication-and-versioning/publish-standard"

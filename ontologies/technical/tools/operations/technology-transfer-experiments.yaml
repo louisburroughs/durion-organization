@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): experiments that move an application between technologies without losing its ontology are Durion's distinctive method work, so Durion builds the tooling in its sandboxes."
 
 operations:
   - id: "tech:operation/technology-transfer-experiments/propose-trial-result"

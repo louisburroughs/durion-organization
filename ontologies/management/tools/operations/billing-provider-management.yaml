@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): this manages the standard billing service, which is a bought third-party service in the specialist-service class (PCI, sales tax) by recorded decision; the contract and exit plan are held with Procurement."
 
 operations:
   - id: "mgmt:operation/billing-provider-management/record-provider-matter"

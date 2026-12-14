@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/team-work-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): work planning is generic; an open-source work-planning platform that Durion runs, with its own rules for commitments added, avoids a full SaaS dependency and another subscription."
 
 operations:
   - id: "bss:operation/team-work-planning/read-work-plan"

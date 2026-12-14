@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/shared-vendor-selection"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the Technical Team's evaluation of vendors every product depends on is a small record kept with the sourcing record; no purchasing application is bought for it, because Procurement (Management) selects, signs and holds the contract in its own tools."
 
 operations:
   - id: "tech:operation/shared-vendor-selection/check-vendor-candidates"

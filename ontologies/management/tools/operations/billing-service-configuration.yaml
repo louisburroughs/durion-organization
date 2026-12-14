@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): configuration is done inside the standard billing service, a bought service in the specialist-service class (PCI, sales tax) by recorded decision; keep the configuration exportable as part of the exit plan."
 
 operations:
   - id: "mgmt:operation/billing-service-configuration/propose-configuration-change"

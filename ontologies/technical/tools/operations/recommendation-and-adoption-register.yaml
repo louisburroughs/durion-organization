@@ -19,7 +19,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the one register of what the Technical Team recommended and who adopted it is distinctive, deterministic and small, and Durion's own core data; building it is cheaper than adapting a platform. It points to Procurement's subscription register for commercial facts."
 
 operations:
   - id: "tech:operation/recommendation-and-adoption-register/record-recommendation"

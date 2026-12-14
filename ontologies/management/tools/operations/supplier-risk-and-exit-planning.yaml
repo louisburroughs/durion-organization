@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/supplier-risk-and-exit-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): risk assessments and exit plans are structured records tied to vendors, so they live on the open-source procurement platform Durion runs, with the risk condition added in Durion's own systems; no third-party risk SaaS subscription."
 
 operations:
   - id: "mgmt:operation/supplier-risk-and-exit-planning/propose-supplier-risk-assessment"

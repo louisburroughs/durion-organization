@@ -19,7 +19,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a component sourcing record Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, deterministic record that is cheaper to build than to adapt a platform; it keeps results and Legal's licence advice and holds no reading of the law of its own."
 
 operations:
   - id: "tech:operation/licence-clearance-record-keeping/record-licence-clearance"

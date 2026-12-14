@@ -26,8 +26,8 @@ provider: "in-house"
 # Mode set by The Board on 9 December 2026: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-064).
 # The approvals below stay: a person enters or approves each entry and correction.
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keeping dated decision records is what an open-source document or records platform that Durion runs already does; Durion adds its decision format and escalation links in its own systems."
 
 operations:
   - id: "mgmt:operation/team-decision-recording/record-received-decision"

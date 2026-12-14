@@ -21,7 +21,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): assessing a team's ontology practice against Durion's own method is distinctive and no platform fits, so Durion builds it, AI-assisted with a human approving the result."
 
 operations:
   - id: "tech:operation/ontology-practice-assessment/list-assessment-inputs"

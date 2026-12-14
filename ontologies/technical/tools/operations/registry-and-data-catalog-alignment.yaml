@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/registry-and-data-catalog-alignment"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source data catalog or RDF store that publishes standard exports is the base, and Durion adds the mapping to the registry in its own systems; no new subscription."
 
 operations:
   - id: "tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"

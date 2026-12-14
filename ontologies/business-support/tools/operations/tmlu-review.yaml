@@ -21,8 +21,8 @@ contract: "bss:catalog/contract/tmlu-review"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the mode is AI-assisted, so light tooling helps (review reminders and a comparison against commitments); that is small and cheap to build with AI assistance on the team register, while the review itself stays with people."
 
 operations:
   - id: "bss:operation/tmlu-review/read-review-status"

@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/reliability-monitoring"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source metrics, logging and tracing on open telemetry standards, run by the team so the data stays in its hands; the team's service-level rules are added on top."
 
 operations:
   - id: "pt:operation/reliability-monitoring/record-reliability-measurement"

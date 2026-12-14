@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/vendor-data-recovery"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Component sourcing gives the proposal (open register, pt-046); none made yet."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, product-specific request-and-verify routine for getting data back from a vendor, using the team's existing tooling and the vendor's exports; no platform fits and a SaaS would add a subscription."
 
 operations:
   - id: "pt:operation/vendor-data-recovery/propose-vendor-data-recovery"

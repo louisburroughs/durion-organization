@@ -21,7 +21,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): reviewing a rule is distinctive core behaviour, built in the ontology repository on the Technical Team's method."
 
 operations:
   - id: "pt:operation/rule-correctness-review/request-rule-review"

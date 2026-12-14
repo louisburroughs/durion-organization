@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/privacy-request-handling"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): use a thin request-and-workflow platform and build the finding, release and deletion steps on top, using the data catalog to locate data; where a request turns on what privacy law requires, Legal instructs outside counsel."
 
 operations:
   - id: "bss:operation/privacy-request-handling/propose-inquiry-facts"

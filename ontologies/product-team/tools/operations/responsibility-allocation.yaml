@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small record of who holds which responsibility, built on the team register; the distinctive part is Durion's own, and adapting a platform would cost more."
 
 operations:
   - id: "pt:operation/responsibility-allocation/read-allocation"

@@ -21,7 +21,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the team's decision record is distinctive to how Product Teams decide by consensus and holds the team's own data; built on the team register Durion builds, which keeps the data in the team's hands."
 
 operations:
   - id: "pt:operation/team-decision-record/propose-decision-entry"

@@ -20,7 +20,7 @@ mode: "ai-autonomous"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): helping a team adopt a shared model is Durion's own distinctive behaviour (AI-autonomous guidance over the registry), so Durion builds it at today's AI-assisted cost; no platform does it."
 
 operations:
   - id: "tech:operation/shared-model-adoption-support/record-candidate-models"

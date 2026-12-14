@@ -25,8 +25,8 @@ contract: "mgmt:catalog/contract/team-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Not reviewed by the Technical Team's Component sourcing. The other teams' designs propose use of the one enterprise risk register application proposed for Enterprise risk (Product Team, pt-038); no proposal is made here."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): reporting a team risk should use the one risk register platform that Enterprise risk uses, so Durion keeps one register; the choice of that open-source platform sits with Risk & Compliance."
 
 operations:
   - id: "mgmt:operation/team-risk-reporting/list-team-risk-inputs"

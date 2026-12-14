@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/pattern-catalog-curation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform holds the pattern catalog; Durion adds its own curation rules and links in its systems. No new subscription."
 
 operations:
   - id: "tech:operation/pattern-catalog-curation/propose-catalog-pattern"

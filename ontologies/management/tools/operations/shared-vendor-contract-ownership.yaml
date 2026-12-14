@@ -16,8 +16,8 @@ contract: "mgmt:catalog/contract/shared-vendor-contract-ownership"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the signed contract and its terms are core records of Procurement, so they stay on the open-source procurement platform Durion runs (with the subscription register Procurement keeps), with sharing rules added in Durion's own systems; no contract-management SaaS."
 
 operations:
   - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"

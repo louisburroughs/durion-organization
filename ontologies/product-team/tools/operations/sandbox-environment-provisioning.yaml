@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/sandbox-environment-provisioning"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's code repository and delivery pipeline."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a deterministic job on open-source infrastructure-as-code tooling; the team's own masking of personal data before sandbox use is added on top."
 
 operations:
   - id: "pt:operation/sandbox-environment-provisioning/publish-sandbox-template"

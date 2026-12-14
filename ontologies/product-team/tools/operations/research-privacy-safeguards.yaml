@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/research-privacy-safeguards"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+realization: provider_handover
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): privacy and research-consent rules need legal judgement, so an outside privacy expert, instructed through Business Support Legal, gives them; Durion keeps the consent records and the expert's rules, and the duty stays with the team."
 
 operations:
   - id: "pt:operation/research-privacy-safeguards/check-research-against-requirements"

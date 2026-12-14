@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/above-limit-contract-signature"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): buy a thin electronic-signature platform and build the limit check, approval and signer-authority steps on top through its published interfaces; a full corporate-records SaaS would hold core governance data and add a subscription."
 
 operations:
   - id: "mgmt:operation/above-limit-contract-signature/propose-contract-review"

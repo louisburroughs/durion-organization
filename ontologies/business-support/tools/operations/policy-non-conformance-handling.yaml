@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/policy-non-conformance-handling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): use a thin register or case platform (shared with the enterprise risk register that Risk and Compliance owns, if one is chosen) and build the non-conformance steps on top through its published interfaces, rather than buy a full risk-management SaaS."
 
 operations:
   - id: "bss:operation/policy-non-conformance-handling/record-shortfall"

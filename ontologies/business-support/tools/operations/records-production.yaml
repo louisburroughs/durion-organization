@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a legal hold register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep build; a small record of what is collected and handed over, built on the hold register. What a production must contain is legal judgement and stays with Legal and outside counsel; this tool only collects and logs."
 
 operations:
   - id: "bss:operation/records-production/propose-records-hand-over"

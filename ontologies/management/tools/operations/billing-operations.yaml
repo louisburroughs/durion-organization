@@ -18,7 +18,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): billing and card processing are in the specialist-service class (PCI, sales tax) and the standard billing service is a recorded decision, so a full-featured bought service is expected; it still needs an exit plan, exportable data and the privacy check."
 
 operations:
   - id: "mgmt:operation/billing-operations/issue-invoice"

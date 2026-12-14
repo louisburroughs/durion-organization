@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/post-incident-review"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security incident record."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the review reads and extends the same open-source incident-management platform Durion runs; Durion adds its own timeline and findings drafting."
 
 operations:
   - id: "bss:operation/post-incident-review/propose-post-incident-findings"

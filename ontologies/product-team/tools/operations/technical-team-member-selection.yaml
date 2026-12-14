@@ -22,7 +22,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): selecting a member from the Technical Team is a rare, small-volume conversation between teams that turns on human judgement; people do it with ordinary tools and the outcome joins the hiring record."
 
 operations:
   - id: "pt:operation/technical-team-member-selection/list-members-available"

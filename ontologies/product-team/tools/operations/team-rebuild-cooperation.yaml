@@ -20,7 +20,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only and rare; the team cooperates with the rebuild by talking and working with the people involved, so no tool is needed."
 
 operations:
   - id: "pt:operation/team-rebuild-cooperation/check-formation-or-rebuild"

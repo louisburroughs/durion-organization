@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an outside outplacement provider does the work, chosen by Organizational well-being and sourced by Procurement; Durion keeps the hand-over and the result."
 
 operations:
   - id: "mgmt:operation/outplacement-support/propose-outplacement-arrangement"

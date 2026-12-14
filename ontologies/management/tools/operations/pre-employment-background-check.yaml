@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "An outside screening provider carries out the check; the operations describe the hand-over and the hand-back, not the provider's work."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): background checks are governed by consumer-reporting and employment law that varies by state; an outside screening provider does the check, instructed through Business Support Legal, and the operations describe the hand-over and hand-back only."
 
 operations:
   - id: "mgmt:operation/pre-employment-background-check/hand-over-check-request"
