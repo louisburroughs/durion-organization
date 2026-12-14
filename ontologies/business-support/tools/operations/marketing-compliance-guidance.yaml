@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/marketing-compliance-guidance"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the advertising, consent and privacy constraints are legal judgement that may shift, so an outside legal expert instructed through Business Support Legal supplies them; Durion's publishing platform only carries the expert's result with its source and review trigger."
+realization: not_decided
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). the advertising, consent and privacy constraints are legal judgement that may shift, so an outside legal expert instructed through Business Support Legal supplies them; Durion's publishing platform only carries the expert's result with its source and review trigger."
 
 operations:
   - id: "bss:operation/marketing-compliance-guidance/propose-constraints"

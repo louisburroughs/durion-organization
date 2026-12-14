@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/customer-breach-notice-delivery"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): what a breach notice must say, to whom and by when turns on privacy and breach-notification law that varies by state and may change, so outside counsel instructed through Business Support Legal gives the rule; Durion keeps the duty and sends the notice with its ordinary tools."
+realization: not_decided
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). what a breach notice must say, to whom and by when turns on privacy and breach-notification law that varies by state and may change, so outside counsel instructed through Business Support Legal gives the rule; Durion keeps the duty and sends the notice with its ordinary tools."
 
 operations:
   - id: "pt:operation/customer-breach-notice-delivery/issue-breach-notice"
