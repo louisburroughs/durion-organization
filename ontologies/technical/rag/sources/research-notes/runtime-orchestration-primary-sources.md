@@ -3,7 +3,7 @@ id: tech:rag/research-note-runtime-orchestration-primary-sources
 kind: research-note
 status: draft
 owner: TBD
-reviewed: 2026-12-13
+reviewed: 2026-12-14
 journeys: []
 ---
 
@@ -99,6 +99,39 @@ Sources: S8, a public gist of the practitioner kind; also S9 and S10.
 49. It reports, as vendor figures not verified in that repository, a median latency of 275 to 310 ms. It reports that no local candidate met an 800 ms budget on a host without a GPU. On hosted `jev-latest` over 1,044 turns, it reports p50 of 163 to 169 ms and p95 of 206 to 231 ms (changelog of 2 October 2026). It says the French (Canada) and Spanish test sets were unreviewed translations. The run record it links was not read. [ADR-0068]
 50. It reports that Ollama's `tev1` rejected a request of 13 questions (a 2,050-token context), and that the 44-question set does not fit `tev1`. This is evidence of a practical limit well below the vendor's 64,000-token figure. [ADR-0068]
 
+## Second pass (14 December 2026)
+
+After The Board added seven hosts to the allow-list, the research librarian read the vendor and project sites first-hand (through a summarising fetch, so no page was seen in full). Key as above; **P** is partly confirmed. Sources S11 to S23 below. The TypeSafe pages' terms bar copying, so they are linked here and never stored.
+
+### TypeSafe and Jev
+
+51. **P. Licence.** Jev has no licence page of its own. TypeSafe's Master Customer Agreement (MCA) grants a limited, non-exclusive, non-transferable right to use the services for the term; it bars resale, reverse engineering and training competing models on the output, and is under California law with arbitration. It does not name Jev or the SDKs. The Python SDK's repository is MIT; the JavaScript SDK's licence was not read. [S14, S18]
+52. **P. Training and retention.** The privacy policy says user input is not used for training or fine-tuning; the MCA says not without prior consent. There is no fixed retention period: data is kept as long as reasonably necessary or as law requires. Zero data retention is for enterprise customers, requested through support (stated on the docs' legal page, not in the privacy policy). Services are hosted in the US; no other region is stated. [S12, S14, S16]
+53. **C. Data processing agreement.** A DPA is part of the MCA: 72-hour incident notice; EU standard contractual clauses and the UK addendum for transfers; for US state law it names the California Consumer Privacy Act only, with TypeSafe as service provider and no selling or sharing. New sub-processors are on general authorization with 15 days to object; the list is on a host not on the allow-list (`trust.typesafe.ai`). The DPA states no region and does not address training. [S15]
+54. **C. API.** `POST /v1/systemone` with a Bearer key; request `model`, `state`, named `questions` and optional `assets`; response `model`, `answers`, `usage` (billed on input tokens). Answer types: yes-or-no probability, choice (1 to 255 options), score (1 to 10 levels) and box. Documented limits: a 32 MiB body, 64 nesting levels, and "rate limited" and "overloaded" errors with no numbers; no cap on questions or tokens per request; long context up to 262,000 tokens by header. [S17, S16]
+55. **C. What the scores mean.** Answers are the model's probabilities, and confidence is how concentrated they are. The docs do not claim calibration and advise testing thresholds on your own data. This supports guide 5's rule that a steward approves every decision threshold. [S16]
+56. **P. Accuracy.** The vendor gives no accuracy figure with a benchmark; its home page makes speed and cost claims with no data shown. Ollama's library page gives Jev 1.13 a mean accuracy of 76.0% on Bespoke Labs' 13 public datasets (3,880 decisions). A newer model, `jev-1.14.0` (14 October 2026), is now `jev-latest`. [S11, S16, S19]
+
+### Ollama
+
+57. **C. The 64-question limit.** The `nimble` and `tev1` library pages each say 1 to 64 named questions per request and a 64 KiB request body. This settles finding 40: the limit is on the library pages, not the release page. [S19]
+58. **P. Licences.** Ollama is MIT; `nimble` is Apache 2.0; `tev1` states no licence for its weights (only its dataset builders and training scripts are MIT), and the weights' own page was not read. [S19]
+59. **C. Accuracy figures, corrected.** The 75.7, 73.3 and 63.5 percent figures in ADR-0068 are on Ollama's pages, but they belong to Bespoke Labs' benchmark for `nimble` 9B and `tev1` 4B and 0.8B, not to Jev. This corrects finding 47. [S19]
+
+### Semantic tooling
+
+60. **P. Apache Jena.** ARQ is described as a SPARQL 1.1 compliant engine; `jena-shacl` implements SHACL Core and SHACL-SPARQL constraints. Current release 6.3.0 (no date given). Apache-2.0. [S20]
+61. **C. pySHACL.** All SHACL Core components and the SHACL-SPARQL constraints and validators are marked complete; missing are `sh:order`, `sh:group`, `sh:defaultValue`, the SHACL-AF annotation properties and `sh:entailment`, with two known failing test cases. Inference modes `none`, `rdfs`, `owlrl` and `both`, default `none`. This settles finding 26's coverage question; the version is still shown only as 0.27.0. [S21]
+62. **C. RDFLib.** The current release is 7.6.0 (13 February 2026); 8.0.0 is in development; SPARQL query and update are supported. Nothing was found on thread safety or read-only stores (the API reference was not read). [S22]
+63. **C. Pydantic.** The official strict-mode page matches the GitHub copy (finding 20) on lax and strict modes and where strict is set; documentation is for version 2.14; `docs.pydantic.dev` redirects to `pydantic.dev/docs/validation/latest/`. [S23]
+
+### What changes in the earlier findings
+
+- Finding 39's per-request token and per-second limits (from the gist) are **not confirmed** by the vendor's current docs.
+- Finding 40 is settled (57) and finding 47 corrected (59).
+- Finding 45: zero data retention is on the docs' legal page, not in the privacy policy, and the DPA does not address training (52, 53).
+- Findings 26 and 29 are settled (61, 62).
+
 ## Sources
 
 - S1 W3C, Shapes Constraint Language (SHACL), Recommendation, 20 July 2017: https://www.w3.org/TR/shacl/
@@ -112,6 +145,22 @@ Sources: S8, a public gist of the practitioner kind; also S9 and S10.
 - S9 Ollama v0.35.0 release: https://github.com/ollama/ollama/releases/tag/v0.35.0
 - S10 jeff README: https://github.com/logan-markewich/jeff
 - Local: `durion` repository, `docs/adr/0068-mcp-pre-llm-question-tagging-decision-model.adr.md` (evidence only)
+
+- S11 TypeSafe home page: https://typesafe.ai
+- S12 TypeSafe privacy policy: https://typesafe.ai/legal/privacy-policy
+- S13 TypeSafe terms of use: https://typesafe.ai/legal/terms
+- S14 TypeSafe Master Customer Agreement: https://typesafe.ai/legal/mca
+- S15 TypeSafe data processing agreement: https://typesafe.ai/legal/data-processing
+- S16 TypeSafe docs (introduction, legal, models, changelog, confidence): https://docs.typesafe.ai/introduction
+- S17 TypeSafe API reference (system one, errors, SDKs): https://docs.typesafe.ai/api/system-one.md
+- S18 TypeSafe Python SDK: https://github.com/typesafe-ai/typesafe-sdk-python
+- S19 Ollama library pages and repository: https://ollama.com/library/nimble ; https://ollama.com/library/tev1 ; https://github.com/ollama/ollama
+- S20 Apache Jena: https://jena.apache.org/documentation/shacl/ ; https://jena.apache.org/download/
+- S21 pySHACL features: https://github.com/RDFLib/pySHACL/blob/master/FEATURES.md
+- S22 RDFLib documentation and changelog: https://rdflib.readthedocs.io/en/stable/changelog/
+- S23 Pydantic strict mode: https://pydantic.dev/docs/validation/latest/concepts/strict_mode/
+
+Sources S11 to S23 were read on 14 December 2026.
 
 ## Open points
 
@@ -129,3 +178,8 @@ Sources: S8, a public gist of the practitioner kind; also S9 and S10.
 - S1 to S3 (W3C documents, under the W3C document licence): worth adding as text copies, once their licence terms are checked.
 - S5 (Apache-2.0), S6 (BSD-3-Clause) and S10 (MIT): their READMEs only, if the team wants them.
 - S8: licence unknown, so do not commit it.
+
+### After the second pass (14 December 2026)
+
+- Still not read: TypeSafe's sub-processor list (`trust.typesafe.ai`, not on the allow-list; a candidate host), the `tev1` weights' licence (Hugging Face), the JavaScript SDK's licence, TypeSafe's rate-limit figures and the evidence behind its speed and cost claims, and RDFLib's API reference on thread safety.
+- **May a summary be kept?** Jena (Apache-2.0) and the pySHACL and RDFLib repositories (Apache-2.0, BSD-3-Clause) state licences that allow a summary in the RAG. TypeSafe's terms bar copying and scraping, so its pages are linked only. Ollama's and the Pydantic and RDFLib documentation sites state no page licence (Pydantic's project licence was not read).

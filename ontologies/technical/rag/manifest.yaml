@@ -64,8 +64,8 @@ sources:
     area: knowledge-engineering
     owner: TBD
     licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
-    reviewed: 2026-12-13
-    notes: "Validation step 1 for tech:rag/ontology-driven-ai-orchestration-v2. Read through a summarising fetch; several pages cut off; Jev privacy terms known only from a practitioner gist. Not policy."
+    reviewed: 2026-12-14
+    notes: "Validation step 1 for tech:rag/ontology-driven-ai-orchestration-v2, with a second pass on 14 December 2026 that read the vendor and project sites first-hand (findings 51 to 63, sources S11 to S23). Read through a summarising fetch. TypeSafe pages are linked only: their terms bar copying. Not policy."
   - id: tech:rag/ontology-driven-ai-orchestration-v2
     title: "Ontology-Driven AI Orchestration with Jev and Semantic Web Technologies (v2.0)"
     kind: other
