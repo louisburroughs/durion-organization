@@ -2,7 +2,7 @@
 id: tech:review/buy-build-criteria
 status: draft
 owner: tech:domain/architecture-standards
-version: 0.2.0
+version: 0.3.0
 sources:
   - ontologies/technical/domain-models/domain-map.md (Decisions from review, "What should Durion's buy-or-build criteria weigh?", 14 December 2026)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Which of Durion's domains are core?", 14 December 2026)
@@ -46,7 +46,7 @@ Recorded in the Technical domain map, Decisions from review, "What should Durion
 
 **In every class the usual answer is the same shape** (inputs 2 and 3): take an open-source platform, or a cheap thin platform, and add what Durion needs in its own systems. The class changes how much Durion adds and how strongly a full-featured SaaS is resisted. The aim is fewer outside dependencies and fewer subscriptions to manage, not no SaaS at all (input 5).
 
-**The specialist-service class is the named exception** (input 5). For billing and card processing, and for identity and access management, a full-featured SaaS is a **normal choice in any domain class**, needing no special reason: a specialist provider carries the compliance burden or keeps pace with security threats better than Durion could. It still gets a build-or-buy record, an exit plan and the data and privacy checks. Other work joins the class only by a recorded decision (see the open points).
+**The specialist-service class is the named exception** (input 5). For billing and card processing, and for identity and access management, a full-featured SaaS is a **normal choice in any domain class**, needing no special reason: a specialist provider carries the compliance burden or keeps pace with security threats better than Durion could. It still gets a build-or-buy record, an exit plan and the data and privacy checks. Other work joins the class only by a recorded decision (section 6, question 2).
 
 | Domain class | Default | A full-featured SaaS (outside the specialist-service class) | Building from nothing |
 | --- | --- | --- | --- |
@@ -122,14 +122,15 @@ Once the criteria are adopted, a script could flag the following. Each flag mean
 **What is missing for the script:**
 
 - The domains' classes are only in a table of the Management domain map, not in the graphs. A script needs them machine-readable, for example a `props.class` on each `Domain` node. That is a graph change and needs asking.
-- The realization field has no value for open-source adopt or buy-and-extend, and no way to mark a `buy` as full-featured. Adding them changes `scripts/tool_models.py`.
+- The specialist-service class has no machine-readable list yet.
+- The realization field has no value for open-source adopt or buy-and-extend, and no way to mark a `buy` as full-featured or as a separate subscription. Adding them changes `scripts/tool_models.py`.
 - F3's test for "needs legal expertise" is approximate: work needing legal judgement also sits outside Legal and Risk & Compliance (employment, tax). The domain agents confirm each flag.
 - A realization is set per capability, but a build-or-buy decision is made per component. The five proposed applications group capabilities into components; the recheck should be read per application as well as per capability.
 - New checks start as reports that do not fail CI (Governance, 11 December 2026).
 
 ## 6. Questions for The Board
 
-The inputs settle the old question on cost (judge on today's AI marketplace; figures wait for the first operating budget, as elsewhere in the record), so it is dropped. A new question asks what "a big dependency" means.
+The inputs settle the old question on cost (judge on today's AI marketplace; figures wait for the first operating budget, as elsewhere in the record), so it is dropped. Input 5 answers part of the old question 2 (SaaS is fine in the specialist-service class, and the number of subscriptions counts), so question 2 now asks only how the rest is weighed and how the class grows.
 
 **Question 1. Is a build-or-buy outcome a decision or a recommendation?** (Capability open question 1.)
 
@@ -139,17 +140,17 @@ The inputs settle the old question on cost (judge on today's AI marketplace; fig
 
 *Recommendation: A.* It matches conflict 22 (the choice binds on technical fit) and keeps money where it is already controlled. For a Product Team's own product, the Product Team decides in every option.
 
-**Question 2. When is a SaaS dependency "big"?** (Input 3, criterion 4.)
+**Question 2. Outside the specialist-service class, how is SaaS use kept in check, and how does the class grow?** (Inputs 3 and 5, criterion 4.)
 
-- A. When the SaaS **holds core data or runs a core workflow** that Durion cannot take out and run elsewhere within a stated time.
-- B. When it is any full-featured SaaS in a core domain, whatever it holds.
-- C. When its cost passes a share of the operating budget, set with the first operating budget.
+- A. A SaaS outside the class needs a reason when it **holds core data or runs a core workflow** that Durion cannot take out and run elsewhere within a stated time; every new subscription is reviewed against a **register of Durion's subscriptions** (the Recommendation and adoption register could hold it). Work joins the class by a recorded Board decision, proposed by Component sourcing with Business Support's Data Management & Security for security work.
+- B. As A, but with a **cap on the number of subscriptions**, set with the first operating budget; work joins the class the same way.
+- C. Any full-featured SaaS outside the class needs a reason, with no further test; the class stays at billing and identity and access management until The Board adds to it.
 
-*Recommendation: A.* It tests what makes leaving hard, and it can be checked from the record's data-export and exit fields.
+*Recommendation: A.* It tests what makes leaving hard, makes the number of subscriptions visible without a fixed cap, and keeps the class open to work like it. Needs agreement from `bss-data-management-security` (security work) and `mgmt-shared-operations` (Procurement holds the corporation's subscriptions).
 
 **Question 3. How are the 695 proposals rechecked?**
 
-- A. Add each domain's class to the graph, add the new realization values, and run rules F1 to F7 as a report; a flagged proposal is kept only with a reason in its tool design.
+- A. Add each domain's class to the graph, list the specialist-service class's capabilities, add the new realization values, and run rules F0 to F7 as a report; a flagged proposal is kept only with a reason in its tool design.
 - B. As A, but the domain agents review only the flagged ones, team by team.
 - C. No recheck until a capability is actually built or bought.
 
