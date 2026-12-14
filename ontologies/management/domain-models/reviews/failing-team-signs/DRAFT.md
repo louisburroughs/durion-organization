@@ -101,11 +101,13 @@ These help show whether a conflict is harming how the team decides. **On their o
 | --- | --- | --- |
 | Several decisions stay open past the dates the team set | Decision record (matter, date set) | Supporting (proposal: 3 or more at once, each over 30 days past its date) |
 | The same decision is reversed back and forth with no new evidence | Decision record (reason for reopening) | Supporting (proposal: twice within 90 days) |
-| A decision is made by a vote, a majority, a tie-breaker, or one member outside a role the team gave | Decision record (how it was reached) | Supporting. A vote is against principle 10. |
-| Decisions are made without all members invited | Decision record ("all members invited: yes / no", never who) | Supporting |
-| Responsibilities the product needs are held by nobody because the team cannot agree | Responsibility coverage. Planned cover during a long absence is excluded, and the reason for an absence is never recorded. | Supporting (proposal: lasting 60 days) |
-| TMLUs stay open or overdue | TMLU status as team counts, with small counts shown only as "some open or overdue" | Supporting. A TMLU is agreed only when the member agrees (K-05). |
-| The team's own budget check is skipped, or an above-limit purchase or price is not sent on | Budget check linked to the decision (G-1); the above-limit branch (G-2) | Supporting. Breaking the limit is also a matter in its own right for Finance and Governance. |
+| A decision is made by a vote, a majority or a tie-breaker | Decision record (how it was reached) | Supporting. A vote is against principle 10. |
+| Decisions are made by one member outside a role the team gave | Decision record. Shown as a share of the team's decisions, never the role. | Supporting |
+| Objections are withdrawn without a reason, or decisions are made without all members invited | Decision record ("all members invited: yes / no", never who), shown under the privacy rule | Supporting |
+| Responsibilities the product needs are held by nobody because the team cannot agree | Responsibility coverage. Only the number uncovered is shown, never which, and under the privacy rule. Planned cover during a long absence is excluded inside the team before counting; neither the cover nor the reason for an absence is ever shown. | Supporting (proposal: lasting 60 days) |
+| TMLUs stay open or overdue | TMLU status, shown only as "all agreed" or "not all agreed" under the privacy rule. Open and overdue are split only in a team at or above the minimum size, and only when neither figure nor its complement is 1 or 2. | Supporting. A TMLU is agreed only when the member agrees (K-05). |
+| The team's own budget check is skipped | The budget check result's reference in the decision record (G-1) | Supporting |
+| A purchase, price, credit or refund above the team's limit is not sent on | The above-limit branch of the buying or pricing journey (G-2). It can be read only once the dollar limits exist, which waits for the first operating budget. | Supporting. Breaking the limit is also a matter in its own right for Finance and Governance. |
 | A decision breaks a binding constraint (a Management-approved standard, a security or privacy policy, a legal or financial obligation), or skips advice such a constraint requires | Decision record, compliance findings | Handled in its own right by Compliance; supporting here |
 
 ### When the dynamic is "clearly unhealthy for the team's members" (Proposals)
@@ -119,7 +121,7 @@ The Board's test is harm to the members, not disagreement. It has to be recogniz
 | Escalations whose matter is conduct or working relations, not a business decision | Escalation record (a category of matter, chosen by the team when escalating) | A count by category |
 | Members leaving the team in a period by their own choice, or asking to move to another team | Employment & separation and internal transfers (Human Resources) | A team-level rate against the company's rate. Never names or reasons. |
 
-**Proposal: "clearly"** means at least two of these signals point the same way in the same period, or one upheld complaint about conduct in the team. The figures are **for The Board to set**. A small-team suppression size is needed, and `bss-data-management-security` must agree it (already pending for TMLU counts).
+**Proposal: "clearly"** means at least two of these signals point the same way in the same period, or one upheld complaint about conduct in the team. The figures are **for The Board to set**. Every signal here follows the privacy rule. In a team below the minimum size, each signal is a yes-or-no flag only. Whether even a flag reveals a person in a very small team is for `bss-data-management-security` to judge.
 
 Organizational well-being's protection of complainants, and Human Resources' handling of a complaint, run on their own routes and are never paused or replaced by a team review. A team review never receives a complaint's content.
 
@@ -134,7 +136,7 @@ Organizational well-being's protection of complainants, and Human Resources' han
 
 **Proposal: what happens on stepping in.**
 
-1. **The team sees its signs first, or at the same time.** It assembles its own team-health view each period (P2) and sends it in its results report. The Management Team reads the same view.
+1. **The team sees its signs first, or at the same time.** The team assembles its own team-health view each quarter in Project management and agrees it (P2). Product Evolution carries it in the results report, in a section kept apart from the product results. The Management Team reads the same view.
 2. **Support first, chosen by the team.** Coaching for how the team decides, and facilitation for a specific matter, from Business Support's Coaching & Advice. The team asks for this itself, and Business Support reports nothing back before an escalation. Coaching never counts against the team.
 3. **Who watches.** Product portfolio management (the candidate Portfolio steward role) reads each results report. Monitoring by rule only puts signals before people.
 4. **Review.** The team is heard first. In its report, the team says whether it used any support. A review is not an escalation.
@@ -170,32 +172,45 @@ The Board's answer settles what opens intervention, so the former Q2 is dropped.
 - B. One company-wide set of measures for every product.
 - C. The Management Team's judgement at each portfolio review.
 
-**Q4. Should every team keep a minimum decision record (P1) and report TMLU status as team counts (P3), and how often should a TMLU be reviewed (P4)?**
-- A. Yes to P1 and P3, with a yearly TMLU review. **(Recommended.)**
-- B. Yes to P1 and P3, with a review every six months.
-- C. P1 only.
+**Q4. Which records feed the dynamics signs, and below what team size are counts never shown?**
+- A. Every team keeps the minimum decision record (P1). TMLU status is reported under the privacy rule (P3). TMLUs are reviewed yearly (P4). Counts are never shown for a team under 5 members. **(Recommended.)**
+- B. The same as A, but counts are never shown for a team under 8 members, which gives more privacy and fewer readable signs.
+- C. P1 only. TMLU status stays inside the team.
 - D. None now; park them in the Product Team domain map's open question 5.
 
 ## 7. Proposals carried from the checks
 
-- **P1. Minimum decision record** (`pt-management`): the matter; the date set; how it was reached; all members invited (yes / no); the reason for any reopening; whether required advice was sought (yes / no); and, proposed now, the category of an escalated matter (business decision, or conduct and working relations). No names and no content.
-- **P2. Team-health view assembled by the team** and sent in its results report (Product roadmap & improvement). It now has two parts: performance and dynamics.
-- **P3. TMLU status as team counts**, with small counts shown only as "all agreed" or "some open or overdue".
+- **P1. Minimum decision record** (`pt-management`). It holds:
+  - the matter;
+  - the date set for it;
+  - how it was reached;
+  - all members invited (yes / no);
+  - the reason for any reopening;
+  - whether required advice was sought (yes / no);
+  - the reference of the budget check result, or "none" (G-1; `pt-management` agrees, and it needs `pt-finance`);
+  - the category of an escalated matter: a business decision, or conduct and working relations (new in this version).
+
+  It holds no names, no content and no figures.
+- **P2. Team-health view.** Project management assembles it and the team agrees it. Product Evolution only carries it, in a section of the results report kept apart from the product results (`pt-product-evolution`'s conditions, accepted). It has two parts: performance and dynamics.
+- **P3. TMLU status under the privacy rule**: "all agreed" or "not all agreed", and a split only in a team at or above the minimum size (`bss-data-management-security`'s changes, accepted).
 - **P4. TMLU review at least yearly**, so that "overdue" can be counted.
-- **G-1.** A budget check linked to its decision record. **G-2.** Above-limit prices not sent on are counted too.
+- **G-1.** A budget check is linked to its decision by the reference field in P1.
+- **G-2.** An above-limit purchase, price, credit or refund that is not sent on counts as a sign. It can be read only once the dollar limits exist (`pt-go-to-market`'s conditions, accepted).
 
 ## 8. Agents who must agree or recheck
 
 - **Recheck for v0.4.0:**
-  - `pt-management`: dynamics signs now supporting only, and the new escalation category in P1.
-  - `bss-coaching-advice`: the "coaching never counts" wording and stepping in on unhealthy dynamics.
-  - `mgmt-human-resources`: the Organizational well-being flag, complaint counts and the departure rate; new in this version.
-  - `bss-data-management-security`: the suppression size for every count.
-  - `pt-product-evolution` and `pt-go-to-market`: the performance records, the per-product benchmark, and P2.
-- **Still pending from v0.3.0:**
-  - `pt-go-to-market`: G-2.
-  - `pt-management`: G-1.
-- `mgmt-team-management` and `pt-finance`: unchanged on P3, group F and group G. A recheck is not needed.
+  - `pt-management`: the dynamics signs are now supporting only; the new escalation category in P1; and confirming that Project management assembles the view.
+  - `bss-coaching-advice`: the "coaching never counts" wording, and stepping in on an unhealthy dynamic.
+  - `mgmt-human-resources`: new in this version. The Organizational well-being flag, complaint counts and departure rate.
+  - `bss-data-management-security`: the well-being signals, and whether a yes-or-no flag still reveals a person in a very small team.
+  - `pt-product-evolution` and `pt-go-to-market`: new in this version. The performance records and the per-product benchmark.
+  - `mgmt-team-management`: the privacy rule (no TMLU split under the minimum size), which changes the P3 it agreed.
+- **Agreement still needed:**
+  - `pt-finance`: the budget check reference field (G-1).
+  - `pt-customer-experience`: credits and refunds in G-2, because Customer success & accounts decides them.
+- **Open, not a conflict:** whether a TMLU status count is personal data of the employees concerned. This needs `bss-legal`, and the answer depends on the states the members live in, which are not recorded.
+- No named conflict remains. Every objection from the checks has been accepted.
 
 None of these changes a journey's stages or a capability's owner. If HR's signals are adopted, the inputs of `team-failure-determination.feature` change, and a context-map row from Organizational well-being to Product portfolio management would be needed in the Management context map.
 
