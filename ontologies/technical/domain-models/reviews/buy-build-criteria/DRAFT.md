@@ -200,4 +200,4 @@ These settle the questions above. Where they differ from the Proposals, they pre
 
 5. **Conflict 22 still stands.** For a vendor every product depends on, the Technical Team's choice binds on technical fit; Procurement selects and signs. The criteria only recommend everywhere else.
 
-Still open: `bss-legal`'s agreement to the pre-cleared open-source licence list.
+**Pre-cleared open-source licence list:** `bss-legal` agrees, with conditions (`check/bss-legal-licences.md`): Legal's Intellectual property support keeps and publishes the list; a review is triggered by a licence not on the list, any request, a licence change, or a use the entry does not cover (distribution, modification, hosting); strong or network copyleft, source-available, unusual-term and dual licences always come to Legal. Still a Proposal until The Board confirms the criteria.
