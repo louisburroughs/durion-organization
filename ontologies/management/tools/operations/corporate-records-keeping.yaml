@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/corporate-records-keeping"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source records and document platform that Durion runs, so the corporation's minutes, resolutions and registers stay in Durion's hands; a hosted corporate-records SaaS would own core governance data."
 
 operations:
   - id: "mgmt:operation/corporate-records-keeping/propose-record-entry"

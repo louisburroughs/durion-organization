@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/funding-envelope-accounting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): tracking spend against each funding envelope is ledger work; an open-source accounting platform Durion runs, with the envelope rules added in Durion's own systems, keeps this core data in-house."
 
 operations:
   - id: "mgmt:operation/funding-envelope-accounting/record-funding-envelope"

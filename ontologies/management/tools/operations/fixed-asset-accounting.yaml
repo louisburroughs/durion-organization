@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/fixed-asset-accounting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the asset register and depreciation are a standard module of an open-source accounting platform Durion runs; the data stays in Durion's ledger."
 
 operations:
   - id: "mgmt:operation/fixed-asset-accounting/record-asset-acquisition"

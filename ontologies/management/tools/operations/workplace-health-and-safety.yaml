@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/workplace-health-and-safety"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source incident and case platform (shared with complaint handling) for reports and records, with Durion's own steps added; safety-law duties come from outside experts."
 
 operations:
   - id: "mgmt:operation/workplace-health-and-safety/record-health-and-safety-report"

@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/investor-feedback-handling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): collecting and answering investor feedback needs only a form and case or contact-tracking platform; an open-source one that Durion runs, with AI-assisted summaries added in Durion's own systems, avoids a new subscription."
 
 operations:
   - id: "mgmt:operation/investor-feedback-handling/record-investor-feedback"

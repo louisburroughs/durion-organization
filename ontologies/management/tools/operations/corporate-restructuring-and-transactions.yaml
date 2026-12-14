@@ -11,7 +11,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): rare, judgement-heavy work done by people with ordinary tools; the legal side (mergers, acquisitions, exit) is handled by outside counsel instructed through Legal, and records go to the corporate records platform."
 
 operations:
   - id: "mgmt:operation/corporate-restructuring-and-transactions/read-corporate-transaction"

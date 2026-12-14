@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/financial-statement-preparation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): statements are produced from the ledger, so the reporting is part of the open-source accounting platform Durion runs, with disclosures and review steps added in Durion's own systems; outside auditors read the result."
 
 operations:
   - id: "mgmt:operation/financial-statement-preparation/propose-financial-statements"

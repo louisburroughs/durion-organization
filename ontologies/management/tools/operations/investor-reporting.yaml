@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/investor-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): investor reports draw on the ledger and the portfolio and are published under the disclosure policy; an open-source reporting and publishing platform Durion runs, with the review and approval steps built in Durion's own systems, keeps the data in-house."
 
 operations:
   - id: "mgmt:operation/investor-reporting/propose-investor-report"
