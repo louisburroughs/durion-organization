@@ -210,6 +210,10 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/agent-action-observability/hand-over-security-relevant-finding
+  - tech:permission/agent-action-observability/record-agent-log-legal-hold
+  - tech:permission/agent-action-observability/propose-agent-log-disposal
+  - tech:permission/agent-action-observability/approve-agent-log-disposal
+  - tech:permission/agent-action-observability/list-agent-log-disposals
   basis: owned_by
   roles:
   - tech:role/observability-tooling-engineer

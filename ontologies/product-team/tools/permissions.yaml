@@ -5241,7 +5241,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/production-ai-agent-oversight/propose-agent-control-change
-  personal_data: true
+  personal_data: false
   approval: true
   ai_agent: unattended
   description: Draft a restriction of the product's AI agent, or its restoration to service; reads the agent's actions, which may hold personal data.
@@ -5271,7 +5271,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/production-ai-agent-oversight/dispose-agent-action-trail
-  personal_data: true
+  personal_data: false
   approval: true
   ai_agent: with_person
   description: Dispose of entries of the AI agent's action trail whose published period has passed and that no legal hold covers; may touch personal data.
@@ -5301,7 +5301,7 @@ permissions:
   kind: query
   operations:
   - pt:operation/production-ai-agent-oversight/read-agent-action-trail
-  personal_data: true
+  personal_data: false
   approval: false
   ai_agent: unattended
   description: Read the AI agent's action trail and its current state; the trail may hold personal data.

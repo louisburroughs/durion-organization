@@ -26,7 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085, Q-126)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-035, P-14)
-  - ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026: C1 to C3, record ids only, fix 5)
+  - "ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026: C1 to C3, record ids only, fix 5)"
 ---
 
 # Agent action observability: capability contract
