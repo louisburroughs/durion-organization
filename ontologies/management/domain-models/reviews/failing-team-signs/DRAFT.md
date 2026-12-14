@@ -21,7 +21,7 @@ sources:
 
 **Everything in this file is a Proposal** from the Strategy & Governance domain agent, written at The Board's request. Nothing here is decided until it is recorded in a "Decisions from review" table. Where a count or a period is needed, it is marked **for The Board to set**, with a recommended value that is only a proposal.
 
-Version 0.2.0 takes in the checks by Coaching & Advice and Product Team Management (`check/`). Every objection they raised has been met; none is left as a cross-team conflict.
+Version 0.2.0 took in the checks by Coaching & Advice and Product Team Management. Version 0.3.0 takes in the checks by Management Team Management and Product Team Finance (all in `check/`). Every objection has been met, and no cross-team conflict is left. The agreements still needed are listed in section 7.
 
 ## 1. A failing team is not a failing product
 
@@ -39,9 +39,10 @@ Every sign must be visible in **team-level records**, never in records about a p
 - **The team's decision record**, kept by its Consensus facilitator (in the Business Support Team, by its consensus steward). It is readable only if it holds the minimum fields in Proposal P1 (section 6).
 - **The escalation record**: the matters that went to the Management Team after the team and facilitation both failed, and their outcome.
 - **Business Support's process history**, which lists the steps taken but never the content of coaching, and **only for a matter that has been escalated**. It is never read before an escalation (the Business Support domain map's recorded rule).
-- **TMLU status as team counts**: the number of TMLUs agreed, open and overdue (Proposal P3). Never a status for one member. The TMLUs themselves stay with the team.
+- **TMLU status as team counts**: the number of TMLUs agreed, open and overdue (Proposal P3). Never a status for one member, and the TMLUs themselves stay with the team. Where a count would be 1 or 2, the team reports only "all agreed" or "some open or overdue", with no number, because a small count can point to one member (pending agreement from `bss-data-management-security`). "Overdue" can be counted only once a TMLU review period is set (Proposal P4). Until then, only "agreed" and "open" are reported.
 - **Responsibility coverage**: the team's own status of which responsibilities are held.
-- **The team's own budget checks**, its delivery commitments and its results report.
+- **The team's own budget checks and above-limit decisions**, supplied by the team's Finance (Team budget & P&L; Purchasing & outside services), and its delivery commitments.
+- **Its results report** (`pt:capability/product-results-reporting`, in Product roadmap & improvement, Product Evolution), which carries the team-health view.
 
 "Warning" means the team should look at the sign and may choose support. "Serious" means the sign can open a review (section 4). No sign on its own is a determination.
 
@@ -92,7 +93,7 @@ Asking Business Support for coaching or facilitation is never counted. It is how
 
 | Sign | Record that shows it | Level |
 | --- | --- | --- |
-| TMLUs are open or past their review date | TMLU status as team counts (agreed, open, overdue) | Warning only. A TMLU is not agreed until the member agrees (K-05), so an open TMLU can be one member's choice, not a team failure. |
+| TMLUs are open, or past their review date once P4 sets one | TMLU status as team counts (agreed, open, overdue; small counts reported as "some open or overdue") | Warning only. A TMLU is not agreed until the member agrees (K-05), so an open TMLU can be one member's choice, not a team failure. |
 | Responsibilities the product needs are held by nobody, because the team cannot agree who holds them | Responsibility coverage (status). Responsibilities under planned cover during a long absence are excluded, and the reason for an absence is never recorded. | Serious if it lasts (**for The Board to set**; proposal: 60 days) |
 | TMLUs stay open or overdue over a long period | TMLU status as team counts | Serious if it lasts (**for The Board to set**; proposal: two periods in a row) |
 
@@ -100,8 +101,8 @@ Asking Business Support for coaching or facilitation is never counted. It is how
 
 | Sign | Record that shows it | Level |
 | --- | --- | --- |
-| A spending or hiring decision is made with no team budget check on record | Budget check record against the decision record | Warning |
-| A purchase or price above the team's limit is made without being sent on as the limit requires | Spending record; above-limit decisions | Serious (the detail is `pt-finance`'s) |
+| A spending or hiring decision is made with no team budget check on record | The budget check's result linked to the decision record by the decision's reference (Proposal G-1) | Warning |
+| A purchase above the team's limit is made, or a price above the limit is set, without being sent on as the limit requires | The above-limit branch of the buying or pricing journey: whether it was followed, recorded by Finance (purchases) and Go-to-Market (prices; Proposal G-2) | Serious. It can be read only once the dollar limits exist, which waits for the first operating budget. |
 | Budget checks are skipped as a habit | Budget check record | Serious (**for The Board to set**; proposal: three in a quarter) |
 
 The budget check is the team's own check, not an approval, so reading whether it was done is not a gate.
@@ -131,7 +132,7 @@ Both checking agents agreed with recommendation B on the former Q4 (facilitation
 
 **Q1. Which teams can be found failing?**
 - A. Product Teams only, as the operating model says.
-- B. Every team, including Business Support and Technical, using the same signs. **(Recommended**; both checks agree. The signs are about consensus, which every team uses.)
+- B. Every team, including Business Support and Technical, using the same signs. **(Recommended**; the checks agree. The signs are about consensus, which every team uses.)
 - C. Product Teams now; the others decided later.
 
 **Q2. What opens a review?**
@@ -141,21 +142,35 @@ Both checking agents agreed with recommendation B on the former Q4 (facilitation
 
 **Q3. When does the team see its signs?**
 - A. One period before the Management Team.
-- B. At the same time, in the team-health view it assembles itself for its results report (P2). **(Recommended**; both checks agree.)
+- B. At the same time, in the team-health view it assembles itself for its results report (P2). **(Recommended**; `pt-management` and `pt-finance` agree.)
 - C. Only when a review opens.
 
-**Q4. Should every team keep a minimum decision record (P1) and report TMLU status as team counts (P3)?**
-- A. Yes, both, as the source of the signs. **(Recommended.** Without them, groups A, B, D, E and F cannot be read.)
-- B. P1 only. TMLU status stays inside the team.
-- C. Neither now; park both in the Product Team domain map's open question 5.
+**Q4. Should every team keep a minimum decision record (P1) and report TMLU status as team counts (P3), and how often should a TMLU be reviewed (P4)?**
+- A. Yes to P1 and P3, with a yearly TMLU review, so that "overdue" can be counted. **(Recommended.** Without P1 and P3, groups A, B, D, E and F cannot be read.)
+- B. Yes to P1 and P3, with a review every six months.
+- C. P1 only. TMLU status stays inside the team and no review period is set.
+- D. None of them now; park all three in the Product Team domain map's open question 5.
 
 ## 6. Proposals carried from the checks
 
 - **P1. Minimum decision record** (from `pt-management`): the matter; the date the team set for it; how it was reached (consensus, or the outcome of an escalation); all members invited (yes / no); the reason for any reopening; and whether advice a binding constraint requires was sought (yes / no). It never holds names or the content of discussion. It needs a decision (Q4).
-- **P2. Team-health view assembled by the team** in its Project management, beside the risk report it already agrees each cycle, and sent in its results report. Needs agreement from `pt-finance` on where the results report sits.
-- **P3. TMLU status as team counts** (agreed, open, overdue) in the results report. Needs agreement from `mgmt-team-management` (TMLU procedures sit with Governance and Team Management).
+- **P2. Team-health view assembled by the team** in its Project management, beside the risk report it already agrees each cycle. It is sent in its results report (`pt:capability/product-results-reporting`, Product roadmap & improvement, Product Evolution). Finance supplies the figures for group G.
+- **P3. TMLU status as team counts** (agreed, open, overdue) in the results report. A count of 1 or 2 is reported only as "all agreed" or "some open or overdue". `mgmt-team-management` agrees on those conditions, and the Management Team reports its own counts the same way.
+- **P4. A TMLU review period** (Governance owns the TMLU procedures). Proposal: each TMLU is reviewed at least once a year, and is "overdue" after that. **For The Board to set** (Q4).
+- **G-1. A budget check linked to its decision** (from `pt-finance`): a check counts as "on record" when its result is linked to the decision record (P1) by the decision's reference, so no second register is needed.
+- **G-2. Above-limit prices counted** (from `pt-finance`): group G row 2 also counts a price above the limit that was not sent on.
 
-## 7. Knock-on effects if adopted
+## 7. Agreements still needed
+
+- **P2:** `pt-product-evolution`, because the results report sits in Product roadmap & improvement, not in Finance. `pt-finance` agrees.
+- **P3's small-count threshold:** `bss-data-management-security`, which owns privacy policy. Pending.
+- **G-1:** `pt-management` (decision record), once P1 is adopted.
+- **G-2:** `pt-go-to-market` (prices).
+- **P1:** a decision by The Board (Q4). `pt-management` proposed it.
+
+None of these changes a journey's stages or a capability's owner. They change the inputs of `team-failure-determination.feature` only.
+
+## 8. Knock-on effects if adopted
 
 - `team-failure-determination.feature` and the capability entry: the inputs become the team-health view and the escalation record, not "product results and risk signals" (scenario 1 and the graph description). None of this changes a journey's stages or a capability's owner.
 - Product Team domain map, open question 5 (failure criteria), and the Consensus decisions & escalation entries, if P1 is adopted.
