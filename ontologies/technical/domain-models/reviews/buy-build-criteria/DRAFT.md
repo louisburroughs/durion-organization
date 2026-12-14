@@ -2,8 +2,9 @@
 id: tech:review/buy-build-criteria
 status: draft
 owner: tech:domain/architecture-standards
-version: 0.1.0
+version: 0.2.0
 sources:
+  - ontologies/technical/domain-models/domain-map.md (Decisions from review, "What should Durion's buy-or-build criteria weigh?", 14 December 2026)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Which of Durion's domains are core?", 14 December 2026)
   - guidelines/product-ontology/02-lifecycle.md (step 1, strategic domain modeling)
   - ontologies/technical/domain-models/domain-map.md (Component sourcing (build or buy); Decisions from review, "Must a product use a hosted decision service", 14 December 2026; "Where is a product's AI model dependency recorded", 14 December 2026)
@@ -17,29 +18,44 @@ sources:
 
 # Criteria for buying or building: a draft
 
-**Everything in this file is a Proposal.** It comes from Architecture & Standards (Component sourcing). Nothing here is decided until The Board records it in a "Decisions from review" table. It fills open question 6 of the capability entry *Build-or-buy evaluation*: what the options are weighed against.
+**Everything in this file is a Proposal**, except the section on The Board's inputs. It comes from Architecture & Standards (Component sourcing). Nothing here is decided until The Board records it in a "Decisions from review" table. It fills open question 6 of the capability entry *Build-or-buy evaluation*: what the options are weighed against.
 
-**Words used here:**
+## The Board's inputs (14 December 2026)
+
+Recorded in the Technical domain map, Decisions from review, "What should Durion's buy-or-build criteria weigh?". Where this draft and these inputs differ, the inputs prevail.
+
+1. **Judge on today's AI marketplace, not only on current market prices.** Building functionality is now much cheaper than it was.
+2. **Lean to the buy side,** chiefly **open-source platforms and cheaper platforms with little functionality**, which Durion **augments in its own systems**.
+3. **Avoid a big dependency on SaaS providers.**
+4. **Where the work needs legal expertise, hire experts** rather than build that expertise into Durion's systems, above all where the law may shift.
+
+## Words used here
 
 - **Component:** a piece of software a product or Durion's own tooling runs, such as a library, a service or an application.
 - **Build:** Durion writes and maintains the component itself.
 - **Buy:** Durion pays a vendor for a product or a hosted service.
+- **Thin platform:** a cheap product with little functionality of its own (a store, a queue, a form engine, a workflow runner). Durion adds the behaviour it needs in its own systems.
+- **Full-featured SaaS:** a hosted service (software as a service) that does the whole job, holding the data and running the workflow inside the vendor's systems.
 - **Core, supporting, generic:** The Board's classes of Durion's domains (14 December 2026). *Core* domains carry the mission of a software development shop and SaaS provider. *Supporting* domains are needed but do not set Durion apart. *Generic* domains are the same in most companies and are "candidates for bought or replaceable implementations".
 - **Total cost of ownership:** everything a component costs over a stated period: licence or fees, building, hosting, upkeep, people's time and the cost of leaving.
 
 ## 1. The default by domain class, and what overrides it
 
-| Domain class | Default | Why |
-| --- | --- | --- |
-| Core | **Build** the part that sets Durion apart. Buy or adopt open source for the plumbing underneath it. | What makes Durion different should stay in Durion's hands and be easy to change. Plumbing (a database, a CI runner, a graph store) does not set Durion apart even inside a core domain. |
-| Supporting | **No default.** Weigh the criteria in section 2. Prefer open source or a small bought product over a large build. | It must work well but does not differentiate. |
-| Generic | **Buy** (or hand over to a provider). Build only when nothing on the market meets a binding constraint. | The Board named these domains as candidates for bought or replaceable implementations. |
+**In every class the usual answer is the same shape** (inputs 2 and 3): take an open-source platform, or a cheap thin platform, and add what Durion needs in its own systems. The class changes how much Durion adds and how strongly a full-featured SaaS is resisted.
+
+| Domain class | Default | A full-featured SaaS | Building from nothing |
+| --- | --- | --- | --- |
+| Core | **Open-source adopt or buy-and-extend**, with the distinctive behaviour built in Durion's own systems. | Needs a strong written reason. Never where it would own core data or a core workflow. | Fits when no open-source or thin platform is a sound base; cheap with today's AI tools (input 1). |
+| Supporting | **Open-source adopt or buy-and-extend.** | Needs a written reason. | Fits when AI-assisted building costs less than adapting a platform. |
+| Generic | **Open-source adopt or buy-and-extend**; **provider hand-over** where the work needs legal expertise (input 4). | Allowed with a reason, if the data can be taken out whole and an exit plan exists. | Rarely: generic work is what the market already does. |
+
+**Legal expertise, in any class, goes to an outside expert** (provider hand-over or outside counsel). Durion's own systems carry the hand-over and the record of the result, not the legal judgement.
 
 **What overrides the default,** in this order:
 
-1. **A recorded decision or an approved standard.** Billing is bought, never built (*There is one standard billing service for every product*; Business Support decision Coaching & Advice 15). Such a decision wins over the default and over every criterion below.
-2. **A binding constraint** (Management-approved standards, Business Support's security and privacy policies, legal and financial obligations). If buying would break one, the option falls away. If building would mean carrying a burden only a specialist can carry (card data, for example), building falls away.
-3. **The criteria in section 2.** Their result can move a component away from its default. A move away from the default needs a short written reason in the build-or-buy record.
+1. **A recorded decision or an approved standard.** Billing is a bought third-party service, never built (*There is one standard billing service for every product*; Business Support decision Coaching & Advice 15). It is a full-featured SaaS, and it agrees with input 4: card data and sales tax across US states (and Canadian provinces, if Durion sells there) are legal duties that may shift, so they stay with the provider. It still needs an exit plan (conflict 22).
+2. **A binding constraint** (Management-approved standards, Business Support's security and privacy policies, legal and financial obligations). If an option would break one, it falls away.
+3. **The criteria in section 2.** A move away from the default needs a short written reason in the build-or-buy record.
 
 ## 2. The criteria, in order
 
@@ -48,25 +64,25 @@ Ask them in this order. An early criterion that rules an option out ends the wei
 | # | Criterion | The question it asks | How it tips the answer |
 | --- | --- | --- | --- |
 | 1 | Recorded decisions and binding constraints | Does a recorded decision, an approved standard, a security or privacy policy, or a legal or financial obligation already settle it? | Settles it. Nothing below can undo it. |
-| 2 | Regulatory burden | Would building make Durion carry a regulated duty that a provider is set up to carry (card data, sales tax across US states and Canadian provinces)? | Tips strongly to **buy** or **provider hand-over**. This is why billing is bought. |
-| 3 | Data and privacy | What data would the component receive? Can a vendor hold it under Business Support's policies? | If the vendor cannot meet the policies, **buy** falls away. Personal or customer data sent to a hosted AI provider needs an approved data-handling entry with zero data retention in the contract (*Data sent to a hosted AI provider*, rules 2 to 5). Running a model inside the product's own environment avoids those conditions (rule 9). |
-| 4 | Differentiation | Does this component set Durion or the product apart from competitors? | Yes tips to **build** (or buy-and-extend, building only the distinctive part). No tips to **buy** or **open-source adopt**. |
-| 5 | AI-provider rules | Does the component call a hosted model? Is the provider on Business Support's list, with IP terms set? | A provider without an approved entry cannot receive catalog content, personal data or customer data. A refused entry returns the choice to the Technical Team. The aim recorded on 14 December 2026 (cut the cost of large-language-model calls, make responses predictable) favours a decision model the product runs itself where it does the job. |
-| 6 | Lock-in and exit | Can Durion leave this component in a stated time without losing data or breaking products? Is there an exit plan? | No credible way out tips against **buy** for anything core. For a vendor every product depends on, the exit plan is already a condition of signing (conflict 22). |
-| 7 | Maturity of the market | Are there several stable products or a healthy open-source project that do the job? | A mature market tips to **buy** or **open-source adopt**. No market, or one vendor only, tips to **build** or to waiting. |
-| 8 | Total cost over a stated horizon | Over the horizon, which option costs less in total, including upkeep and leaving? | The cheaper option wins when criteria 1 to 7 leave a choice. No figure is set here: the horizon and any cost thresholds are set as section 6, question 2 says. |
-| 9 | Team capacity | Do the people who would build and maintain it have the time and skill, now and for the horizon? | Too little capacity tips to **buy**, or to **build later** with buying as a bridge. |
+| 2 | Legal expertise | Does the work need legal judgement, or carry a regulated duty (card data, sales tax, employment law), especially where the law may change? | Tips to **provider hand-over** or outside counsel (input 4). Durion builds only the hand-over and the record, never the legal rules. |
+| 3 | Data and privacy | What data would the component receive? Can a vendor hold it under Business Support's policies? | If the vendor cannot meet the policies, that option falls away. Personal or customer data sent to a hosted AI provider needs an approved data-handling entry with zero data retention in the contract (*Data sent to a hosted AI provider*, rules 2 to 5). A model run inside the product's own environment avoids those conditions (rule 9). |
+| 4 | SaaS dependency | Would a SaaS provider hold Durion's core data or run a core workflow, so that Durion could not work or leave without it? | **A strong criterion** (input 3). Yes rules out a full-featured SaaS for core domains, and needs a written reason elsewhere. It favours a platform Durion runs or can replace, with the data in Durion's hands and the extension portable. |
+| 5 | An open-source or thin platform exists | Is there a healthy open-source project, or a cheap thin platform, that does the plumbing? | Yes tips to **open-source adopt** or **buy-and-extend** (input 2). The open-source licence needs Legal's review. No tips to **build**. |
+| 6 | Differentiation | Which part sets Durion or the product apart? | That part is built in Durion's own systems, on top of the platform. |
+| 7 | AI-provider rules | Does the component call a hosted model? Is the provider on Business Support's list, with IP terms set? | A provider without an approved entry cannot receive catalog content, personal data or customer data. A refused entry returns the choice to the Technical Team. The aim recorded on 14 December 2026 (cut the cost of large-language-model calls, make responses predictable) favours a decision model the product runs itself where that works. |
+| 8 | Total cost on today's AI marketplace | Over the stated horizon, which option costs less in total, with building costed at what AI-assisted building costs now (input 1), not at older estimates? | The cheaper option wins when criteria 1 to 7 leave a choice. No figure is set here: the horizon and any thresholds wait for the first operating budget (section 6, open points). |
+| 9 | Team capacity | Do the people who would build and maintain the extension have the time and skill for the horizon? | Too little capacity tips to a platform that does more out of the box, with a reason under criterion 4. |
 
 ## 3. The outcomes allowed
 
 | Outcome | What it means | When it fits |
 | --- | --- | --- |
-| **Build** | Durion writes and maintains it. | Core and distinctive; no market answer meets a binding constraint; capacity exists. |
-| **Buy** | A vendor's product or hosted service, used as it comes. | Generic or supporting; a mature market; the vendor meets the data and privacy policies; an exit plan exists. |
-| **Buy-and-extend** | A bought product, with Durion building only the distinctive part on top through the vendor's published interfaces. | A core domain whose plumbing is generic. The extension stays portable: no changes inside the vendor's code. |
-| **Open-source adopt** | Use an open-source component and keep it up to date, without paying a vendor for it. | A mature project with a licence Legal has reviewed (Business Support's licence clearance record). Durion's local graph tool (Oxigraph) is an example. |
+| **Open-source adopt** | Use an open-source platform and keep it up to date, adding Durion's behaviour in Durion's own systems. | **The usual outcome.** A healthy project with a licence Legal has reviewed (Business Support's licence clearance record). Durion's local graph tool (Oxigraph) is an example. |
+| **Buy-and-extend** | Buy a cheap thin platform and build the distinctive behaviour on top, through its published interfaces only. | **The usual outcome** when no open-source platform fits. The extension stays portable and the data stays exportable. |
+| **Build** | Durion writes and maintains the whole component. | No sound platform exists, or AI-assisted building is clearly cheaper than adapting one. |
+| **Buy** (full-featured) | A vendor's product or SaaS used as it comes. | Only with a written reason under criterion 4, an exit plan and exportable data; never where it owns core data or a core workflow. Billing is the recorded case. |
+| **Provider hand-over** | An outside expert service does the work; Durion hands over and keeps the result. | **Work that needs legal expertise** (input 4), or a licence or expertise Durion does not hold (third-party in the graph's `provider`). |
 | **Manual** | People do the work with ordinary tools; no component. | The capability is human-only, or too rare or too small to automate. |
-| **Provider hand-over** | An outside expert service does the work, and Durion hands over and receives the result. | The work needs a licence or expertise Durion does not hold (third-party in the graph's `provider`), or a regulated duty belongs with a provider. |
 
 "Not decided" is a state, not an outcome.
 
@@ -76,35 +92,38 @@ Ask them in this order. An early criterion that rules an option out ends the wei
 | --- | --- | --- |
 | A Product Team's own product | **The Product Team**, within published constraints (approved standards, Business Support's policies, legal and financial obligations, its buying limits). | The Technical Team evaluates only when asked, by service request; the outcome obliges the team to nothing (Procurement Advisory 4). It demonstrates; it never gates. Needs agreement from `pt-product-development`. |
 | A vendor every product depends on (billing, for example) | Conflict 22: **Component sourcing recommends, and its choice binds on technical fit.** | **Procurement** (Management Team) selects only among vendors the Technical Team evaluated, holds the contract and signs. The supplier risk assessment and the exit plan are conditions of signing. A failing vendor returns to the Technical Team. |
-| Durion's own tooling (the tool designs in this repository) | Component sourcing proposes the route; whether that is a decision or a recommendation when money is spent is open (section 6, question 1). | Procurement buys and holds the contract for anything used across teams. |
-| A component for shared use (the reusable set) | Component sourcing decides the route. | Procurement buys; Reusable frameworks & components takes it in. |
+| Durion's own tooling (the tool designs in this repository) | Component sourcing proposes the route; whether that is a decision or a recommendation when money is spent is open (question 1). | Procurement buys and holds the contract for anything used across teams. |
+| Outside legal expertise | The team that needs it chooses provider hand-over; who instructs counsel follows the recorded decisions on outside counsel. | `bss-legal` supports the terms; Procurement buys for the corporation. |
 
-**The record.** Every outcome gets a build-or-buy record, the one guide 8 step 22 asks for each runtime component. It holds: the need; the domain class and the default; the options compared; each criterion's answer; the outcome and, where it differs from the default, why; the licence review by Legal; the data the component receives, checked against Business Support's policies (and the hosted-AI data-handling entry, if any); where it runs; its cost over the horizon; how to leave it; and the contract points a bought product must honour. A Product Team keeps its own records; Component sourcing keeps the records for shared and Durion-own components. A product's model dependency is also recorded in its shipped-component record (Technical decision, 14 December 2026).
+**The record.** Every outcome gets a build-or-buy record, the one guide 8 step 22 asks for each runtime component. It holds: the need; the domain class and the default; the platform used as a base, if any; the options compared; each criterion's answer, including the SaaS-dependency answer; the outcome and, where it differs from the default, why; the licence review by Legal; the data the component receives, checked against Business Support's policies (and the hosted-AI data-handling entry, if any); where it runs; its cost over the horizon, with building costed at today's AI-assisted rates; how to leave it and take the data out; and the contract points a bought product must honour. A Product Team keeps its own records; Component sourcing keeps the records for shared and Durion-own components. A product's model dependency is also recorded in its shipped-component record (Technical decision, 14 December 2026).
 
 ## 5. What changes for the 695 proposed realizations
 
-The current proposals (405 buy, 184 build, 54 manual, 33 provider hand-over, 19 not decided) were made without agreed criteria. They stay as they are until rechecked; **this draft does not recheck them.**
+The current proposals (405 buy, 184 build, 54 manual, 33 provider hand-over, 19 not decided) were made without agreed criteria and before The Board's inputs. Many of the 405 `buy` proposals are likely to be full-featured products, which input 3 now resists. They stay as they are until rechecked; **this draft does not recheck them.**
 
 Once the criteria are adopted, a script could flag the following. Each flag means "look again", not "wrong". A flagged proposal is kept if its build-or-buy record gives a reason.
 
 | # | Rule a script could apply | Data it needs |
 | --- | --- | --- |
-| F1 | A capability in a **core** domain proposed as `buy` is flagged unless it says it is buy-and-extend or plumbing. | The capability's domain (graph: capability `part_of` subdomain `part_of` domain) and the domain's class. |
-| F2 | A capability in a **generic** domain proposed as `build` is flagged. | As F1. |
-| F3 | A capability whose graph `provider` is third-party but whose realization is not `provider_handover` is flagged, and the reverse. | Graph `props.provider`. |
-| F4 | A capability whose graph `mode` is human-only but whose realization is not `manual` is flagged; a `manual` capability whose mode is deterministic or AI-autonomous is flagged. | Graph `props.mode`. |
-| F5 | Anything touching billing that is proposed as `build` is flagged as against a recorded decision. | A list of billing capabilities. |
-| F6 | A `buy` or `provider_handover` whose operations touch personal data is flagged until its record names the privacy check and an exit plan. | The permissions' personal-data flag; the record. |
+| F1 | Every `buy` is flagged until it says whether it is open-source adopt, buy-and-extend or full-featured; a full-featured `buy` in a **core** domain is flagged as a SaaS dependency needing a strong reason. | The capability's domain (graph: capability `part_of` subdomain `part_of` domain), the domain's class, and the new realization values. |
+| F2 | A full-featured `buy` in a supporting or generic domain with no exit plan or no data export is flagged. | The record's exit and export fields. |
+| F3 | A `build` whose work needs legal expertise is flagged for provider hand-over: a capability in Legal or Risk & Compliance, or one whose graph `provider` is third-party. | Graph `part_of` and `props.provider`. |
+| F4 | A `build` with no record that an open-source or thin platform was looked for is flagged. | The record's base-platform field. |
+| F5 | The graph and the realization disagree: `provider` third-party but not `provider_handover` (or the reverse); `mode` human-only but not `manual`; `manual` with mode deterministic or AI-autonomous. | Graph `props.provider` and `props.mode`. |
+| F6 | Anything touching billing proposed as `build` is flagged as against a recorded decision; a `buy` or `provider_handover` whose operations touch personal data is flagged until its record names the privacy check and an exit plan. | A list of billing capabilities; the permissions' personal-data flag. |
 | F7 | Every `not decided` is listed for a first evaluation. | The realization field. |
 
 **What is missing for the script:**
 
 - The domains' classes are only in a table of the Management domain map, not in the graphs. A script needs them machine-readable, for example a `props.class` on each `Domain` node. That is a graph change and needs asking.
-- The realization field has no value for buy-and-extend or open-source adopt. Adding them changes `scripts/tool_models.py`.
+- The realization field has no value for open-source adopt or buy-and-extend, and no way to mark a `buy` as full-featured. Adding them changes `scripts/tool_models.py`.
+- F3's test for "needs legal expertise" is approximate: work needing legal judgement also sits outside Legal and Risk & Compliance (employment, tax). The domain agents confirm each flag.
 - A realization is set per capability, but a build-or-buy decision is made per component. The five proposed applications group capabilities into components; the recheck should be read per application as well as per capability.
 - New checks start as reports that do not fail CI (Governance, 11 December 2026).
 
 ## 6. Questions for The Board
+
+The inputs settle the old question on cost (judge on today's AI marketplace; figures wait for the first operating budget, as elsewhere in the record), so it is dropped. A new question asks what "a big dependency" means.
 
 **Question 1. Is a build-or-buy outcome a decision or a recommendation?** (Capability open question 1.)
 
@@ -114,23 +133,23 @@ Once the criteria are adopted, a script could flag the following. Each flag mean
 
 *Recommendation: A.* It matches conflict 22 (the choice binds on technical fit) and keeps money where it is already controlled. For a Product Team's own product, the Product Team decides in every option.
 
-**Question 2. Who sets the cost horizon and any cost thresholds, and when?**
+**Question 2. When is a SaaS dependency "big"?** (Input 3, criterion 4.)
 
-- A. One fixed horizon for every record, set now.
-- B. A default horizon and thresholds set with the **first operating budget**, where the other figures wait; each record may state a different horizon with a reason.
-- C. Each record states its own horizon; no default.
+- A. When the SaaS **holds core data or runs a core workflow** that Durion cannot take out and run elsewhere within a stated time.
+- B. When it is any full-featured SaaS in a core domain, whatever it holds.
+- C. When its cost passes a share of the operating budget, set with the first operating budget.
 
-*Recommendation: B.* Who proposes the figures (Strategy & Governance, with Business Support Financial Advisory's advice) needs agreement from `mgmt-strategy-governance` and `mgmt-finance-investor-relations`.
+*Recommendation: A.* It tests what makes leaving hard, and it can be checked from the record's data-export and exit fields.
 
 **Question 3. How are the 695 proposals rechecked?**
 
-- A. Add each domain's class to the graph and run rules F1 to F7 as a report; a flagged proposal is kept only with a reason in its tool design.
+- A. Add each domain's class to the graph, add the new realization values, and run rules F1 to F7 as a report; a flagged proposal is kept only with a reason in its tool design.
 - B. As A, but the domain agents review only the flagged ones, team by team.
 - C. No recheck until a capability is actually built or bought.
 
-*Recommendation: B.* Flags first keep the work small. It needs the graph change and the new realization values described in section 5.
+*Recommendation: B.* Flags first keep the work small. It needs the graph change and the new realization values in section 5.
 
-**Question 4. Do the defaults by domain class apply to Product Teams' own products?**
+**Question 4. Do these criteria apply to Product Teams' own products?**
 
 - A. Yes, as **published guidance** in the product-ontology guides (Proposed), which a Product Team may follow or not.
 - B. Yes, as a **standard** proposed to the Management Team's Standards subdomain, binding once approved.
@@ -140,6 +159,7 @@ Once the criteria are adopted, a script could flag the following. Each flag mean
 
 ## Open points, not put to The Board
 
+- **The cost horizon and any thresholds** wait for the first operating budget, as other figures in the record do. Who proposes them (Strategy & Governance, with Business Support Financial Advisory's advice) needs agreement from `mgmt-strategy-governance` and `mgmt-finance-investor-relations`.
 - Whether the domain classes decided for SilverGraph (Durion's own ontology) apply to a product for customers: each product's team classes its own domains.
 - No outside research was done for this draft. If the criteria on card data or sales tax are to cite their sources, the card industry's standards body (`www.pcisecuritystandards.org`) is a candidate for the research allow-list.
-- Files a decision would touch: the capability entry, specification and contract *Build-or-buy evaluation* (open questions 1 and 6), guide 8 step 22, guide 2, the Technical domain map's Decisions from review, every `tools/operations/*.yaml` (`realization`), `scripts/tool_models.py`, and the four `graph.yaml` files (domain class).
+- Files a decision would touch: the capability entry, specification and contract *Build-or-buy evaluation* (open questions 1 and 6; the specification's billing scenario stays), guide 8 step 22, guide 2, every `tools/operations/*.yaml` (`realization`), `scripts/tool_models.py`, and the four `graph.yaml` files (domain class).
