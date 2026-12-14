@@ -108,7 +108,7 @@ class OperationsFile(Record):
     mode: Mode
     mode_secondary: list[Mode] = None        # as in the graph
     provider: Literal["in-house", "third-party"]
-    realization: Literal["not_decided", "build", "buy", "provider_handover", "manual"]
+    realization: Literal["not_decided", "build", "buy", "open_source", "buy_and_extend", "provider_handover", "manual"]
     realization_note: StrictStr
     operations: list[Operation]
     events: list[Event] = None

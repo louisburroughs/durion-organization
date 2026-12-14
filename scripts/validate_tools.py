@@ -45,7 +45,7 @@ VERBS = {"query": {"read", "list", "check"},
                      "hand-over", "withdraw", "dispose"},
          "event": {"notify"}}
 MODES = {"deterministic", "ai-autonomous", "ai-led-human-approved", "ai-assisted", "human-only"}
-REALIZATIONS = {"not_decided", "build", "buy", "provider_handover", "manual"}
+REALIZATIONS = {"not_decided", "build", "buy", "open_source", "buy_and_extend", "provider_handover", "manual"}
 STATUSES = {"draft", "proposed", "accepted", "retired"}
 errors, warnings = [], []
 prefixes, nodes, edges = load_graphs()
