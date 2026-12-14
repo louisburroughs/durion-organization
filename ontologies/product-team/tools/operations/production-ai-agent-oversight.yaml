@@ -35,9 +35,9 @@ operations:
     inputs:
       - fact: "The agent's actions"
         from: "pt:subdomain/sre"
-        personal_data: true
+        personal_data: false
         required: always
-        note: "Whether an action carries personal data is open."
+        note: "Record ids only, never names, contacts or request text (Business Support runtime policies, The Board, 14 December 2026)."
       - fact: "A drafted change to the agent's controls"
         from: "pt:subdomain/sre"
         personal_data: false
@@ -191,7 +191,7 @@ operations:
     outputs:
       - fact: "The disposal of trail entries"
         to: "pt:subdomain/sre"
-        personal_data: true
+        personal_data: false
       - fact: "Evidence of disposal"
         to: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -216,7 +216,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the trail entries named by period are disposed of."
     open: true
-    open_note: "Contract open questions 4 and 5: no row carries the schedule to SRE (hold notices reach every holder, Data Management & Security 14), no period is published, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal."
+    open_note: "Contract open questions 4 and 5: no row carries the schedule to SRE (hold notices reach every holder, Data Management & Security 14), the periods are not yet in the published schedule, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal. Decided (Business Support runtime policies, The Board, 14 December 2026): SRE deletes by age, pauses deletion for a legal hold and records each disposal; decision logs 13 months, allowed request text 30 days, security-incident logs their own period (at least 2 years)."
 
   - id: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
     purpose: "Send the team's report of its own AI agent's risk to Enterprise risk."
@@ -307,8 +307,10 @@ operations:
       Use it to detect wrong actions, to prepare a restriction or a risk
       report, or to answer a legal hold check on the trail.
     when_not_to_use: >-
-      It changes nothing. Personal data in the trail is shown only to the
-      roles listed.
+      It changes nothing. The trail holds record ids only, never names,
+      contacts or request text; it is shown only to the roles listed, under
+      the access policy, and de-identified before review (Business Support
+      runtime policies, The Board, 14 December 2026).
     inputs:
       - fact: "The period or action asked about"
         from: "pt:subdomain/sre"
@@ -318,7 +320,7 @@ operations:
     outputs:
       - fact: "The action trail"
         to: "pt:subdomain/sre"
-        personal_data: true
+        personal_data: false
       - fact: "The agent's state"
         to: "pt:subdomain/sre"
         personal_data: false
@@ -356,4 +358,4 @@ events:
 open_questions:
   - "No automatic halt operation: the rules for halting the agent with no approval are not written (contract open question 2)."
   - "No event to or from Records management & retention: no cross-domain contract carries the schedule, holds or evidence of disposal to SRE."
-  - "The action trail may hold personal data; the flags have not been reviewed by Data Management & Security."
+  - "Settled: the action trail holds record ids only, never names, contacts or request text (Business Support runtime policies, The Board, 14 December 2026); the flags are set to false accordingly and have not been reviewed by Data Management & Security."

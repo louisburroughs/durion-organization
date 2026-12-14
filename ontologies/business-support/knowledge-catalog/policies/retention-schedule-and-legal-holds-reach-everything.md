@@ -2,11 +2,11 @@
 id: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 supersedes:
 graph_nodes: [bss:subdomain/records-management-retention, bss:capability/retention-schedule-management]
 rule_kind: application-policy
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md, ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md]
 ---
 
 # The retention schedule and legal holds reach everything Durion holds
