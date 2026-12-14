@@ -46,13 +46,18 @@ These answers are recorded in the Management domain map, Decisions from review, 
    - Organizational well-being's team flag;
    - complaint counts;
    - escalations about conduct;
-   - the rate of members leaving.
+   - the rate of members leaving (dropped by answer 6 below).
 
    "Clearly" means two of these signals together, or one upheld complaint.
 3. Market performance is measured against **a benchmark each product names** (comparable offerings and target markets) when it sets its plan.
 4. Every Product Team keeps a **minimum decision record**, and member agreements (TMLUs) have a **yearly review**. **No counts of member-agreement status are reported at all.**
 
-Everything else in this file is a **Proposal** from the Strategy & Governance domain agent. Every count and period is **for The Board to set**, and the value given is only a recommendation. Version 0.5.0 applies The Board's answers. It removes the other teams, every TMLU count, and the questions The Board has answered. It keeps what the checks in `check/` agreed.
+These answers are recorded in the Management domain map, Decisions from review, "How are upheld complaints and members leaving passed as signs?" (14 December 2026):
+
+5. **An upheld complaint is passed as a yes/no for the period, for a team of any size**: "an upheld complaint about conduct or working relations within the team: yes/no". It is set after the outcome is decided, and never carries the complaint's type or parties. The Board accepts that in a small team it may point to someone.
+6. **The rate of members leaving is dropped** as a sign. An unhealthy dynamic is read from three signals: Organizational well-being's team flag, upheld complaints and escalations about conduct.
+
+Everything else in this file is a **Proposal** from the Strategy & Governance domain agent. Every count and period is **for The Board to set**, and the value given is only a recommendation. Version 0.6.0 applies all six answers and the wording points from the final checks (`check/*-final.md`). Only Product Teams are covered; the Business Support and Technical Teams are judged on other criteria, held in Human Resources (answer 1).
 
 ## The privacy rule for every sign (from `bss-data-management-security`)
 
@@ -61,8 +66,9 @@ Every sign reaches the Management Team only under these rules, on top of its own
 1. **No small figures.** No figure is shown when it is 1 or 2, or when what is left of the team after it is 1 or 2. Instead, only a yes-or-no state is shown.
 2. **No counts in a small team.** A team below a minimum size shows only yes-or-no states. The size is **for The Board to set**; the proposal is 5 members.
 3. **A fixed calendar.** The view is reported quarterly. Nothing is reported in a period in which a member joined or left.
-4. **Never which one.** A sign shows how many, never which role, responsibility, matter or person.
+4. **Never which one.** A sign shows how many, never which role, responsibility, matter or person. A matter's identity stays in the team's own record.
 5. **Who sees it.** The Management Team sees only the view, and the detail stays with the team. Business Support's process history is opened only for escalated matters, and covers steps only.
+6. **One exception, set by The Board (answer 5).** The upheld-complaint yes/no is passed for a team of any size, and rules 1 to 3 do not hold it back.
 
 ## 1. What a failing Product Team is
 
@@ -81,12 +87,18 @@ A failing Product Team **underperforms in the market, or has a dynamic clearly u
 
 ## 2. Performance signs
 
-These are read from the results report (`pt:capability/product-results-reporting`, Product roadmap & improvement) against the benchmark the product names in its plan (The Board, answer 3). **Proposal:** a new venture names its benchmark at authorization, beside the figures P-36 sets per venture, and a running product names it in each plan.
+These are read from the results report (`pt:capability/product-results-reporting`, Product roadmap & improvement) against the benchmark the product names in its plan (The Board, answer 3).
+
+**Proposals:**
+
+- A new venture names its benchmark at authorization, beside the figures P-36 sets per venture. A running product names it in each plan.
+- A change to the benchmark carries a reason, and the Management Team sees the change. This is not an approval gate (from `pt-product-evolution`).
+- Go-to-Market's Business analytics supplies the comparison against the named benchmark, using Business Support's analytics methods. Marketing names the target markets. Product Evolution owns the plan and the results report (from `pt-go-to-market`).
 
 | Sign | Record that shows it | Level |
 | --- | --- | --- |
 | The product's results trail the comparable offerings it named | Results report against the named benchmark | Warning; serious when it lasts (proposal: two quarters in a row) |
-| The product's features fall behind other offerings and the gap is not closing | Roadmap and the team's competitive comparison | Warning; serious when a named gap stays open past the team's own date (proposal: two quarters) |
+| The product's features fall behind other offerings and the gap is not closing | The gap to the comparable offerings named in the benchmark. The roadmap only gives the team's own date for closing it; its order and priorities are never read as a sign. | Warning; serious when a named gap stays open past the team's own date (proposal: two quarters) |
 | The product does not reach a target market it named | Target markets in the plan, against results | Warning; serious when a market milestone is missed twice (proposal) |
 | Commitments are missed because the decision behind them was not made | Delivery commitments, decision record | Warning; serious if it repeats (proposal: twice in two quarters) |
 
@@ -96,7 +108,7 @@ These are read from the results report (`pt:capability/product-results-reporting
 
 | Sign | Record that shows it | Level |
 | --- | --- | --- |
-| Matters reach the Management Team because the team and facilitation both failed | Escalation record | Serious when it repeats (proposal: 2 escalations in 12 months, or the same matter twice) |
+| Matters reach the Management Team because the team and facilitation both failed | Escalation record. "The same matter twice" is found inside the team's own record and reaches the Management Team only as a count, never the matter. | Serious when it repeats (proposal: 2 escalations in 12 months, or the same matter twice) |
 | A Management Team decision that binds the team is not followed | Escalation record, decision record | Serious |
 | After the Management Team's input sends a hiring decision back, the team neither reaches consensus nor withdraws the need | Escalation record. Only the fact that a deadlock exists is shown, never the vacancy. | Warning; serious only after a period (proposal: 60 days). Not agreeing on a hire is legitimate under K-04. |
 
@@ -111,24 +123,25 @@ These show whether a conflict is harming how the team decides. **On their own th
 | Several decisions stay open past the dates the team set | Decision record | Supporting (proposal: 3 or more, each over 30 days late) |
 | The same decision is reversed back and forth with no new evidence | Decision record (reason for reopening) | Supporting (proposal: twice within 90 days) |
 | A decision is made by a vote, a majority or a tie-breaker | Decision record | Supporting; a vote is against principle 10 |
-| Decisions are made by one member outside a role the team gave | Decision record, shown as a share of decisions and never the role | Supporting |
+| Decisions are made by one member outside a role the team gave | Decision record, shown as a share of decisions and never the role. Read only in a team at or above the minimum size. | Supporting |
 | Objections are withdrawn without a reason, or not all members were invited | Decision record, under the privacy rule | Supporting |
-| Responsibilities the product needs are held by nobody because the team cannot agree | Responsibility coverage: the number uncovered only, under the privacy rule. Planned cover during a long absence is excluded inside the team. | Supporting (proposal: lasting 60 days) |
-| The team's yearly review of member agreements was not held | Yes / no for the team (The Board, answer 4). No count of agreed, open or overdue TMLUs. | Supporting |
+| Responsibilities the product needs are held by nobody because the team cannot agree | Responsibility coverage: the number uncovered only, under the privacy rule. Planned cover during a long absence is excluded inside the team, and the exclusion itself is never reported, because it would show an absence. | Supporting (proposal: lasting 60 days) |
+| The team's yearly review of member agreements was not held | Yes / no for the team as a whole, never per member, reported at one fixed point in the year (The Board, answer 4). No count of agreed, open or overdue TMLUs. A new member whose first review is not yet due never turns it to "no". In a team below the minimum size it is reported to the team only. What counts as "held" is defined in Governance's TMLU procedures (Proposal P5). | Supporting |
 | The team's own budget check is skipped | The budget check result's reference in the decision record (G-1) | Supporting |
 | A purchase, price, credit or refund above the team's limit is not sent on | The above-limit branch (G-2). It can be read only once the dollar limits exist, which waits for the first operating budget. | Supporting; also a matter in its own right for Finance and Governance |
 | A decision breaks a binding constraint, or skips advice such a constraint requires | Decision record, compliance findings | Supporting; handled in its own right by Compliance |
 
-### A dynamic clearly unhealthy for the members (The Board, answer 2)
+### A dynamic clearly unhealthy for the members (The Board, answers 2, 5 and 6)
 
 | Signal | Where it sits | What is passed (never more) |
 | --- | --- | --- |
-| Organizational well-being's team flag | Organizational well-being (Human Resources): aggregate people-risk signals, never individual data | Normal / concern |
-| Complaints about conduct or working relations within the team | Human Resources' complaints handling | The number in a period, under the privacy rule; never who or what |
-| Escalations about conduct or working relations | Escalation record: the category of the matter, from P1 | A count, under the privacy rule |
-| Members leaving the team by their own choice, or asking to move | Employment & separation, and internal transfers | A team-level rate against the company's rate; never names or reasons |
+| Organizational well-being's team flag | Organizational well-being (Human Resources): aggregate people-risk signals, never individual data | Normal / concern. It is set from aggregate engagement and well-being signals only, never from a complaint's content. It never counts as a second signal when it was set from the same complaints. It is not computed for a team below the minimum size (to confirm with `mgmt-human-resources`). |
+| An upheld complaint about conduct or working relations within the team | Employment & separation (Human Resources), after the outcome is decided | Yes / no for the period, for a team of any size (The Board, answer 5). Never open complaints, and never the type, the parties, the date or the category. |
+| Escalations about conduct or working relations | Escalation record: the category from P1, never the matter | A count, under the privacy rule. A complaint is never counted again as an escalation. |
 
-"Clearly" means two signals together, or one upheld complaint (The Board). How each signal is passed is a Proposal: it needs `mgmt-human-resources`, and `bss-data-management-security` for the privacy rule. Complaint handling and the protection of complainants run on their own routes. A team review never pauses them and never receives a complaint's content.
+The rate of members leaving is **not** a signal (The Board, answer 6). "Clearly" means two signals together, or one upheld complaint. Complaints about a Management Team member, about Governance or about a C-level executive stay on their own routes and are not passed here. Complaint handling and the protection of complainants run on their own routes. A team review never pauses them and never receives a complaint's content.
+
+**Proposal: the route.** Organizational well-being and Employment & separation pass their two states to Product portfolio management, and the team sees them in the same period. This needs two rows in the Management context map: Organizational well-being to Product portfolio management, and Employment & separation to Product portfolio management.
 
 ## 4. When the Management Team steps in
 
@@ -165,40 +178,37 @@ These show whether a conflict is harming how the team decides. **On their own th
   - how it was reached;
   - all members invited (yes / no);
   - the reason for any reopening;
-  - whether required advice was sought (yes / no);
+  - where a binding constraint requires advice, whether it was sought (yes / no);
   - the budget check result's reference, or "none" (G-1);
   - the category of an escalated matter (a business decision, or conduct and working relations).
 
   It holds no names, no content and no figures.
 - **P2. Team-health view**, in two parts (performance and dynamics). Project management assembles it; Product Evolution only carries it, in its own section of the report.
 - **P4. A yearly review of member agreements** (adopted, The Board, answer 4). Only whether the review was held is reported.
-- **G-1.** A budget check is linked to its decision by P1's reference field.
+- **P5. What counts as "held"** (Governance's TMLU procedures; from `mgmt-team-management`). Proposal: the team records, once at a fixed point in the year, that it reviewed every member agreement then due, by consensus. Members whose first review is not yet due are not included.
+- **G-1.** A budget check is linked to its decision by P1's reference field. "None" counts as a sign only on a decision that spends money or opens a vacancy, under the existing budget-check rule.
 - **G-2.** An above-limit purchase, price, credit or refund that is not sent on counts as a supporting sign.
 - P3 (TMLU status counts) is **dropped** by The Board's answer 4.
 
-## 7. Agents who must still recheck or agree
+## 7. Where the checks stand
 
-- **Must recheck, given the narrower scope:**
-  - `pt-management`: P1's fields, including the new escalation category; Project management assembling the view; the yes/no yearly-review sign.
-  - `mgmt-team-management`: P3 is dropped, and the yearly review (P4, under the TMLU procedures Governance owns) is now the only member-agreement sign.
-  - `mgmt-human-resources`: it has not yet checked. It must confirm how the well-being flag, complaint counts and leaving rate are passed.
-  - `bss-data-management-security`: the privacy rule applied to the well-being signals, and whether "yearly review not held" points to one person in a small team.
-  - `pt-product-evolution` and `pt-go-to-market`: where the product names its benchmark in its plan, and who supplies the competitive comparison.
-- **Agreement still needed (unchanged):**
-  - `pt-finance`: the budget check reference field (G-1).
-  - `pt-customer-experience`: credits and refunds in G-2.
-- **No recheck needed:**
-  - `bss-coaching-advice`: its points stand, and "coaching never counts" is now The Board's.
-  - `pt-finance` on group G.
-- `bss-legal`'s question (is a TMLU status count personal data?) falls away, because no counts are reported.
+- **Agreed** in the final checks:
+  - `pt-management`, `mgmt-team-management`, `pt-product-evolution`, `pt-go-to-market` and `pt-finance` (G-1);
+  - `pt-customer-experience` (credits and refunds in G-2);
+  - `bss-coaching-advice` (no recheck needed).
+- **Answered by The Board:** the objections from `mgmt-human-resources` and `bss-data-management-security`, by answers 5 and 6. Their smaller points are folded in above.
+- **Still open:**
+  - **The figures.** The minimum team size, and the counts and periods marked as proposals, are for The Board to set. They can be set together with P-30's figures.
+  - **`bss-legal`:** whether using an upheld complaint as a team sign touches anti-retaliation law. That is US federal law plus the law of the states the members live in, which are not recorded. `mgmt-human-resources` raised it and did not research it; Canada may differ.
+  - **`mgmt-human-resources`:** confirm that the well-being flag is not computed for a team below the minimum size.
+  - **`pt-product-evolution` and `bss-marketing-analytics-enablement`:** agree that Business analytics supplies the comparison against the benchmark.
+  - **The Management context map:** the two rows from Organizational well-being and from Employment & separation to Product portfolio management.
 
-No named conflict remains. None of this changes a journey's stages or a capability's owner. It changes the inputs of `team-failure-determination.feature`, and it needs a context-map row from Organizational well-being to Product portfolio management in the Management context map.
-
-**Still open, with no new question:** the figures and periods marked as proposals, and the privacy rule's minimum team size. All are for The Board to set, and they can be set with P-30's figures.
+No named conflict remains. None of this changes a journey's stages or a capability's owner. It changes the inputs of `team-failure-determination.feature`.
 
 ## 8. Knock-on effects if adopted
 
-- `team-failure-determination.md` and `.feature`: the inputs become the team-health view, the escalation record and the well-being signals. "Not on its product's results" is replaced by The Board's answer. The entry's open question 5 (teams other than Product Teams) is answered: only Product Teams.
+- `team-failure-determination.md` and `.feature`: the inputs become the team-health view, the escalation record and the well-being signals. "Not on its product's results" is replaced by The Board's answer. The entry's open question 5 (teams other than Product Teams) is answered: any team can be found failing. These criteria are for Product Teams only; the Business Support and Technical Teams are judged on other criteria, held in Human Resources (The Board, answer 1).
 - `team-failure-determination-reserved-to-the-management-team.md`: its first open question is answered, apart from the figures.
 - Product Team domain map, open question 5: narrowed to the figures. The Consensus decisions & escalation entries gain P1.
 - Management domain map, open question 13: the line "the signs of a failing team" is narrowed to the figures.
