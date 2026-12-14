@@ -2,7 +2,7 @@
 id: mgmt:review/failing-team-signs
 status: draft
 owner: mgmt:domain/strategy-governance
-version: 0.5.0
+version: 0.6.0
 sources:
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "What are the signs of a failing team?" and "How are the signs of a failing team applied?", 14 December 2026; Organizational well-being)
   - ontologies/management/domain-models/decisions-steward-survey.md (P-31, P-30, Strategy & Governance 11)
@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/failing-team-signs/check/bss-data-management-security.md
   - ontologies/management/domain-models/reviews/failing-team-signs/check/pt-management-g1.md
   - ontologies/management/domain-models/reviews/failing-team-signs/check/pt-go-to-market.md
+  - ontologies/management/domain-models/reviews/failing-team-signs/check/*-final.md (bss-data-management-security, mgmt-human-resources, mgmt-team-management, pt-management, pt-product-evolution, pt-go-to-market, pt-finance, pt-customer-experience)
 ---
 
 # The signs of a failing Product Team
