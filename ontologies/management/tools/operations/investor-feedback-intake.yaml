@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/investor-feedback-intake"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source form and case-tracking platform for intake and add the tagging to strategic themes in Durion's own systems."
 
 operations:
   - id: "mgmt:operation/investor-feedback-intake/record-investor-feedback"

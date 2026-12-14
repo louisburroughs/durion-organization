@@ -19,7 +19,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): human-only, sensitive and low-volume; people receive the complaint with ordinary access-controlled tools, and no tool is warranted beyond a protected record."
 
 operations:
   - id: "mgmt:operation/management-member-complaint-intake/record-complaint"
