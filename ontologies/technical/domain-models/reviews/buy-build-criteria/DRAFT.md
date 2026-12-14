@@ -188,3 +188,14 @@ From the checks in `check/`. Each is named with both sides and what its answer w
 - Whether the domain classes decided for SilverGraph (Durion's own ontology) apply to a product for customers: each product's team classes its own domains.
 - No outside research was done for this draft. If the criteria on card data or sales tax are to cite their sources, the card industry's standards body (`www.pcisecuritystandards.org`) is a candidate for the research allow-list.
 - Files a decision would touch: the capability entry, specification and contract *Build-or-buy evaluation* (open questions 1 and 6; the specification's billing scenario stays), guide 8 step 22, guide 2, every `tools/operations/*.yaml` (`realization`), `scripts/tool_models.py`, and the four `graph.yaml` files (domain class).
+
+## The Board's answers (14 December 2026)
+
+These settle the questions above. Where they differ from the Proposals, they prevail.
+
+1. **Recommendation, not decision.** What the criteria point to is a recommendation. The owning team weighs it and may go another way, recording why.
+2. **Management's Procurement keeps the subscription register** (the corporation's subscriptions and the vendors every product depends on). Product Teams' own subscriptions stay off it.
+3. **Every existing buy-or-build proposal is reviewed again** against the criteria, each by its team's agent. The flags F0 to F7 help the review; they do not limit it.
+4. **Guidance only for Product Teams.** Binding constraints (billing, security and privacy policies, law) still bind.
+
+Still open: `bss-legal`'s agreement to the pre-cleared open-source licence list.
