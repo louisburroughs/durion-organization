@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/strategic-partnership-planning"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): plan on the shared open-source planning and case platform and add Durion's own partner criteria in its own systems; partner contract terms go through Legal."
 
 operations:
   - id: "mgmt:operation/strategic-partnership-planning/record-potential-partner"

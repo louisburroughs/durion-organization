@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): returns need tax-law judgement, so the one outside tax firm prepares them; Durion supplies ledger data, approves and keeps the filed result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/tax-return-preparation/hand-over-return-instruction"

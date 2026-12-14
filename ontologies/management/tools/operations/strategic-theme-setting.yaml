@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/strategic-theme-setting"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish the themes and goals from the shared open-source documentation platform; the themes are Durion's own and need no hosted product."
 
 operations:
   - id: "mgmt:operation/strategic-theme-setting/read-themes-and-goals"

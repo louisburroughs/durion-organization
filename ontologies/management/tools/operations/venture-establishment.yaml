@@ -16,8 +16,8 @@ contract: "mgmt:catalog/contract/venture-establishment"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): run the set-up steps on the shared open-source case and workflow platform and add Durion's own establishment checklist; any legal set-up goes through Legal."
 
 operations:
   - id: "mgmt:operation/venture-establishment/read-establishment-status"

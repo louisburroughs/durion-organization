@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/product-succession-and-retirement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): run succession and retirement on the shared open-source case and workflow platform and add Durion's own portfolio rules; customer-contract duties are advised through Legal."
 
 operations:
   - id: "mgmt:operation/product-succession-and-retirement/read-succession-decision"

@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/shareholder-vote-administration"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a thin, cheap corporate-records and e-signature platform records notices, votes and results, with Durion's own tallying and reporting built on its published interfaces; voting requirements under Delaware law come from counsel."
 
 operations:
   - id: "mgmt:operation/shareholder-vote-administration/propose-voting-materials"

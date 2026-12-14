@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/team-and-consolidated-bookkeeping"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the books are Durion's core financial data and workflow, so they belong in an open-source accounting platform Durion runs, with AI-autonomous posting and per-team views built in Durion's own systems; a full-featured SaaS would own the data."
 
 operations:
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/record-book-entry"

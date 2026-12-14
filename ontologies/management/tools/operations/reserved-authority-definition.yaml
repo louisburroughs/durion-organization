@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/reserved-authority-definition"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish the definition from the shared open-source documentation platform with version history; no hosted product is needed."
 
 operations:
   - id: "mgmt:operation/reserved-authority-definition/propose-definition-change"

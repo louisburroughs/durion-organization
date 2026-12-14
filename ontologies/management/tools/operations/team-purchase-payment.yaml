@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/team-purchase-payment"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): paying a team's purchase within its limit is a payables step of the open-source accounting platform Durion runs, reading the team's registered budget; no separate subscription is needed."
 
 operations:
   - id: "mgmt:operation/team-purchase-payment/record-team-purchase-for-payment"

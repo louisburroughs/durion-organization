@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/supplier-payment"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): payments are released from the payables module of the open-source accounting platform Durion runs, through the bank's own interface, with payment controls added in Durion's own systems."
 
 operations:
   - id: "mgmt:operation/supplier-payment/record-payment-due"

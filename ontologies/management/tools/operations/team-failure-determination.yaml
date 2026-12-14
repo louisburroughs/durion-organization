@@ -11,7 +11,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, distinctive piece of Durion's own method (signs of a failing team, which are not yet settled) that no platform offers; Durion builds it on the shared portfolio workspace's data, and it stays advice to the deciders."
 
 operations:
   - id: "mgmt:operation/team-failure-determination/check-signals"
