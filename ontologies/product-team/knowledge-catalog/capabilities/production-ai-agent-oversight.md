@@ -24,6 +24,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
+  - ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026)
 ---
 
 # Production AI agent oversight
@@ -74,6 +75,8 @@ Settled by a recorded decision or a catalog rule:
 
 - **Legal holds** reach AI agent logs ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)): a log under a hold is not disposed of.
 - **Agent logs are disposed of here** (open register 2, pt2-047, Board answer 7, decided 10 December 2026): entries in the AI agent's action trail are disposed of in this capability at the end of their retention period. It keeps its `requires` edges to `bss:capability/retention-schedule-management` and `bss:capability/legal-hold-handling` and its stage 5 use in `bss:journey/retention-and-disposal-cycle`; [Backup and restore operation](backup-and-restore-operation.md) covers trail entries only as part of a backup it disposes of; evidence of disposal still goes to `bss:capability/records-disposal`.
+- **The action trail holds record ids only** (Business Support runtime policies, The Board, 14 December 2026): never names, contacts or request text. It stays under the access policy, the retention periods and de-identification before review.
+- **SRE keeps and disposes of agent logs** (Business Support runtime policies, The Board, 14 December 2026): it deletes by age, pauses deletion for a legal hold and records each disposal. The periods are: decision logs 13 months; allowed request text 30 days; security-incident logs their own period, set by Records management & retention, never less than 2 years.
 - **The rule an agent acted on is corrected elsewhere**, in Catalog stewardship & change control (graph edge; `pt:journey/ai-agent-misbehaviour`, stage 4).
 - **Model providers are watched by the Technical Team**, not here ([`tech:catalog/policy/model-providers-watched-in-automation-agent-tooling`](../../../technical/knowledge-catalog/policies/model-providers-watched-in-automation-agent-tooling.md)).
 
@@ -116,7 +119,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 2. **Automatic halts.** Which wrong actions halt the agent with no person's approval; the mode reason calls them "rule-based" and no rule is written. Needs agreement from `tech-ai-agent-engineering` (proposal) and `mgmt-shared-operations` (Standards).
 3. **The AI standards** that oversight works within are not written.
 4. **How the schedule and holds reach SRE.** No context-map row carries them (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.
-5. **No retention period is published** for AI agent logs; what evidence of disposal is returned is not described (journey gap on stage 6). Where the logs are disposed of is decided (open register 2, pt2-047: in this capability).
+5. **What evidence of disposal is returned** is not described (journey gap on stage 6). Where the logs are disposed of is decided (open register 2, pt2-047: in this capability), and so are their periods and that each disposal is recorded (Business Support runtime policies, The Board, 14 December 2026); they are not yet in the published schedule.
 6. **The agent risk report:** its content, how often, and which role sends it (`mgmt:catalog/capability/enterprise-risk-register`, open question 3). Settled for the periodic input (third open register, P-32, R-26 and R-34, 10 December 2026): the team's report is quarterly, lists AI agent risk, is sent by the Work coordinator with SRE contributing, and is never a gate on work. Still open for the event report to Enterprise risk.
-7. **The trail may hold personal data** (what a customer asked the agent, for instance); no privacy requirement is published to SRE.
+7. **Personal data in the trail** is settled (Business Support runtime policies, The Board, 14 December 2026): record ids only, never names, contacts or request text (Exceptions).
 8. **Outside law** on AI systems and on keeping or deleting their logs (US federal and the states involved; Canada): no source in the RAG.

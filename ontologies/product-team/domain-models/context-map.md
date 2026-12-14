@@ -223,7 +223,7 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 62 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 63 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
@@ -351,6 +351,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Purchasing & outside services | Vendor contracts for the signature-limit check, which confirms only that the results that apply to the route are on record, without judging them; a team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2); signature within the limit, and the signature result back | Two-way |
 | Purchasing & outside services | Requests for support with a single team vendor's exit | Out to the Business Support Team |
 | DevOps | Notice to suspend disposal and the hold check at disposal (one list of holders per team), including legal holds to preserve before a product's switch-off | Into the Product Team |
+| SRE | Retention periods for AI agent logs and decision telemetry, and legal holds that pause their disposal, from Records management & retention; the disposal record, back on request (The Board, 14 December 2026) | Two-way |
 | Product succession & continuity | Signed contract-ending notices | Into the Product Team |
 | Product succession & continuity | Approved data rules for a retirement | Into the Product Team |
 | Product succession & continuity | Receivers' access granted, and the handing-over team's revoked | Into the Product Team |

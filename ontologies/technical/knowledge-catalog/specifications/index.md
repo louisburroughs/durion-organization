@@ -14,7 +14,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [ADR method and templates](adr-method-and-templates.feature) | 6 scenarios. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 11 scenarios. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.feature) | 10 scenarios. | draft |
-| [Agent action observability](agent-action-observability.feature) | 8 scenarios. | draft |
+| [Agent action observability](agent-action-observability.feature) | 11 scenarios. | draft |
 | [Agent action trail tooling](agent-action-trail-tooling.feature) | 9 scenarios. | draft |
 | [Agent-conducted practitioner interviews](agent-conducted-practitioner-interviews.feature) | 5 scenarios. | draft |
 | [Agent confirmation and halt controls](agent-confirmation-and-halt-controls.feature) | 8 scenarios. | draft |

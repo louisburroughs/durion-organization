@@ -2,11 +2,11 @@
 id: bss:catalog/policy/access-follows-access-policy
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 supersedes:
 graph_nodes: [bss:subdomain/identity-access-management, bss:subdomain/security-policy-risk, bss:capability/access-provisioning]
 rule_kind: application-policy
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md]
 ---
 
 # Access follows access policy
@@ -20,7 +20,7 @@ Two things follow from the recorded sources:
 1. **Policy first.** A grant of access rests on an access policy. The policy is set in Security policy & risk and handed to Identity & access management inside the Data Management & Security domain (one shared model).
 2. **The same policy binds workplace technology.** The Management Team's Workplace technology & support works "within Business Support's security and access policies".
 
-This entry states where access policy comes from and that grants follow it. It does not state what the access policy says: no access policy has been written into the repository (see Open questions).
+This entry states where access policy comes from and that grants follow it. The first part of the access policy is now written: [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (The Board, 14 December 2026), covering runtime reads, checks at each boundary, AI agents, unattended operations and exceptions. The rest of the access policy is not yet written (see Open questions).
 
 ## Where the rule is recorded
 
@@ -37,8 +37,9 @@ It is a choice about how Durion divides setting access rules from granting acces
 ## Related rules
 
 - [Emergency access is not held in Identity & access management](emergency-access-not-held-in-identity-access-management.md) (Business Support Team, draft).
+- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team, draft): the access policy for runtimes and AI agents, with exceptions granted by Security policy & risk.
 
 ## Open questions
 
-1. The access policy itself (which access a role or a responsibility carries, what counts as privileged access, who may ask for access) is not written anywhere in the repository. Until it is, a grant has nothing to follow.
+1. **Settled in part (The Board, 14 December 2026).** Access at run time is written in [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md). The rest of the access policy (which access a role or a responsibility carries, what counts as privileged access, who may ask for access) is still not written.
 2. The Management context map says "staff access to any company system sits in Workplace technology & support" (row on the billing provider's console), while the Business Support domain map puts "granting, reviewing and revoking access across Durion" in Identity & access management. The two are not reconciled; see the capability entry [Access provisioning](../capabilities/access-provisioning.md), open question 1.

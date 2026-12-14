@@ -2,8 +2,8 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/production-ai-agent-oversight
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
-# Roles are candidates from the Product Team and Management graphs. No periods, times or thresholds are stated because none is recorded.
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026)
+# Roles are candidates from the Product Team and Management graphs. The only periods stated are the log retention periods of the Business Support runtime policies; no other time or threshold is recorded.
 # The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
 # Not specified because undecided: which wrong actions halt the agent automatically;
 #          which security events are agreed; what the AI standards require;
@@ -14,11 +14,14 @@ Feature: Production AI agent oversight
   and halting or restricting it when it acts wrongly.
 
   # Graph description; graph mode reason ("Action trails ... are rule-based").
+  # Business Support runtime policies, The Board, 14 December 2026: record ids only.
   Scenario: The agent's actions in production are kept in its action trail
     Given the product's AI agent is running in production
     When the agent takes an action
     Then the action is recorded in the agent's action trail
-    And the trail is available to the Site reliability engineer
+    And the entry holds record ids only, never names, contacts or request text
+    And the trail is available to the Site reliability engineer under the access policy
+    And entries are de-identified before they are reviewed
 
   # Graph mode reason ("a person must stay accountable for restricting ... the agent").
   Scenario: A restriction of the agent takes effect only once the Site reliability engineer has approved it
@@ -43,12 +46,15 @@ Feature: Production AI agent oversight
     Then the agent returns to full service
 
   # Journey bss:journey/retention-and-disposal-cycle, stage 5. Rule: bss policies/retention-schedule-and-legal-holds-reach-everything ("AI agent logs").
+  # Business Support runtime policies, The Board, 14 December 2026: SRE deletes by age and records each disposal;
+  # decision logs 13 months, allowed request text 30 days, security-incident logs their own period (at least 2 years).
   Scenario: Trail entries are disposed of only once their published period has passed and no hold covers them
     Given the retention schedule publishes a period for AI agent logs
     And that period has passed for entries of the action trail
     And no legal hold covers those entries
     When the Site reliability engineer approves their disposal
-    Then the entries are disposed of
+    Then the entries are disposed of by age
+    And the disposal is recorded
 
   # Open register 2, pt2-047 (Board answer 7): agent logs have their own disposal route.
   Scenario: Agent-log entries are disposed of in AI agent oversight, not in backup operation
@@ -62,7 +68,8 @@ Feature: Production AI agent oversight
   Scenario: A legal hold keeps the agent's action trail
     Given a legal hold covers entries of the agent's action trail
     When their disposal is considered
-    Then the entries are kept while the hold applies
+    Then deletion of those entries is paused
+    And the entries are kept while the hold applies
 
   # Decisions from review: "Who watches the risk from AI agents ...?" Context map: "SRE | The risk from the team's own AI agents".
   Scenario: The team reports its own agent's risk to Enterprise risk

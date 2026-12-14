@@ -212,7 +212,7 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 59 interfaces with 24 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 60 interfaces with 24 subdomains" width="100%"></a>
 
 **Technical Team**
 
@@ -268,6 +268,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Records management & retention | Notice to suspend disposal and the hold check at disposal, to DevOps and Product design & UX (one list of holders per team), including legal holds to preserve before a product's switch-off | Out to the team |
 | Records management & retention | Retention schedule and legal holds for research records, to Knowledge acquisition & practitioner research; the report that research records were kept or disposed of, back (fifth open register, pt5-065) | Two-way |
 | Records management & retention | Approved data rules for a retirement, to Product succession & continuity | Out to the team |
+| Records management & retention | Retention periods for AI agent logs and decision telemetry, and legal holds that pause their disposal, to SRE; the disposal record, back on request (The Board, 14 December 2026) | Two-way |
 | Data governance & stewardship | Quality expectations (advice) and data-problem assessments, to DevOps for customer data inside the product | Out to the team |
 | Data governance & stewardship | The approved assessment of a wrong catalog entry, to Catalog stewardship & change control | Out to the team |
 | Security policy & risk | Requests from Product engineering for an exception to a security policy (among them data other than synthetic or masked data in a sandbox); the decision back | Two-way |

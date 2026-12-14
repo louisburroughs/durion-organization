@@ -396,6 +396,46 @@ permissions:
   ai_agent: with_person
   description: Send a security-relevant finding about offered agent observability tooling, once, to Business Support's Security operations & incident response for vulnerability tracking, after the Observability tooling engineer approves it; never run-time agent activity and never personal data.
   described: true
+- id: tech:permission/agent-action-observability/record-agent-log-legal-hold
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/record-agent-log-legal-hold
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-observability/propose-agent-log-disposal
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/propose-agent-log-disposal
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-observability/approve-agent-log-disposal
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/approve-agent-log-disposal
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-observability/list-agent-log-disposals
+  capability: tech:capability/agent-action-observability
+  kind: query
+  operations:
+  - tech:operation/agent-action-observability/list-agent-log-disposals
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command

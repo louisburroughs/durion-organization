@@ -5,6 +5,7 @@
 #
 # Kept visible: no operation here keeps an agent's trail, observes, halts or restricts an agent,
 # operates anything in a product, sets a retention period or requires a team to use the tooling.
+# The retention operations are features of the offered tooling, called only by the holding team's SRE.
 # No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/agent-action-observability"
@@ -245,6 +246,163 @@ operations:
     # Open note cleared by the fourth open register, tech4-057: the graph draws tech:capability/agent-action-observability
     # relates_to bss:subdomain/security-operations-incident-response, as tech3-028 does for Monitoring tooling provision.
 
+  # Retention operations (Business Support runtime policies, The Board, 14 December 2026: C1 to C3, record ids
+  # only, fix 5). They are part of the offered tooling and are called by the team that runs the runtime (its
+  # SRE), never by the Technical Team, which sets no period and disposes of nothing itself (contract guarantee 5).
+  - id: "tech:operation/agent-action-observability/record-agent-log-legal-hold"
+    purpose: "Record that a legal hold placed through Records management & retention covers agent logs, or has been lifted, so that deletion pauses or goes ahead again."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that runs the runtime that a legal hold
+      covers agent logs it keeps, or that the hold is lifted.
+    when_not_to_use: >-
+      Never called by an AI agent. The team places no hold of its own and lifts none by itself. It
+      deletes nothing and shows the logs to nobody.
+    inputs:
+      - fact: "That a legal hold covers agent logs, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "Names a matter, a log class and a time span or record ids, never a person (record ids only). No context-map row carries it (contract open question 8)."
+    outputs:
+      - fact: "That a legal hold covers agent logs, or no longer does"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [11, 13]
+    errors:
+      - "tech.declined.agent-log-retention-not-set-here"
+    permission: "tech:permission/agent-action-observability/record-agent-log-legal-hold"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the hold, or its lifting, is recorded as Records management & retention gave it."
+    open: true
+    open_note: "No context-map row brings the hold from Records management & retention to the holding team (runtime policies, Still open; contract open question 8)."
+
+  - id: "tech:operation/agent-action-observability/propose-agent-log-disposal"
+    purpose: "Propose deleting the agent log entries of one class that are past their retention period and under no legal hold, for the holding team's Site reliability engineer to approve."
+    kind: command
+    when_to_use: >-
+      Use it on a schedule, for each log class: AI agent decision logs (13 months), allowed request text
+      (30 days), security-incident logs (their own period, at least 2 years). An AI agent may prepare the
+      proposal; nothing is deleted until it is approved.
+    when_not_to_use: >-
+      Never for an entry before its period has passed, or one a recorded legal hold covers. Never for a
+      class whose period Records management & retention has not set. It sets no period of its own.
+    inputs:
+      - fact: "The retention period of each class of agent log"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "Decision logs 13 months, allowed request text 30 days (C1, C2); the security-incident period is set by Records management & retention, never less than 2 years (C3). No context-map row carries it (contract open question 8)."
+      - fact: "That a legal hold covers agent logs, or no longer does"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "As recorded by record-agent-log-legal-hold."
+    outputs:
+      - fact: "A proposed disposal of agent logs, awaiting approval"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+        note: "The log class, the cut-off date, the number of entries and the holds that keep entries back; no log content."
+    preconditions: [4, 5]
+    guarantees: [10, 11, 13]
+    errors:
+      - "tech.not-ready.agent-log-period-not-set"
+      - "tech.not-ready.agent-log-retention-period-not-passed"
+      - "tech.declined.agent-log-under-legal-hold"
+      - "tech.declined.agent-log-retention-not-set-here"
+    permission: "tech:permission/agent-action-observability/propose-agent-log-disposal"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the proposed entries are deleted."
+    open: true
+    open_note: "Whether deletion by age may later run with no approval, as a noted exception for an automated system process, is not decided (runtime policies, 'Unattended operations'). The security-incident period is not yet set."
+
+  - id: "tech:operation/agent-action-observability/approve-agent-log-disposal"
+    purpose: "Approve a proposed disposal of agent logs, so that its entries are deleted and the disposal is recorded."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Site reliability engineer role in the team that runs the runtime
+      has checked the proposed disposal and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It deletes no entry a recorded legal hold covers or that is not past its
+      period, even if the proposal named it.
+    inputs:
+      - fact: "A proposed disposal of agent logs, awaiting approval"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A record of each disposal of agent logs"
+        to: "pt:subdomain/sre"
+        personal_data: false
+        note: "Date, log class, number of entries deleted, holding team and the holds that kept entries back; record ids only, no log content (contract guarantees 12 and 13)."
+    preconditions: [4, 5]
+    guarantees: [10, 11, 12, 13]
+    errors:
+      - "tech.not-ready.agent-log-disposal-not-approved"
+      - "tech.not-ready.agent-log-retention-period-not-passed"
+      - "tech.declined.agent-log-under-legal-hold"
+    permission: "tech:permission/agent-action-observability/approve-agent-log-disposal"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the proposed entries are deleted and the disposal recorded."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-action-observability/list-agent-log-disposals"
+    purpose: "List the recorded disposals of agent logs, for the holding team and Records management & retention."
+    kind: query
+    when_to_use: >-
+      Use it when the holding team or Records management & retention needs to see what was deleted, when,
+      and which holds kept entries back.
+    when_not_to_use: >-
+      It returns no log content, names, contacts or request text, and no entry that is still kept.
+    inputs:
+      - fact: "A record of each disposal of agent logs"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A record of each disposal of agent logs"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: []
+    guarantees: [12, 13]
+    errors:
+      - "tech.not-found.no-agent-log-disposal-recorded"
+    permission: "tech:permission/agent-action-observability/list-agent-log-disposals"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "bss:role/records-manager"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the disposal record to Records management & retention (contract open question 8)."
+
 events:
   - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
     direction: emits
@@ -257,7 +415,7 @@ events:
 open_questions:
   - "The cross-domain contract's tooling half is open (its open question 1); the event rides on the row 'observability practices & tooling' and promises only that approved tooling is offered."
   - "No operation here passes agent activity to Security monitoring: the team exports it with the offered tooling (decision, Delivery Practices & Tooling 7), whether Security monitoring takes it is Business Support's decision, and agent activity reaches it through each holder's own observability, never over a Technical row (contract guarantee 8; open register tech-076; open register 2, Q-126)."
-  - "No operation supports legal holds or retention: no row brings the rules here, and the holder carries them out (contract open question 8)."
+  - "Retention (Business Support runtime policies, The Board, 14 December 2026): record-agent-log-legal-hold, propose-agent-log-disposal, approve-agent-log-disposal and list-agent-log-disposals let the team that runs the runtime delete by age, pause for a hold and record each disposal. The Technical Team calls none of them. No event: no context-map row or cross-domain contract carries the periods, the holds or the disposal record between Records management & retention and the holding team (contract open question 8; parked in the runtime policies' Still open)."
   - "No operation withdraws superseded tooling: no capability covers retiring monitoring tooling."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."
   - "hand-over-security-relevant-finding sends its finding as an output fact on the Q-085 finding row: no cross-domain contract or event of this capability realizes the row. The graph edge to Security operations & incident response is drawn by the fourth open register (tech4-057), with props.role 'destination of a security-relevant finding about recommended observability tooling built on the agent action trail, once, for vulnerability tracking'."
