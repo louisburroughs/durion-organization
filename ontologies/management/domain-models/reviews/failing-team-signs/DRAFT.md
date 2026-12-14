@@ -40,7 +40,7 @@ This answer is recorded in the Management domain map, Decisions from review, "Wh
 
 These answers are recorded in the Management domain map, Decisions from review, "How are the signs of a failing team applied?". They also prevail over this draft.
 
-1. **Only Product Teams** can be found failing. The Business Support, Technical and Management Teams are outside this file.
+1. **This file's criteria are for Product Teams.** (Corrected by The Board the same day.) Any team can be found failing. The Management Team is directly in charge of the Business Support and Technical Teams and acts whenever there is an issue there, on different criteria: individuals, hiring and the team's dynamics. Those matters sit in Human Resources and are outside this file; individual matters are never recorded in this ontology. Only for a Product Team is the judgment product performance plus team dynamics, to decide whether the team needs restructuring.
 2. A dynamic that is **clearly unhealthy for the team's members** is recognized from **team-level signals**:
    - Organizational well-being's team flag;
    - complaint counts;
