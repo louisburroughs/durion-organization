@@ -2,7 +2,7 @@
 id: tech:review/buy-build-criteria
 status: draft
 owner: tech:domain/architecture-standards
-version: 0.3.0
+version: 0.4.0
 sources:
   - ontologies/technical/domain-models/domain-map.md (Decisions from review, "What should Durion's buy-or-build criteria weigh?", 14 December 2026)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Which of Durion's domains are core?", 14 December 2026)
@@ -14,6 +14,10 @@ sources:
   - ontologies/technical/knowledge-catalog/contracts/build-or-buy-evaluation.md
   - ontologies/business-support/knowledge-catalog/policies/data-sent-to-a-hosted-ai-provider.md
   - guidelines/product-ontology/08-how-to-build.md (step 22, item 7, build-or-buy record per runtime component)
+  - ontologies/technical/domain-models/reviews/buy-build-criteria/check/bss-legal.md (check of v0.3.0)
+  - ontologies/technical/domain-models/reviews/buy-build-criteria/check/bss-procurement-advisory.md (check of v0.3.0)
+  - ontologies/business-support/domain-models/domain-map.md (Decisions from review, "Is legal advice given in-house or by an outside expert service?"; Scope decisions, Procurement)
+  - ontologies/technical/knowledge-catalog/capabilities/licence-clearance-record-keeping.md (licence advice from Intellectual property support)
 ---
 
 # Criteria for buying or building: a draft
@@ -165,8 +169,21 @@ The inputs settle the old question on cost (judge on today's AI marketplace; fig
 
 *Recommendation: A.* Product Teams own their products end to end, and the Technical Team demonstrates rather than polices. Needs agreement from `pt-product-development`.
 
+## Cross-team conflicts
+
+From the checks in `check/`. Each is named with both sides and what its answer would change.
+
+| # | Conflict | Sides | What it changes | State |
+| --- | --- | --- | --- | --- |
+| X1 | Who keeps the register of the corporation's subscriptions | This draft (v0.3.0: Recommendation and adoption register, Technical Team) and `check/bss-procurement-advisory.md` (Procurement, Management Team; `mgmt-shared-operations`) | A capability's owner | **Open: question 2.** |
+| X2 | Where a Product Team's legal need goes | This draft (v0.3.0: the team chose provider hand-over itself) and `check/bss-legal.md` with the Business Support domain map's outside-expert decision (through Legal) | A capability's owner | **Met:** the draft now follows the recorded decision; no Board question needed. |
+| X3 | Whether open-source licence review gates a Product Team's adoption | This draft (v0.3.0: "needs Legal's review") and `check/bss-procurement-advisory.md` (no routine gates) | A specification's outcome | **Met in the draft** with a pre-cleared licence list and review on request. Needs agreement from `bss-legal`, who owns licence advice and would publish the list. |
+
 ## Open points, not put to The Board
 
+- **Who buys outside legal services that Business Support uses to serve Product Teams**: Business Support's own budget or Procurement. Raised by `bss-legal`; not this domain's to decide. Park in the Business Support domain map's open questions, with `mgmt-shared-operations`.
+- **PCI and state law:** which US states' laws refer to PCI DSS, and which states' privacy laws apply, depend on where customers and data are (open in the record). Canada's federal privacy law (PIPEDA) keeps a business responsible for personal data it passes to a provider; this needs a research note before it is relied on.
+- **Exit-plan checklist** from Procurement Advisory, offered on request and referenced (not required) by the build-or-buy record: Business Support's own decision.
 - **The cost horizon and any thresholds** wait for the first operating budget, as other figures in the record do. Who proposes them (Strategy & Governance, with Business Support Financial Advisory's advice) needs agreement from `mgmt-strategy-governance` and `mgmt-finance-investor-relations`.
 - Whether the domain classes decided for SilverGraph (Durion's own ontology) apply to a product for customers: each product's team classes its own domains.
 - No outside research was done for this draft. If the criteria on card data or sales tax are to cite their sources, the card industry's standards body (`www.pcisecuritystandards.org`) is a candidate for the research allow-list.
