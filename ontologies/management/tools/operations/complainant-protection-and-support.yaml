@@ -11,7 +11,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): human-only work that rests on people's judgement and care; the case record lives in the complaint case platform, so no component of its own."
 
 operations:
   - id: "mgmt:operation/complainant-protection-and-support/record-protection-taken-up"

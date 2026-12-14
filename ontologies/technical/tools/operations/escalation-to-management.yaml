@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/escalation-to-management"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow or case-tracking platform that Durion runs carries the matter, facilitation and hand-over to the Management Team; Durion adds its own escalation route and record rules on top."
 
 operations:
   - id: "tech:operation/escalation-to-management/propose-escalation"

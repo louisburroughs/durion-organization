@@ -17,7 +17,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual. Helping a team work out its needs is a facilitator's work and no need or TMLU is stored by Business Support; the existing service request intake covers the request."
 
 operations:
   - id: "bss:operation/tmlu-needs-identification/request-support"

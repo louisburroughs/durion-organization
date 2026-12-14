@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/team-vendor-management"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team vendor and contract record."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source vendor and contract record platform that Durion runs, with the team's own review and renewal behaviour added; a vendor-management SaaS would add a subscription for a small record, and the team's vendors stay off Procurement's register."
 
 operations:
   - id: "pt:operation/team-vendor-management/propose-vendor-record-entry"

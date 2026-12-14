@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/facilitation-and-mediation-requests"
 mode: "human-only"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only; the team asks Business Support Coaching and Advice for help through Business Support's own request desk, so the team buys nothing, and no content of a coaching or mediation is recorded in a tool."
 
 operations:
   - id: "pt:operation/facilitation-and-mediation-requests/read-help-request"

@@ -21,7 +21,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only, applying conduct and conflict-of-interest rules is a judgement the team makes together; ordinary tools suffice, and any rule that needs legal reading comes from Business Support Legal, not from Durion's systems."
 
 operations:
   - id: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"

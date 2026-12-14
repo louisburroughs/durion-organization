@@ -23,7 +23,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, rare hand-over record that is cheaper to build with AI assistance inside the team register than to adapt a platform; it adds no approval gate and no subscription."
 
 operations:
   - id: "bss:operation/escalation-to-management-team/propose-escalation-record"

@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/employee-hr-enquiries"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source help-desk or knowledge-base platform, with Durion's AI answering over the published HR documents added in Durion's systems; personal data to any hosted model needs an approved data-handling entry."
 
 operations:
   - id: "mgmt:operation/employee-hr-enquiries/record-enquiry"

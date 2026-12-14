@@ -15,8 +15,8 @@ contract: "tech:catalog/contract/innovation-packaging"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source package and component registry that Durion runs holds packaged innovations; it must be the same shared registry as Architecture & Standards uses, not a second one."
 
 operations:
   - id: "tech:operation/innovation-packaging/propose-package"

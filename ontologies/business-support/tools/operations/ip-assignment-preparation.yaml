@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; drafting an IP assignment is legal judgement, done by an outside intellectual property lawyer instructed through Business Support Legal, then approved by the Management Team."
 
 operations:
   - id: "bss:operation/ip-assignment-preparation/hand-over-ip-assignment-instruction"

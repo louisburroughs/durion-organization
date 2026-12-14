@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): context mapping is distinctive core behaviour built in Durion's ontology repository; the diagram rendering inside it can use open-source tools."
 
 operations:
   - id: "pt:operation/bounded-context-mapping/propose-context-map-draft"

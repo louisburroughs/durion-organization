@@ -16,7 +16,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): turning a team-specific innovation into a general one is the distinctive core of the lab's work, so Durion builds it; no platform does this."
 
 operations:
   - id: "tech:operation/innovation-generalization/propose-generalization"

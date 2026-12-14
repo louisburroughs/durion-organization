@@ -19,7 +19,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small deterministic report over the adoption records Durion already holds; adapting a reporting platform would cost more than writing it, at today's AI-assisted cost."
 
 operations:
   - id: "tech:operation/innovation-adoption-register/hand-over-recommendation"

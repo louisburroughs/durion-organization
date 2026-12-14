@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/incident-response"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source incident tracking and alerting run in the team's environment, with the hand-off to Business Support's security operations added by the team."
 
 operations:
   - id: "pt:operation/incident-response/record-incident"

@@ -14,7 +14,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the matching of a person to a mentor, from the assessment and mentor capacity, is the Technical Team's distinctive behaviour; it is built in Durion's own systems on the workspace, and any hosted model it calls needs an approved data-handling entry."
 
 operations:
   - id: "tech:operation/mentor-matching/list-suited-mentors"

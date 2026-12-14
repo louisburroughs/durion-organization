@@ -17,7 +17,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small view on the team register Durion builds, showing who is available to move and who has agreed to be considered; it is Durion-specific and cheaper to build than to adapt a platform."
 
 operations:
   - id: "tech:operation/transfer-candidate-availability/propose-availability-profile"

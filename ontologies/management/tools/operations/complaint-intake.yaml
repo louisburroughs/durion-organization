@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/complaint-intake"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source case-management platform Durion runs, so complaint data stays in Durion's hands, with confidentiality rules added in Durion's systems; a hosted case SaaS would add a subscription and hold sensitive data."
 
 operations:
   - id: "mgmt:operation/complaint-intake/check-complaint-route"

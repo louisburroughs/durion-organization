@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/ip-recording"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an intellectual property record."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): recording IP is record-keeping, not legal judgement; adopt an open-source records or asset-register platform and add Durion's own rules in Durion's systems, so Durion holds the data and takes on no new subscription."
 
 operations:
   - id: "bss:operation/ip-recording/record-ip-asset"

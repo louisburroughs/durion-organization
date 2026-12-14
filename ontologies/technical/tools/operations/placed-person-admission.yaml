@@ -19,7 +19,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: build
-realization_note: "Build, in the team register Durion builds, in the same application as the other Membership & hiring capabilities (open register tech-070, confirmed 9 December 2026; Component sourcing and Team Management agree). A proposal until the realization is decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as build because it is a small, team-specific record step in the same application as the other Membership & hiring capabilities (open register tech-070, confirmed 9 December 2026); the capability is human-only, so a record tool is the most it needs."
 
 operations:
   - id: "tech:operation/placed-person-admission/record-admission"

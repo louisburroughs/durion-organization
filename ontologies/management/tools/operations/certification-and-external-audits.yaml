@@ -14,7 +14,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the work is done by an outside certification body and auditors (the graph's provider is third-party), instructed through Business Support Legal where law is involved; Durion keeps the results and findings in its own records, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/certification-and-external-audits/propose-audit-evidence"

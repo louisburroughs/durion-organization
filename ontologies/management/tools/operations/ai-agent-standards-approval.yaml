@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/ai-agent-standards-approval"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a generic domain with no specialist-class exception, so an open-source document and review-workflow platform that Durion runs, with the approval record and consensus steps added in Durion's own systems; no new subscription."
 
 operations:
   - id: "mgmt:operation/ai-agent-standards-approval/propose-review"

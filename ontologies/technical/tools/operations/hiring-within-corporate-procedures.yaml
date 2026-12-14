@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/hiring-within-corporate-procedures"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (the hiring team's readiness check, approval inside the team and hand-over to intake)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow or applicant-tracking platform that Durion runs, with the readiness check and team approval added in Durion's own systems; a hosted applicant-tracking product would hold applicants' personal data and run the hiring workflow outside Durion, and employment-law judgement stays with Management's Human Resources and Business Support Legal."
 
 operations:
   - id: "tech:operation/hiring-within-corporate-procedures/check-hire-readiness"

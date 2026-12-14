@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): how Durion judges a product's health is distinctive behaviour and cheap to build with AI assistance; it reads from the shared open-source platform's records."
 
 operations:
   - id: "pt:operation/product-health-assessment/check-result-indicators"

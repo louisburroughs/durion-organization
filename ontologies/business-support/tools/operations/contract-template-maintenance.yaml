@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; the wording of standard clauses is legal judgement and the law shifts, so an outside legal expert maintains it, instructed through Business Support Legal; Durion only stores the current templates."
 
 operations:
   - id: "bss:operation/contract-template-maintenance/read-standard-template"

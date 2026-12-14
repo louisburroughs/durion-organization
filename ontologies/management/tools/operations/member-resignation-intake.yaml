@@ -19,7 +19,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): human-only and rare; a member tells the team, which notes it and passes it to Employment & separation. Ordinary tools are enough."
 
 operations:
   - id: "mgmt:operation/member-resignation-intake/record-resignation"

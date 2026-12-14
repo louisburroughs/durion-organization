@@ -21,7 +21,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service. After the decision the team's part is a hand-over to Revenue collection & billing operations; whether it still needs the billing service is not recorded."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): billing and card processing is the specialist-service class and there is one standard billing service by recorded decision, so the agreed prices and plans are handed into that bought service; the team builds no billing of its own."
 
 operations:
   - id: "pt:operation/billing-service-configuration/propose-billing-setup"

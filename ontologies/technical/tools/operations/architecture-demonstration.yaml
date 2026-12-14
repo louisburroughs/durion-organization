@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the demonstration is Durion's own working example of a pattern, which is the distinctive part, and building it is cheap with today's AI-assisted tools; it runs on open-source infrastructure in the sandboxes Durion provisions."
 
 operations:
   - id: "tech:operation/architecture-demonstration/record-demonstration-aim"

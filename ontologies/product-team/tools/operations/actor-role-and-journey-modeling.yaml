@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): modeling actors, roles and journeys is the distinctive core behaviour of the product, built in Durion's own ontology repository; no platform does it, and building is cheap with AI-assisted tools."
 
 operations:
   - id: "pt:operation/actor-role-and-journey-modeling/propose-description"

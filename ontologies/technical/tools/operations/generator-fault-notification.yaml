@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/generator-fault-notification"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source alerting and notification platform that Durion runs, and add Durion's own generator-fault rules on top; the same platform can serve the other fault notifications."
 
 operations:
   - id: "tech:operation/generator-fault-notification/propose-generator-fault-warning"

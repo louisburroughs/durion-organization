@@ -23,7 +23,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): which capabilities agents may call is the product's own distinctive behaviour, built in Durion's ontology repository; open-source protocol libraries may be used inside it."
 
 operations:
   - id: "pt:operation/agent-tool-exposure/list-candidate-tools"

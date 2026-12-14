@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/emergency-referral-and-response"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source alerting and incident-response platform, the kind a product's operations already use, and add the team's referral steps on top; a full-featured hosted product is not needed for a supporting capability."
 
 operations:
   - id: "pt:operation/emergency-referral-and-response/propose-referral"

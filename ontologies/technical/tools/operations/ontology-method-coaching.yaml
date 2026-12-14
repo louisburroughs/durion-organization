@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/ontology-method-coaching"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): coaching draws on the methods published on an open-source documentation publishing platform; Durion supplies the coaching itself, so no full-featured SaaS and no new subscription."
 
 operations:
   - id: "tech:operation/ontology-method-coaching/record-coaching-engagement"

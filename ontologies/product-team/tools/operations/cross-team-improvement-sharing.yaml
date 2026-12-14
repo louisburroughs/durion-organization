@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/cross-team-improvement-sharing"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): share improvements through the open-source work-planning or knowledge-sharing platform the team already runs, with Durion's own behaviour on top; a hosted full-featured product would add a subscription for a supporting capability."
 
 operations:
   - id: "pt:operation/cross-team-improvement-sharing/list-improvements-to-show"

@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small piece (a contact and referral record with prompts) on the team's shared records platform; adapting a platform costs more than building it with AI-assisted tools, and the referral itself goes to outside emergency services, not to Durion's systems."
 
 operations:
   - id: "tech:operation/emergency-referral-and-response/propose-emergency-referral"

@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/ambiguity-criteria-writing"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Realization build unconfirmed: not yet reviewed by Component sourcing; kept with the methods the Technical Team publishes. Role and mode stay Proposals as tech-040 set them (CONFIRMATIONS.md point 28)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): published with the other methods on an open-source documentation publishing platform; Durion writes the criteria themselves. Role and mode stay Proposals as tech-040 set them (CONFIRMATIONS.md point 28)."
 
 operations:
   - id: "tech:operation/ambiguity-criteria-writing/propose-ambiguity-criteria"

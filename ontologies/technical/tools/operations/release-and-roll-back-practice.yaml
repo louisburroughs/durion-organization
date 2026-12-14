@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/release-and-roll-back-practice"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): practice guidance is published on an open-source documentation platform, with examples running on the open-source pipeline platform; no tool of its own is needed."
 
 operations:
   - id: "tech:operation/release-and-roll-back-practice/propose-release-practice"

@@ -15,8 +15,8 @@ contract: "tech:catalog/contract/non-production-isolation"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source container, network-policy and infrastructure-as-code tooling enforces the separation from production; Durion adds only its own rules."
 
 operations:
   - id: "tech:operation/non-production-isolation/record-sandbox-isolated"

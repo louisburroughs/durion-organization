@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/support-performance-measurement"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): deterministic measures such as response and resolution times come from the open-source support desk's reporting, with Durion's definitions added."
 
 operations:
   - id: "pt:operation/support-performance-measurement/record-satisfaction-response"

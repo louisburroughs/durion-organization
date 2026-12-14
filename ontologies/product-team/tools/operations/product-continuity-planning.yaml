@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/product-continuity-planning"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source records and planning platform holds the continuity plans; Durion adds the planning behaviour in its own systems."
 
 operations:
   - id: "pt:operation/product-continuity-planning/propose-continuity-plan"

@@ -22,7 +22,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small record of declared interests and how the team handled them, kept on the team register Durion already builds; adapting a platform would cost more than this piece, and the work holds no legal judgement."
 
 operations:
   - id: "pt:operation/conflict-of-interest-handling/check-known-stakes"

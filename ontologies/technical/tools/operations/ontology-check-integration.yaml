@@ -22,7 +22,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): glue between Durion's own ontology checks and the pipeline; distinctive and small, so built on the open-source pipeline platform."
 
 operations:
   - id: "tech:operation/ontology-check-integration/propose-pipeline-steps"

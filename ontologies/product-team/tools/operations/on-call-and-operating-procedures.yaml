@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/on-call-and-operating-procedures"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a thin paging and scheduling platform (open source if one is healthy), with the team's own runbooks and rota rules built on top through its published interfaces; one small subscription at most."
 
 operations:
   - id: "pt:operation/on-call-and-operating-procedures/record-on-call-duty"

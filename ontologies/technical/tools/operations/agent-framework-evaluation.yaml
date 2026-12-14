@@ -21,7 +21,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as build; it is a small lab register of Durion's own findings, cheap to write with AI-assisted building, and a platform would add a subscription for little gain."
 
 operations:
   - id: "tech:operation/agent-framework-evaluation/record-framework-trial-results"

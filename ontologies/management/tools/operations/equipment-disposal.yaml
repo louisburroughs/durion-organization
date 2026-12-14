@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/equipment-disposal"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small disposal workflow (decision, data wipe record, hand-off to a disposal service) that Durion builds on the asset register at AI-assisted cost; a platform would cost more to adapt. Any legal duty on disposal goes to Legal and the outside expert, not into Durion's own rules."
 
 operations:
   - id: "mgmt:operation/equipment-disposal/check-legal-hold"

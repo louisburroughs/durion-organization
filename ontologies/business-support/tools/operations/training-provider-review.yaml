@@ -15,8 +15,8 @@ contract: "bss:catalog/contract/training-provider-review"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "No sourcing proposal made for this capability; the sibling is proposed as a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): provider results are recorded and summarised on the same open-source service request desk and publishing platform that handle the sourcing; no separate product or subscription."
 
 operations:
   - id: "bss:operation/training-provider-review/record-provider-results"

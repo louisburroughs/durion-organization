@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/recruiting-partner-performance-review"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): partner results are tallied from the screening records already in the open-source applicant tracking platform, with a small reporting rule added in Durion's systems; no separate subscription."
 
 operations:
   - id: "bss:operation/recruiting-partner-performance-review/record-partner-results"

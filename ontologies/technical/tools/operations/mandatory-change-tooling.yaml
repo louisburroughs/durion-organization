@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/mandatory-change-tooling"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow and tracking platform follows each team's progress to the fixed date; Durion adds the deadline and reminder behaviour in its own systems."
 
 operations:
   - id: "tech:operation/mandatory-change-tooling/propose-change-tooling"

@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/risk-assessment-and-treatment"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source records and workflow platform as the enterprise risk register application and add the assessment and treatment logic in Durion's own systems; a hosted product would hold core risk data and add a subscription."
 
 operations:
   - id: "mgmt:operation/risk-assessment-and-treatment/record-risk-assessment"

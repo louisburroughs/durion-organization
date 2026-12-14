@@ -15,7 +15,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): identity and access management is in the specialist-service class, and privileged access is where threats move fastest, so the privileged-access function of the hosted identity product is a normal choice; it needs an exit plan and exportable records."
 
 operations:
   - id: "bss:operation/privileged-access-register/record-privileged-access"

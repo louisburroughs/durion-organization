@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; explaining a legal constraint is legal judgement, given by an outside legal expert instructed through Business Support Legal; Durion keeps the question and the answer, never its own reading of the law."
 
 operations:
   - id: "bss:operation/legal-constraint-explanation/hand-over-legal-question"

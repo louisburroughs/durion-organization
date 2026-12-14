@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small check that compares the materials with the Management Team's published frameworks; this is distinctive to Durion and no platform offers it, so Durion builds it on top of the publishing platform's content."
 
 operations:
   - id: "bss:operation/role-and-pay-framework-alignment/check-materials-alignment"

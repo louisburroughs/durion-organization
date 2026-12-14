@@ -15,7 +15,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): identity and access management is in the specialist-service class, so a full-featured hosted identity product is a normal choice for joiner, mover and leaver identities; it needs an exit plan and exportable identity data."
 
 operations:
   - id: "bss:operation/identity-lifecycle-management/issue-identity"

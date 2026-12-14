@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/ontology-grounded-answering"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): answering from the product ontology is what sets the product apart and no desk product does it; Durion builds it, plugged into the support desk, and a hosted model needs an approved data-handling entry."
 
 operations:
   - id: "pt:operation/ontology-grounded-answering/check-grounding"

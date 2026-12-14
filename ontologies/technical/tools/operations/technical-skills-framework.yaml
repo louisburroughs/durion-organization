@@ -10,8 +10,8 @@ contract: "tech:catalog/contract/technical-skills-framework"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform that Durion runs, shared with the advancement criteria; a full-featured hosted product would add a subscription for a document Durion must keep in its own hands."
 
 operations:
   - id: "tech:operation/technical-skills-framework/read-skills-framework"

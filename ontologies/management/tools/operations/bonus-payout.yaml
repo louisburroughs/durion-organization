@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/bonus-payout"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: hiring and employment application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): turning the bonuses teams allocate into payroll instructions is a small, Durion-specific step; built in Durion's systems and handed to the payroll provider, which carries the tax work."
 
 operations:
   - id: "mgmt:operation/bonus-payout/record-bonus-allocations"

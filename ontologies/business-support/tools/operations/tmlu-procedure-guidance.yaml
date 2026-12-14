@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/tmlu-procedure-guidance"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed from buy. The guidance explains procedures Governance publishes, so an open-source publishing platform that Durion runs, with Durion's own explanation flow and the facilitator's approval before sending, fits; where an answer turns on employment law it goes to Legal and an outside expert, not into this tool."
 
 operations:
   - id: "bss:operation/tmlu-procedure-guidance/check-procedures-received"

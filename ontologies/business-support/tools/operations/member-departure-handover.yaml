@@ -21,7 +21,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, team-specific handover checklist that fits the team register Durion builds; AI-assisted building costs less than adapting a platform."
 
 operations:
   - id: "bss:operation/member-departure-handover/list-open-responsibilities-and-work"

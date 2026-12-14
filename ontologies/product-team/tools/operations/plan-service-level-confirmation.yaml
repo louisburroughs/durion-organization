@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/plan-service-level-confirmation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Not yet reviewed by Component sourcing: realization left to Component sourcing (confirmed by The Board on 9 December 2026, point 19)."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small record that compares a plan's service levels with what the team's monitoring reports; distinctive to the product and cheap to build with AI-assisted tools; a human approves."
 
 operations:
   - id: "pt:operation/plan-service-level-confirmation/propose-plan-service-level-confirmation"
