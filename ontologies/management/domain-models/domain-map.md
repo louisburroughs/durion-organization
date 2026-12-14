@@ -249,6 +249,7 @@ How the Management Team runs itself. The same TMLU framework applies to every te
 | Holding original TMLUs for cases that lead to termination (teams keep their own records otherwise) | Governance |
 | Approving technical standards proposed by the Technical Team | Standards |
 | This organization ontology repository (`durion-organization`) and its tooling | Governance |
+| What is SilverGraph? (14 December 2026) | **The Board: SilverGraph is the Durion Product Team's product: this organization ontology and the tools built from it to run Durion.** It is the Product Team card the poster already shows ("SilverGraph Ontology", with its logo); the spelling is the logo's, *SilverGraph*. Its prefix is `sg`. The tools are still a design only (`tools/`, a Technical Team proposal): nothing is built or bought, and which of its domains are core is not decided. This extends the decision of 7 December 2026 that the Durion Product Team produces the organization ontology. |
 
 ## Open questions
 

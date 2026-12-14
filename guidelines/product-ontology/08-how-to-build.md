@@ -4,7 +4,7 @@ Guides 1 to 7 say what a product ontology must contain and who decides. This gui
 
 The ontology is written in the **[Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)**: a directory of Markdown files with YAML front matter, which people can read without tools and agents can parse without an SDK. Guide 1 already says the catalog is "Markdown / OKF"; this guide applies OKF to the whole ontology and shows how its fields carry the provenance, status, stewardship and approval history that [guide 6](06-quality.md) asks for. Where OKF and a house convention differ, this guide follows OKF and says how the house convention maps to it.
 
-The order of the steps is the order in which the organization ontology in this repository was built (*Proposed* for product ontologies): frame, model the domain, set up agents and checks, find capabilities, roles and journeys, then capture meaning, connect, check, and last of all build the tools. Some steps end with a **Reference: this repository** note. Others end with a **From the evidence** note: a general lesson from reverse engineering an existing product's ontology repository, kept as evidence in the Technical Team's RAG ([research note](../../ontologies/technical/rag/sources/research-notes/positivity-ontology-repository-reverse-engineering.md)). That product is not a model to copy, and these guidelines do not use it as their example (The Board, 13 December 2026). The examples in this guide are an invented product, *Plotkeeper*, software that helps a community-garden association rent out plots, run its waiting list and collect plot fees. Plotkeeper is not a Durion product.
+The order of the steps is the order in which the organization ontology in this repository was built (*Proposed* for product ontologies): frame, model the domain, set up agents and checks, find capabilities, roles and journeys, then capture meaning, connect, check, and last of all build the tools. Some steps end with a **Reference: this repository** note. Others end with a **From the evidence** note: a general lesson from reverse engineering an existing product's ontology repository, kept as evidence in the Technical Team's RAG ([research note](../../ontologies/technical/rag/sources/research-notes/positivity-ontology-repository-reverse-engineering.md)). That product is not a model to copy, and these guidelines do not use it as their example (The Board, 13 December 2026). The examples in this guide are **SilverGraph** (prefix `sg`), the Durion Product Team's product: this organization ontology and the tools built from it to run Durion (The Board, 14 December 2026). Each example restates real content from this repository under SilverGraph's prefix, so none is invented: the Management Team's offer of employment, its policy on published roles and base pay, and the decision behind it.
 
 Every step is guidance on applying guides 1 to 6. Where this guide adds to them, the addition is marked **Proposed** and follows the same rules as any proposed rule: follow it unless your team has a reason not to, and record that reason.
 
@@ -101,7 +101,7 @@ OKF identifies a concept by its path in the bundle, without `.md`. *Proposed:* t
 | `contract` | `/contracts/<slug>.md` | `Capability Contract` or `Cross-Domain Contract` |
 | `rag` | `/rag/sources/<slug>.md` | `Reference` |
 
-So `plk:decision/fee-waiver-approval` **is** `/knowledge-catalog/decisions/fee-waiver-approval.md`, and a reader or a script can go from one to the other without a lookup. The graph, contracts, tests and tool metadata use the `<prefix>:<kind>/<slug>` form; links inside the bundle use the path.
+So `sg:decision/published-base-pay` **is** `/knowledge-catalog/decisions/published-base-pay.md`, and a reader or a script can go from one to the other without a lookup. The graph, contracts, tests and tool metadata use the `<prefix>:<kind>/<slug>` form; links inside the bundle use the path.
 
 Ids are still stable ([guide 1](01-structure.md)): rename the `title`, never the file. When a concept really must move, OKF's rule applies: leave a short concept at the old path with `status: deprecated` and `superseded_by` pointing at the new one, so old links and stored ids keep working.
 
@@ -114,25 +114,25 @@ Use OKF's fields for everything OKF defines, and namespaced extension keys for t
 ```yaml
 ---
 type: Policy                                   # REQUIRED by OKF
-title: A plot-fee waiver above the threshold needs a second approver
-description: A waiver of a plot fee above the association's set amount takes effect only after someone other than the person who asked for it approves it.
-tags: [fees, waivers, approval]
+title: Every role has a published base pay rate
+description: The Management Team sets each role and its base pay and publishes them on the company intranet; in the US every rate is benchmarked to the South Carolina market.
+tags: [roles, pay, publication]
 status: stable                                 # draft | stable | deprecated
 generated: { by: "human:jdoe", at: "2026-12-01T15:00:00Z" }
 verified:
   - { by: "human:asmith", at: "2026-12-02T10:30:00Z" }     # the steward's approval
 sources:
   - id: ddr
-    resource: ../decisions/fee-waiver-approval.md
-    title: Fee waiver approval decision
-  - id: sox-guide
-    resource: /rag/sources/internal-control-guide.md
-    title: Internal control guide
-    author: "team:business-support-finance"
+    resource: ../decisions/published-base-pay.md
+    title: Published base pay decision
+  - id: operating-model
+    resource: /rag/sources/organizational-operating-model.md
+    title: Durion Organizational Operating Model
+    author: "team:management"
 stale_after: "2027-06-01"
 x-durion-steward: "human:asmith"
 x-durion-rule-kind: application-policy         # step 16
-x-durion-scope: [fees]
+x-durion-scope: [pay]
 ---
 ```
 
@@ -213,15 +213,15 @@ The diagram is a frame, not a model: the domain map (step 5) is where the modell
 
 **Adds to the ontology:** The empty bundle: the folders for the RAG, the domain models, the knowledge graph, the knowledge catalog and the tools.
 
-1. Choose a name and a short prefix (for example `plk` for Plotkeeper, the invented example product). The prefix is permanent.
+1. Choose a name and a short prefix (for example `sg` for SilverGraph, this guide's example product). The prefix is permanent.
 2. Name a steward for each domain as an OKF actor (`human:<id>`), and record the team's decision rights for substantive changes, reached by consensus ([guide 3](03-knowledge-authority.md)).
 3. Write the bundle-root `index.md` front matter:
 
    ```yaml
    ---
    okf_version: "0.3"
-   title: Plotkeeper, an invented example product ontology
-   description: Domains, rules, decisions, contracts and evidence for Plotkeeper, a product for renting out community-garden plots. Use it to answer what the product does and why.
+   title: SilverGraph, the ontology of the tools that run Durion
+   description: Domains, rules, decisions, contracts and evidence for SilverGraph, the Durion Product Team's tools for running the company. Use it to answer what the tools do and why.
    license: LicenseRef-Durion-Proprietary
    ---
    ```
@@ -499,23 +499,23 @@ Bought software is not a provider value. Build or buy is a separate question for
 
 **Adds to the ontology:** **Knowledge catalog:** capability concepts and specifications. An agreed candidate stops being a candidate here.
 
-1. Group user stories into capabilities. A capability is something the business can do ("allocate and manage plots"), not a screen or an endpoint. *Proposed:* where stories are thin, start from **candidate capabilities** proposed by the domain agents per subdomain ([guide 9](09-capabilities-and-roles.md)); a candidate becomes a capability concept once it is agreed.
+1. Group user stories into capabilities. A capability is something the business can do ("make an offer of employment"), not a screen or an endpoint. *Proposed:* where stories are thin, start from **candidate capabilities** proposed by the domain agents per subdomain ([guide 9](09-capabilities-and-roles.md)); a candidate becomes a capability concept once it is agreed.
 2. Write one capability concept as the **traceability record**: actors, goal, preconditions, exceptions, and links to its specification, contract, journeys, owning domain and rules. Keep machine-read lists in extension keys:
 
    ```yaml
    ---
    type: Capability
-   title: Allocate and manage plots
-   description: Offer a free plot to the next eligible member on the waiting list, record the allocation and keep its details up to date.
-   tags: [allocation, plots]
+   title: Offer of employment
+   description: Make the corporation's offer of employment to the person a team has selected, with the published role, its base pay and conditions, and record whether the person accepts.
+   tags: [hiring, offers]
    status: draft
    generated: { by: "human:jdoe", at: "2026-12-03T14:00:00Z" }
    x-durion-steward: "human:asmith"
-   x-durion-domain: plk:domain/allocation
-   x-durion-actors: [plk:actor/plot-coordinator]
-   x-durion-accountable-role: plk:role/plot-coordinator   # Proposed (guide 9)
-   x-durion-operations: [allocatePlot, getPlotById, addPlotNote]
-   x-durion-source-ids: ["REQ:007"]          # ids it had before the ontology
+   x-durion-domain: sg:domain/human-resources
+   x-durion-actors: [sg:actor/people-and-pay-framework-steward]
+   x-durion-accountable-role: sg:role/people-and-pay-framework-steward   # Proposed (guide 9)
+   x-durion-operations: [proposeOffer, approveOffer, recordOfferAnswer]
+   x-durion-source-ids: ["mgmt:capability/offer-of-employment"]   # ids it had before
    ---
    ```
 
@@ -540,7 +540,7 @@ For every rule you found:
 
 6. **Sort the conflicts before asking the steward.** *Proposed.* Writing entries brings up conflicts between capabilities, teams and sources; the domain agents report them and do not resolve them ([guide 7](07-domain-agents.md)). Put a conflict to the steward, one at a time (step 6), only when its answer would change a journey's stages, a capability's owner or a specification's outcome. Park every other conflict as an open question in the owning domain map, with the entries it touches, until a later step needs the answer (usually the contracts in step 19 or the tools in step 22).
 
-7. *Proposed:* **Decision definitions.** A choice the product's runtime makes by machine gets its own concept, `type: Decision Definition`, kind `decision-definition` (`plk:decision-definition/<slug>`). It is neither a DDR, which records a choice made once, nor an ADR, which records an architecture choice: it describes a choice the product makes again and again, and it cites the ADR behind it. It names its owner, purpose, version, candidate query id, input and output models, shapes, fallback and evaluation set (step 20). Its thresholds are `configurable-policy` rules, and **a steward approves each threshold**; evaluation results are evidence for that choice, never the choice itself. It is versioned, validated and released inside the published revision ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)). *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
+7. *Proposed:* **Decision definitions.** A choice the product's runtime makes by machine gets its own concept, `type: Decision Definition`, kind `decision-definition` (`sg:decision-definition/<slug>`). It is neither a DDR, which records a choice made once, nor an ADR, which records an architecture choice: it describes a choice the product makes again and again, and it cites the ADR behind it. It names its owner, purpose, version, candidate query id, input and output models, shapes, fallback and evaluation set (step 20). Its thresholds are `configurable-policy` rules, and **a steward approves each threshold**; evaluation results are evidence for that choice, never the choice itself. It is versioned, validated and released inside the published revision ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)). *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
 
 Everything you bring in starts as `status: draft`. It becomes `stable` when its steward approves it (step 9).
 
@@ -584,7 +584,7 @@ Everything you bring in starts as `status: draft`. It becomes `stable` when its 
 
 OKF links are untyped, and OKF has deferred typed relationships. The knowledge graph supplies the types, in the [shared lightweight format](../../ontologies/_schemas/README.md).
 
-1. The graph was started in step 11. Add a node for every concept from steps 5 to 17. Its id is the concept's id (`plk:capability/allocate-and-manage-plots`), so every node resolves to a file.
+1. The graph was started in step 11. Add a node for every concept from steps 5 to 17. Its id is the concept's id (`sg:capability/offer-of-employment`), so every node resolves to a file.
 2. Add graph-only nodes for things that are not documents (a state, an API operation, a permission, an event). Their `sources` name the concept or asset that defines them. *Proposed:* operation and permission nodes are **generated** from `OpenAPI.yaml` and `permissions.yaml` once the product implements them, never authored by hand. They go into their own generated named graph (a separately labelled set of facts in the RDF export), apart from the authored and the inferred facts, and are released in the same revision; the product may publish that graph or hold it back. A permission node names a permission and the operations it covers, never who holds it. Generated nodes **never define relationships between capabilities**: those stay in the authored graph ([guide 3](03-knowledge-authority.md)). *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
 3. Add the edges that answer competency questions: which capabilities **require, enable, precede or trigger** one another, which entities a capability acts on, which rules govern it, which states an entity moves through.
 4. Keep the graph and the bundle's links consistent: an edge between two concepts should have a link between their files, and a link should usually have an edge.
