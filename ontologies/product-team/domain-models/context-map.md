@@ -223,7 +223,7 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 62 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 63 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
