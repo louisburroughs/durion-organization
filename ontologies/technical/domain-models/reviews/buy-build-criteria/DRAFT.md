@@ -198,4 +198,6 @@ These settle the questions above. Where they differ from the Proposals, they pre
 3. **Every existing buy-or-build proposal is reviewed again** against the criteria, each by its team's agent. The flags F0 to F7 help the review; they do not limit it.
 4. **Guidance only for Product Teams.** Binding constraints (billing, security and privacy policies, law) still bind.
 
+5. **Conflict 22 still stands.** For a vendor every product depends on, the Technical Team's choice binds on technical fit; Procurement selects and signs. The criteria only recommend everywhere else.
+
 Still open: `bss-legal`'s agreement to the pre-cleared open-source licence list.
