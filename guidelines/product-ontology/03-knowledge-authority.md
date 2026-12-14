@@ -52,6 +52,14 @@ Decisions that change product behaviour later become DDRs (above).
 
 A derived edge is one a query or rule computes, such as "A requires B by way of C". It is not an authored fact. It lives only in the export's separate inferred graph, never in the authored graph. To adopt one as an authored edge, propose it like any other change, for the steward to decide. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.*
 
+*Proposed:* **Inference runs after the asserted graph is checked, and its results stay separate.** Write a derivation as an approved SPARQL `CONSTRUCT` query or a SHACL rule first. Each derivation has an id, a version and an owner, and every derived fact records which derivation and which source revision produced it. A model's judgement (a score, a chosen candidate) is never written into the asserted or the inferred graph. Missing facts are not negative facts: a query with no answer does not prove absence.
+
+*Proposed:* **SWRL rules are optional,** and only where a SPARQL `CONSTRUCT` query or a SHACL rule cannot express the inference. Record the choice in a decision record with its limits, and keep the results in the separate inferred graph.
+
+*Source for these two paragraphs: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); the open-world point is in the Technical Team's semantic-tooling addendum.*
+
+> **Reference: this repository.** This repository's own plan leaves SWRL out (the semantic-tooling proposal, accepted by The Board on 11 December 2026). The paragraphs above are for products and do not change that.
+
 ## Change control (Established)
 
 When behavior is inconsistent, or business meaning needs to change, work knowledge-first:

@@ -540,6 +540,8 @@ For every rule you found:
 
 6. **Sort the conflicts before asking the steward.** *Proposed.* Writing entries brings up conflicts between capabilities, teams and sources; the domain agents report them and do not resolve them ([guide 7](07-domain-agents.md)). Put a conflict to the steward, one at a time (step 6), only when its answer would change a journey's stages, a capability's owner or a specification's outcome. Park every other conflict as an open question in the owning domain map, with the entries it touches, until a later step needs the answer (usually the contracts in step 19 or the tools in step 22).
 
+7. *Proposed:* **Decision definitions.** A choice the product's runtime makes by machine gets its own concept, `type: Decision Definition`, kind `decision-definition` (`plk:decision-definition/<slug>`). It is neither a DDR, which records a choice made once, nor an ADR, which records an architecture choice: it describes a choice the product makes again and again, and it cites the ADR behind it. It names its owner, purpose, version, candidate query id, input and output models, shapes, fallback and evaluation set (step 20). Its thresholds are `configurable-policy` rules, and **a steward approves each threshold**; evaluation results are evidence for that choice, never the choice itself. It is versioned, validated and released inside the published revision ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)). *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
+
 Everything you bring in starts as `status: draft`. It becomes `stable` when its steward approves it (step 9).
 
 > **Reference: this repository.** The first slice, the journey *Hiring a team member*, raised three conflicts that changed the journey (whether intake approves a hire, whether the checks come before the employment agreement, where a background check sits); each went to the steward and is in a decisions table. Three that changed nothing in the journey were parked in the Management Team's open questions.
@@ -583,7 +585,7 @@ Everything you bring in starts as `status: draft`. It becomes `stable` when its 
 OKF links are untyped, and OKF has deferred typed relationships. The knowledge graph supplies the types, in the [shared lightweight format](../../ontologies/_schemas/README.md).
 
 1. The graph was started in step 11. Add a node for every concept from steps 5 to 17. Its id is the concept's id (`plk:capability/allocate-and-manage-plots`), so every node resolves to a file.
-2. Add graph-only nodes for things that are not documents (a state, an API operation, a permission, an event). Their `sources` name the concept or asset that defines them.
+2. Add graph-only nodes for things that are not documents (a state, an API operation, a permission, an event). Their `sources` name the concept or asset that defines them. *Proposed:* operation and permission nodes are **generated** from `OpenAPI.yaml` and `permissions.yaml` once the product implements them, never authored by hand. They go into their own generated named graph (a separately labelled set of facts in the RDF export), apart from the authored and the inferred facts, and are released in the same revision; the product may publish that graph or hold it back. A permission node names a permission and the operations it covers, never who holds it. Generated nodes **never define relationships between capabilities**: those stay in the authored graph ([guide 3](03-knowledge-authority.md)). *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
 3. Add the edges that answer competency questions: which capabilities **require, enable, precede or trigger** one another, which entities a capability acts on, which rules govern it, which states an entity moves through.
 4. Keep the graph and the bundle's links consistent: an edge between two concepts should have a link between their files, and a link should usually have an edge.
 5. Validate ([guide 6](06-quality.md)).
@@ -599,8 +601,8 @@ OKF links are untyped, and OKF has deferred typed relationships. The knowledge g
 | `Decision` | A decision concept |
 | `State` | A state in a state model (graph-only) |
 | `Event` | A business event crossing a domain boundary (graph-only) |
-| `Operation` | An API operation, by operation id (graph-only) |
-| `Permission` | A permission an operation requires (graph-only) |
+| `Operation` | An API operation, by operation id (graph-only; *Proposed:* generated, item 2) |
+| `Permission` | A permission an operation requires (graph-only; *Proposed:* generated, item 2) |
 
 | Edge type | Meaning |
 | --- | --- |
@@ -617,6 +619,16 @@ OKF links are untyped, and OKF has deferred typed relationships. The knowledge g
 Author the graph from the catalog. Runtime artifacts that need graph-like data are generated from the graph and glossary (step 22), never kept beside them by hand.
 
 *Proposed:* **the RDF export is generated, never authored.** The graph can be exported to RDF by a published mapping (in this repository, "The RDF mapping" in [`semantic-tooling.md`](../../ontologies/technical/domain-models/reviews/semantic-tooling.md) and [`scripts/export_rdf.py`](../../scripts/export_rdf.py)), so that shapes and queries any stack can run work on it. Edit the graph, never the export. An edge a query or rule derives is not an authored fact ([guide 3](03-knowledge-authority.md)). *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026.*
+
+*Proposed:* **keep exactly one authored source.** `graph.yaml` is the default. Where the authored source is not RDF, the RDF is generated and never committed.
+
+*Proposed:* **a runtime reads a published revision.** If a product's runtime queries the graph, it loads a store from the RDF export (never from the YAML, never by hand), pinned to a published revision ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)). The store is read-only, runs inside the Product Team's environment, and answers queries with the caller's authorization and tenant scope; no personal data leaves the Product Team's environment. It is never the source: it is rebuilt from a new export, and nothing writes to it directly. Each export carries a revision id, the mapping version and the derivation versions.
+
+*Proposed:* **once anything outside the build reads the export** (a runtime, a store, another team, a customer), fix the base IRI and publish it. From then on IRIs are stable: rename a label, never an IRI, and a changed IRI is a versioned breaking change ([guide 1](01-structure.md#identifiers-proposed)).
+
+*Source for these three paragraphs: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); evidence: `tech:rag/ontology-driven-ai-orchestration-v2`.*
+
+> **Reference: this repository.** These runtime rules are for products. This repository has no runtime, and its own choices stand as decided on 11 to 13 December 2026: `graph.yaml` is its only authored source, its graph tool loads the export and is never the source, its tool-design facts stay private and are never exported, and its base IRI stays a placeholder.
 
 > **Reference: this repository.** For the first slice (the journey *Hiring a team member*) no type was added to the schema: policies and invariants became `Rule` nodes, specifications and contracts `Document` nodes with a `kind` property, glossary terms `Concept` nodes, and the edges were `governed_by`, `documented_by` and `relates_to`. The Technical Team's agent proposed that representation and listed the types to ask for later. The typed edges between capabilities came from the contracts of step 19, so the two steps ran together: 43 edges from 19 contracts, with two pairs where the agents disagreed kept in the review notes.
 
@@ -652,8 +664,11 @@ Write the contract from the business side. The OpenAPI document describes the ex
 1. **Generate `index.md`** in each folder: one section per group, one line per concept with its `description` (OKF §8). Agents read the root index first and go one level at a time. The generator must keep the root `index.md` front matter. Curate the concepts, never the indexes.
 2. **Validate OKF conformance:** front matter parses as YAML; `index.md` and `log.md` follow OKF; every concept has `type`, `title`, `description`; every path field resolves.
 3. **Validate the ontology rules:** every concept's path matches a kind in the id table; every graph node resolves to a concept or has `sources`; every `stable` concept in the catalog has a steward and a current `human:` verification; every external constraint and invariant cites a source; no concept is past its `stale_after` at release.
-4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility, and that generated views (indexes, capability and role maps, agents) are current. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere.
-5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release. *Proposed:* test a question by query where its kind allows (dependency, impact or placement), and by reading otherwise ([guide 6](06-quality.md)).
+4. **Run the checks in [guide 6](06-quality.md):** graph, permissions, API documentation, contract compatibility, and that generated views (indexes, capability and role maps, agents) are current. Run the freshness checks on a schedule as well as on pull requests: a pull-request check cannot see a source that changed elsewhere. *Proposed:* when a runtime reads the ontology, also run the publication checks in [guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed). If the product chooses tools at run time, also check that every tool in the MCP catalog maps to a capability and every write operation carries the approval its mode requires, and keep a test that a tool hidden from the list still fails authorization when it is called.
+5. **Write competency questions** per domain ("Why is this workorder blocked?", "Which capabilities change if the approval threshold changes?") and test against them before a release. *Proposed:* test a question by query where its kind allows (dependency, impact or placement), and by reading otherwise ([guide 6](06-quality.md)). *Proposed:* a competency query declares which graphs it reads (asserted, inferred) and runs from an approved template; a runtime never sends free text to the store as a query.
+6. *Proposed:* **Keep an evaluation set for each decision definition** (step 16): a labelled set of test requests that includes unsupported, ambiguous, cross-domain and adversarial requests, and requests for restricted operations. Run it against the product's baseline and performance budgets before a release and on a schedule. Its results are evidence for the steward; they never set a threshold.
+
+*Source for the additions to items 4 to 6: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); guide 5's Established authorization rule.*
 
 > **Reference: this repository.** For the first slice, two scripts were added to CI: `validate_catalog.py` (ids against paths, links, sources, graph nodes, error codes, and that every rule a contract enforces has a `governed_by` edge) and `generate_catalog_index.py` (an `index.md` per catalog and per folder, each entry described by its own first sentence, since the entries have no `description` field). Three domain agents then proposed 24 competency questions for the journey and tested them: 5 answered, 16 partly, 3 not. The questions found what the checks could not: contracts and graph that disagreed on an edge, a rule enforced in a contract but missing from the graph, stale stage numbers, and hand-overs with no agreed message. The repository's front matter is not OKF's (`id`, `status`, `steward` in place of `type`, `title`, `description`), and no `stable` status, `stale_after` or verification record is in use yet.
 
@@ -667,7 +682,7 @@ Write the contract from the business side. The OpenAPI document describes the ex
 
 1. **Knowledge first.** When business meaning changes, change the concept, trace the impact through the graph, then update specifications, contracts, tests, code and tool metadata ([guide 3](03-knowledge-authority.md)). Changing the meaning updates `generated.at`, which drops the concept to unverified until its steward verifies it again.
 2. **Implementation fixes don't need a rule.** Only changes in meaning go through the catalog.
-3. **Retire, don't delete.** Set `status: deprecated` and `superseded_by`. To move a concept, leave a deprecated stub at the old path.
+3. **Retire, don't delete.** Set `status: deprecated` and `superseded_by`. To move a concept, leave a deprecated stub at the old path. *Proposed:* an ADR that replaces another is marked `superseded_by`; a runtime choice is never changed without a new ADR.
 4. **Review on schedule.** Set `stale_after` where a review date is known; don't invent one.
 5. **Log structural changes** in `log.md`: dated `YYYY-MM-DD` headings, newest first, one prose line per change, no front matter (OKF §9).
 6. **Feed discoveries back.** A question that support, sales or an agent could not answer is a gap: add it to the domain's open questions and the competency questions.
@@ -680,6 +695,10 @@ Write the contract from the business side. The OpenAPI document describes the ex
    6. List what the apply leaves open, then ask the steward the points to confirm, all at once, each with options and a recommendation.
 
    Policy content, role questions and evidence stay open and are listed, not put to the teams.
+8. *Proposed:* **Rebuild derived facts when their sources change.** When a source fact, a mapping or a derivation changes, rebuild the inferred graph; never keep a derived fact whose source is gone.
+9. *Proposed:* **Runtime signals are questions, not facts.** A repeated violation, low confidence or a frequent fallback opens a question in the domain's open questions. It proposes a change; it never changes the catalog or the graph by itself.
+
+*Source for the additions to items 3, 8 and 9: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
 
 > **Reference: this repository.** Each team's catalog has a `log.md` from the first slice on, written by hand: one dated heading, one line per structural change. Changes of meaning go through the domain map's "Decisions from review" first and are then carried into the catalog, the graph and the generated views in the same pull request ([guide 3](03-knowledge-authority.md)); the decision on who makes the offer was the first to go round that loop after contracts existed, and it reached the catalog entries, contracts and specifications of two teams, three graphs and the generated maps.
 
@@ -706,8 +725,12 @@ This is the last step of the build, and what the earlier ones are for: the tools
 1. Every API operation carries complete OpenAPI documentation, generated from the implementation and never hand-edited ([guide 5](05-contracts-and-tools.md)).
 2. Keep `permissions.yaml` current, with a description a person can review for each permission.
 3. *Proposed:* keep **access capabilities**: job-shaped bundles of permissions ("see the work-in-progress board") from which roles are built, each with a plain-language description, so a steward reviews access as work.
-4. *Proposed:* generate a **lexicon** for any runtime component that narrows questions to entities, tools and documents: entity keys, terms by language, verified identifier patterns, related entities, schemas, tools and screens, all derived from the graph, glossary and OpenAPI.
+4. *Proposed:* generate a **lexicon** for any runtime component that narrows questions to entities, tools and documents: entity keys, terms by language, verified identifier patterns, related entities, schemas, tools and screens, all derived from the graph, glossary and OpenAPI. *Proposed:* the lexicon and any candidate query read the same published revision.
 5. Generate the MCP tool catalog in the delivery pipeline, and enforce authorization when a tool runs.
+6. *Proposed:* **before a runtime uses the ontology to choose tools,** add the decision definitions (step 16) and their evaluation sets (step 20), and set a performance budget (calls, latency, context size, retries), evaluation metrics with a baseline, and a rollback path to the previous revision and to the previous way of working. Publish the ontology the runtime reads as a revision ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)), and record each runtime choice in an ADR. Run each decision in shadow before enforcing it ([guide 5](05-contracts-and-tools.md#runtime-decisions-over-the-ontology-proposed)).
+7. *Proposed:* **make a build-or-buy record for each runtime component:** the decision-model provider, the RDF store, the graph store and any reasoner. Each record covers the licence (reviewed by Legal), the data the component receives (checked against Business Support's security and privacy policies), where it runs, its cost, how to leave it, and the contract points a bought product must honour.
+
+*Source for the additions to items 4, 6 and 7: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); evidence: `tech:rag/ontology-driven-ai-orchestration-v2`.*
 
 These files are assets. Link each from the capability and contract concepts that describe them, with `resource` where a concept describes one operation.
 
