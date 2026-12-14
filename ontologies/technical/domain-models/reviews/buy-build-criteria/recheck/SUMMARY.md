@@ -42,7 +42,7 @@ The agents proposed `provider_handover` for 11 designs because the work needs le
 
 A further design, `collective-separation-measures` (Management), is `provider_handover` with its operations in place but is still `provider: in-house` in the graph.
 
-**Follow-up:** the owning domain agents, with `bss-legal` (which instructs outside experts), write the hand-over and return operations and their contract terms. Then the graph's `provider` is changed by decision. Until then the 12 stand as above.
+**Follow-up (The Board, 14 December 2026: leave them held):** the owning domain agents, with `bss-legal` (which instructs outside experts), write the hand-over and return operations and their contract terms. Then the graph's `provider` is changed by decision. Until then the 12 stand as above.
 
 ## Cross-team points
 
@@ -58,8 +58,8 @@ The notes repeat these points. Each needs the agents named to agree; none is dec
 8. **Graph mode and provider mismatch:** `bss:capability/open-source-licence-advice` is AI-autonomous but its provider is third-party. Not changed.
 9. **TMLU record keeping** should be one choice across the teams (`bss-coaching-advice`, `bss-team-management`, `tech-team-management`, `mgmt-team-management`).
 
-## Question for The Board
+## Question for The Board (answered)
 
-From `bss-data-management-security`: should security monitoring and vulnerability tracking join the specialist-service class, as identity and access did? The agent recommends **no for now**: the class is meant to be narrow, and open-source tools here are mature. Revisit if Durion's team cannot keep detection current.
+From `bss-data-management-security`: should security monitoring and vulnerability tracking join the specialist-service class, as identity and access did? The agent recommends **no for now**: the class is meant to be narrow, and open-source tools here are mature. Revisit if Durion's team cannot keep detection current. **The Board, 14 December 2026: no** (Technical domain map, Decisions from review).
 
 No other domain raised a question for The Board.
