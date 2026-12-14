@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/customer-contract-register"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source customer relationship and document platform holds the register so the contract data stays with Durion; Durion adds the confirm-before-entry rule and the promised service levels."
 
 operations:
   - id: "pt:operation/customer-contract-register/propose-register-entry"

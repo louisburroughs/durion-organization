@@ -14,8 +14,8 @@ contract: "mgmt:catalog/contract/renewal-and-licence-tracking"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): renewals and licences are records and dates, so the open-source procurement platform Durion runs holds them, with reminders added in Durion's own systems; it feeds Procurement's subscription register, so no separate tracking subscription."
 
 operations:
   - id: "mgmt:operation/renewal-and-licence-tracking/check-licence-availability"

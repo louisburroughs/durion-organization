@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/release-planning-and-rollback"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): release plans and rollback steps kept on the team's open-source deployment and repository platform; the team's rollback rules are added on top."
 
 operations:
   - id: "pt:operation/release-planning-and-rollback/propose-release-plan"

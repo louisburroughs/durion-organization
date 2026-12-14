@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/team-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a team only needs to file its risks with Management; an open-source tracker that Durion runs, with the report format added, is enough, and an enterprise risk register SaaS would be a subscription out of scale. It should use whatever risk register Management's Risk & Compliance adopts."
 
 operations:
   - id: "tech:operation/team-risk-reporting/list-team-risks"

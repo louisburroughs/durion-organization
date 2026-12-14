@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/engagement-measurement"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source survey platform Durion runs, with Durion's own aggregate analysis added; a hosted survey SaaS would add a subscription and hold people's answers."
 
 operations:
   - id: "mgmt:operation/engagement-measurement/request-engagement-signals"

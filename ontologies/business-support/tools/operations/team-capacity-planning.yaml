@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/team-capacity-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): capacity views are a standard feature of open-source work-planning platforms; adopt the platform used for team work planning and add Durion's own commitment rules, rather than building a separate tool."
 
 operations:
   - id: "bss:operation/team-capacity-planning/propose-capacity-balance"

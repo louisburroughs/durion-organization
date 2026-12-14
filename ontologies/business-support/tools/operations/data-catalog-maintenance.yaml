@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/data-catalog-maintenance"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source data catalog platform that Durion runs, with Durion's own automated upkeep added in its own systems; this avoids a full-featured SaaS holding the catalog and one more subscription."
 
 operations:
   - id: "bss:operation/data-catalog-maintenance/record-catalog-entry"

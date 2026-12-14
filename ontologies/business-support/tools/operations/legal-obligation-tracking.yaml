@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; whether a change in the law binds Durion is legal judgement and the law shifts, so an outside legal expert decides, instructed through Business Support Legal; Durion keeps the result with its source, jurisdiction and review trigger."
 
 operations:
   - id: "bss:operation/legal-obligation-tracking/hand-over-obligation-change"

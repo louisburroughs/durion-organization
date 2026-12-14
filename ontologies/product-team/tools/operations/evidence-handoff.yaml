@@ -20,7 +20,7 @@ mode: "ai-autonomous"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small automated hand-over of research evidence into the RAG manifest, cheaper to build than to adapt a platform."
 
 operations:
   - id: "pt:operation/evidence-handoff/record-evidence-package"

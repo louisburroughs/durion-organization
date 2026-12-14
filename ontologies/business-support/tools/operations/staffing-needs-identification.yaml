@@ -21,7 +21,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the analysis reads the team's own capacity and commitments, which is distinctive and small; building it with AI assistance on the team register costs less than adapting a platform."
 
 operations:
   - id: "bss:operation/staffing-needs-identification/check-staffing-need-inputs"

@@ -20,7 +20,7 @@ mode: "ai-autonomous"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): scouting is an autonomous AI agent whose behaviour is Durion's own and distinctive; Durion builds it, keeping findings in the shared work-tracking platform."
 
 operations:
   - id: "tech:operation/technology-scouting/record-watch-list-entry"

@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a component sourcing record Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the evaluation and its record apply Durion's own criteria and are small; building on today's AI-assisted cost is cheaper than adapting a platform, and it adds no subscription."
 
 operations:
   - id: "tech:operation/build-or-buy-evaluation/check-build-or-buy-options"

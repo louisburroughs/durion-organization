@@ -15,8 +15,8 @@ contract: "tech:catalog/contract/technical-service-offering"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): Technical Team services are requested through the same open-source service-request desk Business Support runs, not a separate paid desk; the choice depends on Business Support's desk."
 
 operations:
   - id: "tech:operation/technical-service-offering/propose-offering-description"

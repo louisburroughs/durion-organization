@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): planning cover from members' commitments and absences is the team's own distinctive behaviour; no platform offers it, and a small piece reading the shared register is cheap to build with AI-assisted tools, with a person approving the plan."
 
 operations:
   - id: "tech:operation/responsibility-cover-planning/list-single-holder-dependencies"

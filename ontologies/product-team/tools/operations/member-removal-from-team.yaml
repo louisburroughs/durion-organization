@@ -22,7 +22,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only and removals are rare and call for human judgement, so people do it with ordinary tools; the outcome is noted in the team's own records."
 
 operations:
   - id: "pt:operation/member-removal-from-team/record-removal-raised"

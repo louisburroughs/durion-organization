@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/responsibility-allocation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the allocation is a register of who holds which responsibility, which an open-source records platform that Durion runs holds; the team's own allocation rules are added in Durion's systems."
 
 operations:
   - id: "tech:operation/responsibility-allocation/read-allocation"

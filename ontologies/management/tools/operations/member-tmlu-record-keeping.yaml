@@ -26,8 +26,8 @@ contract: "mgmt:catalog/contract/member-tmlu-record-keeping"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Modelled on the team TMLU record store of the other teams. Realization build unconfirmed: not yet reviewed by Component sourcing (CONFIRMATIONS.md point 26)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a store of access-controlled records with personal data; an open-source records or document platform that Durion runs keeps the data in Durion's hands, with the TMLU rules added in Durion's systems. Should match the other teams' TMLU record store."
 
 operations:
   - id: "mgmt:operation/member-tmlu-record-keeping/record-agreed-member-tmlu"

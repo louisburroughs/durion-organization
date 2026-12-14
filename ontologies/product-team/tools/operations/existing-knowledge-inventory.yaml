@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small inventory of what the team already knows, kept in the product's own repository; building is cheaper than adapting a platform."
 
 operations:
   - id: "pt:operation/existing-knowledge-inventory/propose-inventory"

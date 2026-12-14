@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/regulatory-requirements-translation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: provider_handover
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): turning a regulation into a working standard needs legal judgement where the law may shift, so an outside legal expert instructed through Business Support Legal reads the law; Durion keeps the hand-over, the result with its source and jurisdiction, and the resulting draft standard, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/regulatory-requirements-translation/propose-working-standard"

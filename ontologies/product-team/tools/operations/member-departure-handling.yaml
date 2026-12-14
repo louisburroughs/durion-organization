@@ -19,7 +19,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the team's own steps and record of a departure, on the team register Durion builds; employment and separation stay with the Management Team, and this piece holds no legal judgement."
 
 operations:
   - id: "pt:operation/member-departure-handling/record-resignation"

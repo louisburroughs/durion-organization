@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/team-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a team's risk list needs a register, not an enterprise risk SaaS; an open-source tracker or register platform, reporting into the Management Team's risk process, fits and avoids a subscription."
 
 operations:
   - id: "bss:operation/team-risk-reporting/list-team-risks"

@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/hiring-procedures"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: intranet / controlled-document publishing with versions and release approval."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source intranet or document-publishing platform with versions and release approval, the same one used for the other published HR documents."
 
 operations:
   - id: "mgmt:operation/hiring-procedures/read-hiring-procedures"

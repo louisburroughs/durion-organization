@@ -21,7 +21,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as build; turning OpenAPI and permissions files into the tool catalog is Durion's distinctive, portable generator in a core domain, and open-source parsers may be used inside it."
 
 operations:
   - id: "tech:operation/mcp-tool-catalog-generation/propose-generator-version"

@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/new-member-onboarding"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): onboarding is a checklist workflow; an open-source workflow or task platform that Durion runs does the plumbing, with Durion's steps and hand-overs added in its own systems."
 
 operations:
   - id: "mgmt:operation/new-member-onboarding/read-onboarding-context"

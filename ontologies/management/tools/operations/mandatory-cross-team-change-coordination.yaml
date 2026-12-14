@@ -15,8 +15,8 @@ contract: "mgmt:catalog/contract/mandatory-cross-team-change-coordination"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a work-tracking platform Durion runs (open source) holds each team's due date and status, with the mandatory-change rule added in Durion's own systems; no extra subscription."
 
 operations:
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/propose-mandatory-change"

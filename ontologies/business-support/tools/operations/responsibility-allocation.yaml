@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/responsibility-allocation"
 mode: "human-only"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only; the team allocates by consensus and only a simple record is needed, which the TMLU record keeping capability already holds."
 
 operations:
   - id: "bss:operation/responsibility-allocation/list-responsibility-spread"

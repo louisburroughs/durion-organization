@@ -19,7 +19,7 @@ Criteria applied: supporting class, so the default is open source or buy-and-ext
 | team-vendor-exit-planning | buy | open_source | Field set in the same vendor and contract record. |
 | team-vendor-management | buy | open_source | Open-source vendor record; the team's vendors stay off Procurement's register. |
 
-Counts: before 8 buy, 4 build, 0 open_source, 0 not_decided... exactly: buy 9, build 4, not_decided 1; after open_source 9, build 5.
+Counts: before 10 buy, 3 build, 1 not_decided; after 9 open_source, 5 build.
 
 ## Questions for The Board
 
@@ -34,4 +34,4 @@ None.
 
 ## Proposals
 
-- Proposal: one component, "team finance application", groups the nine open_source capabilities with the two build ones (purchase submission, fund allocations) as extensions. Needs Technical Team agreement.
+- Proposal: one component, "team finance application", groups the open_source capabilities with the build ones for purchase submission as extensions. Needs Technical Team agreement.

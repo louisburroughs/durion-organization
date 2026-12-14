@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/outside-counsel-engagement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): engaging counsel is request and engagement tracking, not legal judgement; adopt an open-source request and workflow platform, shared with Business Support's other service requests, and add Durion's own briefing steps."
 
 operations:
   - id: "bss:operation/outside-counsel-engagement/hand-over-counsel-brief"

@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/service-agreement-management"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): service agreements and their terms are records and requests, so an open-source request-desk or case platform Durion runs (shared with Business Support's desk if it adopts the same), with the agreement rules added in Durion's own systems; no new subscription."
 
 operations:
   - id: "mgmt:operation/service-agreement-management/propose-agreement-change"

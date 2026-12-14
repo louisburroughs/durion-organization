@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/sanctions-and-export-screening"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): buy a thin screening data or list service through its published interfaces and build the matching, review and record steps in Durion's own systems; the lists change often, but the work is not in the specialist-service class, so no full-featured hosted product, and an exit plan is kept."
 
 operations:
   - id: "mgmt:operation/sanctions-and-export-screening/record-party-screening"

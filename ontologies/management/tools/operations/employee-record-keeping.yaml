@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/employee-record-keeping"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: human-resources information system (core employee record)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the core employee record is personal data Durion should hold itself; an open-source human-resources platform Durion runs, not a hosted full-featured product, with Durion's own behaviour added."
 
 operations:
   - id: "mgmt:operation/employee-record-keeping/record-new-employee"

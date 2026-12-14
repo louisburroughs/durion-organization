@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/customer-screening-referral"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the team only refers a prospect to Compliance, which does the screening, so an open-source workflow step in the customer platform is enough; no screening judgement is built here."
 
 operations:
   - id: "pt:operation/customer-screening-referral/request-screening"

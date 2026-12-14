@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/model-adoption-record"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source RDF graph store holds the registry's records and Durion adds the adoption-record behaviour in its own systems; no new subscription."
 
 operations:
   - id: "tech:operation/model-adoption-record/record-adoption"

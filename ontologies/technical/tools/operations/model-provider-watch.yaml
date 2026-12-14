@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/model-provider-watch"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source scheduler and feed-watching tool that Durion runs to follow providers' announcements, and add Durion's own change and end-of-support rules on top."
 
 operations:
   - id: "tech:operation/model-provider-watch/record-provider-announcement"

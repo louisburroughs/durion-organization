@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the team's own onboarding checklist and record, a small piece built on the team register; adapting a platform would cost more, and Technical talent development's pathways are used, not rebuilt."
 
 operations:
   - id: "pt:operation/new-member-onboarding/record-member-arrival"

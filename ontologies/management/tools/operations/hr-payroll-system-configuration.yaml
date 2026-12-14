@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/hr-payroll-system-configuration"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): configuring the open-source human-resources platform Durion runs, with change requests and approvals kept in Durion's systems; it depends on the platform choice for employee record keeping and the payroll hand-over."
 
 operations:
   - id: "mgmt:operation/hr-payroll-system-configuration/check-loaded-rates"

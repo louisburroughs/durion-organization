@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/signature-routing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a deterministic limit check and routing; buy a thin electronic-signature service used only through its published interfaces, and build the limit check and routing in Durion's own systems, keeping the signed records exportable."
 
 operations:
   - id: "bss:operation/signature-routing/check-contract-against-signature-limit"

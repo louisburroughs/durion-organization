@@ -20,7 +20,7 @@ mode: "ai-autonomous"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover (the graph says third-party); licence advice outside the published pre-cleared list is legal judgement, given by an outside intellectual property lawyer instructed through Business Support Legal; a lookup on the pre-cleared list needs no hand-over."
 
 operations:
   - id: "bss:operation/open-source-licence-advice/hand-over-licence-question"

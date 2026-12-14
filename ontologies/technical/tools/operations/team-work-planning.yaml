@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/team-work-planning"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source work-planning platform (boards, backlogs, schedules) that Durion runs, with commitment matching added on top; a hosted planning suite would be another subscription holding the team's workflow."
 
 operations:
   - id: "tech:operation/team-work-planning/read-work-plan"

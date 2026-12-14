@@ -23,7 +23,7 @@ mode: "ai-autonomous"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): linking architecture decisions to the business decisions they implement is distinctive to Durion's ontology and graph, so Durion builds the links in its own systems, on its open-source graph tooling."
 
 operations:
   - id: "tech:operation/business-decision-traceability/record-decision-link"

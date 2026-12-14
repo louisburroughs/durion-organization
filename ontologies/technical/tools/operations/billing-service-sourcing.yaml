@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a component sourcing record Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): this builds only the small sourcing record and evaluation of the one standard billing service, which stays a bought third-party service (recorded decision; PCI and sales tax stay with the provider); building the record is cheaper than adapting a platform."
 
 operations:
   - id: "tech:operation/billing-service-sourcing/check-billing-service-candidates"

@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/licence-clearance-recording"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): recording a cleared licence is deterministic record-keeping, not legal judgement; keep it in the same open-source records platform as IP recording, adding Durion's own rules, rather than a new subscription."
 
 operations:
   - id: "bss:operation/licence-clearance-recording/record-licence-clearance"
