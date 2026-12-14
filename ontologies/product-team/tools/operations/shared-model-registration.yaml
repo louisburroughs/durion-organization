@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): registering a shared model against the Technical Team's registry is a small piece of the product's own behaviour; the registry itself is the Technical Team's, not rebuilt here."
 
 operations:
   - id: "pt:operation/shared-model-registration/list-reusable-models"

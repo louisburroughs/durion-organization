@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/role-competency-definition"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): competency definitions are published documents; the same open-source document-publishing platform as the role and pay frameworks."
 
 operations:
   - id: "mgmt:operation/role-competency-definition/read-role-competencies"

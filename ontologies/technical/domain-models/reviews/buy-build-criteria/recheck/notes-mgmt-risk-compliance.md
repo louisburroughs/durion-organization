@@ -32,9 +32,7 @@
 | supplier-claim-pursuit | provider_handover | provider_handover | outside counsel |
 | trade-compliance-programme | provider_handover | provider_handover | legal judgement, changing rules |
 
-Counts before: buy 15, build 2, manual 3, provider_handover 6 (plus 1 manual third-party counted in manual). Check: buy 15, build 2, manual 3, provider_handover 7 = 27 (obligations-register-publication included). After: open_source 16, buy_and_extend 1, build 2, manual 3, provider_handover 7... see note below.
-
-Corrected count after: open_source 15, buy_and_extend 1, build 2, manual 4, provider_handover 6... the table above is authoritative.
+Before: buy 17, build 2, manual 3, provider_handover 5 (27). After: open_source 16, buy_and_extend 1, build 2, manual 3, provider_handover 5 (27).
 
 ## Questions for The Board
 

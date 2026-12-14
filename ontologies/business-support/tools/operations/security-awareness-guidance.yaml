@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/security-awareness-guidance"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): guidance is published text with an AI answering layer; use the shared open-source publishing platform Durion runs and add the answering behaviour in Durion's own systems. A hosted model, if used, needs an approved data-handling entry."
 
 operations:
   - id: "bss:operation/security-awareness-guidance/issue-security-guidance"

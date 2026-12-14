@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/role-and-pay-frameworks"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: intranet / controlled-document publishing with versions and release approval."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source intranet or document-publishing platform with versions and release approval, publishing the roles and pay rates for everyone to see."
 
 operations:
   - id: "mgmt:operation/role-and-pay-frameworks/list-published-roles"

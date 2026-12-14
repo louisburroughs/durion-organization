@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/security-monitoring"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security monitoring and vulnerability tracking application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt open-source log collection and detection platforms Durion runs, with Durion's own triage rules on top. Security monitoring is not in the specialist-service class; whether it should join is a question for The Board."
 
 operations:
   - id: "bss:operation/security-monitoring/record-security-alert"

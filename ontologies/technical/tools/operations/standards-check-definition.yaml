@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/standards-check-definition"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform holds the check definitions; Durion adds its own definition format in its systems. No new subscription."
 
 operations:
   - id: "tech:operation/standards-check-definition/propose-standards-check-definition"

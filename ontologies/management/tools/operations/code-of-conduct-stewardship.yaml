@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/code-of-conduct-stewardship"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish and version the code from an open-source documentation platform; any employment-law wording is advised by an outside expert through Legal and not built into Durion's systems."
 
 operations:
   - id: "mgmt:operation/code-of-conduct-stewardship/propose-code-change"

@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/work-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source work-planning platform and add roadmap-to-plan and commitment-matching behaviour in Durion's own systems; healthy platforms exist, and a hosted full-featured product would add a subscription and hold the team's plans."
 
 operations:
   - id: "pt:operation/work-planning/read-planned-work"

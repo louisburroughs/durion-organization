@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/technical-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source register or issue-tracking platform that Durion runs, with Durion's own technical-risk report added; it must hand the report to the Risk & Compliance register, whose platform may be shared."
 
 operations:
   - id: "tech:operation/technical-risk-reporting/list-risks-found-in-decisions"

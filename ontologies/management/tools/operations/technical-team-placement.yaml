@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/technical-team-placement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): placement is a workflow with a record, run on the open-source workflow and people platform used for new-hire intake, with Durion's decline-and-return rules added."
 
 operations:
   - id: "mgmt:operation/technical-team-placement/propose-placement-options"

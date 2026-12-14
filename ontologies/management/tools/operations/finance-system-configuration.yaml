@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/finance-system-configuration"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the finance system holds core financial data and runs the books, so it should be an open-source accounting platform Durion runs and configures, not a full-featured SaaS; changes are kept in version control."
 
 operations:
   - id: "mgmt:operation/finance-system-configuration/check-envelope-configuration"

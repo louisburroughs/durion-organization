@@ -14,8 +14,8 @@ contract: "mgmt:catalog/contract/workplace-technology-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): stating requirements and reviewing internal systems is a small document-and-decision workflow that Durion builds at AI-assisted cost on its existing platforms; it needs no product of its own and no subscription."
 
 operations:
   - id: "mgmt:operation/workplace-technology-planning/propose-system-requirements"

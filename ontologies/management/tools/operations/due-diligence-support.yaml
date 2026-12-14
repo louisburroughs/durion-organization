@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/due-diligence-support"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a thin, cheap document-sharing platform with access control and logs serves as the data room, with Durion's own request tracking and answer drafting built on top through its published interfaces; a full-featured investor-relations SaaS is not needed."
 
 operations:
   - id: "mgmt:operation/due-diligence-support/propose-due-diligence-answer"

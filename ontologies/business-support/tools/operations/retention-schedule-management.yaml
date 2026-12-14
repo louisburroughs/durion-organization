@@ -14,8 +14,8 @@ contract: "bss:catalog/contract/retention-schedule-management"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep the schedule in the shared open-source publishing platform Durion runs, with Durion's own link to the hold register; the retention periods that law sets come from outside counsel through Legal, with source, jurisdiction and review trigger."
 
 operations:
   - id: "bss:operation/retention-schedule-management/propose-retention-period"

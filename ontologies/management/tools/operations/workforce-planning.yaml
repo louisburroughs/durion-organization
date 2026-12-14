@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: portfolio and workforce planning workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): planning that ties headcount to Durion's portfolio and budget is distinctive; built in Durion's systems at today's AI-assisted cost, with no added subscription."
 
 operations:
   - id: "mgmt:operation/workforce-planning/read-workforce-plan"

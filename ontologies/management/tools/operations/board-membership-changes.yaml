@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/board-membership-changes"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source records and document platform for the register of directors and officers and add the change steps in Durion's own systems; filings needing legal judgement go through Legal and the registered agent, not into Durion's systems."
 
 operations:
   - id: "mgmt:operation/board-membership-changes/read-board-change"

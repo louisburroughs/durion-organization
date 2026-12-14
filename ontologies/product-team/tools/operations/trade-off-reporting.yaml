@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/trade-off-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): produce trade-off reports from the open-source work-planning platform the team uses, with Durion's own reporting on top; no separate subscription is needed."
 
 operations:
   - id: "pt:operation/trade-off-reporting/propose-trade-off-report"

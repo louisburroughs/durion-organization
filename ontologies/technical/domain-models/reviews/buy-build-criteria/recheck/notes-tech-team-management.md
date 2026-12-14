@@ -1,6 +1,6 @@
 # Recheck notes: Team Management (tech:domain/team-management), class supporting
 
-14 December 2026. Counts: before 10 buy, 9 build, 4 manual... see table; after 14 open_source, 5 build, 5 manual... (counts below).
+14 December 2026. Before: 9 buy, 8 build, 4 manual, 1 not_decided. After: 13 open_source, 4 build, 5 manual.
 
 | capability | was | now | reason |
 | --- | --- | --- | --- |
@@ -26,8 +26,6 @@
 | tmlu-record-keeping | buy | open_source | Personnel-related records stay in Durion's hands. |
 | tmlu-review | manual | manual | Conversation; record store only. |
 | work-coordination | buy | open_source | Same planning platform. |
-
-Totals: before 10 buy, 8 build, 0 open_source, 0 provider_handover, 4 manual... corrected: before = 9 buy, 8 build, 4 manual, 1 not_decided (22 in all? 9+8+4+1 = 22 yes); after = 14 open_source, 4 build, 5 manual... see recount: open_source 13, build 4, manual 5.
 
 ## Questions for The Board
 

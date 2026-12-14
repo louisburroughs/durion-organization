@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/employee-expense-reimbursement"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): expense claims, receipts and policy checks fit an open-source expense or payables module on the ledger Durion runs, with automated policy checks added in Durion's own systems; reimbursement goes through the payment run."
 
 operations:
   - id: "mgmt:operation/employee-expense-reimbursement/record-expense-claim"

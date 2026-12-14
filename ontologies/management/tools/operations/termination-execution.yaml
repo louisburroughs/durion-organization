@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/termination-execution"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): carrying out a termination is a checklist workflow on the same open-source workflow platform as offboarding; final-pay and notice rules depend on state employment law and come from outside experts through Business Support Legal."
 
 operations:
   - id: "mgmt:operation/termination-execution/propose-termination-documents"

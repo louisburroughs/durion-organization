@@ -14,8 +14,8 @@ contract: "mgmt:catalog/contract/workplace-service-management"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): support performance and cost are measured from the open-source help-desk platform Durion runs, with the review measures added in Durion's own systems; no new subscription."
 
 operations:
   - id: "mgmt:operation/workplace-service-management/read-support-performance"

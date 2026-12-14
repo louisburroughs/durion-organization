@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/conflict-of-interest-rule-setting"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish the rule from an open-source documentation platform; the rule is Governance's own, and Delaware-law advice on it comes from an outside expert instructed through Legal, never from Durion's own reading of the law."
 
 operations:
   - id: "mgmt:operation/conflict-of-interest-rule-setting/propose-rule-change"

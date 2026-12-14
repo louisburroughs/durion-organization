@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/standards-proposal-drafting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform holds the drafts; Durion adds its own proposal template and the hand-over to Standards. No new subscription."
 
 operations:
   - id: "tech:operation/standards-proposal-drafting/record-standard-request"

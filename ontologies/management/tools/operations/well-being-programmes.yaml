@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/well-being-programmes"
 mode: "ai-assisted"
 provider: "third-party"
 
-realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: provider_handover
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the graph's provider is third-party; outside well-being providers deliver the programmes, chosen by Organizational well-being and sourced by Procurement, and Durion keeps the hand-over and aggregate results only."
 
 operations:
   - id: "mgmt:operation/well-being-programmes/record-programme"

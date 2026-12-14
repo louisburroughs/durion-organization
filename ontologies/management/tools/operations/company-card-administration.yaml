@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): company cards are issued and held on the card issuer's own platform, which carries the card-data compliance burden (PCI) that Durion cannot match; this is the card-programme counterpart of the specialist-service class, kept to the issuer's portal with spend exported to Durion's ledger, plus an exit plan."
 
 operations:
   - id: "mgmt:operation/company-card-administration/propose-card-issue"
