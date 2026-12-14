@@ -259,3 +259,14 @@ Parts of this touch other agents' sides and need their agreement: the query temp
 - (b) The Technical Team's AI & Agent Engineering domain.
 - (c) The Management Team's Standards subdomain.
 - *Recommendation: (a).* The Technical Team owns practices, not execution. Needs agreement from `pt-product-ontology`.
+
+## The Board's answers (14 December 2026)
+
+These answers settle the open questions above. Where they differ from the Proposals, they prevail.
+
+1. **First user: a future operations tool** that people use to run Durion, not the agents' sessions. The shadow-mode phase runs inside that tool.
+2. **Operations: not yet.** Operations stay out of the graph and the published revision. The first decisions work on domains, capabilities, journeys and terms; operation and tool selection waits until it is needed.
+3. **Open operations: like any other.** Being marked open does not bar an operation. The risk class and the steward's thresholds still apply.
+4. **Steward: the Durion Product Team** approves each decision definition and its thresholds. AI & Agent Engineering keeps the method.
+
+Recorded in the Technical and Product Team domain maps' Decisions from review.
