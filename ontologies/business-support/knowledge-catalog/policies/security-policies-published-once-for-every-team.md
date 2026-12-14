@@ -2,7 +2,7 @@
 id: bss:catalog/policy/security-policies-published-once-for-every-team
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 supersedes:
 graph_nodes: [bss:subdomain/security-policy-risk, bss:capability/security-policy-and-standards]
 rule_kind: application-policy
@@ -14,6 +14,7 @@ sources:
   - ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-19)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-060)
+  - ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md
 ---
 
 # Security policies are published once, for every team, with help to meet them
@@ -33,7 +34,9 @@ Durion's security policies and standards are set in Security policy & risk, publ
 6. **No payment card data** (P-19, bss4-073): Durion holds no payment card data. Card numbers, security codes and other card authentication data stay with the third-party billing provider. They never pass on the row from billing and revenue to Business analytics, and never enter a Durion store, report, log or AI-agent context. What may pass on that row is a provider's reference token, the last four digits and the card type, and only where a report needs it. The same text is point 13 of the [privacy requirements](privacy-requirements-published-once-for-every-team.md).
 7. **A customer's own user accounts at setup** (pt4-060, settled by consent): they are created in the Product Team's Customer environment and data migration (DevOps), under this security policy. Identity & access management covers only Durion people's access.
 
-Beyond points 6 and 7, this entry states no security policy, no standard and no law. The rest of the content of Durion's security policies is not in the repository.
+**Security policies The Board set on 14 December 2026** (`status: draft`), each in an entry of its own: [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) and [Data sent to a hosted AI provider](data-sent-to-a-hosted-ai-provider.md).
+
+Beyond points 6 and 7 and those two entries, this entry states no security policy, no standard and no law. The rest of the content of Durion's security policies is not in the repository.
 
 ## Classification
 
@@ -43,11 +46,14 @@ Beyond points 6 and 7, this entry states no security policy, no standard and no 
 
 - [Privacy requirements are published once, for every team](privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the same pattern for privacy.
 - [Access follows access policy](access-follows-access-policy.md) (Business Support Team, draft): access policies are set in the same subdomain.
+- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team, draft): includes who grants an exception (Security policy & risk, time-limited, with a risk assessment).
+- [Data sent to a hosted AI provider](data-sent-to-a-hosted-ai-provider.md) (Business Support Team, draft).
+- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team, draft).
 - [Workplace technology stays within Business Support's security and access policies](../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft): the Management Team's side.
 
 ## Open questions
 
-1. Whether a team may be granted an interim exception to a published security policy, and by whom. The context map says "non-negotiable"; `bss:journey/policy-non-conformance`, stage 3, records the question as a gap.
+1. Whether a team may be granted an interim exception to a published security policy, and by whom. Settled for the runtime access policy only (The Board, A2, 14 December 2026: Security policy & risk, time-limited, with a recorded risk assessment; [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md), rule 9). The context map says "non-negotiable"; `bss:journey/policy-non-conformance`, stage 3, records the question as a gap.
 2. "Only approved standards bind teams" (Management domain map, Standards). Whether a security *standard* written in Security policy & risk binds as a security policy, or only once incorporated into a technical standard the Management Team approves (`bss:journey/security-policy-lifecycle`, stage 4), is not reconciled.
 3. No context-map row carries the security policies to the Management Team: the Business Support context map sends "security policies" to Product Teams and the Technical Team only. The Management Team's Workplace technology & support works within them by its own domain map.
 4. Who signs off a security policy before publication is not decided (`bss:journey/security-policy-lifecycle`, stage 3, gap).

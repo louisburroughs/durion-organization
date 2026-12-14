@@ -2,7 +2,7 @@
 id: bss:catalog/policy/privacy-requirements-published-once-for-every-team
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 supersedes:
 graph_nodes: [bss:subdomain/privacy-data-protection, bss:capability/privacy-requirements-publication]
 rule_kind: application-policy
@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-047, bss4-057, tech4-064)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-14, P-21, P-26, R-06, C-02)
   - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-041, pt5-059, X16)
+  - ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md
 ---
 
 # Privacy requirements are published once, for every team, with help to meet them
@@ -54,7 +55,9 @@ Durion's privacy requirements are set in Privacy & data protection, published on
 16. **Public data about an identifiable person stays out of a tools-development sandbox** (P-21 A, tech5-067): public data that relates to an identifiable person counts as personal data there and does not enter; only public data that relates to no person may enter. This narrows "public data" in open question 6. Canadian federal law: it is, outside a few listed kinds, and even those stay personal information (`tech:rag/research-note-public-data-about-people-california-and-canada`, finding 2). Needs evidence: US federal and state law. For California only a search summary is held, which says some publicly available information is excluded from "personal information" (same note, finding 1).
 17. **A vendor may be one individual** (C-02 A, bss5-061): a sole trader is recorded by trading name only (bss4-054), and the privacy requirements apply to that vendor record.
 
-This entry states no privacy requirement and no law beyond points 9 to 17, which are Durion's own rules, not statements of US, Canadian or any other law. Which privacy laws bind Durion, in which US states and whether in Canada, is not recorded in the repository; nothing here is a statement of US, Canadian or any other law.
+**Privacy rules The Board set on 14 December 2026** (`status: draft`), each in an entry of its own: what may go to a hosted AI provider, personal data only masked ([Data sent to a hosted AI provider](data-sent-to-a-hosted-ai-provider.md)), and what an AI agent log may hold and how long it is kept ([AI agent log retention](ai-agent-log-retention.md)).
+
+This entry states no privacy requirement and no law beyond points 9 to 17 and those two entries, which are Durion's own rules, not statements of US, Canadian or any other law. Which privacy laws bind Durion, in which US states and whether in Canada, is not recorded in the repository; nothing here is a statement of US, Canadian or any other law.
 
 ## Classification
 
@@ -64,6 +67,9 @@ This entry states no privacy requirement and no law beyond points 9 to 17, which
 
 - [Obligations are published once, for every domain](../../../management/knowledge-catalog/policies/obligations-published-once-for-every-domain.md) (Management Team, draft): the obligations that bind the corporation sit in Compliance. How its "published once" and this one fit together is an open question below.
 - [Access follows access policy](access-follows-access-policy.md) (Business Support Team, draft): the same pattern for access.
+- [Data sent to a hosted AI provider](data-sent-to-a-hosted-ai-provider.md) (Business Support Team, draft).
+- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team, draft).
+- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team, draft).
 
 ## Open questions
 

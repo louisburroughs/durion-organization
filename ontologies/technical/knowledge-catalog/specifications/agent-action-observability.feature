@@ -11,7 +11,9 @@
 #          ontologies/business-support/domain-models/journey-map.md (Giving an AI agent or service an identity and
 #          access, stage 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7),
+#          ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime
+#          policies, The Board, 14 December 2026)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
@@ -56,6 +58,30 @@ Feature: Agent action observability
     When the retention schedule or a legal hold reaches the agent's logs
     Then the Product Team holding the logs carries out the rules that Records management & retention sets
     And the Technical Team sets no retention period and disposes of no agent log
+
+  # Business Support runtime policies, The Board, 14 December 2026 (C1 to C3; record ids only; fix 5).
+  Scenario: Agent logs are deleted by age, each class by its own period
+    Given a Product Team runs an AI agent and keeps its logs with the offered tooling
+    And Records management & retention has set the period of each log class: decision logs 13 months, allowed request text 30 days, security-incident logs their own period of at least 2 years
+    When an AI agent proposes to delete the entries of a class that are past its period and under no legal hold
+    And the team's Site reliability engineer approves the disposal
+    Then those entries are deleted
+    And no entry is deleted before its period has passed or without that approval
+    And the tooling sets no period of its own
+
+  Scenario: A legal hold pauses the deletion of agent logs
+    Given Records management & retention has placed a legal hold on agent logs a Product Team keeps
+    And the team's Site reliability engineer has recorded the hold
+    When the entries it covers pass their period
+    Then they are not deleted
+    And they are deleted by age again only once the team records that the hold is lifted
+
+  Scenario: Each disposal of agent logs is recorded
+    Given a disposal of agent logs has been approved and carried out
+    When the disposal is recorded
+    Then the record gives its date, the log class, the number of entries deleted, the holding team and the holds that kept entries back
+    And Records management & retention can read it
+    And neither the logs nor the record hold names, contacts or request text, only record ids
 
   Scenario: Offered tooling binds no team
     Given agent observability tooling is offered
