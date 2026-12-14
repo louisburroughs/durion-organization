@@ -110,7 +110,7 @@ Domain agents run at `inherit`, the main session's model. Model choice per run, 
 
 ## Network allow-list
 
-Every host the agents may research (118). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
+Every host the agents may research (125). Edit `research-sources.yaml`, then re-run `scripts/generate_agents.py`.
 
 | Host | Source | Kind |
 | --- | --- | --- |
@@ -129,7 +129,9 @@ Every host the agents may research (118). Edit `research-sources.yaml`, then re-
 | `delcode.delaware.gov` | Delaware Code (company law: votes, conflicts of interest) | regulator |
 | `dl.acm.org` | ACM Digital Library | research |
 | `docs.claude.com` | Claude / Anthropic API documentation | vendor-docs |
+| `docs.pydantic.dev` | Pydantic documentation | vendor-docs |
 | `docs.stripe.com` | Stripe documentation (billing, tax, revenue recognition) | vendor-docs |
+| `docs.typesafe.ai` | TypeSafe documentation (Jev API) | vendor-docs |
 | `dora.dev` | DORA (delivery performance research) | research |
 | `ethics.gc.ca` | Panel on Research Ethics (TCPS2, research with people) | regulator |
 | `eur-lex.europa.eu` | EUR-Lex (GDPR, EU AI Act and other EU law) | regulator |
@@ -140,6 +142,7 @@ Every host the agents may research (118). Edit `research-sources.yaml`, then re-
 | `iapp.org` | IAPP (global privacy law comparisons) | professional-body |
 | `iccwbo.org` | International Chamber of Commerce (Incoterms, arbitration and mediation rules) | professional-body |
 | `ico.org.uk` | UK Information Commissioner's Office | regulator |
+| `jena.apache.org` | Apache Jena documentation (SPARQL, SHACL, Fuseki, TDB) | vendor-docs |
 | `json-schema.org` | JSON Schema | standards-body |
 | `laws-lois.justice.gc.ca` | Justice Laws Website (Canadian federal statutes) | regulator |
 | `martinfowler.com` | Martin Fowler (bounded contexts, architecture) | practitioner |
@@ -147,11 +150,14 @@ Every host the agents may research (118). Edit `research-sources.yaml`, then re-
 | `neo4j.com` | Neo4j graph documentation | vendor-docs |
 | `nvd.nist.gov` | National Vulnerability Database | standards-body |
 | `ofac.treasury.gov` | US OFAC sanctions | regulator |
+| `ollama.com` | Ollama (local model serving, model library) | vendor-docs |
 | `opensource.org` | Open Source Initiative (licences) | standards-body |
 | `opentelemetry.io` | OpenTelemetry | standards-body |
 | `owasp.github.io` | OWASP project pages (owasp.org redirects here; added by The Board 11 December 2026) | standards-body |
 | `owasp.org` | OWASP (ASVS, Top 10, LLM Top 10) | standards-body |
 | `protege.stanford.edu` | Protégé ontology editor | vendor-docs |
+| `pydantic.dev` | Pydantic (documentation and project site) | vendor-docs |
+| `rdflib.readthedocs.io` | RDFLib documentation | vendor-docs |
 | `reinventingorganizationswiki.com` | Reinventing Organizations wiki (self-managing organizations) | practitioner |
 | `research.google` | Google Research publications | research |
 | `schema.org` | Schema.org vocabulary | standards-body |
@@ -160,6 +166,7 @@ Every host the agents may research (118). Edit `research-sources.yaml`, then re-
 | `spec.openapis.org` | OpenAPI Specification | standards-body |
 | `sre.google` | Google SRE books (SLOs, incident response) | practitioner |
 | `taxation-customs.ec.europa.eu` | European Commission Taxation and Customs (EU VAT, OSS) | regulator |
+| `typesafe.ai` | TypeSafe (Jev decision model: product, privacy and data terms) | vendor-docs |
 | `uncitral.un.org` | UNCITRAL (CISG, e-commerce, Singapore Mediation Convention) | standards-body |
 | `unctad.org` | UNCTAD (global data-protection and e-commerce legislation trackers) | research |
 | `www.acm.org` | ACM (computing profession, curricula) | professional-body |

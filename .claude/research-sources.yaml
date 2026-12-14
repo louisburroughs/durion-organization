@@ -113,6 +113,13 @@ hosts:
   docs.claude.com:               {name: "Claude / Anthropic API documentation", kind: vendor-docs}
   www.anthropic.com:             {name: "Anthropic research and engineering posts", kind: research}
   huggingface.co:                {name: "Hugging Face (models, datasets, papers)", kind: research}
+  rdflib.readthedocs.io:         {name: "RDFLib documentation", kind: vendor-docs}
+  jena.apache.org:               {name: "Apache Jena documentation (SPARQL, SHACL, Fuseki, TDB)", kind: vendor-docs}
+  docs.pydantic.dev:             {name: "Pydantic documentation", kind: vendor-docs}
+  pydantic.dev:                  {name: "Pydantic (documentation and project site)", kind: vendor-docs}
+  typesafe.ai:                   {name: "TypeSafe (Jev decision model: product, privacy and data terms)", kind: vendor-docs}
+  docs.typesafe.ai:              {name: "TypeSafe documentation (Jev API)", kind: vendor-docs}
+  ollama.com:                    {name: "Ollama (local model serving, model library)", kind: vendor-docs}
 
   # Architecture and delivery
   c4model.com:                   {name: "C4 model for software architecture", kind: practitioner}
@@ -186,8 +193,8 @@ agents:
 
   # Technical Team
   tech-experimentation-innovation: [arxiv.org, dl.acm.org, research.google, huggingface.co, www.anthropic.com]
-  tech-knowledge-engineering: [www.w3.org, schema.org, json-schema.org, yaml.org, protege.stanford.edu, neo4j.com, arxiv.org, cucumber.io, ethics.gc.ca]
-  tech-ai-agent-engineering: [modelcontextprotocol.io, docs.claude.com, www.anthropic.com, arxiv.org, huggingface.co, www.nist.gov, owasp.org, owasp.github.io, eur-lex.europa.eu, commission.europa.eu]
+  tech-knowledge-engineering: [www.w3.org, schema.org, json-schema.org, yaml.org, protege.stanford.edu, neo4j.com, arxiv.org, cucumber.io, ethics.gc.ca, rdflib.readthedocs.io, jena.apache.org, docs.pydantic.dev, pydantic.dev]
+  tech-ai-agent-engineering: [modelcontextprotocol.io, docs.claude.com, www.anthropic.com, arxiv.org, huggingface.co, www.nist.gov, owasp.org, owasp.github.io, eur-lex.europa.eu, commission.europa.eu, typesafe.ai, docs.typesafe.ai, ollama.com, docs.pydantic.dev, pydantic.dev]
   tech-architecture-standards: [c4model.com, adr.github.io, spec.openapis.org, 12factor.net, semver.org, www.iso.org, json-schema.org, www.bis.gov, www.gov.uk]
   tech-delivery-practices-tooling: [dora.dev, sre.google, opentelemetry.io, cucumber.io, www.conventionalcommits.org, semver.org, owasp.org, owasp.github.io, docs.stripe.com]
   tech-talent-development: [www.acm.org, www.td.org, www.bls.gov, www.ilo.org]
