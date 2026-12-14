@@ -24,6 +24,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-036)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047)
+  - ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026)
 ---
 
 # Production AI agent oversight
@@ -74,6 +75,8 @@ Settled by a recorded decision or a catalog rule:
 
 - **Legal holds** reach AI agent logs ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)): a log under a hold is not disposed of.
 - **Agent logs are disposed of here** (open register 2, pt2-047, Board answer 7, decided 10 December 2026): entries in the AI agent's action trail are disposed of in this capability at the end of their retention period. It keeps its `requires` edges to `bss:capability/retention-schedule-management` and `bss:capability/legal-hold-handling` and its stage 5 use in `bss:journey/retention-and-disposal-cycle`; [Backup and restore operation](backup-and-restore-operation.md) covers trail entries only as part of a backup it disposes of; evidence of disposal still goes to `bss:capability/records-disposal`.
+- **The action trail holds record ids only** (Business Support runtime policies, The Board, 14 December 2026): never names, contacts or request text. It stays under the access policy, the retention periods and de-identification before review.
+- **SRE keeps and disposes of agent logs** (Business Support runtime policies, The Board, 14 December 2026): it deletes by age, pauses deletion for a legal hold and records each disposal. The periods are: decision logs 13 months; allowed request text 30 days; security-incident logs their own period, set by Records management & retention, never less than 2 years.
 - **The rule an agent acted on is corrected elsewhere**, in Catalog stewardship & change control (graph edge; `pt:journey/ai-agent-misbehaviour`, stage 4).
 - **Model providers are watched by the Technical Team**, not here ([`tech:catalog/policy/model-providers-watched-in-automation-agent-tooling`](../../../technical/knowledge-catalog/policies/model-providers-watched-in-automation-agent-tooling.md)).
 
