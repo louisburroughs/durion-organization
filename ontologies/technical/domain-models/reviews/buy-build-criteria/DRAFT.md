@@ -141,13 +141,13 @@ The inputs settle the old question on cost (judge on today's AI marketplace; fig
 
 *Recommendation: A.* It matches conflict 22 (the choice binds on technical fit) and keeps money where it is already controlled. For a Product Team's own product, the Product Team decides in every option.
 
-**Question 2. Outside the specialist-service class, how is SaaS use kept in check, and how does the class grow?** (Inputs 3 and 5, criterion 4.)
+**Question 2. Who keeps the register of the corporation's subscriptions?** (Cross-team conflict: it changes a capability's owner.)
 
-- A. A SaaS outside the class needs a reason when it **holds core data or runs a core workflow** that Durion cannot take out and run elsewhere within a stated time; every new subscription is reviewed against a **register of Durion's subscriptions** (the Recommendation and adoption register could hold it). Work joins the class by a recorded Board decision, proposed by Component sourcing with Business Support's Data Management & Security for security work.
-- B. As A, but with a **cap on the number of subscriptions**, set with the first operating budget; work joins the class the same way.
-- C. Any full-featured SaaS outside the class needs a reason, with no further test; the class stays at billing and identity and access management until The Board adds to it.
+- A. **Procurement (Management Team)** keeps it, because a subscription's renewal date, notice period, cost and contract holder are procurement records. The Technical Team's Recommendation and adoption register points to it for the technical dependency.
+- B. **The Technical Team** keeps it inside the Recommendation and adoption register, and Procurement reads it.
+- C. Two registers: Procurement keeps the commercial facts, the Technical Team keeps the dependency facts, linked by vendor.
 
-*Recommendation: A.* It tests what makes leaving hard, makes the number of subscriptions visible without a fixed cap, and keeps the class open to work like it. Needs agreement from `bss-data-management-security` (security work) and `mgmt-shared-operations` (Procurement holds the corporation's subscriptions).
+*Recommendation: A.* The commercial facts are Procurement's, and the Technical Team keeps no contracts (conflict 22). Needs agreement from `mgmt-shared-operations`.
 
 **Question 3. How are the 695 proposals rechecked?**
 
