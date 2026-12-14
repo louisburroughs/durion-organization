@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/service-level-performance-reporting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): use the reporting of the open-source service desk platform, with Durion's own report layout added in Durion's systems; the data stays in Durion's hands."
 
 operations:
   - id: "bss:operation/service-level-performance-reporting/issue-performance-report"

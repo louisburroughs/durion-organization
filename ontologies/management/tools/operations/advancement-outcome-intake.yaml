@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/advancement-outcome-intake"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small intake of the Technical Team's advancement outcomes into the people record; building it at today's AI-assisted cost is cheaper than adapting a platform, and it adds no subscription."
 
 operations:
   - id: "mgmt:operation/advancement-outcome-intake/record-outcome"

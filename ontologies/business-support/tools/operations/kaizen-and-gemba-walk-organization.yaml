@@ -20,8 +20,8 @@ mode: "ai-assisted"
 mode_secondary: ["ai-autonomous"]
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed from buy. Scheduling walks and sending invitations is plain planning work, so use an open-source calendar or work-planning platform that Durion runs, shared with the team work planning application if one is chosen; a separate hosted product would only add a subscription."
 
 operations:
   - id: "bss:operation/kaizen-and-gemba-walk-organization/request-walk"

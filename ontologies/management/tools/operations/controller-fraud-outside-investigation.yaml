@@ -20,7 +20,7 @@ mode: "human-only"
 provider: "third-party"
 
 realization: manual
-realization_note: "Realization manual confirmed by The Board on 9 December 2026 (CONFIRMATIONS.md point 21)."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual as The Board confirmed on 9 December 2026 (CONFIRMATIONS.md point 21); the work is human-only judgement and an outside investigator is engaged by people, so no tool is needed and the third-party provider is the investigator, not a system."
 
 operations:
   - id: "mgmt:operation/controller-fraud-outside-investigation/hand-over-engagement-request"

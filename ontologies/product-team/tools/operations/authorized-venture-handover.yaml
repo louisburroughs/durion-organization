@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/authorized-venture-handover"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a venture proposal workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow and document platform carries the hand-over steps and record; Durion adds the venture hand-over rules in its own systems. Core domain, so no full-featured SaaS holding core data."
 
 operations:
   - id: "pt:operation/authorized-venture-handover/propose-venture-handover-material"

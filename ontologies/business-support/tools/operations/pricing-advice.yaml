@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): build. Pricing options within the published team pricing limit are distinctive behaviour with no platform that does the job; AI-assisted building is cheap and it is a small piece, run beside the team budget application's data. Advice only, approved by a person; no legal judgement is given."
 
 operations:
   - id: "bss:operation/pricing-advice/propose-pricing-options"

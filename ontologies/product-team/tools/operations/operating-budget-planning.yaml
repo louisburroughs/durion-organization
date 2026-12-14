@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/operating-budget-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: budgeting and financial planning, connected to the accounting system."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source budgeting and planning platform connected to the accounting system, with Durion's hiring-fit check and approval steps added in its own systems; a planning SaaS would hold core budget data and add a subscription."
 
 operations:
   - id: "pt:operation/operating-budget-planning/check-hire-budget-fit"

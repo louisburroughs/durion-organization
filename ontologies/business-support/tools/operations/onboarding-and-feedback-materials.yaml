@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/onboarding-and-feedback-materials"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the same open-source content publishing platform as the other people-practice materials, with Durion's release and change-notice behaviour added in its own systems."
 
 operations:
   - id: "bss:operation/onboarding-and-feedback-materials/propose-materials-release"

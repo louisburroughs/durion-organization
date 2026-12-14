@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/capacity-and-cost-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source metrics and cost-reporting tooling with the team's own planning model added; a human approves the plan, so no full-featured SaaS is needed."
 
 operations:
   - id: "pt:operation/capacity-and-cost-planning/propose-capacity-plan"

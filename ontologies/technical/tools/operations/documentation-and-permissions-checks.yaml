@@ -22,7 +22,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the checks encode Durion's own rules for missing or stale documentation and permissions, which no platform offers; small, cheap to build with AI assistance, and run on the open-source pipeline platform."
 
 operations:
   - id: "tech:operation/documentation-and-permissions-checks/propose-check-rules"

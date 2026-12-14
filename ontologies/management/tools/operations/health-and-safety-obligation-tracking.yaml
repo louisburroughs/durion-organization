@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/health-and-safety-obligation-tracking"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source records and tracking platform for the compliance obligations and filings application and add the obligation tracking and reporting in Durion's own systems; the obligations themselves come from the published register, not from the tool."
 
 operations:
   - id: "mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"

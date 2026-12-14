@@ -14,8 +14,8 @@ contract: "bss:catalog/contract/people-practice-materials-feedback"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "No sourcing proposal made for this capability; a publishing application is likely."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): feedback is collected through the form and comment features of the open-source publishing platform that holds the materials; no separate product."
 
 operations:
   - id: "bss:operation/people-practice-materials-feedback/record-materials-feedback"

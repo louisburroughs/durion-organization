@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/expense-advice"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open_source. Uses the same open-source data and reporting platform as the team budget application, with Durion's advice behaviour and the advisor's review step added in its own systems. No new subscription."
 
 operations:
   - id: "bss:operation/expense-advice/propose-expense-advice"

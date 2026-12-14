@@ -20,8 +20,8 @@ contract: "bss:catalog/contract/vendor-performance-review-guidance"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): generic guidance work, so an open-source request-desk platform is adopted and Durion adds the guidance content and tailoring in its own systems; no full-featured SaaS subscription."
 
 operations:
   - id: "bss:operation/vendor-performance-review-guidance/issue-vendor-performance-review-guidance"

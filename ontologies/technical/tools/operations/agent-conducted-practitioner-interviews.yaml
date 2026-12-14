@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/agent-conducted-practitioner-interviews"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source form, scheduling and transcription platform that Durion runs, so interview recordings and consent records stay in Durion's hands, and add the interviewing agent and consent handling in Durion's own systems; a full-featured SaaS would add a subscription and hold personal data."
 
 operations:
   - id: "tech:operation/agent-conducted-practitioner-interviews/propose-agent-interview-method"

@@ -13,7 +13,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): helping a team engage a partner is low-volume, person-to-person help; requests use the shared service request desk and no component is needed. Any contract terms go to Legal, not this tool."
 
 operations:
   - id: "bss:operation/recruiting-partner-engagement-support/request-engagement-support"

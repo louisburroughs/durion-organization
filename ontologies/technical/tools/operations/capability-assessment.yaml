@@ -10,8 +10,8 @@ contract: "tech:catalog/contract/capability-assessment"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source forms and workflow platform that Durion runs for the talent development workspace, with the assessment's own scales and records added in Durion's systems; assessments are personal data, so they stay in Durion's hands."
 
 operations:
   - id: "tech:operation/capability-assessment/check-assessment-readiness"

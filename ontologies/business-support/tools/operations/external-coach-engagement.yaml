@@ -16,7 +16,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider hand-over. The work is done by an outside coaching provider whose expertise Durion does not hold (graph provider: third-party); Durion only records the scoped need and what comes back, and Procurement buys and signs."
 
 operations:
   - id: "bss:operation/external-coach-engagement/record-need-scope"

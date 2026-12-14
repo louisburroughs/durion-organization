@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/customer-breach-notice-delivery"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Not yet reviewed by Component sourcing: realization left to Component sourcing (confirmed by The Board on 9 December 2026, point 16; open register 2, pt2-061)."
+realization: provider_handover
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): what a breach notice must say, to whom and by when turns on privacy and breach-notification law that varies by state and may change, so outside counsel instructed through Business Support Legal gives the rule; Durion keeps the duty and sends the notice with its ordinary tools."
 
 operations:
   - id: "pt:operation/customer-breach-notice-delivery/issue-breach-notice"

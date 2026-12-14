@@ -23,8 +23,8 @@ contract: "bss:catalog/contract/vendor-security-requirements-guidance"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): this only explains published requirements (the vendor check sits in Security policy and risk), so an open-source request-desk platform is adopted and Durion adds the explanation and checklist help; the security requirements themselves stay Business Support's own policy."
 
 operations:
   - id: "bss:operation/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements"

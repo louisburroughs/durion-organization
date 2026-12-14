@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/hiring-and-interviewing-training"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: intranet / controlled-document publishing (or a learning-content module of it)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source controlled-document and content publishing platform with versioned releases; Durion adds the release notices and the link to the role and pay frameworks in its own systems. No full-featured learning SaaS."
 
 operations:
   - id: "bss:operation/hiring-and-interviewing-training/propose-materials-release"

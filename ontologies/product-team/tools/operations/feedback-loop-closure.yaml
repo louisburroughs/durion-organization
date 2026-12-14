@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/feedback-loop-closure"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): replies and status links to the customer run on the same open-source feedback and support platform, with Durion's approval step added."
 
 operations:
   - id: "pt:operation/feedback-loop-closure/propose-feedback-reply"

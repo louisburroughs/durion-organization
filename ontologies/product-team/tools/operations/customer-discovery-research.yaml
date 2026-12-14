@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/customer-discovery-research"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source research repository (notes, recordings, tagging) that Durion runs keeps research data in its own hands and adds no subscription."
 
 operations:
   - id: "pt:operation/customer-discovery-research/record-research-question"

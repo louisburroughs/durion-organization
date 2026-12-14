@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/roadmap-prioritization"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source work planning platform, with Durion's prioritization behaviour added in its own systems. The roadmap is core work in a core domain, so a full-featured SaaS holding it is avoided, along with one more subscription."
 
 operations:
   - id: "pt:operation/roadmap-prioritization/record-prioritization-proposal"

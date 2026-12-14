@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/product-p-l-reporting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open_source. Deterministic reporting is what open-source reporting and business-intelligence platforms do; Durion runs one and adds the report definitions. A full-featured SaaS would hold team finance data and add a subscription."
 
 operations:
   - id: "bss:operation/product-p-l-reporting/record-product-p-l-view"

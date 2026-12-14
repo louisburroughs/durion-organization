@@ -21,7 +21,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual. The capability is human-only and confidential, so no AI agent or hosted service may touch it; the coach works with ordinary tools and the request arrives through the existing service request intake."
 
 operations:
   - id: "bss:operation/disagreement-mediation/record-conflict-coaching-request"

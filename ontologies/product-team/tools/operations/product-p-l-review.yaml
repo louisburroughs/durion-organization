@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/product-p-l-review"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the same open-source reporting platform as the team budget application, with the product P&L view built on it; the P&L is core finance data Durion should hold itself."
 
 operations:
   - id: "pt:operation/product-p-l-review/read-explained-p-l"

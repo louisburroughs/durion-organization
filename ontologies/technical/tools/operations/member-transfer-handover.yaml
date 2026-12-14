@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/member-transfer-handover"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a handover checklist and record is workflow, which the open-source workflow platform of the talent development workspace covers; the receiving team's selection stays with that team and the hand-over rules are added in Durion's systems."
 
 operations:
   - id: "tech:operation/member-transfer-handover/propose-hand-over-summary"

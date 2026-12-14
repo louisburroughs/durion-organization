@@ -16,8 +16,8 @@ contract: "tech:catalog/contract/graduate-intake"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): intake of a cohort is forms and case tracking, which the open-source workflow platform of the talent development workspace does; the Technical Team's own intake rules are added in Durion's systems."
 
 operations:
   - id: "tech:operation/graduate-intake/record-graduate-received"

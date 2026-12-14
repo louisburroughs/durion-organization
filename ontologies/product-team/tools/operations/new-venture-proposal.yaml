@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/new-venture-proposal"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a venture proposal workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow and document platform carries the proposal; Durion adds the proposal structure in its own systems."
 
 operations:
   - id: "pt:operation/new-venture-proposal/propose-venture-proposal"

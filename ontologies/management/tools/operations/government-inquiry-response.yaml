@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/government-inquiry-response"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source case and records platform for the compliance obligations and filings application and add the single point of contact and legal hold handling in Durion's own systems; legal judgement on the response comes from Business Support Legal and outside counsel, not from the tool."
 
 operations:
   - id: "mgmt:operation/government-inquiry-response/record-inquiry"

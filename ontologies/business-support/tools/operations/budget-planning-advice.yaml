@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): build. The advice is Durion's own distinctive behaviour (reviewing a team's draft budget against its results) and a small AI-assisted piece, drafted as proposed advice and approved by a person. It reads the shared team budget application's data and adds no subscription."
 
 operations:
   - id: "bss:operation/budget-planning-advice/propose-budget-advice"

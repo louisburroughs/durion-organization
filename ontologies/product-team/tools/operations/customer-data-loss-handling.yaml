@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/customer-data-loss-handling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the recovery work uses open-source operations tooling in the product's environment; any legal duty to notify is not built here and goes to Legal for an outside expert."
 
 operations:
   - id: "pt:operation/customer-data-loss-handling/record-data-loss"

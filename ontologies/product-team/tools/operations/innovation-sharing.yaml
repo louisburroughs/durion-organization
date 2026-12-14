@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/innovation-sharing"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source records platform, shared with the Technical Team's lab register, with Durion's sharing behaviour added in its own systems. Building a register from nothing is not needed when a sound platform exists."
 
 operations:
   - id: "pt:operation/innovation-sharing/propose-innovation-write-up"

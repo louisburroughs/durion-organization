@@ -16,8 +16,8 @@ contract: "tech:catalog/contract/advancement-and-transfer-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source reporting tool over the talent development workspace's records, which Durion runs, so the personal data stays in Durion's hands; supporting domain, so adopt and extend rather than build; the figures it shows are built in Durion's own systems."
 
 operations:
   - id: "tech:operation/advancement-and-transfer-reporting/list-outcomes-to-report"

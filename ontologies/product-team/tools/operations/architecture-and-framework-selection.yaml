@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/architecture-and-framework-selection"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): decision records kept in the team's code repository on an open-source documentation and repository platform; only the team's own selection record is added."
 
 operations:
   - id: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"

@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/cost-driver-analysis"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open_source. Runs on the same open-source data and reporting platform as the team budget application; Durion adds the analysis and its proposed-advice step in its own systems. Team books are finance data, so no full-featured SaaS and no extra subscription."
 
 operations:
   - id: "bss:operation/cost-driver-analysis/propose-cost-driver-analysis"

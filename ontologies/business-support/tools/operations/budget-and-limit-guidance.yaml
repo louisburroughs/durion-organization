@@ -20,8 +20,8 @@ contract: "bss:catalog/contract/budget-and-limit-guidance"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): generic domain, so an open-source budgeting or workflow platform is adopted and Durion adds the budget-and-limit check and the advice drafting in its own systems; a full-featured SaaS would hold team budget data and add a subscription."
 
 operations:
   - id: "bss:operation/budget-and-limit-guidance/check-fit-within-budget-and-limits"

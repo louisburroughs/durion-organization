@@ -36,7 +36,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only; the team reaches consensus by talking, and the decision itself is kept by the decision log capability."
 
 operations:
   - id: "bss:operation/consensus-decision-making/request-team-decision"

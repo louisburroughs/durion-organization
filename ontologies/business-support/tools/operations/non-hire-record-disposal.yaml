@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/non-hire-record-disposal"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (retention and disposal of candidate records)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): disposal runs in the same open-source applicant tracking platform that holds the records, as a deterministic rule; the schedule itself comes from Records management and retention (and the law behind it from Legal), not from this tool."
 
 operations:
   - id: "bss:operation/non-hire-record-disposal/record-end-of-hiring"

@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/adopter-fault-notification"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source issue-tracking and notification platform can hold faults and notify adopters; Durion adds its own adopter and innovation links in its own systems, with no new subscription."
 
 operations:
   - id: "tech:operation/adopter-fault-notification/propose-adopter-fault-warning"

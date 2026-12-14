@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/automated-testing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's code repository and delivery pipeline."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source test frameworks and an open-source pipeline runner; a deterministic job with no need for a full-featured SaaS or an added subscription."
 
 operations:
   - id: "pt:operation/automated-testing/record-test-run"

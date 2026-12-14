@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/accessibility-design"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product design workspace."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source design and accessibility-checking platform, with the team's own accessibility rules added in its own systems; no new subscription."
 
 operations:
   - id: "pt:operation/accessibility-design/check-design-accessibility"

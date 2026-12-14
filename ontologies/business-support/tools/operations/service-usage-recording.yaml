@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/service-usage-recording"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, deterministic record of requests per team, fed from the request desk; building it costs less with AI assistance than adapting a platform, and it keeps the usage data in Durion's hands."
 
 operations:
   - id: "bss:operation/service-usage-recording/record-service-usage"

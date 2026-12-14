@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/advancement-criteria-definition"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform that Durion runs, holding the published criteria and their versions; a full-featured hosted product would add a subscription and hold the criteria outside Durion, which the criteria resist in a supporting domain."
 
 operations:
   - id: "tech:operation/advancement-criteria-definition/propose-criteria"
