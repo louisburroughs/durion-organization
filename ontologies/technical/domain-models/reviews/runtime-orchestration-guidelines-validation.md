@@ -9,6 +9,15 @@ version: 0.1.0
 
 The Board wants the guidelines in [`guidelines/product-ontology/`](../../../../guidelines/product-ontology/README.md) to carry what the [runtime orchestration proposal](../../rag/sources/architecture-proposals/ontology-driven-ai-orchestration-v2.md) adds, starting with guide 5 (contracts and tools) and guide 8 (how to build). The comparison already made is in the [addendum](semantic-tooling-addendum-runtime-orchestration.md). This note lists the steps that must be finished before any guideline text changes. **It changes no guideline and records no decision.**
 
+## Status (14 December 2026)
+
+Steps 1 to 4 and 7 are done; steps 5 and 6 were covered inside step 3.
+
+- **Step 1:** the research note [`tech:rag/research-note-runtime-orchestration-primary-sources`](../../rag/sources/research-notes/runtime-orchestration-primary-sources.md).
+- **Steps 3, 5 and 6:** the Technical agents' consensus, in [`runtime-orchestration/`](runtime-orchestration/OUTCOME.md) (the brief, the ledger, two rounds, the outcome). Each member sorted the proposal's open decisions in its round-1 file.
+- **Step 4:** the consistency review, [`runtime-orchestration/STEP-4.md`](runtime-orchestration/STEP-4.md).
+- **Steps 2 and 7:** The Board confirmed the outcome on 14 December 2026, chose rule 26's wording and the review's fixes (Technical domain map, Decisions from review), and decided the scripts' exit codes for Governance (Management domain map). The guideline wording still needs Standards.
+
 ## Why validation comes first
 
 Three rules of this repository set the bar:

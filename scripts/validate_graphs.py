@@ -30,6 +30,9 @@ from rdflib import Graph
 import export_rdf as ex
 import models
 import validate_shapes as vs
+import check_result
+
+check_result.install()   # a crash exits 2 (could not run), never 1 (findings)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 root = ROOT / "ontologies"

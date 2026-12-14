@@ -19,6 +19,7 @@ jobs:
   # output from the others. The report-only checks that never fail CI each run in their own job below.
   checks:
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30   # a run that times out could not run; it is not a run with findings (The Board, for Governance, 14 December 2026)
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +55,7 @@ jobs:
   rdf-export:
     # Report only, as Governance decided for a new check of this kind (11 December 2026).
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30   # a run that times out could not run; it is not a run with findings (The Board, for Governance, 14 December 2026)
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -71,6 +73,7 @@ jobs:
     # new check it is a report that never fails CI (Governance, 11 December 2026). Only the published export is
     # loaded, never the private tool-design or catalog facts.
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30   # a run that times out could not run; it is not a run with findings (The Board, for Governance, 14 December 2026)
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -90,6 +93,7 @@ jobs:
     # rules S1 to S6 became errors on 13 December 2026 (The Board, for Governance) and fail CI through
     # validate_graphs.py; the contract-table checks (G1, G2), new that day, are warnings.
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30   # a run that times out could not run; it is not a run with findings (The Board, for Governance, 14 December 2026)
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -99,7 +103,19 @@ jobs:
       - name: Install PyYAML, jsonschema, Pydantic, rdflib and pySHACL
         run: python -m pip install pyyaml jsonschema "pydantic==2.13.5" "rdflib==7.6.0" "pyshacl==0.40.2"
       - name: SHACL shapes over the graphs, the catalogs and the tool designs (warnings, report only)
-        run: python scripts/validate_shapes.py
+        # Exit 0 passed, 1 findings, 2 could not run (scripts/check_result.py; The Board, for Governance,
+        # 14 December 2026). The job never fails CI, so the result is written to the job summary.
+        run: |
+          set +e
+          python scripts/validate_shapes.py
+          code=$?
+          case $code in
+            0) result="passed" ;;
+            1) result="findings" ;;
+            *) result="could not run (exit $code)" ;;
+          esac
+          echo "SHACL shapes: $result (the shapes run on the asserted graph only, with no inference)" >> "$GITHUB_STEP_SUMMARY"
+          exit $code
 
   seeded-faults:
     # The graph checks (groups A to D), the catalog checks (E) and the tool-design checks (F) are SHACL shapes
@@ -113,6 +129,7 @@ jobs:
     # one step per group so each result shows (AI & Agent Engineering's condition for retiring group F).
     # The faults are shared by four parallel jobs (--shard K/4).
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30   # a run that times out could not run; it is not a run with findings (The Board, for Governance, 14 December 2026)
     continue-on-error: true
     strategy:
       fail-fast: false
@@ -144,6 +161,7 @@ jobs:
     # The results of the competency queries never fail CI and run in their own job (Governance, 11 December
     # 2026). A difference goes to the question's owning agent; the recorded results are never changed by it.
     runs-on: ${{ vars.CI_RUNNER != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30   # a run that times out could not run; it is not a run with findings (The Board, for Governance, 14 December 2026)
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4

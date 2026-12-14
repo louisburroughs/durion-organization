@@ -1,3 +1,4 @@
+# Runs on the asserted graph only, with no inference (pySHACL inference="none"); see README.md in this folder.
 # The checks of scripts/validate_tools.py that test the graph, written as SHACL shapes over the RDF export
 # (scripts/export_rdf.py) and the tool designs' private facts (scripts/tool_facts.py). Wave 8 of the
 # semantic-tooling migration: group F of "The check groups for waves 8 and 9" in

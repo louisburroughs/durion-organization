@@ -111,4 +111,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    import check_result
+    check_result.install()   # a crash exits 2 (could not run), never 1 (findings)
     sys.exit(main())

@@ -1,3 +1,4 @@
+# Runs on the asserted graph only, with no inference (pySHACL inference="none"); see README.md in this folder.
 # The checks of scripts/validate_catalog.py that test the graph, written as SHACL shapes over the RDF export
 # (scripts/export_rdf.py) and the knowledge catalogs' facts (scripts/catalog_facts.py, the named graph
 # <BASE>/catalog, built in memory and never written). Wave 8 of the semantic-tooling migration: group E of
