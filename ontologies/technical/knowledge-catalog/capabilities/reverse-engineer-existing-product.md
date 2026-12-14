@@ -13,7 +13,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method, stage 3)
   - guidelines/product-ontology/README.md (rules 2, 5, 6, 10 and 11)
   - guidelines/product-ontology/08-how-to-build.md (step 3, inventory columns and currency; step 16, separating business meaning from technical choice)
-  - guidelines/product-ontology/appendix-durion-reference-map.md (what reverse engineering the Positivity workspace found)
+  - tech:rag/research-note-positivity-ontology-repository-reverse-engineering (what reverse engineering Positivity's ontology repository, `durion`, found; evidence only)
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
@@ -92,7 +92,7 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None intended in the method or the drafts. The artifacts the tooling reads (code, stories, decision records, business-rule documents) may hold personal data. Their personal data is masked before use (C-05, draft), they are read only inside the Product Team's own environment, drafts carry no values, and anything that still looks like personal data is listed as "found, not copied" (P-69 A, draft; Exceptions). The appendix on the Positivity workspace lists no personal data among its artifacts, but it is a reference, not a rule.
+None intended in the method or the drafts. The artifacts the tooling reads (code, stories, decision records, business-rule documents) may hold personal data. Their personal data is masked before use (C-05, draft), they are read only inside the Product Team's own environment, drafts carry no values, and anything that still looks like personal data is listed as "found, not copied" (P-69 A, draft; Exceptions). The research note on Positivity's ontology repository (`durion`) lists no personal data among its artifacts, but it is evidence, not a rule.
 
 ## Open questions
 

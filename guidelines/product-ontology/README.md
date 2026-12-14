@@ -38,12 +38,11 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 | [2. Building lifecycle](02-lifecycle.md) | The eight steps from strategic domain modeling to implementation, and how they iterate |
 | [3. Knowledge authority and change control](03-knowledge-authority.md) | Evidence versus approved knowledge, the four kinds of rule, stewardship, decision records, and how a change in meaning flows to code |
 | [4. Practitioner research](04-practitioner-research.md) | AI-assisted interviews and observation, and their safeguards |
-| [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, and keeping the MCP catalog in sync |
+| [5. Contracts and MCP tools](05-contracts-and-tools.md) | Capability and cross-domain contracts, API documentation, `permissions.yaml`, keeping the MCP catalog in sync, runtime decisions over the ontology and publishing it as a revision |
 | [6. Quality and safeguards](06-quality.md) | Provenance, coverage, freshness, consistency and the checks to run |
 | [7. Domain agents](07-domain-agents.md) | One agent per domain, who may invent, cross-referencing agents on shared topics, research sources and jurisdiction |
 | [8. How to build a product ontology](08-how-to-build.md) | A step-by-step guide, from drawing the organization and what it produces to building the tools, writing it as an Open Knowledge Format (OKF) v0.3 bundle |
 | [9. Capabilities, roles and journeys](09-capabilities-and-roles.md) | Where a responsibility sits versus who carries it: candidate capabilities, roles, accountable and contributing roles; journeys from trigger to outcome and the steps to build them; and the generated capability, role and journey maps |
-| [Appendix: durion reference map](appendix-durion-reference-map.md) | What reverse engineering the Positivity workspace found: where its artifacts would go, what to keep and what to avoid |
 
 ## The rules on one page
 
@@ -72,6 +71,7 @@ Words like *must* and *should* are used in their ordinary sense: *must* for esta
 23. **Journeys show how work flows** from a trigger to an outcome through stages that use capabilities and involve roles from any team. Each journey sits in the domain that answers for its outcome, there is one journey per flow, every capability is used by at least one journey, and a stage with no fitting capability or an open question is marked as a gap. *(Proposed)*
 24. **Describe a journey that several groups run once, as an abstract journey, and each group's own journey as a kind of it.** The abstract journey names shared capabilities and *slots*; each group fills a slot with its own capability. Any other difference is recorded on the group's journey with a reason and a decision, and a difference that is not recorded is treated as drift and fails the check. *(Proposed)*
 25. A product ontology's graph can be exported to RDF by a published mapping, and checks that span the graph can be written in a form any stack can run (for example SHACL shapes or SPARQL queries). The Technical Team supplies the mapping, shapes and query templates as a service; a Product Team may use its own tooling. *(Proposed)*
+26. A product that chooses tools or decisions at run time reads the ontology only from a published, validated, generated revision, through read-only views and one decision interface that works with any provider, and never writes to it. A model's choice is a proposal until checked and authorized: it grants no permission and never raises a capability above its mode (guide 5). *(Proposed)*
 
 ## Status
 
@@ -84,3 +84,5 @@ Rules 19 to 23 don't come from the operating model either. They come from how th
 Rule 24 comes from the Management Team's decisions of 4 and 5 December 2026 (one hiring journey shape for all four teams; abstract shapes held in the Management Team's graph) and the method the Technical Team's Knowledge Engineering domain proposed for them. [Guide 9](09-capabilities-and-roles.md) describes it.
 
 Rule 25 comes from The Board's decision of 11 December 2026 on the Technical Team's semantic-tooling proposal (Technical domain map, Decisions from review), in the wording the reviewers suggested. It names no tool a Product Team must use. Guides [3](03-knowledge-authority.md), [6](06-quality.md) and [8](08-how-to-build.md) describe it. Like every proposed rule, it waits for the Standards subdomain's approval.
+
+Rule 26 comes from The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review), which confirmed the Technical Team's consensus wording. Guides [5](05-contracts-and-tools.md) and [8](08-how-to-build.md) describe it, with smaller additions in guides [1](01-structure.md), [3](03-knowledge-authority.md) and [6](06-quality.md). It applies only to a product that chooses tools or decisions at run time, and names no product or provider. It rests on one piece of evidence (`tech:rag/ontology-driven-ai-orchestration-v2`), and no product has run it yet. This repository's own decisions on its tooling stay as they are. Like every proposed rule, it waits for the Standards subdomain's approval.

@@ -33,6 +33,9 @@ import export_rdf as ex
 import models
 import tool_facts as tf
 import validate_shapes as vs
+import check_result
+
+check_result.install()   # a crash exits 2 (could not run), never 1 (findings)
 from tools_common import ONT, ROOT, load_graphs, load_operations
 
 CHECKS = ONT / "_schemas" / "shapes" / "tool-checks.ttl"

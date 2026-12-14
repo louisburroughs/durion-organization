@@ -1,3 +1,4 @@
+# Runs on the asserted graph only, with no inference (pySHACL inference="none"); see README.md in this folder.
 # SHACL shapes over the RDF export of the knowledge graphs (scripts/export_rdf.py).
 # Wave 6 of the semantic-tooling migration: new rules only. They began as warnings, as Governance decided on
 # 11 December 2026; The Board, deciding for Governance, made them errors (sh:Violation) on 13 December 2026,

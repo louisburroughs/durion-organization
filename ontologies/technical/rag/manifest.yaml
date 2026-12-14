@@ -47,6 +47,25 @@ sources:
     reviewed: 2026-12-11
     notes: "Evidence pass; row tech4-091. Paraphrase; verify wording before relying on it. Not policy."
 
+  - id: tech:rag/research-note-positivity-ontology-repository-reverse-engineering
+    title: "Research note: reverse engineering Positivity's ontology repository (durion)"
+    kind: research-note
+    path: sources/research-notes/positivity-ontology-repository-reverse-engineering.md
+    url: https://github.com/louisburroughs/durion
+    area: knowledge-engineering
+    owner: TBD
+    licence: "Internal Durion research note about Durion's own repositories; no outside material stored"
+    reviewed: 2026-12-02
+    notes: "Moved from guidelines/product-ontology/appendix-durion-reference-map.md on 13 December 2026 (The Board), without its 'becomes' column. Evidence only: the guidelines do not use Positivity as their example. Read at durion 7506711 and backend f1b5223; counts drift."
+  - id: tech:rag/research-note-runtime-orchestration-primary-sources
+    title: "Research note: primary-source check of the runtime orchestration proposal (SHACL, SPARQL, SWRL, Pydantic, pySHACL, RDFLib, Jena, Jev)"
+    kind: research-note
+    path: sources/research-notes/runtime-orchestration-primary-sources.md
+    area: knowledge-engineering
+    owner: TBD
+    licence: "Internal Durion research note; paraphrases public sources, which are linked and not stored"
+    reviewed: 2026-12-13
+    notes: "Validation step 1 for tech:rag/ontology-driven-ai-orchestration-v2. Read through a summarising fetch; several pages cut off; Jev privacy terms known only from a practitioner gist. Not policy."
   - id: tech:rag/ontology-driven-ai-orchestration-v2
     title: "Ontology-Driven AI Orchestration with Jev and Semantic Web Technologies (v2.0)"
     kind: other

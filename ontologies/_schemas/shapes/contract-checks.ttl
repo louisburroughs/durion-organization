@@ -1,3 +1,4 @@
+# Runs on the asserted graph only, with no inference (pySHACL inference="none"); see README.md in this folder.
 # Group G: a capability contract's "Related capabilities" table against the graph's typed edges between
 # capabilities (requires, precedes, triggers, parallel_with). SHACL shapes over the RDF export
 # (scripts/export_rdf.py) and the knowledge catalogs' facts (scripts/catalog_facts.py, the named graph

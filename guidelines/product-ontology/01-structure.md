@@ -54,7 +54,9 @@ The knowledge graph should use the format in [`ontologies/_schemas/`](../../onto
 
 ## Identifiers (Proposed)
 
-- Give each product a short prefix (for example `wks` for Workshop, Positivity's ontology) and use `<prefix>:<kind>/<slug>` ids, as in this repository.
+- Give each product a short prefix (for example `plk` for Plotkeeper, the invented example product of [guide 8](08-how-to-build.md)) and use `<prefix>:<kind>/<slug>` ids, as in this repository.
 - Ids are **stable**. Rename labels, never ids, so links from specifications, contracts, tests and tool metadata don't break.
 - Roles use the kind `role` (`<prefix>:role/<slug>`) and are `Actor` nodes in the graph ([guide 9](09-capabilities-and-roles.md)).
 - Every catalog entry, graph node, specification and contract carries an id, so any one of them can be traced to the others.
+- *Proposed:* the RDF export turns each id into an IRI (a web-style address) by one published rule: base IRI plus id. The base IRI may stay a placeholder while only the build reads the export. **Before anything outside the build reads it** (a product's runtime, another team, a customer), fix the base IRI and publish it. From then on an IRI is never reused or changed; a retired concept keeps its IRI with `status: retired`. *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review), carrying this repository's decision of 11 December 2026 to products; this repository's own base IRI stays a placeholder.*
+- *Proposed:* an identifier never contains personal data (no names, emails or account ids).
