@@ -1,0 +1,8 @@
+# bss-legal: 21 capabilities, 2 flagged
+
+| Id | Kind (1-5) | Source | Proposal |
+| --- | --- | --- | --- |
+| `bss:capability/signature-routing` | 3 | `ontologies/business-support/domain-models/decisions-steward-survey.md`: K-17 (the signature limit applies to purchases only), C-01 Terms (a customer contract is checked for the team's own approval and P-62's standard-terms rule, no value), C-02 NDAs (a contract with no purchase goes to the Management Team); domain map, Contract support scope text | Old: "Checking a contract against the delegated signature limits and sending those above them to the Management Team for signature." New: "Checking a contract once before signature: a purchase contract against the delegated signature limit, sending one above it to the Management Team; a customer contract only for the team's own approval and standard terms, sending non-standard terms to the Management Team; and sending a contract with no purchase to the Management Team for signature." Name, `part_of` and `relates_to` unchanged. |
+| `bss:capability/delegated-contract-signing` | 5 (and 3) | Brief, kind 5 (says who acts); K-17 (the delegated limit covers purchases only) | Old: "A person holding a Contract support role on Governance's list of signatories signs, for the corporation, a final contract found within the delegated signature limit, and hands the signed result to the team that asked." New: "Signing for the corporation, under delegated authority from Governance's list of signatories, a final purchase contract that Signature routing found within the delegated signature limit, and handing the signed contract to the team that asked." Name, `part_of` and `relates_to` unchanged. |
+
+No other findings: I consent to the rest.

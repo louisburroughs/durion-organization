@@ -120,7 +120,7 @@ digraph G {
   m19 [label="contract drafts for deals", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_sales_customer_contracts -> m19 [color="#6a4fa0", penwidth=2.2, dir=back];
   m19 -> o_sales_customer_contracts [color="#6a4fa0", penwidth=2.2, dir=forward];
-  m20 [label="Contracts for the\nsignature-limit check;\nsignature within the limit, or\nrouting above it to the\nManagement Team; the signature\nresult back, or the …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  m20 [label="Customer contracts for the\ncheck of the team's approval\nand the standard terms (no\nvalue limit); signature under\ndelegated authority when the\nterms …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_sales_customer_contracts -> m20 [color="#6a4fa0", penwidth=2.2, dir=back];
   m20 -> o_sales_customer_contracts [color="#6a4fa0", penwidth=2.2, dir=forward];
   m21 [label="Pricing advice: the request\nfrom Price setting (and\nRevenue expectation\nforecasting); the advice back\n(Q-089)", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];

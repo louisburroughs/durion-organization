@@ -1174,7 +1174,7 @@ Handles an event that crosses teams or cannot wait for consensus, from referral 
 | 4 | Coordination of what is said outside | Emergency communications coordination, Outbound disclosure compliance check, Breach notification (Business Support Team) | Brand and communications steward, Compliance officer, Privacy officer (Business Support Team) |
 | 5 | Notification of regulators and insurers where required | Regulatory filings and inspections, Insurance programme management | Compliance officer, Enterprise risk officer |
 | 6 | Closure of the emergency and return to the teams | Emergency declaration and coordination | Continuity and emergency coordinator |
-| 7 | Review and feedback into the continuity plan and risk register | Continuity plan exercising, Enterprise risk register, Post-incident review (Product Team), Post-incident review (Business Support Team), Emergency declaration and coordination | Continuity and emergency coordinator, Enterprise risk officer, Incident coordinator (Product Team), Security incident responder (Business Support Team) |
+| 7 | Review and feedback into the continuity plan and risk register | Continuity plan exercising, Enterprise risk register, Product post-incident review (Product Team), Post-incident review (Business Support Team), Emergency declaration and coordination | Continuity and emergency coordinator, Enterprise risk officer, Incident coordinator (Product Team), Security incident responder (Business Support Team) |
 
 ### Receiving a report of customer data loss without a security breach
 
@@ -1927,7 +1927,7 @@ Takes a standard the Technical Team proposes to an approved, published standard 
 | 2 | Receipt and review of the proposal<br>*Gap:* How Standards reviews a proposal (who is consulted, whether Product Teams comment before approval) is not set in the domain map. | Technical standards approval, AI agent standards review, Backup and recovery requirements review | Standards steward, Chief technology officer (CTO) |
 | 3 | Check against security policy and regulatory obligations<br>*Gap:* The check against Business Support's security policies and Compliance's obligations is required before Standards decides (Shared Operations 2); no capability names it as a step of approval. | Security policy and standards (Business Support Team), Obligations register publication | Security risk architect (Business Support Team), Compliance officer |
 | 4 | Approval decision<br>*Gap:* Whether approval is a Management Team consensus decision or sits on the CEO/CTO list is open (domain map open question 6). | Technical standards approval | Standards steward, Chief technology officer (CTO) |
-| 5 | Publication and versioning of the approved standard | Standards publication and versioning, Standards publication and guidance (Technical Team) | Standards steward, Standards proposer (Technical Team) |
+| 5 | Publication and versioning of the approved standard | Standards publication and versioning, Standards adoption guidance (Technical Team) | Standards steward, Standards proposer (Technical Team) |
 | 6 | Help to meet the standard and automated checks | Standards check definition (Technical Team), Pipeline tooling provision (Technical Team), Architecture demonstration (Technical Team) | Standards proposer (Technical Team), Pipeline tooling engineer (Technical Team), Reference architect (Technical Team) |
 | 7 | Alignment of service agreements with service standards | Service standards alignment | Shared services agreement owner, Standards steward |
 
@@ -2019,8 +2019,8 @@ Takes an approved standard that is no longer needed from a request or proposal t
 | 3 | Drafting of the retirement proposal | Standards proposal drafting (Technical Team), Component advisory and withdrawal (Technical Team) | Standards proposer (Technical Team), Reference architect (Technical Team) |
 | 4 | Impact review in Standards<br>*Gap:* No capability traces which teams, service agreements and controls depend on a standard. | Technical standards approval, Service standards alignment | Standards steward, Shared services agreement owner |
 | 5 | Retirement decision in Standards | Technical standards approval | Standards steward, Chief technology officer (CTO) |
-| 6 | Publication of the retirement and any successor | Standards publication and versioning, Standards publication and guidance (Technical Team) | Standards steward, Standards proposer (Technical Team) |
-| 7 | Removal of related checks and guidance, and closure of related exceptions<br>*Gap:* No exception register exists to close (see standard-exception-request). | Standards check definition (Technical Team), Standards publication and guidance (Technical Team), Standards exception and non-conformance handling | Pipeline tooling engineer (Technical Team), Standards proposer (Technical Team), Standards steward |
+| 6 | Publication of the retirement and any successor | Standards publication and versioning, Standards adoption guidance (Technical Team) | Standards steward, Standards proposer (Technical Team) |
+| 7 | Removal of related checks and guidance, and closure of related exceptions<br>*Gap:* No exception register exists to close (see standard-exception-request). | Standards check definition (Technical Team), Standards adoption guidance (Technical Team), Standards exception and non-conformance handling | Pipeline tooling engineer (Technical Team), Standards proposer (Technical Team), Standards steward |
 
 ### Gaining and keeping a certification
 

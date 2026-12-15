@@ -262,6 +262,10 @@
         "abstract": {
           "title": "Abstract",
           "type": "boolean"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
         }
       },
       "title": "CapabilityProps",

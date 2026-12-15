@@ -67,6 +67,7 @@ class CapabilityProps(Props):
     mode_reason: StrictStr = None
     provider: Literal["in-house", "third-party"] = None
     abstract: StrictBool = None  # a slot of an abstract journey
+    decision: StrictStr = None  # the Decisions from review row that approved it
 
 
 class ActorProps(Props):

@@ -237,7 +237,8 @@ nodes:
     label: "Hiring procedures"
     description: "Defines and publishes the hiring procedures every team follows when it selects and hires its own members."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -248,7 +249,8 @@ nodes:
     label: "Role and pay frameworks"
     description: "Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -259,7 +261,8 @@ nodes:
     label: "New-hire intake"
     description: "Takes on the people a team has selected and hands them over as employees."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -269,9 +272,10 @@ nodes:
   - id: mgmt:capability/offer-of-employment
     type: Capability
     label: "Offer of employment"
-    description: "Making the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and recording whether the person accepts. It does not reopen the team's choice, approve the hire or replace the employment agreement."
+    description: "Makes the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and recording whether the person accepts. It does not reopen the team's choice, approve the hire or replace the employment agreement."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -283,7 +287,8 @@ nodes:
     label: "Conditions of employment publication"
     description: "Keeps the specific conditions of employment a hire must meet, each with its source, and publishes them to the teams with the hiring procedures."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -294,7 +299,8 @@ nodes:
     label: "Employment eligibility verification"
     description: "Verifies that a person a team has selected may lawfully be employed in the jurisdiction where the person will work, where a published condition calls for it, and reports whether the condition is met."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -306,7 +312,8 @@ nodes:
     label: "Pre-employment background check"
     description: "Has a background check carried out on a person a team has selected, where a published condition calls for one, and reports whether the condition is met."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: third-party
@@ -317,7 +324,8 @@ nodes:
     label: "Technical Team placement"
     description: "Places new hires and developing employees in the Technical Team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -328,7 +336,8 @@ nodes:
     label: "Role competency definition"
     description: "Defines the competencies each published role requires, as part of the role frameworks teams hire within."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -339,7 +348,8 @@ nodes:
     label: "People strategy"
     description: "Sets the people strategy for the company as a whole, in line with the corporate strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -350,7 +360,8 @@ nodes:
     label: "Workforce planning"
     description: "Plans the numbers and kinds of roles the company as a whole will need, and adjusts the role frameworks and hiring procedures to match."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -363,7 +374,8 @@ nodes:
     label: "Pay and reward decisions"
     description: "Applies the one published rate of each role to employees by rule, with no case approval; pay moves when a loaded rate takes effect, and a move that keeps the role changes no pay."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -374,7 +386,8 @@ nodes:
     label: "Retention risk review"
     description: "Reviews engagement signals to spot where people may leave and what would keep them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -385,7 +398,8 @@ nodes:
     label: "Advancement outcome intake"
     description: "Receives every agreed move between teams (exchanges, rebuilds and moves to the Management Team included) and the Technical Team's advancement and transfer outcomes, records the role after the move and takes it into pay and reward decisions; pay changes only if the role does."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -396,7 +410,8 @@ nodes:
     label: "Exit feedback collection"
     description: "Gathers the reasons people give for leaving and feeds them into retention work."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       mode_secondary: [ai-assisted]
@@ -410,7 +425,8 @@ nodes:
     label: "Benefits programme design"
     description: "Chooses and shapes the benefits programmes offered to employees, with benefits providers."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: third-party
@@ -421,7 +437,8 @@ nodes:
     label: "Well-being programmes"
     description: "Runs well-being programmes for a remote workforce."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: third-party
@@ -432,7 +449,8 @@ nodes:
     label: "Engagement measurement"
     description: "Gathers engagement signals across the workforce and shares them with retention."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       provider: in-house
@@ -443,7 +461,8 @@ nodes:
     label: "Aggregate people-risk reporting"
     description: "Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -454,7 +473,8 @@ nodes:
     label: "Complainant protection and support"
     description: "Protects and supports people who raise a complaint, during and after its handling."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       provider: in-house
@@ -465,7 +485,8 @@ nodes:
     label: "Workplace health and safety"
     description: "Runs workplace health and safety day to day for a remote workforce, including receiving and following up reports of hazards, injuries and illness."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -479,7 +500,8 @@ nodes:
     label: "Payroll processing"
     description: "Calculates and pays employees' pay each cycle and passes the payroll costs to the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
@@ -491,7 +513,8 @@ nodes:
     label: "Benefits administration"
     description: "Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-assisted]
@@ -503,7 +526,8 @@ nodes:
     label: "Bonus payout"
     description: "Pays the bonuses teams allocate from their profit participation."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -512,9 +536,10 @@ nodes:
   - id: mgmt:capability/payroll-tax-withholding
     type: Capability
     label: "Payroll tax withholding"
-    description: "Withholds and remits payroll taxes and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance."
+    description: "Withholds and remits payroll taxes, files the payroll returns and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       provider: in-house
@@ -525,7 +550,8 @@ nodes:
     label: "Employee HR enquiries"
     description: "Answers individual employees' questions about their pay, benefits and employment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       mode_secondary: [ai-assisted]
@@ -537,7 +563,8 @@ nodes:
     label: "Time recording"
     description: "Records the time employees work and supplies it to payroll."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -548,7 +575,8 @@ nodes:
     label: "Leave administration"
     description: "Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-assisted]
@@ -560,7 +588,8 @@ nodes:
     label: "HR/payroll system configuration"
     description: "Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -573,7 +602,8 @@ nodes:
     label: "Employment agreements"
     description: "Prepares, issues and maintains the employment agreements between the corporation and its employees."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -584,7 +614,8 @@ nodes:
     label: "Termination decision"
     description: "Makes the decision to terminate employment, which is reserved to the Management Team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       provider: in-house
@@ -595,7 +626,8 @@ nodes:
     label: "Termination execution"
     description: "Carries out a termination once it has been decided."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -606,7 +638,8 @@ nodes:
     label: "Offboarding"
     description: "Closes out the employment of anyone who leaves, whether by resignation passed on by the member's team, retirement, termination or death, including pay, benefits and company equipment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -618,7 +651,8 @@ nodes:
     label: "Complaint intake"
     description: "Receives conduct and wage complaints from employees in any team, former employees, applicants and contractors, other than complaints about Management Team members, which go to Governance, and records them for handling."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -630,7 +664,8 @@ nodes:
     label: "Complaint investigation"
     description: "Investigates conduct and wage complaints, and complaints about Management Team members other than C-level executives, whose complaints go to an external investigator managed by the board, and establishes what happened, with nobody investigating a complaint about themselves."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -641,7 +676,8 @@ nodes:
     label: "Corrective outcome decisions"
     description: "Decides and applies the outcome of an investigated complaint where it falls short of termination."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       provider: in-house
@@ -650,9 +686,10 @@ nodes:
   - id: mgmt:capability/employee-record-keeping
     type: Capability
     label: "Employee record keeping"
-    description: "Keeps each employee's employment record, including where the person works, in the HR/payroll system: Payroll & benefits owns its data and Employment & separation records the employment facts."
+    description: "Keeps each employee's employment facts, including where the person works, in the employment record held in the HR/payroll system."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       provider: in-house
@@ -663,7 +700,8 @@ nodes:
     label: "Collective separation measures"
     description: "Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -674,7 +712,8 @@ nodes:
     label: "Outplacement support"
     description: "Arranges help for departing employees to find their next work."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: third-party
@@ -685,7 +724,8 @@ nodes:
     label: "Governance report handling"
     description: "Receives reports about Governance and investigates them, other than a report about a C-level executive, which goes to an external investigator managed by the board, so that a complaint about Governance is not handled in Governance itself, and passes the findings to whoever decides the outcome for a Management Team member."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -698,7 +738,8 @@ nodes:
     label: "Strategic theme setting"
     description: "Sets the corporate themes and goals that the product portfolio and capital follow."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -709,7 +750,8 @@ nodes:
     label: "Market intelligence gathering"
     description: "Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       mode_secondary: [ai-assisted]
@@ -721,7 +763,8 @@ nodes:
     label: "Strategic partnership planning"
     description: "Identifies and plans alliances with strategic partners in support of the corporate goals, up to the point a partnership is agreed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -732,7 +775,8 @@ nodes:
     label: "Investor feedback intake"
     description: "Takes investor expectations and feedback into the strategy without letting them bypass the disclosure policy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -743,7 +787,8 @@ nodes:
     label: "Vision and mission stewardship"
     description: "Formulates the corporation's vision and mission, keeps them current and aligns the themes and goals with them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -754,7 +799,8 @@ nodes:
     label: "Business model development"
     description: "Develops the corporate business model and revises it from feedback on how it works in practice."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -765,7 +811,8 @@ nodes:
     label: "Internal capability assessment"
     description: "Assesses the corporation's own operations, finances, risks and competencies as an input to strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -776,7 +823,8 @@ nodes:
     label: "Corporate performance measurement"
     description: "Defines the measures that show progress toward the corporate goals, baselines them and monitors them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-assisted]
@@ -788,7 +836,8 @@ nodes:
     label: "Industry and analyst relations"
     description: "Maintains the corporation's relationships with industry analysts and its participation in trade and industry groups."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -800,7 +849,8 @@ nodes:
     label: "Company benchmarking"
     description: "Compares the corporation's performance and practices with those of other companies and feeds the results into strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -811,7 +861,8 @@ nodes:
     label: "Corporate restructuring and transactions"
     description: "Plans and leads company-level restructuring, mergers, acquisitions and exit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -824,7 +875,8 @@ nodes:
     label: "Delegated limit setting"
     description: "Sets the limits for outside buying, delegated contract signature and team pricing that every team works within, the team pricing limit also covering service credits and refunds."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -835,7 +887,8 @@ nodes:
     label: "Above-limit contract signature"
     description: "Reviews and signs contracts that exceed a team's delegated signature limit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -844,9 +897,10 @@ nodes:
   - id: mgmt:capability/escalated-deadlock-resolution
     type: Capability
     label: "Escalated deadlock resolution"
-    description: "Decides, as the Management Team, a matter that belongs to a team and that the team and Business Support's facilitation could not settle; binding, except on a hiring decision, where it is input (E-0 to E-3, K-03)."
+    description: "Decides, as the Management Team, a matter that belongs to a team and that the team and Business Support's facilitation could not settle; binding, except on a hiring decision, where it is input and the team must still reach consensus."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -858,7 +912,8 @@ nodes:
     label: "TMLU procedure stewardship"
     description: "Maintains the TMLU procedures and holds the original TMLUs for cases that lead to termination."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -870,7 +925,8 @@ nodes:
     label: "Disclosure policy"
     description: "Defines what information may leave the company and to whom."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -881,7 +937,8 @@ nodes:
     label: "Board reporting"
     description: "Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [human-only]
@@ -891,9 +948,10 @@ nodes:
   - id: mgmt:capability/organization-ontology-stewardship
     type: Capability
     label: "Organization ontology stewardship"
-    description: "Maintains the operating rules, the proposed constitution and the durion-organization ontology repository with its tooling."
+    description: "Keeps the proposed constitution and agrees which parts of the organization ontology, produced by the Durion Product Team, become authoritative."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -905,7 +963,8 @@ nodes:
     label: "Reserved authority definition"
     description: "Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model, beside the named authority of the CEO and the CTO that the executive decision list records."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -916,7 +975,8 @@ nodes:
     label: "Operating procedure documentation"
     description: "Documents and publishes the corporation's operating rules and procedures, with a named owner for each, in the organization ontology's knowledge catalog."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -927,7 +987,8 @@ nodes:
     label: "Corporate records keeping"
     description: "Keeps the corporation's own records: the register of directors and officers, board minutes and resolutions, including those by which the board sets the C-level roles, and the registered agent and official mail."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -939,7 +1000,8 @@ nodes:
     label: "Signing authority register"
     description: "Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
@@ -951,7 +1013,8 @@ nodes:
     label: "Code of conduct stewardship"
     description: "Sets and maintains the code of conduct that every team applies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -962,7 +1025,8 @@ nodes:
     label: "Conflict-of-interest rule setting"
     description: "Sets and maintains the conflict-of-interest rule that every team applies in its consensus decisions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -973,7 +1037,8 @@ nodes:
     label: "Outside auditor arrangement"
     description: "Arranges the independent audit of Durion's books and controls by an outside auditor who reports to the board."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: third-party
@@ -984,7 +1049,8 @@ nodes:
     label: "Management member complaint intake"
     description: "Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [deterministic]
@@ -996,7 +1062,8 @@ nodes:
     label: "Executive decision list"
     description: "Keeps and publishes the list of decisions that belong to the CEO or the CTO, so that everything not on it stays a consensus decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1008,7 +1075,8 @@ nodes:
     label: "Board membership changes"
     description: "Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1021,7 +1089,8 @@ nodes:
     label: "Investment case management"
     description: "Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1032,7 +1101,8 @@ nodes:
     label: "New venture authorization"
     description: "Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1043,7 +1113,8 @@ nodes:
     label: "Product succession and retirement"
     description: "Decides the succession, transfer and retirement of products in the portfolio."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1054,7 +1125,8 @@ nodes:
     label: "Team failure determination"
     description: "Determines, from product results and risk signals, whether a Product Team is failing."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -1066,7 +1138,8 @@ nodes:
     label: "IP ownership and assignment approval"
     description: "Holds Durion's intellectual property and approves the IP assignments Business Support prepares."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1078,7 +1151,8 @@ nodes:
     label: "Venture establishment"
     description: "Stands up an authorized venture as a product with its mandate and funding envelope, forms the first members of its Product Team, and follows it until the team runs itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [human-only]
@@ -1090,7 +1164,8 @@ nodes:
     label: "Product cover arrangement"
     description: "Arranges, case by case and from whoever is available, the people who keep a product running when its Product Team cannot."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1101,7 +1176,8 @@ nodes:
     label: "Product Team rebuilding"
     description: "Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -1113,7 +1189,8 @@ nodes:
     label: "Product sale and spin-off"
     description: "Decides and leads the sale or spin-off of a product from the portfolio."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1126,7 +1203,8 @@ nodes:
     label: "Corporate brand stewardship"
     description: "Maintains the Durion Software Solutions logos, design system and style guide."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1137,7 +1215,8 @@ nodes:
     label: "Brand usage rules"
     description: "Sets and applies the rules for using the corporate brand, leaving product brands to their Product Teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [ai-led-human-approved]
@@ -1149,7 +1228,8 @@ nodes:
     label: "Corporate communications"
     description: "Produces communications made in the corporation's name to outside audiences."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1160,7 +1240,8 @@ nodes:
     label: "Internal corporate announcements"
     description: "Communicates corporate decisions and news to all teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -1171,7 +1252,8 @@ nodes:
     label: "Emergency communications coordination"
     description: "Coordinates and approves what Durion says to every outside audience during a declared emergency, leaving Product Teams to deliver messages to their own customers."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1182,7 +1264,8 @@ nodes:
     label: "Media relations"
     description: "Manages the corporation's relationship with journalists, answers media enquiries and prepares its spokespeople."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       mode_secondary: [human-only]
@@ -1196,7 +1279,8 @@ nodes:
     label: "Enterprise risk register"
     description: "Collects the risks every domain and team reports in its own terms, including each Product Team's report of its own AI agents' risk and its report after customer data is lost or corrupted without a security breach, and translates them into one enterprise risk taxonomy and register."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [deterministic]
@@ -1208,7 +1292,8 @@ nodes:
     label: "Risk appetite reporting"
     description: "Reports the corporation's aggregate risk position against the risk appetite that is set and checked in Governance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1220,7 +1305,8 @@ nodes:
     label: "Insurance programme management"
     description: "Arranges and maintains the corporation's insurance coverage with insurers, including claims and insurers' risk surveys."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: third-party
@@ -1231,7 +1317,8 @@ nodes:
     label: "Revenue concentration monitoring"
     description: "Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       provider: in-house
@@ -1242,7 +1329,8 @@ nodes:
     label: "Corporate continuity planning"
     description: "Prepares and keeps current the corporation's own continuity plan for disruptions such as loss of people, funding, systems or a critical supplier."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1253,7 +1341,8 @@ nodes:
     label: "Continuity plan exercising"
     description: "Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -1264,7 +1353,8 @@ nodes:
     label: "Risk assessment and treatment"
     description: "Assesses and ranks the risks in the register, agrees with the owning domain or team how each is to be treated, and follows the treatment up until it is done."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       mode_secondary: [ai-autonomous]
@@ -1276,7 +1366,8 @@ nodes:
     label: "Risk insight sharing"
     description: "Shares what the enterprise risk picture shows back with the domains and teams that reported into it, so they can act on risks that reach them from elsewhere."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       provider: in-house
@@ -1285,9 +1376,10 @@ nodes:
   - id: mgmt:capability/emergency-declaration-and-coordination
     type: Capability
     label: "Emergency declaration and coordination"
-    description: "Declares an emergency that crosses teams or cannot wait for consensus, coordinates the response across teams and makes the binding decisions until it is closed."
+    description: "Declares an emergency that crosses teams or cannot wait for consensus, coordinates the response across teams and closes it, while the binding decisions follow the recorded rule for emergencies that cannot wait (by the emergency's domain, for its duration only, reviewed afterwards)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -1301,7 +1393,8 @@ nodes:
     label: "Obligations register publication"
     description: "Identifies the legal and regulatory obligations that bind the corporation and publishes them, with their required controls, once in a stable versioned form for every domain."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: third-party
@@ -1312,7 +1405,8 @@ nodes:
     label: "Control testing"
     description: "Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1324,7 +1418,8 @@ nodes:
     label: "Regulatory filings and inspections"
     description: "Handles the corporation's routine compliance filings, inspections and notices with regulators and government agencies, passing a notice that opens an inquiry or audit to the government inquiry response."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [ai-assisted]
@@ -1336,7 +1431,8 @@ nodes:
     label: "Outbound disclosure compliance check"
     description: "Checks material leaving the company against legal and regulatory obligations as the compliance half of the disclosure gate shared with Governance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -1347,7 +1443,8 @@ nodes:
     label: "Control remediation follow-up"
     description: "Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1359,7 +1456,8 @@ nodes:
     label: "Regulator relationship management"
     description: "Keeps track of which regulators and government agencies the corporation deals with, who its contacts are and the history of its dealings with each, beyond single filings, inspections and inquiries."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       provider: in-house
@@ -1370,7 +1468,8 @@ nodes:
     label: "Government inquiry response"
     description: "Leads the corporation's response to any government inquiry or audit as its single point of contact, gathering facts and records from the subdomain that knows the subject and requesting a legal hold directly from Records management & retention, also on behalf of Tax & statutory filings."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [human-only]
@@ -1382,7 +1481,8 @@ nodes:
     label: "Health and safety obligation tracking"
     description: "Tracks the workplace health and safety obligations that apply to the corporation and makes the reporting they require, from what is recorded day to day in Organizational well-being."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1394,7 +1494,8 @@ nodes:
     label: "Fraud-prevention strategy"
     description: "Sets and keeps current the corporation's strategy for preventing financial fraud, which is operated in Finance through its fraud controls."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1405,7 +1506,8 @@ nodes:
     label: "Trade-compliance programme"
     description: "Maintains the corporation's trade-compliance programme for sanctions and export control, and gives Product Teams what they need to classify their own products under it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: third-party
@@ -1416,7 +1518,8 @@ nodes:
     label: "Sanctions and export screening"
     description: "Screens the parties the corporation deals with, and the transactions the programme covers, against sanctions and export restrictions and decides what follows a match."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-assisted]
@@ -1430,7 +1533,8 @@ nodes:
     label: "Capital allocation"
     description: "Allocates capital across the product portfolio and sets the funding envelope for the whole portfolio (the capital available for ventures and any conditions on its use); each venture's envelope is set within it in Product portfolio management. The corporation's own capital spending is left to the Management Team's own budget."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1441,7 +1545,8 @@ nodes:
     label: "Cash flow and treasury management"
     description: "Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1453,7 +1558,8 @@ nodes:
     label: "Credit facility management"
     description: "Arranges and maintains credit facilities with banks and lenders, including covenant reporting."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [ai-led-human-approved]
@@ -1465,7 +1571,8 @@ nodes:
     label: "Payment run planning"
     description: "Schedules and releases payment runs so that payments are made within the cash plan."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1477,7 +1584,8 @@ nodes:
     label: "Treasury controls administration"
     description: "Maintains the corporation's treasury procedures, bank accounts and payment-release controls, operating them under the list of signatories and the bank mandate kept in Governance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1490,7 +1598,8 @@ nodes:
     label: "Investor pitching"
     description: "Prepares and presents the case for investment to prospective investors, sized to the funding needs in the capital plan."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1501,7 +1610,8 @@ nodes:
     label: "Due diligence support"
     description: "Answers due diligence requests with information cleared for release, from prospective investors and from a counterparty to a company-level transaction, and gives Strategy the financial findings on a counterparty; a counterparty stays behind Strategy's anti-corruption layer (mgmt3-055)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1512,7 +1622,8 @@ nodes:
     label: "Term sheet negotiation"
     description: "Negotiates and agrees term sheets with prospective investors."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1523,7 +1634,8 @@ nodes:
     label: "Offering filings"
     description: "Prepares and submits offering filings to securities regulators and hands committed investors over to existing investor relations."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: third-party
@@ -1536,7 +1648,8 @@ nodes:
     label: "Investor reporting"
     description: "Reports to investors and shareholders on use of capital, portfolio progress and financial statements under the disclosure policy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1547,7 +1660,8 @@ nodes:
     label: "Shareholder vote administration"
     description: "Organizes shareholder and investor votes and records their outcomes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1559,7 +1673,8 @@ nodes:
     label: "Investor feedback handling"
     description: "Gathers investor and shareholder feedback and passes it on to inform strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1570,7 +1685,8 @@ nodes:
     label: "Periodic regulatory disclosure"
     description: "Prepares the periodic disclosures made to securities regulators about the company and its investors."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: third-party
@@ -1583,7 +1699,8 @@ nodes:
     label: "Billing operations"
     description: "Runs invoicing and payment collection for every product through the one standard billing service."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1594,7 +1711,8 @@ nodes:
     label: "Central revenue collection"
     description: "Collects all product revenue centrally and attributes it to the team that earned it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1605,7 +1723,8 @@ nodes:
     label: "Failed payment follow-up"
     description: "Follows up customers' failed card payments and exhausted prepayments until they are paid or resolved."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-autonomous]
@@ -1617,7 +1736,8 @@ nodes:
     label: "Billing provider management"
     description: "Works with the billing service provider day to day on its handling of card payments and sales tax, under the contract and vendor relationship held in Procurement."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -1628,7 +1748,8 @@ nodes:
     label: "Refund and credit issuance"
     description: "Issues the service credits and refunds decided in a Product Team's Customer success & accounts within the team pricing limit to the customer through central billing, and passes them to the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1639,7 +1760,8 @@ nodes:
     label: "Payment dispute handling"
     description: "Handles card chargebacks and other payment disputes raised through the billing provider as routine, gathering the evidence from the Product Team concerned and recording the outcome, and hands a chargeback to Disputes & claims when the billing provider hands it back to Durion as a legal claim."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [ai-led-human-approved]
@@ -1651,7 +1773,8 @@ nodes:
     label: "Non-payment service stop"
     description: "Stops service, mostly automatically, when a customer's card payment fails or prepayment runs out, resumes it once payment is received, and tells the customer, mostly in-app, in a way the Product Team can see."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1662,7 +1785,8 @@ nodes:
     label: "Billing service configuration"
     description: "Configures the standard billing service and looks after the data in it, as a system separate from the finance system."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1675,7 +1799,8 @@ nodes:
     label: "Team and consolidated bookkeeping"
     description: "Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [deterministic]
@@ -1687,7 +1812,8 @@ nodes:
     label: "Calculated allocation confirmation"
     description: "Confirms, against the books, each team's profit share as calculated by Business Support, before the figures are issued to the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1699,7 +1825,8 @@ nodes:
     label: "Period close"
     description: "Closes the books each period so that actuals are final for planning and reporting."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1710,7 +1837,8 @@ nodes:
     label: "Financial statement preparation"
     description: "Produces the company's financial statements and supports their audit by external auditors."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1721,7 +1849,8 @@ nodes:
     label: "Profit participation rule-setting"
     description: "Defines and maintains the profit participation rules that Business Support applies when it calculates each team's share."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1732,7 +1861,8 @@ nodes:
     label: "Accounting policy maintenance"
     description: "Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the finance system must do to apply them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -1743,7 +1873,8 @@ nodes:
     label: "Fixed-asset accounting"
     description: "Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
@@ -1755,7 +1886,8 @@ nodes:
     label: "Funding envelope accounting"
     description: "Tracks spending and results against the portfolio funding envelope and each Product Team venture's envelope in the books, giving capital planning and investor reporting the use of capital and returns."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       provider: in-house
@@ -1766,7 +1898,8 @@ nodes:
     label: "Provision and liability accounting"
     description: "Recognizes and records provisions, penalties and contingent liabilities in the books when claims, assessments or customer commitments give rise to them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -1777,7 +1910,8 @@ nodes:
     label: "Financial fraud controls"
     description: "Operates the controls that prevent and detect financial fraud in payments, expenses, cards, billing and the books, under Compliance's fraud-prevention strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [deterministic, ai-led-human-approved]
@@ -1789,7 +1923,8 @@ nodes:
     label: "Financial fraud investigation"
     description: "Investigates suspected financial fraud, establishes the facts and the loss, and reports the findings to those who must act on them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -1800,7 +1935,8 @@ nodes:
     label: "Finance system configuration"
     description: "Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1813,7 +1949,8 @@ nodes:
     label: "Supplier invoice processing"
     description: "Receives supplier invoices and matches them to the purchases they belong to before payment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       mode_secondary: [deterministic]
@@ -1825,7 +1962,8 @@ nodes:
     label: "Supplier payment"
     description: "Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1834,9 +1972,10 @@ nodes:
   - id: mgmt:capability/team-purchase-payment
     type: Capability
     label: "Team purchase payment"
-    description: "Pays suppliers for the purchases every team has made within its limits."
+    description: "Pays suppliers for the purchases every team has made within its limits, and for a purchase above a limit only when the Management Team's recorded decision comes with it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1847,7 +1986,8 @@ nodes:
     label: "Employee expense reimbursement"
     description: "Receives employees' expense claims, checks them and reimburses them, charging each to the team it belongs to."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [ai-led-human-approved]
@@ -1859,7 +1999,8 @@ nodes:
     label: "Company card administration"
     description: "Issues company cards, controls and withdraws them, and settles and reconciles the spend made on them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -1871,7 +2012,8 @@ nodes:
     label: "Team spend reporting"
     description: "Reports expense, card and supplier spend back to each team against its budget."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       provider: in-house
@@ -1884,7 +2026,8 @@ nodes:
     label: "Tax return preparation"
     description: "Prepares and files the corporation's tax returns from the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: third-party
@@ -1895,7 +2038,8 @@ nodes:
     label: "Statutory financial filing"
     description: "Prepares and submits the statutory financial filings the corporation must make."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: third-party
@@ -1906,7 +2050,8 @@ nodes:
     label: "Tax assessment handling"
     description: "Supplies the facts and records when a tax authority raises an assessment, enquiry or audit, for which the response is led from Compliance as the single point of contact, and asks for a legal hold on the records concerned to be requested through Compliance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1915,9 +2060,10 @@ nodes:
   - id: mgmt:capability/sales-tax-oversight
     type: Capability
     label: "Sales tax oversight"
-    description: "Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position."
+    description: "Checks in each filing cycle that the sales tax the billing provider handles is reflected correctly in the corporation's tax position, and decides each difference before the books or the billing configuration are corrected."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-autonomous
       mode_secondary: [deterministic, ai-led-human-approved]
@@ -1929,7 +2075,8 @@ nodes:
     label: "Tax planning"
     description: "Plans the corporation's tax position ahead of filing, including keeping track of which jurisdictions its people, customers and revenue create tax obligations and registrations in."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: third-party
@@ -1942,7 +2089,8 @@ nodes:
     label: "Technical standards approval"
     description: "Reviewing and approving the technical standards the Technical Team proposes, and the retirement of a standard it proposes, so that only approved standards bind teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1953,7 +2101,8 @@ nodes:
     label: "Regulatory requirements translation"
     description: "Turning the regulatory requirements published in Compliance into working standards that teams can apply."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -1964,7 +2113,8 @@ nodes:
     label: "Standards publication and versioning"
     description: "Publishing approved standards in one stable, versioned form to the Product Teams, the Technical Team and shared services."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       provider: in-house
@@ -1975,7 +2125,8 @@ nodes:
     label: "Product-ontology guideline approval"
     description: "Approving the product-ontology guidelines the Technical Team proposes as standards every product ontology follows."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -1986,7 +2137,8 @@ nodes:
     label: "Certification and external audits"
     description: "Working with standards and certification bodies on certifications and the audits that maintain them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: third-party
@@ -1997,7 +2149,8 @@ nodes:
     label: "AI agent standards review"
     description: "Reviewing and approving the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [ai-led-human-approved]
@@ -2009,7 +2162,8 @@ nodes:
     label: "Backup and recovery requirements review"
     description: "Reviewing and approving the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -2020,7 +2174,8 @@ nodes:
     label: "Standards exception and non-conformance handling"
     description: "Receiving a team's request for an exception to an approved standard and reports that a product or service does not meet one, and deciding what follows after the Technical Team's advice."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -2034,7 +2189,8 @@ nodes:
     label: "Service agreement management"
     description: "Agreeing, maintaining and renewing the service agreements with the Business Support and Technical Teams for the services they provide."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [ai-led-human-approved]
@@ -2046,7 +2202,8 @@ nodes:
     label: "Service performance review"
     description: "Reviewing how the agreed services perform against their agreements, using usage and demand reporting."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2058,7 +2215,8 @@ nodes:
     label: "Service standards alignment"
     description: "Keeping the service agreements in step with the approved service standards that shared services must meet."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -2067,9 +2225,10 @@ nodes:
   - id: mgmt:capability/mandatory-cross-team-change-coordination
     type: Capability
     label: "Mandatory cross-team change coordination"
-    description: "Declaring a change that every Product Team must make by a fixed date as mandatory, and tracking each team's progress to that date."
+    description: "Declaring a change that every Product Team must make by a fixed date as mandatory, when an approved standard or a vendor exit requires it; publishing and tracking every mandatory change, including those Compliance declares from a legal obligation; and taking teams' requests for a later date."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -2083,7 +2242,8 @@ nodes:
     label: "Device provisioning and lifecycle"
     description: "Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-autonomous]
@@ -2095,7 +2255,8 @@ nodes:
     label: "Company software administration"
     description: "Running the company software and services people use for work, and administering the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact) and staff accounts and access to the billing provider's console, within Business Support's security and access policies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
@@ -2107,7 +2268,8 @@ nodes:
     label: "Workplace user support"
     description: "Helping the people who use the corporation's devices, software and services when something goes wrong or they need assistance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [ai-assisted, ai-led-human-approved]
@@ -2119,7 +2281,8 @@ nodes:
     label: "Joiner and leaver setup"
     description: "Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
@@ -2131,7 +2294,8 @@ nodes:
     label: "Break-glass access custody"
     description: "Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [deterministic]
@@ -2143,7 +2307,8 @@ nodes:
     label: "Workplace asset register"
     description: "Keeping the record of the corporation's devices and company software: what exists, who holds it and what state it is in."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       provider: in-house
@@ -2154,7 +2319,8 @@ nodes:
     label: "Workplace technology planning"
     description: "Gathering what the corporation's people and functions need from workplace technology and the company's internal systems, turning it into a plan for the devices and systems to add, refresh, maintain and retire, and reviewing the internal systems against it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -2165,7 +2331,8 @@ nodes:
     label: "Workplace service management"
     description: "Defining how workplace technology support is offered, requested and resolved, and measuring its performance and cost."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2177,7 +2344,8 @@ nodes:
     label: "Equipment disposal"
     description: "Taking old workplace equipment out of use and disposing of it, with company data removed and the disposal recorded."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2191,7 +2359,8 @@ nodes:
     label: "Corporate purchasing"
     description: "Placing the corporation's own orders, for example workplace devices and company software, and passing them on for payment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2203,7 +2372,8 @@ nodes:
     label: "Corporate vendor management"
     description: "Managing the relationship with, and the performance of, the corporation's own vendors."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2214,7 +2384,8 @@ nodes:
     label: "Vendor sourcing and selection"
     description: "Finding, comparing and choosing suppliers for the corporation's needs from quotes and proposals."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -2225,7 +2396,8 @@ nodes:
     label: "Renewal and licence tracking"
     description: "Tracking the corporation's subscriptions, licences and vendor contract renewals so they are renewed, renegotiated or ended on time."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
@@ -2235,9 +2407,10 @@ nodes:
   - id: mgmt:capability/shared-vendor-contract-ownership
     type: Capability
     label: "Shared vendor contract ownership"
-    description: "Holding the contract and owning the relationship with each vendor that every product depends on, such as the billing provider."
+    description: "Holding the contract and owning the relationship with each vendor the corporation or more than one team uses, such as the billing provider, shared components, AI model accounts and security tests, including a team's vendor once it is listed as shared."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2248,7 +2421,8 @@ nodes:
     label: "Supplier risk and exit planning"
     description: "Assessing the risk of losing a vendor the corporation or every product depends on, and preparing how Durion would leave or replace it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -2259,7 +2433,8 @@ nodes:
     label: "Sourcing strategy and spend overview"
     description: "Setting how the corporation approaches its buying categories and keeping a company-wide view of what is spent with which vendors."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2273,7 +2448,8 @@ nodes:
     label: "Consensus decision-making"
     description: "Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -2285,7 +2461,8 @@ nodes:
     label: "Team decision recording"
     description: "Keeping the Management Team's decision record: the store of its decisions and the reasoning behind them, so members and later work can rely on them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -2295,9 +2472,10 @@ nodes:
   - id: mgmt:capability/own-deadlock-handling
     type: Capability
     label: "Own-deadlock handling"
-    description: "Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and its weight."
+    description: "Recognizing when the Management Team cannot reach consensus and taking the matter first to Business Support for coaching through it. If coaching does not resolve it, the matter goes to the CEO or the CTO, depending on the domain it belongs to, and then to the board of directors. Their answer binds, including on opening a vacancy. On choosing a candidate it is direction only, and the team must still reach consensus."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: human-only
       provider: in-house
@@ -2308,7 +2486,8 @@ nodes:
     label: "Decision conflict handling"
     description: "Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -2320,7 +2499,8 @@ nodes:
     label: "Code of conduct application"
     description: "Applying the code of conduct set in Governance to the Management Team's own members and its own decisions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       provider: in-house
@@ -2333,7 +2513,8 @@ nodes:
     label: "Member selection"
     description: "Selecting who joins the Management Team as one of its own members."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       provider: in-house
@@ -2344,7 +2525,8 @@ nodes:
     label: "Team hiring within procedures"
     description: "Hiring the team's selected members within corporate personnel and budget procedures."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -2356,7 +2538,8 @@ nodes:
     label: "Membership needs assessment"
     description: "Working out which roles and skills the Management Team lacks before it opens a search for a new member."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -2367,7 +2550,8 @@ nodes:
     label: "New member onboarding"
     description: "Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -2378,7 +2562,8 @@ nodes:
     label: "Member resignation intake"
     description: "Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [deterministic]
@@ -2392,7 +2577,8 @@ nodes:
     label: "Responsibility allocation"
     description: "Allocating the Management Team's responsibilities among its members."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2403,7 +2589,8 @@ nodes:
     label: "Member TMLU agreement"
     description: "Agreeing and keeping current a TMLU for each Management Team member."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -2414,7 +2601,8 @@ nodes:
     label: "Responsibility coverage review"
     description: "Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2426,7 +2614,8 @@ nodes:
     label: "Responsibility deputy cover"
     description: "Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -2438,7 +2627,8 @@ nodes:
     label: "Member departure handover"
     description: "Lists a departing or long-absent Management Team member's responsibilities and carries out their handover: planning cover for a long absence, and handing over the knowledge and open commitments that go with them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2449,7 +2639,8 @@ nodes:
     label: "Key-person dependency management"
     description: "Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency beyond the cover a named deputy gives."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2462,7 +2653,8 @@ nodes:
     label: "Team work planning"
     description: "Planning and coordinating the Management Team's own work."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -2473,7 +2665,8 @@ nodes:
     label: "Commitment matching"
     description: "Matching planned work to the commitments members have made."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
@@ -2485,7 +2678,8 @@ nodes:
     label: "Progress tracking"
     description: "Tracking progress of the Management Team's own work against its plan."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-autonomous
       mode_secondary: [deterministic]
@@ -2497,7 +2691,8 @@ nodes:
     label: "Team process improvement"
     description: "Measuring and improving the Management Team's own working processes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       mode_secondary: [ai-autonomous]
@@ -2509,7 +2704,8 @@ nodes:
     label: "Cross-team improvement sharing"
     description: "Sharing the Management Team's process improvements with the other teams, and taking up theirs, through the kaizen and gemba walks organized in Business Support's Team & individual coaching."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2522,7 +2718,8 @@ nodes:
     label: "Operating budget planning"
     description: "Setting the Management Team's own operating budget."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -2533,7 +2730,8 @@ nodes:
     label: "Budget spend tracking"
     description: "Following the Management Team's spending against its operating budget and adjusting plans when it drifts."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-autonomous]
@@ -2545,7 +2743,8 @@ nodes:
     label: "Team spending decisions"
     description: "Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       mode_secondary: [deterministic]
@@ -2557,7 +2756,8 @@ nodes:
     label: "Profit-share allocation"
     description: "Allocating the Management Team's share of corporate profits to whatever the team decides, with the board's approval."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -2569,7 +2769,8 @@ nodes:
     label: "Corporate capital spending planning"
     description: "Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2581,7 +2782,8 @@ nodes:
     label: "Lawsuit and claim intake"
     description: "Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -2592,7 +2794,8 @@ nodes:
     label: "Defence direction"
     description: "Directs the corporation's defence of a lawsuit or claim from intake to its resolution, deciding how the case is run."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: third-party
@@ -2603,7 +2806,8 @@ nodes:
     label: "Outside counsel instruction"
     description: "Selects, instructs and oversees the outside lawyers who act for the corporation in a dispute."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: in-house
@@ -2614,7 +2818,8 @@ nodes:
     label: "Claim pursuit"
     description: "Pursues the corporation's claims against suppliers and any other party that has failed to meet what it owes the corporation."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-assisted
       provider: third-party
@@ -2625,7 +2830,8 @@ nodes:
     label: "Dispute settlement and resolution"
     description: "Brings a dispute to its end, by settlement, judgment or withdrawal, and passes what the corporation owes or is owed to the functions that carry it out."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: human-only
       mode_secondary: [ai-assisted]
@@ -2637,7 +2843,8 @@ nodes:
     label: "Escalated chargeback takeover"
     description: "Takes over a card chargeback or other payment dispute from Revenue collection & billing operations once the third-party billing provider has handed it back to Durion and it has become a legal claim, with its evidence and history, and handles it from then on as a claim."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: map
       mode: ai-led-human-approved
       provider: in-house
@@ -7202,7 +7409,8 @@ nodes:
     description: "The team works out that it needs a new member and what the member is needed for."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
     sources: ["mgmt:catalog/capability/common-need-identification", "mgmt:catalog/contract/common-need-identification"]
   - id: mgmt:capability/common-operating-budget-planning
@@ -7211,7 +7419,8 @@ nodes:
     description: "The team plans and keeps its operating budget and checks a planned cost against it."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
     sources: ["mgmt:catalog/capability/common-operating-budget-planning", "mgmt:catalog/contract/common-operating-budget-planning"]
   - id: mgmt:capability/common-consensus-decision-making
@@ -7220,7 +7429,8 @@ nodes:
     description: "The team reaches a decision by consensus, never by voting."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
     sources: ["mgmt:catalog/capability/common-consensus-decision-making", "mgmt:catalog/contract/common-consensus-decision-making"]
   - id: mgmt:capability/common-vacancy-definition
@@ -7229,7 +7439,8 @@ nodes:
     description: "The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
     sources: ["mgmt:catalog/capability/common-vacancy-definition", "mgmt:catalog/contract/common-vacancy-definition"]
   - id: mgmt:capability/common-member-selection
@@ -7238,7 +7449,8 @@ nodes:
     description: "The team interviews and selects its new member itself."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
     sources: ["mgmt:catalog/capability/common-member-selection", "mgmt:catalog/contract/common-member-selection"]
   - id: mgmt:capability/common-hiring-within-corporate-procedures
@@ -7247,7 +7459,8 @@ nodes:
     description: "The team hands its selected hire over for employment and follows the corporate hiring procedures."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
     sources: ["mgmt:catalog/capability/common-hiring-within-corporate-procedures", "mgmt:catalog/contract/common-hiring-within-corporate-procedures"]
   - id: mgmt:journey/common-member-hiring
@@ -7426,7 +7639,8 @@ nodes:
     label: "Vacancy definition"
     description: "Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -14501,7 +14715,8 @@ nodes:
     label: "Outside investigation of fraud implicating someone in Accounting & financial reporting"
     description: "Has fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, investigated by an outside investigator, instructed by Compliance, and the findings recorded and handed to those who must act."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: human-only
       provider: third-party
@@ -14512,7 +14727,8 @@ nodes:
     label: "Financing counsel instruction"
     description: "Instructs, and oversees the work of, the outside lawyers who prepare and advise on a financing: financing documents, term sheets, credit facility documents and offering filings."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -14523,7 +14739,8 @@ nodes:
     label: "Risk appetite setting"
     description: "Drafts the risk appetite from Enterprise risk's input, and again when a risk cannot be brought within appetite, and submits it for the board's approval."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -14534,7 +14751,8 @@ nodes:
     label: "Above-limit price decision"
     description: "Decides a team's request for a price, service credit or refund above the team pricing limit: approves that one case as a recorded exception or declines it, and never changes the limit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -14545,7 +14763,8 @@ nodes:
     label: "Above-limit purchase decision"
     description: "Decides a team's request for a purchase above the outside-buying limit: approves that one case as a recorded exception or declines it, and never changes the limit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -14556,7 +14775,8 @@ nodes:
     label: "Team risk reporting"
     description: "Assembling the Management Team's own one risk report per cycle ('no risk' when none), agreed by consensus, and sending it to Enterprise risk."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
@@ -14567,7 +14787,8 @@ nodes:
     label: "Corporate bonus rule setting"
     description: "Sets and maintains the corporate bonus rules that Payroll & benefits checks (eligibility as an employee on payroll, or a leaver paid pro rata, and a team member; the bonus portion of a team's allocation); the rules' content is policy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: ai-assisted
       provider: in-house
@@ -14578,7 +14799,8 @@ nodes:
     label: "Member TMLU record keeping"
     description: "Keeping the Management Team's own TMLU records current and held in the team, and carrying out the retention schedule and any legal hold on them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-led-human-approved]

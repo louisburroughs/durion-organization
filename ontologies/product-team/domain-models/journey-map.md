@@ -97,7 +97,7 @@ Takes a product incident from detection through resolution to a blameless review
 | 4 | Handling and resolution | Incident response, Release planning and rollback, Incident practice guidance (Technical Team) | Incident coordinator, Site reliability engineer, Product engineer, Delivery engineer |
 | 5 | Keeping customers informed | Incident intake and reporting | Support specialist, Incident coordinator |
 | 6 | Referral when the incident crosses teams or cannot wait for consensus | Emergency referral and response, Emergency declaration and coordination (Management Team) | Team governance liaison, Incident coordinator, Continuity and emergency coordinator (Management Team) |
-| 7 | Blameless post-incident review | Post-incident review | Incident coordinator, Site reliability engineer, Product engineer |
+| 7 | Blameless post-incident review | Product post-incident review | Incident coordinator, Site reliability engineer, Product engineer |
 | 8 | Building of the fixes found | Live product maintenance, Work planning | Product engineer, Work coordinator |
 
 ### Handling a security incident in the product
@@ -118,7 +118,7 @@ Takes a security incident affecting the product from detection to a product cont
 | 4 | Preservation of evidence and logs<br>*Gap:* No product-side capability for preserving incident evidence | Production AI agent oversight, Legal hold handling (Business Support Team) | Site reliability engineer, Records manager (Business Support Team) |
 | 5 | Recovery and hardening of the product | Backup and restore operation, Live product maintenance, Secure coding | Delivery engineer, Product engineer |
 | 6 | Customer and regulator notice<br>*Gap:* Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known | Breach notification (Business Support Team), Customer breach notice delivery | Privacy officer (Business Support Team), Support specialist, Customer success partner |
-| 7 | Joint post-incident review | Post-incident review, Post-incident review (Business Support Team) | Incident coordinator, Security incident responder (Business Support Team) |
+| 7 | Joint post-incident review | Product post-incident review, Post-incident review (Business Support Team) | Incident coordinator, Security incident responder (Business Support Team) |
 | 8 | Building of the review fixes | Secure coding | Product engineer |
 
 ### Handling customer data loss without a breach
@@ -139,7 +139,7 @@ Takes a loss or corruption of customer data inside the product, without a securi
 | 4 | Participation of privacy when personal data is involved<br>*Gap:* Which Business Support privacy capability joins a data loss is not named in the graph | Privacy request handling (Business Support Team) | Privacy officer (Business Support Team) |
 | 5 | Keeping affected customers informed | Incident intake and reporting | Support specialist, Customer success partner |
 | 6 | Report of the actions taken to Enterprise risk | Customer data loss handling, Enterprise risk register (Management Team) | Site reliability engineer, Enterprise risk officer (Management Team) |
-| 7 | Review and prevention | Post-incident review | Incident coordinator, Product engineer |
+| 7 | Review and prevention | Product post-incident review | Incident coordinator, Product engineer |
 
 ### Remediating a vulnerability in the product
 
@@ -207,7 +207,7 @@ Takes a wrong action by the product's AI agent in production to a halted or rest
 | 1 | Detection from the agent's action trail | Production AI agent oversight, Agent action observability (Technical Team), Agent action trail tooling (Technical Team) | Site reliability engineer |
 | 2 | Halting or restriction of the agent | Production AI agent oversight, Agent confirmation and halt controls (Technical Team) | Site reliability engineer, Incident coordinator |
 | 3 | Handling as a product incident | Incident response, Incident intake and reporting | Incident coordinator, Support specialist |
-| 4 | Finding the cause: rule, tool exposure or model | Catalog error correction, Agent tool exposure, Post-incident review | Catalog steward, Contract and tool curator, Product engineer |
+| 4 | Finding the cause: rule, tool exposure or model | Catalog error correction, Agent tool exposure, Product post-incident review | Catalog steward, Contract and tool curator, Product engineer |
 | 5 | Correction and return to service | MCP catalog generation, Live product maintenance, Release deployment | Contract and tool curator, Product engineer, Delivery engineer |
 | 6 | Report of the agent's risk to Enterprise risk | Production AI agent oversight, Enterprise risk register (Management Team) | Site reliability engineer, Enterprise risk officer (Management Team) |
 
@@ -336,7 +336,7 @@ Takes a changed capability contract, permissions catalog or regenerated MCP cata
 | 1 | Receipt of the changed contracts and catalog | Contract definition, Permissions catalog maintenance, MCP catalog generation | Contract and tool curator, Product engineer |
 | 2 | Implementation in the product | Feature implementation, Agent tool exposure | Product engineer |
 | 3 | Contract testing | Automated testing, Pipeline ontology checks (Technical Team) | Product engineer, Delivery engineer |
-| 4 | Update of the API documentation | API documentation, API documentation standards (Technical Team) | Contract and tool curator, Product engineer |
+| 4 | Update of the API documentation | API documentation, API documentation standard upkeep (Technical Team) | Contract and tool curator, Product engineer |
 | 5 | Documentation and permissions checks | Documentation and permissions checks (Technical Team) | – |
 | 6 | Deployment | Release deployment | Delivery engineer |
 
@@ -422,7 +422,7 @@ Keeps someone able to answer for the product outside working hours, with current
 | 1 | Taking on of on-call duty<br>*Gap:* How on-call is compensated or balanced is a people and pay question outside this domain; not decided | On-call and operating procedures, Responsibility allocation, TMLU negotiation | Site reliability engineer, TMLU steward |
 | 2 | Writing and upkeep of runbooks | On-call and operating procedures, Reliability practice guidance (Technical Team) | Site reliability engineer, Incident coordinator, Delivery engineer |
 | 3 | Connection to the security operations route | Out-of-hours security response (Business Support Team) | Site reliability engineer, Security incident responder (Business Support Team) |
-| 4 | Review after incidents and member changes | On-call and operating procedures, Post-incident review | Site reliability engineer, Incident coordinator |
+| 4 | Review after incidents and member changes | On-call and operating procedures, Product post-incident review | Site reliability engineer, Incident coordinator |
 
 ### Planning production capacity and its cost
 
@@ -896,7 +896,7 @@ Keeps the customers affected by a product incident, a customer data loss or a de
 | 2 | Identification of affected customers | Incident intake and reporting, Customer data loss handling | Support specialist, Site reliability engineer |
 | 3 | Updates to affected customers while the incident runs | Incident intake and reporting | Support specialist, Customer success partner |
 | 4 | Delivery of Management-approved messages in a declared emergency | Incident intake and reporting, Emergency referral and response, Emergency communications coordination (Management Team) | Support specialist, Team governance liaison, Brand and communications steward (Management Team) |
-| 5 | Closing notice to customers | Incident intake and reporting, Post-incident review | Support specialist, Customer success partner, Incident coordinator |
+| 5 | Closing notice to customers | Incident intake and reporting, Product post-incident review | Support specialist, Customer success partner, Incident coordinator |
 | 6 | Follow-up on service levels and credits owed | Customer contract register, Service credit and refund decisions | Customer success partner |
 
 ### Deciding a service credit or refund
@@ -1348,7 +1348,7 @@ Registers a model the team originated so other products can reuse it, and keeps 
 | 2 | Preparation for registration | Model decision record, Model reuse compatibility assessment (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
 | 3 | Clearance of ownership<br>*Gap:* Whether contributing a model to another team needs any IP step is not decided. | IP recording (Business Support Team) | IP recorder (Business Support Team) |
 | 4 | Registration | Shared model registration, Semantic model registration (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
-| 5 | Governance of later changes | Shared model registration, Model adoption record (Technical Team) | Domain modeler, Catalog steward |
+| 5 | Governance of later changes | Shared model registration, Model adoption recording (Technical Team) | Domain modeler, Catalog steward |
 
 ### Keeping contracts, API documentation and the MCP catalog in step
 
@@ -1363,7 +1363,7 @@ Ensures each change to contracts or permissions leaves the API documentation, pe
 | --- | --- | --- | --- |
 | 1 | Change to a contract | Contract definition | Contract and tool curator, Catalog steward |
 | 2 | Compatibility check | Contract compatibility checking (Technical Team) | Contract and tool curator, API contract steward (Technical Team) |
-| 3 | Update of API documentation | API documentation, OpenAPI specification generation (Technical Team), API documentation standards (Technical Team) | Contract and tool curator, Product engineer |
+| 3 | Update of API documentation | API documentation, API description generation (Technical Team), API documentation standard upkeep (Technical Team) | Contract and tool curator, Product engineer |
 | 4 | Update of the permissions record | Permissions catalog maintenance | Contract and tool curator |
 | 5 | Generation of the MCP catalog | MCP catalog generation, Tool-catalog refresh in pipelines (Technical Team) | Contract and tool curator |
 | 6 | Tie to the catalog version | Catalog version history | Catalog steward, Contract and tool curator |
@@ -1452,21 +1452,21 @@ Takes a product that already runs, with its code, architecture decisions, storie
 | 2 | Planning of the build in the team's work | Work planning, Commitment and capacity matching | Work coordinator, Catalog steward, Domain modeler |
 | 3 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Knowledge graph and catalog method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler, Catalog steward |
 | 4 | Setup of the bundle, its prefix and its stewards | Ontology bundle setup, Responsibility allocation, Consensus decision-making | Catalog steward, Consensus facilitator, TMLU steward |
-| 5 | Inventory of existing artifacts | Existing knowledge inventory, RAG source curation, Reverse engineer existing product (Technical Team) | Practitioner researcher, Domain modeler, Product engineer, Catalog steward, Ontology methodologist (Technical Team) |
+| 5 | Inventory of existing artifacts | Existing knowledge inventory, RAG source curation, Existing-product reverse-engineering method (Technical Team) | Practitioner researcher, Domain modeler, Product engineer, Catalog steward, Ontology methodologist (Technical Team) |
 | 6 | Marking of historical and superseded material | IP recording (Business Support Team), Existing knowledge inventory, Catalog version history | Catalog steward, Practitioner researcher |
-| 7 | Drawing of the domain map | Strategic domain modeling, Model decision record, Domain modeling and context mapping method (Technical Team), Reverse engineer existing product (Technical Team) | Domain modeler, Product engineer, Catalog steward |
-| 8 | Drawing of the context map | Bounded context mapping, Model decision record, Reverse engineer existing product (Technical Team), Domain modeling and context mapping method (Technical Team) | Domain modeler, Contract and tool curator, Product engineer |
+| 7 | Drawing of the domain map | Strategic domain modeling, Model decision record, Domain modeling and context mapping method (Technical Team), Existing-product reverse-engineering method (Technical Team) | Domain modeler, Product engineer, Catalog steward |
+| 8 | Drawing of the context map | Bounded context mapping, Model decision record, Existing-product reverse-engineering method (Technical Team), Domain modeling and context mapping method (Technical Team) | Domain modeler, Contract and tool curator, Product engineer |
 | 9 | Reuse of shared semantic models | Shared model registration, Model reuse compatibility assessment (Technical Team), Shared model adoption support (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
 | 10 | Drafting of the glossary | Glossary drafting | Domain modeler, Practitioner researcher, Education content author |
 | 11 | Description of actors, roles and journeys | Actor, role and journey modeling | Domain modeler, Practitioner researcher, Product designer |
-| 12 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team), Reverse engineer existing product (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
-| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, DDR practice (Technical Team), Rule proposal for stewards (Technical Team), Reverse engineer existing product (Technical Team) | Catalog steward, Domain modeler, Product engineer |
+| 12 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team), Existing-product reverse-engineering method (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
+| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, DDR practice (Technical Team), Rule proposal for stewards (Technical Team), Existing-product reverse-engineering method (Technical Team) | Catalog steward, Domain modeler, Product engineer |
 | 14 | Gathering of evidence for unsupported rules | RAG source curation, Practitioner interviews and observation, Research privacy safeguards, Evidence handoff | Practitioner researcher, Domain modeler |
 | 15 | Team agreement of the model | Consensus decision-making, Team decision record | Consensus facilitator, Domain modeler |
 | 16 | Approval of first meaning | Meaning approval, Catalog version history | Catalog steward, Domain modeler |
 | 17 | Building of the knowledge graph<br>*Gap:* The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema. | Knowledge graph authoring, Ontology consistency checking (Technical Team) | Domain modeler, Catalog steward, Ontology quality toolsmith (Technical Team) |
 | 18 | Writing of contracts from the business side | Contract definition, Capability and cross-domain contract method (Technical Team) | Contract and tool curator, Catalog steward, Product engineer |
-| 19 | Alignment of existing API documentation and permissions<br>*Gap:* No capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes. | API documentation, Permissions catalog maintenance, OpenAPI specification generation (Technical Team), Permissions file tooling (Technical Team) | Contract and tool curator, Product engineer |
+| 19 | Alignment of existing API documentation and permissions<br>*Gap:* No capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes. | API documentation, Permissions catalog maintenance, API description generation (Technical Team), Permissions file tooling (Technical Team) | Contract and tool curator, Product engineer |
 | 20 | Generation of the MCP tool catalog | MCP catalog generation, Agent tool exposure, MCP tool catalog generation (Technical Team) | Contract and tool curator, Product engineer, MCP generator maintainer (Technical Team) |
 | 21 | Rescoping of the product's domain agents<br>*Gap:* Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated. | Domain agent scoping, Agent tooling from methods (Technical Team) | Domain modeler, Catalog steward, Agent methods engineer (Technical Team) |
 | 22 | Indexing and checking of the bundle | Bundle indexing and competency testing, Pipeline ontology checks (Technical Team), Delivery pipeline operation | Catalog steward, Product engineer, Delivery engineer |
