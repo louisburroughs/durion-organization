@@ -6,4 +6,4 @@ Rules that must always hold. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
-| [Consensus, never voting](consensus-not-voting.md) | A Product Team makes its collective decisions by consensus. | draft |
+| [Consensus, never voting](consensus-not-voting.md) | A Product Team makes its collective decisions by consensus. | accepted |

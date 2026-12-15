@@ -1,17 +1,16 @@
 ---
 id: bss:catalog/policy/usage-is-not-a-basis-for-charging
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:subdomain/service-usage-demand-reporting, bss:capability/demand-and-capacity-planning]
+graph_nodes: [bss:subdomain/service-usage-demand-reporting, bss:capability/demand-and-capacity-planning, bss:capability/service-usage-recording, bss:capability/team-usage-reporting]
 rule_kind: application-policy
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, mgmt:rag/organizational-operating-model]
 ---
 
 # Usage is for planning capacity, never a basis for charging a team
-
-Draft. Not agreed until a steward approves it.
 
 What each team uses of Business Support's services is recorded and reported transparently so that Business Support can plan its capacity. It is never used to charge a team: Business Support is funded by an agreed percentage of total company profits, and teams are not charged for its services.
 
@@ -34,7 +33,7 @@ It is a choice about how Durion funds Business Support, recorded in a domain map
 
 ## Scope
 
-Written here for the capability Demand and capacity planning. The same statement governs the subdomain's other capabilities (Service usage recording, Team usage reporting), which have no catalog entry yet.
+It governs every capability in Service usage & demand reporting: Service usage recording, Team usage reporting, and Demand and capacity planning.
 
 ## Open questions
 

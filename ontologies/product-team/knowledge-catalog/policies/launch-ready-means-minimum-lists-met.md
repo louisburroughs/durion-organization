@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/launch-ready-means-minimum-lists-met
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/sales-readiness-confirmation, pt:capability/product-launch-coordination, pt:capability/support-launch-readiness-confirmation]
 rule_kind: application-policy
@@ -15,8 +16,6 @@ sources:
 ---
 
 # A launch is ready when each area's minimum list is met
-
-Draft. Not agreed until a steward approves it.
 
 ## Statement
 
@@ -35,7 +34,7 @@ Draft. Not agreed until a steward approves it.
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: Durion's choice of what "ready" means for a launch. Points 2 to 4 restate P-51 ("minimum lists"; "teams may add items") and Go-to-Market 10 (each area confirms its own readiness; the team decides by consensus); they add no new rule.
+A policy, not an invariant: Durion's choice of what "ready" means for a launch. Points 2 to 4 restate P-51 ("minimum lists"; "teams may add items") and Go-to-Market 10 (each area confirms its own readiness; the team decides by consensus); they add no new rule.
 
 ## What this entry does not say
 

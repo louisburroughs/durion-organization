@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/escalated-deadlock-resolution, mgmt:subdomain/governance]
 rule_kind: application-policy
@@ -19,7 +20,7 @@ sources:
 
 # Escalated deadlocks are decided by the Management Team
 
-Draft. Not agreed until the steward approves it. Points 2 and 3 touch Business Support and every team's Consensus decisions & escalation: needs agreement from `bss-coaching-advice`, `pt-management`, `bss-team-management` and `tech-team-management`. The id keeps its old wording ("resolved in Governance"); the title and text name the Management Team as the body that decides (E-0; fourth open register, C53, 11 December 2026).
+Points 2 and 3 touch Business Support and every team's Consensus decisions & escalation: needs agreement from `bss-coaching-advice`, `pt-management`, `bss-team-management` and `tech-team-management`. The id keeps its old wording ("resolved in Governance"); the title and text name the Management Team as the body that decides (E-0; fourth open register, C53, 11 December 2026).
 
 1. **Where it sits, and who decides.** Resolving a decision a team has escalated because it could not reach consensus sits in Governance, as part of the Management Team's reserved authority. The Management Team decides it, by its own consensus; the subdomain does not decide.[^1]
 2. **Process history first, never coaching content.** When an issue escalates, the Management Team talks with Business Support first to learn which earlier steps have been taken. Only that process history is shared, never the content of coaching.[^2]

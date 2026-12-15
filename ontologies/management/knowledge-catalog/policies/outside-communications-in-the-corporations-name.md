@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/outside-communications-in-the-corporations-name
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/corporate-communications, mgmt:subdomain/brand-corporate-communications]
 rule_kind: application-policy
@@ -13,8 +14,6 @@ sources:
 ---
 
 # Communications in the corporation's name sit in Brand & corporate communications
-
-Draft. Not agreed until the steward approves it.
 
 1. **Corporate communications.** The Durion Software Solutions corporate brand and corporate communications sit in Brand & corporate communications (Strategy & Governance, Management Team).[^1]
 2. **Product brands stay with their teams.** Product brands, such as Positivity, stay with their Product Teams; a team's communication under its product brand is the team's own.[^1]

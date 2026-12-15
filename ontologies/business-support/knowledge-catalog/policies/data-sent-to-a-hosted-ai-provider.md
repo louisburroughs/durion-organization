@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/data-sent-to-a-hosted-ai-provider
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/privacy-data-protection, bss:subdomain/security-policy-risk, bss:capability/privacy-requirements-publication, bss:capability/data-protection-impact-checks, bss:capability/security-risk-assessment, bss:capability/security-policy-and-standards]
 rule_kind: application-policy
@@ -17,8 +18,6 @@ sources:
 ---
 
 # Data sent to a hosted AI provider
-
-Draft. Not agreed until a steward approves it.
 
 A hosted AI provider (a company that runs an AI model outside Durion and answers requests sent to it) receives Durion data only under an approved **data-handling entry**: a record saying which kinds of data that provider may receive, for which products, on which contract terms. Some data never goes to any provider. What does go is cut down to what the decision needs, and personal data goes only masked. The rules are set in Security policy & risk and Privacy & data protection, and bind every team as a security and privacy policy a team accepts as it is, with help to meet it (The Board, 14 December 2026).
 
@@ -60,10 +59,10 @@ US first. Rule 4(a) names California's rule only; which other US states' laws ap
 
 ## Related rules
 
-- [Privacy requirements are published once, for every team](privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): points 13 to 15 (card data, masking).
-- [Security policies are published once, for every team](security-policies-published-once-for-every-team.md) (Business Support Team, draft).
-- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team, draft).
-- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team, draft): a legal hold reaches a provider's copy.
+- [Privacy requirements are published once, for every team](privacy-requirements-published-once-for-every-team.md) (Business Support Team): points 13 to 15 (card data, masking).
+- [Security policies are published once, for every team](security-policies-published-once-for-every-team.md) (Business Support Team).
+- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team).
+- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team): a legal hold reaches a provider's copy.
 
 ## Open questions
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/screening-is-advisory
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/candidate-screening-support, bss:capability/preliminary-candidate-screening]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 ---
 
 # Screening is advisory: Business Support equips and hands back, the team decides
-
-Draft. Not agreed until a steward approves it.
 
 Preliminary screening of candidates is a service a team asks for. It filters candidates and hands the result back to the team that asked. It never makes, replaces or blocks the hiring decision: the team that asked makes it.
 
@@ -45,6 +44,5 @@ Every team that asks: a Product Team, or the Business Support, Technical or Mana
 
 ## Open questions
 
-1. Does the policy read "the requesting team" for every team (Management, Business Support and Technical Teams' own hiring too), or only Product Teams? The domain map's scope decision names Product Teams only. *Settled in part 10 December 2026 (third open register, bss3-028):* those three teams ask for screening the same way as a Product Team, from their own selection capability, and Business Support approves nothing about the request. *Settled 11 December 2026 (fourth open register, bss4-037):* the domain map's scope decision "People enablement" is reworded to name every team that hires, so the policy reads "the requesting team" for every team.
-2. The graph's reason for the screening capability's mode says human review of a screening result "may be required by law (jurisdiction to check)". No recorded source states such a rule. If one applies, it is an external constraint with its own entry and its own evidence, not part of this policy.
-3. May a team look at candidates the filter did not pass? "Preliminary" and "the team makes the hiring decision" suggest yes, but no source says so in terms.
+1. The graph's reason for the screening capability's mode says human review of a screening result "may be required by law (jurisdiction to check)". No recorded source states such a rule. If one applies, it is an external constraint with its own entry and its own evidence, not part of this policy.
+2. May a team look at candidates the filter did not pass? "Preliminary" and "the team makes the hiring decision" suggest yes, but no source says so in terms.

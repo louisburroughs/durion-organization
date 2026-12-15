@@ -1,10 +1,11 @@
 ---
 id: bss:catalog/policy/what-a-walk-shows-or-a-pattern-shares
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:subdomain/privacy-data-protection, bss:subdomain/security-policy-risk, bss:capability/kaizen-and-gemba-walk-organization, bss:capability/anonymised-pattern-sharing]
+graph_nodes: [bss:subdomain/privacy-data-protection, bss:subdomain/security-policy-risk, bss:capability/privacy-requirements-publication, bss:capability/kaizen-and-gemba-walk-organization, bss:capability/anonymised-pattern-sharing]
 rule_kind: application-policy
 sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
@@ -15,8 +16,6 @@ sources:
 ---
 
 # What a walk shows or a pattern shares
-
-Draft. Not agreed until a steward approves it.
 
 One rule, in Business Support's security and privacy policies, governs what may be shown from a team's work at a walk or shared from it as an anonymised pattern. It applies to every team.[^1]
 
@@ -32,8 +31,8 @@ This entry states no law. What counts as confidential material, and how redactio
 
 ## Related rules
 
-- [People risk is reported in aggregate only](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft): binds anonymised patterns as well (its point 4).
-- [Privacy requirements are published once, for every team, with help to meet them](privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft).
+- [People risk is reported in aggregate only](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md) (Management Team): binds anonymised patterns as well (its point 4).
+- [Privacy requirements are published once, for every team, with help to meet them](privacy-requirements-published-once-for-every-team.md) (Business Support Team).
 
 ## Open questions
 

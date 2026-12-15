@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-keeps-its-own-tmlu-records
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:subdomain/responsibilities-tmlus, pt:capability/tmlu-record-keeping, pt:capability/new-member-onboarding]
 rule_kind: application-policy
@@ -33,7 +34,7 @@ Each member's Team Member Letter of Understanding (TMLU) is a record of the memb
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: it is a choice of the operating model that a recorded decision could change. The domain maps it cites are themselves `status: draft`. Point 3 states the Management Team's side as its domain map records it; it needs agreement from `mgmt-strategy-governance`, which owns the TMLU procedures.
+A policy, not an invariant: it is a choice of the operating model that a recorded decision could change. The domain maps it cites are themselves `status: draft`. Point 3 states the Management Team's side as its domain map records it; it needs agreement from `mgmt-strategy-governance`, which owns the TMLU procedures.
 
 ## Depends on rules held elsewhere
 
@@ -43,6 +44,7 @@ Draft. A policy, not an invariant: it is a choice of the operating model that a 
 ## Governs
 
 - [`../capabilities/new-member-onboarding.md`](../capabilities/new-member-onboarding.md)
+- [`../capabilities/tmlu-record-keeping.md`](../capabilities/tmlu-record-keeping.md)
 
 ## Open questions
 

@@ -1,14 +1,16 @@
 ---
 id: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:subdomain/disputes-claims, mgmt:capability/lawsuit-and-claim-intake, mgmt:capability/defence-direction, mgmt:capability/outside-counsel-instruction, mgmt:capability/dispute-settlement-and-resolution]
 rule_kind: application-policy
 sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, mgmt3-068)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061; R-01, mgmt4-073)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-01, mgmt5-041)
@@ -16,7 +18,7 @@ sources:
 
 # Disputes and claims of the corporation are handled in Disputes & claims
 
-Draft. Not agreed until the steward approves it. Points 7 and 8 were added on 11 December 2026 from the fourth open register.
+Points 7 and 8 were added on 11 December 2026 from the fourth open register.
 
 Disputes and litigation are an activity for the corporation and sit in the Management Team, in Disputes & claims; Business Support's Legal domain advises and supports the case and does not run it.
 
@@ -29,7 +31,7 @@ Disputes and litigation are an activity for the corporation and sit in the Manag
 7. **Who decides to pursue, settle, withdraw or agree a penalty.** The Disputes and claims lead decides up to 1% of the annual operating budget per matter. A matter above 5% of that budget is material and the board decides it, as does a matter that admits wrongdoing publicly, is a criminal or regulator action, restricts a product, or involves a founder or a board member. The CEO decides in between. The dollar figures are worked out again at each yearly operating-budget approval, from that budget, and recorded in this policy; the first are worked out when the first operating budget is approved (fifth open register, P-01, mgmt5-041). Where a claim is insured, the lead also needs the insurer's consent if the policy requires it. The figures are Proposals The Board accepted and are not checked against a Durion number.[^7]
 8. **A legal hold on finance records.** Before Disputes & claims requests a hold on finance records, it asks the Compliance officer whether Accounting & financial reporting may be implicated; the Compliance officer records the judgement in the hold request.[^8]
 
-This entry states where the work sits and, in points 7 and 8, who decides. It does not state who pays a settlement or judgment, or anything the law requires (see Open questions).
+This entry states where the work sits and, in points 7 and 8, who decides. It does not state anything the law requires (see Open questions).
 
 ## Classification
 
@@ -37,17 +39,16 @@ This entry states where the work sits and, in points 7 and 8, who decides. It do
 
 ## Related rules
 
-- [Who may request a legal hold](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md) (Business Support Team, draft): point 5 from the side that receives the request.
-- [Legal advice comes from a third-party expert service](../../../business-support/knowledge-catalog/policies/legal-advice-from-third-party-expert-service.md) (Business Support Team, draft): the same choice on Business Support's side.
-- [Contracts above a delegated signature limit are signed in Governance](contracts-above-delegated-limits-signed-in-governance.md) and [The list of who may bind the company is kept in Governance](signing-authority-kept-in-governance.md) (Management Team, draft): they bear on who signs a settlement.
-- [Buying for the corporation sits in Procurement and is paid through Payables](corporate-buying-sits-in-procurement.md) (Management Team, draft): it bears on engaging and paying outside counsel.
-- [Compliance leads every government inquiry or audit as the single point of contact](compliance-leads-every-government-inquiry.md) (Management Team, draft): an inquiry is not a claim.
+- [Who may request a legal hold](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md) (Business Support Team): point 5 from the side that receives the request.
+- [Legal advice comes from a third-party expert service](../../../business-support/knowledge-catalog/policies/legal-advice-from-third-party-expert-service.md) (Business Support Team): the same choice on Business Support's side.
+- [Contracts above a delegated signature limit are signed in Governance](contracts-above-delegated-limits-signed-in-governance.md) and [The list of who may bind the company is kept in Governance](signing-authority-kept-in-governance.md) (Management Team): they bear on who signs a settlement.
+- [Buying for the corporation sits in Procurement and is paid through Payables](corporate-buying-sits-in-procurement.md) (Management Team): it bears on engaging and paying outside counsel.
+- [Compliance leads every government inquiry or audit as the single point of contact](compliance-leads-every-government-inquiry.md) (Management Team): an inquiry is not a claim.
 
 ## Open questions
 
 - *Settled (third open register, P-24; fourth open register, P-01):* who decides to settle and when the board is involved (point 7). *Decided 11 December 2026 (fifth open register, P-01, mgmt5-041):* the dollar values are recalculated at each yearly budget approval. Still open: the values themselves, set at the first operating budget.
-- No capability names paying a settlement or judgment (gap in the same journey, stage 8).
-- How much control an insurer takes over a defence depends on the policy; nothing is recorded (gap in `mgmt:journey/insurance-claim`, stage 3).
+- Where a claim is insured, counsel and settlement follow the policy's consent terms, checked through Insurance programme management (decided, Risk & Compliance 14, `decisions-steward-survey.md`); what any given policy's terms are stays open (gap in `mgmt:journey/insurance-claim`, stage 3).
 - The point at which a vendor issue becomes a claim is not defined, unlike a chargeback (gap in `mgmt:journey/vendor-performance-issue`, stage 4).
 - A claim by an employee or former employee "leads to" Employment & separation (journey); how the two share it, and what personal data crosses, is not recorded.
 - No context-map row carries legal papers from Governance (registered agent, official mail) to Disputes & claims, or a claim's exposure and outcome to Accounting & financial reporting or to Governance.

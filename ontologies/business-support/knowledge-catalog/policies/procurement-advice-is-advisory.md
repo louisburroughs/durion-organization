@@ -1,12 +1,21 @@
 ---
 id: bss:catalog/policy/procurement-advice-is-advisory
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes:
   - bss:domain/procurement-vendors
   - bss:capability/budget-and-limit-guidance
+  - bss:capability/sourcing-options-advice
+  - bss:capability/quote-comparison
+  - bss:capability/purchase-requirements-definition
+  - bss:capability/vendor-selection-guidance
+  - bss:capability/vendor-performance-review-guidance
+  - bss:capability/renewal-and-exit-advice
+  - bss:capability/vendor-security-requirements-guidance
+  - bss:capability/vendor-dependency-advice
 rule_kind: application-policy
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -29,6 +38,7 @@ This is a draft. It restates recorded text and is not agreed until the steward a
 ## What it does not change
 
 - The limits for outside buying, delegated signature and team pricing are set by the Management Team and published by Business Support in the service catalog (domain map, Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?"). Advice is given within them. This rule does not let a team go beyond them, and it does not let Procurement Advisory set, change or waive one.
+- A purchase above the outside-buying limit takes the above-limit route: the Management Team decides it in Governance (`mgmt:capability/above-limit-purchase-decision`; Management decisions C-15, Q-024, D-06 and D-07), and the advice says that the purchase is above the limit. Which Governance role decides stays open (Management open question 13).
 - Buying a service from outside is "Allowed, within limits" (domain map, Scope decisions, "Buying services from outside").
 - The non-negotiable legal, security, privacy and financial constraints still apply, with an explanation and help to meet them (context map, design principle 2).
 
@@ -38,6 +48,5 @@ This is a draft. It restates recorded text and is not agreed until the steward a
 
 ## Open questions
 
-- What follows when a team's planned purchase is above the outside-buying limit is not recorded. The domain map records it for contract signature only ("above the limits, Management Team signature").
 - Whether one Business Support-wide rule should replace the per-domain rules (this one, `financial-advice-is-advisory` and `screening-is-advisory`) is for the steward; the same question is open on those entries.
 - The sources state the rule for Product Teams. Whether Procurement Advisory also advises the Technical Team or Business Support's own buying is not recorded.

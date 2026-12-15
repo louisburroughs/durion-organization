@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/domain-agents-propose-stewards-decide
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/domain-agent-scoping, pt:subdomain/domain-modeling-context-mapping, pt:subdomain/catalog-stewardship-change-control]
 rule_kind: application-policy
@@ -15,14 +16,12 @@ sources:
 
 # Domain agents propose; human stewards decide meaning
 
-Draft. Not agreed until the steward approves it.
-
 The product's domain agents research, document and propose; the meaning of the product's ontology, and every substantive decision in it, is decided by a person.
 
 ## Statement
 
 1. **Agents propose.** A domain agent researches, identifies ambiguities and proposes application rules and permitted configuration choices; what it writes is a proposal.
-2. **Stewards decide meaning.** Human stewards validate definitions, decisions and exceptions, resolve meaning and validate substantive decisions. Nothing an agent writes becomes the product's approved meaning without them.
+2. **Stewards decide meaning.** People validate definitions, decisions and exceptions, resolve meaning and validate substantive decisions, under the decision rights the team agreed in Ontology bundle setup: by team consensus for the first model, the context map and agent tool exposures, and in Catalog stewardship & change control for ordinary entries. Nothing an agent writes becomes the product's approved meaning without that approval.
 3. **AI-generated work stays subject to human accountability**, and a plausible AI-generated rule is not treated as an established industry fact.
 
 ## Where it comes from
@@ -32,11 +31,11 @@ The product's domain agents research, document and propose; the meaning of the p
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about who decides the product's meaning, which a recorded decision could change. The guidelines are themselves a draft approved by no Management Team decision recorded here. It states no law.
+A policy, not an invariant: a choice about who decides the product's meaning, which a recorded decision could change. The guidelines are themselves a draft approved by no Management Team decision recorded here. It states no law.
 
 ## What this entry does not say
 
-- Who the steward is for each domain, or whether meaning is approved by the Catalog steward alone or by the team by consensus (gap in `pt:journey/meaning-approval`, stage 4; operating model: "Substantive changes require approval under the team's agreed decision rights").
+- Who the steward is for each domain.
 - Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production (gap in `pt:journey/existing-product-ontology-build`, stage 21; see [the team owns and oversees its own AI agent](team-owns-and-oversees-its-own-ai-agent.md)).
 - What a domain agent may do unattended.
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/benefits-notices-to-a-new-employee
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/benefits-administration]
 rule_kind: external-constraint
@@ -30,8 +31,6 @@ sources:
 ---
 
 # Benefits notices and enrolment limits for a new employee (US federal; Canada federal)
-
-Draft. Not agreed until the steward approves it.
 
 US federal law requires few benefits, but it requires one notice to every new employee and, once a plan is offered, sets notices and time limits that start at hire or enrolment. This entry states only what the research note `mgmt:rag/research-note-employee-records-and-benefits` records. The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State and provincial law is not covered.** No headcount threshold, number of days or amount is given here: the note holds them.
 

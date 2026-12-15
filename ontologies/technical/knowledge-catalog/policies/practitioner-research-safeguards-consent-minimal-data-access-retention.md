@@ -1,10 +1,11 @@
 ---
 id: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [tech:subdomain/practitioner-research-methods, tech:capability/practitioner-research-safeguards]
+graph_nodes: [tech:subdomain/practitioner-research-methods, tech:capability/practitioner-research-safeguards, tech:capability/research-method-piloting]
 rule_kind: application-policy
 sources:
   - mgmt:rag/organizational-operating-model
@@ -21,7 +22,7 @@ sources:
 
 # Practitioner research safeguards: consent, minimal data, restricted access, defined retention
 
-Draft. Not agreed until a steward approves it. The safeguards below are **proposed** in the operating model and in the product-ontology guidelines (guide 4 and rule 13, both tagged *Proposed*); the operating model lists "practitioner research safeguards" among the decisions to ratify before scaling. This entry records them where they sit; it does not make them ratified.
+The safeguards below are **proposed** in the operating model and in the product-ontology guidelines (guide 4 and rule 13, both tagged *Proposed*); the operating model lists "practitioner research safeguards" among the decisions to ratify before scaling. This entry records them where they sit; it does not make them ratified.
 
 ## Statement
 
@@ -44,10 +45,9 @@ Practitioner research (AI-assisted interviews and observation of domain practiti
 
 ## Open questions
 
-1. How informed consent is obtained and in what form it is recorded (gap in `pt:journey/practitioner-research-round`, stage 3). Settled 7 December 2026: the team doing the research records it (point 9); the form is still open.
+1. In what form informed consent is recorded (gap in `pt:journey/practitioner-research-round`, stage 3). Who records it is settled in point 9.
 2. Which US states' privacy and recording-consent rules apply, which depends on where practitioners are; whether Canadian federal or provincial law applies when practitioners in Canada are interviewed (gap in `tech:journey/practitioner-research-method-release`, stage 2).
 3. No retention period is set for research recordings and transcripts (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1).
-4. Settled 7 December 2026: how far a safeguard binds (point 8).
 
 [^1]: Operating model, "From evidence to approved knowledge": "Proposed safeguards: obtain informed consent and authorization, minimize sensitive data, restrict access and define retention for recordings and transcripts" (`mgmt:rag/organizational-operating-model`); guide 4, Safeguards (Proposed); guidelines rule 13 (Proposed).
 [^2]: `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, points 1 and 2.

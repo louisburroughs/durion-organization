@@ -45,6 +45,7 @@ class Entry(Record):
     status: Status
     steward: StrictStr
     version: Version
+    decision: StrictStr = None  # the Decisions from review row that approved it
 
 
 class Glossary(Entry):

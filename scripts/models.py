@@ -129,6 +129,7 @@ class RuleProps(Props):
     status: Status = None
     kind: Literal["policy", "invariant"] = None
     rule_kind: Literal["application-policy", "configurable-policy", "external-constraint", "domain-invariant", "invariant"] = None
+    decision: StrictStr = None  # the Decisions from review row that approved it
 
 
 class DocumentProps(Props):

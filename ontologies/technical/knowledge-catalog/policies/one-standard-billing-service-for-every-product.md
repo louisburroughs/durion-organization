@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/policy/one-standard-billing-service-for-every-product
-status: draft
-steward: TBD
-version: 0.1.1
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [tech:subdomain/component-sourcing-build-or-buy, tech:subdomain/reusable-frameworks-components, tech:capability/billing-service-sourcing, tech:capability/standard-billing-integration]
 rule_kind: application-policy
@@ -15,8 +16,6 @@ sources:
 ---
 
 # There is one standard billing service for every product; the Technical Team sources it and provides the integration
-
-Draft. Not agreed until the steward approves it.
 
 Billing is standardized across products. The Technical Team sources the one service and provides the integration each product embeds; it runs no billing.
 
@@ -41,13 +40,13 @@ Billing is standardized across products. The Technical Team sources the one serv
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice Durion has recorded, which a later decision could change. The domain maps it cites are themselves `status: draft`. It states no requirement of any card-data standard or sales-tax law: the RAG holds no source for them, in any jurisdiction (US federal and state; Canada federal and provincial).
+A policy, not an invariant: a choice Durion has recorded, which a later decision could change. The domain maps it cites are themselves `status: draft`. It states no requirement of any card-data standard or sales-tax law: the RAG holds no source for them, in any jurisdiction (US federal and state; Canada federal and provincial).
 
 The contract with the provider and the relationship with it are not in this rule: see [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md).
 
 ## Not settled by this rule
 
-- Whether a third party is decided or only expected, and so whether building the billing service remains an option to weigh.
+- Whether the billing service, apart from card payments (bought: The Board, 15 December 2026), is decided as a third party or only expected, and so whether building it remains an option to weigh.
 - What the billing requirements hold, and what "the standard billing service back" hands to Revenue collection & billing operations, and when.
 - Which US states' (and later Canadian provinces') sales-tax handling the provider must support: it depends on where customers are, which is not listed.
 - Whether a product may ever bill outside the standard service (an exception), and where such a request would be decided.

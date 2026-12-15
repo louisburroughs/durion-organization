@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/hiring-within-corporate-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/hiring-procedures, mgmt:capability/new-hire-intake, mgmt:subdomain/talent-acquisition, mgmt:capability/common-operating-budget-planning]
 rule_kind: application-policy
@@ -19,8 +20,6 @@ sources:
 ---
 
 # Hiring within corporate procedures
-
-Draft. Not agreed until the steward approves it.
 
 Every team selects and hires its own members **within corporate personnel and budget procedures**. The hiring procedures and the role and pay frameworks that teams hire within are kept in Talent acquisition. Hiring decisions stay with the teams, and Business Support equips them.
 

@@ -1,10 +1,11 @@
 ---
 id: mgmt:catalog/policy/people-risk-reported-in-aggregate-only
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [mgmt:capability/aggregate-people-risk-reporting, mgmt:subdomain/organizational-well-being, mgmt:subdomain/enterprise-risk]
+graph_nodes: [mgmt:capability/aggregate-people-risk-reporting, mgmt:subdomain/organizational-well-being, mgmt:subdomain/enterprise-risk, mgmt:capability/government-inquiry-response, bss:capability/anonymised-pattern-sharing]
 rule_kind: application-policy
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -16,8 +17,6 @@ sources:
 ---
 
 # People risk is reported in aggregate only
-
-Draft. Not agreed until the steward approves it.
 
 1. **Aggregates only.** People-risk signals reach Enterprise risk from Organizational well-being in aggregate, never as individual data.[^1]
 2. **Personal data stays inside Human Resources.** What the aggregate is made from stays in the Human Resources subdomain that holds it.[^2]

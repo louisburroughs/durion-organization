@@ -1,17 +1,16 @@
 ---
 id: bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:domain/coaching-mediation, bss:subdomain/team-individual-coaching, bss:capability/team-coaching]
+graph_nodes: [bss:domain/coaching-mediation, bss:subdomain/team-individual-coaching, bss:capability/team-coaching, bss:capability/consensus-facilitation]
 rule_kind: application-policy
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)]
 ---
 
 # Coaching content stays behind the confidentiality wall
-
-Draft. Not agreed until a steward approves it.
 
 What is said in a Coaching & Advice engagement stays behind a confidentiality wall. Engagement and case notes stay inside the subdomain that holds them.
 
@@ -33,17 +32,16 @@ Nothing else about an engagement crosses: not what was said, not that a person a
 
 ## Why it is a policy, not an invariant
 
-It is Durion's choice about what Coaching & Advice shares, recorded in a domain map and a context map that are themselves `status: draft`. A recorded decision could change it. It is classified `application-policy`. It states no law: whether any law protects, or requires disclosure of, what is said in coaching is not in the RAG (open question 3).
+It is Durion's choice about what Coaching & Advice shares, recorded in a domain map and a context map that are themselves `status: draft`. A recorded decision could change it. It is classified `application-policy`. It states no law: whether any law protects, or requires disclosure of, what is said in coaching is not in the RAG (open question 2).
 
 ## Related rules
 
 - [`tmlu-facilitation-holds-no-tmlu-record.md`](tmlu-facilitation-holds-no-tmlu-record.md): the same wall, for TMLU facilitation.
-- [`people-risk-reported-in-aggregate-only.md`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft): binds anonymised pattern sharing (steward survey, Coaching & Advice 11).
+- [`people-risk-reported-in-aggregate-only.md`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md) (Management Team): binds anonymised pattern sharing (steward survey, Coaching & Advice 11).
 - The one rule in Business Support's security and privacy policies on what may be shown or shared from a team's work (customer, personal and confidential material withheld or redacted): decided (steward survey, Coaching & Advice 11), not yet written as a catalog entry.
 
 ## Open questions
 
-1. Closed (steward survey, Coaching & Advice 2): no "agreed outcome" crosses the wall; the people coached may tell their team themselves.
-2. The wall is drawn towards Product Teams and the Management Team. Whether it reads the same towards the Technical Team is not stated. Inside the Business Support Team, team coaching, TMLU facilitation and mediation of its own disagreements are given by a Coaching & Advice member who is not party to the matter (steward survey, Coaching & Advice 6; domain map, Decisions from review, 7 December 2026); the wall holds for them as for any team.
-3. Whether any law limits the wall, for example a duty to report or to disclose in a dispute (US: federal law and the states where people work, which are not listed; Canada: federal and provincial). No source is in the RAG.
-4. What AI may be given of what is said in coaching. The graph's candidate modes have AI helping to prepare sessions and materials; no source says what it may read.
+1. The wall is drawn towards Product Teams and the Management Team. Whether it reads the same towards the Technical Team is not stated. Inside the Business Support Team, team coaching, TMLU facilitation and facilitation of its own disagreements are given by a Coaching & Advice member who is not party to the matter, who steps outside the debate and carries no messages between sides (K-01) (steward survey, Coaching & Advice 6; domain map, Decisions from review, 7 December 2026); the wall holds for them as for any team.
+2. Whether any law limits the wall, for example a duty to report or to disclose in a dispute (US: federal law and the states where people work, which are not listed; Canada: federal and provincial). No source is in the RAG.
+3. What AI may be given of what is said in coaching. The graph's candidate modes have AI helping to prepare sessions and materials; no source says what it may read.

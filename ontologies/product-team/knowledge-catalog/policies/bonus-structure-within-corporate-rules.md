@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/bonus-structure-within-corporate-rules
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/bonus-structure-design, pt:subdomain/profit-participation-allocation]
 rule_kind: application-policy
@@ -15,20 +16,20 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-26, P-47, P-58, P-59)
+  - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-15)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-08)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-04)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-28)
 ---
 
 # The team sets its own bonus structure, within corporate rules
-
-Draft. Not agreed until the steward approves it.
 
 Deciding a Product Team's bonus structure is delegated to that team, within corporate rules. The team decides the structure; the bonuses are paid by the Management Team.
 
 ## Statement
 
 1. A Product Team decides its own bonus structure, within corporate rules. The corporate bonus rules are set in Governance (Management Team).[^1][^6]
-2. Bonuses are one of the three uses (marketing, bonuses, R&D) to which the team may allocate its share of net subscription profits.[^2]
+2. Bonuses are one of the three uses (marketing, bonuses, R&D) to which the team may allocate its share of distributable profit, as Business Support Financial Advisory defines it (C-04).[^2]
 3. Membership in the Product Team is required to take part in defining its bonus structure; only members take part.[^3][^6]
 4. The bonus structure is a standing structure, a collective decision of the team made by consensus ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)). Per-member allocations follow from it by rule and need no consensus of their own; the period's split of the profit share is agreed by consensus. A rebuilt team keeps the existing structure until it agrees a new one.[^4][^6]
 5. The team does not pay bonuses. The bonuses it allocates from its profit participation are paid in Payroll & benefits (Management Team), which checks only facts and approves nothing of the team's choice.[^5][^6]
@@ -51,7 +52,7 @@ A policy, not an invariant: a choice of the operating model that a recorded deci
 
 ## Open questions
 
-1. What the corporate bonus rules contain: decided by The Board (third open register, P-58, 10 December 2026; draft), listed under "Depends on rules held elsewhere"; still to be written into Governance's own catalog entry. P-58's "per-member split by consensus" reads differently from point 4 here (allocations follow by rule from the structure, Finance 1), and "leavers pro rata" from Payroll's check of facts (Finance 3); "leavers pro rata" was confirmed by The Board on 10 December 2026 (K-15): P-58 governs and bonus payout guarantee 6 changes to match; the first reading stays listed for The Board's confirmation. Governance sets them (Finance 3) in the candidate capability `mgmt:capability/corporate-bonus-rule-setting` (pt-050). Decided 10 December 2026 (pt2-025, Board answer 6): stage 1 of `pt:journey/bonus-structure-and-payout` reads them there, "Reading of the corporate bonus rules", and no longer from Role and pay frameworks, which sets roles and base pay only; the team designs its bonus structure within the corporate rules.
+1. The corporate bonus rules (P-58) still have to be written into Governance's catalog entry (`mgmt:capability/corporate-bonus-rule-setting`). Whether P-58's "per-member split by consensus" replaces point 4's "allocations follow by rule" (Finance 1) is still for The Board to confirm.
 2. Whether a person who is not a member (an adviser from Business Support, for example) may contribute without taking part in the decision. Only members take part (Finance 1).
 3. Whether this entry is an `application-policy` or, once the corporate rules are set as parameters, a `configurable-policy`.
 

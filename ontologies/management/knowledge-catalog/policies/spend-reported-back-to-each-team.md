@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/spend-reported-back-to-each-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/team-spend-reporting, mgmt:subdomain/payables]
 rule_kind: application-policy
@@ -17,13 +18,11 @@ sources:
 
 # Spend is reported back to each team against its budget
 
-Draft. Not agreed until the steward approves it.
-
 Employee expenses and company cards are handled centrally, and what is spent through them is reported back to the team it belongs to.
 
 1. **Where it sits.** Employee expenses and company cards sit in Payables (Finance & Investor Relations, Management Team).[^1]
 2. **Reported back.** Finance reports the spend back to the teams against their budgets.[^2]
-3. **To every team.** The report goes out to Product Teams, to the Business Support Team and to the Technical Team.[^3] The Management Team's own budget is a destination in the knowledge graph (candidate); no context-map row carries it (see Open questions).
+3. **To every team.** The report goes out to Product Teams, to the Business Support Team and to the Technical Team.[^3] The Management Team's own budget is a destination in the knowledge graph; no context-map row carries it (see Open questions).
 4. **A service, not a gate.** For a Product Team the report is a service: an interface to a Product Team is never a routine approval gate.[^4] The report does not approve, refuse or change a team's budget.
 5. **One report, three kinds of spend.** Payables sends one spend report holding supplier spend, expenses and card spend.[^5]
 6. **To the team, which shares it with its advisor.** The report goes to the team only. The team shares it with Business Support's Financial Advisory when it requests advice; there is no standing feed to Financial Advisory.[^5]

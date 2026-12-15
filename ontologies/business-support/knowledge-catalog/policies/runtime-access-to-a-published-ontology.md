@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/runtime-access-to-a-published-ontology
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/security-policy-risk, bss:subdomain/identity-access-management, bss:capability/security-policy-and-standards, bss:capability/access-provisioning, bss:capability/security-risk-assessment]
 rule_kind: application-policy
@@ -15,8 +16,6 @@ sources:
 ---
 
 # Access to a published ontology at run time
-
-Draft. Not agreed until a steward approves it.
 
 A runtime (a product, an AI agent or a tool that answers questions from an ontology while it runs) reads only a published revision of that ontology, through read-only views, and never writes to it. Every request is checked against the caller's own grants, at each boundary, and an AI agent never gets more than the person it acts for. The rules are set in Security policy & risk; Identity & access management applies them to Durion people's access. They bind every team and every product runtime, SilverGraph included, as a security policy a team accepts as it is, with help to meet it (The Board, 14 December 2026).
 
@@ -47,12 +46,11 @@ A runtime (a product, an AI agent or a tool that answers questions from an ontol
 
 ## Related rules
 
-- [Access follows access policy](access-follows-access-policy.md) (Business Support Team, draft): this entry is part of the access policy that grants follow.
-- [Security policies are published once, for every team](security-policies-published-once-for-every-team.md) (Business Support Team, draft).
-- [Data sent to a hosted AI provider](data-sent-to-a-hosted-ai-provider.md) (Business Support Team, draft).
-- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team, draft).
+- [Access follows access policy](access-follows-access-policy.md) (Business Support Team): this entry is part of the access policy that grants follow.
+- [Security policies are published once, for every team](security-policies-published-once-for-every-team.md) (Business Support Team).
+- [Data sent to a hosted AI provider](data-sent-to-a-hosted-ai-provider.md) (Business Support Team).
+- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team).
 
 ## Open questions
 
-1. If an exception touches an approved standard, whether Standards (Management Team) also takes part (parked by Risk & Compliance).
-2. Where granting a new employee's access sits (Identity & access management or Workplace technology & support) is not settled here; see [Access follows access policy](access-follows-access-policy.md), open question 2.
+None. Where an exception touches an approved standard, Standards is told (Business Support domain map, Decisions from review, "How are data classified, and do security policies other than runtime access have an exception route?", 15 December 2026, point 2). Where granting a new employee's access sits is settled (Business Support domain map, Decisions from review, "Where does granting a new employee's access to company systems sit", 4 December 2026: split).

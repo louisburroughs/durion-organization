@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/code-of-conduct-stewardship, mgmt:capability/conflict-of-interest-rule-setting, mgmt:subdomain/governance]
 rule_kind: application-policy
@@ -21,8 +22,6 @@ sources:
 ---
 
 # The code of conduct and the conflict-of-interest rule are set in Governance and applied by every team
-
-Draft. Not agreed until the steward approves it.
 
 1. **Governance sets both.** The code of conduct and the conflict-of-interest rule for consensus decisions are set in Governance.[^1]
 2. **Every team applies them.** Each team applies the code and the rule; they reach each team's Consensus decisions & escalation from Governance.[^2]

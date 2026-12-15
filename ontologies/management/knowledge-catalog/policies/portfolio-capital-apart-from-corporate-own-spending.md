@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/capital-allocation, mgmt:capability/corporate-capital-spending-planning, mgmt:subdomain/capital-planning, mgmt:subdomain/team-budget]
 rule_kind: application-policy
@@ -13,8 +14,6 @@ sources:
 ---
 
 # Portfolio capital is planned apart from the corporation's own capital spending
-
-Draft. Not agreed until the steward approves it.
 
 Capital for the product portfolio and the corporation's own capital spending are planned in two different places, and neither is planned in the other.
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/trade-compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:subdomain/compliance, mgmt:capability/trade-compliance-programme, mgmt:capability/sanctions-and-export-screening]
 rule_kind: application-policy
@@ -18,8 +19,6 @@ sources:
 ---
 
 # The trade-compliance programme and the screening sit in Compliance; each Product Team classifies its own product
-
-Draft. Not agreed until the steward approves it.
 
 Sanctions screening and export control are one programme of the corporation, kept in Compliance. A Product Team classifies its own product under it. Advice on it is advice.
 

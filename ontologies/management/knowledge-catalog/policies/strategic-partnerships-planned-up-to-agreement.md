@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/strategic-partnership-planning, mgmt:subdomain/strategy]
 rule_kind: application-policy
@@ -13,8 +14,6 @@ sources:
 ---
 
 # Strategic partnerships are planned in Strategy, up to the point a partnership is agreed
-
-Draft. Not agreed until the steward approves it.
 
 1. **Strategic partners connect to Strategy.** Strategic partners are an external party of the Management Team; alliances and joint plans flow between them and the Strategy subdomain, both ways.[^1]
 2. **Through an anti-corruption layer.** Like every external party, a strategic partner connects through an anti-corruption layer: the partner's own terms are translated at the edge and do not become Management Team terms.[^2]

@@ -1,10 +1,11 @@
 ---
 id: pt:catalog/policy/catalog-updated-before-behavior-changes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [pt:subdomain/catalog-stewardship-change-control, pt:capability/catalog-change-control]
+graph_nodes: [pt:subdomain/catalog-stewardship-change-control, pt:capability/catalog-change-control, pt:capability/contract-definition]
 rule_kind: application-policy
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -16,8 +17,6 @@ sources:
 
 # The catalog is updated before the product's behaviour changes
 
-Draft. Not agreed until the steward approves it.
-
 A change to the product's business meaning is made in the catalog first. Contracts, tests, code and tool metadata follow it; the product's behaviour never changes ahead of its catalog.
 
 ## Statement
@@ -25,6 +24,7 @@ A change to the product's business meaning is made in the catalog first. Contrac
 1. **Catalog first.** When the product's business meaning needs to change, the catalog is updated before the product's behaviour changes.
 2. **In this order.** Consult the catalog; resolve and approve the rule; update the catalog; trace the affected capabilities through the knowledge graph; then update the specifications, contracts, tests, code and affected tool metadata.
 3. **Meaning, not every fix.** It applies to changes of business meaning. An ordinary implementation fix needs no new domain rule.
+4. **Under the team's decision rights.** A change of meaning is approved in Catalog stewardship & change control under the decision rights the team agreed in Ontology bundle setup (Product Ontology 1).
 
 ## Where it comes from
 
@@ -35,11 +35,10 @@ A change to the product's business meaning is made in the catalog first. Contrac
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a practice Durion has chosen, which a recorded decision could change. It states no law.
+A policy, not an invariant: a practice Durion has chosen, which a recorded decision could change. It states no law.
 
 ## What this entry does not say
 
-- Who approves a change of meaning: the Catalog steward alone or the team by consensus (Product Team glossary, "Approved catalog").
 - What follows when the validation tooling finds a fault in an update.
 - Where the line falls between a change of meaning and an ordinary implementation fix in a given case.
 

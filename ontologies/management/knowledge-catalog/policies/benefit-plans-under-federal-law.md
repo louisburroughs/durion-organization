@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/benefit-plans-under-federal-law
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/benefits-programme-design]
 rule_kind: external-constraint
@@ -19,8 +20,6 @@ sources:
 ---
 
 # What federal law requires of a benefit plan an employer sets up (US federal; Canada federal)
-
-Draft. Not agreed until the steward approves it.
 
 US federal law does not require most benefits, but a benefit plan an employer chooses to set up comes under the Employee Retirement Income Security Act (ERISA), and an employer above a headcount threshold has duties about health coverage. This entry states only what the research note `mgmt:rag/research-note-benefit-programme-federal-frame` records. That note adds to `mgmt:rag/research-note-employee-records-and-benefits`, which stands behind [Benefits notices and enrolment limits for a new employee](benefits-notices-to-a-new-employee.md); what that entry states is not repeated. The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State and provincial law is not covered.** No headcount threshold, number of hours, date or amount is given here: the note holds them.
 
@@ -57,4 +56,4 @@ No new source was fetched. The note behind the earlier entry found only the Cana
 - State and provincial benefit mandates are not covered; the US states where people work are not listed.
 - Point 6 bears on two things outside benefits design: a team's bonus (bonus payout) and any severance in a collective separation measure. No severance is recorded for Durion; nothing here says one is owed.
 - Whether a well-being programme that is not insurance is a welfare plan under point 2 was not read.
-- The benefits programme design contract states no precondition or guarantee from these points (for example that a programme has its written instrument before its plans are on offer). Whether a specification outcome changes is for the steward.
+- Plans are offered only with a plan document and named fiduciaries (Human Resources 18); the benefits programme design contract does not yet state this as a precondition.

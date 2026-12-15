@@ -6967,33 +6967,37 @@ nodes:
     type: Rule
     label: "Hire approval on published conditions only"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/hire-approval-on-published-conditions"]
   - id: mgmt:policy/hiring-within-corporate-procedures
     type: Rule
     label: "Hiring within corporate procedures"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/hiring-within-corporate-procedures"]
   - id: mgmt:policy/published-roles-and-base-pay
     type: Rule
     label: "Published roles and base pay"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/published-roles-and-base-pay"]
   - id: mgmt:invariant/only-management-ends-employment
     type: Rule
     label: "Only the Management Team ends employment"
     props:
-      status: draft
+      status: accepted
       kind: invariant
       rule_kind: invariant
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/invariant/only-management-ends-employment"]
   - id: mgmt:specification/conditions-of-employment-publication
     type: Document
@@ -7276,9 +7280,10 @@ nodes:
     type: Rule
     label: "Workplace technology stays within Business Support's security and access policies"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/workplace-technology-within-security-and-access-policies"]
   - id: mgmt:specification/benefits-administration
     type: Document
@@ -7537,33 +7542,37 @@ nodes:
     type: Rule
     label: "Benefits notices and enrolment limits for a new employee (US federal; Canada federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/benefits-notices-to-a-new-employee"]
   - id: mgmt:policy/employment-and-payroll-records-kept
     type: Rule
     label: "Employment and payroll records an employer must keep (US federal; Canada federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/employment-and-payroll-records-kept"]
   - id: mgmt:policy/new-hire-reporting-to-the-state-directory
     type: Rule
     label: "Every new hire is reported to the State Directory of New Hires (US federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/new-hire-reporting-to-the-state-directory"]
   - id: mgmt:policy/payroll-tax-withholding-for-a-new-employee
     type: Rule
     label: "Payroll tax withholding for a new employee (US federal; Canada federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee"]
 
   - id: mgmt:capability/common-need-identification
@@ -7893,17 +7902,19 @@ nodes:
     type: Rule
     label: "Obligations are published once, for every domain"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/obligations-published-once-for-every-domain"]
   - id: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
     type: Rule
     label: "Portfolio capital is planned apart from the corporation's own capital spending"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending"]
   - id: mgmt:specification/benefits-programme-design
     type: Document
@@ -8367,57 +8378,64 @@ nodes:
     type: Rule
     label: "Advance notice of a collective separation (US federal; Canada federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/advance-notice-of-a-collective-separation"]
   - id: mgmt:policy/benefit-plans-under-federal-law
     type: Rule
     label: "What federal law requires of a benefit plan an employer sets up (US federal; Canada federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/benefit-plans-under-federal-law"]
   - id: mgmt:policy/bonus-and-the-regular-rate-of-pay
     type: Rule
     label: "A bonus and the regular rate of pay for overtime (US federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay"]
   - id: mgmt:policy/first-members-and-rebuilding-in-portfolio
     type: Rule
     label: "First members and rebuilding sit in Product portfolio management"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio"]
   - id: mgmt:policy/ip-assignment-reserved-to-the-management-team
     type: Rule
     label: "Assigning intellectual property is reserved to the Management Team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team"]
   - id: mgmt:policy/tax-withholding-on-a-bonus
     type: Rule
     label: "Tax withholding on a bonus (US federal; Canada federal)"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: external-constraint
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/tax-withholding-on-a-bonus"]
   - id: mgmt:policy/venture-authorization-reserved-to-the-management-team
     type: Rule
     label: "Authorizing a new venture is reserved to the Management Team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team"]
   - id: mgmt:specification/funding-envelope-accounting
     type: Document
@@ -8712,41 +8730,46 @@ nodes:
     type: Rule
     label: "Buying for the corporation sits in Procurement and is paid through Payables"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/corporate-buying-sits-in-procurement"]
   - id: mgmt:policy/product-level-and-company-level-moves
     type: Rule
     label: "Product-level moves sit in Product portfolio management, company-level ones in Strategy"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/product-level-and-company-level-moves"]
   - id: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
     type: Rule
     label: "The succession, transfer and retirement of a product are reserved to the Management Team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team"]
   - id: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
     type: Rule
     label: "Profit participation rules are set by the Management Team and applied by Business Support"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support"]
   - id: mgmt:policy/profit-sharing-follows-team-membership
     type: Rule
     label: "Which profits a member shares in follows the team the member belongs to"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/profit-sharing-follows-team-membership"]
   - id: mgmt:specification/advancement-outcome-intake
     type: Document
@@ -9250,9 +9273,10 @@ nodes:
     type: Rule
     label: "Spend is reported back to each team against its budget"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/spend-reported-back-to-each-team"]
   - id: mgmt:specification/board-reporting
     type: Document
@@ -9684,25 +9708,28 @@ nodes:
     type: Rule
     label: "The Management Team keeps the books, per team and consolidated"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/books-kept-per-team-and-consolidated"]
   - id: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
     type: Rule
     label: "Contracts above a delegated signature limit are signed in Governance"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance"]
   - id: mgmt:policy/signing-authority-kept-in-governance
     type: Rule
     label: "The list of who may bind the company is kept in Governance; the bank controls are operated in Capital planning"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/signing-authority-kept-in-governance"]
   - id: mgmt:specification/above-limit-contract-signature
     type: Document
@@ -9858,9 +9885,10 @@ nodes:
     type: Rule
     label: "What leaves the company passes the disclosure gate"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company"]
   - id: mgmt:specification/company-software-administration
     type: Document
@@ -9920,9 +9948,10 @@ nodes:
     type: Rule
     label: "Communications in the corporation's name sit in Brand & corporate communications"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/outside-communications-in-the-corporations-name"]
   - id: mgmt:specification/corporate-communications
     type: Document
@@ -10048,9 +10077,10 @@ nodes:
     type: Rule
     label: "The TMLU procedures, and the original TMLUs for termination cases, sit in Governance"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance"]
   - id: mgmt:contract/shareholder-vote-administration
     type: Document
@@ -10585,17 +10615,19 @@ nodes:
     type: Rule
     label: "Changes to the board's membership sit in Governance"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/board-membership-changes-sit-in-governance"]
   - id: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
     type: Rule
     label: "The code of conduct and the conflict-of-interest rule are set in Governance and applied by every team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance"]
   - id: mgmt:specification/board-membership-changes
     type: Document
@@ -10926,9 +10958,10 @@ nodes:
     type: Rule
     label: "Determining that a Product Team is failing is reserved to the Management Team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team"]
   - id: mgmt:specification/team-failure-determination
     type: Document
@@ -11359,9 +11392,10 @@ nodes:
     type: Rule
     label: "The trade-compliance programme and the screening sit in Compliance; each Product Team classifies its own product"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance"]
   - id: mgmt:specification/billing-service-configuration
     type: Document
@@ -11887,25 +11921,28 @@ nodes:
     type: Rule
     label: "Escalated deadlocks are resolved in Governance"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance"]
   - id: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
     type: Rule
     label: "Finance operates the fraud controls under Compliance's strategy"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy"]
   - id: mgmt:policy/people-risk-reported-in-aggregate-only
     type: Rule
     label: "People risk is reported in aggregate only"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/people-risk-reported-in-aggregate-only"]
   - id: mgmt:specification/accounting-policy-maintenance
     type: Document
@@ -12227,9 +12264,10 @@ nodes:
     type: Rule
     label: "Billing runs through the one standard billing service and revenue is collected centrally"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service"]
   - id: mgmt:specification/corporate-performance-measurement
     type: Document
@@ -12673,9 +12711,10 @@ nodes:
     type: Rule
     label: "The outside audit is arranged in Governance, and the auditor reports to the board"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/outside-audit-arranged-in-governance"]
   - id: mgmt:specification/workplace-service-management
     type: Document
@@ -12688,9 +12727,10 @@ nodes:
     type: Rule
     label: "Compliance leads every government inquiry or audit as the single point of contact"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/compliance-leads-every-government-inquiry"]
   - id: mgmt:specification/government-inquiry-response
     type: Document
@@ -12795,9 +12835,10 @@ nodes:
     type: Rule
     label: "Disputes and claims of the corporation are handled in Disputes & claims"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims"]
   - id: mgmt:specification/periodic-regulatory-disclosure
     type: Document
@@ -13145,25 +13186,28 @@ nodes:
     type: Rule
     label: "The corporate continuity plan sits in Enterprise risk"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk"]
   - id: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
     type: Rule
     label: "A mandatory cross-team change is declared and tracked in Shared services management"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management"]
   - id: mgmt:policy/strategic-partnerships-planned-up-to-agreement
     type: Rule
     label: "Strategic partnerships are planned in Strategy, up to the point a partnership is agreed"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement"]
   - id: mgmt:specification/corporate-continuity-planning
     type: Document
@@ -13453,17 +13497,19 @@ nodes:
     type: Rule
     label: "Emergencies that cross teams are declared and coordinated in Enterprise risk"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk"]
   - id: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
     type: Rule
     label: "Cover for a product whose team cannot run it is arranged case by case in Product portfolio management"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio"]
   - id: mgmt:specification/equipment-disposal
     type: Document
@@ -14177,9 +14223,10 @@ nodes:
     type: Rule
     label: "The Management Team decides by consensus unless a decision is on the executive decision list"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list"]
   - id: mgmt:specification/executive-decision-list
     type: Document
@@ -14460,17 +14507,19 @@ nodes:
     type: Rule
     label: "Complaints about Management Team members are received in Governance"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance"]
   - id: mgmt:policy/non-payment-stops-service-in-central-billing
     type: Rule
     label: "Non-payment stops service, and Revenue collection & billing operations stops, resumes and tells the customer"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["mgmt:catalog/policy/non-payment-stops-service-in-central-billing"]
   - id: mgmt:specification/complainant-protection-and-support
     type: Document

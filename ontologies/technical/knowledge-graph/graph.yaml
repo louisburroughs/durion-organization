@@ -6129,17 +6129,19 @@ nodes:
     type: Rule
     label: "A transfer needs selection by the receiving team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/transfer-needs-selection-by-the-receiving-team"]
   - id: tech:policy/scouted-work-share-of-planned-research
     type: Rule
     label: "Scouted work may use up to 20% of the research the agreed agenda plans"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/scouted-work-share-of-planned-research"]
   - id: tech:specification/technical-skills-framework
     type: Document
@@ -6399,9 +6401,10 @@ nodes:
     type: Rule
     label: "Tools-development sandboxes are non-production and are for the Technical Team's tools development"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/tools-development-sandboxes-are-non-production"]
   - id: tech:specification/capability-assessment
     type: Document
@@ -7207,9 +7210,10 @@ nodes:
     type: Rule
     label: "A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement"]
   - id: tech:specification/shared-vendor-selection
     type: Document
@@ -7310,9 +7314,10 @@ nodes:
     type: Rule
     label: "There is one standard billing service for every product; the Technical Team sources it and provides the integration"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/one-standard-billing-service-for-every-product"]
   - id: tech:specification/billing-service-sourcing
     type: Document
@@ -7458,9 +7463,10 @@ nodes:
     type: Rule
     label: "AI model providers are watched in Automation & agent tooling, which tells the teams; each Product Team reports its own agents' risk"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/model-providers-watched-in-automation-agent-tooling"]
   - id: tech:specification/component-maintenance-and-release
     type: Document
@@ -7488,9 +7494,10 @@ nodes:
     type: Rule
     label: "The Technical Team keeps one register of what it has recommended and who adopted it"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/one-register-of-recommendations-and-adoptions"]
   - id: tech:specification/customer-off-boarding-automation-tooling
     type: Document
@@ -8688,9 +8695,10 @@ nodes:
     type: Rule
     label: "Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies"]
   - id: tech:specification/advancement-criteria-definition
     type: Document
@@ -8923,9 +8931,10 @@ nodes:
     type: Rule
     label: "Practitioner research safeguards: consent, minimal data, restricted access, defined retention"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention"]
   - id: tech:specification/pipeline-ontology-checks
     type: Document
@@ -9229,9 +9238,10 @@ nodes:
     type: Rule
     label: "Shared semantic models are governed by the team that built them; the Technical Team keeps the registry"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them"]
   - id: tech:specification/knowledge-graph-and-catalog-method
     type: Document

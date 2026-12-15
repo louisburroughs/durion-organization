@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/service-catalog-service-levels, bss:capability/delegated-limits-publication]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 ---
 
 # The Management Team sets the delegated limits; Business Support publishes them in the service catalog
-
-Draft. Not agreed until a steward approves it.
 
 1. **The Management Team sets.** The limits for outside buying, delegated contract signature and team pricing are set by the Management Team, in Governance.
 2. **Business Support publishes.** Business Support publishes those limits in the service catalog. Publishing sits in Service catalog & service levels. Publishing a limit does not set it.
@@ -31,11 +30,11 @@ It is Durion's choice of where setting and publishing sit, recorded in domain ma
 
 ## Related rules
 
-- `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance` (Management Team, draft), point 3, says the same for the delegated signature limit alone.
-- `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team` (Business Support Team, draft), point 4, likewise.
+- `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance` (Management Team), point 3, says the same for the delegated signature limit alone.
+- `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team` (Business Support Team), point 4, likewise.
 
 ## Open questions
 
 1. No limit has a value (`CLAUDE.md`, Known gaps).
 2. The graph's reason for the mode of Delegated limits publication says the limits are "published unchanged" and that "a person checks explanatory wording". Neither is in a domain map or a decision, so neither is stated as a rule here.
-3. The Management context map's row to Product Teams reads "Pricing, spending, outside-buying and signature limits out": it names a spending limit that the Business Support row and both domain maps do not, and it sends limits to Product Teams directly as well as through the service catalog. Which of the two a team relies on is not recorded.
+3. The Management context map's row to Product Teams reads "Pricing, spending, outside-buying and signature limits out": it names a spending limit that the Business Support row and both domain maps do not, and it sends limits to Product Teams directly as well as through the service catalog. A team checks each limit against the value published in the service catalog (Product Team steward survey, Finance 11). Still open: whether the Management row's spending limit (the team's own spending limit, Management steward survey P-02) is also published in the service catalog.

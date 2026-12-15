@@ -1,17 +1,16 @@
 ---
 id: bss:catalog/policy/legal-advice-from-third-party-expert-service
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:subdomain/regulatory-compliance-advisory, bss:capability/legal-constraint-explanation]
+graph_nodes: [bss:subdomain/regulatory-compliance-advisory, bss:capability/legal-constraint-explanation, bss:subdomain/contract-support, bss:subdomain/intellectual-property-support, bss:capability/contract-drafting, bss:capability/contract-negotiation-support, bss:capability/contract-template-maintenance, bss:capability/contract-obligation-advice, bss:capability/contract-ending-and-transfer-support, bss:capability/compliant-path-design, bss:capability/legal-obligation-tracking, bss:capability/dispute-case-support, bss:capability/legal-hold-requests, bss:capability/legal-awareness-training, bss:capability/trade-compliance-advice, bss:capability/ip-assignment-preparation, bss:capability/ip-registration-preparation, bss:capability/open-source-licence-advice]
 rule_kind: application-policy
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md]
 ---
 
 # Legal advice comes from a third-party expert service; a Business Support role instructs it and approves or works with the result
-
-Draft. Not agreed until a steward approves it.
 
 The Legal domain's legal-advice capabilities are provided by outside legal experts (a person, AI or any combination). A Business Support role instructs them and approves or works with the result. Business Support does not give the legal judgement itself.
 
@@ -31,7 +30,7 @@ It is a choice about how Durion sources legal advice, recorded as a decision in 
 
 ## Scope
 
-The decision speaks of "the Legal domain's legal-advice capabilities". Which capabilities count is recorded on each graph node as `provider: third-party`; the graph also holds Legal capabilities marked `in-house` with the reason "not legal advice". This entry does not list them.
+The decision speaks of "the Legal domain's legal-advice capabilities". Which capabilities count is recorded on each graph node as `provider: third-party`; the graph also holds Legal capabilities marked `in-house` with the reason "not legal advice". They are listed in `graph_nodes`.
 
 ## Open questions
 
