@@ -103,7 +103,7 @@ digraph G {
   m12 [label="Advice on what a contract\nobliges when a service credit\nor refund is considered", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_contract_support -> m12 [color="#158f83", penwidth=2.2, dir=none];
   m12 -> o_contract_support [color="#158f83", penwidth=2.2, dir=forward];
-  m13 [label="Sales and vendor contracts for\nthe signature-limit check and\nsignature within the limit;\nabove the limit, the check's\nresult is that the contract …", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
+  m13 [label="Sales contracts from Sales &\ncustomer contracts for the\ncheck of the team's approval\nand the standard terms (no\nvalue limit): a standard-terms\n…", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_contract_support -> m13 [color="#158f83", penwidth=2.2, dir=back];
   m13 -> o_contract_support [color="#158f83", penwidth=2.2, dir=forward];
   m14 [label="Support with a single team\nvendor's exit, requested by\nPurchasing & outside services", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
