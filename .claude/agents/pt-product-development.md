@@ -16,9 +16,9 @@ Development and DevOps. The team builds, deploys and runs its product; the Techn
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Product design & UX | Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help |
+| Product design & UX | Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help. Also usability testing and accessibility design before a design reaches engineering, and holding the product research repository, where usability material is kept with consent and restricted access (Product Development 13 and 14; Conflict 24). |
 | Product engineering | Building, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
-| DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration |
+| DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration. Also setting up a new customer's environment, data migration and user accounts; closing a customer's environment at off-boarding; switching the product off at retirement; and recovering data from a vendor the team leaves (decision on customer-specific setup; pt4-060; decision on customer off-boarding; Product Evolution 13; Product Development 11). |
 | SRE | Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved. SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing. |
 
 ## Read before answering

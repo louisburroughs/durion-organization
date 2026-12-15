@@ -17,7 +17,7 @@ Business Support supplies the methods and the training. Product Teams, and the M
 | Subdomain | Responsibility |
 | --- | --- |
 | Marketing methods & training | Shared marketing methods, templates and training that teams use to run their own marketing |
-| Business analytics methods & training | Shared analytics methods, reporting standards and training that teams use to produce their own analysis |
+| Business analytics methods & training | Shared analytics methods, shared reporting definitions and training that teams use to produce their own analysis. Teams adopt the definitions by choice. A definition binds only once Standards approves it for company-wide reporting (Marketing & Analytics Enablement 10) |
 
 ## Read before answering
 

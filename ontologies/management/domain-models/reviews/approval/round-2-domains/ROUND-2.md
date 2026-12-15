@@ -79,4 +79,35 @@ All six Management agents agree to the 29 domains and 114 subdomains with O1 to 
 - `mgmt-risk-compliance`: the Enterprise risk row could add "each team" reports (L3) and the binding emergency decisions.
 - `mgmt-shared-operations`: the Procurement row's missing responsibilities are a wording gap, not a contradiction.
 
-Status: agreed by the teams and by the Management agents; waiting for The Board.
+Status: agreed by the teams and by the Management agents; confirmed by The Board (15 December 2026).
+
+## The Board (15 December 2026)
+
+- **Confirmed:** all 143 nodes (29 domains, 114 subdomains) are `accepted`, with O1 to O7 applied.
+- **Wording notes done now**, through the teams (below), not parked.
+- **One pull request** for round 2.
+
+## Wording pass
+
+Each owning domain agent proposed edits drawn from recorded decisions ([`WORDING.md`](WORDING.md), W1 to W43); each team was asked to consent on its own section. No objection was left:
+
+- **W36** was revised by its owner (Legal) on new evidence: the delegated signature limit covers purchases only (K-17); a customer contract is checked for team approval and standard terms (C-01); a contract with no purchase goes to the Management Team (C-02). Business Support consented.
+- **W42** (Financial Advisory) fixed O6's citation: the bare P-12 and P-37 are open register 4's (share base, reserve); the participation percentages are not set yet. Business Support consented.
+- **W43** (Architecture & Standards, agreed by Shared Operations) replaced O1's "Procurement selects" with open point 4's wording: Procurement confirms the vendor checks, holds the contract and signs; a vendor that fails returns to the Technical Team. The Technical agents consented.
+- W10's citation gained Product Evolution 12 (knowledge steward).
+
+**The Board's answers on the wording pass:**
+
+- All 43 edits confirmed.
+- Open point 4 holds over the Technical row of 14 December 2026, whose verb is marked superseded in place.
+- New rows say where work sits, not who acts: the owners reworded W28 (Procurement) and W31 to W33 (Security policy & risk, Security operations & incident response, Identity & access management) before the commit. Other existing rows that make a subdomain act are not swept in this round.
+- Rules that new rows state from internal decisions alone (card data, written notice, sanctions, privacy impact check, payroll returns; research librarian) are parked as evidence still needed: Management domain map, open question 17.
+
+## Points left open
+
+- Optional suggestions not applied: "after facilitation (K-01)" in W34 (Coaching & Advice); "(personal data masked first, C-05)" in W18 (Knowledge Engineering); "user accounts, under Customer onboarding & education's lead" in W22 (Customer Experience); "register 4 C-01 (Terms)" in W12 and W15 (knowledge steward).
+- Not checked: that W28's spend overview and AI model account links appear on both teams' sides of the context maps (cartographer).
+- Raised by owners, outside this round: the four-class data classification has no subdomain; selecting an AI model provider has no subdomain; an emergency touching both the CEO's and the CTO's domains is undecided; K-17 not yet reconciled with Legal 1 and P-62 in every file; the same Product Team sentence in the generated `journey-map.md`.
+- A shape so an accepted node never sits `part_of` a non-accepted one is not written.
+
+**Next round:** capabilities.

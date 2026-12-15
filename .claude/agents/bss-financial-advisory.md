@@ -16,7 +16,7 @@ Advice that helps each Product Team run its business; the Product Team decides. 
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Product economics & profit participation | Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules |
+| Product economics & profit participation | Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation, using Financial Advisory's profit definition and the participation percentages and reserve set elsewhere (C-04; open register 4 P-12 for the share base and P-37 for the reserve; percentages not yet set) |
 | Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit. Also advising on the financial effect of a service credit or refund. |
 
 ## Read before answering

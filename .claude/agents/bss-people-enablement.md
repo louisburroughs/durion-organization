@@ -18,7 +18,7 @@ People decisions stay with the Product Teams and the Management Team. Business S
 | --- | --- |
 | People-practice training & materials | Training and materials on hiring, interviewing, onboarding and feedback, aligned with the Management Team's role and pay frameworks. Also publishing and versioning its releases and telling teams and screeners what changed, collecting feedback on the materials, and reviewing its outside training providers |
 | Candidate screening support | Preliminary filtering of candidates at a team's request, holding the applicant record during screening and carrying out Records management & retention's rules on it; the team makes the hiring decision |
-| Recruiting partner sourcing | Finding and helping to engage outside recruiting partners |
+| Recruiting partner sourcing | Finding and helping to engage outside recruiting partners, and reviewing how they perform. A partner who will handle personal data is engaged only after a privacy impact check and a vendor security check (People Enablement 6, 8 and 10; bss-041) |
 
 ## Read before answering
 

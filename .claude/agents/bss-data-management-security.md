@@ -19,9 +19,9 @@ Company-wide data and security, for every team including the Technical Team.
 | Data governance & stewardship | Business data ownership, data catalog and quality (product ontologies stay with their teams). Also helping a Product Team when customer data is lost or corrupted without a security breach. |
 | Privacy & data protection | Privacy requirements, data protection impact checks and breach notification. It joins the work on a non-breach data loss when personal data is involved. |
 | Records management & retention | Retention rules and restricted repositories for company records. The retention schedule and legal holds reach everything Durion holds (customer data inside a product, workplace mail and chat, AI agent logs, team-kept records); whoever holds the record carries out the rule. Legal, Disputes & claims and Compliance may each request a hold. |
-| Security policy & risk | Security policies, standards and security risk assessment |
-| Security operations & incident response | Monitoring and handling security incidents |
-| Identity & access management | Granting, reviewing and revoking access across Durion |
+| Security policy & risk | Security policies, standards and security risk assessment. A policy binds once published (DMS 10). Recording a team's acceptance of a security risk within appetite sits here (DMS 11). Deciding exceptions to any security or privacy policy, using one exception record, sits here, as does reporting runtime-access exceptions to Enterprise risk (decision rows of 14 and 15 December 2026). |
+| Security operations & incident response | Monitoring products, corporate systems and AI agent activity, and handling security incidents. Any alert, customer report or exploited vulnerability starts triage, and response starts once triage confirms an incident. Vulnerability tracking is handled here, with one notice to the owning team. Incidents below a declared emergency are coordinated here (DMS 1, 5, 6; the emergencies decision row). |
+| Identity & access management | Granting, reviewing and revoking access across Durion under the access policy. Creating and retiring the identity of each person, AI agent and service sits here. Accounts are created in Workplace technology & support. Suspending an AI agent's identity once an incident is confirmed, and changing shared secrets when access is revoked, are handled here. Emergency (break-glass) access is not held here (DMS 2, 3, 8, 9; decision rows of 4 December 2026 and on break-glass). |
 
 ## Read before answering
 

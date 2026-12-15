@@ -24,9 +24,9 @@ Development and DevOps. The team builds, deploys and runs its product; the Techn
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Product design & UX | Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help |
+| Product design & UX | Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help. Also usability testing and accessibility design before a design reaches engineering, and holding the product research repository, where usability material is kept with consent and restricted access (Product Development 13 and 14; Conflict 24). |
 | Product engineering | Building, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards |
-| DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration |
+| DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration. Also setting up a new customer's environment, data migration and user accounts; closing a customer's environment at off-boarding; switching the product off at retirement; and recovering data from a vendor the team leaves (decision on customer-specific setup; pt4-060; decision on customer off-boarding; Product Evolution 13; Product Development 11). |
 | SRE | Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved. SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing. |
 
 ### Go-to-Market
@@ -35,8 +35,8 @@ Sales and marketing. The team produces its own marketing and analysis using Busi
 | Subdomain | Responsibility |
 | --- | --- |
 | Marketing | The team's own positioning, materials and campaigns, grounded in the product ontology |
-| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts. Signature routing checks that the team's own approval is on record and that every term is within the published standard terms; it checks no value (C-01, P-41, fourth open register, 11 December 2026). A contract on the standard terms is signed under delegated authority by a Contract support role on Governance's list of delegated signatories (Sales receives the signed result; conflict 10, 9 December 2026), and the Management Team signs a contract with any term outside them, whatever its value. The contract register includes the service levels promised to each customer. |
-| Pricing & subscriptions | Setting prices and plans within the Management Team's pricing limits. Billing runs through the standard billing service embedded in the product; the Management Team collects revenue centrally. |
+| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts. Signature routing checks that the team's own approval is on record and that every term is within the published standard terms; it checks no value (open register 4, C-01 and P-41). A contract on the standard terms is signed under delegated authority in Business Support's Contract support, by a signatory on Governance's list, and Sales receives the signed result (conflict 10). The Management Team signs a contract with any term outside them, whatever its value. The contract register includes the service levels promised to each customer. |
+| Pricing & subscriptions | Setting prices and plans within the Management Team's pricing limits. Billing runs through the standard billing service embedded in the product; the Management Team collects revenue centrally. At customer off-boarding it ends the subscription; where central billing has already ended a long-stopped subscription, it records that end (pt5-063). |
 | Business analytics | The team's own analysis of usage, customers and results |
 
 ### Customer Experience
@@ -65,11 +65,13 @@ How a team without managers governs itself. This is the team's own self-manageme
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it, advise it and facilitate (a Coaching & Advice member, outside the debate, helps the team reach consensus; Business Support carries no messages between sides). If the team and facilitation both fail, the team's Consensus facilitator sends the matter to the Management Team for a decision and records that decision. The decision binds the team only on a decision that belongs to the team, after the team and facilitation have both failed, and on a hiring decision is input that returns the matter to the team. The team never sends a matter to the board of directors; the board of directors weighs in only when the Management Team cannot reach consensus (The Board, 10 December 2026, E-0 to E-3; [`open-register-3/REVISIT.md`](../../management/domain-models/reviews/open-register-3/REVISIT.md)). |
-| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of every member's departure, before it passes to Employment & separation. |
+| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures (the team hands its selection over and the Management Team's Talent acquisition makes the offer; decided 4 December 2026), selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of every member's departure, before it passes to Employment & separation. |
 | Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence, handing responsibilities back on return, and covering a non-return. |
 | Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. It also assembles the team's one risk report for each cycle, agreed by the team's consensus and sent to Enterprise risk in the Management Team (leftover decision L3, 9 December 2026). The team manages its own projects; there is no project manager role above it. |
 
 ### Finance
+
+The team's own money: its budget and product P&L, how it uses its profit share, and its own buying. Business Support advises; the Management Team keeps the books and pays. Profit is Business Support Financial Advisory's definition (C-04). Each limit is checked once against the value in the service catalog. Above a limit the team may plan the item, but the Management Team decides it (Finance 11; C-15).
 
 | Subdomain | Responsibility |
 | --- | --- |
@@ -79,12 +81,14 @@ How a team without managers governs itself. This is the team's own self-manageme
 
 ### Product Evolution
 
+How the product changes over its life. The team improves its product and passes its own innovations to the Technical Team. It proposes new products, and it keeps a successful product supported, transferred or retired. The Management Team decides a new venture, a product's retirement, a split or transfer, and whether a team is failing.
+
 | Subdomain | Responsibility |
 | --- | --- |
 | Product roadmap & improvement | Improving the product within its existing scope, informed by strategy, feedback and analysis |
 | Local innovation | Innovations discovered in the team, shared with the Technical Team to generalize and reuse |
 | New product & ontology proposals | Proposing a new ontology or application. The Management Team decides whether to authorize a new venture. |
-| Product succession & continuity | Keeping a successful product supported. The Management Team decides on splitting the team, recruiting successors, transferring the product, or whether a team is failing. |
+| Product succession & continuity | Keeping a successful product supported. Also planning a transfer to another team (Product Evolution 14), and carrying out a product retirement once Product portfolio management has decided it: the retirement plan, customer notice, data return or deletion, ending contracts and ordering the switch-off (Product Evolution 12 and 13). The Management Team decides on splitting the team, recruiting successors, transferring the product, or whether a team is failing. |
 
 ## What the team decides, and what is reserved
 
@@ -92,7 +96,7 @@ From the operating model:
 
 | Delegated to the Product Team | Reserved outside the Product Team |
 | --- | --- |
-| Select and hire members within corporate personnel and budget procedures | Terminate employment; sign external contracts above delegated limits or assign IP |
+| Select and hire members within corporate personnel and budget procedures | Terminate employment; sign a purchase contract above the team's delegated limit, or a customer contract with terms outside the published standard terms, whatever its value (K-17; open register 4, C-01, P-41); assign IP |
 | Remove a member from the team (not the company); recruit available members or arrange exchanges | Decide matters outside the team or exercise corporate signature authority |
 | Allocate responsibilities; decide the marketing approach and product pricing within limits | Replace the product mandate with an entirely new product; declare a team failing |
 | Allocate its profit participation to marketing, bonuses and R&D; decide its bonus structure within corporate rules | Abandon a product or materially change corporate obligations without approval |
@@ -110,7 +114,7 @@ From the operating model:
 | What is reserved to the Management Team in an emergency? | Declaring and coordinating an emergency that crosses teams or cannot wait for consensus, making the binding decisions, approving outside messages (the team still delivers messages to its own customers), holding break-glass access, running mandatory cross-team changes, and arranging cover when the team cannot run its product. The team keeps handling its own product incidents below that level. |
 | Who carries out a product retirement (customer notice, data return or deletion, ending contracts, switching off)? | The **Product Team**, in Product succession & continuity. Product portfolio management still decides the retirement. |
 | Who decides customer credit and what happens on non-payment? | Neither is a case-by-case decision. Customers pay subscription fees by **card on file or prepayment**, so there is no customer credit, and **non-payment stops service**. |
-| Who owns the end of a customer subscription (off-boarding)? | **Business Support develops the process, the Product Team carries it out, and the Technical Team builds the tools that automate it.** The subdomain in each team is not yet named. |
+| Who owns the end of a customer subscription (off-boarding)? | **Business Support develops the process, the Product Team carries it out, and the Technical Team builds the tools that automate it.** The subdomain in each team is not yet named. (Superseded in part by "Which subdomains hold customer off-boarding in each team?", below.) |
 | Who owns sales partners (resellers, referral partners, marketplaces)? | **Out of scope for now.** The leaning is that each Product Team manages its own when the need arises. |
 | Who owns trade compliance (sanctions screening, export control, product classification)? | **Compliance** owns the programme and the screening; each **Product Team** classifies its own product. Business Support's Legal domain advises. |
 | Who measures and improves the company's own processes, and is there a company-wide quality system? | **Each team improves its own processes.** Teams share improvements with each other through kaizen and gemba walks. There is no central quality function. Who organizes the walks is an open question. |

@@ -418,3 +418,19 @@ Old:
 New:
 
 > | DevOps | Deploying and running the product in production, including its pipelines and embedded billing integration. Also setting up a new customer's environment, data migration and user accounts; closing a customer's environment at off-boarding; switching the product off at retirement; and recovering data from a vendor the team leaves (decision on customer-specific setup; pt4-060; decision on customer off-boarding; Product Evolution 13; Product Development 11). |
+
+## Revisions from the consent round (owners, on new evidence)
+
+### W36, revised by bss-legal (K-17, C-01, C-02 in the Business Support survey file)
+
+New:
+
+> A purchase contract is checked once, here, against the delegated signature limit. One within it is signed under that authority; one above goes to the Management Team (Legal 1; K-17). A customer contract is checked only for the team's own approval and for standard terms (C-01). A contract with no purchase goes to the Management Team for signature (C-02).
+
+### W42, bss-financial-advisory: O6's citation (bare P-12 and P-37 point elsewhere in the Business Support survey file)
+
+Old: `(C-04, P-12, P-37)` New: `(C-04; open register 4 P-12 for the share base and P-37 for the reserve; percentages not yet set)`
+
+### W43, tech-architecture-standards: O1's verb (open point 4, The Board, 9 December 2026, replaced conflict 22's "selects"; agreed by mgmt-shared-operations)
+
+Old: `Procurement selects, contracts and signs.` New: `Procurement confirms the vendor checks (supplier risk assessment and exit plan), holds the contract and signs; a vendor that fails them returns to the Technical Team (open point 4).`
