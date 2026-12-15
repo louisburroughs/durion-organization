@@ -180,4 +180,4 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 ## Points left open
 
-1. **EP-AI-08, Product Teams line.** Knowledge Engineering's wording (keep each concept once, in the product's glossary) was applied. Knowledge Engineering asked for agreement from `pt-product-ontology` on this line. Product Development's check accepts EP-AI-08, but `pt-product-ontology` has not been asked yet. Still open: the approval of 15 December 2026 (Management domain map, "Are the engineering principles approved as standards?") makes the line bind only once that agreement is recorded.
+1. **EP-AI-08, Product Teams line.** Settled (15 December 2026): the Product Ontology agent agreed the line, so it binds (Technical domain map, "How do the approved principles enter the catalog and graph?").

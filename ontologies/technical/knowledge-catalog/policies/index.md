@@ -6,6 +6,12 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Engineering principles: AI and agent tools](engineering-principles-ai.md) | Approved standard, version 1 (The Board, 15 December 2026). | accepted |
+| [Engineering principles: architecture, boundaries and integration](engineering-principles-architecture.md) | Approved standard, version 1 (The Board, 15 December 2026). | accepted |
+| [Engineering principles: delivery, quality and operations](engineering-principles-delivery.md) | Approved standard, version 1 (The Board, 15 December 2026). | accepted |
+| [Engineering principles: domain modelling](engineering-principles-domain-modelling.md) | Approved standard, version 1 (The Board, 15 December 2026). | accepted |
+| [Engineering principles: security, identity, access and data protection](engineering-principles-security.md) | Approved standard, version 1 (The Board, 15 December 2026). | accepted |
+| [Engineering principles: user experience and front ends](engineering-principles-user-experience.md) | Approved standard, version 1 (The Board, 15 December 2026). | accepted |
 | [AI model providers are watched in Automation & agent tooling, which tells the teams; each Product Team reports its own agents' risk](model-providers-watched-in-automation-agent-tooling.md) | Watching AI model providers for model changes and end of support sits in the Technical Team, and the teams are told. | draft |
 | [The Technical Team keeps one register of what it has recommended and who adopted it](one-register-of-recommendations-and-adoptions.md) | There is one register of what the Technical Team has recommended and which teams adopted it. | draft |
 | [There is one standard billing service for every product; the Technical Team sources it and provides the integration](one-standard-billing-service-for-every-product.md) | Billing is standardized across products. | draft |
