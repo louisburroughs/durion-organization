@@ -45,6 +45,12 @@ CLUSTER = ('subgraph cluster_{cid} {{ label="{label}"; fontsize=22; fontcolor="#
 
 # ---------------------------------------------------------------- helpers
 
+
+def role_status(roles):
+    """Whether The Board has accepted the roles (props.status), in words."""
+    n = sum(1 for r in roles if (r.get("props") or {}).get("status") == "accepted")
+    return "none agreed" if n == 0 else ("all accepted" if n == len(roles) else f"{n} of {len(roles)} accepted")
+
 def q(s):
     """Quote a DOT string; a backslash is kept, so "\\n" in s is a line break."""
     return '"' + s.replace('"', '\\"') + '"'
@@ -347,7 +353,7 @@ class Team:
         did = lambda d: nid("d", d.replace(":", "_").replace("/", "_"))
         out = HEADER.format("../knowledge-graph/graph.yaml")
         out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.15, ranksep=1.2,
-                                              title=f"{self.label}: candidate roles by domain (none agreed)")
+                                              title=f"{self.label}: roles by domain ({role_status(roles)})")
         # Each domain is a cluster holding the domain and the roles whose home it is; a dashed
         # line runs from a role to each other domain it also works in.
         for d in self.domains:
@@ -376,10 +382,10 @@ class Team:
                         f'  {rid(e["from"])} -> {stub} [color="#8a909b", style=dashed, penwidth=1.6];\n')
         out += legend([(TEAL, "━━  Home domain of the role (the role sits in its cluster)"),
                        ("#8a909b", "- - &gt;  Grey box: another domain the role also works in"),
-                       ("#3a3a3e", "Candidate roles proposed by the domain agents; none is agreed"),
+                       ("#3a3a3e", f"Roles proposed by the domain agents; {role_status(roles)}"),
                        ("#3a3a3e", "A role is a set of responsibilities, not a person or a position")])
         out += "}\n"
-        return "role-map.dot", out, dict(roles=len(roles), links=len(rd), home=len(home))
+        return "role-map.dot", out, dict(roles=len(roles), links=len(rd), home=len(home), status=role_status(roles))
 
 
 
@@ -414,8 +420,8 @@ def blocks(t, made):
         lines += [f"**{c['team']}**", "", img(name.replace(".dot", ".svg"), alt), ""]
     b["teams"] = "\n".join(lines).rstrip("\n")
     name, c = made["roles"]
-    b["roles"] = img(name.replace(".dot", ".svg"), f"{t.label} candidate roles by domain: {plural(c['roles'], 'role')}, "
-                     f"{plural(c['links'], 'link')} to the domains they work in; none agreed")
+    b["roles"] = img(name.replace(".dot", ".svg"), f"{t.label} roles by domain: {plural(c['roles'], 'role')}, "
+                     f"{plural(c['links'], 'link')} to the domains they work in; {c['status']}")
     return b
 
 

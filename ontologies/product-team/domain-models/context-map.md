@@ -422,7 +422,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
 
 <!-- generated-diagrams:roles -->
-<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Product Team candidate roles by domain: 31 roles, 71 links to the domains they work in; none agreed" width="100%"></a>
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Product Team roles by domain: 31 roles, 71 links to the domains they work in; all accepted" width="100%"></a>
 <!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams

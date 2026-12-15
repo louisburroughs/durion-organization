@@ -341,7 +341,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 The candidate roles in the knowledge graph and the domains each works in: a solid line to the role's home domain, a dashed line to each other domain it also works in. None is agreed; the roles, their responsibilities and their capabilities are listed in [`role-map.md`](role-map.md).
 
 <!-- generated-diagrams:roles -->
-<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Technical Team candidate roles by domain: 33 roles, 43 links to the domains they work in; none agreed" width="100%"></a>
+<a href="diagrams/role-map.svg"><img src="diagrams/role-map.svg" alt="Technical Team roles by domain: 33 roles, 43 links to the domains they work in; all accepted" width="100%"></a>
 <!-- /generated-diagrams:roles -->
 
 ## Editing the diagrams

@@ -2287,231 +2287,264 @@ nodes:
     label: "Agent methods engineer"
     description: "Responsibility for the methods by which domain agents research, find ambiguities and propose rules for human stewards to decide, and for turning those methods into tooling teams can run themselves."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/mcp-generator-maintainer
     type: Actor
     label: "MCP generator maintainer"
     description: "Responsibility for the portable generators that turn OpenAPI and permissions.yaml into the MCP tool catalog, their validation across languages, their tracking of the MCP specification and the notice of faults to the teams that use them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/agent-tooling-engineer
     type: Actor
     label: "Agent tooling engineer"
-    description: "Responsibility for the evaluation, integration and demonstration of agent frameworks and automation tools, including model integration, agent evaluation, confirmation and halt controls, action trails and fault notices to adopting teams."
+    description: "Responsibility for the evaluation, integration and demonstration of agent frameworks and automation tools, including model integration, pipeline automation steps, drafting of agent requirements for the standards path, agent evaluation, confirmation and halt controls, action trails and fault notices to adopting teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/model-provider-watcher
     type: Actor
     label: "Model provider watcher"
     description: "Responsibility for watching AI model providers for model changes and end of support, and for telling the teams that depend on an affected model in time to act."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/off-boarding-automation-engineer
     type: Actor
     label: "Off-boarding automation engineer"
     description: "Responsibility for the tools that automate the end of a customer subscription, built to the process Business Support develops, for each Product Team to run on its own product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/reference-architect
     type: Actor
     label: "Reference architect"
-    description: "Responsibility for the reference architectures and patterns the Technical Team offers for adoption, and for the ADR method that records and links architecture decisions to the business decisions they implement."
+    description: "Responsibility for the reference architectures and patterns the Technical Team offers for adoption, for the ADR method that records and links architecture decisions to the business decisions they implement, and for reporting the technical risk those decisions show to the Management Team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/standards-proposer
     type: Actor
     label: "Standards proposer"
     description: "Responsibility for drafting technical standards and their retirement for approval by the Management Team's Standards subdomain, and for advice on requested exceptions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/component-maintainer
     type: Actor
     label: "Component maintainer"
     description: "Responsibility for the shared frameworks and components products embed and for the one register of what the Technical Team has recommended and who adopted it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/sourcing-analyst
     type: Actor
     label: "Sourcing analyst"
-    description: "Responsibility for build-or-buy recommendations on technical components, including the sourcing and integration of the one standard billing service."
+    description: "Responsibility for build-or-buy recommendations on technical components, the vendor and licence assessments behind them, the recommended vendor for components every product depends on, and the sourcing of the one standard billing service."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/design-system-steward
     type: Actor
     label: "Design system steward"
     description: "Responsibility for the reusable design system, design methods and accessibility practice that Product Teams can adopt for their own product designs."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/pipeline-tooling-engineer
     type: Actor
     label: "Pipeline tooling engineer"
     description: "Responsibility for the CI/CD practices and pipeline tooling that Product Teams adopt and run themselves, including the checks that reject missing or stale documentation and permissions, the MCP catalog refresh, and the tooling for a mandatory change every team must make by a fixed date."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/reliability-practice-engineer
     type: Actor
     label: "Reliability practice engineer"
     description: "Responsibility for the reliability practices (service-level targets, runbooks, incident handling and post-incident review) that Product Teams apply to the products they operate."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/observability-tooling-engineer
     type: Actor
     label: "Observability tooling engineer"
     description: "Responsibility for the monitoring and observability tooling that teams install and operate themselves, and for turning the reference architectures' observability patterns into usable practice."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/api-contract-steward
     type: Actor
     label: "API contract steward"
-    description: "Responsibility for the Swagger/OpenAPI documentation standards proposed for approval, the tooling that generates OpenAPI.yaml, and the contract compatibility checks that teams run in their own pipelines."
+    description: "Responsibility for keeping the approved API documentation standard (EP-OPS-06) current, for the tooling that generates each product's API description and keeps its permissions file beside it, and for the contract compatibility checks that teams run in their own pipelines."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/technology-researcher
     type: Actor
     label: "Technology researcher"
     description: "Responsibility for investigating new technologies, tools and methods, including innovations discovered in Product Teams, through practical experiments and reporting what they show."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/innovation-generalizer
     type: Actor
     label: "Innovation generalizer"
     description: "Responsibility for turning a team-specific innovation into a general form and validating that it works beyond the team where it began."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/innovation-disseminator
     type: Actor
     label: "Innovation disseminator"
     description: "Responsibility for packaging validated innovations, documenting them and helping other teams adopt them by demonstration rather than enforcement."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/portability-method-steward
     type: Actor
     label: "Portability method steward"
     description: "Responsibility for the methods that move applications between technologies without losing their ontology, and for the method behind a mandatory change every team must make by a fixed date."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/sandbox-steward
     type: Actor
     label: "Sandbox steward"
     description: "Responsibility for keeping the Technical Team's tools-development sandboxes provisioned, usable, separate from production and from Product Teams' sandboxes, and retired when no longer needed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/ontology-methodologist
     type: Actor
     label: "Ontology methodologist"
     description: "Responsibility for the domain-first ontology lifecycle method (strategic domain modeling, decomposition and context mapping, knowledge graph and authoritative catalog) that Product Teams use to build their own ontologies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/semantic-registry-curator
     type: Actor
     label: "Semantic registry curator"
     description: "Responsibility for keeping the shared semantic model registry usable and for helping teams adopt compatible models, without governing the models themselves."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/practitioner-research-methodologist
     type: Actor
     label: "Practitioner research methodologist"
     description: "Responsibility for the methods and safeguards for AI-assisted interviews and observation of domain practitioners."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/specification-practice-coach
     type: Actor
     label: "Specification practice coach"
-    description: "Responsibility for the practice of turning user stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, and DDR records."
+    description: "Responsibility for the practice of turning user stories into capabilities, writing Gherkin acceptance criteria and capability and cross-domain contracts, and keeping domain decision records (DDRs)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/ontology-quality-toolsmith
     type: Actor
     label: "Ontology quality toolsmith"
     description: "Responsibility for the tooling that measures product ontologies' coverage, freshness and consistency, and for the method for checking that a rule is right."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/mentor
     type: Actor
     label: "Mentor"
-    description: "Responsibility for guiding a developing member's skill growth against their development plan, largely through real experiments worked on together."
+    description: "Responsibility for guiding a developing member's skill growth against their development plan, largely through real experiments worked on together, arranging outside training where mentoring does not cover a skill, and handing over the member's skills and development needs when they move to another team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/capability-assessor
     type: Actor
     label: "Capability assessor"
-    description: "Responsibility for assessing the capabilities of new hires and developing members against the team's skills framework and turning each assessment into a development plan."
+    description: "Responsibility for keeping the team's skills framework, assessing the capabilities of new hires and developing members against it, turning each assessment into a development plan, judging readiness to advance or transfer, and reviewing whether learning works."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/onboarding-guide
     type: Actor
     label: "Onboarding guide"
     description: "Responsibility for welcoming new hires and graduate entrants into the Technical Team and taking them through onboarding until a mentor and development plan are in place."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/talent-pathway-steward
     type: Actor
     label: "Talent pathway steward"
     description: "Responsibility for keeping the advancement and transfer criteria clear and published, keeping mentor capacity sufficient, and reporting advancement and transfer outcomes so the team is neither second-class nor a permanent holding area."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/consensus-facilitator
     type: Actor
     label: "Consensus facilitator"
-    description: "Responsibility for convening and facilitating the Technical Team's own consensus decisions, without authority over members, and for preparing an unresolved issue for escalation, sending it to the Management Team and recording its decision."
+    description: "Responsibility for convening and facilitating the Technical Team's own consensus decisions, without authority over members, and applying the conduct and conflict-of-interest rules in them; for preparing an issue still unresolved after Business Support's consensus facilitation for escalation, sending it to the Management Team and recording its decision, which on a hiring decision is input that returns the matter to the team; and for referring an urgent or cross-team matter to the Management Team and carrying out the binding decisions taken in a declared emergency."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/membership-coordinator
     type: Actor
     label: "Membership coordinator"
     description: "Responsibility for coordinating the Technical Team's selection and hiring of its own members within corporate personnel and budget procedures, and for receiving a member's resignation on the team's side."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/tmlu-steward
     type: Actor
     label: "TMLU steward"
     description: "Responsibility for keeping the Technical Team's TMLU records and the cycle of negotiating, recording and reviewing each member's TMLU, including reallocating responsibilities and planning cover in a long absence."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/work-coordinator
     type: Actor
     label: "Work coordinator"
-    description: "Responsibility for planning and coordinating the Technical Team's own work, matching it to members' TMLU commitments and tracking its progress."
+    description: "Responsibility for planning and coordinating the Technical Team's own work, matching it to members' TMLU commitments, tracking its progress and reporting its risks, and for improving the team's own way of working and sharing those improvements with other teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: tech:role/team-budget-steward
     type: Actor
     label: "Team budget steward"
     description: "Responsibility for keeping the Technical Team's operating budget and preparing the team's consensus allocation of its agreed share of company profits."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
 
   # Candidate journeys of the Technical Team

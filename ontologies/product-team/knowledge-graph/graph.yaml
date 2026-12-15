@@ -2463,217 +2463,248 @@ nodes:
     label: "Support specialist"
     description: "Responsibility for answering customer questions and guiding each support case to resolution, using the product ontology to interpret what the customer asks."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/customer-success-partner
     type: Actor
     label: "Customer success partner"
     description: "Responsibility for keeping assigned customer accounts successful, including renewals, expansion, service credits and refunds within the team pricing limit, and customer off-boarding."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/onboarding-specialist
     type: Actor
     label: "Onboarding specialist"
     description: "Responsibility for bringing a new customer into productive use, including leading customer-specific setup (configuration, data migration, integration) through to customer acceptance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/education-content-author
     type: Actor
     label: "Education content author"
     description: "Responsibility for the user guides, help content and training customers learn the product from, written from the product ontology and kept current with it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/customer-insight-steward
     type: Actor
     label: "Customer insight steward"
     description: "Responsibility for turning customer questions, complaints and signals into stated customer needs and carrying them to the team's roadmap discussions, without authority over roadmap decisions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/team-finance-steward
     type: Actor
     label: "Team finance steward"
     description: "Responsibility for keeping the team's operating budget, forecast and product P&L current and understood, so the team can decide on them by consensus, without authority over members' decisions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/profit-participation-steward
     type: Actor
     label: "Profit participation steward"
-    description: "Responsibility for preparing the team's consensus decision on how its share of net subscription profits is split between marketing, bonuses and R&D, and for passing the agreed bonus structure and allocations on to be paid within corporate rules."
+    description: "Responsibility for preparing the team's consensus decision on how its share of distributable profit, as Business Support Financial Advisory defines it, is split between marketing, bonuses and R&D, and for passing the agreed bonus structure and allocations on to be paid within corporate rules."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/team-purchasing-coordinator
     type: Actor
     label: "Team purchasing coordinator"
     description: "Responsibility for buying goods and outside services for the product within the team's buying limits and budget, managing the team's own vendors, and passing confirmed purchases to the Management Team's Payables."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/product-marketer
     type: Actor
     label: "Product marketer"
     description: "Responsibility for the product's positioning, marketing materials and campaigns, grounded in the product ontology and using Business Support's marketing methods."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/account-executive
     type: Actor
     label: "Account executive"
     description: "Responsibility for winning customers, negotiating terms and keeping the contract register, including the service levels promised to each customer."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/pricing-steward
     type: Actor
     label: "Pricing steward"
     description: "Responsibility for proposing and maintaining the product's prices and subscription plans within the Management Team's pricing limits, for the team to agree."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/business-analyst
     type: Actor
     label: "Business analyst"
     description: "Responsibility for the team's own analysis of product usage, customers, channels and results, using Business Support's analytics methods."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/consensus-facilitator
     type: Actor
     label: "Consensus facilitator"
-    description: "Responsibility for running the team's consensus process, recording the team's consensus and keeping the record of its decisions, and, when consensus fails, sending the escalation to the Management Team and recording the Management Team's decision, without any authority over members or decisions."
+    description: "Responsibility for running the team's consensus process, recording the team's consensus and keeping the record of its decisions, and preparing an issue still unresolved after Business Support's consensus facilitation for escalation, sending it to the Management Team and recording its decision, which on a hiring decision is input that returns the matter to the team, without any authority over members or decisions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/membership-coordinator
     type: Actor
     label: "Membership coordinator"
     description: "Responsibility for coordinating the team's hiring, selection from the Technical Team, member exchanges, removals and the team's side of a resignation within corporate personnel and budget procedures."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/tmlu-steward
     type: Actor
     label: "TMLU steward"
     description: "Responsibility for keeping the team's TMLU records and responsibility allocation current, scheduling TMLU negotiation and review, and planning cover when a member is absent for a long time."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/work-coordinator
     type: Actor
     label: "Work coordinator"
     description: "Responsibility for turning roadmap items into planned work, matching it to members' commitments and making progress and trade-offs visible for the team's decisions, without any project manager authority."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/team-governance-liaison
     type: Actor
     label: "Team governance liaison"
-    description: "Responsibility for acting as the team's point of contact for requests and notices that cross into the Management Team's and Business Support's governance channels, carrying out what the team has decided; a member may ask for help in a disagreement alone."
+    description: "Responsibility for acting as the team's point of contact for requests and notices that cross into the Management Team's and Business Support's governance channels, including emergency referrals, carrying out what the team has decided. It does not carry a disagreement between members; any member may ask Business Support for help in a disagreement directly."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/product-designer
     type: Actor
     label: "Product designer"
-    description: "Responsibility for the product's user experience, interface and the product's own design system."
+    description: "Responsibility for the product's user experience, interface and own design system, and for usability testing and accessibility design before a design reaches engineering."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/product-engineer
     type: Actor
     label: "Product engineer"
     description: "Responsibility for building, coding and testing the product to the approved catalog and contracts within the approved standards."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/delivery-engineer
     type: Actor
     label: "Delivery engineer"
-    description: "Responsibility for the product's deployment pipelines, production releases and embedded billing integration."
+    description: "Responsibility for the product's deployment pipelines, production releases, production infrastructure and embedded billing integration, and for setting up, migrating and closing customers' environments and recovering data from a vendor the team leaves."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/site-reliability-engineer
     type: Actor
     label: "Site reliability engineer"
     description: "Responsibility for the product's reliability, its incident handling with Business Support's security operations, and the team's non-production sandboxes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/incident-coordinator
     type: Actor
     label: "Incident coordinator"
     description: "Responsibility for coordinating a live product incident, its communication and its blameless review, held in rotation without authority over members."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/roadmap-steward
     type: Actor
     label: "Roadmap steward"
-    description: "Responsibility for keeping the product roadmap, preparing its prioritization for the team's consensus decision, and reviewing whether improvements achieved what was intended, without authority over members or the final decision."
+    description: "Responsibility for keeping the product roadmap, preparing its prioritization for the team's consensus decision, starting a scope change with the domain model when an improvement calls for one, reviewing whether improvements achieved what was intended, and reporting product results to the Management Team, without authority over members or the final decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/innovation-liaison
     type: Actor
     label: "Innovation liaison"
-    description: "Responsibility for capturing innovations discovered in the team, running small local trials of them, and handing them to the Technical Team to generalize and reuse."
+    description: "Responsibility for capturing innovations discovered in the team, running small local trials of them, handing them to the Technical Team to generalize and reuse, and passing ideas beyond the product's scope on as new product ideas."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/venture-proposer
     type: Actor
     label: "Venture proposer"
     description: "Responsibility for assembling and submitting a new product or ontology proposal for the Management Team's authorization decision, and for handing it over once authorized."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/continuity-steward
     type: Actor
     label: "Continuity steward"
     description: "Responsibility for keeping a successful product supported as its team changes: continuity planning, product health and key-person dependency tracking, preparation of succession cases for the Management Team, and product handover once a transfer is decided."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/retirement-coordinator
     type: Actor
     label: "Retirement coordinator"
     description: "Responsibility for coordinating the team's execution of a product retirement that the Management Team has decided, from customer notice through data return or deletion and ending contracts to switch-off."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/domain-modeler
     type: Actor
     label: "Domain modeler"
-    description: "Responsibility for the product's strategic domain model: its subdomains, bounded contexts and the relationships between them, kept consistent with the product ontology guidelines."
+    description: "Responsibility for the product's strategic domain model: its subdomains, bounded contexts and the relationships between them, its glossary, actors, roles and journeys, its knowledge graph, its model decision record and the scope of its domain agents, kept consistent with the product ontology guidelines."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/practitioner-researcher
     type: Actor
     label: "Practitioner researcher"
     description: "Responsibility for gathering the evidence the product ontology rests on: RAG sources with their provenance, and AI-assisted interviews and observation of practitioners under the privacy safeguards."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/catalog-steward
     type: Actor
     label: "Catalog steward"
     description: "Responsibility for the integrity of the product's authoritative knowledge catalog: bringing proposed meaning to the team for agreement, updating the catalog before behaviour changes, tracing the impact of each change, and reviewing that a rule is right using the Technical Team's method."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: pt:role/contract-and-tool-curator
     type: Actor
     label: "Contract and tool curator"
     description: "Responsibility for the product's capability and cross-domain contracts, their API documentation, the permissions.yaml catalog and the generated MCP tool catalog, kept in step with the knowledge catalog."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
 
   # Candidate journeys of the Product Team

@@ -2128,266 +2128,304 @@ nodes:
     label: "Self-management coach"
     description: "Responsibility for coaching colleagues and whole teams on working without managers so they build their own sustainable solutions, keeping coaching content confidential."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/mediator
     type: Actor
     label: "Conflict coach"
     description: "Responsibility for coaching the people in a disagreement and advising them on ways through it, including when a TMLU commitment is not fulfilled, so they reach their own resolution. The role never acts as a neutral go-between within a team and keeps what is said confidential."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/consensus-facilitator
     type: Actor
-    label: "Consensus facilitator"
-    description: "Responsibility for facilitating a team's discussion so it reaches its own consensus decision, and for telling the Management Team on escalation which earlier steps were taken, never their content."
+    label: "Business Support consensus facilitator"
+    description: "Responsibility for facilitating, from outside the team and taking no side, a team's discussion when it cannot reach consensus, so it reaches its own decision, and for telling the Management Team on escalation which earlier steps were taken, never their content."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/tmlu-facilitator
     type: Actor
     label: "TMLU facilitator"
     description: "Responsibility for supporting teams through identifying needs, negotiating commitments and the quarterly reviews of the Team Member Letter of Understanding, without holding any TMLU record."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/improvement-walk-host
     type: Actor
     label: "Improvement walk host"
     description: "Responsibility for organizing and hosting the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it adopts."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/data-steward
     type: Actor
     label: "Data steward"
     description: "Responsibility for advising teams on business data ownership, the data catalog and data quality, and for leading help to a Product Team when customer data is lost or corrupted without a security breach."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/privacy-officer
     type: Actor
     label: "Privacy officer"
     description: "Responsibility for Durion's privacy requirements, data protection impact checks and breach notification, including joining non-breach data loss work when personal data is involved."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/records-manager
     type: Actor
     label: "Records manager"
     description: "Responsibility for the retention schedule, restricted repositories for company records and the placing and lifting of legal holds requested by Legal, Disputes & claims or Compliance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/security-risk-architect
     type: Actor
     label: "Security risk architect"
     description: "Responsibility for Durion's security policies and standards and for security risk assessments, offered to Product Teams with help to meet them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/security-incident-responder
     type: Actor
     label: "Security incident responder"
-    description: "Responsibility for security monitoring and for coordinating the handling of security incidents with the Product Team that runs the affected product."
+    description: "Responsibility for security monitoring, vulnerability tracking with one notice to the owning team, and coordinating the handling of security incidents below a declared emergency with the team that runs the affected product or system."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/access-administrator
     type: Actor
     label: "Access administrator"
-    description: "Responsibility for granting, reviewing and revoking access across Durion, including on joining and leaving."
+    description: "Responsibility for creating and retiring the identity of each person, AI agent and service, and for granting, reviewing and revoking access across Durion under the access policy, including the register of privileged access. Emergency (break-glass) access is not held here."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/product-economics-analyst
     type: Actor
     label: "Product economics analyst"
     description: "Responsibility for explaining each Product Team's numbers through a product-level P&L with consistent cost allocation, built from the books the Management Team keeps."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/profit-participation-calculator
     type: Actor
     label: "Profit participation calculator"
-    description: "Responsibility for calculating each team's profit participation under the Management Team's rules and explaining the result to the team."
+    description: "Responsibility for calculating each team's profit participation, using Financial Advisory's profit definition and the participation percentages and reserve set outside Financial Advisory, and explaining the result to the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/pricing-and-budget-advisor
     type: Actor
     label: "Pricing and budget advisor"
     description: "Responsibility for advising Product Teams on pricing within the published limits, budgets, funding and expenses, and on phasing or cost alternatives when a plan does not fit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/service-credit-financial-advisor
     type: Actor
     label: "Service credit financial advisor"
     description: "Responsibility for advising a Product Team on the financial effect of a service credit or refund, alongside Legal's advice on what the contract obliges."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/contract-counsel
     type: Actor
     label: "Contract counsel"
     description: "Responsibility for drafting and negotiating the customer, partner and vendor contracts Product Teams need, and for advising on what a contract obliges."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/delegated-contract-signatory
     type: Actor
     label: "Delegated contract signatory"
     description: "Responsibility for signing external contracts that fall within delegated limits, and for passing those above the limits to the Management Team for signature."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/regulatory-advisor
     type: Actor
     label: "Regulatory advisor"
     description: "Responsibility for explaining the legal constraints that apply to a team's work and designing compliant alternatives with the team, without holding a veto."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/ip-recorder
     type: Actor
     label: "IP recorder"
-    description: "Responsibility for recording Durion's intellectual property and its origin, and for preparing IP assignments and registrations for Management Team approval."
+    description: "Responsibility for recording Durion's intellectual property and its origin, advising teams on open-source licences and recording licence clearance, and preparing IP assignments and registrations for Management Team approval."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/legal-hold-requester
     type: Actor
     label: "Legal hold requester"
     description: "Responsibility for deciding when a legal matter needs records preserved and for requesting and releasing legal holds through Records management & retention."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/marketing-methods-steward
     type: Actor
     label: "Marketing methods steward"
     description: "Responsibility for keeping the shared marketing methods, templates and market-research methods current, usable and starting from a compliant pattern, so that teams can run their own marketing."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/analytics-methods-steward
     type: Actor
     label: "Analytics methods steward"
-    description: "Responsibility for keeping the shared analytics methods, reporting standards and common metric definitions current and consistent, so that teams produce their own comparable analysis."
+    description: "Responsibility for keeping the shared analytics methods, shared reporting definitions and common metric definitions current and consistent, so that teams can produce their own comparable analysis. Teams adopt the definitions by choice; a definition binds only once Standards approves it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/marketing-analytics-trainer
     type: Actor
     label: "Marketing and analytics trainer"
     description: "Responsibility for designing and delivering marketing and analytics training, in-house or through external training providers, so that team members can do their own marketing and analysis."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/people-practice-trainer
     type: Actor
     label: "People-practice trainer"
     description: "Responsibility for training and materials that equip teams to hire, interview, onboard and give feedback, kept aligned with the Management Team's published role and pay frameworks."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/candidate-screener
     type: Actor
     label: "Candidate screener"
-    description: "Responsibility for preliminary filtering of candidates at a requesting team's request, against criteria the team sets, with the hiring decision left to that team."
+    description: "Responsibility for taking in applications and holding the applicant record under Records management & retention's rules, non-hire disposal included, and, when a team asks, for preliminary filtering of candidates against criteria the team sets, with the hiring decision left to that team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/recruiting-partner-liaison
     type: Actor
     label: "Recruiting partner liaison"
-    description: "Responsibility for finding suitable outside recruiting partners and helping teams engage them, and for passing partner candidates into preliminary screening when a team asks."
+    description: "Responsibility for finding suitable outside recruiting partners, helping teams engage them and reviewing how they perform, and for passing partner candidates into preliminary screening when a team asks."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/sourcing-advisor
     type: Actor
     label: "Sourcing advisor"
     description: "Responsibility for advising a Product Team on what to buy and how, including sourcing options, quote comparison and buying within the team's own budget and limits."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/vendor-relationship-advisor
     type: Actor
     label: "Vendor relationship advisor"
-    description: "Responsibility for guidance to Product Teams on choosing vendors, reviewing vendor performance and preparing renewals of the vendors each team manages itself."
+    description: "Responsibility for guidance to Product Teams on choosing vendors, reviewing vendor performance, dependence on a vendor, and renewing or exiting (including a failing vendor and data-return terms) the vendors each team manages itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/vendor-security-liaison
     type: Actor
     label: "Vendor security liaison"
     description: "Responsibility for helping Product Teams understand and check the security requirements their vendors must meet, using Business Support's published security and privacy policies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/procurement-guidance-curator
     type: Actor
     label: "Procurement guidance curator"
     description: "Responsibility for keeping Procurement Advisory's published buying and vendor guides, templates and checklists current and easy for Product Teams to use."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/service-catalog-owner
     type: Actor
     label: "Service catalog owner"
     description: "Responsibility for keeping the published Business Support service catalog, its service levels and the Management Team's delegated limits accurate, findable and current for every team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/service-request-coordinator
     type: Actor
     label: "Service request coordinator"
     description: "Responsibility for receiving each team's request for a Business Support service, recording it and routing it to the domain that provides it, as a service to the requesting team and never as an approval gate."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/service-demand-analyst
     type: Actor
     label: "Service demand analyst"
     description: "Responsibility for turning the record of Business Support service use into transparent usage reports for teams, service level performance and satisfaction results, and a view of demand for planning Business Support's capacity, never a basis for charging."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/bss-consensus-steward
     type: Actor
     label: "Business Support consensus steward"
-    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team and recording its decision (E-3), without authority over members. Sends the matter and records the board of directors' answer when it comes back on the Management Team's referral (K-02; fourth open register, bss4-059). Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
+    description: "Responsibility for convening the Business Support Team's own consensus decisions, keeping their record, and carrying issues still unresolved after Coaching & Advice's consensus facilitation to the Management Team and recording its decision, which on a hiring decision is input that returns the matter to the team (E-3, K-03, K-04), without authority over members. Sends the matter and records the board of directors' answer when it comes back on the Management Team's referral (K-02; fourth open register, bss4-059). Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/bss-membership-coordinator
     type: Actor
     label: "Business Support membership coordinator"
     description: "Responsibility for running the Business Support Team's own hiring within corporate personnel and budget procedures and for receiving a member's resignation on the team's side before it passes to Employment & separation."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/bss-tmlu-record-keeper
     type: Actor
     label: "Business Support TMLU record keeper"
     description: "Responsibility for keeping the Business Support Team's own TMLU records current, scheduling their reviews, and tracking reallocation of responsibilities and cover during a member's long absence. Asks for break-glass access (R-06), approves disposal of a TMLU record (P-20) and never keeps their own record (tech4-043; fourth open register). Chosen by the team's consensus, rotating at the quarterly TMLU review (R-12)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/bss-work-coordinator
     type: Actor
     label: "Business Support work coordinator"
     description: "Responsibility for planning and coordinating the Business Support Team's own work, matching it to members' commitments and tracking progress."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
   - id: bss:role/bss-budget-steward
     type: Actor
     label: "Business Support budget steward"
     description: "Responsibility for preparing and tracking the Business Support Team's operating budget and preparing the proposal for allocating its agreed share of company profits for the team's consensus decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4a (roles)"
       basis: proposal
 
   # Candidate journeys of the Business Support Team

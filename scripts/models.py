@@ -73,6 +73,7 @@ class CapabilityProps(Props):
 class ActorProps(Props):
     status: Status = None
     basis: StrictStr = None     # map or proposal; one role names the decision that added it
+    decision: StrictStr = None  # the Decisions from review row that approved it
 
 
 class StageVariant(Props):

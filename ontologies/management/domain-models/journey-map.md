@@ -649,10 +649,10 @@ Takes a decision a Product, Business Support or Technical Team cannot reach by c
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Team attempt at consensus and request for facilitation | Consensus decision-making (Product Team), Facilitation, coaching and advice requests (Product Team), Consensus facilitation (Business Support Team) | Consensus facilitator (Product Team), Consensus facilitator (Business Support Team) |
+| 1 | Team attempt at consensus and request for facilitation | Consensus decision-making (Product Team), Facilitation, coaching and advice requests (Product Team), Consensus facilitation (Business Support Team) | Consensus facilitator (Product Team), Business Support consensus facilitator (Business Support Team) |
 | 2 | Conflict coaching | Conflict coaching suitability check (Business Support Team), Conflict coaching (Business Support Team) | Conflict coach (Business Support Team), Consensus facilitator (Product Team) |
-| 3 | Preparation and escalation to the Management Team | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Business Support Team), Management Team consensus facilitator, Chief executive officer (CEO), Governance rules steward |
-| 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Conflict coach (Business Support Team), Management Team consensus facilitator |
+| 3 | Preparation and escalation to the Management Team | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team), Business Support consensus facilitator (Business Support Team), Management Team consensus facilitator, Chief executive officer (CEO), Governance rules steward |
+| 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Business Support consensus facilitator (Business Support Team), Conflict coach (Business Support Team), Management Team consensus facilitator |
 | 5 | Check for conflicts of interest | Conflict-of-interest rule setting, Decision conflict handling | Governance rules steward, Management Team consensus facilitator |
 | 6 | Resolution of the deadlock by the Management Team | Escalated deadlock resolution, Consensus decision-making, Own-deadlock handling | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team) |
 | 7 | Recording, return and carrying out of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team) |
@@ -2114,7 +2114,7 @@ Gives a newly hired person the devices, accounts and software they need to work 
 | 3 | Creation of identity and access | Identity lifecycle management (Business Support Team), Access provisioning (Business Support Team), Joiner and leaver setup | Access administrator (Business Support Team), Workplace technology administrator |
 | 4 | Set-up of company software and licences | Company software administration, Renewal and licence tracking | Workplace technology administrator |
 | 5 | Recording in the asset register | Workplace asset register | Workplace technology administrator |
-| 6 | First-day support | Workplace user support, Security awareness guidance (Business Support Team) | Workplace support agent |
+| 6 | First-day support | Workplace user support, Security awareness guidance (Business Support Team) | Workplace support specialist |
 
 ### Recovering technology from a leaver
 
@@ -2133,7 +2133,7 @@ Closes a departing person's accounts and recovers their devices and licences.
 | 3 | Transfer of critical accounts the leaver held alone | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 4 | Preservation of mailbox and chat under retention rules or legal hold | Company software administration, Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Workplace technology administrator, Records manager (Business Support Team) |
 | 5 | Check for legal holds before any disposal | Legal hold handling (Business Support Team) | Records manager (Business Support Team), Workplace technology administrator |
-| 6 | Recovery of devices from a remote location<br>*Gap:* Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent, Employment and separation officer |
+| 6 | Recovery of devices from a remote location<br>*Gap:* Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support specialist, Employment and separation officer |
 | 7 | Release of licences and update of the asset register<br>*Gap:* The hold is re-checked when the disposal takes effect (open register mgmt-032). | Renewal and licence tracking, Workplace asset register | Corporate buyer, Workplace technology administrator |
 
 ### Resolving a workplace support request
@@ -2146,11 +2146,11 @@ Takes a person's problem or request with a device, company software or service t
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Intake of the request | Workplace user support, Workplace service management | Workplace support agent |
-| 2 | Diagnosis and fix | Workplace user support, Company software administration | Workplace support agent, Workplace technology administrator |
+| 1 | Intake of the request | Workplace user support, Workplace service management | Workplace support specialist |
+| 2 | Diagnosis and fix | Workplace user support, Company software administration | Workplace support specialist, Workplace technology administrator |
 | 3 | Hand-off to a security incident where one is suspected | Security incident response (Business Support Team) | Security incident responder (Business Support Team) |
 | 4 | Escalation to the vendor | Corporate vendor management | Workplace technology administrator, Corporate buyer |
-| 5 | Closure and measurement | Workplace service management | Workplace support agent, Workplace technology planner |
+| 5 | Closure and measurement | Workplace service management | Workplace support specialist, Workplace technology planner |
 
 ### Handling a lost or stolen workplace device
 
@@ -2163,7 +2163,7 @@ Protects company data and gets the person working again after a device is lost o
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Report of the loss | Workplace user support | Workplace support agent |
+| 1 | Report of the loss | Workplace user support | Workplace support specialist |
 | 2 | Remote lock or wipe and access suspension | Device provisioning and lifecycle, Access revocation (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 3 | Security incident assessment<br>*Gap:* Breach notification duties depend on the US states whose residents' data was on the device; those states are not recorded. | Security incident response (Business Support Team), Breach notification (Business Support Team) | Security incident responder (Business Support Team), Privacy officer (Business Support Team) |
 | 4 | Replacement device | Device provisioning and lifecycle, Corporate purchasing | Workplace technology administrator, Corporate buyer |
@@ -2181,7 +2181,7 @@ Carries a workplace device through issue, maintenance, refresh and secure dispos
 | --- | --- | --- | --- |
 | 1 | Receipt and registration | Workplace asset register, Fixed-asset accounting | Workplace technology administrator, Financial controller |
 | 2 | Issue and use | Device provisioning and lifecycle | Workplace technology administrator |
-| 3 | Maintenance and repair | Device provisioning and lifecycle, Workplace user support | Workplace support agent, Workplace technology administrator |
+| 3 | Maintenance and repair | Device provisioning and lifecycle, Workplace user support | Workplace support specialist, Workplace technology administrator |
 | 4 | Refresh decision | Workplace technology planning | Workplace technology planner |
 | 5 | Data removal | Equipment disposal, Security policy and standards (Business Support Team), Legal hold handling (Business Support Team) | Workplace technology administrator, Records manager (Business Support Team) |
 | 6 | Disposal through a vendor and recording<br>*Gap:* E-waste rules vary by US state; which states apply is open. | Equipment disposal, Corporate vendor management, Fixed-asset accounting | Workplace technology administrator, Corporate buyer, Financial controller |
@@ -2367,7 +2367,7 @@ Takes a corporate or shared vendor's failure to perform to correction or to a cl
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Report and record of the failure | Corporate vendor management, Workplace user support | Corporate buyer, Workplace support agent |
+| 1 | Report and record of the failure | Corporate vendor management, Workplace user support | Corporate buyer, Workplace support specialist |
 | 2 | Contract position | Contract obligation advice (Business Support Team) | Contract counsel (Business Support Team) |
 | 3 | Escalation with the vendor | Corporate vendor management, Shared vendor contract ownership | Corporate buyer, Chief technology officer (CTO) |
 | 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19). | Claim pursuit, Lawsuit and claim intake, Corporate vendor management, Shared vendor contract ownership | Disputes and claims lead, Corporate buyer |
@@ -2527,7 +2527,7 @@ Takes a matter that the Management Team must decide collectively from being rais
 | --- | --- | --- | --- |
 | 1 | Check whether the matter is a consensus decision or a named executive decision | Executive decision list, Consensus decision-making | Management Team consensus facilitator, Governance rules steward |
 | 2 | Declaration and handling of conflicts of interest | Decision conflict handling, Conflict-of-interest rule setting | Management Team consensus facilitator |
-| 3 | Facilitated discussion and consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Management Team consensus facilitator, Consensus facilitator (Business Support Team) |
+| 3 | Facilitated discussion and consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Management Team consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 | 4 | Entry of the decision in the record, as the consensus outcome | Team decision recording, Retention schedule management (Business Support Team) | Management Team consensus facilitator, Management Team work coordinator |
 | 5 | Turning the decision into planned work | Team work planning | Management Team work coordinator |
 
@@ -2544,8 +2544,8 @@ Takes a Management Team decision that cannot reach consensus to coaching from Bu
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Team attempt at consensus and recognition of the deadlock | Consensus decision-making, Own-deadlock handling | Management Team consensus facilitator |
-| 2 | Coaching through the deadlock by Business Support | Consensus facilitation (Business Support Team) | Consensus facilitator (Business Support Team), Management Team consensus facilitator |
-| 3 | Check of the steps taken and referral to the CEO or the CTO<br>*Gap:* Which subject a matter falls under follows the classification of open register mgmt-085; which matters count as weighty enough is not set. The referral carries the steps taken only, never coaching content. | Own-deadlock handling, Escalation readiness guidance (Business Support Team), Escalation process history (Business Support Team) | Management Team consensus facilitator, Consensus facilitator (Business Support Team) |
+| 2 | Coaching through the deadlock by Business Support | Consensus facilitation (Business Support Team) | Business Support consensus facilitator (Business Support Team), Management Team consensus facilitator |
+| 3 | Check of the steps taken and referral to the CEO or the CTO<br>*Gap:* Which subject a matter falls under follows the classification of open register mgmt-085; which matters count as weighty enough is not set. The referral carries the steps taken only, never coaching content. | Own-deadlock handling, Escalation readiness guidance (Business Support Team), Escalation process history (Business Support Team) | Management Team consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 | 4 | Decision by the CEO or the CTO<br>*Gap:* Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review). | Own-deadlock handling, Decision conflict handling | Chief executive officer (CEO), Chief technology officer (CTO) |
 | 5 | Entry of the outcome in the record (the team's own consensus outcome is the entry; a CEO's or CTO's answer is entered as a received decision) | Team decision recording | Management Team consensus facilitator |
 | 6 | Carrying out of the outcome | Team work planning, Progress tracking | Management Team work coordinator |
