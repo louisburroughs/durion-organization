@@ -1721,7 +1721,7 @@ Takes a suspected security incident anywhere in Durion from first signal to cont
 | 4 | Escalation of an incident that crosses teams or cannot wait for consensus<br>*Gap:* Only when the escalation criteria are met; the criteria themselves are not set. | Security incident escalation, Emergency declaration and coordination (Management Team), Emergency communications coordination (Management Team) | Security incident responder, Continuity and emergency coordinator (Management Team), Brand and communications steward (Management Team) |
 | 5 | Hand-off of breach notification triggers | Security incident response, Breach notification | Security incident responder, Privacy officer |
 | 6 | Investigation and recovery<br>*Gap:* Forensic evidence preservation and its link to a legal hold are not described; outside incident responders are named in the capability but no engagement route exists. | Security incident response, Backup and restore operation (Product Team) | Security incident responder, Site reliability engineer (Product Team) |
-| 7 | Post-incident review and feedback of lessons | Post-incident review, Post-incident review (Product Team), Security risk assessment | Security incident responder, Security risk architect, Incident coordinator (Product Team) |
+| 7 | Post-incident review and feedback of lessons | Post-incident review, Product post-incident review (Product Team), Security risk assessment | Security incident responder, Security risk architect, Incident coordinator (Product Team) |
 | 8 | Report of the residual security risk | Security risk assessment, Enterprise risk register (Management Team) | Security risk architect, Enterprise risk officer (Management Team) |
 
 ### Notifying a personal data breach

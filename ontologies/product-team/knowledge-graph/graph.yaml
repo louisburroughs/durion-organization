@@ -484,7 +484,7 @@ nodes:
   - id: pt:capability/vendor-data-recovery
     type: Capability
     label: "Vendor data recovery"
-    description: "Recovers the product's data from a vendor the team is leaving."
+    description: "Recovering the product's data from a vendor that is being left, and bringing it back into the product or its backups."
     props:
       status: candidate
       basis: proposal
@@ -522,7 +522,7 @@ nodes:
     sources: ["pt:catalog/capability/incident-response", "pt:catalog/contract/incident-response"]
   - id: pt:capability/post-incident-review
     type: Capability
-    label: "Post-incident review"
+    label: "Product post-incident review"
     description: "Reviewing incidents and turning what was learned into fixes for the product."
     props:
       status: candidate
@@ -732,7 +732,7 @@ nodes:
   - id: pt:capability/contract-signature-routing
     type: Capability
     label: "Contract signature routing"
-    description: "Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them."
+    description: "Checks that the team's approval of a customer contract is on record and that every term is within the published standard terms, then sends it for signature under delegated authority in Contract support, or to the Management Team when any term is outside them, whatever its value, and receives the signed contract."
     props:
       status: candidate
       basis: map
@@ -1211,7 +1211,7 @@ nodes:
   - id: pt:capability/help-content-currency
     type: Capability
     label: "Help content currency"
-    description: "Keeping guides, help content and training in step with the catalog and the product as they change."
+    description: "Finding the guides, help content and training that a change to the catalog or the product makes out of date, and passing them to authoring to rewrite, so content is published in step with the catalog."
     props:
       status: candidate
       basis: proposal
@@ -1258,7 +1258,7 @@ nodes:
   - id: pt:capability/scope-change-modeling
     type: Capability
     label: "Scope change modeling"
-    description: "Reworking the product's domain model first, when the roadmap changes the scope of an existing product."
+    description: "Rework the product's domain model first when the roadmap changes the scope of an existing product."
     props:
       status: candidate
       basis: proposal
@@ -1269,7 +1269,7 @@ nodes:
   - id: pt:capability/shared-asset-dependency-tracking
     type: Capability
     label: "Shared asset dependency tracking"
-    description: "Record which shared semantic models, generators and validation tooling versions the product ontology depends on, and act when one of them is changed, withdrawn or found faulty."
+    description: "Record which shared semantic models, generators and validation tooling versions the product ontology depends on, and, when one of them is changed, withdrawn or found faulty, decide when to act and record the risk."
     props:
       status: candidate
       basis: proposal
@@ -1281,7 +1281,7 @@ nodes:
   - id: pt:capability/model-decision-record
     type: Capability
     label: "Model decision record"
-    description: "Record the reasons behind modeling and context-boundary choices so that successors and other members can understand and continue the ontology without its original authors."
+    description: "Record the reasons behind modeling and context-boundary choices, and each business rule's decision as a Domain Decision Record (DDR), so that successors and other members can understand and continue the ontology without its original authors; architecture decisions stay in Product engineering's ADR set, linked both ways."
     props:
       status: candidate
       basis: proposal
@@ -1349,7 +1349,7 @@ nodes:
   - id: pt:capability/research-privacy-safeguards
     type: Capability
     label: "Research privacy safeguards"
-    description: "Apply the privacy requirements to practitioner research, covering what is collected from practitioners and how it is kept."
+    description: "Apply the privacy requirements to practitioner research before a method is chosen, covering practitioners' consent, what is collected from them and how it is kept."
     props:
       status: candidate
       basis: map
@@ -1536,7 +1536,7 @@ nodes:
   - id: pt:capability/permissions-catalog-maintenance
     type: Capability
     label: "Permissions catalog maintenance"
-    description: "Maintain `permissions.yaml`, the record of the permissions the product's capabilities require."
+    description: "Maintain the product's permissions catalog, the record of the permissions the product's capabilities require, and the access capabilities that group them."
     props:
       status: candidate
       basis: map
@@ -1547,7 +1547,7 @@ nodes:
   - id: pt:capability/mcp-catalog-generation
     type: Capability
     label: "MCP catalog generation"
-    description: "Generate the product's MCP tool catalog from its contracts and permissions, using the Technical Team's generators."
+    description: "Generate the product's catalog of agent tools, holding every documented operation, and its lexicon, from the product's API description and permissions catalog after implementation, using the Technical Team's generators."
     props:
       status: candidate
       basis: map
@@ -1652,7 +1652,7 @@ nodes:
   - id: pt:capability/member-selection-and-hiring
     type: Capability
     label: "Member selection and hiring"
-    description: "Selecting and hiring new members within corporate personnel and budget procedures."
+    description: "Selecting new members within corporate personnel and budget procedures and handing the selection over to Talent acquisition, which makes the offer."
     props:
       status: candidate
       basis: map
@@ -1720,7 +1720,7 @@ nodes:
   - id: pt:capability/team-rebuild-cooperation
     type: Capability
     label: "Team rebuild cooperation"
-    description: "Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards."
+    description: "Cooperating with the Management Team's Product portfolio management when it forms the team's first members or rebuilds a team that has lost most of its people, and taking membership back into the team's own hands afterwards."
     props:
       status: candidate
       basis: proposal
@@ -1779,7 +1779,7 @@ nodes:
   - id: pt:capability/long-absence-cover
     type: Capability
     label: "Long-absence cover"
-    description: "Reallocating an absent member's responsibilities and planning cover when a member is away for a long period."
+    description: "Reallocating an absent member's responsibilities and planning cover when a member is away for a long period, handing them back on return, and covering a non-return."
     props:
       status: candidate
       basis: map
@@ -1920,7 +1920,7 @@ nodes:
   - id: pt:capability/financial-risk-reporting
     type: Capability
     label: "Financial risk reporting"
-    description: "Identifying the financial risks in the product's budget, forecast and P&L and giving them, approved by the Team finance steward, as an input to the team's risk report (Team risk reporting), which goes to the Management Team's Enterprise risk."
+    description: "Identifying the financial risks in the product's budget, forecast and P&L and giving them, once approved, as an input to the team's risk report (Team risk reporting), which goes to the Management Team's Enterprise risk."
     props:
       status: candidate
       basis: proposal
@@ -1944,7 +1944,7 @@ nodes:
   - id: pt:capability/profit-share-allocation
     type: Capability
     label: "Profit share allocation"
-    description: "Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D."
+    description: "Deciding how the team's share of distributable profit, as Business Support Financial Advisory defines it, is split between marketing, bonuses and R&D."
     props:
       status: candidate
       basis: map
@@ -2272,7 +2272,7 @@ nodes:
   - id: pt:capability/product-retirement-execution
     type: Capability
     label: "Product retirement execution"
-    description: "Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off."
+    description: "Carrying out a retirement the Management Team has decided: the retirement plan, customer notice, returning or deleting customer data, ending contracts and ordering the switch-off."
     props:
       status: candidate
       basis: map
@@ -12042,7 +12042,7 @@ nodes:
   - id: pt:capability/customer-breach-notice-delivery
     type: Capability
     label: "Customer breach notice delivery"
-    description: "Delivering to the team's customers the breach notice that Privacy & data protection has approved, through the Customer success partner and Customer support, with no wording of its own."
+    description: "Delivering to the team's customers the breach notice that Privacy & data protection has approved, through the team's own customer channels, with no wording of its own."
     props:
       status: candidate
       basis: proposal
@@ -12632,7 +12632,12 @@ edges:
     to: mgmt:domain/strategy-governance
     type: relates_to
     props:
-      role: "setting of the delegated signature limits"
+      role: "setting of the published standard terms and the list of delegated signatories"
+  - from: pt:capability/contract-signature-routing
+    to: bss:subdomain/contract-support
+    type: relates_to
+    props:
+      role: "signature of contracts on the standard terms under delegated authority"
   - from: pt:capability/new-account-handover
     to: pt:subdomain/sales-customer-contracts
     type: part_of

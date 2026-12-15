@@ -278,7 +278,7 @@ nodes:
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
-    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation. Sends the origin team an experiment's findings and the Innovation generalizer's meaning query, whose answer is advice."
+    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments, then telling the origin team, through Local innovation, the experiment's findings, any question about what the innovation means (the team's answer is advice), the outcome of generalization and validation, and the credit."
     props:
       status: candidate
       basis: map
@@ -478,7 +478,7 @@ nodes:
   - id: tech:capability/cross-team-migration-method
     type: Capability
     label: Cross-team migration method
-    description: Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider.
+    description: "Offering, once it has passed a trial, a method for a change that every team must make by a fixed date, such as moving off a shared technology or provider; only the change binds a team, not the method."
     props:
       status: candidate
       basis: map
@@ -595,7 +595,7 @@ nodes:
     sources: ["tech:catalog/capability/ontology-rule-correction-method", "tech:catalog/contract/ontology-rule-correction-method"]
   - id: tech:capability/reverse-engineer-existing-product
     type: Capability
-    label: "Reverse engineer existing product"
+    label: "Existing-product reverse-engineering method"
     description: "Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees."
     props:
       status: candidate
@@ -655,8 +655,8 @@ nodes:
     sources: ["tech:catalog/capability/registry-and-data-catalog-alignment", "tech:catalog/contract/registry-and-data-catalog-alignment"]
   - id: tech:capability/model-adoption-record
     type: Capability
-    label: "Model adoption record"
-    description: "Keeps the record of which teams have adopted each registered model and in which version, as a record of the registry that stays separate from the Technical Team's one register of recommended components and packaged innovations."
+    label: "Model adoption recording"
+    description: "Records which teams have adopted each registered model, and which version. This record belongs to the registry and is kept apart from the Technical Team's register of recommended components and packaged innovations."
     props:
       status: candidate
       basis: proposal
@@ -974,7 +974,7 @@ nodes:
   - id: tech:capability/pipeline-automation
     type: Capability
     label: "Pipeline automation"
-    description: "Provides automation that runs in the delivery pipelines Product Teams operate."
+    description: "Provides agent and automation tools packaged to run as steps in the delivery pipelines Product Teams operate. The pipeline tooling itself sits in CI/CD practices & pipeline tooling."
     props:
       status: candidate
       basis: map
@@ -1196,7 +1196,7 @@ nodes:
     sources: ["tech:catalog/capability/standards-check-definition", "tech:catalog/contract/standards-check-definition"]
   - id: tech:capability/standards-publication-and-guidance
     type: Capability
-    label: Standards publication and guidance
+    label: "Standards adoption guidance"
     description: Helping teams meet approved standards, and keeping unapproved proposals clearly marked as advice.
     props:
       status: candidate
@@ -1609,8 +1609,8 @@ nodes:
     - tech:catalog/contract/agent-action-observability
   - id: tech:capability/api-documentation-standards
     type: Capability
-    label: "API documentation standards"
-    description: "Maintain the Swagger/OpenAPI documentation standards that say how product APIs are documented."
+    label: "API documentation standard upkeep"
+    description: "Keep the approved API documentation standard (EP-OPS-06) current, with its template and examples, so that product APIs are documented the same way."
     props:
       status: candidate
       basis: map
@@ -1620,8 +1620,8 @@ nodes:
     sources: ["tech:catalog/capability/api-documentation-standards", "tech:catalog/contract/api-documentation-standards"]
   - id: tech:capability/openapi-specification-generation
     type: Capability
-    label: "OpenAPI specification generation"
-    description: "Provide tooling that generates OpenAPI.yaml from a product's API source."
+    label: "API description generation"
+    description: "Provide tooling that generates a product's API description from its code."
     props:
       status: candidate
       basis: map
@@ -1656,7 +1656,7 @@ nodes:
   - id: tech:capability/new-hire-onboarding
     type: Capability
     label: "New-hire onboarding"
-    description: "Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment."
+    description: "Welcomes new hires and developing employees once the Technical Team has admitted them, and gets them working in its lab environment."
     props:
       status: candidate
       basis: map
@@ -1690,7 +1690,7 @@ nodes:
   - id: tech:capability/graduate-intake
     type: Capability
     label: "Graduate intake"
-    description: "Receives graduate hires coming from universities and the research community into onboarding."
+    description: "Receives graduate hires from universities into onboarding once the Technical Team has admitted them."
     props:
       status: candidate
       basis: proposal
@@ -1702,7 +1702,7 @@ nodes:
   - id: tech:capability/placed-person-admission
     type: Capability
     label: "Placed person admission"
-    description: "Records the Technical Team's admission of a person placed with it by Talent acquisition, or its decline with a team-level reason and no comparison of people, and gives a decline to Technical team placement."
+    description: "Recording the Technical Team's admission of a person Talent acquisition places with it, or its decline with a team-level reason and no comparison of people, and returning a decline to Technical Team placement."
     props:
       status: candidate
       basis: proposal
@@ -1855,7 +1855,7 @@ nodes:
   - id: tech:capability/escalation-to-management
     type: Capability
     label: "Escalation to Management"
-    description: "Taking issues the team cannot resolve by consensus to the Management Team for resolution."
+    description: "Taking a matter that neither the team nor Business Support's consensus facilitation can settle to the Management Team for a decision, and recording the decision that comes back: it binds the team on the team's own matter, and is only input on a hiring decision, which goes back to the team."
     props:
       status: candidate
       basis: map
@@ -12220,7 +12220,7 @@ edges:
     to: tech:subdomain/specification-contract-methods
     type: relates_to
     props:
-      role: "ADR and DDR practice also named in its responsibility; overlap to settle"
+      role: "DDR practice, kept consistent with the ADR method; ADR practice sits here"
   - from: tech:capability/adr-method-and-templates
     to: pt:subdomain/product-engineering
     type: relates_to

@@ -269,7 +269,7 @@ nodes:
   - id: mgmt:capability/offer-of-employment
     type: Capability
     label: "Offer of employment"
-    description: "Making the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and recording whether the person accepts. It does not reopen the team's choice, approve the hire or replace the employment agreement."
+    description: "Makes the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and recording whether the person accepts. It does not reopen the team's choice, approve the hire or replace the employment agreement."
     props:
       status: candidate
       basis: proposal
@@ -512,7 +512,7 @@ nodes:
   - id: mgmt:capability/payroll-tax-withholding
     type: Capability
     label: "Payroll tax withholding"
-    description: "Withholds and remits payroll taxes and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance."
+    description: "Withholds and remits payroll taxes, files the payroll returns and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance."
     props:
       status: candidate
       basis: proposal
@@ -650,7 +650,7 @@ nodes:
   - id: mgmt:capability/employee-record-keeping
     type: Capability
     label: "Employee record keeping"
-    description: "Keeps each employee's employment record, including where the person works, in the HR/payroll system: Payroll & benefits owns its data and Employment & separation records the employment facts."
+    description: "Keeps each employee's employment facts, including where the person works, in the employment record held in the HR/payroll system."
     props:
       status: candidate
       basis: proposal
@@ -844,7 +844,7 @@ nodes:
   - id: mgmt:capability/escalated-deadlock-resolution
     type: Capability
     label: "Escalated deadlock resolution"
-    description: "Decides, as the Management Team, a matter that belongs to a team and that the team and Business Support's facilitation could not settle; binding, except on a hiring decision, where it is input (E-0 to E-3, K-03)."
+    description: "Decides, as the Management Team, a matter that belongs to a team and that the team and Business Support's facilitation could not settle; binding, except on a hiring decision, where it is input and the team must still reach consensus."
     props:
       status: candidate
       basis: map
@@ -891,7 +891,7 @@ nodes:
   - id: mgmt:capability/organization-ontology-stewardship
     type: Capability
     label: "Organization ontology stewardship"
-    description: "Maintains the operating rules, the proposed constitution and the durion-organization ontology repository with its tooling."
+    description: "Keeps the proposed constitution and agrees which parts of the organization ontology, produced by the Durion Product Team, become authoritative."
     props:
       status: candidate
       basis: map
@@ -1285,7 +1285,7 @@ nodes:
   - id: mgmt:capability/emergency-declaration-and-coordination
     type: Capability
     label: "Emergency declaration and coordination"
-    description: "Declares an emergency that crosses teams or cannot wait for consensus, coordinates the response across teams and makes the binding decisions until it is closed."
+    description: "Declares an emergency that crosses teams or cannot wait for consensus, coordinates the response across teams and closes it, while the binding decisions follow the recorded rule for emergencies that cannot wait (by the emergency's domain, for its duration only, reviewed afterwards)."
     props:
       status: candidate
       basis: map
@@ -1834,7 +1834,7 @@ nodes:
   - id: mgmt:capability/team-purchase-payment
     type: Capability
     label: "Team purchase payment"
-    description: "Pays suppliers for the purchases every team has made within its limits."
+    description: "Pays suppliers for the purchases every team has made within its limits, and for a purchase above a limit only when the Management Team's recorded decision comes with it."
     props:
       status: candidate
       basis: map
@@ -1915,7 +1915,7 @@ nodes:
   - id: mgmt:capability/sales-tax-oversight
     type: Capability
     label: "Sales tax oversight"
-    description: "Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position."
+    description: "Checks in each filing cycle that the sales tax the billing provider handles is reflected correctly in the corporation's tax position, and decides each difference before the books or the billing configuration are corrected."
     props:
       status: candidate
       basis: proposal
@@ -2067,7 +2067,7 @@ nodes:
   - id: mgmt:capability/mandatory-cross-team-change-coordination
     type: Capability
     label: "Mandatory cross-team change coordination"
-    description: "Declaring a change that every Product Team must make by a fixed date as mandatory, and tracking each team's progress to that date."
+    description: "Declaring a change that every Product Team must make by a fixed date as mandatory, when an approved standard or a vendor exit requires it; publishing and tracking every mandatory change, including those Compliance declares from a legal obligation; and taking teams' requests for a later date."
     props:
       status: candidate
       basis: map
@@ -2235,7 +2235,7 @@ nodes:
   - id: mgmt:capability/shared-vendor-contract-ownership
     type: Capability
     label: "Shared vendor contract ownership"
-    description: "Holding the contract and owning the relationship with each vendor that every product depends on, such as the billing provider."
+    description: "Holding the contract and owning the relationship with each vendor the corporation or more than one team uses, such as the billing provider, shared components, AI model accounts and security tests, including a team's vendor once it is listed as shared."
     props:
       status: candidate
       basis: map
@@ -2295,7 +2295,7 @@ nodes:
   - id: mgmt:capability/own-deadlock-handling
     type: Capability
     label: "Own-deadlock handling"
-    description: "Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and its weight."
+    description: "Recognizing when the Management Team cannot reach consensus and taking the matter first to Business Support for coaching through it. If coaching does not resolve it, the matter goes to the CEO or the CTO, depending on the domain it belongs to, and then to the board of directors. Their answer binds, including on opening a vacancy. On choosing a candidate it is direction only, and the team must still reach consensus."
     props:
       status: candidate
       basis: proposal

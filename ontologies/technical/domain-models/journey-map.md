@@ -286,7 +286,7 @@ Takes a need or a promising practice from discovery to a tested, documented onto
 | --- | --- | --- | --- |
 | 1 | Identification of the method gap | Ontology practice assessment, Tooling needs gathering, Product Team innovation intake | Ontology methodologist, Innovation disseminator, Innovation liaison (Product Team) |
 | 2 | Experimentation with candidate practices | Practical experimentation, Sandbox provisioning | Ontology methodologist, Technology researcher, Sandbox steward |
-| 3 | Drafting of the method and templates | Domain modeling and context mapping method, Knowledge graph and catalog method, Reverse engineer existing product | Ontology methodologist, Ontology quality toolsmith |
+| 3 | Drafting of the method and templates | Domain modeling and context mapping method, Knowledge graph and catalog method, Existing-product reverse-engineering method | Ontology methodologist, Ontology quality toolsmith |
 | 4 | Alignment with domain agent methods | Agent-led domain research, Rule proposal for stewards | Agent methods engineer, Ontology methodologist |
 | 5 | Validation of the method beyond its origin<br>*Gap:* No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only. | Cross-context validation | Innovation generalizer, Ontology methodologist, Domain modeler (Product Team) |
 | 6 | Packaging and documentation of the method | Innovation packaging, Adoption documentation | Innovation disseminator, Ontology methodologist |
@@ -309,7 +309,7 @@ Takes a proposed change to the rules every product ontology follows from draft t
 | 2 | Drafting of the guideline change | Product-ontology guideline drafting | Ontology methodologist, Specification practice coach, Practitioner research methodologist, Agent methods engineer |
 | 3 | Incorporation of security and privacy policies | Security policy incorporation, Privacy requirements publication (Business Support Team) | Standards proposer, Privacy officer (Business Support Team) |
 | 4 | Submission for approval as a standard<br>*Gap:* How a KE draft reaches Standards (directly or through Technical standards) is not stated in the domain map. | Product-ontology guideline approval (Management Team) | Standards steward (Management Team), Ontology methodologist |
-| 5 | Publication and versioning of the approved guideline | Standards publication and versioning (Management Team), Standards publication and guidance | Standards steward (Management Team), Standards proposer |
+| 5 | Publication and versioning of the approved guideline | Standards publication and versioning (Management Team), Standards adoption guidance | Standards steward (Management Team), Standards proposer |
 | 6 | Help for Product Teams to meet the guideline | Ontology method coaching, Pipeline ontology checks | Ontology methodologist, Ontology quality toolsmith, Catalog steward (Product Team), Domain modeler (Product Team) |
 
 ### Equipping a new product ontology
@@ -380,7 +380,7 @@ Helps a Product Team find a registered model, judge whether its meanings fit, an
 | 2 | Compatibility assessment of domain and meaning | Model reuse compatibility assessment | Domain modeler (Product Team), Semantic registry curator, Ontology methodologist |
 | 3 | Adoption into the product ontology | Shared model registration (Product Team), Bounded context mapping (Product Team), Meaning approval (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team) |
 | 4 | Recording of the dependency in the product | Shared asset dependency tracking (Product Team) | Domain modeler (Product Team) |
-| 5 | Recording of the adoption in the registry | Model adoption record | Semantic registry curator |
+| 5 | Recording of the adoption in the registry | Model adoption recording | Semantic registry curator |
 
 ### Handling a faulty or withdrawn shared model
 
@@ -394,7 +394,7 @@ Carries a fault or withdrawal raised by a model's governing team to every adopti
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Raising of the fault by the governing team | Catalog error correction (Product Team) | Domain modeler (Product Team), Catalog steward (Product Team) |
-| 2 | Identification of adopting teams | Model adoption record | Semantic registry curator |
+| 2 | Identification of adopting teams | Model adoption recording | Semantic registry curator |
 | 3 | Warning of adopting teams | Shared model notification | Semantic registry curator |
 | 4 | Correction in each adopting product | Ontology rule correction method, Catalog error correction (Product Team), Change impact tracing (Product Team), Shared asset dependency tracking (Product Team) | Catalog steward (Product Team), Ontology methodologist |
 | 5 | Update of the registry entry<br>*Gap:* Registry statuses for faulty, superseded or withdrawn models are not defined. | Semantic model registration | Semantic registry curator |
@@ -411,9 +411,9 @@ Lets adopting teams learn of and move to a new version that the governing team h
 | --- | --- | --- | --- |
 | 1 | Release of the new version by the governing team | Shared model registration (Product Team), Model decision record (Product Team) | Domain modeler (Product Team) |
 | 2 | Registration of the new version<br>*Gap:* Versioning convention for registered models is not defined. | Semantic model registration | Semantic registry curator |
-| 3 | Notice to adopting teams<br>*Gap:* Only fault notification is a capability; no capability covers notice of an ordinary new version. | Model adoption record | Semantic registry curator |
+| 3 | Notice to adopting teams<br>*Gap:* Only fault notification is a capability; no capability covers notice of an ordinary new version. | Model adoption recording | Semantic registry curator |
 | 4 | Compatibility re-assessment by each adopter | Model reuse compatibility assessment, Shared asset dependency tracking (Product Team) | Domain modeler (Product Team), Semantic registry curator |
-| 5 | Recording of each adopter's version | Model adoption record | Semantic registry curator |
+| 5 | Recording of each adopter's version | Model adoption recording | Semantic registry curator |
 
 ### Re-homing a shared model whose governing team changes
 
@@ -427,7 +427,7 @@ Keeps every registered model with a governing team when the team that built it h
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Notice of the change in the governing team<br>*Gap:* No step tells the registry when a governing team changes. | Product succession and retirement (Management Team), Product handover (Product Team), Product retirement execution (Product Team) | Portfolio steward (Management Team), Continuity steward (Product Team), Retirement coordinator (Product Team) |
-| 2 | Identification of affected models and adopters | Model adoption record | Semantic registry curator |
+| 2 | Identification of affected models and adopters | Model adoption recording | Semantic registry curator |
 | 3 | Agreement of a new governing team<br>*Gap:* Open question: who governs a model when its building team no longer exists; the decision 'the team that built it governs it' does not cover this. Not for this domain to decide. | – | Semantic registry curator |
 | 4 | Update of the registry or withdrawal | Semantic model registration, Shared model notification | Semantic registry curator |
 
@@ -492,7 +492,7 @@ Produces or revises the templates for stories into capabilities, Gherkin criteri
 | 1 | Identification of the template need | Ontology practice assessment, Tooling needs gathering | Specification practice coach |
 | 2 | Drafting of templates and guidance | Story-to-capability decomposition method, Gherkin acceptance criteria method, Capability and cross-domain contract method | Specification practice coach, Ontology methodologist |
 | 3 | Alignment of DDR practice with ADR practice<br>*Gap:* The capability map flags an overlap to settle between ADR and DDR practice here and in Architecture decision practice (ADRs); needs agreement from tech-architecture-standards. | DDR practice, ADR method and templates | Specification practice coach, Reference architect |
-| 4 | Alignment with contract tooling | Contract compatibility checking, OpenAPI specification generation | API contract steward, Specification practice coach |
+| 4 | Alignment with contract tooling | Contract compatibility checking, API description generation | API contract steward, Specification practice coach |
 | 5 | Offer and coaching to Product Teams | Ontology method coaching, Contract definition (Product Team) | Specification practice coach, Contract and tool curator (Product Team) |
 
 ### Releasing ontology quality and validation tooling
@@ -647,7 +647,7 @@ Takes a new or revised portable generator from design to a release Product Teams
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Intake of the input contracts | OpenAPI specification generation, Permissions file tooling | API contract steward, MCP generator maintainer |
+| 1 | Intake of the input contracts | API description generation, Permissions file tooling | API contract steward, MCP generator maintainer |
 | 2 | Building of the generator | MCP tool catalog generation | MCP generator maintainer |
 | 3 | Check of the permission mapping against security policy | MCP tool catalog generation, Security policy and standards (Business Support Team) | MCP generator maintainer, Security risk architect (Business Support Team) |
 | 4 | Testing of the generator in a sandbox | Sandbox provisioning, Cross-context validation | MCP generator maintainer, Sandbox steward, Innovation generalizer |
@@ -805,13 +805,13 @@ Drafts, and later revises, the requirements for product AI agents' behaviour, au
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Collection of evidence from tooling, methods and incidents | Agent framework evaluation, Agent-led domain research, Post-incident review (Product Team) | Agent tooling engineer, Agent methods engineer, Incident coordinator (Product Team) |
+| 1 | Collection of evidence from tooling, methods and incidents | Agent framework evaluation, Agent-led domain research, Product post-incident review (Product Team) | Agent tooling engineer, Agent methods engineer, Incident coordinator (Product Team) |
 | 2 | Intake of security and privacy policy | Security policy incorporation, Security policy and standards (Business Support Team), Privacy requirements publication (Business Support Team) | Standards proposer, Security risk architect (Business Support Team), Privacy officer (Business Support Team) |
 | 3 | Drafting of the requirements | Agent requirements drafting | Agent tooling engineer, Agent methods engineer, MCP generator maintainer |
 | 4 | Definition of testable checks | Standards check definition | Standards proposer, Agent tooling engineer |
 | 5 | Proposal through Technical standards | AI agent standards proposal | Standards proposer, Agent tooling engineer |
 | 6 | Approval decision | Technical standards approval (Management Team) | Standards steward (Management Team) |
-| 7 | Publication with help to meet the requirements | Standards publication and guidance, Standards publication and versioning (Management Team) | Standards proposer, Standards steward (Management Team) |
+| 7 | Publication with help to meet the requirements | Standards adoption guidance, Standards publication and versioning (Management Team) | Standards proposer, Standards steward (Management Team) |
 
 ### Providing agent evaluation tooling
 
@@ -928,7 +928,7 @@ Takes what a Product Team's review of an incident involving its AI agent shows i
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Handling and review of the incident by the Product Team | Incident response (Product Team), Post-incident review (Product Team), Production AI agent oversight (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
+| 1 | Handling and review of the incident by the Product Team | Incident response (Product Team), Product post-incident review (Product Team), Production AI agent oversight (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
 | 2 | Sharing of the findings with the Technical Team<br>*Gap:* Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3. | Incident practice guidance | Innovation liaison (Product Team), Technology researcher |
 | 3 | Analysis against tooling, methods and integrations | Agent evaluation tooling, Agent-led domain research, Model integration | Agent tooling engineer, Agent methods engineer |
 | 4 | Hand-over of a confirmed fault to the correction of agent tooling | Agent tooling fault notification | Agent tooling engineer |
@@ -972,7 +972,7 @@ Takes a need for an architectural or coding standard from a request or a proven 
 | 5 | Submission and decision in Standards | Technical standards approval (Management Team) | Standards steward (Management Team), Chief technology officer (CTO) (Management Team), Standards proposer |
 | 6 | Publication and versioning of the approved standard | Standards publication and versioning (Management Team) | Standards steward (Management Team), Standards proposer |
 | 7 | Definition of testable checks for the standard | Standards check definition, Documentation and permissions checks | Standards proposer, Pipeline tooling engineer, API contract steward |
-| 8 | Help for teams working within the standard | Standards publication and guidance, Architecture and framework selection (Product Team) | Standards proposer, Reference architect, Product engineer (Product Team) |
+| 8 | Help for teams working within the standard | Standards adoption guidance, Architecture and framework selection (Product Team) | Standards proposer, Reference architect, Product engineer (Product Team) |
 
 ### Revising an approved technical standard
 
@@ -989,7 +989,7 @@ Keeps an approved standard current when practice, technology, security policy or
 | 1 | Review of the standard against current practice<br>*Gap:* When an approved standard is reviewed is not decided; no review-cycle capability exists. | Pattern catalog curation, Decision input to standards | Standards proposer, Reference architect |
 | 2 | Drafting of the revision | Standards proposal drafting, Security policy incorporation | Standards proposer |
 | 3 | Decision on the revision in Standards | Technical standards approval (Management Team) | Standards steward (Management Team), Standards proposer |
-| 4 | Release of the new version with updated checks<br>*Gap:* How teams are given time to move to a revised standard is not decided. | Standards publication and versioning (Management Team), Standards check definition, Standards publication and guidance | Standards steward (Management Team), Standards proposer, Pipeline tooling engineer |
+| 4 | Release of the new version with updated checks<br>*Gap:* How teams are given time to move to a revised standard is not decided. | Standards publication and versioning (Management Team), Standards check definition, Standards adoption guidance | Standards steward (Management Team), Standards proposer, Pipeline tooling engineer |
 
 ### Advising on a request for an exception to a standard
 
@@ -1283,7 +1283,7 @@ Converts an approved documentation or permissions standard into a pipeline check
 | 1 | Definition of what the standard requires in testable form | Standards check definition, Standards publication and versioning (Management Team) | Standards proposer, Standards steward (Management Team) |
 | 2 | Implementation of the check | Documentation and permissions checks | Pipeline tooling engineer, API contract steward |
 | 3 | Trial on real product repositories in a sandbox | Practical experimentation, Sandbox upkeep | Pipeline tooling engineer, Sandbox steward |
-| 4 | Publication of the check with help to meet it<br>*Gap:* Whether a check for an approved standard may be made mandatory in Product Team pipelines, or is offered only, is not decided. | Standards publication and guidance, Adoption documentation | Standards proposer, Pipeline tooling engineer |
+| 4 | Publication of the check with help to meet it<br>*Gap:* Whether a check for an approved standard may be made mandatory in Product Team pipelines, or is offered only, is not decided. | Standards adoption guidance, Adoption documentation | Standards proposer, Pipeline tooling engineer |
 | 5 | Running of the check in team pipelines | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
 
 ### Setting up the MCP catalog refresh in a team's pipeline
@@ -1298,7 +1298,7 @@ Puts the pipeline step that regenerates a product's MCP tool catalog on every de
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Check of generator inputs | OpenAPI specification generation, Permissions file tooling | API contract steward, Contract and tool curator (Product Team) |
+| 1 | Check of generator inputs | API description generation, Permissions file tooling | API contract steward, Contract and tool curator (Product Team) |
 | 2 | Packaging of the generator as a pipeline step | Tool-catalog refresh in pipelines, MCP catalog refresh | MCP generator maintainer, Pipeline tooling engineer |
 | 3 | Installation of the step in the team's pipeline | Delivery pipeline operation (Product Team), MCP catalog generation (Product Team) | Delivery engineer (Product Team), Contract and tool curator (Product Team) |
 | 4 | First refresh and review of the resulting catalog | Agent tool exposure (Product Team) | Contract and tool curator (Product Team) |
@@ -1335,10 +1335,10 @@ Keeps the Swagger/OpenAPI documentation standards current by proposing revisions
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Collection of the gaps | Tooling needs gathering, MCP specification tracking | API contract steward, MCP generator maintainer |
-| 2 | Drafting of the revised standard | API documentation standards, Standards proposal drafting | API contract steward, Standards proposer |
+| 2 | Drafting of the revised standard | API documentation standard upkeep, Standards proposal drafting | API contract steward, Standards proposer |
 | 3 | Approval in Standards | Technical standards approval (Management Team), Standards publication and versioning (Management Team) | Standards steward (Management Team) |
-| 4 | Update of generation and checks | OpenAPI specification generation, Documentation and permissions checks | API contract steward, Pipeline tooling engineer |
-| 5 | Help for teams to document to the revision | Standards publication and guidance, API documentation (Product Team) | API contract steward, Contract and tool curator (Product Team) |
+| 4 | Update of generation and checks | API description generation, Documentation and permissions checks | API contract steward, Pipeline tooling engineer |
+| 5 | Help for teams to document to the revision | Standards adoption guidance, API documentation (Product Team) | API contract steward, Contract and tool curator (Product Team) |
 
 ### Setting up OpenAPI generation for a product
 
@@ -1352,8 +1352,8 @@ Helps a Product Team generate OpenAPI.yaml and keep permissions.yaml from its AP
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Review of the team's API source and documentation | API documentation standards, API documentation (Product Team) | API contract steward, Product engineer (Product Team) |
-| 2 | Configuration of generation tooling | OpenAPI specification generation, Permissions file tooling | API contract steward |
+| 1 | Review of the team's API source and documentation | API documentation standard upkeep, API documentation (Product Team) | API contract steward, Product engineer (Product Team) |
+| 2 | Configuration of generation tooling | API description generation, Permissions file tooling | API contract steward |
 | 3 | Running of generation in the team's pipeline | Delivery pipeline operation (Product Team), Permissions catalog maintenance (Product Team) | Delivery engineer (Product Team), Contract and tool curator (Product Team) |
 
 ### Providing and evolving contract compatibility checks
@@ -1430,7 +1430,7 @@ Feeds what Product Teams learn from their own reliability incidents back into th
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Incident handling in the Product Team | Incident response (Product Team), Post-incident review (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
+| 1 | Incident handling in the Product Team | Incident response (Product Team), Product post-incident review (Product Team) | Incident coordinator (Product Team), Site reliability engineer (Product Team) |
 | 2 | Hand-off of security aspects | Security incident response (Business Support Team) | Security incident responder (Business Support Team) |
 | 3 | Intake of the lesson | Incident practice guidance | Reliability practice engineer |
 | 4 | Revision of practice or tooling | Incident practice guidance, Reliability practice guidance, Monitoring tooling provision | Reliability practice engineer, Observability tooling engineer |
@@ -1512,7 +1512,7 @@ Warns the teams that adopted a pipeline, monitoring or contract tool when it is 
 | --- | --- | --- | --- |
 | 1 | Confirmation of the fault<br>*Gap:* A fault in delivery tooling is warned about by the subdomain that supplied it, through the one register, not through Adopter fault notification (Experimentation & Innovation 4) | – | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
 | 2 | Identification of adopters | Recommendation and adoption register | Component maintainer |
-| 3 | Warning of adopters | Pipeline tooling provision, Monitoring tooling provision, Contract compatibility checking, OpenAPI specification generation | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
+| 3 | Warning of adopters | Pipeline tooling provision, Monitoring tooling provision, Contract compatibility checking, API description generation | Pipeline tooling engineer, Observability tooling engineer, API contract steward |
 | 4 | Release of the corrected tooling | Pipeline tooling provision, Monitoring tooling provision | Pipeline tooling engineer, Observability tooling engineer |
 | 5 | Uptake by teams | Delivery pipeline operation (Product Team) | Delivery engineer (Product Team) |
 
@@ -1653,7 +1653,7 @@ Maintains the technical skills and levels that assessments, development plans an
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Intake of role frameworks and competencies | Role and pay frameworks (Management Team), Role competency definition (Management Team) | People and pay framework steward (Management Team) |
-| 2 | Intake of new practices from experiments and standards | Innovation packaging, Standards publication and guidance | Innovation disseminator, Standards proposer |
+| 2 | Intake of new practices from experiments and standards | Innovation packaging, Standards adoption guidance | Innovation disseminator, Standards proposer |
 | 3 | Revision of skills and levels | Technical skills framework | Capability assessor, Talent pathway steward, Mentor |
 | 4 | Team agreement on the revised framework | Consensus decision-making, Team decision record keeping | Consensus facilitator |
 | 5 | Alignment check with the Management Team | Role competency definition (Management Team) | People and pay framework steward (Management Team) |

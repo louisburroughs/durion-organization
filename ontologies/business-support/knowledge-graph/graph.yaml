@@ -396,7 +396,7 @@ nodes:
   - id: bss:capability/profit-participation-calculation
     type: Capability
     label: "Profit participation calculation"
-    description: "Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team."
+    description: "Calculates each team's profit participation from Financial Advisory's profit definition and the participation percentages and reserve the Management Team's rules set, and issues the result to the team."
     props:
       status: candidate
       basis: map
@@ -515,7 +515,7 @@ nodes:
   - id: bss:capability/signature-routing
     type: Capability
     label: "Signature routing"
-    description: "Checking a contract against the delegated signature limits and sending those above them to the Management Team for signature."
+    description: "Checking a contract once before signature. A purchase contract is checked against the delegated signature limit, and one above it goes to the Management Team. A customer contract is checked only for the team's own approval and for standard terms, and non-standard terms go to the Management Team. A partner or other contract with no purchase goes to the Management Team for signature."
     props:
       status: candidate
       basis: map
@@ -840,7 +840,7 @@ nodes:
   - id: bss:capability/escalation-process-history
     type: Capability
     label: "Escalation process history"
-    description: "Tells the Management Team which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken on an escalated issue, never their content."
+    description: "Tells the Management Team which earlier steps have been taken on an escalated issue: consensus facilitation, the one required step, and, as information only, direct discussion, renegotiation, conflict coaching and any conflict coaching suitability check; never their content."
     props:
       status: candidate
       basis: map
@@ -851,7 +851,7 @@ nodes:
   - id: bss:capability/escalation-readiness-guidance
     type: Capability
     label: "Escalation readiness guidance"
-    description: "Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team."
+    description: "Helps a deadlocked team see where it stands before it escalates to the Management Team: whether consensus facilitation, the one required step, has been tried, and which other steps it may still choose to take; the guidance is never a condition of escalating."
     props:
       status: candidate
       basis: proposal
@@ -1125,7 +1125,7 @@ nodes:
   - id: bss:capability/reporting-standards-definition
     type: Capability
     label: "Reporting standards definition"
-    description: "Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like."
+    description: "Defines shared reporting standards and common metric definitions that teams adopt by choice, so results compare like with like; a definition binds only once Standards approves it for company-wide reporting."
     props:
       status: candidate
       basis: map
@@ -1529,7 +1529,7 @@ nodes:
   - id: bss:capability/policy-non-conformance-handling
     type: Capability
     label: "Policy non-conformance handling"
-    description: "Records where a team cannot yet meet a security or privacy policy, assesses the risk that leaves open and works out with the team a path to meeting it."
+    description: "Records where a team cannot yet meet a security or privacy policy, assesses the risk that leaves open, decides any exception on the one exception record, and works out with the team a path to meeting the policy."
     props:
       status: candidate
       basis: proposal
@@ -1599,7 +1599,7 @@ nodes:
   - id: bss:capability/out-of-hours-security-response
     type: Capability
     label: "Out-of-hours security response"
-    description: "Keeps someone reachable outside working hours to receive a security alert or report and start the incident response."
+    description: "Receives security alerts and reports outside working hours and starts triage, so that the incident response is not delayed until working hours."
     props:
       status: candidate
       basis: proposal
@@ -1684,7 +1684,7 @@ nodes:
   - id: bss:capability/escalation-to-management-team
     type: Capability
     label: "Escalation to Management Team"
-    description: "Taking an issue the team cannot resolve by consensus to the Management Team for resolution, and referring to it an issue that crosses teams or cannot wait for consensus."
+    description: "Taking a team decision that neither the team nor Business Support's consensus facilitation could settle to the Management Team for a decision, which binds the team except on a hiring decision, where it is input and the matter returns to the team; and referring to it an issue that crosses teams or cannot wait for consensus."
     props:
       status: candidate
       basis: map
@@ -1754,7 +1754,7 @@ nodes:
   - id: bss:capability/vacancy-definition
     type: Capability
     label: Vacancy definition
-    description: Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures.
+    description: "Describing the role the team needs to fill, once the team's own budget check shows the hire fits, for the team's consensus decision to open the vacancy under the corporate hiring procedures."
     props:
       status: candidate
       basis: proposal
@@ -1815,7 +1815,7 @@ nodes:
   - id: bss:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
-    description: "Keeping the team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them."
+    description: "Keeping the team's own TMLU records in the team's own keeping, and carrying out the retention rules and legal holds that apply to them."
     props:
       status: candidate
       basis: map
@@ -11297,7 +11297,7 @@ nodes:
   - id: bss:capability/people-practice-materials-feedback
     type: Capability
     label: People-practice materials feedback
-    description: Collecting feedback on the people-practice materials from teams and screeners, and identifying the training gaps it shows
+    description: "Collects feedback on the people-practice materials from teams and screeners, and identifies the training gaps it shows."
     props:
       status: candidate
       basis: proposal
@@ -11307,7 +11307,7 @@ nodes:
   - id: bss:capability/training-provider-review
     type: Capability
     label: Training provider review
-    description: Tracking how outside training providers perform against set measures, so that adoption, renewal and exit rest on results
+    description: "Tracks how outside training providers perform against set measures, so that decisions to adopt, renew or end a provider rest on results."
     props:
       status: candidate
       basis: proposal
@@ -11320,7 +11320,7 @@ nodes:
   - id: bss:capability/delegated-contract-signing
     type: Capability
     label: "Delegated contract signing"
-    description: "A person holding a Contract support role on Governance's list of signatories signs, for the corporation, a final contract found within the delegated signature limit, and hands the signed result to the team that asked."
+    description: "Signing for the corporation, under delegated authority from Governance's list of signatories, a final contract that Signature routing found within that authority: a purchase within the delegated signature limit, or a customer contract on the standard terms. The signed contract is then handed to the team that asked."
     props:
       status: candidate
       basis: proposal

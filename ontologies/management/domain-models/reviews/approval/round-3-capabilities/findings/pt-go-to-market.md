@@ -1,0 +1,9 @@
+# pt-go-to-market: 31 capabilities, 1 flagged
+
+| Id | Kind (1-5) | Source | Proposal |
+| --- | --- | --- | --- |
+| `pt:capability/contract-signature-routing` | 3 | Product Team domain map, Sales & customer contracts scope and reserved authority table (K-17; open register 4, C-01, P-41; conflict 10): routing checks that the team's approval is on record and that every term is within the published standard terms, and checks no value; a contract on the standard terms is signed under delegated authority in Business Support's Contract support and Sales receives the signed result; the Management Team signs a contract with any term outside them, whatever its value. | **Old:** "Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them." **New:** "Checks that the team's approval of a customer contract is on record and that every term is within the published standard terms, then sends it for signature under delegated authority in Contract support, or to the Management Team when any term is outside them, whatever its value, and receives the signed contract." The `relates_to` rationales follow: Strategy & Governance becomes "setting of the published standard terms and the list of delegated signatories", not "setting of the delegated signature limits"; add `relates_to` Contract support ("signature of contracts on the standard terms under delegated authority"). |
+
+Note for the Business Support review (not a flag of mine): `bss:capability/signature-routing` still describes a check of a contract's value against delegated signature limits. For customer contracts that disagrees with C-01 and P-41 above; whether it also covers purchase contracts, where a value limit stands (K-17), is for `bss-legal` to say. Needs agreement from `bss-legal`.
+
+No other findings: I consent to the rest.
