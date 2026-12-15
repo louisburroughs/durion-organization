@@ -4,9 +4,9 @@ status: accepted
 owner: tech:domain/delivery-practices-tooling
 approved: 2026-12-15
 ---
-# Delivery, quality and operations: proposed engineering principles
+# Delivery, quality and operations: engineering principles
 
-These principles say how a product answers its callers when something fails, how its contracts and tests are kept honest, and how it is run, logged and patched once it is live. They are **Proposals** of the Delivery Practices & Tooling domain: guidance until Management's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+These principles say how a product answers its callers when something fails, how its contracts and tests are kept honest, and how it is run, logged and patched once it is live. They are **approved standards** (The Board, 15 December 2026; Management domain map, Decisions from review), drafted by the Delivery Practices & Tooling domain, and bind under the conditions recorded with that decision.
 
 Three terms used throughout. A **caller** is any person, screen, service or AI agent that sends a request to a product. A **contract** is the published description of what a product accepts and answers. A **pipeline** is the automated set of checks a change must pass before it is merged or released.
 
@@ -198,4 +198,5 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 2. **A general exception route.** Settled (The Board, 15 December 2026): every security and privacy policy has one exception route, decided by Security policy & risk with one exception record; Standards is told where an approved standard is touched. This applies to EP-OPS-14 and EP-SEC-15.
 3. **Delegated risk acceptance.** Whether accepting a risk may ever be delegated to an agent (EP-OPS-15) is a security-policy question for `bss-data-management-security`.
 4. **Testing practice has no Technical capability.** EP-OPS-07 and EP-OPS-08 rest on `pt:capability/automated-testing` only.
-5. **Sign-off roles.** Who signs off a standing log change (EP-OPS-10) is a role question, parked for the Management domain map's open questions.
+5. **Sign-off roles.** Who signs off a standing log change (EP-OPS-10) is still a role question, parked in the Management domain map's open questions. Settled for now: until the role is agreed, the product's team signs off by recorded team decision (The Board, 15 December 2026).
+6. **Records rules.** Whether Records management & retention's rules should repeat the recovery-data and data-loss wording of EP-OPS-11 needs agreement from `bss-data-management-security`.

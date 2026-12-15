@@ -1,7 +1,8 @@
 ---
 id: tech:review/engineering-principles/security
-status: draft
+status: accepted
 owner: tech:domain/architecture-standards
+approved: 2026-12-15
 ---
 # Security, identity, access and data protection: proposed engineering principles
 
@@ -111,7 +112,7 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Principle.** Each security control states what it protects and what it does not (for example, what a signed proof does not bind), and any choice weaker than the security recommendation is an exception record (EP-ARC-04) that also states its trade-off and its compensating controls.
 **Why.** Unstated gaps are mistaken for protection, and quiet relaxations of a control (a shorter code, a wider origin list) remove the reason the other controls were sized as they are.
 **Technical Team.** Require a "not covered" section and a "risk accepted" section in architecture decision records on security, and advise on exceptions to proposed standards.
-**Product Teams.** Record accepted gaps in the product's decision records, and ask Security policy & risk before relaxing a control a security policy sets; an exception it grants is time-limited and rests on a recorded security risk assessment (runtime access policy, rule 9). Every other security and privacy policy has the same one exception route: Security policy & risk decides, using one exception record (reason, recorded decision, owner, review or expiry date), and Standards is told where an approved standard is touched (The Board, 15 December 2026)).
+**Product Teams.** Record accepted gaps in the product's decision records, and ask Security policy & risk before relaxing a control a security policy sets; an exception it grants is time-limited and rests on a recorded security risk assessment (runtime access policy, rule 9). The same route covers every Business Support security and privacy policy: Security policy & risk decides the exception (The Board, 15 December 2026). An exception to an approved standard that is not a security or privacy policy is decided by Management's Standards subdomain after the Technical Team's advice (EP-ARC-04). An exception stays within the risk appetite the board of directors has approved; nobody accepts a risk above it.
 **Applies to.** `tech:subdomain/architecture-decision-practice-adrs`, `tech:capability/standards-exception-advice`; it applies `bss:capability/security-risk-assessment` and rule 9 (exceptions) of the policy *Access to a published ontology at run time*.
 
 ## Points left open
