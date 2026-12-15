@@ -13,6 +13,8 @@ A domain or subdomain says **where** a responsibility sits. It is not a person a
 - Notes on relationships (what a spanned subdomain contributes, what a role does in a domain) are **noun phrases** with no subject and no finite verb: "Source of the cash receipts", "Drafting of the vendor terms".
 - Until roles are agreed, park "who does X" questions as open questions. Don't answer them with a subdomain.
 
+*Proposed:* **A fact sits where its meaning lives.** Place each business fact in the one domain whose rules change it and whose questions it answers, not where a screen or story first names it. A story that names a fact another domain owns uses that domain's published contract instead of copying the fact. *Source: EP-DOM-01, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
 ## Candidate capabilities
 
 A capability is something the business can do, not a screen or an endpoint ([guide 8, step 15](08-how-to-build.md#step-15-organize-capabilities-and-write-specifications)). Before stories and specifications exist, collect candidates for **breadth, not depth**:
@@ -50,6 +52,8 @@ Once both exist, link them:
 - Link only roles that already work in the capability's domain. If a role should contribute but doesn't work there, report it, so a person decides whether to widen the role, instead of linking it anyway.
 - A capability that a group holds as a whole (for example a decision reserved to the whole team) may have no accountable role. Record why.
 - Every role should carry at least one capability. A role that carries none, or a capability that no role carries, is a gap to review.
+
+*Proposed:* **Say which role may set each value.** For each value a person may set, name the role that may set it; mark a value that is always worked out as never edited by anyone. Each configuration record has one declared source, and changes from any other source are refused. *Source: EP-DOM-14, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
 
 ## Journeys
 

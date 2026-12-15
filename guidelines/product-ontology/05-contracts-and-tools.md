@@ -12,6 +12,12 @@ Capture business intent, then make software obligations explicit. **The API cont
 
 Business meaning stays authoritative in the catalog. Contracts make that meaning enforceable at software boundaries.
 
+*Proposed:* **Look-alike questions get separate operations and separate permissions.** When two questions look alike but serve different needs (what is physically there versus what can be promised), give each its own definition, inputs and permission, and holding one never grants the other. Where they are meant to give different numbers, say so in both contracts. *Source: EP-DOM-03, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **A contract never lets an approved document be edited.** Once a business document is approved, the contract offers a new version linked to the old one instead of an update, and a refusal always records its reason ([guide 3](03-knowledge-authority.md#change-control-established)). *Source: EP-DOM-09, same policy.*
+
+*Proposed:* **No silent lost update.** A record several people can change carries a version, and a save made against an older version is refused, showing what changed and by whom. The contract and its specification state this rule, with a scenario for two people saving at once. *Source: EP-DOM-15, same policy.*
+
 ## Document at the point of implementation (Established)
 
 Every API operation, and its request and response objects, must carry comprehensive Swagger/OpenAPI documentation:
@@ -59,6 +65,8 @@ A product's runtime may use its ontology to choose an intent, a capability, a wo
 Data handling is not a design choice here. The curated catalog is proprietary ([guide 3](03-knowledge-authority.md#intellectual-capital-established)), so catalog content goes to a hosted AI provider only where Business Support's policy allows it. Three Business Support policies set the rules (The Board, 14 December 2026): [runtime access to a published ontology](../../ontologies/business-support/knowledge-catalog/policies/runtime-access-to-a-published-ontology.md), [data sent to a hosted AI provider](../../ontologies/business-support/knowledge-catalog/policies/data-sent-to-a-hosted-ai-provider.md) and [AI agent log retention](../../ontologies/business-support/knowledge-catalog/policies/ai-agent-log-retention.md). Business Support's security, privacy and retention policies bind the runtime as they are. *(Proposed)*
 
 *Source: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review); evidence: `tech:rag/ontology-driven-ai-orchestration-v2`. Items 4 and 5 extend this guide's Established authorization rule and the mode values in guide 8 step 14.*
+
+*Proposed:* **A matching score is only a proposal.** A runtime that matches records by score attaches a match by itself only above a high threshold and when one candidate alone fits; a tie is never settled automatically. A hard disagreement (a different maker, say) rules a candidate out rather than lowering its score, and "view the review queue" and "decide a match" are separate permissions. *Source: EP-DOM-11, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
 
 ## Language independence (Proposed)
 

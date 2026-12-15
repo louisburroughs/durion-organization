@@ -40,10 +40,16 @@ Don't treat plausible AI-generated rules as established industry facts. An exter
 - **Substantive changes** need approval under the team's agreed decision rights, which are reached by consensus, never by voting.
 - **AI-generated work** stays subject to human accountability. AI must not make consequential decisions on its own.
 
+*Proposed:* **Unconfirmed is not yet a fact.** Keep an imported line, a machine-extracted value or a draft in a staging record of its own, apart from the business record, so it never counts in totals until a named person confirms it. Every channel that creates a given business record goes through one creation path with one rule for spotting duplicates. *Source: EP-DOM-10, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **A person's matching decision sticks.** When records from different sources are matched by score, attach automatically only above a high threshold and when one candidate alone claims the record; send the middle tier to a person and keep unmatched items for a later try. Never overwrite a person's decision automatically, and merging or discarding records always needs a person. *Source: EP-DOM-11, same policy.*
+
 ## Decision records
 
 - **ADRs** (Established): keep technical architecture decisions in ADRs, with links to the business decisions they implement.
 - **DDRs** (Proposed: favored, not yet mandated): record material behavioral choices as Domain Decision Records in `knowledge-catalog/decisions/`. Record the context, the options, the choice, the reasons and the steward who approved it.
+
+*Proposed:* **Write down what you chose not to build, and reasons you withdrew.** Record a deliberate non-goal as a decision, with its reason and what would make you revisit it; never half-build it. When a decision's reason turns out false but the choice stands, record the correction with the decision. *Source: EP-DOM-16, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
 
 ## Decisions while modelling (Proposed)
 
@@ -79,6 +85,10 @@ When behavior is inconsistent, or business meaning needs to change, work knowled
 5. Update the specifications, backend contracts, tests, code and affected tool metadata.
 
 Knowledge-first change control applies to changes in **business meaning**. Ordinary implementation fixes don't need a new domain rule.
+
+*Proposed:* **Approval freezes a business document; a change makes a new version.** After a quote, contract or specification is approved, a change creates a new version linked to the old one, which is marked replaced. Records that depended on the old version move to the new one only by a recorded step, and the evidence of the approval is kept unchanged. *Source: EP-DOM-09, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **Who owns a fact is a decision, never a setting.** How a fact is worked out may be configurable, but changing the method goes through change control, not a quiet switch. For each value, say whether a person may set it (and which role) or whether it is always derived and never edited. *Source: EP-DOM-14, same policy.*
 
 ## Intellectual capital (Established)
 
