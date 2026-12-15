@@ -36,7 +36,7 @@ Each principle says what it asks of the Technical Team and of Product Teams, and
 
 Each principles file ends with its own "Points left open". Across all six files:
 
-- **For The Board:**
+- **For The Board** (answered below):
   - the accessibility standard;
   - whether the billing decision covers payments a product takes from its own customers;
   - shared or dedicated hosting by default;
@@ -53,6 +53,20 @@ Each principles file ends with its own "Points left open". Across all six files:
   - which US states and Canadian provinces apply;
   - who drafts the shared measure-definition template first;
   - Product Ontology's agreement to EP-AI-08's line for Product Teams.
+
+## The Board's answers (15 December 2026)
+
+Recorded in the Technical and Business Support domain maps:
+1. WCAG 2.2 at level AA for every product's screens.
+2. Billing covers card payments a product takes from its own customers too, through a bought, processor-neutral payment service.
+3. Shared or dedicated hosting is decided per product.
+4. Business Support adopts four data classes: Public, Internal, Confidential and Restricted, with card data outside them.
+5. Candidate capabilities for localisation and testing practice are to be proposed later.
+6. One exception route covers every security and privacy policy, decided by Security policy & risk.
+7. The ADR template gains a non-goals section.
+8. The domain-modelling lessons enter the named product-ontology guides as Proposed rules, after approval.
+
+The "Points left open" in each principles file are now settled for these eight, and the files have not been rewritten. The role questions and the points waiting on other work stay open.
 
 ## Next
 
