@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/investor-feedback-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/investor-feedback-handling]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Existing investor relations; Strategy; Governance, the disclosure policy)
   - ontologies/management/domain-models/context-map.md (section 1, Existing investor relations to Strategy; Governance to Existing investor relations; section 2, the disclosure gate; section 3, Existing investors & shareholders)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-strategy-cycle; mgmt:journey/investor-reporting-cycle)
   - ontologies/management/knowledge-catalog/glossary.md (Disclosure policy; Disclosure gate; Investor record)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
 ---
 
 # Investor feedback handling
@@ -22,13 +23,13 @@ Existing investor relations subdomain, Finance & Investor Relations domain, Mana
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Chief executive officer (receipt of investor feedback for strategy).
 - In `mgmt:journey/corporate-strategy-cycle`, stage 2 also names the Governance rules steward, beside the intake in Strategy.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: investors give frank feedback to a person they know; AI summarises it and passes the themes on.
 

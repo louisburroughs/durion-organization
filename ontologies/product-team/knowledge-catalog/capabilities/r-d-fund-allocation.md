@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/r-d-fund-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/r-d-fund-allocation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,11 +24,11 @@ sources:
 
 Committing part of the team's profit share to research and development for the product. What is committed is the **R&D fund**: the part of the team's profit participation it has committed to R&D, available to the roadmap (Product Team glossary).
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it. It is written for `pt:journey/roadmap-cycle`, stage 5 ("Check of funding and capacity"); the capability's other journeys were read for triggers and outcomes only.
+It is written for `pt:journey/roadmap-cycle`, stage 5 ("Check of funding and capacity"); the capability's other journeys were read for triggers and outcomes only.
 
 ## Where it sits
 
-Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map gives the subdomain "Allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules", and lists allocating the profit participation to marketing, bonuses and R&D among the decisions delegated to the team.
+Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map gives the subdomain "Allocating the team's share of distributable profit, as Business Support Financial Advisory defines it (C-04), to marketing, bonuses or R&D, and setting its bonus structure within corporate rules", and lists allocating the profit participation to marketing, bonuses and R&D among the decisions delegated to the team.
 
 The graph relates the capability to **Product roadmap & improvement** (Product Team, Product Evolution): "destination of the R&D fund". The context map carries that link as a row between two domains of the team: "Profit participation allocation | Product roadmap & improvement | R&D fund | The profit share can fund R&D", and at domain level "Finance → Product Evolution | Funding | The profit share can fund R&D (and marketing)". Only an agreed message crosses between domains; it is written as the cross-domain contract [`profit-participation-allocation-to-product-roadmap-improvement-r-d-fund`](../contracts/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund.md).
 
@@ -35,11 +36,13 @@ The graph relates the capability to **Product roadmap & improvement** (Product T
 
 All roles are candidates from the graph. None is agreed.
 
-- **Accountable:** Profit participation steward (`pt:role/profit-participation-steward`): prepares the team's consensus decision on how its share of net subscription profits is split and used. It has no authority to decide the commitment for the team.
+- **Accountable:** Profit participation steward (`pt:role/profit-participation-steward`): prepares the team's consensus decision on how its share of distributable profit is split and used. It has no authority to decide the commitment for the team.
 - **Contributing:** Team finance steward (`pt:role/team-finance-steward`): "Budget fit of the committed R&D fund".
 - **Named at the stages that use it** (journey map): in "Agreeing the product roadmap", stage 5, the Team finance steward, the Profit participation steward and the Work coordinator; in "Committing profit-share funds to marketing and R&D", stage 2, the Profit participation steward, the Roadmap steward and the Innovation liaison; in "Sharing a local innovation with the Technical Team", stage 2, the Profit participation steward and the Innovation liaison.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -53,7 +56,7 @@ From the journeys that use the capability (candidates):
 
 - The team has agreed the R&D portion of its profit share ("Committing profit-share funds to marketing and R&D", trigger: "The team agrees the marketing and R&D portions of its profit share"). The R&D portion comes from Profit share allocation, whose contract makes it known once the team agrees the split by consensus (`pt:catalog/contract/profit-share-allocation`, guarantee 1).
 - A roadmap round reaches the check of funding and capacity ("Agreeing the product roadmap", stage 5), and the team needs to know what R&D fund is available before the prioritization proposal (stage 6).
-- A local innovation needs funding for a trial ("Sharing a local innovation with the Technical Team", stage 2). Whether a trial must be funded from the R&D share or the operating budget is not decided (journey gap; open question 3).
+- A local innovation needs funding for a trial ("Sharing a local innovation with the Technical Team", stage 2). A trial is funded from the operating budget until a profit share exists, and from the R&D share then (Product Evolution 6).
 
 ## Ends when
 
@@ -107,5 +110,5 @@ Product Team journeys (from the graph):
 5. **What "named R&D work" is**: a roadmap item, an innovation trial, or something else, and who names it. The journey names the Roadmap steward and the Innovation liaison at the commitment stage; no source says what they supply.
 6. *Settled* (Management 7): a commitment, once made, is reopened only by the team's consensus.
 7. **What the R&D fund contributes to the "Check of funding and capacity"** in the roadmap round beyond its amount and the work it is committed to, and whether the Team finance steward's "budget fit" contribution is a check with a result. Not recorded.
-8. **A nil share or a loss** leaves no R&D portion (Product Team domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of positive period profit whose first value is set at the first operating budget. What happens to a held share is still open.
+8. **A nil share or a loss** leaves no R&D portion (Product Team domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of positive period profit whose first value is set at the first operating budget. A held share is carried into the team's next allocation and split by consensus (fifth open register, P-28 option A); the time limit after which it lapses to the company is not set.
 9. The roles are candidates; who holds them is a role question, parked in the Management domain map's open questions.

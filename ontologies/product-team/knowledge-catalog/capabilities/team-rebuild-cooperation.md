@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/team-rebuild-cooperation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/team-rebuild-cooperation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -32,8 +33,6 @@ No context-map row links Membership & hiring with Product portfolio management. 
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`).
 - **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`; contact point with the Management Team's Product portfolio management); TMLU steward (`pt:role/tmlu-steward`; scheduling of the formed or rebuilt members' TMLU negotiations); Continuity steward (`pt:role/continuity-steward`; continuity needs of the product during the rebuild).
 - **From the Management Team, in the journeys:** Portfolio steward (`mgmt:role/portfolio-steward`), who forms or rebuilds the membership.
@@ -41,6 +40,8 @@ All candidates from the graph; none is agreed.
 Who holds these Product Team roles while a new team has no members yet, or after most members have left, is not recorded (Open questions, 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, provider **in-house**. Reason given there: "A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI." The word "negotiation" is the graph's reason for the mode, not a rule: the team's say is consultation with objections answered on record, and Product portfolio management decides (steward survey, Management 5).
 

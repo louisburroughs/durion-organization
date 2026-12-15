@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/marketing-materials-production
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/marketing-materials-production]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,12 +28,12 @@ Marketing subdomain, Go-to-Market domain, Product Team. (A subdomain says where 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Product marketer (`pt:role/product-marketer`).
 - Contributing: none in the graph. The journeys also name the Catalog steward (`pt:role/catalog-steward`) at the stages where materials are updated or corrected after a change of meaning (`pt:journey/product-launch`, stage 2; `pt:journey/catalog-change-to-market-material`, stage 3), with no graph edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can draft content from approved ontology language; a role approves each piece because published claims carry brand and legal accountability."
 
@@ -88,8 +89,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who checks material against advertising and marketing-consent rules before release, and whether the Product marketer's approval covers it. The marketing campaign journey records the gap; Business Support's Marketing compliance guidance (`bss:capability/marketing-compliance-guidance`) builds constraints into templates but is guidance, not a check. The rules themselves (US federal and state first, then Canada) are not in the RAG.
-2. Whether a Product Team's own marketing material passes Governance's disclosure gate (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`, open question on which material must pass). Needs agreement from `mgmt-strategy-governance`.
+1. Settled (Marketing & Analytics Enablement 8): material is checked against advertising and marketing-consent rules in [Marketing material compliance check](marketing-material-compliance-check.md), using Business Support's guidance. The rules are in Business Support's RAG at federal level only (`bss:rag/research-note-marketing-and-consent`, US and Canada federal, evidence not policy); no state or province is checked (E-01).
+2. Settled (Marketing & Analytics Enablement 9): product marketing passes no disclosure gate. The decision records that it needs agreement from `mgmt-strategy-governance`, whose disclosure-gate policy still lists a Product Team's own messages as open.
 3. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind product material that carries the product brand only; the undecided code on corporate brand rules for product marketing is retired. The Proposal for material naming both brands stays a Proposal.
 4. How material in circulation is kept track of, so that everything affected by a change of meaning can be found and corrected (gap in `pt:journey/catalog-change-to-market-material`, stage 2).
 5. Whether the agreed positioning is a condition of producing material, or only an input when there is one.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/agent-tool-exposure
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/agent-tool-exposure]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -24,8 +25,6 @@ sources:
 # Agent tool exposure
 
 Deciding which contract capabilities are exposed as MCP tools to the product's AI agent and which permissions each tool requires, within the approved AI standards.
-
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -49,6 +48,8 @@ Candidates from the graph. None is agreed.
 - **In `pt:journey/agent-tool-exposure-request`:** the Standards steward (`mgmt:role/standards-steward`) at the check against the approved AI standards (stage 2); the Agent tooling engineer (`tech:role/agent-tooling-engineer`) at the decision on confirmation and halt controls (stage 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -90,6 +91,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [The team owns and oversees its own AI agent, within approved AI standards](../policies/team-owns-and-oversees-its-own-ai-agent.md) (`pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, application policy, draft): point 2, the exposure stays within the approved AI standards.
+- Approved engineering principles (Technical Team): EP-SEC-05 and EP-SEC-13 (`engineering-principles-security.md`); EP-AI-01, EP-AI-03, EP-AI-09 and EP-AI-11 (`engineering-principles-ai.md`).
 
 It also rests on guidelines rules 5, 8 and 9 (*Established*), [guide 5](../../../../guidelines/product-ontology/05-contracts-and-tools.md), and the domain map's decision on exceptions to a standard. It adds no rule.
 

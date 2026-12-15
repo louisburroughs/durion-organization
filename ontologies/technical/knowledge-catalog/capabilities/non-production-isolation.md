@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/non-production-isolation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/non-production-isolation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Tools-development sandboxes; purpose "Practices and tooling, not execution"; scope decision "Production operations"; Decisions from review, "Lab environments")
   - ontologies/technical/domain-models/context-map.md (design principle 1; Tools-development sandboxes to Technology research & experiments, "sandboxes for experiments")
   - ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 3; Providing a tools-development sandbox, stage 4; Restoring a breached sandbox isolation)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, role and journeys)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/customer-off-boarding-automation-tooling
@@ -27,13 +28,13 @@ Tools-development sandboxes subdomain, Experimentation & Innovation domain, Tech
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Sandbox steward (`tech:role/sandbox-steward`).
 - Contributing: none is recorded in the graph for this capability.
 - Named with it in journey stages: the Off-boarding automation engineer (`tech:role/off-boarding-automation-engineer`) in `tech:journey/off-boarding-automation-release`, stage 3, whose tools are tested in the isolated sandbox; the Security risk architect (`bss:role/security-risk-architect`, Business Support Team) in `tech:journey/sandbox-lifecycle`, stage 4, "Isolation and security set-up".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: "Separation from production and from Product Team sandboxes is best enforced by access and network rules a role owns." *Proposed:* this entry calls those rules "the isolation rules". What they hold is not recorded (Open questions, 2).
 
@@ -69,7 +70,7 @@ Not settled by any recorded decision; each is an open question:
 ## Rules it depends on
 
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). Its "Not settled by this rule" names this capability as where the separation sits.
-- Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). The policies that would say which data may enter a sandbox, and how a breach is reported, are not stated, so there is no entry to link (Open questions, 1 and 4).
+- Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). Which data may enter a sandbox is in [the sandbox policy](../policies/tools-development-sandboxes-are-non-production.md), point 4. How a breach is reported is not stated, so there is no entry to link (Open questions, 4).
 
 ## Used by
 
@@ -95,6 +96,6 @@ None is meant to be held. No customer or personal data enters a sandbox (AI & Ag
 3. **Work during a breach.** Whether a sandbox found reaching production is taken out of use until isolation is restored is not recorded; the breach journey's outcome says only that isolation is restored, reported and its cause fixed.
 4. **Reporting a breach.** "The reporting path and any privacy-incident duty depend on Business Support's policies and on which US states (and possibly Canadian provinces) the data concerns; both are open" (`tech:journey/sandbox-isolation-breach`, stage 3, gap). No context-map row carries a breach from Tools-development sandboxes to Business Support (see the run notes, `handovers_without_row`). No law is stated here: the RAG holds no source on breach notification (`evidence_needed`).
 5. **How a breach is found.** Whether isolation is checked on a schedule, on each change to a sandbox, or only when someone notices is not recorded.
-6. **Hand-over to the domains that test in the sandboxes.** The isolated sandbox is used by Automation & agent tooling (AI & Agent Engineering) in this journey; the only context-map row for this subdomain runs to Technology research & experiments, inside the same domain.
-7. **A sandbox of a willing Product Team.** Whether a validation may use a Product Team's own product-development sandbox (policy, "Not settled by this rule") would change what is kept separate from what.
+6. **Hand-over to the domains that test in the sandboxes.** The isolated sandbox is used by Automation & agent tooling (AI & Agent Engineering) in this journey; settled for Automation & agent tooling: the row "a ready sandbox; notice of a breach that requires retesting" (AI & Agent Engineering 11 and 12). The other domains that test in the sandboxes have no row.
+7. **A sandbox of a willing Product Team. Settled** (Q-126, confirmed by The Board, 10 December 2026): a validation may run in a willing Product Team's own sandbox under that team's data rule; that sandbox is not a tools-development sandbox, and nothing here keeps it separate.
 8. **Role question, parked:** who holds the Sandbox steward role belongs in the Management domain map's open questions.

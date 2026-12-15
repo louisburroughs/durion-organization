@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/financing-counsel-instruction
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/financing-counsel-instruction]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning, New investor relations, Existing investor relations; open question 11)
   - ontologies/management/domain-models/context-map.md (section 3, External legal counsel; Procurement, Suppliers)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 5; mgmt:journey/credit-facility-lifecycle, arrangement with the lender)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities)
   - mgmt:catalog/capability/outside-counsel-instruction
   - mgmt:catalog/capability/corporate-purchasing
   - mgmt:catalog/capability/term-sheet-negotiation
@@ -37,15 +38,18 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 Candidates; none is agreed. **The role that instructs financing counsel is answered by kind of financing** (The Board, R-14, third open register item mgmt3-091, 10 December 2026; recommended option):
 
+- Accountable: Treasurer (`mgmt:role/treasurer`).
 - The Investor relations officer (`mgmt:role/investor-relations-officer`) instructs for a raise from new investors and for matters with existing shareholders.
 - The Treasurer (`mgmt:role/treasurer`) instructs for a credit facility or other planned capital.
-- The graph's accountable role is still the Treasurer alone (The Board, 9 December 2026, point 22); the split by kind is a graph change listed for the steward.
-- Contributing: Corporate buyer (`mgmt:role/corporate-buyer`) for the engagement as a purchase.
-- **Outside financing counsel** (The Board, R-19, item mgmt3-096; recommended option): a new candidate role, held by an outside firm engaged through Corporate purchasing. It is not yet a node in the graph and has no id here; it receives the instruction and acts for the corporation, and instructs nobody.
+- In the graph the Treasurer is accountable and the Investor relations officer contributes, instructing for raises from new investors and shareholder matters (R-14).
+- The Corporate buyer handles the engagement as a purchase in Corporate purchasing; it is not a contributor to this capability in the graph.
+- **Outside financing counsel** (The Board, R-19, item mgmt3-096; recommended option): a new candidate role, held by an outside firm engaged through Corporate purchasing (`mgmt:role/outside-financing-counsel`, contributing in the graph); it receives the instruction and acts for the corporation, and instructs nobody.
 - The CEO signs financing documents, as the board authorises (The Board, R-03, item bss3-071). This is the financing documents, not the engagement with the firm (open question 2). The Board confirmed on 10 December 2026 (K-12) that R-03 and Finance & Investor Relations 2 read together: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support.
 - Legal advises on request through Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) and does not instruct (open register items mgmt-057, bss-119 and bss-120).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. A person chooses, instructs and oversees financing counsel; AI helps compare firms, draft instructions and follow the work. Counsel's own work is outside.
 
@@ -79,8 +83,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `mgmt:journey/capital-raise`, stage 5 (proposed; the graph change is listed in the notes of open register item mgmt-056).
-- `mgmt:journey/credit-facility-lifecycle`, "Arrangement with the lender" (proposed).
+- `mgmt:journey/capital-raise`, stages 5 and 6.
+- `mgmt:journey/credit-facility-lifecycle`, stage 3, "Arrangement with the lender".
 
 ## Specification
 
@@ -92,7 +96,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Which role instructs: answered** (The Board, R-14, 10 December 2026): the Investor relations officer for raises from new investors and shareholder matters, the Treasurer for a credit facility or other planned capital. Still open: the graph's `owned_by` edge names the Treasurer for every kind, and the new candidate role Outside financing counsel (R-19) has no graph node.
+1. **Which role instructs: answered** (The Board, R-14, 10 December 2026): the Investor relations officer for raises from new investors and shareholder matters, the Treasurer for a credit facility or other planned capital. Still open: the graph's `owned_by` edge names the Treasurer for every kind.
 2. Who signs the engagement and the delegated limit (shared with `mgmt:capability/corporate-purchasing`).
 3. What choosing a firm tests.
 4. Who approves counsel's bill and the route to Payables.

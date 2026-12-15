@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/contract-template-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/contract-template-maintenance]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-drafting, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
 ---
@@ -19,12 +20,12 @@ Contract support, in the Legal domain of the Business Support Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract counsel (`bss:role/contract-counsel`).
 - Contributing: IP recorder (`bss:role/ip-recorder`), "Standard IP ownership clauses"; Regulatory advisor (`bss:role/regulatory-advisor`), "Standard regulatory and compliance clauses".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Template and clause wording is legal judgement drafted by the outside service; a role holder approves each change because later contracts inherit it." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

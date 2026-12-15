@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-failure-determination
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-failure-determination]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
@@ -19,9 +20,9 @@ sources:
 
 # Team failure determination
 
-Determines, from product results and risk signals, whether a Product Team is failing.
+Determines whether a Product Team is failing, on signs of poor decision-making; product results and risk signals bear on a failing product, not by themselves on a failing team (The Board, P-31).
 
-A failing team and a failing product are two different things (The Board, P-31, fifth open register, 11 December 2026). A team is judged failing on signs of poor decision-making, not on its product's results; which signs count is not stated and is still open. A failing product may have causes inside or outside the team and is not by itself a sign of a failing team. A failing product is never automatic: Product portfolio management opens a review when named signals hold for a period (sustained losses beyond the team's approved budget, a declining product health assessment, or a key dependency the team cannot cover), and the review chooses improve, transfer, split, cover or retire (The Board, P-30, fifth open register; draft). The figures and periods of those signals are not set. The opening sentence above is the graph's description; where it reads product results as a sign of a failing team, P-31 governs.
+A failing team and a failing product are two different things (The Board, P-31, fifth open register, 11 December 2026). A team is judged failing on signs of poor decision-making, not on its product's results; which signs count is not stated and is still open. A failing product may have causes inside or outside the team and is not by itself a sign of a failing team. A failing product is never automatic: a review is opened in Product portfolio management when named signals hold for a period (sustained losses beyond the team's approved budget, a declining product health assessment, or a key dependency the team cannot cover), and the review chooses improve, transfer, split, cover or retire (The Board, P-30, fifth open register; draft). The figures and periods of those signals are not set.
 
 It makes and records the determination. The response to a failing team (support, cover, rebuilding, transfer or retirement) is chosen here by the Management Team's consensus (Strategy & Governance 11), carried out by the capabilities of that response, and nobody's employment ends by it.
 
@@ -33,12 +34,12 @@ The graph relates the capability to Enterprise risk ("destination of product and
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; "Weighing of product results against the corporate goals"); Chief technology officer (`mgmt:role/chief-technology-officer`; "Weighing of technical and delivery signals").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Signals can be monitored by rule, but declaring a team failing is a grave judgement that people must own."
 
@@ -60,7 +61,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- The figures behind "failing" are not set. The shape is set as draft policy content (The Board, P-56, 10 December 2026, recommended by `pt-product-evolution` and `pt-finance`): Product portfolio management sets an envelope, a time box and milestones for a new product; a review, never automatic, follows missed milestones, losses beyond the envelope over a set number of periods, or a team that cannot keep the product supported. The figures are decided later. Outside Financial Advisory, the Portfolio steward reads a product's P&L view only for a portfolio decision on that product (The Board, R-10).
+- The figures and periods behind P-30's failing-product signals are not set (The Board, P-30, P-56), and the signs of a failing team are not named (P-31). Outside Financial Advisory, the Portfolio steward reads a product's P&L view only for a portfolio decision on that product (The Board, R-10).
 - The product's results have not come back from its team.
 - The team disagrees with the determination, or was not heard before it.
 - A determination of failing is taken as the referral of a case that may end in termination (`mgmt:journey/termination`, stage 1).

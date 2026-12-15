@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/role-competency-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/role-competency-definition]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml (mgmt:capability/role-competency-definition; mgmt:journey/new-role-request; mgmt:journey/role-and-pay-framework-publication)
@@ -19,7 +20,7 @@ sources:
 
 Defines the competencies each published role requires, as part of the role frameworks teams hire within.
 
-The capability is a proposal in the graph (`basis: proposal`). The Management domain map names the roles and their base pay; it does not name competencies. Here "role" means a published role that a person is hired into (Management glossary, "Published role"), not a candidate role in a role map.
+The Management domain map names the roles and their base pay; it does not name competencies. Here "role" means a published role that a person is hired into (Management glossary, "Published role"), not a candidate role in a role map.
 
 ## Where it sits
 
@@ -27,20 +28,20 @@ Talent acquisition subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Reward and retention specialist (alignment of competencies with reward and advancement signals).
 - In the journey *Defining and publishing roles and base pay* (stage 2), the Technical Team's Talent pathway steward takes part, with that team's Technical skills framework.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft competencies for each published role; a role holder approves them because teams hire against them.
 
 ## Starts when
 
 - Workforce planning has identified a role the company needs, or a published role is to be revised (`mgmt:journey/role-and-pay-framework-publication`, stages 1 and 2).
-- In `mgmt:journey/new-role-request`: a team has described a need for a role it does not find in the published role framework (stage 1). The need is first matched against the existing roles (stage 2); a new role is defined only where none fits (stage 3). Whether a team may request a new role at all is not decided (gap recorded on the journey), so this start is open.
+- In `mgmt:journey/new-role-request`: a team has described a need for a role it does not find in the published role framework (stage 1). The need is first matched against the existing roles (stage 2); a new role is defined only where none fits (stage 3). A team may request a role that is not published, and the Management Team decides (steward survey Human Resources 12).
 - In the Technical Team's and Business Support's journeys the capability is used, not started: the competencies are read (`tech:journey/technical-skills-framework-upkeep`, stages 1 and 5; `bss:journey/candidate-screening-request`, stage 2).
 
 ## Ends when

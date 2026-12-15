@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/support-demand-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/support-demand-planning]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support; Management, Project management)
@@ -32,13 +33,13 @@ The graph relates it to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: none in the graph.
 - In the journey, beside it: the Support specialist alone at stage 2; the Work coordinator and the Support specialist at stage 4, where the effort is matched to commitments (Commitment and capacity matching).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with deterministic as the secondary mode. Provider: in-house. Reason given in the graph: "Forecasting volume and comparing it with actuals is routine modelling; the team reviews the resulting effort estimate rather than each forecast." So forecasts and comparisons are made with no person approving each one, and the effort estimate is reviewed afterwards. Which role reviews it for the team is not recorded; the Support specialist, as the accountable role, is the *Proposed* reviewer (open question 5).
 

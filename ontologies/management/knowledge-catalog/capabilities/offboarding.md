@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/offboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/offboarding]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Workplace technology & support; Decisions from review, "Who owns employment termination?", "Where is a team member's resignation handled?", "Where does granting a new employee's access to company systems sit")
@@ -37,19 +38,19 @@ From the graph's `relates_to` edges: the ending of pay and benefits sits in Payr
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Employment and separation officer (`mgmt:role/employment-and-separation-officer`).
 - Contributing: Payroll and benefits administrator (final pay and ending of benefits); Workplace technology administrator (device recovery and account closure); Management Team membership steward (hand-over of a Management Team member's resignation).
 - In the other teams' journeys, the team's Membership coordinator passes the resignation on.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: final pay, benefits and equipment steps are largely programmable; a person approves each close-out, and sensitive cases need human contact.
 
 ## Starts when
 
-A person is leaving: a resignation has been passed on by the member's team, a termination has been decided and carried out, or the person retires or has died. In `mgmt:journey/collective-separation`, stage 8, it starts for each person separated in the measure, after [Termination execution](termination-execution.md).
+A person is leaving: a resignation has been passed on by the member's team, a termination has been decided and carried out, or the person retires or has died. In `mgmt:journey/collective-separation`, stage 7, it starts for each person separated in the measure, after [Termination execution](termination-execution.md).
 
 ## Ends when
 
@@ -84,7 +85,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `mgmt:journey/collective-separation`, stage 8, "Offboarding of each person".
+- `mgmt:journey/collective-separation`, stage 7, "Offboarding of each person".
 - `mgmt:journey/termination`, stage 6, "Offboarding: removal of access, then recovery of devices" (open register-2 mgmt2-014: the same order as stage 6 of `mgmt:journey/voluntary-separation`, with the hold re-checked when the disposal takes effect); `mgmt:journey/voluntary-separation`, stage 2; `mgmt:journey/death-in-service`, stage 1. Both the termination and the voluntary separation journeys hand to `mgmt:journey/workplace-leaver-recovery`, which alone holds the hold-check stage (stage 5, "Check for legal holds before any disposal"; open register-2 mgmt2-015).
 - `mgmt:journey/workplace-leaver-recovery`, stage 1, "Signal of offboarding"; `mgmt:journey/signing-authority-change`, stage 1, "Signal of the change"; `mgmt:journey/company-card-lifecycle`, stage 5; `mgmt:journey/mgmt-member-departure-handover`, stage 2.
 - The other teams' journey maps: the passing of a resignation to Employment & separation (Product Team, Business Support Team, Technical Team) and the leaver signal and revocation in Business Support's person access lifecycle.
@@ -101,8 +102,8 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. **Closed** (steward survey Human Resources 2): offboarding hands over final pay for every leaver and gives the leaver signal; termination execution only carries out a recorded termination. The graph and `mgmt:journey/collective-separation` (final pay at stage 6, before offboarding at stage 8) still show the old overlap; the changes are listed in the knock-on notes.
-2. The leaver signal: offboarding gives it (steward survey Human Resources 2); by what message is not recorded. *Settled in part* (fifth open register, mgmt5-009): to Workplace technology & support it carries only the person reference and the leaving date, never the reason. Several journeys start from a "signal of offboarding" (leaver recovery, signing-authority change, company-card withdrawal), and no context-map row runs from Employment & separation to Workplace technology & support, to Governance or to Payables. *Proposed:* the term "leaver signal", mirroring the joiner signal in the Management glossary. Needs agreement from `mgmt-shared-operations`, `mgmt-strategy-governance`, `mgmt-finance-investor-relations` and `bss-data-management-security`.
+1. **Closed** (steward survey Human Resources 2): offboarding hands over final pay for every leaver and gives the leaver signal; termination execution only carries out a recorded termination.
+2. The leaver signal: offboarding gives it (steward survey Human Resources 2); by what message is not recorded. *Settled in part* (fifth open register, mgmt5-009): to Workplace technology & support it carries only the person reference and the leaving date, never the reason. Several journeys start from a "signal of offboarding" (leaver recovery, signing-authority change, company-card withdrawal), and no context-map row runs from Employment & separation to Payables (the rows to Workplace technology & support and to Governance are drawn). *Proposed:* the term "leaver signal", mirroring the joiner signal in the Management glossary. Needs agreement from `mgmt-shared-operations`, `mgmt-strategy-governance`, `mgmt-finance-investor-relations` and `bss-data-management-security`.
 3. Outside evidence is missing: what an employer owes or must tell a person who leaves (final pay and when it is due, continuation of benefits, notices), and what applies after a death, in the US (federal and each state where a person works) and in Canada. Listed as evidence needed in the run notes.
 4. What closing out means for the employment record: `mgmt:journey/death-in-service` has a stage "Closing of the employee record" in employee record keeping; that capability's entry covers only opening the record.
 5. **Closed** (Product Team Management 15): Employment & separation tells the member's team of every departure, the fact only, and the team sends no leaver signal; in a termination the team is told when the member is told, never before. Also settled: the leaver signal goes to Governance, so that signing authority is removed at once (Strategy & Governance 8), and on the signal access is revoked at once while closures wait for the legal hold check (Shared Operations 14).

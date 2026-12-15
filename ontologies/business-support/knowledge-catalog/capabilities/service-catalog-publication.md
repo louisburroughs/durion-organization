@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/service-catalog-publication
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/service-catalog-publication]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -32,13 +33,13 @@ The graph relates the capability to Purchasing & outside services in the Product
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service catalog owner (`bss:role/service-catalog-owner`).
 - **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Request routes for each listed service". Service demand analyst (`bss:role/service-demand-analyst`): "Usage evidence on which services teams find and use".
 - The People-practice trainer (`bss:role/people-practice-trainer`) no longer takes part: a release of the materials does not change the listing (People Enablement 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts and keeps entries consistent; a role holder approves each change because the catalog is a published commitment to teams."
 

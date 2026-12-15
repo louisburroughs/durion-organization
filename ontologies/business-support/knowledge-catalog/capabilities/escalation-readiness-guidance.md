@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/escalation-readiness-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/escalation-readiness-guidance]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/consensus-facilitation, mgmt:catalog/contract/common-consensus-decision-making, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-045), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-11), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-043), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-062)]
 ---
@@ -19,16 +20,16 @@ Consensus facilitation & escalation support, in the Coaching & Advice domain of 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/consensus-facilitator`.
 - Contributing: `bss:role/mediator` (label "Conflict coach"): "Advice on whether conflict coaching remains an open step before escalation".
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: **AI-autonomous**, with a secondary mode **AI-assisted**; **in-house**. "Checking remaining steps against the published escalation path suits AI; a deadlocked team may still want a person to talk it through."
 
-The route is decided for every matter of a team other than the Management Team: a matter a team cannot settle by consensus goes first to consensus facilitation (Consensus facilitation & escalation support; the step The Board's path calls mediation), then to the **Management Team for a decision**, sent by the team's own Consensus facilitator; the decision binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself); the board of directors weighs in only when the Management Team cannot reach consensus, and a team never sends a matter to the board of directors itself (steward survey, Coaching & Advice 1; The Board, E-0 to E-3, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`, superseding "escalation to Governance"). For the Management Team's own deadlocks the route stays Business Support coaching, then the CEO or the CTO, then the board of directors (E-1). Other earlier steps are information only:
+The route is decided for every matter of a team other than the Management Team: a matter a team cannot settle by consensus goes first to consensus facilitation (Consensus facilitation & escalation support; the step The Board's path calls mediation), then to the **Management Team for a decision**, sent by the team's own Consensus facilitator; the decision binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself; this includes opening a vacancy, which waits until the team agrees, The Board, round 5b, 15 December 2026); the board of directors weighs in only when the Management Team cannot reach consensus, and a team never sends a matter to the board of directors itself (steward survey, Coaching & Advice 1; The Board, E-0 to E-3, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`, superseding "escalation to Governance"). For the Management Team's own deadlocks the route stays Business Support coaching, then the CEO or the CTO, then the board of directors (E-1). Other earlier steps are information only:
 
 - direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?"); information only. The guidance says: "The Management Team expects direct discussion; Business Support does not verify it." (OUTCOME.md, conflict 4; reworded in the fourth open register, bss4-043);
 - consensus facilitation before escalation, for every matter; it is the only step Business Support requires or reports as required (steward survey, Coaching & Advice 1; OUTCOME.md, conflict 4).
@@ -52,7 +53,7 @@ The team knows which of the named steps remain (journey outcome: "knows it is de
 ## Exceptions
 
 - The team does not ask: no guidance is given, and nothing waits for it. Guidance is a service, never a condition of an escalation (context map, design principle 2).
-- The guidance is asked to decide whether the team escalates, or to escalate for it: declined. Escalating is the team's own act (`pt:capability/deadlock-escalation` and its counterparts in the other teams; not written yet).
+- The guidance is asked to decide whether the team escalates, or to escalate for it: declined. Escalating is the team's own act (`pt:capability/deadlock-escalation` and its counterparts in the other teams).
 - No facilitated discussion of the matter has taken place: consensus facilitation is named as the step that remains before escalation to the Management Team, for any matter, because that route is decided (steward survey, Coaching & Advice 1; The Board, E-0). Naming it is information; the guidance blocks nothing and is never itself a condition.
 - Direct discussion, renegotiation or conflict coaching has not taken place: the guidance may name it, as information only; none is required (same decision).
 - The team wants a person to talk it through: the Consensus facilitator takes it up (graph, secondary mode). What the person then does beyond the same check is not recorded (open question 5).
@@ -94,5 +95,5 @@ This entry, its specification and its contract were written for the first of the
 3. A request reaches Consensus facilitation & escalation support through Service request intake as a catalog service, with a context-map row in both teams' maps (steward survey, Coaching & Advice 4). The Product Team row carries the guidance ("Consensus facilitation on every matter … with a check of the remaining steps"); no row names it for the Technical Team, the Management Team or Business Support's own Team Management, so `bss.undecided.escalation-readiness-guidance-for-team-without-link` stays, narrowed to those three (confirmed by The Board, C-11 item 7, 10 December 2026).
 4. Whether guidance may reach a team before a person has seen it, and what is kept of a check. The mode is AI-autonomous with review afterwards; the matter the team names may hold personal data.
 5. What the Consensus facilitator does when a team wants a person, beyond the same check, and how that differs from consensus facilitation or coaching.
-6. Other uses: an unfulfilled TMLU commitment (Business Support's journey and the Technical Team's), the Business Support Team's and the Technical Team's own unresolved issues, and the Management Team's own deadlock, where the next step is the CEO or the CTO and not an escalation to the Management Team. None is covered here where it differs. That Business Support would be guiding its own team is the same parked point as facilitating its own disagreement.
+6. Other uses: an unfulfilled TMLU commitment (Business Support's journey and the Technical Team's), the Business Support Team's and the Technical Team's own unresolved issues, and the Management Team's own deadlock, where the next step is the CEO or the CTO and not an escalation to the Management Team. None is covered here where it differs. Business Support's own case is settled: a Coaching & Advice member not party to the matter helps (domain map, Decisions from review, 7 December 2026; steward survey, Coaching & Advice 6).
 7. Closed (steward survey, Coaching & Advice 1): the capability is kept, and is never itself a condition.

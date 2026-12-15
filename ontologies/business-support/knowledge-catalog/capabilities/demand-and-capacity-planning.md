@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/demand-and-capacity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/demand-and-capacity-planning]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -24,13 +25,13 @@ The graph relates the capability to Service catalog & service levels ("destinati
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service demand analyst (`bss:role/service-demand-analyst`).
 - **Contributing:** Service catalog owner (`bss:role/service-catalog-owner`): "Catalog changes arising from the demand view".
 - **In the hiring journey, stage 1:** the Business Support work coordinator and the Business Support membership coordinator use the view of demand in Team capacity planning and Staffing needs identification, which sit in Team Management.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI forecasts demand from usage, but deciding where capacity goes is a judgement a role holder must approve and answer for."
 

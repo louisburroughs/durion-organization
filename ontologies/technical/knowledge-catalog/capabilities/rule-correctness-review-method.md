@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/rule-correctness-review-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/rule-correctness-review-method]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its description, mode and mode reason, accountable and contributing roles, and its relations to pt:subdomain/catalog-stewardship-change-control and tech:subdomain/ontology-engineering-methods; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its description, mode and mode reason, accountable and contributing roles, and its relations to pt:subdomain/catalog-stewardship-change-control and tech:subdomain/ontology-engineering-methods)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; Ontology quality & validation tooling, "Also the method for checking that a rule is right"; purpose, "Demonstrate, don't police"; Decisions from review "Who approves technical standards?" and "Where does the method for checking that an ontology rule is right, not only consistent, come from?")
   - ontologies/technical/domain-models/context-map.md (section 2, "Knowledge Engineering → Product Teams, Open host service"; section 4, "Ontology quality & validation tooling | The method for checking that a rule is right | Out to the team")
   - ontologies/product-team/domain-models/domain-map.md (Catalog stewardship & change control; Decisions from review, the same question)
@@ -28,8 +29,6 @@ sources:
 
 Provides the method a catalog steward uses to check that an ontology rule is right, not only consistent with the rest of the ontology (graph description, meaning unchanged).
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Ontology quality & validation tooling**, in the Technical Team's **Knowledge Engineering** domain (`tech:subdomain/ontology-quality-validation-tooling`): "Tooling that measures product ontologies' coverage, freshness and consistency. Also the method for checking that a rule is right" (Technical domain map). Knowledge Engineering supplies "methods and tooling for building product ontologies. Each Product Team remains accountable for its own ontology." The subdomain says where the responsibility sits; it does not act.
@@ -43,13 +42,13 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`), "Correction method used when a review finds a rule wrong"; Agent methods engineer (`tech:role/agent-methods-engineer`), "Consistency with how domain agents propose rules for stewards".
 - Named with it at stage 3 of `pt:journey/rule-correctness-review` (Review against the method): the Catalog steward (`pt:role/catalog-steward`), Practitioner researcher (`pt:role/practitioner-researcher`) and Domain modeler (`pt:role/domain-modeler`), Product Team, who apply the method to their own rules.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Whether a rule is right, not merely consistent, rests on human domain judgement, so the method is designed by a person with AI help." So AI may help draft the method or a revision of it, in a session a person is driving; a version is the method only once a person holding the Ontology quality toolsmith role has set it. The Technical Team runs nothing on a team's ontology ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), point 2).
 
@@ -57,7 +56,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 *Proposed* outline, drawn from the Product Team's written review and the journey, not from a decision:
 
-1. Start from an approved rule and a stated reason: a due review, or a flag from coverage or freshness measures (`pt:journey/rule-correctness-review`, trigger and stage 1; `pt:catalog/contract/rule-correctness-review`, preconditions 1 and 2). The method carries the criteria by which a team picks rules for review (decided 7 December 2026, Product Ontology 12); what the criteria say is not yet written.
+1. Start from an approved rule and a stated reason: a due review, or a flag from coverage or freshness measures (`pt:journey/rule-correctness-review`, trigger and stage 1; `pt:catalog/contract/rule-correctness-review`, preconditions 1 and 2). The method carries the criteria by which a team picks rules for review (Product Ontology 12): a signal points at the rule, it carries high risk (money, legal duties, personal data, customer outcome), or it is 12 months old (P-61, draft; the 12 months rests on no law or source).
 2. Weigh the rule against practitioner evidence and real cases, each with its provenance; consistency with the rest of the catalog is never enough on its own (graph description; `pt:catalog/contract/rule-correctness-review`, guarantee 3).
 3. AI may gather and compare the evidence; a person judges (`pt:catalog/policy/domain-agents-propose-stewards-decide`, point 2; guide 6, "AI-generated work stays subject to human accountability", Proposed).
 4. End with one of the review's outcomes: confirmed, passed to Catalog error correction, or passed to remodeling (`pt:journey/rule-correctness-review`, outcome; names *Proposed* in the Product Team's entry). A rule found wrong is corrected with the correction method from Ontology engineering methods, not with this one.
@@ -83,11 +82,10 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **A team's case is shared only by its choice.** Whether the team shares a case is the Product Team's choice (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap).
 - **It governs a review, and a team may review without it.** The method governs a rule review in Catalog stewardship & change control; the team picks rules by the method's criteria, and may review without the method, recording that it did (decided 7 December 2026, Product Team survey decisions, Product Ontology 12).
 - **It is the method at confirmation when a team corrects a catalog error.** A Product Team correcting a catalog error uses this method at confirmation (stage 2 of `pt:journey/catalog-error-correction`), and is then offered the ontology rule correction method (optional coaching, not a blocking check) for the correction and tracing; this review method is the required one; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20; confirmed 9 December 2026, conflict 18).
+- **Where the outcome is recorded.** The outcome is a review entry in the rule's Domain Decision Record, in the Model decision record; the method names no place of its own (third open register; `pt:catalog/contract/rule-correctness-review`, guarantee 10).
 
 Not settled; each is an open question:
 
-- What the selection criteria say (1).
-- Where a review outcome, especially a confirmation, is recorded (2).
 - How a team learns of a new version (4).
 - How a shared case reaches the Technical Team (5).
 
@@ -105,6 +103,7 @@ Not settled; each is an open question:
 | --- | --- |
 | `pt:journey/rule-correctness-review`, Reviewing that approved rules are right in practice | 3, Review against the method (written for this one) |
 | `tech:journey/wrong-rule-lesson-feedback`, Learning from a rule found wrong | 1, Review and correction in the product; 3, Revision of the review and correction methods |
+| `pt:journey/catalog-error-correction`, Correcting a wrong catalog entry | 2, Confirmation against evidence |
 
 Only the first journey was examined in full; the second was read for its stages and gaps.
 
@@ -124,9 +123,6 @@ None in the method. The evidence a team weighs (a practitioner's account, a cust
 
 ## Open questions
 
-1. **What the selection criteria say.** *Closed (P-61, third open register, 10 December 2026; draft):* a rule is reviewed when a signal points at it, when it carries high risk (money, legal duties, personal data, customer outcome), or when it is 12 months old. The 12 months is not based on any law or source. The method carries these criteria (Product Ontology 12); `pt.undecided.rule-review-selection-not-defined` is no longer raised.
-2. **Where the outcome is recorded.** *Closed (third open register, 10 December 2026; Product Team contract `rule-correctness-review`, guarantee 10):* the outcome is a review entry in the rule's Domain Decision Record, in the Model decision record. The method names no place of its own.
-3. **Which method at stage 2 of `pt:journey/catalog-error-correction`.** Decided 7 December 2026 (Shared Operations other 20): this method at confirmation, then the ontology rule correction method (Exceptions). The journey's stage 2 still uses the correction method in the graph; the graph change is for the Product Team's steward (needs agreement from `pt-product-ontology`).
 4. **Notice of a new version.** How a team learns that the method changed is not defined; no capability covers it.
 5. **Shared cases.** No route is defined for a case a team chooses to share (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap).
 6. **Agents' rule proposals.** The graph relates the Agent methods engineer for "consistency with how domain agents propose rules for stewards"; how the two methods are kept consistent is not recorded. Needs agreement from `tech-ai-agent-engineering`.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/accessibility-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/accessibility-design]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -18,20 +19,18 @@ sources:
 
 Designing the interface so that people with disabilities can use the product (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product design & UX**, in the Product Team's **Product Development** domain (`pt:subdomain/product-design-ux`). (A subdomain says where the responsibility lives; it does not act.) The Technical Team's Design systems & UX practices supplies "accessibility practice that teams can adopt" (Technical domain map); it reaches the team on the row "Product design & UX | design methods & systems | Into the Product Team". Whether accessibility practice travels on that row is read from the Technical domain map's wording, not stated in the row.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product designer (`pt:role/product-designer`).
 - **Contributing:** Product engineer (`pt:role/product-engineer`): "Accessible implementation and automated accessibility checks".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-assisted, with a deterministic secondary mode; **provider** in-house. Reason given: "Automated checks catch only part of accessibility; a person must judge real usability, and conformance may be required by law (jurisdiction to check)."
 
@@ -83,7 +82,6 @@ The specification and contract are written for `pt:journey/feature-delivery`.
 ## Open questions
 
 1. **Binding requirements.** Which accessibility requirements bind the product depends on where its customers are (US states; Canadian provinces), which is not listed. Would change what the review checks against, and whether a standing barrier stops a design. Needs outside evidence (US federal and state, then Canada) and Business Support's Legal advice.
-2. **A standing barrier.** Settled on 7 December 2026 (Product Development 14): the barrier holds the design; an exception by team consensus only where no legal accessibility obligation applies.
-3. **Help content.** `pt:journey/help-content-update` uses this capability for help content and training, which the graph description does not cover (journey gap).
-4. **Accessibility practice row.** The row "design methods & systems" does not name accessibility practice; the Technical domain map places it in the same subdomain.
-5. **After release.** Whether accessibility is reviewed again once a feature is in production is not stated.
+2. **Help content.** `pt:journey/help-content-update` uses this capability for help content and training, which the graph description does not cover (journey gap).
+3. **Accessibility practice row.** The row "design methods & systems" does not name accessibility practice; the Technical domain map places it in the same subdomain.
+4. **After release.** Whether accessibility is reviewed again once a feature is in production is not stated.

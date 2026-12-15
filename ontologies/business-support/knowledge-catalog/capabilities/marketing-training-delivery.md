@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/marketing-training-delivery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-analytics-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/marketing-training-delivery]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -34,14 +35,14 @@ Marketing methods & training subdomain, Marketing & Analytics Enablement domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`), who approves delivery.
 - Contributing: Marketing methods steward (`bss:role/marketing-methods-steward`): "Content of the marketing methods and templates taught in the training". The steward approves a training's method content (decided, Marketing & Analytics Enablement 7).
 - Also named in the journey maps: the People-practice trainer (`bss:role/people-practice-trainer`) at the design of the training (`bss:journey/marketing-training-cycle`, stage 2), because the graph relates this capability to People-practice training & materials for "the shared training approach".
 - Recipients, not roles of this capability: the Product marketer (`pt:role/product-marketer`) in Product Teams (graph: Marketing, "recipient of the training"); in `bss:journey/management-team-method-support` the Management Team members who produce corporate communications, among them the Brand and communications steward (`mgmt:role/brand-communications-steward`, stages 1 and 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: AI can build and deliver self-paced training once content is approved; live sessions and choosing outside trainers still need a person.
 
@@ -54,7 +55,7 @@ One of these, each from a journey map (candidates):
 - A newly joined member whose responsibilities include marketing needs follow-on training after the introduction to the library (`bss:journey/new-member-method-introduction`, stage 3).
 - Methods and templates have been updated after an outside change in advertising, consent or privacy rules, and teams need refresher training (`bss:journey/marketing-rule-change-update`, stage 4).
 - An outside marketing training programme has been contracted and is to be adapted to Durion's methods (`bss:journey/external-programme-adoption`, stage 3).
-- The library's scheduled review point is reached and the training offer is reviewed (`bss:journey/method-library-review`, stage 2; decided, Marketing & Analytics Enablement 5; not yet in the graph).
+- The library's scheduled review point is reached and the training offer is reviewed (`bss:journey/method-library-review`, stage 2; decided, Marketing & Analytics Enablement 5).
 
 ## Ends when
 
@@ -101,6 +102,7 @@ Not settled; each is an open question:
 - `bss:journey/new-member-method-introduction`, stage 3, "Follow-on training where needed".
 - `bss:journey/marketing-rule-change-update`, stage 4, "Notice to teams and refresher training".
 - `bss:journey/external-programme-adoption`, stage 3, "Adaptation of the programme to Durion's methods".
+- `bss:journey/method-library-review`, stage 2, "Review of methods, templates, standards and training".
 
 ## Specification
 
@@ -121,5 +123,5 @@ Not settled; each is an open question:
 7. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are taught as advice unless approved as a standard.
 8. Market and competitor research methods serve the Management Team's Strategy, with a new context-map row to Strategy (decided, Marketing & Analytics Enablement 12). Whether that row also carries training in those methods is not stated.
 9. No Business Support capability reviews whether the training was useful (gap in `bss:journey/marketing-training-cycle`, stage 4).
-10. How a team using a changed template is reached with refresher training is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4).
-11. How long the archive keeps a retired training offer. Settled in part (fifth open register; draft): Records management & retention's retention schedule covers the archive, and this subdomain keeps the archive and carries out the rule (bss5-036, A). The archive keeps a retired training offer for one retention period for retired reference material, counted from the date the training offer is withdrawn: the period the retention schedule sets for reference material (The Board, P-15, A, 11 December 2026). The figure is not yet set; P-15 leaves it to The Board.
+10. How a team using a changed template is reached with refresher training is not set out.
+11. How long the archive keeps a retired training offer. Settled in part (fifth open register; draft): Records management & retention's retention schedule covers the archive, and the archive sits in this subdomain, where the rule is carried out (bss5-036, A). The archive keeps a retired training offer for one retention period for retired reference material, counted from the date the training offer is withdrawn: the period the retention schedule sets for reference material (The Board, P-15, A, 11 December 2026). The figure is not yet set; P-15 leaves it to The Board.

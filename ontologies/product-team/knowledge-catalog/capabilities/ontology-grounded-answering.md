@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/ontology-grounded-answering
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/ontology-grounded-answering]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support)
@@ -34,13 +35,13 @@ It answers from the published language over the row "Catalog stewardship & chang
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Education content author (`pt:role/education-content-author`): "Reusable answers drafted from the approved catalog".
 - At stage 7 of `pt:journey/catalog-error-correction` the journey map names the Support specialist and the Education content author.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-autonomous. Provider: in-house. Reason: "Composing answers from the approved catalog is retrieval and wording that AI does well; a role samples answers afterwards." The sampling role, and how often answers are sampled, are not recorded (open question 3).
 
@@ -99,7 +100,7 @@ Jurisdiction: answers composed by AI go to customers in the US, and possibly Can
 1. **Customers given a wrong answer.** Settled as to whether and which capability (steward survey, Product Ontology 13): they are told, by Support request handling, from the correction notice. Still open: how they are found. `pt:journey/wrong-answer-correction` puts the notice in Support request handling (stage 4) and names no capability that traces which customers received an answer from a given entry (gap on its stage 2).
 2. **What crosses with a correction.** *Settled (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13):* the correction notice, with what was wrong and since when, crosses to Customer support on the row "grounded answers", and the grounded-answers contract exposes it.
 3. **Sampling.** Which role samples answers afterwards, how often, and what follows a wrong answer found in a sample; the mode reason names no role.
-4. **Route back to the catalog.** How Customer support reports a meaning it finds wrong or missing; no context-map row runs from Customer support to Catalog stewardship & change control (grounded-answers contract, open question 2).
+4. **Route back to the catalog.** How a meaning found wrong or missing in Customer support is reported; no context-map row runs from Customer support to Catalog stewardship & change control (grounded-answers contract, open question 2).
 5. **Reusable answers.** Whether reusable answers are kept in Customer support or are help content kept in Customer onboarding & education; the graph's contributing edge of the Education content author does not say.
 6. **The product's own AI agent.** Whether an answer the product's AI agent gives a customer is on this capability or elsewhere (grounded-answers contract, open question 1).
 7. **Personal data.** A customer's question may carry the customer contact's details; what an answer record holds, whether it names a person, and how long it is kept are not decided.

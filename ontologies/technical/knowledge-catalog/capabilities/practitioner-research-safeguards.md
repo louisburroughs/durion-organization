@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/practitioner-research-safeguards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/practitioner-research-safeguards]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relations to bss:subdomain/privacy-data-protection and bss:subdomain/records-management-retention; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, roles and relations to bss:subdomain/privacy-data-protection and bss:subdomain/records-management-retention)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Practitioner research methods; scope decision "Security, identity & compliance")
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 1, "Practitioner research methods | Ontology engineering methods | practitioner evidence" and "Practitioner research methods | Domain agent methods | interview & observation agents"; section 2, "Knowledge Engineering → Product Teams, Open host service"; section 3, "Domain practitioners | Practitioner research methods | method pilots"; section 4, Product Teams row "Practitioner research methods | practitioner research methods | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Knowledge acquisition & practitioner research | practitioner research methods | Into the Product Team")
@@ -40,13 +41,13 @@ The graph relates the capability to two Business Support subdomains: **Privacy &
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Practitioner research methodologist (`tech:role/practitioner-research-methodologist`).
 - **Contributing:** Agent methods engineer (`tech:role/agent-methods-engineer`): "Safeguards for agents taking part in interviews and observation".
 - Named with it at stage 5 of `bss:journey/privacy-requirements-lifecycle`: the Product engineer and the Practitioner researcher (Product Team), with Secure coding and Research privacy safeguards.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Safeguards on consent and confidentiality need an accountable person; a named person may be required by law (jurisdiction to check)." An AI agent may draft or compare; a person holding the Practitioner research methodologist role sets the safeguards. Whether any law requires a named person is not in the RAG (Jurisdiction).
 
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 
 - In what form consent is recorded (open question 1).
 - Which jurisdictions' law applies (open question 2).
-- The retention period for research records (open question 3).
+- The retention period's evidence and its place in the published retention schedule (draft periods set by P-12 and C-03; open question 3).
 - How the Technical Team learns that a privacy or retention rule changed, and how teams learn that a safeguard changed (open questions 4 and 5).
 
 ## Rules it depends on
@@ -110,9 +111,8 @@ None in the safeguards: they describe how research treats practitioners' data, b
 
 1. **Consent.** "How a practitioner's consent is obtained and recorded is not defined" (gap, `pt:journey/practitioner-research-round`, stage 3). The safeguards ask for informed consent and authorization before recording (policy, point 1). Who records it is decided (the team doing the research; Data Management & Security 18); the form of the record is not (`tech.undecided.consent-recording-not-defined`).
 2. **Jurisdiction.** "Which US states' privacy and recording-consent rules apply depends on where practitioners are; the states are not listed. Canada would differ if practitioners there are interviewed" (gap, `tech:journey/practitioner-research-method-release`, stage 2). Existing code `bss.undecided.privacy-jurisdictions-in-scope`.
-3. **Retention period.** No retention period is written for research recordings and transcripts (retention policy, open question 1); existing code `bss.not-found.no-retention-period-published`.
+3. **Retention period.** Set as draft policy content (P-12, third open register): raw research material is deleted 12 months after the study ends; consent records are kept as long as the material plus 12 months (C-03); de-identified findings are kept while the product exists. Still open: the evidence P-12 marks as needed, and the period's place in the published retention schedule (retention policy, open question 1; existing code `bss.not-found.no-retention-period-published`).
 4. **Notice of a changed rule.** `tech:journey/practitioner-safeguard-update` starts when Business Support changes a privacy or retention rule; no context-map row carries privacy requirements, the retention schedule or a change to them to the Technical Team (`tech.undecided.privacy-rule-change-route-not-agreed`). Needs agreement from `bss-data-management-security`.
 5. **Notice of a changed safeguard.** "No capability covers notifying teams of a safeguard change, and there is no record of which teams use which research method" (gap, `tech:journey/practitioner-safeguard-update`, stage 4); `tech.undecided.safeguard-change-notice-not-defined`.
 6. **A named accountable person.** The mode reason says a named person "may be required by law (jurisdiction to check)". No source in the RAG; evidence needed.
-7. **How far a safeguard binds.** Decided 7 December 2026 (Knowledge Engineering 1): offered for adoption, binding only where Standards approves them or where they carry Business Support's privacy policy (Exceptions). The Product Team's entry still lists it as open (`pt:catalog/capability/research-privacy-safeguards`, open question 4).
 8. **Role question, parked:** who holds the Practitioner research methodologist role belongs in the Management domain map's open questions.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/tmlu-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/tmlu-review]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -43,8 +44,6 @@ The graph relates the capability to two Business Support subdomains: TMLU facili
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`pt:role/tmlu-steward`).
 - **Contributing:** Consensus facilitator (`pt:role/consensus-facilitator`): "Facilitation of the team's review decisions". In the journeys, the Work coordinator (`pt:role/work-coordinator`) prepares the review with progress tracking.
 - **From the Business Support Team, in the journeys:** TMLU facilitator (`bss:role/tmlu-facilitator`) and Self-management coach (`bss:role/self-management-coach`), where the team asks.
@@ -52,6 +51,8 @@ Candidates from the graph; none is agreed.
 The people who review are the member and the team. No graph role stands for "the member whose TMLU it is" (Open questions, 9).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can compare commitments with delivered work, but reviewing a colleague's commitments is a confidential peer judgement."
 
@@ -97,7 +98,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `pt:journey/member-removal`, "Removing a member from the team", stage 1.
+- `pt:journey/member-removal`, "Removing a member from the team", stage 2.
 - `pt:journey/tmlu-review`, "Reviewing members' TMLUs", stages 1 and 2.
 - `pt:journey/member-exchange` (stage 2), `pt:journey/responsibility-reallocation` (3), `pt:journey/long-absence-cover` (5), `pt:journey/team-process-improvement` (3).
 

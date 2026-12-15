@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/legal-awareness-training
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/legal-awareness-training]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management, bss:catalog/capability/legal-obligation-tracking, bss:catalog/contract/legal-obligation-tracking, mgmt:catalog/capability/mandatory-cross-team-change-coordination, pt:catalog/capability/mandatory-change-planning, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)"]
 ---
@@ -21,8 +22,6 @@ The graph also relates it to People-practice training & materials ("source of th
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`).
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Recurring contract topics for the training"; IP recorder (`bss:role/ip-recorder`), "Recurring IP and licence topics for the training".
 - Also named in `bss:journey/legal-awareness-training`: the People-practice trainer (`bss:role/people-practice-trainer`) at stage 2, "Preparation of materials"; the Service demand analyst (`bss:role/service-demand-analyst`) at stages 1 and 4, through other capabilities.
@@ -30,12 +29,14 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Training content states legal constraints, so the outside service supplies or checks it; a role holder approves before teams are taught." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
 ## Starts when
 
 - "Recurring questions, a change in the law, or a team's request show a training need" (`bss:journey/legal-awareness-training`, trigger).
-- In `bss:journey/legal-obligation-tracking`, stage 5, "Notice to affected teams": a change in the law has been assessed and stands in the obligations view (`bss:catalog/contract/legal-obligation-tracking`, guarantee 2), and the teams it affects are to know of it.
+- In `bss:journey/legal-obligation-tracking`, stage 5, "Notice to affected teams": a change in the law has been assessed and stands in Compliance's obligations register (`bss:catalog/contract/legal-obligation-tracking`, guarantee 2), and the teams it affects are to know of it.
 
 ## Ends when
 
@@ -49,15 +50,12 @@ Settled by a recorded source:
 
 - **The legal content is the outside service's; a release stands only once the Regulatory advisor has approved it.** Training that is not approved is not delivered; the last approved release stays the one teams take ([policy](../policies/legal-advice-from-third-party-expert-service.md); graph mode reason).
 - **Training is offered, never a gate.** Interfaces to Product Teams carry advice, options and services; even non-negotiable legal constraints "come with an explanation and help to meet them" (Business Support context map, design principles 1 and 2). The Regulatory advisor holds the responsibility "without holding a veto" (graph, role description).
-- **Training states no obligation of its own.** Obligations are published once by the Management Team's Compliance, and other domains "do not keep a version of their own" ([Management policy](../../../management/knowledge-catalog/policies/obligations-published-once-for-every-domain.md), points 1 and 2). A change in the law is taught only once it stands in the obligations view ([legal obligation tracking contract](../contracts/legal-obligation-tracking.md), guarantee 2).
+- **Training states no obligation of its own.** Obligations are published once by the Management Team's Compliance, and other domains "do not keep a version of their own" ([Management policy](../../../management/knowledge-catalog/policies/obligations-published-once-for-every-domain.md), points 1 and 2). A change in the law is taught only once it stands in Compliance's obligations register ([legal obligation tracking contract](../contracts/legal-obligation-tracking.md), guarantee 2).
 - **A notice of a change in the law declares no mandatory change.** Compliance declares a change that comes from a legal obligation; Shared services management (Management Team) publishes it, tracks progress and takes later-date requests, and the change and its date reach teams from there (conflict 13, answer B; Legal advice alone never makes a change mandatory; the Management Team brings its policy into line: [Management policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 and 4).
 
 Not settled; each is an open question:
 
-- How a legal change becomes a mandatory change for teams (gap in `bss:journey/legal-obligation-tracking`, stage 5).
-- Whether any training may be required of a team, for example because a law or a published obligation requires it.
 - The outside service cannot deliver, or the Regulatory advisor does not accept what it supplies.
-- What is recorded about the people who took part, and where.
 
 ## Rules it depends on
 

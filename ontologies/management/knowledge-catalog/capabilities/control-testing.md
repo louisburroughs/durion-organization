@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/control-testing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/control-testing]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, independent audit; outside auditor as a role)
   - ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations; control status"; External auditors and Compliance, "Control testing"; Risk & Compliance shared kernel; Risk & Compliance to all domains)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/contract/board-reporting
   - mgmt:catalog/contract/enterprise-risk-register
@@ -27,13 +28,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: Enterprise risk officer (receipt of control status into the risk register); Outside auditor (testing of controls as part of the outside audit; a role held outside Durion, which still connects as an external party: domain map, Decisions from review).
 - In the journeys that use it, the Financial controller, the Treasurer, the Standards steward and the Corporate secretary also appear at its stages (`mgmt:journey/control-testing-cycle`, stages 2, 3 and 6).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: many tests can be coded or run by AI on evidence; a role holder must approve results reported to Governance and auditors.
 
@@ -56,7 +57,6 @@ Settled by a recorded statement:
 Not settled; each is an open question:
 
 - The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) (gap, `mgmt:journey/control-testing-cycle`, stage 3).
-- No context-map row carries audit and control findings from Compliance to Governance (board reporting contract, open question 4).
 - What a test consists of, how often a control is tested, and what statuses a control can have.
 - How evidence reaches Compliance from the domain that operates a control: no context-map row carries it.
 

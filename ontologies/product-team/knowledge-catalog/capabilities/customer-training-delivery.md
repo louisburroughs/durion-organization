@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-training-delivery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/education-content-author
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-training-delivery]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,7 +28,7 @@ sources:
 
 Designing and delivering the training customers learn the product from. Live training is led by a person who adapts to the customer; AI can draft the course material for approval. (Graph description and mode reason; candidate capability, `props.basis: map`.)
 
-This entry is written for *Expanding an existing customer account* (`pt:journey/account-expansion`, stage 5, "Additional setup and training"). Its home journey, *Designing and delivering customer training* (`pt:journey/customer-training-programme`), and its other journeys were read for its general shape.
+This entry is written for *Expanding an existing customer account* (`pt:journey/account-expansion`, stage 6, "Additional training"). Its home journey, *Designing and delivering customer training* (`pt:journey/customer-training-programme`), and its other journeys were read for its general shape.
 
 ## Where it sits
 
@@ -37,13 +38,13 @@ Training is written from the approved catalog over the row "Catalog stewardship 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Education content author (`pt:role/education-content-author`).
 - Contributing: Onboarding specialist (`pt:role/onboarding-specialist`): "Delivery of training to newly onboarded customers".
-- At stage 5 of `pt:journey/account-expansion` the journey map names the Onboarding specialist and the Education content author. At stage 3 of `pt:journey/at-risk-account-recovery` it also names the Customer success partner and the Support specialist, with no graph edge to this capability.
+- At stage 6 of `pt:journey/account-expansion` the journey map names the Onboarding specialist and the Education content author. At stage 3 of `pt:journey/at-risk-account-recovery` it also names the Customer success partner and the Support specialist, with no graph edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason: "Live training is led by a person who adapts to the customer; AI can draft the course material for approval."
 
@@ -51,7 +52,7 @@ Candidate, from the graph. Mode: AI-assisted, with AI-led and human-approved as 
 
 A training need is stated (*Proposed* term: the training need: what the training is for, which customers' users, and on what occasion). The sources show these occasions (`pt:journey/customer-training-programme`, trigger: "A training need appears from onboarding, account reviews, support patterns or a product change"):
 
-- an expanded account calls for training on what it now uses, once the customer has accepted any setup the expansion needed (`pt:journey/account-expansion`, stage 5; Decisions from review, steward survey, Customer Experience 2);
+- an expanded account calls for training on what it now uses, once the customer has accepted any setup the expansion needed (`pt:journey/account-expansion`, stage 6; Decisions from review, steward survey, Customer Experience 2);
 - a new customer's users are first trained, once the customer has accepted its setup (`pt:journey/customer-onboarding`, stage 7); onboarding ends when this first training has been given (Customer Experience 1);
 - an at-risk account is to be recovered (`pt:journey/at-risk-account-recovery`, stage 3);
 - a launch or major release is to reach customers (`pt:journey/release-education-readiness`, stage 2);
@@ -90,7 +91,7 @@ Jurisdiction: training reaches customers' users, and whether it must meet a digi
 
 ## Used by
 
-- `pt:journey/account-expansion` (*Expanding an existing customer account*), stage 5, "Additional setup and training", beside Customer onboarding. This entry is written for it.
+- `pt:journey/account-expansion` (*Expanding an existing customer account*), stage 6, "Additional training". This entry is written for it.
 - Also, per the graph and not covered in depth: `pt:journey/customer-training-programme` (stages 1 to 3), `pt:journey/customer-onboarding` (stage 7), `pt:journey/at-risk-account-recovery` (stage 3), `pt:journey/release-education-readiness` (stage 2).
 
 ## Specification

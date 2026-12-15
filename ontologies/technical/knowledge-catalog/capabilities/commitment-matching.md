@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/commitment-matching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/commitment-matching]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -34,8 +35,6 @@ The graph relates the capability to Responsibilities & TMLUs, in the same domain
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`).
 - **Contributing:** TMLU steward (`tech:role/tmlu-steward`): "Source of members' current TMLU commitments".
 - **In `tech:journey/graduate-and-developing-employee-placement`, stage 4:** the stage's roles are the TMLU steward and the Work coordinator.
@@ -43,6 +42,8 @@ All candidates from the graph; none is agreed.
 The member whose commitment is matched confirms the match (graph mode reason), and that agreement is the approval: no role holder approves it as well (Technical decisions from the steward survey, Team Management 4). The match is recorded in the team's own record (the decision reads "recorded in Responsibilities & TMLUs (match) or Project management"; which of the two holds a match is left open, open question 7); which role records it stays parked (Management open question 7). No role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "Comparing planned work with recorded commitments is analysis AI can do; members confirm each match since commitments are theirs."
 

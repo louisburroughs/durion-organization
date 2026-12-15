@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/member-selection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/member-selection]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -23,7 +24,7 @@ sources:
 
 Selecting who joins the Management Team as one of its own members. The team chooses the person; the selected person is then handed over to be employed by the corporation ([Team hiring within procedures](team-hiring-within-procedures.md)).
 
-This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Management Team's own. Nothing here is agreed until its steward approves it.
+This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Management Team's own.
 
 ## Where it sits
 
@@ -33,13 +34,13 @@ The graph relates the capability to one other subdomain: **Candidate screening s
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team membership steward (`mgmt:role/management-membership-steward`).
 - **Contributing:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`): "Facilitation of the team's consensus decision on the selected member".
 - **In the hiring journey, stage 6:** the same two roles are the stage's roles.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Choosing a peer who will share consensus authority is a trust judgement; automated selection may also be restricted by law (jurisdiction to check)."
 
@@ -69,7 +70,7 @@ This capability has no specification or contract of its own. It has one tool des
 | The next slot (the hand-over for employment) | Team hiring within procedures (`mgmt:capability/team-hiring-within-procedures`), same subdomain. The Management graph keeps selection and hand-over as two capabilities, as the shape has two slots. |
 | Stage 6 (`selection`) | `mgmt:journey/mgmt-member-hiring`, stage 6, "Selection of the new member by consensus". |
 
-Other Management Team capabilities it meets, from the graph (same journey stage; the Management graph holds no typed edge from or to this capability):
+Other Management Team capabilities it meets, from the graph (same journey stage; the graph's one typed edge is Decision conflict handling `parallel_with` this capability):
 
 - **Consensus decision-making** (`mgmt:capability/consensus-decision-making`), stage 6: the team's decision on the candidates.
 - **Decision conflict handling** (`mgmt:capability/decision-conflict-handling`), stage 6: see Recorded differences.

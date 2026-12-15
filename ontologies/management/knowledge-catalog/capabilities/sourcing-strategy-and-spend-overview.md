@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/sourcing-strategy-and-spend-overview
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/sourcing-strategy-and-spend-overview]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Finance & Investor Relations, Payables; Decisions from review, "Who runs workplace technology and buys for the corporation?")
   - ontologies/management/domain-models/context-map.md (Procurement and Payables; Procurement and Workplace technology & support; Suppliers and Procurement; design rules on Product Teams)
   - ontologies/management/domain-models/journey-map.md (Managing a corporate vendor from selection to exit, stage 1; Reviewing company-wide vendor spend, stages 2 and 3)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "proposal"; roles and journeys)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/vendor-sourcing-and-selection
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
@@ -31,12 +32,12 @@ What sits elsewhere, by the graph edges of the capability:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate buyer (`mgmt:role/corporate-buyer`).
 - Contributing: Workplace technology planner (`mgmt:role/workplace-technology-planner`; workplace technology buying categories from the plan).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: the spend view is compiled by rule and AI can draft category approaches; a role holder approves the strategy.
 
@@ -57,6 +58,7 @@ Settled by a recorded decision:
 - The capability is asked to choose a supplier, place an order or pay. None is done here: those are vendor sourcing and selection, corporate purchasing and Payables (same policy, points 1 and 3).
 - A Product Team is asked to report its purchases for the overview. It is not: the overview shows team purchases from Payables' records, with no new duty on teams (decisions-steward-survey.md, Shared Operations 8; needs agreement from `pt-finance`).
 - A risk is seen with a vendor a Product Team uses. It goes to Enterprise risk, and nothing about the team's vendor is decided here (Shared Operations 8).
+- A team vendor's risk reaches Enterprise risk in the team's risk report (L3).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -65,7 +67,6 @@ Following from the capability's candidate mode (not a decision):
 Not settled; each is an open question:
 
 - What the buying categories are.
-- How Payables' records, which hold what was paid and what the teams bought themselves, reach Procurement, and how a team vendor's risk reaches Enterprise risk: no context-map row carries either.
 - To whom the overview may show a Product Team's own purchases.
 - Whether sourcing for a need must follow the approved category approach.
 - Whether a payee can be a person, so that the overview would carry personal data.
@@ -88,12 +89,11 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/sourcing-strategy-and-spend-overview.md`](../contracts/sourcing-strategy-and-spend-overview.md) (draft). No cross-domain contract was written: no context-map row carries payments from Payables to Procurement, a team's own purchases from a Product Team to Procurement, or the overview from Procurement to Business Support.
+[`../contracts/sourcing-strategy-and-spend-overview.md`](../contracts/sourcing-strategy-and-spend-overview.md) (draft). No cross-domain contract was written: the row from Payables (payments, teams' purchases included) has no cross-domain contract yet, and no context-map row carries the overview from Procurement to Business Support.
 
 ## Open questions
 
-1. No context-map row carries what was paid to each supplier from Payables to Procurement; the only row between them runs from Procurement to Payables ("Purchases for payment"). The graph has the source as an edge.
-2. Decided (Shared Operations 8): a Product Team's own purchases are shown from Payables' records, with no new duty on teams. Needs agreement from `pt-finance`. No context-map row yet carries Payables' records to Procurement.
+2. Decided (Shared Operations 8): a Product Team's own purchases are shown from Payables' records, with no new duty on teams. Needs agreement from `pt-finance`.
 3. No context-map row carries the overview or the category approach from Procurement to Business Support's Sourcing & purchasing. Needs agreement from `bss-procurement-advisory`.
 4. What the buying categories are, and whether the Workplace technology planner's categories are the only ones named: nothing is recorded.
 5. Whether vendor sourcing and selection must follow the approved category approach, or only has it to hand. Stage 1 of *Managing a corporate vendor from selection to exit* names both capabilities with no order.

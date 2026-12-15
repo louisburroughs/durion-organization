@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/team-vendor-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/team-vendor-management]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,8 +24,6 @@ sources:
 # Team vendor management
 
 Managing the team's own vendors and outside service providers, including their performance and renewals. In the journey "Contract from request to signature" it is where the signed contract with an outside service provider is filed, and from where the provider is a team vendor.
-
-This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -48,6 +47,8 @@ Candidates from the graph. None is agreed.
 - **In "Contract from request to signature", stage 8:** Team purchasing coordinator, beside the Account executive (customer contracts) and the Corporate buyer (Management Team; shared vendors).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -116,7 +117,7 @@ Other teams' journeys:
 
 ## Open questions
 
-1. **How the signed contract reaches Purchasing & outside services.** Settled in part (Finance 12): the signature result goes to Outside service contracting, in this subdomain. No context-map row yet carries it from Contract support or from Governance. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+1. **How the signed contract reaches Purchasing & outside services.** Settled in part (Finance 12): the signature result goes to Outside service contracting, in this subdomain. For an above-limit contract the signature result comes back from the Management Team on the row "Above-limit purchases for decision and signature" (pt3-031, conflict A11); no row yet carries it from Contract support. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
 2. Settled (third open register, R-37 and pt3-030, The Board, 10 December 2026): the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation, an exit and the exit plan are the team's by consensus (stage 3 of "Reviewing and renewing a team vendor" uses Consensus decision-making). `pt.undecided.vendor-renewal-decision-route` is retired with no replacement.
 3. **Where the signed copy is kept.** Stage 8 lists this capability beside Corporate records keeping (Management Team). Whether the team keeps the signed contract, a copy, or only a reference to it is not recorded. Needs agreement from `mgmt-strategy-governance`.
 4. **What a performance review tests, and how often**, is not recorded; Business Support publishes review guidance, which is advice.

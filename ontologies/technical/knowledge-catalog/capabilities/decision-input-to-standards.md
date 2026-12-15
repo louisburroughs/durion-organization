@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/decision-input-to-standards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/decision-input-to-standards]
 sources:
   - ontologies/technical/domain-models/domain-map.md (purpose "Demonstrate, don't police"; Architecture & Standards, Architecture decision practice (ADRs) and Technical standards; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Architecture decision practice (ADRs) | Technical standards | decisions | Decisions inform standards"; section 2, Architecture & Standards shared kernel "Pattern, decision, standard, component"; Management Team to Product Teams, conformist)
   - ontologies/technical/domain-models/journey-map.md (Proposing a new technical standard, stage 1; Revising an approved technical standard, stage 1; Advising on a request for an exception to a standard, stage 4; Recording an architecture decision, stage 4; Reporting technical risk found in architecture decisions, stage 4)
   - ontologies/management/domain-models/journey-map.md (Approving a technical standard, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason and roles)
   - tech:catalog/capability/standards-proposal-drafting
   - tech:catalog/contract/standards-proposal-drafting
   - tech:catalog/capability/technical-risk-reporting
@@ -32,13 +33,13 @@ The graph relates the capability to **Technical standards** (same domain), "dest
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Reference architect (`tech:role/reference-architect`).
 - **Contributing:** Standards proposer (`tech:role/standards-proposer`), "Intake of recurring decisions into draft standards".
 - In `tech:journey/technical-standard-proposal`, stage 1: Standards proposer and Reference architect.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**; provider **in-house**. Reason given there: "AI can flag recurring or significant decisions as input; nothing binds until drafting and approval, so review afterwards is enough." An AI agent may pass input on with no person present; the Reference architect reviews what was passed on afterwards. What the review does with input it finds wrong is not recorded (Open questions 4).
 
@@ -61,7 +62,7 @@ Settled by a recorded decision, a domain or context map, or the graph:
 - **Only recorded decisions are passed on.** The capability passes on "recorded decisions" (graph description); a decision that is not recorded is not passed on as one.
 - **No team's decision is changed.** The Technical Team owns practices and tooling; Product Teams carry out the work for their own products (Technical domain map, scope decision "Architecture & platform services"; purpose "Demonstrate, don't police").
 - **No person waits before input is passed on.** Review is afterwards (graph mode and mode reason; candidate).
-- **A Product Team's records are read only when it shares them.** Sharing is the Product Team's choice; shared records feed this capability over a context-map row from the Product Team (steward survey, Architecture & Standards 2; the row is not yet in the context maps). Records a team has not shared are not read.
+- **A Product Team's records are read only when it shares them.** Sharing is the Product Team's choice; shared records feed this capability over a context-map row from the Product Team (steward survey, Architecture & Standards 2; row "Architecture decision records the team chooses to share"). Records a team has not shared are not read.
 - **An unlinked decision may still go.** An architecture decision marked "no business decision" may be passed on, marked as unlinked (steward survey, Architecture & Standards 3).
 
 Not settled; each is an open question:
@@ -96,10 +97,10 @@ None is needed. Input names recorded decisions and why they are flagged. A decis
 ## Open questions
 
 1. **What makes a decision recurring or significant.** The graph names the two kinds and nothing defines either: how many recurrences, or what makes one decision significant. Until set, the capability passes nothing on an assumed criterion (`tech.undecided.decision-input-criteria-not-defined`).
-2. **Whose recorded decisions are read.** Decided (steward survey, Architecture & Standards 2): the Technical Team's own, and a Product Team's records that the team chooses to share, over a new context-map row (needs agreement from `pt-product-development`). The row is not yet in the Technical or Product Team context map; how a team shares (which records, in what form) is not recorded.
+2. **Whose recorded decisions are read.** Decided (steward survey, Architecture & Standards 2): the Technical Team's own, and a Product Team's records that the team chooses to share, over a new context-map row (needs agreement from `pt-product-development`). How a team shares (which records, in what form) is not recorded.
 3. **What the input holds.** Proposed shape only: the decisions it rests on and why they were flagged, and, for each decision, whether it is linked to a business decision or marked as unlinked (the mark is decided; steward survey, Architecture & Standards 3). Nothing else recorded sets it.
 4. **What follows a review that finds input wrong.** The mode says review afterwards is enough; whether wrong input is withdrawn, and how the Standards proposer is told, is not recorded (`tech.undecided.decision-input-found-wrong-at-review`).
 5. **Exception patterns as input.** `tech:journey/standards-exception-advice`, stage 4, uses this capability, but "No capability records exceptions granted so their pattern can inform a revision" (gap), and no context-map row brings Standards' exception decisions back to the Technical Team. Parked with that journey.
-6. **Requests from teams.** Decided (steward survey, Experimentation & Innovation 7): teams' requests for a standard enter through one intake in Technical standards. This capability takes in recorded decisions, not requests. `tech.undecided.standards-request-intake-not-defined` is retired (open register 2, confirmations point 16, 10 December 2026); which capability in Technical standards holds the intake is not named by the decision (see the confirmation notes).
+6. **Requests from teams.** Decided (steward survey, Experimentation & Innovation 7): teams' requests for a standard enter through one intake in Technical standards. This capability takes in recorded decisions, not requests. `tech.undecided.standards-request-intake-not-defined` is retired (open register 2, confirmations point 16, 10 December 2026); the intake sits in Standards proposal drafting (`record-standard-request`; Q-123).
 7. **ADR practice overlap.** Settled: ADR practice sits in Architecture decision practice (ADRs), DDR practice in Specification & contract methods, with an agreed link (Technical steward-survey decisions, Knowledge Engineering 10). It does not change what this capability passes on.
 8. **Role question, parked:** who holds the Reference architect role is for the Management domain map's open questions.

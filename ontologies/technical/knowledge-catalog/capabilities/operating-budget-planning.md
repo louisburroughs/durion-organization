@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/operating-budget-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/team-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/operating-budget-planning]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -36,13 +37,13 @@ The graph relates the capability to Business Support's Pricing, budgeting & expe
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Team budget steward (`tech:role/team-budget-steward`).
 - **Contributing:** Work coordinator (`tech:role/work-coordinator`), "Cost view of the team's planned work"; Consensus facilitator (`tech:role/consensus-facilitator`), "Facilitation of the team's agreement on the budget".
 - **Deciding:** the Technical Team's members, by consensus, for the budget and any change to it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the budget from plans and past spending; the team agrees it by consensus and is accountable for it." The approval the mode speaks of is the team's agreement of its budget. It is not an approval of a hire's budget: the check of a planned hire is the team's own check, and nobody confirms or approves it (decision of 5 December 2026, Management domain map, Decisions from review).
 
@@ -87,7 +88,7 @@ None, as in the slot: what is costed is a planned position, never a person.
 1. The slot's open questions hold for this team as written there (how a planned hire is costed, the budget period, what the team does after a result of "does not fit", what "the existing budget" covers, how the binding result is held to).
 2. **How the Technical Team's funding becomes a budget is not recorded** (the slot's difference 7). The domain map speaks of "its agreed percentage of total company profits" for the profit share; what the operating budget is drawn from, and who agrees its size with the team, is not stated.
 3. **No context-map row carries Business Support's budget advice to this subdomain.** The graph relation and stage 2 of the journey show it; the Technical Team's context map has no row between Team budget & profit-share allocation and Pricing, budgeting & expense advisory, and Business Support's policy that financial advice is advisory is worded for Product Teams.
-4. **Graph wording still to be brought into line** (the graph is not edited here): Hiring within corporate procedures is related to this subdomain as "confirmation of budget for the hire", which the decision of 5 December 2026 removed (see that capability's entry, open question 4).
+4. Settled; no longer open: the graph is corrected (Hiring within corporate procedures is no longer related to this subdomain). The number is kept so that references to the questions below still hold.
 5. **The mode binds nothing in the slot.** The slot has no mode. Whether drafting the check of a planned hire by AI needs a team-level tool design is not decided, and none is written; whatever is designed may not put an approval on the check.
 6. **Role question, parked:** who holds the Team budget steward role is for the Management domain map's open questions.
 7. **The size of the sandbox line.** tech4-067 says the figure is "P-76's (tech4-075)"; The Board's answer to tech4-075 is P-23, which sets the unattended-upkeep share (10% of the line), not the line's size. *Settled as draft (P-19, option A, fifth open register):* the team sets the amount by consensus at its first operating budget; no figure is set now.

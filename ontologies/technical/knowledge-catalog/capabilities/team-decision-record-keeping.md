@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/team-decision-record-keeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/team-decision-record-keeping]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -20,19 +21,15 @@ sources:
 
 Recording the Technical Team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records.
 
-Nothing here is agreed until its steward approves it.
-
 ## Where it sits
 
-Subdomain **Consensus decisions & escalation**, in the Technical Team's **Team Management** domain: "Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Consensus decisions & escalation**, in the Technical Team's **Team Management** domain: "Making the team's own collective decisions by consensus. A matter the team cannot settle by consensus goes to Business Support's consensus facilitation ..., then to the Management Team for a decision" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
 The graph relates the capability to **Records management & retention** (Business Support Team, Data Management & Security): "the retention and legal-hold rules the team carries out on the records it keeps".
 
 It is the team's own record of its decisions. It is not the agreed research agenda itself, which is held in Technology research & experiments (Research agenda setting contract, outputs), and not an architecture decision record (Architecture decision practice (ADRs)).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Consensus facilitator (`tech:role/consensus-facilitator`): "convening and facilitating the Technical Team's own consensus decisions, without authority over members".
 - **Contributing:** TMLU steward (`tech:role/tmlu-steward`): "Alignment of decision records with the team's TMLU record-keeping and retention practice".
@@ -41,6 +38,8 @@ Candidates from the graph; none is agreed.
 The facilitator is accountable for the record being kept, not for the content of any decision. The decisions belong to the members.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI can capture and index decisions as they are made; retention and legal hold follow set rules, with a role reviewing afterwards." The review is after the effect; it is not a step an entry waits on. This differs from the Product Team's and the Management Team's decision records, where members confirm the wording before an entry stands (open question 1).
 

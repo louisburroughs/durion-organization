@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/mandatory-change-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/mandatory-change-planning]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -33,14 +34,14 @@ The graph relates the capability to Shared services management in the Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`), "without any project manager authority".
 - **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): "Receipt and routing of the mandatory change notice and progress reports back". Consensus facilitator (`pt:role/consensus-facilitator`): "Facilitation of the decision on trade-offs against other planned work".
 - **The members** approve the plan (graph mode reason). No role in the graph stands for a team member as such.
 - **In `mgmt:journey/obligation-adoption`, stage 6:** Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`), on the Management Team's side.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can fit the change against other commitments and report progress; members approve the plan since the date is binding."
 

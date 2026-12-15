@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/progress-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/progress-tracking]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -30,8 +31,6 @@ The graph gives the capability no relation to another subdomain. The Technical T
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`).
 - **Contributing:** none is recorded on the capability.
 - **In `tech:journey/tmlu-commitment-shortfall`, stage 1:** the stage's roles are the TMLU steward (`tech:role/tmlu-steward`) and the Work coordinator; the stage also uses [TMLU review](tmlu-review.md), to which the Work coordinator contributes "Evidence of delivered work against members' commitments" (graph edge of `tech:role/work-coordinator`).
@@ -39,6 +38,8 @@ All candidates from the graph; none is agreed.
 The members who see the team's progress are Technical Team members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, secondary **deterministic**; provider **in-house**. Reason given there: "Status can be gathered from work systems and published without anyone acting on each item; a role reviews accuracy afterwards." The review afterwards is the Work coordinator's, as the accountable role (*Proposed:* the graph names "a role", not which).
 

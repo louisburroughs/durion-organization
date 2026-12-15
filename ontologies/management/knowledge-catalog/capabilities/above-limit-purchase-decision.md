@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/above-limit-purchase-decision
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/above-limit-purchase-decision]
 sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
@@ -32,9 +33,9 @@ Named by The Board (R-31, 10 December 2026; mgmt3-108, mgmt3-109):
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`), who decides.
 - Contributing: Corporate secretary (`mgmt:role/corporate-secretary`), who records the exception and returns it to the team.
 
-The graph has no `owned_by` edge for this capability yet; it is listed for the steward.
-
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason (*Proposal*, as for the above-limit price decision): AI checks the request against the published limit and prepares it; an accountable person decides.
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/supplier-invoice-processing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/supplier-invoice-processing]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Decisions from review, "Who runs workplace technology and buys for the corporation?")
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/contract/supplier-payment
   - mgmt:catalog/contract/team-purchase-payment
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
 ---
 
 # Supplier invoice processing
@@ -26,12 +27,12 @@ Payables subdomain, Finance & Investor Relations domain, Management Team. (A sub
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payables specialist (`mgmt:role/payables-specialist`).
 - Contributing: Corporate buyer (hand-off of the corporation's orders and invoices for matching).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI reads invoices and matches them to purchases within tolerances; only mismatches reach a person. The tolerances are not recorded.
 
@@ -59,7 +60,7 @@ Not settled; each is an open question:
 
 - What counts as a match, and within what tolerance an invoice may differ from the purchase.
 - What a person may do with an invoice that does not match (correct, return to the supplier, refer to the buyer).
-- Whether anyone confirms that what was bought was received before the invoice counts as approved for payment (gap in *Paying a supplier invoice*, stage 3).
+- Whether anyone confirms receipt of a team's own purchase before the invoice counts as approved for payment (for the corporation's purchases the requester confirms receipt before payment: Shared Operations 9).
 - An invoice received twice.
 
 ## Rules it depends on
@@ -95,7 +96,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. What counts as a match and the tolerances: the graph's mode reason names tolerances and no source sets them.
 2. What a person does with a mismatched invoice, and who that person is when the purchase is a Product Team's.
-3. Whether receipt of what was bought is confirmed before payment, and by whom (gap in *Paying a supplier invoice*, stage 3). That journey uses this capability for "Approval for payment"; what approval means beyond the match is not recorded.
+3. **Settled for the corporation's purchases** (Shared Operations 9): the requester confirms receipt before payment, and matching stays in Payables. Still open: what "Approval for payment" means beyond the match, and receipt for a team's own purchase.
 4. Whether a Product Team's purchases are matched here or in team purchase payment: the journey *Paying a supplier invoice* uses this capability for both kinds of purchase, and the team purchase payment contract carries its own code for an invoice that differs from a team's purchase.
 5. Which capability supplies the matched invoice as a payment due: the supplier payment contract does it and takes the matched invoice as an input (its open question 2).
 6. Whether Payables translates the purchase for payment into its own terms through an anti-corruption layer (procurement-to-payables contract, open question 1, which asks for this domain's agreement). The context map's section 2 names no pattern for Shared Operations and Finance & Investor Relations.

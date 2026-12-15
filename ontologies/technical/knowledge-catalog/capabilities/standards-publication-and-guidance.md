@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/standards-publication-and-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/standards-publication-and-guidance]
 sources:
   - ontologies/technical/domain-models/domain-map.md (purpose "Demonstrate, don't police"; Architecture & Standards, Technical standards; scope decision "Architecture & platform services"; Decisions from review "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (design principle 3; Technical Team, "Product engineering | technical standards | Into the Product Team"; Management Team, "Product engineering | approved standards | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Proposing a new technical standard, stages 6 and 8)
   - ontologies/management/domain-models/journey-map.md (Approving a technical standard, stage 5; Retiring an approved standard, stages 6 and 7)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason and roles)
   - mgmt:catalog/capability/standards-publication-and-versioning
   - mgmt:catalog/contract/standards-publication-and-versioning
   - mgmt:catalog/contract/standards-to-product-engineering-approved-standards
@@ -20,9 +21,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-047)
 ---
 
-# Standards publication and guidance
+# Standards adoption guidance
 
-Publishes guidance to meet approved standards, naming the testable checks, and keeps unapproved proposals clearly marked as advice. The graph description says it "publishes approved standards to teams with help to meet them"; it was decided that Standards publishes the approved text and this capability publishes the guidance (steward survey, Architecture & Standards 5). It approves nothing, and it never presents a proposal as a standard.
+Publishes guidance to meet approved standards, naming the testable checks, and keeps unapproved proposals clearly marked as advice. (graph description, as corrected in approval round 3, following Architecture & Standards 5). It approves nothing, and it never presents a proposal as a standard.
 
 ## Where it sits
 
@@ -30,7 +31,7 @@ Subdomain **Technical standards**, in the Technical Team's **Architecture & Stan
 
 The graph relates the capability to the Product Team's **Product Development** domain, "work within the approved standards". The context maps carry it as:
 
-- Technical context map, Product Teams: "Technical standards | technical standards | Out to the team".
+- Technical context map, Product Teams: "Technical standards | technical standards; a request for a standard, a revision or a retirement, into the one intake | Two-way".
 - Product Team context map, Technical Team: "Product engineering | technical standards | Into the Product Team".
 
 Written as a cross-domain contract with this entry: [`technical-standards-to-product-engineering-technical-standards`](../contracts/technical-standards-to-product-engineering-technical-standards.md).
@@ -39,8 +40,6 @@ Written as a cross-domain contract with this entry: [`technical-standards-to-pro
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Standards proposer (`tech:role/standards-proposer`).
 - **Contributing:** Reference architect (`tech:role/reference-architect`), "Reference architectures and patterns as help to meet the standards"; Design system steward (`tech:role/design-system-steward`), "Guidance on approved accessibility and design standards".
 - **On the receiving side:** Product engineer (`pt:role/product-engineer`), in `tech:journey/technical-standard-proposal`, stage 8.
@@ -48,11 +47,13 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **AI-autonomous** (secondary: deterministic); provider **in-house**. Reason given there: "Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard." Guidance and answers may be given with no person present; the Standards proposer reviews them afterwards. What follows a review that finds guidance wrong is not recorded (Open questions 4).
 
 ## Starts when
 
-- Standards has approved a standard and it is published (`tech:journey/technical-standard-proposal`, stage 6 after the decision in stage 5; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1).
+- Standards has approved a standard and it is published (after stage 6 of `tech:journey/technical-standard-proposal`, where Standards publishes the text; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1).
 - A team works within an approved standard and needs help to meet it (same journey, stage 8, "Help for teams working within the standard").
 - A proposed standard is to be shown to teams before Standards has decided it: it is shown only as advice (graph description; context map, section 2). It may be shown, marked "proposed, not approved", from its submission to Standards until Standards decides (third open register, tech3-047; Open questions 3).
 - Standards returns a proposal that has been shown as advice: the advice is marked "returned" with Standards' reason (steward survey, Architecture & Standards 5).
@@ -89,7 +90,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `tech:journey/technical-standard-proposal`, "Proposing a new technical standard", stage 6 (Publication and versioning of the approved standard, with Standards publication and versioning) and stage 8 (Help for teams working within the standard, with Architecture and framework selection). The specification and contract are written for this journey, and their general part holds for every use.
+- `tech:journey/technical-standard-proposal`, "Proposing a new technical standard", stage 8 (Help for teams working within the standard, with Architecture and framework selection). The specification and contract are written for this journey, and their general part holds for every use.
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/technical-standard-revision` (stage 4), `tech:journey/agent-requirements-proposal` (stage 7), `tech:journey/documentation-and-permissions-check-rollout` (stage 4), `tech:journey/api-documentation-standard-revision` (stage 5), `tech:journey/product-ontology-guideline-revision` (stage 5), `tech:journey/technical-skills-framework-upkeep` (stage 2), `mgmt:journey/technical-standard-approval` (stage 5) and `mgmt:journey/standard-retirement` (stages 6 and 7).
 
 ## Specification
@@ -106,8 +107,8 @@ None. Guidance names a standard and how to meet it; a proposal marked as advice 
 
 ## Open questions
 
-1. **The boundary with Standards' publication.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text; this capability publishes guidance naming the testable checks and marks returned advice. Stage 6 of `tech:journey/technical-standard-proposal` then needs only Standards publication and versioning, and the graph description of this capability still says it publishes approved standards (both listed in the survey knock-on notes). Which checks a guidance names comes from Standards check definition (stage 7), so guidance follows it.
-2. **How a team's question arrives.** The row is "Out to the team" on the Technical map and "Into the Product Team" on the Product Team map; no row carries a team's question into Technical standards. The mode reason has AI answering teams' questions. Until a route is agreed, answers are given only where a question has reached Technical standards by an agreed route (`tech.undecided.standards-question-route-not-defined`).
+1. **The boundary with Standards' publication.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text; this capability publishes guidance naming the testable checks and marks returned advice. Which checks a guidance names comes from Standards check definition (stage 7), so guidance follows it.
+2. **How a team's question arrives.** The row is two-way, but what it carries in is a request for a standard, a revision or a retirement (tech3-032), not a question about meeting one; no row carries such a question. The mode reason has AI answering teams' questions. Until a route is agreed, answers are given only where a question has reached Technical standards by an agreed route (`tech.undecided.standards-question-route-not-defined`).
 3. **When a proposal is shown to teams.** Narrowed (Q-004, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the teams a standard would bind are heard before submission in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034), not here, and `tech.undecided.standards-consultation-before-submission` is removed with no replacement. Settled (third open register, tech3-047, 10 December 2026): a proposed standard may be shown to teams, marked as advice ("proposed, not approved"), from its submission to Standards until Standards decides; contract precondition 2 says so, and `publish-proposal-as-advice` is no longer open. Closed.
 4. **What follows a review that finds guidance or an answer wrong** (`tech.undecided.standard-guidance-found-wrong-at-review`).
 5. **New versions.** What counts as a new version and how long teams have to move to it is not defined (`mgmt.undecided.standard-version-and-transition-rules`; gap, `tech:journey/technical-standard-revision`, stage 4). Guidance for a superseded version is not dealt with here.

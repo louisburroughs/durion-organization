@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/technical-team-member-selection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/technical-team-member-selection]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -29,8 +30,6 @@ The graph relates the capability to Advancement & transfer pathways in the Techn
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`).
 - **Contributing:** Consensus facilitator (`pt:role/consensus-facilitator`; facilitation of the team's selection decision).
 - **From the Technical Team, in the journeys:** Talent pathway steward (`tech:role/talent-pathway-steward`), who makes members available and carries the transfer hand-over.
@@ -38,6 +37,8 @@ All candidates from the graph; none is agreed.
 The coordinator is accountable for the selection being carried through; the choice is the team's.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, provider **in-house**. Reason given there: "Choosing a colleague from available transfers is a judgement of fit by members; AI can summarize skills and needs."
 
@@ -64,7 +65,6 @@ Settled by a recorded rule or decision:
 
 Not settled; each is an open question:
 
-- The member selected does not want to move.
 - Two teams select the same member, or the Technical Team withdraws the member's availability.
 - The transfer does not fit a transfer procedure, a published role or the team's budget.
 

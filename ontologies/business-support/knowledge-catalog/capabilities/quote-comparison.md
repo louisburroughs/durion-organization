@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/quote-comparison
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/quote-comparison]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -27,7 +28,7 @@ sources:
 
 Helping a team compare vendor quotes on a like-for-like basis before it chooses. The comparison is handed to the team; the team chooses, and places its own order.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Advising a team on a purchase* (`bss:journey/purchase-advice`, stage 6). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for the journey *Advising a team on a purchase* (`bss:journey/purchase-advice`, stage 5). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
@@ -41,19 +42,19 @@ Inside the domain, the Vendor selection guidance contract names "Compared quotes
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Sourcing advisor (`bss:role/sourcing-advisor`).
 - **Contributing:** Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Upkeep of the quote-comparison template".
-- **On the team's side:** the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), named with this capability at stage 6 of the journey.
+- **On the team's side:** the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), named with this capability at stage 5 of the journey.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, secondary mode **deterministic**; provider **in-house**. Reason given there: "Normalising quotes to a like-for-like table is extraction and arithmetic; the team makes the choice and a role samples results afterwards." Under this mode the comparison reaches the team without a prior review by a Business Support role, and the accountable role samples results afterwards. That is a proposal in the graph, not a decision (Open questions, 5).
 
 ## Starts when
 
-A team that holds quotes from vendors, and has settled its purchase requirements, asks for help comparing them. In `bss:journey/purchase-advice` that is "Comparison of vendor quotes", after the definition of the purchase requirements (stage 2) and the review of sourcing options (stage 4); the guidance on budget and outside-buying limits comes after the comparison, as its own stage (decisions-steward-survey.md, Procurement Advisory 2; the graph still lists it first). The journey's trigger is "A Product Team asks Business Support for help buying a good or outside service for its product".
+A team that holds quotes from vendors, and has settled its purchase requirements, asks for help comparing them. In `bss:journey/purchase-advice` that is "Comparison of vendor quotes", after the definition of the purchase requirements (stage 2) and the review of sourcing options (stage 4); the guidance on budget and outside-buying limits comes after the comparison, as its own stage (decisions-steward-survey.md, Procurement Advisory 2). The journey's trigger is "A Product Team asks Business Support for help buying a good or outside service for its product".
 
 ## Ends when
 
@@ -90,7 +91,7 @@ No new rule is written with this entry. No recorded source states how many quote
 
 ## Used by
 
-- `bss:journey/purchase-advice`, stage 6, "Comparison of vendor quotes"
+- `bss:journey/purchase-advice`, stage 5, "Comparison of vendor quotes"
 - `bss:journey/vendor-renewal-or-exit-advice`, stage 2
 - `bss:journey/recruiting-partner-sourcing-advice`, stage 2
 - `bss:journey/plan-does-not-fit`, stage 3
@@ -115,7 +116,7 @@ Nothing in the Business Support or Management RAG covers the handling of vendors
 1. **Settled: which elements are compared.** The basis is the team's purchase requirements and a short fixed set of elements, with no template precondition (decisions-steward-survey.md, Procurement Advisory 1). The set is the eight elements under Exceptions, a missing element flagged as a gap and never assumed (The Board, third open register P-08, bss3-055, 10 December 2026; internal practice, not checked against outside evidence). How each element is shown is settled too: one fixed table, with one-off and recurring costs apart and taxes and fees as each quote states them (The Board, fourth open register P-15, bss4-069; Exceptions). Still open: the template itself is not yet written by the Procurement guidance curator, and where it is published (question 10).
 2. **A quote that cannot be compared.** Settled: shown as it is, gaps flagged, the team advised to query the vendor (Procurement Advisory 1).
 3. **The team's request and quotes travel against a one-way row** ("sourcing and vendor advice"; that cross-domain contract, open question 1).
-4. **Budget and limits in the comparison.** Settled: the comparison does not show them; Budget and limit guidance is its own stage after the comparison (Procurement Advisory 2). In the graph the journey's stages 5 and 6 are still in the old order; the change is listed for the graph.
+4. **Budget and limits in the comparison.** Settled: the comparison does not show them; Budget and limit guidance is its own stage after the comparison (Procurement Advisory 2).
 5. **The sampling afterwards.** What the Sourcing advisor samples, and how often, is not recorded. What follows when a comparison already handed over is found wrong is settled: it is corrected and the team notified, even after ordering (Procurement Advisory 3).
 6. **Which teams may ask.** The domain map scopes the help to Product Teams; other journeys use the capability for Business Support's own buying. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 7. **What a quote may hold and who may see it.** A quote is a vendor's document given to the team. Whether it may hold personal data (a vendor's contact, or a sole trader's trading name: a vendor may be one person, recorded by trading name only, with privacy requirements applying; The Board, C-02, bss5-061), whether it may be confidential to the team, and where and for how long quotes and comparisons are kept, are not recorded. Needs agreement from `bss-data-management-security`.

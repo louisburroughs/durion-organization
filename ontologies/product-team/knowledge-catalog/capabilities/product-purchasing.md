@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-purchasing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-purchasing]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -30,8 +31,6 @@ sources:
 
 Selecting and ordering goods and outside services for the product within the team's buying limits and budget. In the journey "Finding and engaging a recruiting partner for a team" it is where, once the partner contract is signed, the team orders the partner's service (stage 6, "Purchase and payment set-up").
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map gives the subdomain "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
@@ -53,6 +52,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Finding and engaging a recruiting partner for a team", stage 6:** Team purchasing coordinator, beside the Payables specialist (Management Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

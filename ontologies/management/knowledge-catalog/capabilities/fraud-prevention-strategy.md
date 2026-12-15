@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/fraud-prevention-strategy
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/fraud-prevention-strategy]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Finance & Investor Relations, Accounting & financial reporting; Decisions from review, "Who owns employee expenses, company cards and financial fraud?")
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting, "Fraud-prevention strategy"; Enterprise risk and Compliance, both ways; section 2, Risk & Compliance to all domains)
   - ontologies/management/domain-models/journey-map.md (Investigating suspected financial fraud, stage 6; Setting and revising the fraud-prevention strategy, stages 1 and 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "map"; roles and journeys)
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/contract/financial-fraud-controls
@@ -34,13 +35,13 @@ What sits elsewhere, by the capability's graph edges and the same decision:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`; fraud risk in the enterprise register).
 - In *Investigating suspected financial fraud*, stage 6, the Financial controller (`mgmt:role/financial-controller`) works beside the Compliance officer on the correction of the controls.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: setting strategy is judgement about the corporation's own exposure and controls; AI helps with analysis and drafting.
 
@@ -69,7 +70,7 @@ Not settled; each is an open question:
 
 - Who agrees the strategy: the Compliance officer alone, or the Management Team by consensus.
 - What the strategy contains and which controls it calls for.
-- How the investigation's findings reach Compliance: no context-map row carries them.
+- How the operation of the controls comes back to Compliance (open question 3).
 
 ## Rules it depends on
 
@@ -100,4 +101,4 @@ Not settled; each is an open question:
 6. Whether the strategy is one of the obligations in the obligations register, or a document of its own.
 7. Whether any law or auditor requires an anti-fraud programme of a given form (US federal and the states involved, which are not listed; Canada). No source is in the RAG.
 8. The plan for this run listed `mgmt:capability/supplier-claim-pursuit` beside this capability; this run's block did not, so it was not written here.
-9. Fraud implicating the Financial controller is investigated under Compliance with an outside investigator (steward survey Risk & Compliance 15, 7 December 2026). *Decided 9 December 2026 (open register, mgmt-065):* the candidate capability `mgmt:capability/controller-fraud-outside-investigation` ("Outside investigation of fraud implicating the Financial controller") in Compliance runs that investigation; the Compliance officer instructs the outside investigator, who is engaged through Corporate purchasing. Closed here; see that entry for what stays open.
+9. Fraud implicating the Financial controller, or anyone else in Accounting & financial reporting, is investigated under Compliance with an outside investigator (steward survey Risk & Compliance 15, 7 December 2026). *Decided 9 December 2026 (open register, mgmt-065):* the candidate capability `mgmt:capability/controller-fraud-outside-investigation` ("Outside investigation of fraud implicating someone in Accounting & financial reporting") in Compliance runs that investigation; the Compliance officer instructs the outside investigator, who is engaged through Corporate purchasing. Closed here; see that entry for what stays open.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/employment-eligibility-verification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/employment-eligibility-verification]
 sources:
   - ontologies/management/domain-models/domain-map.md (Decisions from review, hire approval)
@@ -19,8 +20,6 @@ sources:
 
 # Employment eligibility verification
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 Verifies that a person a team has selected may lawfully be employed in the jurisdiction where the person will work, where a published condition of employment calls for it, and reports whether the condition is met. It does not approve or decline the hire: that sits in [new-hire intake](new-hire-intake.md).
 
 ## Where it sits
@@ -29,12 +28,12 @@ Employment & separation subdomain, Human Resources domain, Management Team (deci
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
-- Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`), the role named on stage 5 of `mgmt:journey/new-hire-employment`.
+- Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`), the role named on stage 3 of `mgmt:journey/new-hire-employment`.
 - Contributing (proposed): People and pay framework steward (receives the result for the approval at intake); Compliance officer (the obligation, its jurisdiction and its reporting).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Proposed. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason: the steps and the record can be programmed, but whether a person must examine the evidence is set by law that is not yet in the RAG (US federal and state first, then Canada), so a role holder does the verification until that is known.
 
@@ -67,10 +66,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-Proposed:
-
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stage 5, "Verification of employment eligibility, after the offer is accepted and before or at the start of work".
+- `mgmt:journey/new-hire-employment`, stage 3.
 
 ## Specification
 
@@ -93,7 +90,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 1. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. An earlier gap text in the graph named a US form; no source for it is in the RAG.
 2. The right to work is not yet a published condition: the decision gives it as an example only.
 3. **Closed** (open register mgmt-092): Employment & separation.
-4. Order. **Decided** (open register mgmt-094): conditional offer first. Order: intake receives the selected person; the offer, conditional on the published conditions, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The stage numbers of `mgmt:journey/new-hire-employment` above are the earlier numbering. If eligibility is not verified, intake declines the hire on that published condition and on no other ground; the conditional offer lapses; no agreement is prepared and nothing is handed to the team (mgmt-095).
+4. Order. **Decided** (open register mgmt-094): conditional offer first. Order: intake receives the selected person; the offer, conditional on the published conditions, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. If eligibility is not verified, intake declines the hire on that published condition and on no other ground; the conditional offer lapses; no agreement is prepared and nothing is handed to the team (mgmt-095).
 5. Whether a person must examine the evidence, and whether that can be done remotely for a remote workforce: depends on the law in question 1 and decides the mode.
 6. Where the verification record is kept, for how long and who may see it: the retention rule sits in Records management & retention and the privacy rule in Privacy & data protection (Business Support); needs agreement from `bss-data-management-security`.
 7. What Compliance tracks and reports about the verifications, and in what form (never individual data in enterprise risk signals).

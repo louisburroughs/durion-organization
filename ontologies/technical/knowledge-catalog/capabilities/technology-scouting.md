@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/technology-scouting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/technology-scouting]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; purpose "Practices and tooling, not execution" and "Demonstrate, don't police")
   - ontologies/technical/domain-models/context-map.md (section 3, external parties and their anti-corruption layer; "Technology vendors & open-source communities | Technology research & experiments | tools to evaluate | Two-way")
   - ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool, stage 1; Scouting a new technology into an experiment, stages 1 and 3; Setting the research agenda, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability and roles)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 ---
@@ -27,12 +28,12 @@ Innovations a Product Team discovers come in through Product Team innovation int
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Technology researcher (`tech:role/technology-researcher`), who reviews the watch list afterwards (graph mode reason).
 - **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Scouting of candidate agent frameworks and automation tools"; Model provider watcher (`tech:role/model-provider-watcher`): "Signals of new or changing AI models from provider notices". Both sit in AI & Agent Engineering, another domain (Open questions 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**; provider **in-house**. Reason given there: "AI can scan and track sources continuously within a set scope; a role reviews the resulting watch list afterwards."
 
@@ -65,7 +66,6 @@ Not settled; each is an open question:
 - What follows when the review afterwards finds an entry wrong (Open questions 2).
 - How a candidate passes to Vendor and licence assessment and to the research agenda (Open questions 3).
 - Signals from AI & Agent Engineering (Open questions 4).
-- A trial-only licence or evaluation agreement offered by a vendor (Open questions 5).
 
 ## Rules it depends on
 
@@ -96,8 +96,8 @@ None intended. The watch list names technologies, tools, methods and where they 
 
 1. **Scope of scouting.** The mode reason allows unattended scanning "within a set scope". Which sources, which kinds of technology and which limits make up that scope, and who sets it, are not recorded. Until it is set, nothing is recorded unattended outside a scope a person has stated.
 2. **What the review afterwards does.** The mode reason has a role review the watch list afterwards; whether the reviewer may remove or correct an entry, and what follows a wrong entry already used as a candidate topic, is not recorded.
-3. **Hand-on to the next stage.** In `tech:journey/agent-framework-recommendation` the candidate goes from scouting (stage 1) to Vendor and licence assessment (stage 2, Architecture & Standards). No context-map row links Technology research & experiments to Component sourcing; in other journeys the research agenda chooses first (`tech:journey/technology-scouting-to-experiment`, stage 2). Whether an agent framework candidate needs the research agenda's choice before it is assessed is not recorded. Needs agreement from `tech-architecture-standards`.
+3. **Hand-on to the next stage.** In `tech:journey/agent-framework-recommendation` the candidate goes from scouting (stage 1) to Vendor and licence assessment (stage 2, Architecture & Standards). The only row from Technology research & experiments to Component sourcing carries findings from an experiment (D-11); none carries a scouted candidate before an experiment; in other journeys the research agenda chooses first (`tech:journey/technology-scouting-to-experiment`, stage 2). Whether an agent framework candidate needs the research agenda's choice before it is assessed is not recorded. Needs agreement from `tech-architecture-standards`.
 4. **Signals from AI & Agent Engineering.** The graph has the Agent tooling engineer and the Model provider watcher contribute candidates and provider signals; no context-map row carries them from Automation & agent tooling or Domain agent methods to Technology research & experiments (the model provider watch contract records the same gap). Needs agreement from `tech-ai-agent-engineering`.
-5. **Trial licences.** "Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined" (gap, `tech:journey/technology-scouting-to-experiment`, stage 3). Scouting accepts none; who may is open.
+5. **Trial licences. Settled** (Q-118; The Board, C-10 and R-52, 10 December 2026): a trial starts before licence clearance only where the technology's licence allows evaluation use without anyone signing for Durion; the trial owner judges, and unclear terms go to Contract counsel. Scouting accepts no licence.
 6. **What the watch list holds** and how long an entry is kept (the retention schedule reaches it; no period is set).
 7. **Role question, parked:** who holds the Technology researcher role belongs in the Management domain map's open questions.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/retention-risk-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/reward-and-retention-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/retention-risk-review]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent retention; "Personal data stays inside this domain")
@@ -27,8 +28,6 @@ sources:
 
 # Retention risk review
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 Reviews engagement signals to spot where people may leave and what would keep them. It suggests; the retention actions themselves are decided in other capabilities.
 
 No law is stated here: the RAG holds no source on reviewing workforce signals for the risk of people leaving, or on what an employer may keep or pass on about it. See Open questions.
@@ -41,13 +40,13 @@ It relates to Organizational well-being (graph, `relates_to`): engagement signal
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`).
 - Contributing: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`; "Engagement and well-being signals for the review").
 - In `tech:journey/unselected-ready-member`, stage 5, the Technical Team's Talent pathway steward (`tech:role/talent-pathway-steward`) reports; the report is an input, not a request this capability approves or answers.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can analyse engagement signals and suggest actions; a role holder judges what to act on, given confidentiality and fairness." So a compiled review is a draft until a person holding the accountable role approves it.
 
@@ -78,10 +77,10 @@ Settled by a recorded decision (steward survey Human Resources 17):
 - **A ready member long unselected.** Reports of a ready member who stays unselected come here. The response is one of three: noting the report, a suggestion, or action within the published rates. No team is required to select the member.
 - **Engagement signals** reach the review in aggregate only, from anonymous surveys; coaching patterns arrive only after a privacy check.
 
-Not settled; each is an open question:
+Settled by recorded decisions (second open register, Confirmation 16; third open register, P-15):
 
-- Whether the Technical Team's report names the member or only counts (Open questions 2).
-- A group so small that an aggregate trend could point to one person (Open questions 4).
+- **The Technical Team's report** of ready members long unselected counts them and names nobody (Open questions 2).
+- **A small group.** A group of fewer than 5 people is not reported; it is merged or withheld (P-15).
 
 ## Rules it depends on
 
@@ -112,7 +111,7 @@ This entry was written for `tech:journey/unselected-ready-member`; the other two
 1. **Closed** (steward survey Human Resources 17): the response is noting, a suggestion, or action within published rates. Stage 5 of `tech:journey/unselected-ready-member` still records the gap (graph change needed).
 2. **Named or counted.** *Closed (steward survey Human Resources 9; Technical Talent Development 5; second open register, Confirmation 16, 10 December 2026):* the Technical Team's report of ready members long unselected counts them and names nobody; members are named only when employment changes. A review therefore treats the report in aggregate; `mgmt.undecided.individual-or-aggregate-outcome` is no longer used.
 3. **Whether anything goes back to the Technical Team.** No context-map row carries anything from Talent retention to the Technical Team (the row "Advancement and transfer outcomes" is one-way, into the Management Team; cross-domain contract, open question 4). Whether the review's result is told to the Technical Team, and in what form, is not recorded.
-4. The level of aggregation that keeps a person unidentifiable in a small company is not decided (gap in `mgmt:journey/people-risk-reporting`, stage 1). The same gap holds for retention-risk trends.
+4. **Closed** (P-15): a group of fewer than 5 people is not reported; it is merged or withheld.
 5. Which signals a review must draw on. The graph names engagement signals; the journey map adds exit feedback (stage 2) and Business Support's anonymised coaching patterns (stage 3). Exit feedback's contract says no catalog entry names it as an input to retention work (open question 5 there). No context-map row carries anonymised patterns from Business Support to Talent retention.
 6. **Closed** (steward survey Human Resources 17): Talent retention receives engagement signals in aggregate only.
 7. What a review contains, how often it is made, how long it is kept and who inside Human Resources may read it: nothing records it. The shape of a "compiled retention-risk review" is *Proposed* only in the contract.

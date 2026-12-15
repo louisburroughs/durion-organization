@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/financial-fraud-controls
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/financial-fraud-controls]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Risk & Compliance, Compliance; Decisions from review, "Who owns employee expenses, company cards and financial fraud?")
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/period-close; mgmt:journey/suspected-financial-fraud; mgmt:journey/finance-system-change; mgmt:journey/control-testing-cycle; mgmt:journey/fraud-prevention-strategy-cycle; mgmt:journey/supplier-invoice-to-payment; mgmt:journey/employee-expense-reimbursement; mgmt:journey/company-card-lifecycle)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
@@ -22,19 +23,19 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Payables specialist (application of the controls to supplier payments, expenses and cards); Billing operations specialist (application of the controls to billing, refunds and credits); Treasurer (application of the controls to bank accounts and payment release).
 - The graph ties the capability to Compliance ("the fraud-prevention strategy; testing of the controls") without a contributing role there; the journey maps name the Compliance officer beside it in control testing and in the correction of controls.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: rule-based blocks and AI anomaly detection run on every transaction; a role holder reviews alerts and outcomes afterwards.
 
 ## Starts when
 
-A transaction arises in an area the controls cover: a supplier payment, an expense claim, card spend, a billing item, refund or credit, a bank payment release, or an entry in the books (graph description and edges). In `mgmt:journey/period-close`, stage 5 ("Review and lock of the period"), the capability stands beside the period close; what the controls do at the lock is not recorded (Open questions 4).
+A transaction arises in an area the controls cover: a supplier payment, an expense claim, card spend, a billing item, refund or credit, a bank payment release, or an entry in the books (graph description and edges). In `mgmt:journey/period-close`, stage 5 ("Review and lock of the period"), the capability stands beside the period close; the period locks only when every alert is cleared or carried forward with a reason (Finance & Investor Relations 9).
 
 ## Ends when
 
@@ -46,14 +47,13 @@ Settled by a map, a decision or the graph:
 
 - The controls are operated under Compliance's fraud-prevention strategy; Finance does not set the strategy ([policy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md)).
 - Operating the controls establishes no facts about a person: establishing the facts and the loss is financial fraud investigation, which a person leads (graph, that capability's description and mode reason).
+- A control holds a transaction, never rejects it, and a role other than the requester releases it; the period locks only when every alert is cleared or carried forward with a reason; an alert that concerns someone who operates or reviews the controls goes on a named hand-over to Compliance and an outside investigator (Finance & Investor Relations 9, amended).
 
 Not settled; each is an open question:
 
 - No fraud-prevention strategy is published (Open questions 1).
 - What the controls are and what each requires of a payment, a claim, a card, a billing item or a configuration change (Open questions 2).
-- A transaction is blocked or held by a control: who releases it and what the affected team or person is told (Open questions 3).
-- What the controls test at the review and lock of a period (Open questions 4).
-- An alert concerns someone who operates or reviews the controls (Open questions 6).
+- A transaction is held by a control: what the affected team or person is told (Open questions 3; holding, never rejecting, and release by a role other than the requester are settled, Finance & Investor Relations 9).
 - A control has to be changed, after an investigation or a change of strategy (Open questions 7).
 - Payroll: not among the areas the description names (Open questions 8).
 

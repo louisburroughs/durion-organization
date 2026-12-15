@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/tooling-needs-gathering
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/tooling-needs-gathering]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relations to pt:subdomain/product-roadmap-improvement, tech:subdomain/technology-research-experiments and mgmt:subdomain/shared-services-management; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, roles and relations to pt:subdomain/product-roadmap-improvement, tech:subdomain/technology-research-experiments and mgmt:subdomain/shared-services-management)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Packaging & dissemination; purpose "Practices and tooling, not execution" and "Demonstrate, don't police")
   - "ontologies/technical/domain-models/context-map.md (section 2, shared kernel of Experimentation & Innovation; section 4, \"Packaging & dissemination | service agreements: research, tools, methods | Two-way\" and \"Packaging & dissemination | service catalog | Two-way\")"
   - ontologies/management/domain-models/context-map.md (Other Durion teams, "Technical Team | Shared services management | Service agreements for research, tools and methods ... | Two-way")
@@ -33,13 +34,13 @@ The graph relates the capability to three subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Innovation disseminator (`tech:role/innovation-disseminator`).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Use of the gathered needs as research input".
 - Named with it in other journeys: the Roadmap steward (`pt:role/roadmap-steward`, Product Team) in `tech:journey/technical-service-offering-cycle`, stage 1; the Delivery engineer (`pt:role/delivery-engineer`, Product Team) and the Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`) in `pt:journey/delivery-pipeline-lifecycle`, stage 4.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with **AI-autonomous** as a secondary mode; provider **in-house**. Reason given there: "Real needs surface in conversation with the teams; AI can collect usage signals and survey answers and keep the view current." A person holding the Innovation disseminator role records each stated tooling need; what AI draws from usage signals or survey answers is a draft until that person records it. Which signals AI may collect unattended is not set (Open questions 3).
 

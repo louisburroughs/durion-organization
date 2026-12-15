@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/product-sale-and-spin-off
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/product-sale-and-spin-off]
 sources:
   - ontologies/management/domain-models/domain-map.md (Product portfolio management; Governance; Decisions from review, who owns restructuring, mergers, acquisitions and exit)
@@ -24,13 +25,13 @@ Product portfolio management subdomain, Strategy & Governance domain, Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
-- Contributing: Chief executive officer (leadership of negotiations and signature for the corporation); Corporate secretary (board submission and corporate records of the transaction); Board member (linked to the capability in the graph).
+- Contributing: Chief executive officer (leadership of negotiations and signature for the corporation); Corporate secretary (board submission and corporate records of the transaction); Board member (`mgmt:role/board-member`; board consideration of the sale or spin-off of a product).
 - In the candidate journey `mgmt:journey/product-sale-or-spin-off`: Business Support's IP recorder and Contract counsel, the Product Team's Continuity steward, the Employment and separation officer, the Treasurer and the Brand communications steward take part in later stages.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: selling or spinning off a product needs accountable people negotiating in confidence with outside advisers; AI supports valuation and documents.
 

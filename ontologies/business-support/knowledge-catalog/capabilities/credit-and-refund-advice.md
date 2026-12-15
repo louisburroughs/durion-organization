@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/credit-and-refund-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-credit-financial-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/credit-and-refund-advice]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -27,7 +28,7 @@ sources:
 
 Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it. It was written for `pt:journey/budget-tracking-and-variance`, stage 2. It was decided on 7 December 2026 (Product Team, Finance 10) that this capability leaves that stage: an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit, not from this advice (Open questions, 1).
+ It was written for `pt:journey/budget-tracking-and-variance`, stage 2. It was decided on 7 December 2026 (Product Team, Finance 10) that this capability leaves that stage: an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit, not from this advice (Open questions, 1).
 
 ## Where it sits
 
@@ -44,13 +45,12 @@ The graph relates the capability to six other places:
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Service credit financial advisor (`bss:role/service-credit-financial-advisor`).
 - **Contributing:** Profit participation calculator (`bss:role/profit-participation-calculator`), for the "effect of the credit or refund on the team's profit participation". *Decided 11 December 2026 (fourth open register, bss4-065):* this role comes off stage 3 of `bss:journey/credit-refund-financial-effect` (the stage only states the effect) and stays at stage 6. Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`), for the "fit of the credit or refund within the team pricing limit and budget".
-- **On the team's side:** Customer success partner (`pt:role/customer-success-partner`), who receives the advice and is named for the decision in the journeys. In `pt:journey/budget-tracking-and-variance`, stage 2, the Management Team's Billing operations specialist (`mgmt:role/billing-operations-specialist`) was named beside them; the capability leaves that stage (Finance 10).
-
+- **On the team's side:** Customer success partner (`pt:role/customer-success-partner`), who receives the advice and is named for the decision in the journeys.
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous** (secondary: deterministic), provider **in-house**. Reason given there: "The financial effect of a credit or refund within the limit is largely computed, and the team decides; a role reviews outcomes afterwards." Under this mode the advice reaches the team without a prior review; that is a proposal in the graph, not a decision (Open questions, 4).
 
@@ -81,11 +81,11 @@ Settled by a recorded source:
 - **What "one month's fees" means** (draft; decided 11 December 2026, fourth open register, P-17): the customer's current recurring fee for one month, on the day of the request, after any agreed discount and before sales taxes. For a yearly plan it is one twelfth of the yearly fee for the current plan year. Only the product the credit concerns counts. One-off fees (setup, migration, training) are left out. The dollar cap still applies on top.
 - **The dollar cap** (draft; decided 11 December 2026, fourth open register, P-03): the same dollar figure that caps one purchase a team makes alone also caps one customer's credits and refunds over 12 months. The figure is the lower of 10% of the team's yearly budget and half of the board line (2.5% of the company's annual operating budget); the Management Team reviews it with each yearly budget. The agents' note stands: the percentages are Proposals not checked against a Durion number. No dollar amount exists until the first operating budget is approved.
 - **Where the 12-month history comes from** (decided 11 December 2026, fourth open register, bss4-045): the team states it with its request. Customer success & accounts sends the total of the customer's discretionary credits and refunds for the last 12 months, leaving out credits promised in the signed contract (P-64). The advice says it rests on the team's figure. Revenue collection & billing operations is not read.
+- **A credit that concerns several products at once** (decided 11 December 2026, fifth open register, P-18 A): it is split by product, as the team states in its request, and each part is tested against that product's current monthly fee; the dollar cap applies to the whole credit.
 
 Not settled; each is an open question:
 
 - The limit is not yet published in the service catalog with these values, and the dollar cap has no dollar amount until the first operating budget; until then whether a credit or refund is within it is not said (open question 5).
-- A credit that concerns several products at once (decided 11 December 2026, fifth open register, P-18 A): it is split by product, as the team states in its request, and each part is tested against that product's current monthly fee; the dollar cap applies to the whole credit.
 - The review afterwards finds the advice wrong.
 
 ## Rules it depends on
@@ -97,8 +97,7 @@ Not rule entries, but recorded in the domain map's Decisions from review: the de
 
 ## Used by
 
-- `pt:journey/budget-tracking-and-variance`, "Tracking spend against the budget and acting on variances", **stage 2**, "Inclusion of service credit and refund costs", with Service credit and refund decisions (`pt:capability/service-credit-and-refund-decisions`) and Refund and credit issuance (`mgmt:capability/refund-and-credit-issuance`). The capability leaves this stage (Product Team decisions, Finance 10); the graph still lists it until the change is made there.
-- Business Support journeys: `bss:journey/credit-refund-financial-effect` (stage 3, renamed "Assessment of the effect on costs, product P&L and profit participation" by the fourth open register, bss4-065, because K-23 books a credit or refund as a cost; the graph change is the steward's; at stage 4 the branch `above-limit-credit-or-refund` uses `mgmt:capability/above-limit-price-decision`, third open register, bss3-031), `bss:journey/product-end-economics` (3), `bss:journey/contract-obligation-question` (4).
+- Business Support journeys: `bss:journey/credit-refund-financial-effect` (stage 3, renamed "Assessment of the effect on costs, product P&L and profit participation" by the fourth open register, bss4-065, because K-23 books a credit or refund as a cost; at stage 4 the branch `above-limit-credit-or-refund` uses `mgmt:capability/above-limit-price-decision`, third open register, bss3-031), `bss:journey/product-end-economics` (3), `bss:journey/contract-obligation-question` (4).
 - Product Team journey: `pt:journey/service-credit-or-refund` (3).
 - Management Team journey: `mgmt:journey/service-credit-or-refund-issuance` (1).
 

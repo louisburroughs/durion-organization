@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-brand-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-brand-management]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,8 +28,6 @@ sources:
 
 Creates and looks after the product's own brand, beside the corporate brand (graph description). In the journey *Positioning the product* (`pt:journey/product-positioning`) it is stage 4, "Shaping of the product brand beside the corporate brand"; the journey's outcome is that "the team has agreed positioning and a product brand that use the product ontology's approved language".
 
-This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Marketing** (`pt:subdomain/marketing`), Go-to-Market domain, Product Team. A subdomain says where the responsibility lives; it does not act.
@@ -39,13 +38,13 @@ The graph relates the capability to **Brand & corporate communications** (`mgmt:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product marketer (`pt:role/product-marketer`).
 - **Contributing:** none in the graph. On stage 4 of the journey the Brand and communications steward (`mgmt:role/brand-communications-steward`, Management Team) takes part, for the corporate brand beside which the product brand is shaped.
 - At the team's agreement (stage 5) the journey names the Consensus facilitator (`pt:role/consensus-facilitator`); the graph gives that role no edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given: "Brand identity is a creative and reputational judgement beside the corporate brand; AI helps produce options and check consistency."
 
@@ -109,7 +108,7 @@ This draft was written for the first row; the others were read for triggers only
 
 1. **Material that names both brands.** Settled (Go-to-Market 12): the corporate brand's rules do not bind a product brand, as the Management Team's draft contract for Brand usage rules already says (`mgmt.not-permitted.usage-rules-applied-to-product-brand`). Still open: material that names both (`mgmt.undecided.corporate-and-product-brand-boundary`), and the context-map row linking Brand & corporate communications with Marketing. Needs agreement from `mgmt-strategy-governance`.
 2. **Notice of a new product brand for IP recording.** `bss:journey/ip-recording` stage 1 names this capability, with the gap "No capability obliges teams to notify Legal of new IP; trigger route not decided". No context-map row carries it. Needs agreement from `bss-legal`.
-3. **Disclosure gate.** Whether material carrying the product brand passes Governance's disclosure gate when it leaves the company (`pt.undecided.product-marketing-disclosure-gate`).
+3. **Disclosure gate.** Settled (Marketing & Analytics Enablement 9): product marketing passes no disclosure gate. The decision records that it needs agreement from `mgmt-strategy-governance`.
 4. **What a product brand consists of**, and how it relates to the product's own design system, which sits in Product design & UX (domain map). Needs agreement from `pt-product-development`.
 5. **A referred press enquiry about the product brand.** Media relations refers it to the team (`mgmt:catalog/contract/media-relations`, guarantee 4), but no context-map row carries the referral (`mgmt.undecided.media-enquiry-referral-link-not-agreed`), and where in the team the answer sits is not recorded. The referral would carry the journalist's identity (personal data).
 6. **Ownership words.** "Product brands stay with their Product Teams" (Management domain map) and "Durion's intellectual property is owned in Product portfolio management" (IP policy) both hold; whether a product brand that is Durion IP is owned in Product portfolio management and looked after by the team is not stated.

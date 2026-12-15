@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/feature-implementation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/feature-implementation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -30,8 +31,6 @@ sources:
 
 Building and coding the product to the approved catalog and contracts (graph description). In the journey *Supplying the method for a mandatory cross-team change* (`tech:journey/mandatory-change-method-supply`) it is where each Product Team carries out a declared mandatory change in its own product (stage 6, "Planning and carrying out of the change in each product").
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product engineering**, in the Product Team's **Product Development** domain (`pt:subdomain/product-engineering`): "Building, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards" (domain map).
@@ -46,13 +45,13 @@ Other rows that reach Product engineering and bear on this capability: "Product 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product engineer (`pt:role/product-engineer`).
 - **Contributing:** Product designer (`pt:role/product-designer`): designs and design review of built features. Innovation liaison (`pt:role/innovation-liaison`): collection of discoveries made while building features.
 - **Named on stage 6 of the method-supply journey:** Work coordinator (`pt:role/work-coordinator`) and Product engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-led and human-approved; **provider** in-house. Reason given: "AI agents can write code to the catalog and contracts; a role reviews and approves each change before it merges."
 
@@ -76,10 +75,10 @@ Settled by a recorded decision, a catalog rule or an established guideline:
 - **Deployment is not done here.** Built changes go to DevOps as releases (row "Product engineering | DevOps | releases"), only after the Product engineer approves them and their automated tests pass (decided 7 December 2026, Product Development 7). Every change bound for production, a mandatory change included, counts as done only once deployed through Release deployment (Product Development 9).
 - **The Technical Team's method and tooling are optional inputs** the team fits to its own choices; only Management-approved standards bind (Product Development 3).
 - **Designs.** A design held for a known accessibility barrier is not built unless the team records an exception by consensus where no legal accessibility obligation applies; a design revised during building is followed in its new version (Product Development 14).
+- **Routes.** The method for a mandatory change reaches Product engineering on the row "technology transfer support; the method for a mandatory change" (tech4-073); the tooling reaches DevOps (mgmt5-026).
 
 Not settled; each is an open question:
 
-- How the method and the tooling reach Product engineering: the tooling row lands in DevOps ("DevOps | pipeline tooling, CI checks"), and no row carries the method for a mandatory change to any Product Team subdomain (`mgmt.undecided.mandatory-change-method-and-tooling-route`).
 - How the progress of the work goes back from Product engineering to Project management, which reports it to Shared services management: the planned-work row runs one way (its contract, open question 1).
 - What follows when the team will miss the fixed date (`mgmt.undecided.missed-fixed-date-handling`).
 
@@ -115,9 +114,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `mgmt:jo
 
 ## Open questions
 
-1. **Whether the method and the tooling bind the team.** Settled on 7 December 2026 (Product Development 3): they are optional inputs. Needs agreement from `tech-experimentation-innovation` and `tech-delivery-practices-tooling`.
-2. **How the method and the tooling reach Product engineering.** No context-map row carries the method for a mandatory change into a Product Team; the tooling row lands in DevOps. Needs agreement from `mgmt-shared-operations`.
-3. **Progress back to Project management.** The planned-work row runs one way; how far a change has come reaches Project management (and through it Shared services management) by no recorded link.
-4. **A missed fixed date.** What follows is not set (Management policy, open questions).
-5. **Who approves a built change.** The graph's mode reason says "a role"; this entry assumes the accountable role, the Product engineer. Whether a second person reviews, or the team agrees a higher-risk change, is not recorded.
-6. **Discoveries while building.** The row "Product engineering | Local innovation | discoveries" and the Innovation liaison's contributing role show discoveries leave here; no cross-domain contract carries them and no scenario covers them in this draft.
+1. **Progress back to Project management.** The planned-work row runs one way; how far a change has come reaches Project management (and through it Shared services management) by no recorded link.
+2. **A missed fixed date.** What follows is not set (Management policy, open questions).
+3. **Who approves a built change.** The graph's mode reason says "a role"; this entry assumes the accountable role, the Product engineer. Whether a second person reviews, or the team agrees a higher-risk change, is not recorded.
+4. **Discoveries while building.** The row "Product engineering | Local innovation | discoveries" and the Innovation liaison's contributing role show discoveries leave here; no cross-domain contract carries them and no scenario covers them in this draft.

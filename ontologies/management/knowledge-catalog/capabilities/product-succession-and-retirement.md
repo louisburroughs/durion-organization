@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/product-succession-and-retirement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/product-succession-and-retirement]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11, Strategy & Governance other 20, Finance & Investor Relations 7)
@@ -23,13 +24,13 @@ Product portfolio management subdomain, Strategy & Governance domain, Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
 - Contributing: Chief technology officer (technical side of succession, transfer and retirement).
 - In the candidate journeys: the Product Team's Continuity steward prepares the succession case, and the Chief executive officer takes part in the decision (`mgmt:journey/product-succession-or-retirement`, stages 1 and 2). In `mgmt:journey/collective-separation` the Portfolio steward gives the signal of the change that causes the departures (stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: these decisions affect customers and team members' livelihoods, so people decide; AI supplies the analysis and transition plans.
 
@@ -50,7 +51,7 @@ Settled by a recorded decision or the operating model:
 
 Not settled; each is an open question:
 
-- The Management Team does not agree on the decision, or it is unclear whether the decision is the team's consensus, the CEO's or the CTO's, or needs the board.
+- The Management Team does not agree on the decision (it is the team's consensus decision: Strategy & Governance 11 and 1).
 - The Product Team contests the decision, or cannot carry it out.
 - Where the members of a retired product's team go next (journey gap).
 

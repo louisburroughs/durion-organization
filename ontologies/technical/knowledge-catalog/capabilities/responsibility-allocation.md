@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/responsibility-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/responsibility-allocation]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -31,8 +32,6 @@ The graph relates the capability to Project management, in the same domain: "des
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`tech:role/tmlu-steward`).
 - **Contributing:** Work coordinator (`tech:role/work-coordinator`): "Hand-off of allocated commitments into work planning". Consensus facilitator (`tech:role/consensus-facilitator`): "Facilitation of the team's consensus on the allocation".
 - **In `tech:journey/new-hire-onboarding-and-assessment`, stage 7:** the stage's roles are the TMLU steward and Business Support's TMLU facilitator (`bss:role/tmlu-facilitator`); the facilitator's part is in TMLU negotiation, not here.
@@ -40,6 +39,8 @@ All candidates from the graph; none is agreed.
 The member who takes a responsibility is a Technical Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Members agree who takes what; AI can show load, skills and gaps but the allocation is a negotiated team decision."
 
@@ -95,7 +96,7 @@ Which member holds which responsibility, a member's load and skills, and a membe
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* a placed new hire is a member only once the Technical Team admits the person by consensus (`tech:journey/graduate-and-developing-employee-placement` already has an "Admission to membership" stage before allocation). Which Membership & hiring capability records the admission is still to be named in the graph.
+1. *Closed (Talent Development 7):* a placed new hire is a member only once the Technical Team admits the person by consensus (`tech:journey/graduate-and-developing-employee-placement` has an "Admission to the team" stage before allocation, which uses Placed person admission, leftover L1).
 2. *Closed (Talent Development 9 and other 12):* allocation comes first and the plan is weighed in TMLU negotiation. Whether a person in development takes the same kind of responsibilities as other members is not stated.
 3. *Closed (Team Management 1, 7 December 2026):* an allocation needs the agreement of those affected (the member and affected colleagues); only a dispute goes to the whole team's consensus.
 4. **Which capability sets the team's responsibilities out** before they are allocated is not named. `tech:journey/first-tmlu-agreement` stage 1 uses Business Support's TMLU needs identification, which now comes before this capability (Coaching & Advice 5).

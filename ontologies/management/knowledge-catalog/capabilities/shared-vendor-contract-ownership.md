@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/shared-vendor-contract-ownership
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/shared-vendor-contract-ownership]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"; "Is the standard billing service part of the finance system?"; "Who runs workplace technology and buys for the corporation?")
   - ontologies/management/domain-models/context-map.md (Product Teams and Procurement; Business Support Team and Procurement; Technical Team and Procurement; Suppliers and Procurement)
   - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on; Exiting or replacing a critical vendor; Resolving a vendor performance issue)
   - ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 8)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
@@ -31,7 +32,7 @@ sources:
 
 # Shared vendor contract ownership
 
-Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider.
+Holds the contract and owns the relationship with each vendor the corporation or more than one team uses, such as the billing provider, shared components, AI model accounts and security tests, including a team's vendor once it is listed as shared.
 
 ## Where it sits
 
@@ -53,12 +54,12 @@ What sits elsewhere, by the graph edges of the capability and the same decisions
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate buyer (`mgmt:role/corporate-buyer`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; technical judgement on the shared vendor's fit for every product); Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; staff accounts and access to the billing provider's console).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: every product depends on these vendors, so a person must hold the relationship and answer for the contract, with AI support.
 
@@ -93,7 +94,6 @@ Not settled; each is an open question:
 
 - What makes a vendor one "every product depends on".
 - The vendor fails to perform, and the point at which that becomes a claim. Once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19, 10 December 2026).
-- A contract with a vendor the corporation itself uses (not every product): it sits with corporate vendor management, and where its signed copy is held is not recorded.
 
 ## Rules it depends on
 
@@ -120,13 +120,13 @@ Not settled; each is an open question:
 ## Open questions
 
 1. The decision that Procurement holds these contracts has no policy entry in the catalog. *Proposed:* a policy "Contracts with vendors every product depends on are held in Procurement", from the two decisions cited above; not written in this run because the decision is clear on where things sit and silent on everything else a policy would need (questions 2 to 6).
-2. What makes a vendor one "every product depends on". The only example recorded is the billing provider. Nothing says who determines it, or what happens when a vendor becomes shared after a Product Team contracted it alone.
+2. What makes a vendor one "every product depends on". The only example recorded is the billing provider. Nothing says who determines it.
 3. Which register holds the signed copy. Stage 8 of *Contract from request to signature* names this capability beside Corporate records keeping (Governance), Customer contract register and Team vendor management (Product Team); whether a shared vendor contract is also a corporate record, and which copy is the one relied on, is not recorded.
 4. Who signs a contract Procurement holds, and whether the delegated signature limits apply to it. The limits are not defined (the same question as `mgmt.undecided.purchase-contract-and-signature`).
 5. What the Product Teams receive on the context-map row "Contracts with vendors every product depends on" (out to the team): the whole contract, its terms of use, or only that it is in force. The Product Team map receives it in Purchasing & outside services; the graph relates this capability to the Product Team's DevOps instead.
-6. The contract facts go from Procurement to Disputes & claims on a row decided by The Board (C-19, 10 December 2026; "Contract facts for a vendor claim"). No context-map row carries the billing provider's performance matters from Revenue collection & billing operations to Procurement (decided to pass there: Shared Operations 8); the graph has it as an edge. The point at which a vendor issue becomes a claim is a recorded gap.
+6. The contract facts go from Procurement to Disputes & claims on a row decided by The Board (C-19, 10 December 2026; "Contract facts for a vendor claim"). The point at which a vendor issue becomes a claim is a recorded gap.
 7. Who decides to exit a shared vendor: decided (Shared Operations 5), the Management Team by consensus after Enterprise risk checks the continuity plan. Getting Durion's data back or destroyed at exit has no Procurement-side capability (gap, *Managing a corporate vendor from selection to exit*, stage 5).
 8. How this capability, corporate vendor management and supplier risk and exit planning divide the work on one shared vendor: *Resolving a vendor performance issue* uses the first two in the same stage.
 9. Whether a signed contract names a person as signatory, so that the contract held carries personal data. Business Support's cross-domain contract leaves the same point open.
 10. "Supplier" and "vendor" are used for the same parties; only "Supplier" is in the Management glossary, as an open point.
-11. Shared Operations 7 and Procurement Advisory 4 bring anything more than one team uses (shared components, AI model accounts, security tests) into Procurement, and Finance 13 has Procurement publish which vendors are shared. Whether those contracts are held in this capability or in corporate vendor management, where the published list of shared vendors is kept, and whether licence records merge (the survey's note, needing agreement from `tech-architecture-standards`, `pt-product-development` and `bss-procurement-advisory`), is not decided. The decision also calls the Technical Team's build-or-buy outcome a recommendation, while the domain map's earlier decision has the Technical Team selecting a vendor every product depends on; how the two fit is for the steward.
+11. Shared Operations 7 and Procurement Advisory 4 bring anything more than one team uses (shared components, AI model accounts, security tests) into Procurement, and Finance 13 has Procurement publish which vendors are shared. Where the published list of shared vendors is kept, and whether licence records merge (the survey's note, needing agreement from `tech-architecture-standards`, `pt-product-development` and `bss-procurement-advisory`), is not decided.

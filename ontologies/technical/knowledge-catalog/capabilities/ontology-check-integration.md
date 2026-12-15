@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/ontology-check-integration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ontology-check-integration]
 sources:
   - "ontologies/technical/domain-models/domain-map.md (purpose; Delivery Practices & Tooling, CI/CD practices & pipeline tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\")"
   - "ontologies/technical/domain-models/context-map.md (rows \"ontology checks\" and \"automation\" into CI/CD practices & pipeline tooling; Product Teams row \"pipeline tooling, CI checks\"; Domain coupling)"
   - "ontologies/product-team/domain-models/context-map.md (Technical Team: DevOps, \"pipeline tooling, CI checks\")"
   - "ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling, stage 4; Integrating ontology checks into pipelines, stage 2)"
-  - "ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis \"proposal\"; mode, secondary mode, provider, owner role and relations; none agreed)"
+  - "ontologies/technical/knowledge-graph/graph.yaml (capability, basis \"proposal\"; mode, secondary mode, provider, owner role and relations)"
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/pipeline-ontology-checks
@@ -41,12 +42,12 @@ The graph relates it to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - **Contributing:** none recorded in the graph. Beside it in stage 4 of `tech:journey/ontology-quality-tool-release` is the Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`), with Pipeline ontology checks; in `tech:journey/pipeline-ontology-check-integration`, stage 1, the Agent tooling engineer (`tech:role/agent-tooling-engineer`) brings the automation. When a team runs the steps, its Delivery engineer and Catalog steward (`pt:role/delivery-engineer`, `pt:role/catalog-steward`; stage 5 here, stage 3 there).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI packages the checks and agent automation as pipeline steps; a role approves the packaging, and the steps then run as code." The graph does not name the approving role; this entry takes the accountable role, the Pipeline tooling engineer (*Proposed*; Open questions 6).
 

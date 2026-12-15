@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/user-experience-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/user-experience-design]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -21,8 +22,6 @@ sources:
 
 Designing the product's user flows, interactions and interface before they are built (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product design & UX**, in the Product Team's **Product Development** domain (`pt:subdomain/product-design-ux`): "Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help" (domain map). (A subdomain says where the responsibility lives; it does not act.)
@@ -34,13 +33,13 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product designer (`pt:role/product-designer`).
 - **Contributing:** Product engineer (`pt:role/product-engineer`): "Feasibility input on designs before they are built".
 - Named on stage 3 of `pt:journey/feature-delivery`: Customer insight steward (`pt:role/customer-insight-steward`), through Customer discovery research.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-assisted; **provider** in-house. Reason given: "Design choices rest on judgement about users and product intent; AI drafts flows and mock-ups but a designer role leads."
 
@@ -91,8 +90,6 @@ The specification and contract are written for `pt:journey/feature-delivery`.
 
 ## Open questions
 
-1. **Usability testing before build.** Settled on 7 December 2026 (Product Development 14): required for any change to a user workflow, otherwise at the team's choice.
-2. **Discovery findings.** No context-map row carries discovery findings from Customer feedback & discovery to Product design & UX, although the graph and the discovery journey deliver them to design.
-3. **Who records a design.** The entry takes the accountable role, the Product designer, as the person who records a design as the one to build. Whether the team agrees larger design changes by consensus is not recorded.
-4. **The product's design system.** Whether a design must use the product's own design system (Product design system upkeep, same subdomain) is not stated; no scenario covers it.
-5. **Accessibility.** Settled on 7 December 2026 (Product Development 14): a known barrier holds the design (Accessibility design, guarantee 5).
+1. **Discovery findings.** No context-map row carries discovery findings from Customer feedback & discovery to Product design & UX, although the graph and the discovery journey deliver them to design.
+2. **Who records a design.** The entry takes the accountable role, the Product designer, as the person who records a design as the one to build. Whether the team agrees larger design changes by consensus is not recorded.
+3. **The product's design system.** Whether a design must use the product's own design system (Product design system upkeep, same subdomain) is not stated; no scenario covers it.

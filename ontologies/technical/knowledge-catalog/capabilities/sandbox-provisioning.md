@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/sandbox-provisioning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/sandbox-provisioning]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; scope decision "Production operations"; Decisions from review, "Lab environments")
@@ -28,13 +29,13 @@ Tools-development sandboxes subdomain, Experimentation & Innovation domain, Tech
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Sandbox steward (`tech:role/sandbox-steward`).
 - Contributing: Agent tooling engineer (`tech:role/agent-tooling-engineer`; sandbox requirements for agent framework trials); Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`; sandbox requirements for validation tool development).
 - In the journey *Onboarding and assessing a new hire placed in the Technical Team* (`tech:journey/new-hire-onboarding-and-assessment`, stage 3), the Onboarding guide (`tech:role/onboarding-guide`) relies on a lab environment being ready for the person; the Sandbox steward is named in the stage.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: environments can be created from scripted definitions with no judgement; a role owns the definitions.
 
@@ -71,7 +72,7 @@ Not settled by any recorded decision; each is an open question:
 
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
 - [Access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md) (Business Support Team, draft): access to Durion systems is granted in Identity & access management, in line with the access policy; a newly placed person's access to a sandbox is granted there too (Talent Development other 14).
-- Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). Recorded, but the policies that would say which data may enter a sandbox are not stated, so there is no entry to link (Open questions, 3).
+- Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). Which data may enter is in [the sandbox policy](../policies/tools-development-sandboxes-are-non-production.md), point 4; the masking method is still Data Management & Security's (Open questions, 3).
 
 ## Used by
 
@@ -95,7 +96,7 @@ Not settled by any recorded decision; each is an open question:
 3. Which data may enter a sandbox. *Decided* (AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026): synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; never customer or personal data (both lists allowed, K-21, The Board, 10 December 2026). *Decided* (fourth open register, 11 December 2026): a copy of a product's own application on P-21's conditions; masking before hand-over (C-05). *Settled* (The Board, P-21, tech5-067, fifth open register, 11 December 2026): public data that relates to an identifiable person counts as personal data in a sandbox and stays out. Still open: how the masking is done (Data Management & Security), and evidence that P-21 matches US federal and state law and Canadian federal law (evidence row tech4-093).
 4. Where sandbox infrastructure comes from and who pays for it (the Technical Team's own budget, or the Management Team's workplace technology and procurement). Recorded as a gap; not decided.
 5. What a sandbox definition holds, and whether keeping the definitions is part of this capability. The graph's mode reason says "a role owns the definitions"; no source describes them, so the contract takes a definition as an input and promises nothing about its content.
-6. Three hand-overs have no context-map row: the ready lab environment from Tools-development sandboxes to Onboarding & capability assessment (Talent Development); the same to Mentoring & skill growth (`tech:journey/mentoring-and-skill-growth`, stage 2); and sandboxes for the tool development of other domains (Knowledge Engineering, AI & Agent Engineering, Architecture & Standards, Delivery Practices & Tooling), which the journey map shows in many journeys. The only recorded row runs to Technology research & experiments, inside the same domain.
+6. Three hand-overs have no context-map row: the ready lab environment from Tools-development sandboxes to Onboarding & capability assessment (Talent Development); the same to Mentoring & skill growth (`tech:journey/mentoring-and-skill-growth`, stage 2); and sandboxes for the tool development of Knowledge Engineering, Architecture & Standards and Delivery Practices & Tooling (AI & Agent Engineering has the row "a ready sandbox; notice of a breach that requires retesting", AI & Agent Engineering 11 and 12), which the journey map shows in many journeys. The only recorded row runs to Technology research & experiments, inside the same domain.
 7. Whether a sandbox used for a joint experiment with a Product Team or a research partner is set up on the same terms as one for the team's own work, and whether an outside party is ever given access. Nothing is recorded.
 8. No time limit, size, cost limit or number of sandboxes is recorded anywhere.
 9. No outside evidence has been gathered. Whether any US federal or state rule, or a Canadian federal or provincial one, bears on what a non-production environment may hold (personal data in test environments, for example) is not in the RAG (see the run notes, `evidence_needed`).

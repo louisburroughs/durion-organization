@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/disclosure-policy
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/disclosure-policy]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Existing investor relations)
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Existing investor relations; section 2, Finance & Investor Relations to investors and regulators; section 3, External parties)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/product-sale-or-spin-off, stage 7; mgmt:journey/outbound-disclosure-check; mgmt:journey/corporate-communication-release)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
 ---
 
@@ -17,20 +18,20 @@ sources:
 
 Defines what information may leave the company and to whom.
 
-In the journeys the same capability is also where material is checked against the policy: Governance's half of the disclosure gate it shares with Compliance (`mgmt:journey/outbound-disclosure-check`, stage 2).
+In the journeys the same capability is also where material is checked against the policy: the one disclosure gate, which gives one decision with Compliance's check as an input (Strategy & Governance 10) (`mgmt:journey/outbound-disclosure-check`, stage 2).
 
 ## Where it sits
 
-Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The other half of the gate, the check against legal and regulatory obligations, sits in Compliance (`mgmt:capability/outbound-disclosure-compliance-check`). What is said stays where it is written: a corporate communication in Brand & corporate communications, investor reporting in Existing investor relations.
+Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Compliance's check against legal and regulatory obligations, an input to the gate's decision, sits in Compliance (`mgmt:capability/outbound-disclosure-compliance-check`). What is said stays where it is written: a corporate communication in Brand & corporate communications, investor reporting in Existing investor relations.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Corporate secretary (`mgmt:role/corporate-secretary`; board-level disclosures and official notices); Brand and communications steward (`mgmt:role/brand-communications-steward`; application of the policy to corporate communications).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: deciding what may leave the company weighs confidentiality, investors and legal exposure, so people decide with AI drafting.
 
@@ -42,7 +43,7 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: dec
 ## Ends when
 
 - The disclosure policy in force says what information may leave the company and to whom; or
-- the material is cleared under the policy, or held back with the reason, as Governance's half of the gate.
+- the material is cleared under the policy, or held back with the reason, as the gate's one decision.
 
 ## Exceptions
 

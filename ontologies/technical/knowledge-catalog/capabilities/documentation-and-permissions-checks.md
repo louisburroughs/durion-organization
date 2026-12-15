@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/documentation-and-permissions-checks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/documentation-and-permissions-checks]
 sources:
   - "ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, CI/CD practices & pipeline tooling: \"checks that reject missing or stale documentation and permissions\"; Scope decisions \"DevOps, CI/CD & reliability\" and \"Production operations\"; Decisions from review, \"Who approves technical standards?\")"
   - "ontologies/technical/domain-models/context-map.md (section 1: Technical standards | CI/CD practices & pipeline tooling | standards checks | Pipelines reject missing or stale documentation and permissions; section 2: Delivery Practices & Tooling to Product Teams, open host service; section 4, Product Teams: CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team)"
   - "ontologies/product-team/domain-models/journey-map.md (Checking the ontology before a release, stage 4)"
   - "ontologies/technical/domain-models/journey-map.md (Turning an approved standard into a documentation and permissions check, stages 2 to 5; Proposing a new technical standard, stage 7; Revising the API documentation standards, stage 4; Putting the MCP catalog refresh into a product's pipeline, stage 3)"
-  - "ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis \"map\"; owner role, contributing role and relations; none agreed)"
+  - "ontologies/technical/knowledge-graph/graph.yaml (capability, basis \"map\"; owner role, contributing role and relations)"
   - "guidelines/product-ontology/05-contracts-and-tools.md (Document at the point of implementation, Established; Generate the human and machine interfaces, Established; Proposed CI controls)"
   - "guidelines/product-ontology/06-quality.md (Checks to run: missing or stale OpenAPI documentation and permissions.yaml entries, every build; Proposed)"
   - tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
@@ -41,13 +42,13 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - **Contributing:** API contract steward (`tech:role/api-contract-steward`), "Definition of the documentation and permissions files the checks inspect".
 - **Beside it in the journey this entry is written for** (`pt:journey/pre-release-ontology-check`, stage 4, "Check of contracts, permissions and generated tools"): the Product Team's Contract and tool curator (`pt:role/contract-and-tool-curator`) and Product engineer (`pt:role/product-engineer`). The team's Delivery engineer (`pt:role/delivery-engineer`) runs the team's pipeline (`tech:journey/documentation-and-permissions-check-rollout`, stage 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Presence and staleness checks are rules in code; a role owns the rules and approves AI-drafted changes to them." So a check gives the same result each time on the same files, and a change to its rules drafted with AI stands only once the owning role approves it.
 
@@ -55,7 +56,7 @@ Candidate, from the graph: mode **deterministic**, with **AI-led and human-appro
 
 - **The checks are built or changed:** Standards approves or revises a standard a pipeline can test, and a confirmed standards check definition reaches this subdomain (`tech:journey/documentation-and-permissions-check-rollout`, trigger and stage 2; `tech:journey/technical-standard-proposal`, stage 7); the API documentation standards are revised (`tech:journey/api-documentation-standard-revision`, stage 4); or the MCP catalog refresh is put into a product's pipeline and is paired with the checks (`tech:journey/mcp-catalog-pipeline-adoption`, stage 3).
 - **A team runs the checks:** in its own pipeline, on every build (guide 6, Checks to run, *Proposed*), and before a release (`pt:journey/pre-release-ontology-check`, stage 4; journey trigger "A release of the product is being prepared, or a scheduled freshness check is due").
-- **After a contract change:** in `pt:journey/contract-change-implementation`, the team runs the checks in its own pipeline after it updates the API documentation (stage 4) and before deployment (decision, Delivery Practices & Tooling 5; needs agreement from `pt-product-development`).
+- **After a contract change:** in `pt:journey/contract-change-implementation`, the team runs the checks in its own pipeline at stage 5, after it updates the API documentation (stage 4) (decision, Delivery Practices & Tooling 5; needs agreement from `pt-product-development`).
 
 ## Ends when
 
@@ -82,15 +83,17 @@ Not settled; each is an open question:
 
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
 - Technical domain map, "Who approves technical standards?" (only approved standards bind) and scope decisions "DevOps, CI/CD & reliability" and "Production operations": recorded; no catalog entry restates them.
-- Product-ontology guide 5, "Document at the point of implementation" and "Generate the human and machine interfaces" (*Established*): what an operation's documentation holds and that `permissions.yaml` lists the permissions each operation requires. Whether these count as an approved standard a check may test is not recorded (Open questions 5).
+- Product-ontology guide 5, "Document at the point of implementation" and "Generate the human and machine interfaces" (*Established*): what an operation's documentation holds and that `permissions.yaml` lists the permissions each operation requires. The approved standards these checks test are EP-OPS-06 and EP-SEC-06.
 - Guide 5's proposed CI control "reject missing or stale documentation and permission entries" and guidelines rule 14 (*Proposed*): shown only as open questions.
+- [Engineering principles: delivery](../policies/engineering-principles-delivery.md) (Technical Team, accepted), EP-OPS-02 and EP-OPS-06.
+- [Engineering principles: security](../policies/engineering-principles-security.md) (Technical Team, accepted), EP-SEC-06.
 
 No law bears on this capability as far as the repository records.
 
 ## Used by
 
 - `pt:journey/pre-release-ontology-check`, "Checking the ontology before a release", stage 4, "Check of contracts, permissions and generated tools". The specification and contract are written for this journey.
-- `pt:journey/contract-change-implementation`, "Implementing a contract change", after the documentation update (stage 4) and before deployment (decision, Delivery Practices & Tooling 5; the graph does not yet show this stage).
+- `pt:journey/contract-change-implementation`, "Implementing a contract change", stage 5, "Documentation and permissions checks" (decision, Delivery Practices & Tooling 5).
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/documentation-and-permissions-check-rollout` (stage 2), `tech:journey/technical-standard-proposal` (stage 7), `tech:journey/api-documentation-standard-revision` (stage 4) and `tech:journey/mcp-catalog-pipeline-adoption` (stage 3).
 
 ## Specification
@@ -111,7 +114,7 @@ None is needed. A finding names a product, an operation and what is missing. An 
 2. **The effect of a rejection.** *Closed* (open register 2, Q-006, consented in round 2 and confirmed by The Board, 10 December 2026): a rejecting check is a finding the Product Team weighs in its release decision; the team sets whether it blocks its own pipeline; it is a non-conformance only where an approved standard requires the check (Knowledge Engineering 2; Product Team decisions, Product Ontology 8 and 10). Where it blocks, the Product Team raises `pt.declined.blocking-check-failed`. The Technical Team approves or blocks nothing (contract guarantee 5).
 3. **Mandatory or offered.** Whether a check for an approved standard may be made mandatory in Product Team pipelines (`tech:journey/documentation-and-permissions-check-rollout`, stage 4 gap; `tech.undecided.standards-check-mandatory-or-offered`).
 4. **Release.** *Partly closed* (Delivery Practices & Tooling 4): a release of the checks is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it. Still open: whether a trial on real product repositories in a sandbox (`tech:journey/documentation-and-permissions-check-rollout`, stage 3, candidate) must come first.
-5. **Guide 5 as a standard.** Whether guide 5's *Established* documentation rules count as an approved standard from which a check may be defined, or a check waits for a standard approved in Standards.
+5. *Closed* (engineering principles approved as standards, 15 December 2026): EP-OPS-06 and EP-SEC-06 are approved standards from which checks are defined.
 6. **Lines with neighbours in the same domain.** Permissions file tooling reports out-of-step permissions files and rejects nothing (its open question 4); OpenAPI specification generation leaves open whether it stops on incomplete documentation (its open question 3). The domain map puts rejection here; the split is *Proposed* in this entry and needs the API documentation & contract tooling side's agreement.
 7. **Shortfalls to Standards or back to the Technical Team.** No context-map row carries a team's findings to Standards or to the Technical Team (`mgmt.undecided.shortfall-report-link-not-agreed`).
 8. **Role question, parked:** who holds the Pipeline tooling engineer role is a role question for the Management domain map's open questions.

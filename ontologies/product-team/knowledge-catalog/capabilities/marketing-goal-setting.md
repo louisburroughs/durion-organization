@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/marketing-goal-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/marketing-goal-setting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -28,13 +29,13 @@ Marketing subdomain, Go-to-Market domain, Product Team. (A subdomain says where 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Product marketer (`pt:role/product-marketer`).
 - Contributing: Business analyst (`pt:role/business-analyst`: baselines and reporting of results against the goals).
 - The team's agreement sits in Consensus decisions & escalation (graph edge: "the team's agreement of the goals by consensus"); in `pt:journey/commercial-goal-setting`, stage 4, the Consensus facilitator (`pt:role/consensus-facilitator`) takes part there, not in this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: goals are commitments the team agrees by consensus; AI supplies the data and candidate measures.
 

@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/adr-method-and-templates
-status: draft
-steward: TBD
-version: 0.1.1
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/adr-method-and-templates]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relations to tech:subdomain/architecture-decision-practice-adrs, tech:subdomain/specification-contract-methods and pt:subdomain/product-engineering; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, roles and relations to tech:subdomain/architecture-decision-practice-adrs, tech:subdomain/specification-contract-methods and pt:subdomain/product-engineering)
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Architecture decision practice (ADRs); Knowledge Engineering, Specification & contract methods; scope decision "Architecture & platform services"; Decisions from review, "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (design principles 1, 2 and 4; section 1, row "Architecture decision practice (ADRs) | Technical standards | decisions"; section 2, Architecture & Standards shared kernel; section 4, Product Teams rows)
   - ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 3 and its gap; Recording an architecture decision, stages 1 to 3 and their gaps)
@@ -30,17 +31,17 @@ Subdomain **Architecture decision practice (ADRs)**, in the Technical Team's **A
 The graph relates the capability to two subdomains outside its domain:
 
 - **Specification & contract methods** (Knowledge Engineering). It was decided that ADR practice sits here, in Architecture decision practice (ADRs), and DDR practice in Specification & contract methods, with an agreed link between them (Technical steward-survey decisions, Knowledge Engineering 10); the capability there is *ADR and DDR practice* ([entry](adr-and-ddr-practice.md)). The link carries identifiers only, in both directions (decided 9 December 2026, tech-057; open question 1).
-- **Product engineering** (Product Team): "recording of its own architecture decisions with the method". No context-map row carries the ADR method to Product Teams; the Product Teams rows in section 4 of the Technical context map do not include Architecture decision practice (ADRs) (open question 2).
+- **Product engineering** (Product Team): "recording of its own architecture decisions with the method". No context-map row carries the ADR method to Product Teams; the only Product Teams row for Architecture decision practice (ADRs) carries decision records a team chooses to share into the Technical Team, not the method out (open question 2).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Reference architect (`tech:role/reference-architect`): "the ADR method that records and links architecture decisions to the business decisions they implement".
 - **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`): "Alignment of the ADR templates with the DDR practice".
 - Users named in the journeys: the Product engineer (Product Team) records a team's decision (`tech:journey/architecture-decision-recording`, stage 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Choosing how teams record decisions is infrequent judgement about working habits; AI helps draft the templates and guidance." A person holding the Reference architect role decides what the method is; an AI agent helps draft in a session that person drives.
 
@@ -73,6 +74,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling](../policies/product-teams-stay-accountable-for-their-ontologies.md) (Technical Team, draft): by analogy only, since it is written for Knowledge Engineering (open question 5).
+- [Engineering principles: architecture](../policies/engineering-principles-architecture.md) (accepted), EP-ARC-17.
 
 ## Used by
 
@@ -97,8 +99,7 @@ No legal point arises: the method is internal practice. Whether architecture dec
 
 ## Open questions
 
-1. **Where ADR practice sits.** Settled: ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10). Decided 9 December 2026 (tech-057): the ADR-DDR link carries identifiers only, in both directions (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with), and no text; the ADR's link to its business decision stays in `business-decision-traceability`; neither practice changes or approves the other's records. The Technical domain map's wording "ADR and DDR practice" for Specification & contract methods is for the steward to correct.
-2. **How the method reaches Product Teams.** The graph relates the capability to the Product Team's Product engineering, but no context-map row in either team carries the ADR method to a Product Team; `tech.undecided.adr-method-route-to-teams-not-agreed`.
+1. **Where ADR practice sits.** Settled: ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10). Decided 9 December 2026 (tech-057): the ADR-DDR link carries identifiers only, in both directions (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with), and no text; the ADR's link to its business decision stays in `business-decision-traceability`; neither practice changes or approves the other's records.2. **How the method reaches Product Teams.** The graph relates the capability to the Product Team's Product engineering, but no context-map row in either team carries the ADR method to a Product Team; `tech.undecided.adr-method-route-to-teams-not-agreed`.
 3. **Notice of a changed method.** No capability tells teams that the ADR method changed; `tech.undecided.adr-method-change-notice-not-defined`.
 4. **Which Product Team capability records ADRs.** "pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs" (gap, `tech:journey/architecture-decision-recording`, stage 2). Needs agreement from `pt-product-development`. What the ADR links to is settled: the team's consensus record (Product Development 16).
 5. **A rule for Architecture & Standards.** The policy on accountability is written for Knowledge Engineering; no catalog rule states the same for Architecture & Standards, although the domain map's purpose and scope decisions say it.

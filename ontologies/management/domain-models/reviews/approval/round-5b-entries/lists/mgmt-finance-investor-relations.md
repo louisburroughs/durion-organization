@@ -1,0 +1,49 @@
+# Round 5b review list: mgmt-finance-investor-relations
+
+| Entry file | Capability | Kind | Steward (accountable role) |
+|---|---|---|---|
+| ontologies/management/knowledge-catalog/capabilities/accounting-policy-maintenance.md | mgmt:capability/accounting-policy-maintenance | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/billing-operations.md | mgmt:capability/billing-operations | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/billing-provider-management.md | mgmt:capability/billing-provider-management | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/billing-service-configuration.md | mgmt:capability/billing-service-configuration | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/calculated-allocation-confirmation.md | mgmt:capability/calculated-allocation-confirmation | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/capital-allocation.md | mgmt:capability/capital-allocation | entry | mgmt:role/treasurer |
+| ontologies/management/knowledge-catalog/capabilities/cash-flow-and-treasury-management.md | mgmt:capability/cash-flow-and-treasury-management | entry | mgmt:role/treasurer |
+| ontologies/management/knowledge-catalog/capabilities/central-revenue-collection.md | mgmt:capability/central-revenue-collection | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/company-card-administration.md | mgmt:capability/company-card-administration | entry | mgmt:role/payables-specialist |
+| ontologies/management/knowledge-catalog/capabilities/credit-facility-management.md | mgmt:capability/credit-facility-management | entry | mgmt:role/treasurer |
+| ontologies/management/knowledge-catalog/capabilities/due-diligence-support.md | mgmt:capability/due-diligence-support | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/employee-expense-reimbursement.md | mgmt:capability/employee-expense-reimbursement | entry | mgmt:role/payables-specialist |
+| ontologies/management/knowledge-catalog/capabilities/finance-system-configuration.md | mgmt:capability/finance-system-configuration | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/financial-fraud-controls.md | mgmt:capability/financial-fraud-controls | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/financial-fraud-investigation.md | mgmt:capability/financial-fraud-investigation | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/financial-statement-preparation.md | mgmt:capability/financial-statement-preparation | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/financing-counsel-instruction.md | mgmt:capability/financing-counsel-instruction | entry | mgmt:role/treasurer |
+| ontologies/management/knowledge-catalog/capabilities/fixed-asset-accounting.md | mgmt:capability/fixed-asset-accounting | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/funding-envelope-accounting.md | mgmt:capability/funding-envelope-accounting | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/investor-feedback-handling.md | mgmt:capability/investor-feedback-handling | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/investor-pitching.md | mgmt:capability/investor-pitching | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/investor-reporting.md | mgmt:capability/investor-reporting | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/non-payment-service-stop.md | mgmt:capability/non-payment-service-stop | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/offering-filings.md | mgmt:capability/offering-filings | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/overdue-payment-follow-up.md | mgmt:capability/overdue-payment-follow-up | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/payment-dispute-handling.md | mgmt:capability/payment-dispute-handling | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/payment-run-planning.md | mgmt:capability/payment-run-planning | entry | mgmt:role/treasurer |
+| ontologies/management/knowledge-catalog/capabilities/period-close.md | mgmt:capability/period-close | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/periodic-regulatory-disclosure.md | mgmt:capability/periodic-regulatory-disclosure | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/profit-participation-rule-setting.md | mgmt:capability/profit-participation-rule-setting | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/provision-and-liability-accounting.md | mgmt:capability/provision-and-liability-accounting | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/refund-and-credit-issuance.md | mgmt:capability/refund-and-credit-issuance | entry | mgmt:role/billing-operations-specialist |
+| ontologies/management/knowledge-catalog/capabilities/sales-tax-oversight.md | mgmt:capability/sales-tax-oversight | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/shareholder-vote-administration.md | mgmt:capability/shareholder-vote-administration | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/statutory-financial-filing.md | mgmt:capability/statutory-financial-filing | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/supplier-invoice-processing.md | mgmt:capability/supplier-invoice-processing | entry | mgmt:role/payables-specialist |
+| ontologies/management/knowledge-catalog/capabilities/supplier-payment.md | mgmt:capability/supplier-payment | entry | mgmt:role/payables-specialist |
+| ontologies/management/knowledge-catalog/capabilities/tax-assessment-handling.md | mgmt:capability/tax-assessment-handling | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/tax-planning.md | mgmt:capability/tax-planning | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/tax-return-preparation.md | mgmt:capability/tax-return-preparation | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/team-and-consolidated-bookkeeping.md | mgmt:capability/team-and-consolidated-bookkeeping | entry | mgmt:role/financial-controller |
+| ontologies/management/knowledge-catalog/capabilities/team-purchase-payment.md | mgmt:capability/team-purchase-payment | entry | mgmt:role/payables-specialist |
+| ontologies/management/knowledge-catalog/capabilities/team-spend-reporting.md | mgmt:capability/team-spend-reporting | entry | mgmt:role/payables-specialist |
+| ontologies/management/knowledge-catalog/capabilities/term-sheet-negotiation.md | mgmt:capability/term-sheet-negotiation | entry | mgmt:role/investor-relations-officer |
+| ontologies/management/knowledge-catalog/capabilities/treasury-controls-administration.md | mgmt:capability/treasury-controls-administration | entry | mgmt:role/financial-controller |

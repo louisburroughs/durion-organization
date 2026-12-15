@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/work-coordination
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/work-coordination]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -35,14 +36,14 @@ The graph gives the capability no relation to another subdomain. The work it coo
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`).
 - **Contributing:** none is recorded on the capability.
 - **In `tech:journey/team-work-planning-cycle`, stage 5** ("Coordination of dependencies and hand-offs"): the stage's only role is the Work coordinator.
 - The members whose planned work depends on other work, or whose priorities clash, are Technical Team members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, secondary **AI-autonomous**; provider **in-house**. Reason given there: "AI can watch dependencies and prompt hand-offs, but resolving clashes between domains needs members to agree priorities." *Proposed:* the AI-autonomous part is the watching and prompting; everything that changes a record is done in a session a person drives.
 

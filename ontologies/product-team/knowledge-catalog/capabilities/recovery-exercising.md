@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/recovery-exercising
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/recovery-exercising]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -21,8 +22,6 @@ sources:
 
 Rehearsing the product's recovery from backup and from loss of service, and recording whether it met the approved requirements. In the journey "Establishing the product's production environment" it carries out the first recovery rehearsal (stage 4, "Set-up of backups and the first recovery rehearsal"), once Backup and restore operation has set up the backups.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`). The domain map gives the subdomain "Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved. SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing."
@@ -30,8 +29,8 @@ Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:sub
 The graph relates the capability to three other subdomains:
 
 - **DevOps** (Product Team, same domain, which shares a model): source of the backups and the restore procedure ([Backup and restore operation](backup-and-restore-operation.md)).
-- **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan, as a report and never a gate (fourth open register, mgmt4-056 row 3: SRE to Enterprise risk, `mgmt:capability/corporate-continuity-planning`; the row is for the cartographer to draw).
-- **Reliability & observability practices** (Technical Team): source of recovery exercise practices. The context-map row "SRE | observability practices & tooling | Into the Product Team" is to become "reliability and observability practices & tooling" and carries recovery practice (Delivery Practices & Tooling 1).
+- **Enterprise risk** (Management Team): destination of the product's recovery results for the corporate continuity plan, as a report and never a gate (fourth open register, mgmt4-056 row 3: SRE to Enterprise risk, `mgmt:capability/corporate-continuity-planning`).
+- **Reliability & observability practices** (Technical Team): source of recovery exercise practices. The context-map row "SRE | reliability and observability practices & tooling" (two-way) carries recovery practice (Delivery Practices & Tooling 1).
 
 The Management graph also relates `mgmt:capability/backup-and-recovery-requirements-approval` to SRE: "fulfilment of the approved requirements for its product".
 
@@ -44,6 +43,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named on journey stages, without a graph edge to the capability:** Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`, Management Team; "Assuring backup and recovery", stage 8, "Report to corporate continuity").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -65,7 +66,7 @@ How often recovery is rehearsed otherwise is not recorded.
 - The result of a rehearsal, whether recovery met the approved requirements, has been recorded and confirmed by the Site reliability engineer (graph mode reason; stage 7 of `pt:journey/backup-and-recovery-assurance`, "Recording of whether recovery met the requirements").
 - A result that did not meet the requirements stands as a shortfall; correcting it is stage 9 of the assurance journey (Backup and restore operation), not this capability.
 
-The assurance journey's outcome says recovery results are "passed to Enterprise risk"; they go there from SRE as a report, never a gate (fourth open register, mgmt4-056 row 3; open question 2).
+The assurance journey's outcome says recovery results are "passed to Enterprise risk"; they go there from SRE as a report, never a gate (fourth open register, mgmt4-056 row 3; open question 1).
 
 ## Exceptions
 
@@ -104,10 +105,8 @@ Product Team journeys:
 
 ## Open questions
 
-1. **A failed first rehearsal.** Settled on 7 December 2026 (Product Development 6): a product does not serve its first customers without a passed rehearsal and working monitoring, checked in a go-live readiness check in SRE, which is the capability [Go-live readiness check](go-live-readiness-check.md) (mode, provider and entry set in the open register, pt-042 and pt-043).
-2. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and this domain): a row SRE to Enterprise risk carries the results of the team's recovery tests to `mgmt:capability/corporate-continuity-planning`, a report and never a gate, in both teams' maps. Stage 8 of the assurance journey uses this capability (fifth open register, pt5-047, 11 December 2026). Still open: its cross-domain contract and event id (pt5-030).
-3. **The approved requirements are not written** (see [Backup and restore operation](backup-and-restore-operation.md), open question 1).
-4. **Whether a rehearsal may touch production.** A restore overwrites production data and needs the Delivery engineer's approval (Backup and restore operation); whether a rehearsal uses production, a copy or one of SRE's non-production environments is not recorded.
-5. **How often recovery is rehearsed** outside the triggers above.
-6. **Recovery from loss of service.** The graph description names it beside recovery from backup; no journey stage or scenario covers it yet.
-7. **Whether the row "observability practices & tooling" carries recovery exercise practice** from the Technical Team. Settled (Delivery Practices & Tooling 1): it does, renamed "reliability and observability practices & tooling"; the context-map row is not yet renamed.
+1. **Recovery results to Enterprise risk.** Settled (fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and this domain): a row SRE to Enterprise risk carries the results of the team's recovery tests to `mgmt:capability/corporate-continuity-planning`, a report and never a gate, in both teams' maps. Stage 8 of the assurance journey uses this capability (fifth open register, pt5-047, 11 December 2026). Still open: its cross-domain contract and event id (pt5-030).
+2. **The approved requirements are not written** (see [Backup and restore operation](backup-and-restore-operation.md), open question 1).
+3. **Whether a rehearsal may touch production.** A restore overwrites production data and needs the Delivery engineer's approval (Backup and restore operation); whether a rehearsal uses production, a copy or one of SRE's non-production environments is not recorded.
+4. **How often recovery is rehearsed** outside the triggers above.
+5. **Recovery from loss of service.** The graph description names it beside recovery from backup; no journey stage or scenario covers it yet.

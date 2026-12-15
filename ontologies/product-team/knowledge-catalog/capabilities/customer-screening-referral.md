@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-screening-referral
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-screening-referral]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Decisions from review, trade compliance)
@@ -21,7 +22,7 @@ sources:
 
 # Customer screening referral
 
-Passes a prospective customer's details to Compliance for trade screening before the contract is signed or the subscription activated, and acts on the result. (Graph description, reworded under open register pt-066; candidate capability, `props.basis: proposal`.) By decision, the result is a condition of signing and of activation, not of negotiation: terms may be negotiated while a match is pending, a blocked result binds and closes the opportunity, and Sales & customer contracts receives the result; a self-service sign-up waits for a clear result before it is billed (steward survey, Go-to-Market 2).
+Passes a prospective customer's details to Compliance for trade screening before the contract is signed or the subscription activated, and acts on the result. (Graph description, reworded under open register pt-066; candidate capability, `props.basis: proposal`.) By decision, the result is a condition of signing and of activation, not of negotiation: terms may be negotiated while a match is pending, a blocked result binds and closes the opportunity, and the result comes back to Sales & customer contracts; a self-service sign-up waits for a clear result before it is billed (steward survey, Go-to-Market 2).
 
 ## Where it sits
 
@@ -29,12 +30,12 @@ Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subd
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: none recorded in the graph. In the journeys, the Trade compliance officer (`mgmt:role/trade-compliance-officer`, Management Team) screens, and the Regulatory advisor (`bss:role/regulatory-advisor`, Business Support Team) advises at the team's request.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: in-house. Reason (reworded to Go-to-Market 2, open register pt-066): sending prospect details to Compliance and holding signature and activation until the result is clear is rule-driven; acting on an adverse result needs a person. What waits for a clear result is signature, activation and the first billing of a self-service sign-up, not the agreeing of terms (steward survey, Go-to-Market 2).
 
@@ -55,7 +56,7 @@ Settled by a recorded decision:
 - Negotiation may go on while a match is pending; the contract is not signed and the subscription is not activated until the result is clear (steward survey, Go-to-Market 2).
 - A blocked result binds the team, a legal obligation it accepts as it is: the opportunity is closed (steward survey, Go-to-Market 2).
 - A self-service sign-up is screened too, and is not billed until its result is clear (steward survey, Go-to-Market 2).
-- When screening blocks a prospect, Sales & customer contracts tells the prospect one fixed message: Durion cannot go ahead with the sale, with no reason, no screening detail and no result; any question is referred to Compliance; the opportunity is closed (`pt.declined.prospect-blocked-by-screening`). Compliance approves the wording once and Business Support's Legal advises on it; the Product Team does not set it alone (open register pt-023).
+- When screening blocks a prospect, the prospect is told one fixed message from Sales & customer contracts: Durion cannot go ahead with the sale, with no reason, no screening detail and no result; any question is referred to Compliance; the opportunity is closed (`pt.declined.prospect-blocked-by-screening`). the wording is approved once in Compliance, with advice from Business Support's Legal domain; the Product Team does not set it alone (open register pt-023).
 
 Not settled; each is an open question:
 

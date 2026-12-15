@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/ip-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/ip-recording]
 sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, mgmt:rag/organizational-operating-model, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, mgmt:catalog/capability/ip-ownership-and-assignment-approval, bss:catalog/capability/ip-assignment-preparation, bss:catalog/capability/licence-clearance-recording, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)"]
 ---
@@ -19,13 +20,13 @@ Ownership of the assets recorded does not sit here: Durion's intellectual proper
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: IP recorder (`bss:role/ip-recorder`), "Responsibility for recording Durion's intellectual property and its origin ...".
 - Contributing: none in the graph.
-- In `pt:journey/existing-product-ontology-build`, stage 4, the roles named are the Product Team's Catalog steward, Consensus facilitator and TMLU steward; the IP recorder is not named in that stage (Open questions, 4).
+- In `pt:journey/existing-product-ontology-build`, stage 6, the IP recorder is named beside the Catalog steward and the Practitioner researcher.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-autonomous** (secondary: deterministic), **in-house**. "Not legal advice: registering assets and their origin from repositories and contracts is routine capture a role reviews afterwards." An entry stands when it is recorded; the IP recorder reviews entries afterwards. The capability gives no legal advice, so the decision that legal advice comes from a third-party expert service does not govern it.
 
@@ -33,7 +34,7 @@ Candidate, from the graph: **AI-autonomous** (secondary: deterministic), **in-ho
 
 A team creates or acquires software, content, a brand or another asset that may be Durion IP (`bss:journey/ip-recording`, trigger), and Intellectual property support learns of it. How it learns is not decided: "No capability obliges teams to notify Legal of new IP; trigger route not decided" (gap, `bss:journey/ip-recording`, stage 1).
 
-In `pt:journey/existing-product-ontology-build`, stage 4, "Setup of the bundle, its prefix and its stewards": a Product Team sets up the ontology bundle of a product it already runs. The curated catalog is "proprietary business intellectual capital by default, subject to rights, licensing and explicit publication decisions" ([guidelines rule 15 and guide 3](../../../../guidelines/product-ontology/03-knowledge-authority.md), Established; operating model, "Change control and intellectual capital").
+In `pt:journey/existing-product-ontology-build`, stage 6, "Marking of historical and superseded material": after the inventory of a product it already runs (stage 5), a Product Team gives notice of its ontology bundle (pt-080). The curated catalog is "proprietary business intellectual capital by default, subject to rights, licensing and explicit publication decisions" ([guidelines rule 15 and guide 3](../../../../guidelines/product-ontology/03-knowledge-authority.md), Established; operating model, "Change control and intellectual capital").
 
 ## Ends when
 
@@ -67,7 +68,7 @@ No law is stated. Whether an asset a team member creates belongs to Durion, and 
 
 ## Used by
 
-- `pt:journey/existing-product-ontology-build`, stage 4, "Setup of the bundle, its prefix and its stewards" (the specification and contract are written for this journey)
+- `pt:journey/existing-product-ontology-build`, stage 6, "Marking of historical and superseded material" (the specification and contract are written for this journey)
 - `pt:journey/initial-ontology-establishment`, stage 3, same stage name
 - `bss:journey/ip-recording`, stages 2, "Check of origin and ownership clauses", and 3, "Recording of the asset"
 - `bss:journey/ip-assignment`, stages 1, "Identification of the IP to assign", and 4, "Update of the IP record"
@@ -89,8 +90,7 @@ No law is stated. Whether an asset a team member creates belongs to Durion, and 
 
 1. *Closed by Legal 16 and conflict 11:* Product portfolio management owns the IP and approves registrations and assignments; Durion's IP record is one record, kept in Intellectual property support for it, with no second register. The Management capability's mode reason ("the IP register is kept by rule" in Product portfolio management), `mgmt.undecided.ip-record-holder` and the Corporate secretary's "Record of executed IP assignments" now state an old position or need to feed this one record (listed for `mgmt-strategy-governance`).
 2. *Partly closed by Product Ontology 15 (7 December 2026, Product Team):* a product's ontology bundle is recorded as Durion IP by notice after the inventory, and updated when its origin changes; the governing team authorizes reuse inside Durion, with Intellectual property support advising. By what route the notice reaches Intellectual property support is still open (gap, `bss:journey/ip-recording`, stage 1).
-3. *Closed by Product Ontology 15:* recording follows the inventory. *Stage decided by pt-080 (9 December 2026):* in `pt:journey/existing-product-ontology-build` the `uses` edge to this capability moves from stage 4 to stage 6, "Marking of historical and superseded material", after the inventory at stage 5; no stage is added. The graph change is listed in `apply/bss-legal.md`. The notice is updated by this capability itself when an origin changes.
-4. **The IP recorder is not named in stage 4** of the journey, though it is the accountable role.
+3. *Closed by Product Ontology 15:* recording follows the inventory. *Stage decided by pt-080 (9 December 2026):* in `pt:journey/existing-product-ontology-build` the `uses` edge to this capability moves from stage 4 to stage 6, "Marking of historical and superseded material", after the inventory at stage 5; no stage is added. The notice is updated by this capability itself when an origin changes.
 5. **No context-map row** carries a notice of a new asset from a Product Team to Intellectual property support, the licences of the team's RAG sources, or the record (or a report of it) to Product portfolio management. The only rows are "IP clauses" from Contract support (inside Legal) and "IP assignments for approval".
 6. **What an origin holds.** The graph says "where they came from", from "repositories and contracts". Whether it names the team, the material, the contracts, the people who created the asset, is not recorded. A person who created the asset would be personal data; which subdomain holds it is not recorded.
 7. **What follows a wrong entry** found at the IP recorder's review, and how often entries are reviewed.

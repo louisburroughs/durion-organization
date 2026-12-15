@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/vacancy-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/vacancy-definition]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -27,13 +28,13 @@ The graph relates the capability to no subdomain other than its own.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`tech:role/membership-coordinator`).
 - **Contributing:** none in the graph.
 - **In `tech:journey/member-hiring`, stage 3:** Consensus facilitator (`tech:role/consensus-facilitator`), Membership coordinator, and the Management Team's People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 

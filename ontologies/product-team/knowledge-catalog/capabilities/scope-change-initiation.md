@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/scope-change-initiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/scope-change-initiation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,8 +24,6 @@ sources:
 
 Recognising when an improvement changes the product's scope and starting that change with the domain model (graph description). In the journey "Changing the product's scope" it is stage 1, "Recognition of a scope change".
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product roadmap & improvement**, in the Product Team's **Product Evolution** domain (`pt:subdomain/product-roadmap-improvement`). The domain map gives the subdomain "Improving the product within its existing scope, informed by strategy, feedback and analysis"; a change that goes beyond that scope is what this capability recognises.
@@ -44,6 +43,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Changing the product's scope", stage 1:** Roadmap steward. **In "Remodeling the domain for a change of scope", stage 1 ("Receipt of the scope change"):** Roadmap steward and Domain modeler.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

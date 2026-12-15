@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/service-credit-and-refund-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/service-credit-and-refund-decisions]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer success & accounts; Decisions from review, credits and refunds, the team pricing limit, Business Support's advice)
@@ -39,13 +40,13 @@ Customer success & accounts subdomain, Customer Experience domain, Product Team:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer success partner (`pt:role/customer-success-partner`).
 - Contributing: Support specialist (`pt:role/support-specialist`): "Case facts behind a credit or refund request".
 - In the journeys, the Contract counsel (`bss:role/contract-counsel`), the Service credit financial advisor (`bss:role/service-credit-financial-advisor`) and the Billing operations specialist (`mgmt:role/billing-operations-specialist`) act in the capabilities this one calls on or hands to.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can assess the case and recommend within the pricing limit, but giving up revenue needs an accountable person's approval.
 
@@ -64,10 +65,10 @@ Settled by a recorded rule or decision:
 - No separate limit applies to credits and refunds: they fall under the team pricing limit ([credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 2).
 - The team issues nothing itself: the decided credit or refund is issued through central billing in Revenue collection & billing operations (same rule, point 3). There it arrives as a fact and is not weighed again ([Refund and credit issuance contract](../../../management/knowledge-catalog/contracts/refund-and-credit-issuance.md), guarantee 4).
 - Business Support's advice, on what the contract obliges and on the financial effect, is advice: the team decides, with or without it (same rule, point 4; [Financial advice is advisory](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md); the [cross-domain contract for the contract advice](../../../business-support/knowledge-catalog/contracts/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges.md), Permitted interactions).
-- The team does not set, change or waive the team pricing limit: Governance sets it ([pricing rule](../policies/prices-and-plans-within-the-team-pricing-limit.md), point 2).
+- The team does not set, change or waive the team pricing limit: it is set in Governance ([pricing rule](../policies/prices-and-plans-within-the-team-pricing-limit.md), point 2).
 - What the signed contract and its promised service levels oblige is read from the customer contract register ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
 - There is no customer credit in the sense of paying later: fees are paid by card on file or prepayment (domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?"). A service credit is not that.
-- **The limit is checked once.** A credit or refund is checked by the one limit check against the value published in the service catalog; above the limit the team may plan it, but the Management Team decides it, as for signature (steward survey, Finance 11): the team sends a request to Governance, which approves that one credit or refund as a recorded exception, or declines it, in Above-limit price decision (`mgmt:capability/above-limit-price-decision`), without changing the limit (open register pt-022; Strategy & Governance 5; open register 2, Q-093, confirmed by The Board on 10 December 2026). The request goes by its own command, Governance answers with one event for approved or declined, and the recorded exception travels with the credit or refund to central billing on the existing contract; the CEO decides and the Corporate secretary records the exception (open register 3, pt3-025, mgmt3-047, R-31).
+- **The limit is checked once.** A credit or refund is checked by the one limit check against the value published in the service catalog; above the limit the team may plan it, but the Management Team decides it, as for signature (steward survey, Finance 11): the team sends a request to Governance, where that one credit or refund is approved as a recorded exception, or declined, in Above-limit price decision (`mgmt:capability/above-limit-price-decision`), without changing the limit (open register pt-022; Strategy & Governance 5; open register 2, Q-093, confirmed by The Board on 10 December 2026). The request goes by its own command, the answer comes back from Governance as one event, approved or declined, and the recorded exception travels with the credit or refund to central billing on the existing contract; the CEO decides and the Corporate secretary records the exception (open register 3, pt3-025, mgmt3-047, R-31).
 - **How it is measured and the value** (draft, The Board, 10 December 2026; open register 3, P-64 and P-31): the amount plus every other discretionary credit or refund to the same customer in the last 12 months, contractual credits excluded; within the limit up to one month's fees, with an upper dollar cap the Management Team sets (K-18) ([credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), points 5 and 6).
 - **What "one month's fees" means** (draft, The Board, 11 December 2026; open register 4, P-17): the customer's current recurring fee for one month on the day of the request, after any agreed discount and before sales taxes; for a yearly plan, one twelfth of the yearly fee for the current plan year; only the product the credit concerns; one-off fees left out ([credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 9).
 - **The dollar cap** (draft, The Board, 11 December 2026; open register 4, P-03): the same figure that caps a team's single purchase caps one customer's credits and refunds over 12 months: the lower of 10% of the team's yearly budget and 2.5% of the company's annual operating budget, reviewed by the Management Team with each yearly budget. Its dollar amount is not known until those budgets are approved ([credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 10).

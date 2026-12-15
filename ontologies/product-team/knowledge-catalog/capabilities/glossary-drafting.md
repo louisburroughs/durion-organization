@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/glossary-drafting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/glossary-drafting]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -29,12 +30,12 @@ Domain modeling & context mapping subdomain, Product Ontology domain, Product Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Domain modeler (`pt:role/domain-modeler`).
 - Contributing: Practitioner researcher (`pt:role/practitioner-researcher`), "evidence of usage and synonyms"; Education content author (`pt:role/education-content-author`), "terms as customers meet them in help content"; Catalog steward (`pt:role/catalog-steward`), "preparation of terms for approval".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI drafts terms, definitions and synonyms from evidence well; each draft entry needs a person's review before it goes forward for approval."
 
@@ -66,6 +67,7 @@ Not settled (open questions):
 
 - [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft): a drafted term is a proposal, not approved meaning.
 - Guidelines rules 2 and 5 (*Established*, `guidelines/product-ontology/README.md`); guide 8, step 8 (how-to guide; the terms-by-language and identifier-format columns are *Proposed*). No catalog entry restates them.
+- Approved engineering principles (Technical Team): EP-DOM-02 and EP-DOM-07 (`engineering-principles-domain-modelling.md`); EP-AI-08 (`engineering-principles-ai.md`; its Product Teams line binds once `pt-product-ontology` agrees).
 
 ## Used by
 

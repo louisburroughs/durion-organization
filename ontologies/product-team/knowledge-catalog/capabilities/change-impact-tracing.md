@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/change-impact-tracing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/change-impact-tracing]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -25,8 +26,6 @@ sources:
 
 Tracing what a change of meaning affects across contracts, code, help content and positioning.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`). The domain map gives the subdomain "The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact." (A subdomain says where the responsibility lives; it does not act.)
@@ -37,13 +36,13 @@ Product ontology guidelines, guide 3, Change control (Established), places the s
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Catalog steward (`pt:role/catalog-steward`): "tracing the impact of each change" is in the role's description.
 - **Contributing:** Contract and tool curator (`pt:role/contract-and-tool-curator`): "Effect on contracts, permissions and MCP tools". Education content author (`pt:role/education-content-author`): "Effect on help content and training". Product marketer (`pt:role/product-marketer`): "Effect on positioning and marketing material".
 - **In `pt:journey/external-change-into-roadmap`, stage 2** ("Assessment of the effect on the product"), the journey names the Product engineer, the Site reliability engineer and the Roadmap steward. None of the three has a graph edge to this capability, and the Catalog steward is not named at the stage (open question 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-autonomous, with deterministic as the secondary mode; **provider** in-house. Reason given there: "Tracing follows graph edges and text references without a decision per case; a role reviews the impact reports and missed links afterwards."
 

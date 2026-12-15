@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/vacancy-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/vacancy-definition]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -23,7 +24,7 @@ sources:
 
 Describing the role the team needs to fill; the role description is agreed inside the team's consensus to open the vacancy, which the team opens within the published corporate hiring procedures once the hire fits its existing budget (steward survey, Management 1 and 3; decisions of 5 December 2026; open register, pt-063). Nothing is asked of Talent acquisition. It is the Product Team's step between agreeing to open a vacancy and looking for candidates.
 
-This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Product Team's own. Nothing here is agreed until its steward approves it.
+This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Product Team's own.
 
 ## Where it sits
 
@@ -33,13 +34,13 @@ The graph relates the capability to no other subdomain.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`).
 - **Contributing:** the graph names none for this capability.
 - **In the hiring journey, stage 3:** Consensus facilitator (`pt:role/consensus-facilitator`), Membership coordinator, and People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`, Management Team) are the stage's roles.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/commitment-matching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/commitment-matching]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -22,7 +23,7 @@ sources:
 
 Matching planned work to the commitments the Management Team's members have made. In *Handing over a departing Management Team member's responsibilities* it is where the team's replanned work, including the departing member's open commitments, is matched to the members who remain.
 
-The capability rests on the domain map (graph `basis: map`): the Project management row reads "Planning and coordinating the team's own work, matching it to members' commitments and tracking progress". Nothing in this entry is agreed until its steward approves it.
+The capability rests on the domain map (graph `basis: map`): the Project management row reads "Planning and coordinating the team's own work, matching it to members' commitments and tracking progress".
 
 ## Where it sits
 
@@ -32,14 +33,14 @@ The graph relates the capability to **Responsibilities & TMLUs** (same domain): 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team work coordinator (`mgmt:role/management-work-coordinator`).
 - **Contributing:** Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`): "Source of members' responsibilities and commitments".
 - **In `mgmt:journey/mgmt-member-departure-handover`, stage 5:** the work coordinator.
 - The member whose commitment is matched confirms what the member takes on (graph mode reason). The graph has no role for a member as such, so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "Matching work to recorded commitments is largely mechanical, but each member confirms what they take on."
 

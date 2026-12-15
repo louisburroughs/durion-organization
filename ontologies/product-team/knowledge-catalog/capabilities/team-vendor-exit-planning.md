@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/team-vendor-exit-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/team-vendor-exit-planning]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -32,13 +33,11 @@ sources:
 
 Assessing how far the product depends on each of the team's own vendors and preparing how to replace one, including a second source and the return of data. In the journey "Financial wind-down of a retired, sold or transferred product" it is used at the stage where the product's suppliers are settled and cards withdrawn.
 
-This is a candidate capability (`props.status: candidate`, `props.basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map: "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
 
-The graph relates the capability to five subdomains outside its own. Two of these edges are to be removed (open register 2, Q-061 option A and Q-062, second confirmation cycle, 10 December 2026): the edge to **Procurement**, since the boundary stays in precondition 2, guarantees 3 and 7 and the `governed_by` edge to `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, and the edge to **Enterprise risk**, since a team vendor's risk reaches it only inside the team's one risk report (L3). Both bullets are kept below for the record until the graph changes. The graph also gains `pt:capability/vendor-data-recovery` `requires` this capability (The Board's answer C-26, item 4).
+The graph relates the capability to three subdomains outside its own (Vendor management, SRE, Automation & agent tooling). Its edges to Procurement and Enterprise risk were removed (open register 2, Q-061 option A and Q-062; L3); both are explained below for the record. `pt:capability/vendor-data-recovery` `requires` this capability (The Board's answer C-26, item 4).
 
 - **Vendor management** (Business Support Team): vendor-management advice, over the context-map row "Purchasing & outside services | sourcing and vendor advice | Into the Product Team".
 - **Procurement** (Management Team): "the vendors every product depends on, with their supplier risk and exit planning". The context-map row "Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team" carries the contracts; no row carries supplier risk or exit plans either way (open question 4). For a team's own vendor nothing goes to Procurement: decided 10 December 2026 (pt2-005), stage 5 of `pt:journey/team-vendor-exit` no longer uses `mgmt:capability/supplier-risk-and-exit-planning`; it becomes "Input to the team's risk report" and uses `pt:capability/team-risk-reporting` only, and the journey hands to "Management: Enterprise risk, through pt:capability/team-risk-reporting".
@@ -59,6 +58,8 @@ Candidates from the graph. None is agreed.
 - **In "Financial wind-down of a retired, sold or transferred product", stage 3:** Team purchasing coordinator, beside the Payables specialist (Management Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

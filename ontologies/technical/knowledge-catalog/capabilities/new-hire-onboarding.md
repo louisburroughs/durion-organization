@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/new-hire-onboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/onboarding-guide
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/new-hire-onboarding]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; scope decision "Production operations"; Decisions from review, lab environments)
@@ -34,19 +35,19 @@ Onboarding & capability assessment subdomain, Talent Development domain, Technic
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Onboarding guide (`tech:role/onboarding-guide`).
 - Contributing: Capability assessor (`tech:role/capability-assessor`; initial capability assessment during onboarding); Talent pathway steward (`tech:role/talent-pathway-steward`; mentor assignment at the end of onboarding).
 - In the journey *Employing a person a team has selected* (`mgmt:journey/new-hire-employment`, stage 9), the Management Team's People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) hands the employee to the team and the Onboarding guide receives them.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: welcoming someone and building trust needs a person; lab access and setup steps can be scripted.
 
 ## Starts when
 
-The Management Team hands a new hire to the Technical Team as an employee for onboarding (`mgmt:journey/new-hire-employment`, stage 9; `mgmt:catalog/contract/new-hire-intake`, guarantee 6), or a developing employee is proposed for the Technical Team by themselves or their team, with their consent (both context maps: "new hires placed"; "New hires and developing employees placed in the Technical Team"); in either case only once the Technical Team has admitted the person by consensus (Talent Development 7). The graph has no admission stage before onboarding yet.
+The Management Team hands a new hire to the Technical Team as an employee for onboarding (`mgmt:journey/new-hire-employment`, stage 9; `mgmt:catalog/contract/new-hire-intake`, guarantee 6), or a developing employee is proposed for the Technical Team by themselves or their team, with their consent (both context maps: "new hires placed"; "New hires and developing employees placed in the Technical Team"); in either case only once the Technical Team has admitted the person by consensus (Talent Development 7). In the graph, admission is stage 1 of `tech:journey/new-hire-onboarding-and-assessment` (`tech:capability/placed-person-admission`).
 
 ## Ends when
 
@@ -97,7 +98,7 @@ Settled by the domain map:
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* placement alone does not make a member; the team admits by consensus, with no comparison, after the role holder decides the placement (conflict 7), and onboarding follows. *Closed (leftover L1, 9 December 2026):* `tech:capability/placed-person-admission` in Membership & hiring records the admission and the decline. Still open: the graph's admission stage and context-map row, for the knowledge steward and the cartographer.
+1. *Closed (Talent Development 7):* placement alone does not make a member; the team admits by consensus, with no comparison, after the role holder decides the placement (conflict 7), and onboarding follows. *Closed (leftover L1, 9 December 2026):* `tech:capability/placed-person-admission` in Membership & hiring records the admission and the decline. Still open: the context-map row, for the cartographer.
 2. When onboarding ends. The capability's description ends it when the person works in the lab environment; the Onboarding guide role's description runs "until a mentor and development plan are in place"; the graduate-intake journey's outcome has "an assessment scheduled and an onboarding guide assigned". No source settles it, so no state model was written.
 3. What the Management Team hands over at stage 9 (which facts about the person, in what form). `mgmt:catalog/contract/new-hire-intake` leaves the same point open on its side, and its cross-domain contract covers Product Teams only; no cross-domain contract carries the context-map row "new hires placed" to the Technical Team.
 4. How far "Personal data stays inside this domain" (Human Resources) reaches: which facts about a placed person the Technical Team may hold during onboarding, and where it holds them.

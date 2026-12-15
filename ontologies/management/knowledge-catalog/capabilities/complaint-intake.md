@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/complaint-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/complaint-intake]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -44,8 +45,6 @@ From the graph's `relates_to` edges:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Employee relations investigator (`mgmt:role/employee-relations-investigator`).
 - **Contributing:** Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`), "Protection and support of the complainant from intake onward".
 - **In the journeys:** the Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`) at stage 1 of *Handling a wage complaint* (with Employee HR enquiries), and at stage 3 of *Answering an employee's HR question*, where an enquiry that is a complaint is passed on.
@@ -53,6 +52,8 @@ Candidates from the graph; none is agreed.
 The Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint (third open register, R-25, mgmt3-102, The Board, 10 December 2026). Both capabilities are owned by that role; the gap in `mgmt:journey/conduct-complaint`, stage 2, can be closed in the graph (steward).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with a deterministic secondary mode; provider **in-house**. Reason given there: "Recording and routing are programmable, but people raising a complaint need a person they can trust to receive it." So a person receives every complaint; an AI agent may help record it and check its route only in a session that person drives.
 
@@ -86,12 +87,12 @@ Settled by a source:
 - **Protection starts at intake**: the person who raised the complaint is handed to Organizational well-being for protection once, when the complaint is received (steward survey Human Resources 5).
 - **Someone other than the investigator decides the outcome** (steward survey Human Resources 5); intake decides nothing.
 - **A person at intake who is named in the complaint** never takes it: the Employee relations investigator takes it, never a holder named in it (third open register, R-25).
+- **Every holder of the Employee relations investigator role is named in the complaint:** the Outside employee relations investigator takes it (fourth open register, R-02).
 
 Not settled; each is an open question:
 
 - What a complaint holds and in what form it is received (open question 1).
 - Who says that a matter is a peer disagreement rather than a complaint (open question 5).
-- Who takes the complaint when every holder of the Employee relations investigator role is named in it (open question 4).
 - A complaint withdrawn by the person who raised it (open question 6).
 
 ## Rules it depends on
@@ -124,7 +125,7 @@ A complaint is personal data about at least two people: the person who raised it
 
 1. **What a complaint holds and in what form** it is received is not recorded.
 2. **Closed** (third open register, R-25, The Board, 10 December 2026): the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint.
-3. **Closed** (steward survey Human Resources 5): former employees, applicants and contractors may complain. The graph's description ("from employees in any team") states the old scope.
+3. **Closed** (steward survey Human Resources 5): former employees, applicants and contractors may complain.
 4. **A person at intake who is named in the complaint: closed** (R-25; fourth open register, R-02, The Board, 11 December 2026): a holder named in the complaint never takes it. When every holder of the role is named, the complaint concerns Management Team members: the Corporate secretary receives it through management member complaint intake, an outside employee relations investigator engaged through Procurement investigates it, and the CEO and the CTO decide the outcome jointly, or the board where either is named (contract guarantee 14). "C-level executive" means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049).
 5. **Complaint or disagreement.** Peer disagreements are offered conflict coaching (steward survey Human Resources 5). No rule says who decides that a matter is a disagreement, and no context-map row links Employment & separation with Conflict coaching & advice (listed in the knock-on notes).
 6. **A withdrawn complaint**: what happens is not recorded.

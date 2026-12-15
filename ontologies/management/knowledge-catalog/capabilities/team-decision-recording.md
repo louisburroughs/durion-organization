@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-decision-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-decision-recording]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -23,8 +24,6 @@ Keeping the Management Team's decision record: the store of its decisions and th
 
 **Kept and narrowed (conflict 8, A; Board, 9 December 2026).** Recording a team's own consensus outcome is one act: the outcome, made in [Consensus decision-making](consensus-decision-making.md), is itself the entry in the decision record, with a stable id, and no separate recording step follows (steward survey decision, Team Management 1). This capability is not folded or retired. It holds the record: the store, stable ids, entries for binding decisions received from outside the team, correction on the record, and reopening only by consensus. It does not draft or confirm a record of the team's own outcome. The Product Team's Team decision record is unchanged (needs agreement from `pt-management`, which gave it).
 
-Nothing here is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Consensus decisions & escalation**, in the Management Team's **Team Management** domain: "Making the Management Team's own collective decisions by consensus" (domain map). The subdomain says where the responsibility sits; it does not act.
@@ -38,14 +37,14 @@ It is not the corporation's own records. Board minutes and resolutions sit in Go
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`), described there as running the team's consensus process "without authority over members", including "recording the outcome".
 - **Contributing:** Management Team work coordinator (`mgmt:role/management-work-coordinator`): "Conversion of recorded decisions into planned work".
 
 The facilitator is accountable for the record being kept, not for the content of any decision. The decisions belong to the members.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, decided by The Board on 9 December 2026 (open register mgmt-064): mode **AI-assisted**, with a secondary mode **deterministic** (stable ids, the store and the reopening rules); provider **in-house**. Reason: "AI can help a person enter a binding decision received from outside the team and prepare a correction; a person enters or approves each; the team's own outcome is already the entry (Team Management 1) and is not drafted here." The earlier graph mode, AI-led and human-approved, spoke of drafting and confirming an own outcome, which now belongs to Consensus decision-making. A person still approves each entry and correction. The graph change is listed in the apply notes.
 
@@ -106,7 +105,7 @@ Whether a record holds personal data depends on the decision. The agreement of a
 6. **Retention period.** The retention schedule reaches the team's decision record, but no period for it is recorded, and the schedule's content is not in the repository.
 7. **No context-map row carries the retention schedule or a legal hold** from Records management & retention (Business Support Team) to Consensus decisions & escalation. The rows for legal holds run from Disputes & claims and Compliance out to the Business Support Team, as requests.
 8. **No context-map row carries the recorded decision** from Consensus decisions & escalation to the domain whose matter was decided. In this journey that is Human Resources (Talent acquisition, where the people strategy and the workforce plan sit).
-9. *Settled (steward survey decision, Team Management 1; conflict 8, A):* one act. The consensus outcome is the entry; this capability is kept and narrowed to the record, not folded. Graph change needed: an edge from Consensus decision-making to this capability (`triggers` or `requires`, to confirm).
+9. *Settled (steward survey decision, Team Management 1; conflict 8, A):* one act. The consensus outcome is the entry; this capability is kept and narrowed to the record, not folded. The graph has the edge: Consensus decision-making `triggers` this capability.
 10. **Decisions as work to plan.** The graph names Project management as "destination of decisions as work to plan", in the same domain. What passes (the whole record or the work it implies) is not recorded; `mgmt:journey/mgmt-work-planning-cycle` only lists both capabilities in its first stage.
 11. **Matters left undecided.** Whether the record also shows that a matter is undecided, or has gone to coaching or to the CEO or the CTO, is not recorded.
 12. **Three names for one thing.** The Product Team has *Team decision record*, Business Support *Team decision log* and the Management Team *Team decision recording*. For the Management Team the capability stays, narrowed to the record (conflict 8, A); the other teams' capabilities are theirs.

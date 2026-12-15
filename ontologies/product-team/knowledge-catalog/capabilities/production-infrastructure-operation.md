@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/production-infrastructure-operation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/production-infrastructure-operation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -20,8 +21,6 @@ sources:
 # Production infrastructure operation
 
 Running the product's production hosting and services, including its cloud and technology providers and access to them. In the journey "Transferring a product to successors or another team" it keeps production running while operation passes to the receiving team, and it is where the access the receiving team's members need is asked for (stage 3).
-
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -43,6 +42,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named on the journey stage, without a graph edge to the capability:** Access administrator (`bss:role/access-administrator`, Business Support Team; "Transferring a product", stage 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -94,7 +95,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 - Business Support's security and privacy policies and Management-approved standards are constraints the team accepts as they are (context-map design principle 3). The Product Team "also meets the approved backup and recovery requirements" (Decisions from review); backup is a separate capability.
 - Purchases stay within the team budget (context-map row "spend within budget"): hosting and services are bought through Purchasing & outside services, not here.
 
-Which changes to production need the role's approval when infrastructure "runs itself" is settled (third open register, pt3-047, 10 December 2026; open question 3): an automatic adjustment inside approved limits needs no approval.
+Which changes to production need the role's approval when infrastructure "runs itself" is settled (third open register, pt3-047, 10 December 2026; contract guarantee 10): an automatic adjustment inside approved limits needs no approval.
 
 ## Used by
 
@@ -128,9 +129,7 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 1. **Access during a transfer.** Both teams hold access for an overlap (Product Evolution 14 and 15). The overlap ends when the receiving team has carried one full on-call rotation alone without calling the handing-over team, and at the latest 30 days after the hand-over is confirmed; then the handing-over members' access is removed (third open register, P-54, pt3-059, 10 December 2026; contract guarantee 9). Still open: which team's Delivery engineer approves the receiving members' access requests. For the steward.
 2. **Stage 3 names a Business Support role and no Business Support capability.** "Transfer of operation and access" lists the Access administrator, yet neither Access provisioning nor Access revocation is among the stage's capabilities (they are in `pt:journey/production-access`, stages 2 and 5). For the steward.
-3. **Which changes to production need the role's approval.** The graph says infrastructure "runs itself" and that "changes to production and to access need a role's approval". Settled (third open register, pt3-047, 10 December 2026): an automatic adjustment inside approved limits (for example of capacity) needs no approval; a change outside them does (contract guarantee 10). `pt.undecided.production-change-approval-scope` is retired. Whether automatic adjustment belongs here or in Capacity and cost planning stays that capability's open question 6.
-4. **Whether provider accounts and arrangements pass with the product**, and whether that is this capability, Team vendor management (stage 4) or Product handover. Needs agreement from `pt-finance` and `pt-product-evolution`.
-5. **The access policy is not written** (`bss:catalog/policy/access-follows-access-policy`, open question 1), so which access to production a role carries, and what counts as privileged, is not recorded. Needs agreement from `bss-data-management-security`.
-6. **Where granting access sits.** The Management context map says "staff access to any company system sits in Workplace technology & support"; the Business Support domain map puts granting access across Durion in Identity & access management. This entry follows the graph edge and the "access requests" row (Identity & access management). See Cross-team conflicts in the run's notes.
-7. **Critical accounts.** `pt:journey/production-access`, stage 3, records critical accounts for break-glass through Key dependency tracking and the Management Team's custody. Whether a transfer requires that record to be renewed is not recorded.
-8. **What is told to the Management Team.** The context map carries "delivery risk" from DevOps out to the Management Team; whether a transfer of operation is such a risk to report is not recorded.
+3. **Whether provider accounts and arrangements pass with the product**, and whether that is this capability, Team vendor management (stage 4) or Product handover. Needs agreement from `pt-finance` and `pt-product-evolution`.
+4. **The access policy is not written** (`bss:catalog/policy/access-follows-access-policy`, open question 1), so which access to production a role carries, and what counts as privileged, is not recorded. Needs agreement from `bss-data-management-security`.
+5. **Critical accounts.** `pt:journey/production-access`, stage 3, records critical accounts for break-glass through Key dependency tracking and the Management Team's custody. Whether a transfer requires that record to be renewed is not recorded.
+6. **What is told to the Management Team.** Periodic delivery risk goes from DevOps to Project management as an input to the team's risk report (open register 2, confirmation 10); whether a transfer of operation is such a risk is not recorded.

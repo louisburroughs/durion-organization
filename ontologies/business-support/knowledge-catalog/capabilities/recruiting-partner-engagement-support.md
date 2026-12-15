@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/recruiting-partner-engagement-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/recruiting-partner-engagement-support]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-074)]
 ---
@@ -17,12 +18,12 @@ Recruiting partner sourcing, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/recruiting-partner-liaison`.
 - Contributing: none recorded on the capability. In `bss:journey/recruiting-partner-engagement` the contract stage also lists `bss:role/contract-counsel`, `bss:role/delegated-contract-signatory` and `pt:role/team-purchasing-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Agreeing terms with a partner is negotiation and relationship work for a person; AI prepares drafts and comparisons, and Legal supports the contract."
 
@@ -51,7 +52,7 @@ No rule entry of People Enablement's own. This capability depends on rules that 
 
 ## Used by
 
-- `pt:journey/member-hiring`, stage 4, "Sourcing and preliminary screening of candidates"
+- `pt:journey/member-hiring`, stage 4, "Sourcing of candidates and application intake"
 - `bss:journey/recruiting-partner-engagement`, stage 5
 - `bss:journey/new-team-hiring-readiness`, stage 4
 - `bss:journey/recruiting-partner-sourcing-advice`, stage 4

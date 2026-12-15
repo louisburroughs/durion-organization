@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/conduct-and-conflict-of-interest-application
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/conduct-and-conflict-of-interest-application]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -41,14 +42,14 @@ The graph relates the capability to two Management Team subdomains:
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Consensus facilitator (`tech:role/consensus-facilitator`). The role convenes and facilitates the team's consensus decisions "without authority over members" (graph); it is accountable for the code and the rule being applied in a decision, not for a member's declaration, which is the member's own.
 - **Contributing:** none in the graph.
 - **Acting for themselves:** the team's members. A member declares an interest and stands aside personally. The graph has no role for "a member of the team" (Open questions 9).
 - **In `tech:journey/conflict-of-interest-declaration`, stage 3, from the Management Team:** Employee relations investigator (`mgmt:role/employee-relations-investigator`), for a conduct complaint.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Declaring an interest and standing aside is a personal act of integrity and trust between members that AI cannot perform."
 

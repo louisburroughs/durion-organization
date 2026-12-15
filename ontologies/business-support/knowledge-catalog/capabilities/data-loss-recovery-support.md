@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/data-loss-recovery-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/data-loss-recovery-support]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Data governance & stewardship and Privacy & data protection; Decisions from review, who owns customer data lost or corrupted inside a product without a security breach, and which Business Support subdomain helps)
@@ -33,12 +34,12 @@ The graph relates the capability to the Product Team's SRE, "restoration of the 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Data steward (`bss:role/data-steward`).
 - Contributing: Security incident responder (`bss:role/security-incident-responder`), "Confirmation that no security incident lies behind the loss, or takeover if one does"; Privacy officer (`bss:role/privacy-officer`), "Participation when personal data is involved, including the notification-duty check".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "Each loss differs and needs a person working with the Product Team on ownership and restore state; AI helps reconstruct and draft." So no step runs without a person.
 
@@ -74,8 +75,6 @@ Not settled; each is an open question:
 ## Used by
 
 - Per the graphs: `bss:journey/non-breach-customer-data-loss` (2, 3 and 7), `pt:journey/customer-data-loss` (3), `mgmt:journey/customer-data-loss-risk-report` (1).
-- The graph still uses it at stage 4 of `bss:journey/vendor-dependency-preparation`; that use is to be removed (Procurement Advisory 8; a graph change for the Business Support knowledge steward).
-
 ## Specification
 
 [`../specifications/data-loss-recovery-support.feature`](../specifications/data-loss-recovery-support.feature)
@@ -90,10 +89,8 @@ Nothing in the RAG covers a business's duties when customer data is lost or corr
 
 ## Open questions
 
-1. **Its part in vendor dependency preparation.** Decided (Procurement Advisory 8): it leaves stage 4; exit and data-return terms sit in Vendor management advice with Contract support.
-2. **The account to Enterprise risk.** The graph makes Enterprise risk the "destination of the Product Team's report"; no context-map row carries the account from Data governance & stewardship, and the Product Team's map has no row to Enterprise risk for it either. Whether the help ends with a draft handed to the team is *Proposed* here.
-3. **"Who owns it"** for customer data. Decided (Data Management & Security 16): the Product Team (see Exceptions).
-4. **What starts the help**: whether the team must ask, or whether every non-breach loss reported by a team reaches Data governance & stewardship. The context-map row is "Out to the team", a service.
-5. **Who approves a restore** during a customer data loss (`pt.undecided.restore-approver-in-incident`, Product Team): outside this capability, but the state to restore it establishes feeds it.
-6. **The notice to affected customers** sits in the Product Team's Customer support (graph edge); whether this capability helps draft it is not recorded.
-7. **The record of the help**: what is kept, by whom, for how long.
+1. **The account to Enterprise risk.** The graph makes Enterprise risk the "destination of the Product Team's report"; no context-map row carries the account from Data governance & stewardship, and the Product Team's map has no row to Enterprise risk for it either. Whether the help ends with a draft handed to the team is *Proposed* here.
+2. **What starts the help**: whether the team must ask, or whether every non-breach loss reported by a team reaches Data governance & stewardship. The context-map row is "Out to the team", a service.
+3. **Who approves a restore** during a customer data loss (`pt.undecided.restore-approver-in-incident`, Product Team): outside this capability, but the state to restore it establishes feeds it.
+4. **The notice to affected customers** sits in the Product Team's Customer support (graph edge); whether this capability helps draft it is not recorded.
+5. **The record of the help**: what is kept, by whom, for how long.

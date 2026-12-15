@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/innovation-packaging
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/innovation-packaging]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Packaging & dissemination; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
   - ontologies/technical/domain-models/context-map.md (Generalization & validation to Packaging & dissemination, "validated innovations"; Packaging & dissemination to Reusable frameworks & components, "reusable components"; Shared semantic model registry to Packaging & dissemination, "shared models for reuse"; Product Teams, "Packaging & dissemination | packaged reusable assets | Out to the team")
   - ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling, stage 5; Packaging and releasing a validated innovation, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/cross-context-validation
@@ -33,13 +34,13 @@ Packaging & dissemination subdomain, Experimentation & Innovation domain, Techni
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Innovation disseminator (`tech:role/innovation-disseminator`), who approves each package before release (graph mode reason).
 - Contributing: Innovation generalizer (`tech:role/innovation-generalizer`), "Hand-over of the validated, generalized innovation" (graph); it also approves the withdrawal of a packaged innovation outside the maintained reusable set (The Board, R-47, 10 December 2026).
 - Named with it in `tech:journey/domain-agent-tooling-release`, stage 5: the Component maintainer (`tech:role/component-maintainer`), for the register.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved (secondary: deterministic). Provider: in-house. Reason given in the graph: "AI can assemble the package and scripted builds can produce it; a role holder approves each package before release."
 
@@ -83,7 +84,7 @@ Settled by the steward survey: agent tooling built from a domain agent method or
 ## Used by
 
 - `tech:journey/domain-agent-tooling-release`, "Turning agent methods into reusable tooling", stage 5. The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `tech:journey/innovation-packaging-and-release` (stage 1), `tech:journey/shared-component-lifecycle` (stage 1), `tech:journey/pipeline-tooling-development` (stage 5; to be removed, as pipeline tooling is released directly, Delivery Practices & Tooling 4), `tech:journey/ontology-method-development` (stage 6), `tech:journey/shared-model-registration` (stage 5), `tech:journey/technical-skills-framework-upkeep` (stage 2), `pt:journey/local-innovation-sharing` (stage 6) and `bss:journey/ip-recording` (stage 1).
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/innovation-packaging-and-release` (stage 1), `tech:journey/shared-component-lifecycle` (stage 1), `tech:journey/pipeline-tooling-development` (stage 5; to be removed, as pipeline tooling is released directly, Delivery Practices & Tooling 4), `tech:journey/ontology-method-development` (stage 6), `tech:journey/shared-model-registration` (stage 5), `tech:journey/technical-skills-framework-upkeep` (stage 2) and `bss:journey/ip-recording` (stage 1).
 
 ## Specification
 
@@ -100,9 +101,9 @@ None. A package is a reusable asset; it names no person. Whether agent tooling p
 ## Open questions
 
 1. **What a package holds.** "What a package holds is not recorded" (Technical glossary, "Packaged innovation"). The mode reason has scripted builds produce it; what the Innovation disseminator checks before approving is not stated.
-2. **Readiness before packaging.** *Packaging and releasing a validated innovation* starts when "an innovation is judged ready for reuse" (Reuse readiness assessment, *Generalizing and validating an innovation*, stage 4); in this journey packaging follows validation with no readiness judgement. Whether one is needed is not recorded.
-3. **To Component intake or only to the register.** The row "reusable components" says "Packaged assets become maintained components", and *Packaging and releasing a validated innovation* has take-on at stage 4; this journey has the register at stage 5 and no take-on stage. Whether released agent tooling is taken into the maintained set is not recorded. **Settled for agent tooling** (AI & Agent Engineering 11): it goes through component intake. Open for other packaged innovations. Needs agreement from `tech-architecture-standards`.
+2. **Readiness before packaging.** *Packaging and releasing a validated innovation* starts when "an innovation is judged ready for reuse" (Reuse readiness assessment, *Generalizing and validating an innovation*, stage 4); in this journey Reuse readiness assessment shares stage 5 with packaging (AI & Agent Engineering 11); their order inside the stage is not recorded.
+3. **To Component intake or only to the register.** The row "reusable components" says "Packaged assets become maintained components", and *Packaging and releasing a validated innovation* has take-on at stage 4; this journey has the register and Component intake at stage 5. Whether released agent tooling is taken into the maintained set is not recorded. **Settled for agent tooling** (AI & Agent Engineering 11): it goes through component intake. Open for other packaged innovations. Needs agreement from `tech-architecture-standards`.
 4. **What the register holds.** Whether the Technical Team's own tooling is a recommendation the register holds is undecided (`tech.undecided.what-counts-as-a-recommendation`), and no context-map row is named for the recommendation itself; whether it crosses on "reusable components" is open (cross-domain contract, open question 2).
-5. **Licence check.** *Packaging and releasing a validated innovation* has a licence and component check at stage 2; this journey has none. Whether tooling that embeds third-party or open-source components is checked before packaging is not recorded.
+5. **Licence check.** *Packaging and releasing a validated innovation* has a licence and component check at stage 2; this journey has Vendor and licence assessment at stage 5, beside packaging; whether the check comes before packaging is not recorded. Whether tooling that embeds third-party or open-source components is checked before packaging is not recorded.
 6. **Announcement.** "No capability names how a release is announced to the teams" (gap, `tech:journey/innovation-packaging-and-release`, stage 6).
 7. **Role question, parked:** who holds the Innovation disseminator role belongs in the Management domain map's open questions.

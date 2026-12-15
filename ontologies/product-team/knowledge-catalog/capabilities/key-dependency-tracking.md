@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/key-dependency-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/key-dependency-tracking]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -35,8 +36,6 @@ Settled (open register, pt-030): the residual key-person dependency, as an aggre
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Continuity steward (`pt:role/continuity-steward`).
 - **Contributing:** Site reliability engineer (`pt:role/site-reliability-engineer`; identification of single-holder production access and operational knowledge).
 - **In the journeys, from other roles:** TMLU steward (`pt:role/tmlu-steward`; single holders of responsibilities, and reallocation); Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; break-glass custody of the critical accounts); Enterprise risk officer (`mgmt:role/enterprise-risk-officer`; the dependency reported as risk); Portfolio steward (`mgmt:role/portfolio-steward`; the assessment of what remains in a rebuild).
@@ -44,6 +43,8 @@ All candidates from the graph; none is agreed.
 When a team has lost most of its people, the remaining members speak for it in the assessment; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover (decisions from the steward survey, Product Evolution 11).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with secondary mode **deterministic**; provider **in-house**. Reason given there: "Single-holder access can be listed by rule and knowledge gaps found by AI; a role holder agrees the findings and the remedies."
 

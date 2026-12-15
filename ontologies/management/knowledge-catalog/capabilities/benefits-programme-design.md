@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/benefits-programme-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/benefits-programme-design]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Organizational well-being, Payroll & benefits; Decisions from review, how a capability's degree of automation is recorded)
@@ -30,13 +31,13 @@ The plans chosen here are administered in Payroll & benefits ([Benefits administ
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: Payroll and benefits administrator (administrability of the plans); Reward and retention specialist (fit of benefits with the overall reward offer).
 - In `mgmt:journey/benefits-programme-renewal`, the Corporate buyer (`mgmt:role/corporate-buyer`) is a role at the selection of providers and plans and at the contracting with the providers, and the Compliance officer at the check of benefits obligations.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: a benefits broker or adviser brings market and plan expertise and prepares options; a Durion role holder chooses and approves. For a third-party capability the mode describes Durion's part in it (Management domain map, Decisions from review, "How is a capability's degree of automation recorded?").
 
@@ -104,7 +105,7 @@ Still missing: state and provincial benefit mandates, and the rules for designin
 3. Partly closed (steward survey Human Resources 17): benefits advisers receive aggregates only. Which privacy and vendor security requirements cover the adviser (they sit in Business Support), is not recorded. Needs agreement from `bss-data-management-security`. Runs into the parked point in the Management domain map, open question 8.
 4. Where the choice is agreed. The graph has a role holder choose and approve; the journey this entry was written for has the Management Team agree the people strategy and plan first (stage 5). Whether a benefits programme, which commits the corporation's money, also needs the Management Team's consensus decision or a larger-item approval is not recorded.
 5. How the cost of a programme is set against a budget, and whose: no source says. Needs agreement from `mgmt-finance-investor-relations` and `mgmt-team-management` before anything is proposed.
-6. Partly closed (steward survey Human Resources 18): Organizational well-being chooses providers and Procurement sources, contracts and holds the contract. No context-map row links Organizational well-being and Procurement yet.
+6. **Closed** (steward survey Human Resources 18): Organizational well-being chooses providers and Procurement sources, contracts and holds the contract.
 7. How Compliance's benefits obligations reach the design: the context-map row from Compliance to Organizational well-being carries health and safety obligations only.
 8. Whether the same programme is offered to every employee in every team, and what differs by US state, by Canadian province or by country. The US states where people work are not listed.
 9. How the people strategy is carried into the programme (journey stage 6): no source says what it can change.

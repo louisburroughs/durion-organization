@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/cross-team-improvement-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/cross-team-improvement-sharing]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Project management"; Decisions from review, "Who measures and improves the company's own processes, and is there a company-wide quality system?", "Who organizes the kaizen and gemba walks through which teams share process improvements?", "Which Coaching & Advice subdomain organizes the kaizen and gemba walks?")
@@ -29,16 +30,16 @@ The graph relates the capability to **Team & individual coaching** ("organizatio
 
 Each team improves its own processes; teams share improvements through kaizen and gemba walks; there is no central quality function (domain map, Decisions from review; the same row is in all four teams' domain maps).
 
-The context map records no link between Project management and any other subdomain ("Four of the five Team Management subdomains have no recorded links yet", open question 1). The walk rows it holds link Team & individual coaching with the other teams, not with Business Support's own Project management.
+The context map carries the team's own improvements to Team & individual coaching for a walk, and those shared at walks back (open register decision bss-066).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **In the journeys that use it:** the Improvement walk host (`bss:role/improvement-walk-host`), who organizes and hosts the walk in Team & individual coaching, and the other teams' work coordinators (`mgmt:role/management-work-coordinator`, `pt:role/work-coordinator`, `tech:role/work-coordinator`), who show and bring back for their own teams (`bss:journey/team-process-improvement` stage 4; `bss:journey/kaizen-gemba-walk` stage 3). None of them acts in this capability for the Business Support Team.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, secondary **AI-assisted**; provider **in-house**. Reason given there: "Kaizen and gemba walks are people from different teams seeing each other's work; AI can only prepare and record." *Proposed:* members take part, show and choose what to bring back in person. Whether an AI agent may prepare or record for them, as the mode reason allows, is open (open question 5); the tool design follows the human-only mode and allows none.
 
@@ -93,7 +94,7 @@ None by design: the capability deals in process changes. Nothing that identifies
 
 ## Open questions
 
-1. **No context-map row** carries the team's improvements from Project management to Team & individual coaching for a walk, or the improvements brought back the other way; both cross a domain boundary inside Business Support. The other teams' context maps link their own Project management with Business Support for the walks; Business Support's map links only Team & individual coaching with them.
+1. Settled; no longer open: the row "Project management | Team & individual coaching (both ways)" carries the team's own improvements to Team & individual coaching for a walk, and those shared at walks back (open register decision bss-066).
 2. Settled; no longer open: showing needs no consensus of its own; the work coordinator offers carried-out changes (steward survey, Team Management 4, 7 December 2026).
 3. Settled; no longer open: only the process is shown, with no coaching content and nothing that identifies a member unless that member agrees (steward survey, Team Management 14, 7 December 2026). Still open: how a member's agreement is asked for and recorded.
 4. **Form of walks** (`bss:journey/kaizen-gemba-walk` gaps): not decided; it belongs to Team & individual coaching, not here. Cadence is settled: there is none, and a walk is optional (steward survey, Coaching & Advice 9).

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/team-decision-record
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/team-decision-record]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -28,13 +29,11 @@ Keeping a record of the team's decisions, including those taken within limits se
 
 ## Where it sits
 
-Subdomain **Consensus decisions & escalation**, in the Product Team's **Management** domain (the team's own self-management, not the Management Team): "Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team." (domain map). A subdomain says where the responsibility sits; it does not act.
+Subdomain **Consensus decisions & escalation**, in the Product Team's **Management** domain (the team's own self-management, not the Management Team): "Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it, advise it and facilitate ... If the team and facilitation both fail, the team's Consensus facilitator sends the matter to the Management Team for a decision and records that decision." (domain map). A subdomain says where the responsibility sits; it does not act.
 
 The graph relates the capability to Records management & retention, in the Business Support Team's Data Management & Security domain: "the retention rules and legal holds the team carries out on its own records".
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), described there as "running the team's consensus process, keeping the record of its decisions ... without any authority over members or decisions".
 - **Contributing (graph-wide):** Catalog steward (`pt:role/catalog-steward`): "Record of the team's catalog change decisions".
@@ -43,6 +42,8 @@ Candidates from the graph; none is agreed.
 The facilitator is accountable for the record being kept, not for the content of any decision. The decisions belong to the members.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI can draft and index each decision record, but members must confirm it states what they actually agreed."
 

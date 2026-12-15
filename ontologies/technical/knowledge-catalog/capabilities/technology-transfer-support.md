@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/technology-transfer-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/technology-transfer-support]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason and roles; relation to pt:subdomain/product-engineering; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason and roles; relation to pt:subdomain/product-engineering)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review "Does the Technical Team run a mandatory cross-team change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?")
   - ontologies/technical/domain-models/context-map.md (section 4, Product Teams, "Technology portability & migration methods | technology transfer support | Two-way"; section 2, "Experimentation & Innovation → Product Teams, Open host service")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product engineering | technology transfer support | Two-way")
@@ -38,13 +39,13 @@ The graph relates the capability to the Product Team's **Product engineering** (
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
 - **Contributing:** Model provider watcher (`tech:role/model-provider-watcher`): "Migration guidance when a model a team depends on changes or ends".
 - Named with it in `tech:journey/mandatory-change-method-supply`, stage 7: the Innovation disseminator (`tech:role/innovation-disseminator`), with Adoption support. On the Product Team's side, `tech:journey/product-technology-transfer-support` names the Product engineer (`pt:role/product-engineer`) and the Delivery engineer (`pt:role/delivery-engineer`) for carrying out the transfer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Supporting a Product Team through its own migration is advisory work between people; AI helps with analysis and examples." A person holding the Portability method steward role gives the guidance; AI prepares analysis and examples in a session that person drives.
 

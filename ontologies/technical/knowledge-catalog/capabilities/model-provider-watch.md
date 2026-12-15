@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/model-provider-watch
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/model-provider-watcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/model-provider-watch]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Automation & agent tooling; Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?" and "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/technical/domain-models/role-map.md
   - ontologies/product-team/domain-models/context-map.md (Technical Team, Product engineering)
   - ontologies/product-team/domain-models/journey-map.md (Exiting or replacing a team vendor; Adapting the product to an AI model change)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
@@ -37,13 +38,13 @@ The provider side is the external party **AI model providers** (Technical contex
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Model provider watcher (`tech:role/model-provider-watcher`).
 - **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Identification of the integrations and adopting teams an affected model touches".
 - **On the receiving side, in the journey this entry is written for** (`pt:journey/team-vendor-exit`, stage 1): Site reliability engineer (`pt:role/site-reliability-engineer`) and Team purchasing coordinator (`pt:role/team-purchasing-coordinator`). In `pt:journey/ai-model-change`, stage 1: Product engineer (`pt:role/product-engineer`). Decided (R-08, The Board, fourth open register, 11 December 2026, tech4-086; draft): the receiver is set by task. A model change or end of support that affects a product's model integration goes to the Product engineer; a provider exit that touches the team's vendor account goes to the Team purchasing coordinator, with the Site reliability engineer contributing. The sender stays the Model provider watcher. Both hold (L4-26, The Board, 11 December 2026): the notice is addressed to Product engineering; the team's purchasing coordinator acts on the vendor account.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Watching provider announcements and notifying dependent teams is routine within set limits; a role reviews missed or false alerts afterwards." The limits are not recorded (Open questions 3).
 
@@ -66,7 +67,7 @@ Settled by a recorded decision, a domain map or a context-map row:
 - **A change every team must make by a fixed date is not run or tracked here.** The Management Team tracks it in Shared services management; the Technical Team supplies the method and tooling (Technical domain map, Decisions from review).
 - **A vendor that is not an AI model provider is not watched here.** The capability's description covers AI model providers only; other vendor failures reach `pt:journey/team-vendor-exit` by the team's own monitoring and purchasing.
 - **Which teams depend on a model is read from the products' shipped-component records.** Each Product Team records the AI models it depends on with the components it ships; the watch reads those records, and the one register does not keep model dependencies (Technical decisions-steward-survey, Architecture & Standards 9; Product Team decisions-steward-survey, Finance other 18).
-- **The notice goes to Product engineering**, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18).
+- **The notice goes to Product engineering** and is passed inside the team to Purchasing & outside services and SRE (Finance other 18).
 
 Not settled; each is an open question:
 
@@ -100,7 +101,7 @@ None is needed. A notice names a provider's model and what changes; the teams to
 ## Open questions
 
 1. **Which teams depend on which model.** Decided: each Product Team records the AI models it depends on with the components it ships, and model provider watch reads those shipped-component records; model dependencies are not kept in the register (Architecture & Standards 9; Finance other 18). Still open: the context-map row that carries the records to the watch.
-2. **Where the notice arrives for a vendor exit.** Decided: the notice goes to Product engineering, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18). Which Product engineering capability passes it on is the Product Team's.
+2. **Where the notice arrives for a vendor exit.** Decided: the notice goes to Product engineering and is passed inside the team to Purchasing & outside services and SRE (Finance other 18). Which Product engineering capability passes it on is the Product Team's.
 3. **The limits.** The mode reason says "routine within set limits"; no limit is recorded (which providers and models, what counts as a change worth a notice, when a person is asked first).
 4. **What a notice holds, and how soon.** The role is described as telling teams "in time to act"; no period is recorded. Whether migration guidance is part of the notice or a later step (journey stage 4 names the Portability method steward) is not recorded. Needs agreement from `tech-experimentation-innovation`.
 5. **The review afterwards.** What the Model provider watcher's review covers, and what follows a missed or a false alert (a correction to the teams told, for example), is not recorded.

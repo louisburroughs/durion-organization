@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/service-request-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-request-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/service-request-intake]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -24,17 +25,17 @@ Receiving a team's request for a service, recording it and routing it to the Bus
 
 Subdomain **Service catalog & service levels**, in the Business Support Team's **Service Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead".
 
-The graph relates the capability to Service usage & demand reporting ("destination of requests, recorded as usage"), to Team & individual coaching ("destination of coaching requests") and to the Product Team's Purchasing & outside services ("source of service requests"). Coaching & Advice 4 decides that requests reach Coaching & Advice through intake, with a context-map row in both teams' maps; the rows to Consensus facilitation & escalation support, Conflict coaching & advice and TMLU facilitation are listed for the context maps in the Coaching & Advice pass 1 notes and are not yet in the maps.
+The graph relates the capability to Service usage & demand reporting ("destination of requests, recorded as usage"), to Team & individual coaching ("destination of coaching requests") and to the Product Team's Purchasing & outside services ("source of service requests"). Coaching & Advice 4 decides that requests reach Coaching & Advice through intake, with a context-map row in both teams' maps; the rows to Consensus facilitation & escalation support, Conflict coaching & advice and TMLU facilitation are in the context map.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Service request coordinator (`bss:role/service-request-coordinator`): "receiving each team's request for a Business Support service, recording it and routing it to the domain that provides it, as a service to the requesting team and never as an approval gate".
 - **Contributing:** Service catalog owner (`bss:role/service-catalog-owner`): "Upkeep of the published request routes".
 - **The request itself** is made by a person through the team's own request operation (for a Product Team, `pt:capability/facilitation-and-mediation-requests`); AI may only draft it (Coaching & Advice 4). Who may ask for which service is set by Coaching & Advice 3: any member alone for consensus facilitation or conflict coaching; only the member for individual coaching.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "AI reads a request in the team's own terms and routes it; recording is rule-based, and misroutes are reviewed afterwards."
 
@@ -96,7 +97,7 @@ A request for consensus facilitation or for a walk is a team's and is written he
 ## Open questions
 
 1. *(Closed, People Enablement 1 and Team Management other 18.)* A screening request goes straight to Candidate screening support, not through intake.
-2. **Context-map rows.** Coaching & Advice 4 decides that a row carries the request in both teams' maps; the rows are listed for the cartographers and are not yet in the maps. No cross-domain contract was written for them.
+2. **Context-map rows.** No cross-domain contract was written for the rows that carry requests to Coaching & Advice.
 3. *(Partly closed, Coaching & Advice 4.)* Consensus facilitation, conflict coaching, TMLU facilitation, coaching and walks are listed in the service catalog with a request route; the catalog's content itself is not in the repository.
 4. **What intake checks.** *Proposed (shape only):* intake does not test the conditions of the service asked for; those are tested where the service is provided (for individual coaching, that the member asks). No source says so in terms.
 5. **Misroutes.** The graph's reason for the mode says they are reviewed afterwards. What the review covers, how soon, and what the requesting team is told are not recorded.

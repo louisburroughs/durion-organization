@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/standard-billing-integration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/standard-billing-integration]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reusable frameworks & components; purpose rule "Practices and tooling, not execution"; scope decisions "Billing" and "Production operations")
@@ -12,7 +13,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, Product engineering, "frameworks, standard billing integration")
   - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on)
   - ontologies/business-support/domain-models/domain-map.md (Decisions from review, "Who provides the billing automation?")
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/contract/shared-vendor-selection
   - pt:catalog/contract/billing-integration-operation
@@ -39,21 +40,21 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`), who approves each change through the one release approval given in Component maintenance and release, and may decline a drafted change here; this capability gives no approval of its own (graph mode reason; tech-048; open register 2, tech2-029).
 - **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Integration design for the selected billing service".
 - **On the embedding side:** Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), named in `tech:journey/billing-service-sourcing-and-integration`, stage 7; in the Product Team's catalog the Delivery engineer approves each change to the embedded integration ([Billing integration operation](../../../product-team/knowledge-catalog/capabilities/billing-integration-operation.md), Product Team, draft).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "Agents can build and update the integration; a role approves each change because it touches revenue collection in every product."
 
 ## Starts when
 
 - A billing provider has been selected and contracted and the operational set-up begins (`mgmt:journey/shared-vendor-contracting`, stage 6; `tech:journey/billing-service-sourcing-and-integration`, stage 5).
-- A replacement provider has been selected and the integration must reach the new service (`tech:journey/shared-vendor-reselection`, stage 4).
-- A product is being set up for billing or for production, or its integration is to change (`mgmt:journey/product-billing-setup`, stage 3; `pt:journey/production-environment-establishment`, stage 5; `pt:journey/billing-integration-change`, stage 2).
+- A replacement provider has been selected and the integration must reach the new service (`tech:journey/shared-vendor-reselection`, stage 5).
+- A product is being set up for billing or for production, or its integration is to change (`mgmt:journey/product-billing-setup`, stage 4; `pt:journey/production-environment-establishment`, stage 5; `pt:journey/billing-integration-change`, stage 2).
 
 ## Ends when
 
@@ -80,13 +81,14 @@ Not settled; each is an open question:
 
 - [There is one standard billing service for every product; the Technical Team sources it and provides the integration](../policies/one-standard-billing-service-for-every-product.md) (Technical Team, draft).
 - [The tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1: the Technical Team runs nothing in production; its sandboxes are the only environments it runs.
-- Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule; Technical context map, Business Support, "Technical standards | security policies | Into the Technical Team"). Which of them the integration must meet is not recorded (Open questions 4).
+- Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule; Technical context map, Business Support, "Technical standards | security policies; ... | Two-way"). Which of them the integration must meet is not recorded (Open questions 4).
+- [Engineering principles: architecture](../policies/engineering-principles-architecture.md) (accepted), EP-ARC-09, -10 and -11.
 - No law is stated here. Card-data and sales-tax rules are the recorded reason the service is most likely a third party's; the RAG holds no source for what they require of an integration (see the notes' evidence needed).
 
 ## Used by
 
 - `mgmt:journey/shared-vendor-contracting`, "Contracting a vendor every product depends on", stage 6, Operational set-up. The specification and contract are written for this journey.
-- Also, in the graphs: `tech:journey/billing-service-sourcing-and-integration` (stage 5), `tech:journey/shared-vendor-reselection` (stage 4), `mgmt:journey/product-billing-setup` (stage 3), `pt:journey/billing-integration-change` (stage 2) and `pt:journey/production-environment-establishment` (stage 5).
+- Also, in the graphs: `tech:journey/billing-service-sourcing-and-integration` (stage 5), `tech:journey/shared-vendor-reselection` (stage 5), `mgmt:journey/product-billing-setup` (stage 4), `pt:journey/billing-integration-change` (stage 2) and `pt:journey/production-environment-establishment` (stage 5).
 
 ## Specification
 
@@ -107,7 +109,7 @@ None is held here. The integration is a component; the Technical Team runs it no
 3. **Before the contract is signed.** The journey orders contract ownership (stage 5) before operational set-up (stage 6); whether the integration may be drafted or tested against the provider's service before the contract is signed is not recorded. For a replacement provider it was decided that the new contract is signed before any product switches over, and the old one ends only when every product has switched or has an agreed fallback (steward survey, Architecture & Standards 15); that gates the switch-over in each product, not work on the integration.
 4. **Billing and payment data.** Which facts the integration handles, whether any is held in the product, and which security and privacy policy applies. No source is in the RAG; the Product Team's contract records the same gap. Payment card data is now settled by The Board's answer P-19 (option A, fourth open register, bss4-073, 11 December 2026): Durion holds no card data, and only the provider's token, the last four digits and the card type may pass on, where a report needs it (contract guarantee 9). P-19 is Business Support's rule text and draft; other billing data stays open.
 5. **Links the graph has and the context maps do not:** Reusable frameworks & components to Revenue collection & billing operations. The context-map row to Product Teams ends in Product engineering; the Product Team's capability that runs the integration sits in DevOps.
-6. **A faulty release.** Component advisory and withdrawal (same subdomain, no entry yet) warns adopting teams and corrects or withdraws a component; how it applies to the billing integration, which every product embeds, is not written.
+6. **A faulty release.** [Component advisory and withdrawal](component-advisory-and-withdrawal.md) (same subdomain; its open question 5 asks the same) warns adopting teams and corrects or withdraws a component; how it applies to the billing integration, which every product embeds, is not written.
 7. **Configuration.** "Billing service configuration exists in both Management and Product Team graphs; the split is not stated" (gap, `tech:journey/billing-service-sourcing-and-integration`, stage 6). What of the configuration the integration fixes for every product is not recorded.
 8. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.
 9. **Where the one approval is given.** Decided (steward survey, Architecture & Standards 10; tech-048, 9 December 2026): the integration is released through Component maintenance and release with one approval, and it is the release approval there. This capability's approve operation is removed. Decided (Q-122, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the publish operation and its event are folded into Component maintenance and release, which emits `tech:event/component-maintenance-and-release/billing-integration-released` for a release of the integration, so a Product Team gets one event for one release.

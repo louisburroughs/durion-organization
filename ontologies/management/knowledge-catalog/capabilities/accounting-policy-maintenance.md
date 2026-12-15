@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/accounting-policy-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/accounting-policy-maintenance]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Compliance; Decisions from review, "Who runs the corporation's HR/payroll and finance systems?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/period-close; mgmt:journey/annual-financial-statements-and-audit; mgmt:journey/finance-system-change; mgmt:journey/subscription-billing-to-cash)
   - ontologies/business-support/domain-models/journey-map.md (bss:journey/cost-allocation-method-upkeep)
   - ontologies/management/knowledge-catalog/glossary.md (The books; Closed period)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis proposal; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis proposal; roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
@@ -24,12 +25,12 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: none named in the graph. The graph ties the capability to Compliance ("source of the financial reporting obligations the policies must meet"), to Workplace technology & support ("administration of the platform of the finance system the books run on") and to Business Support's Product economics & profit participation ("explanation of team numbers prepared under the policies"), without a contributing role in any of them.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: choosing accounting policies is professional judgement with accountability; AI researches standards and drafts the wording.
 
@@ -49,14 +50,14 @@ Settled by a map, a decision or the graph:
 
 - Maintaining a policy does not change the finance system. The capability *states* what the system must do; the configuration and its approval sit in finance system configuration, and the platform sits in Workplace technology & support (domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?").
 - A drafted policy is not a policy: an accountable role holder sets it (candidate mode).
+- The cost allocation method is set here as a policy and Business Support applies it (settled: Finance & Investor Relations 10).
 
 Not settled; each is an open question:
 
 - Which accounting standards the books follow (Open questions 1).
 - The revenue recognition policy (Open questions 2).
-- Whether anyone beyond the accountable role holder agrees a policy (Open questions 3).
+- What makes a policy material, so that it needs the Management Team's consensus and goes to the outside auditor (Open questions 3; Finance & Investor Relations 10).
 - A policy changes and a closed period was kept under the earlier one (Open questions 4).
-- The cost allocation method is set here as a policy and Business Support applies it (settled: Finance & Investor Relations 10).
 - No financial reporting obligation is published for the matter (Open questions 6).
 
 ## Rules it depends on

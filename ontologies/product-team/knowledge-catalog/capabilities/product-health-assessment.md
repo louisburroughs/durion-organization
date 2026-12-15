@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-health-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-health-assessment]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -35,13 +36,13 @@ No context-map row carries the judgement out of the team. The row to the Managem
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Continuity steward (`pt:role/continuity-steward`).
 - **Contributing:** Roadmap steward (`pt:role/roadmap-steward`; roadmap and product results as health evidence); Business analyst (`pt:role/business-analyst`; usage and results analysis for the assessment).
 - **In the journeys, from other roles:** Portfolio steward (`mgmt:role/portfolio-steward`) and Enterprise risk officer, who collect results and risk signals in the Management Team's journeys; Team finance steward (`pt:role/team-finance-steward`) in the same stages.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with a deterministic secondary mode; provider **in-house**. Reason given there: "Result indicators can be computed by rule, but judging whether a team remains sustainable is a judgement about people."
 
@@ -69,7 +70,7 @@ Settled by a recorded decision or by the sources:
 
 Not settled; each is an open question:
 
-- What "sustainable" means, and the criteria for a failing team or product (Product Team domain map, open question 5; gap on stage 2 of `pt:journey/product-health-and-continuity-review`; gap on stage 3 of `mgmt:journey/failing-team-response`).
+- What "sustainable" means, and the figures and periods of a product's signals and the signs of a failing team (partly settled, fifth open register P-30, P-31) (Product Team domain map, open question 5; gap on stage 2 of `pt:journey/product-health-and-continuity-review`; gap on stage 3 of `mgmt:journey/failing-team-response`).
 - Which indicators are computed, from which results and for which period.
 - Whether the team agrees the judgement by consensus, and what follows when members disagree with it.
 - What the judgement may say about named members.
@@ -101,5 +102,4 @@ Not settled; each is an open question:
 3. **The indicators.** The graph says result indicators "can be computed by rule"; no source names them, their sources or their period. The product results themselves are open in the same way (`pt:catalog/contract/product-results-reporting`, open question 2). Account health (aggregated, without personal data) and the product P&L reach Product roadmap & improvement on agreed rows (decisions from the steward survey, Product Evolution 19), so they can be read here from inside the domain.
 4. **Whose judgement it is.** The graph makes the Continuity steward accountable; `pt:journey/product-health-and-continuity-review` adds a team agreement at stage 5. Whether the judgement stands on the steward's word or on the team's consensus is not recorded, nor is what follows when the Management Team's view differs.
 5. **Judgement about people.** A judgement of whether a team remains sustainable may concern named members. What it may say, who may see it inside and outside the team, and how long it is kept are not recorded. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian law requires for employee personal information of this kind.
-6. **Whether the capability is agreed at all.** Its basis in the graph is a proposal, not a domain map row; the domain map names "product health" only as what flows from Product roadmap & improvement.
-7. **Role question, parked:** who holds the Continuity steward role is a role question for the Management domain map's open questions.
+6. **Role question, parked:** who holds the Continuity steward role is a role question for the Management domain map's open questions.

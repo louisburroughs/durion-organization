@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/mediation-suitability-screening
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/mediation-suitability-screening]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-006)]
 ---
@@ -19,12 +20,12 @@ Conflict coaching & advice (`bss:subdomain/mediation-conflict-resolution`), in t
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/mediator` (label "Conflict coach").
-- Contributing: `bss:role/consensus-facilitator`: "Recording that conflict coaching was not the applicable step, for the escalation process history".
+- Contributing: none recorded in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **human-only**, **in-house**. "Telling a disagreement from a conduct or wage complaint is accountable judgement inside a confidential conversation; may be required by law (jurisdiction to check)."
 
@@ -39,9 +40,9 @@ People in a disagreement ask for conflict coaching (`bss:catalog/capability/disa
 The Conflict coach has judged the matter to be one of two things:
 
 - a disagreement that coaching and advice can help with: conflict coaching goes on (`bss:capability/disagreement-mediation`);
-- a conduct or wage complaint: conflict coaching does not take it (graph: "the complaints conflict coaching does not take"), and the person is told where such complaints are received (`bss:capability/complaint-route-signposting`, a candidate in Team & individual coaching with no entry yet).
+- a conduct or wage complaint: conflict coaching does not take it (graph: "the complaints conflict coaching does not take"), and the person is told where such complaints are received (`bss:capability/complaint-route-signposting`, in Team & individual coaching).
 
-Where complaints are received is the Management Team's decision: Human Resources, mainly Employment & separation, with protection and support in Organizational well-being; Governance for a complaint about a Management Team member; Human Resources for a report about Governance (Management domain map, Decisions from review).
+Where complaints are received is the Management Team's decision: Human Resources, mainly Employment & separation, with protection and support in Organizational well-being; Governance for a complaint about a Management Team member; Human Resources for a report about Governance; the board of directors for a report about a C-level executive (Management steward survey, Human Resources 5) (Management domain map, Decisions from review).
 
 ## Exceptions
 
@@ -84,7 +85,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. Closed (OUTCOME.md, conflict 3, answer A): "conflict coaching was not the applicable step" is a possible result of a check and is kept with the team and date, with no person or content, for the process history on escalation. This replaces the reading of Coaching & Advice 2 that it is not recorded. The graph's contributing role for the Consensus facilitator ("Recording that conflict coaching was not the applicable step") applies again. Strategy & Governance preferred answer B (leaving that result out) and can live with A.
+1. Closed (OUTCOME.md, conflict 3, answer A): "conflict coaching was not the applicable step" is a possible result of a check and is kept with the team and date, with no person or content, for the process history on escalation. This replaces the reading of Coaching & Advice 2 that it is not recorded. Strategy & Governance preferred answer B (leaving that result out) and can live with A.
 2. What law bears on a complaint heard in conflict coaching: whether the check is required, whether Durion is taken to know of a complaint once a Conflict coach has heard it, and whether anything must be reported or acted on when the person chooses not to report (US: federal law and the states where people work; Canada: federal and provincial). No source is in the RAG.
 3. What happens when a matter holds both a disagreement and a complaint, and whether conflict coaching may go on while a complaint is with Human Resources.
 4. No context-map row links Conflict coaching & advice with Employment & separation, Organizational well-being or Governance; the graph's `relates_to` edges are the only source. Whether the Conflict coach may, at the person's wish, pass a complaint on is not recorded.

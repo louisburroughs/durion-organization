@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/supplier-risk-and-exit-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/supplier-risk-and-exit-planning]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"; "Who runs workplace technology and buys for the corporation?")
   - ontologies/management/domain-models/context-map.md (Technical Team and Procurement; Business Support Team and Procurement; Product Teams and Procurement; Product Teams and Shared services management; Suppliers and Procurement)
   - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on, stage 2; Exiting or replacing a critical vendor, stages 1 and 4; and the journeys listed under "Used by")
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "map"; roles and journeys)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/shared-vendor-contract-ownership
   - mgmt:catalog/contract/enterprise-risk-register
@@ -46,13 +47,13 @@ What sits elsewhere, by the graph edges of the capability and the same decision:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate buyer (`mgmt:role/corporate-buyer`).
 - Contributing: Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`; planning of the mandatory cross-team change an exit requires); Chief technology officer (`mgmt:role/chief-technology-officer`; technical judgement on replacement vendors).
 - In *Exiting or replacing a critical vendor*, stage 1, the Vendor relationship advisor (`bss:role/vendor-relationship-advisor`, Business Support Team) works beside the Corporate buyer through Vendor dependency advice (journey map).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can assess dependency risk and draft exit plans; a role holder must accept each assessment and plan as accountable for continuity.
 
@@ -114,7 +115,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/supplier-risk-and-exit-planning.md`](../contracts/supplier-risk-and-exit-planning.md) (draft). No cross-domain contract was written: no context-map row carries supplier risk from Procurement to Enterprise risk, or a request for replacement vendors from Procurement to the Technical Team.
+[`../contracts/supplier-risk-and-exit-planning.md`](../contracts/supplier-risk-and-exit-planning.md) (draft). No cross-domain contract was written: the accepted assessment goes to Enterprise risk on the Enterprise risk and Procurement row (open question 5), with no cross-domain contract yet; no row carries a request for replacement vendors to the Technical Team (a return on a failed check or terms not agreed has its own row).
 
 ## Open questions
 

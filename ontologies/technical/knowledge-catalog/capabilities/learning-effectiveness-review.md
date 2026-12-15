@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/learning-effectiveness-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/learning-effectiveness-review]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development, Mentoring & skill growth)
@@ -45,13 +46,13 @@ Mentoring & skill growth subdomain, Talent Development domain, Technical Team. (
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Capability assessor (`tech:role/capability-assessor`).
 - Contributing: Mentor (`tech:role/mentor`; "Evidence of skill growth from mentoring and experiments"); Talent pathway steward (`tech:role/talent-pathway-steward`; "Adjustment of mentoring approach and mentor matching"). Decided that the Talent pathway steward does not approve an adjustment: the Mentor and the member agree it (Talent Development 8).
 - The member whose progress is checked takes part, but no role for the person in development is in any graph. No role is added for a member giving feedback on talent practices either (R-48).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: AI can compare progress against plans, but deciding why growth stalled and what to change needs confidential conversations with people.
 
@@ -100,7 +101,6 @@ Not settled; each is an open question:
 
 - `tech:journey/mentoring-and-skill-growth`, stage 4, "Check of progress against the plan".
 - `tech:journey/external-training-and-certification`, stage 1, "Identification of the uncovered skill".
-- `tech:journey/advancement-and-transfer-reporting`, stage 4, "Feedback into the team's talent practices".
 - `tech:journey/talent-practice-review`, stage 1, "Review of learning effectiveness"; and stage 2, where the member feedback it collects is used (bss-038; the stage use is a graph change listed in the notes).
 - `tech:journey/departure-during-development`, stage 3, "Learning from the departure".
 
@@ -127,5 +127,5 @@ A member's progress finding, the evidence it rests on, the reasons growth stalle
 5. What may be recorded of the confidential conversations about why growth stalled, who may read a finding, and for how long it is kept.
 6. What follows when the member disagrees with a finding.
 7. Whether a progress finding itself passes to Readiness review, or only the Mentor's evidence (context-map row "readiness").
-8. Whether evidence from external training reaches the review (graph description: "mentoring, experiments and training"); External training and certification has no catalog entry.
+8. Whether evidence from external training reaches the review (graph description: "mentoring, experiments and training"); the same question is [External training and certification](external-training-and-certification.md), open question 7.
 9. No outside evidence has been gathered. Whether any law bears on reviewing employees' development or on their access to such records (US federal law and the states involved, which are not listed; then Canada, federal and provincial) is not in the RAG.

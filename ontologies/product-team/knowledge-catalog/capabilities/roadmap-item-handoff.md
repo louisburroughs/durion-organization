@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/roadmap-item-handoff
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/roadmap-item-handoff]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -21,8 +22,6 @@ sources:
 
 Turning agreed roadmap items into defined items the team can plan into work (graph description). In the journey *Agreeing the product roadmap* (`pt:journey/roadmap-cycle`) it is stage 8, "Handoff of roadmap items to planning", beside Work planning: the journey's outcome is "an agreed, ordered roadmap ... with its items handed to project management".
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product roadmap & improvement** (`pt:subdomain/product-roadmap-improvement`), in the Product Team's **Product Evolution** domain. The subdomain says where the responsibility sits; it does not act.
@@ -31,13 +30,13 @@ The graph relates the capability to **Project management** (Product Team, Manage
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Roadmap steward (`pt:role/roadmap-steward`), "without authority over members or the final decision".
 - **Contributing:** Work coordinator (`pt:role/work-coordinator`): "Translation of handed-off roadmap items into planned work".
 - **In `pt:journey/roadmap-cycle`, stage 8:** Roadmap steward and Work coordinator.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can draft defined items from agreed roadmap entries; a role holder confirms each item says what the team meant."
 
@@ -107,7 +106,7 @@ This draft was written for the first row; the others were read for triggers only
 
 ## Open questions
 
-1. **What a defined roadmap item holds** (glossary: "What an item holds is not recorded"). *Partly settled:* it states a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3). The form of the intended result is settled by P-55 (third open register, pt3-060): five parts, as in Exceptions. Anything else an item holds is not recorded; the glossary entry and the gap on stage 1 of `pt:journey/improvement-outcome-review` still state the old position (for the steward).
+1. **What a defined roadmap item holds** (glossary: "What an item holds is not recorded"). *Partly settled:* it states a measurable intended result (Product Evolution 18) and, for an imposed change, any binding date (Product Evolution 3). The form of the intended result is settled by P-55 (third open register, pt3-060): five parts, as in Exceptions. Anything else an item holds is not recorded; the glossary entry still states the old position (for the steward).
 2. **Items already handed on when the team agrees a new order**: whether they are withdrawn, changed or left to planning, and what becomes of work planned from them.
 3. **A drafted item that cannot be made to say what the team meant**: whether it goes back to the team's consensus, and how.
 4. **Whether a scope question found while defining an item** is taken to Scope change initiation, and whether the item is held meanwhile.

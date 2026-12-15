@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/financial-statement-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/financial-statement-preparation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Decisions from review, "Is there an independent audit of Durion's books and controls?"; Responsibilities confirmed in review)
@@ -11,7 +12,7 @@ sources:
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/contract/due-diligence-support
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
 ---
 
@@ -25,13 +26,13 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
-- Contributing: none recorded in the graph for this capability. The Outside auditor (`mgmt:role/outside-auditor`) is a role held outside Durion that connects as an external party (domain map, Decisions from review); it audits and does not prepare.
+- Contributing: Board member (`mgmt:role/board-member`): receipt of the audited financial statements; Outside auditor (`mgmt:role/outside-auditor`): audit of the financial statements. The Outside auditor is a role held outside Durion that connects as an external party (domain map, Decisions from review); it audits and does not prepare.
 - In `mgmt:journey/capital-raise`, stage 4 also names the Investor relations officer and the Corporate secretary.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI drafts statements from the closed books; an accountable role holder approves them and answers the auditors.
 

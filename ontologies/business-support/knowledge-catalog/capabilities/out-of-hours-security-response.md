@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/out-of-hours-security-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/out-of-hours-security-response]
 sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
@@ -34,13 +35,13 @@ A Product Team's own on-call duty for its product is the team's (Product Team gl
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security incident responder (`bss:role/security-incident-responder`). **The Board, 10 December 2026 (R-08, bss3-076):** the out-of-hours on-call rotation is held by the Security incident responder role, in turn.
-- Contributing: Access administrator (`bss:role/access-administrator`) (R-08). The graph does not yet relate this role to the capability (a graph change for the Business Support steward).
+- Contributing: Access administrator (`bss:role/access-administrator`) (R-08).
 - On the other side: the Product Team's Site reliability engineer (`pt:role/site-reliability-engineer`) and Incident coordinator (`pt:role/incident-coordinator`) (`pt:journey/security-incident-product-side`, stage 1; `pt:journey/on-call-arrangement`, stage 3); the Management Team's Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) for corporate accounts (graph relation; no row).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted, with AI-autonomous as a secondary mode. Provider: in-house. Reason: "AI can receive and triage alerts out of hours, but a reachable person must be able to start the response."
 

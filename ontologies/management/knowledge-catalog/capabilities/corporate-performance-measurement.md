@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/corporate-performance-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-performance-measurement]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy and Governance; Finance & Investor Relations, Accounting & financial reporting; open question 3)
   - ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance shared kernel; section 3, Business Support Team and Strategy)
   - ontologies/management/domain-models/journey-map.md
-  - "ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)"
+  - "ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys; basis: proposal)"
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/contract/board-reporting
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
@@ -25,13 +26,13 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Portfolio steward (product and portfolio measures); Corporate secretary (inclusion of the measures in board reporting).
 - In the journey, the Analytics methods steward (Business Support Team) supplies the goal and measure-setting methods.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: once defined, measures are computed and monitored by code; choosing and baselining them is occasional work by a person with AI help.
 
@@ -85,7 +86,7 @@ No catalog policy or invariant covers this capability. It rests on:
 3. Which Management subdomain uses Business Support's analytics methods and common metric definitions (Management domain map, open question 3), and whether a corporate measure must follow a common metric definition or may differ. Needs agreement from `bss-marketing-analytics-enablement`.
 4. No context-map row carries financial actuals from Accounting & financial reporting to Strategy; the graph edge is the only source. Reported as a hand-over with no row. Needs agreement from `mgmt-finance-investor-relations`.
 5. Whether a measure may be computed from a period that is not closed, and what is shown when a source is missing.
-6. Whether the measures are part of "themes and goals" or separate ([Strategic theme setting](strategic-theme-setting.md), open question 9), and whether they are published to the teams with the strategy (journey stage 8).
-7. In the journey the measures are set (stage 7) after the submission to the board (stage 6), while Board reporting takes the measures as an input; whether the board sees the measures with the strategy is not recorded.
+6. *Settled* (Strategy & Governance 2): the measures stay in this capability, apart from the themes and goals. Still open: whether they are published to the teams with the strategy (journey stage 8).
+7. *Settled* (Strategy & Governance 2): the measures are set before the strategy is submitted to the board. The order of stages 6 and 7 in `mgmt:journey/corporate-strategy-cycle` (accepted in round 4b) runs the other way.
 8. Whether a corporate measure draws on a Product Team's results or analytics, and by which row: "product results" reach Product portfolio management, not Strategy.
 9. In `mgmt:journey/investor-reporting-cycle` the measures feed "portfolio progress"; the context-map row for portfolio progress runs from Product portfolio management to Existing investor relations, not from Strategy.

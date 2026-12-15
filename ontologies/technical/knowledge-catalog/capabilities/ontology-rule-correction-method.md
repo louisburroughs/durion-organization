@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/ontology-rule-correction-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ontology-rule-correction-method]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, secondary mode and mode reason, accountable and contributing roles, and its relations to pt:subdomain/catalog-stewardship-change-control, tech:subdomain/domain-agent-methods and tech:subdomain/ontology-quality-validation-tooling; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, secondary mode and mode reason, accountable and contributing roles, and its relations to pt:subdomain/catalog-stewardship-change-control, tech:subdomain/domain-agent-methods and tech:subdomain/ontology-quality-validation-tooling)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, "Each Product Team remains accountable for its own ontology"; Ontology engineering methods; Ontology quality & validation tooling; Decisions from review "Who approves technical standards?" and "Where does the method for checking that an ontology rule is right, not only consistent, come from?")
   - ontologies/technical/domain-models/context-map.md (section 1, "quality criteria" and "knowledge-engineering method"; section 2, "Knowledge Engineering → Product Teams, Open host service"; section 4, "Ontology engineering methods | ontology methods, coaching | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team")
@@ -31,8 +32,6 @@ sources:
 
 Provides the method for correcting a catalog or graph entry found to be wrong after acceptance and tracing what was built on it (graph description, meaning unchanged).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Ontology engineering methods**, in the Technical Team's **Knowledge Engineering** domain (`tech:subdomain/ontology-engineering-methods`): "The domain-first lifecycle: strategic domain modeling, decomposition and context mapping, the knowledge graph and the authoritative catalog" (Technical domain map). Knowledge Engineering supplies "methods and tooling for building product ontologies. Each Product Team remains accountable for its own ontology." The subdomain says where the responsibility sits; it does not act.
@@ -48,13 +47,13 @@ The coupling with Product Teams is an **open host service**: "Methods, templates
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Ontology methodologist (`tech:role/ontology-methodologist`).
 - **Contributing:** Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`), "Link to the rule-correctness review method and the tooling that finds rules to correct"; Agent methods engineer (`tech:role/agent-methods-engineer`), "Alignment of agents' pick-up of a corrected rule".
 - Named with it at stage 2 of `pt:journey/catalog-error-correction` (Confirmation against evidence): the Catalog steward (`pt:role/catalog-steward`), Practitioner researcher (`pt:role/practitioner-researcher`) and Domain modeler (`pt:role/domain-modeler`), Product Team, who apply the method to their own catalog.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary **deterministic**; provider **in-house**. Reason given there: "Tracing what was built on an entry is mechanical and AI can draft the method; a role holder approves it." So an AI agent may draft a **method revision** (term in the Technical glossary); it stands, and is offered to Product Teams, only once a person holding the Ontology methodologist role has approved it. The mechanical tracing is something the method describes and a Product Team carries out on its own catalog (Change impact tracing, `pt:capability/change-impact-tracing`); the Technical Team runs nothing on a team's ontology.
 
@@ -63,7 +62,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, secondary **deter
 *Proposed* outline, drawn from Established guidance and the Product Team's written capabilities, not from a decision:
 
 1. Confirm the error against evidence, with the rule correctness review method (`pt:journey/catalog-error-correction`, stage 2; Technical domain map, Decisions from review).
-2. Establish when the wrong version was in force, from the catalog history (`pt:journey/catalog-error-correction`, stage 3; `pt:catalog/contract/catalog-version-history`).
+2. Establish when the wrong version was in force, from the catalog history (`pt:journey/catalog-error-correction`, stage 3; `pt:catalog/contract/catalog-version-history`); a version is in force from its release (Product Evolution 16).
 3. Correct by a new version and keep the wrong one: "Retire, don't delete" (guide 8, step 21, point 3); the wrong version stays in the history (`pt:catalog/contract/catalog-version-history`, guarantee 3).
 4. Trace what was built on the entry through the knowledge graph, then update specifications, contracts, tests, code and tool metadata (guide 3, Change control, steps 4 and 5, Established).
 
@@ -86,10 +85,10 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **Checking that a rule is right is not this method.** It comes from Ontology quality & validation tooling (Decisions from review).
 - **Review at confirmation, then this method offered.** A Product Team correcting a catalog error uses the rule correctness review method at confirmation (required) and is offered this method for the correction and tracing; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20). This method is offered coaching, optional, and not a blocking check: a team may correct without it and record that it did (decided 7 December 2026, Product Team survey decisions, Product Ontology 12; confirmed 9 December 2026, conflict 18). It is marked optional on the Product Team's journey (`props.optional: true`); no Product Team catalog file changes. Decided 9 December 2026 (`FINAL-SET.md` pt-007): in `pt:journey/catalog-error-correction` the optional `uses` edge to this capability moves from stage 2 to stage 5 ("Correction of the entry"), keeping `props.optional: true`, with no new node; stage 2 keeps the required review capability. The method is coaching during the correction, so stage 5 fits.
 - **A team's case is shared only by its choice.** "Whether the team shares the case is the Product Team's choice" (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap). No revision is drafted from a case the team has not shared.
+- **Notice of a revised method.** A Product Team learns of a revised or withdrawn method from the method events (here `tech:event/ontology-rule-correction-method/method-version-approved`, on the row "The method for correcting a wrong catalog entry"); a withdrawal is a version that withdraws the method, and the notice binds no team (open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126; tech3-036).
 
 Not settled; each is an open question:
 
-- What "since when" means (2).
 - Whether and how customers given a wrong answer are told (3).
 - How a shared case reaches the Technical Team (5).
 
@@ -125,10 +124,8 @@ None in the method. The evidence a team uses to confirm an error may hold person
 
 ## Open questions
 
-1. **Receiving subdomain.** Settled 10 December 2026 (third open register, tech3-036, agreed by `pt-product-ontology`): Catalog stewardship & change control receives the method on a new row, Technical side "Ontology engineering methods | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review; using it is optional | Out to the team", Product Team side "Catalog stewardship & change control | The method for correcting a wrong catalog entry | Into the Product Team", with its own cross-domain contract; the existing contract to Domain modeling & context mapping is not widened. Still to do: `context-map-cartographer` draws both rows, and `pt-product-ontology` adds the `consumes` entry for the event.
-2. **"Since when."** The method has teams establish when the wrong version was in force, and a version is in force from its release (Product Team Product Evolution 16; `pt:catalog/contract/catalog-version-history`, guarantee 7; open register 2, confirmation 16, so no code is raised for it).
+1. **Receiving subdomain.** Settled 10 December 2026 (third open register, tech3-036, agreed by `pt-product-ontology`): Catalog stewardship & change control receives the method on a new row, Technical side "Ontology engineering methods | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review; using it is optional | Out to the team", Product Team side "Catalog stewardship & change control | The method for correcting a wrong catalog entry | Into the Product Team", with its own cross-domain contract; the existing contract to Domain modeling & context mapping is not widened. Still to do: `pt-product-ontology` adds the `consumes` entry for the event (not checked here).
 3. **Customers given a wrong answer.** Whether and how they are told is not decided (gap, `pt:journey/catalog-error-correction`, stage 7). The method has no step for it.
-4. **Notice of a revised method.** Settled 10 December 2026 (second confirmation cycle, open-register-2 `confirm-apply/ROUND-3-OUTCOME.md` Q-126, confirmed by The Board): a Product Team learns of a revised or withdrawn method from the method events on the existing row "ontology methods, coaching", and the notice binds no team; `tech.undecided.ontology-method-change-notice-not-defined` is no longer cited and retires with no replacement. With open question 1 settled (tech3-036), approving a version emits `tech:event/ontology-rule-correction-method/method-version-approved` on the new row; a withdrawal is a version that withdraws the method.
 5. **Shared cases.** No route is defined for a case a team chooses to share (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap); no capability names the root-cause step.
 6. **Agents' pick-up of a corrected rule.** The graph relates the method to Domain agent methods; the alignment is a gap needing agreement from `tech-ai-agent-engineering` (`tech:journey/wrong-rule-lesson-feedback`, stage 4).
 7. **Product graph types.** Tracing through a product graph rests on node and edge types not yet agreed (`tech.undecided.product-graph-schema-not-agreed`).

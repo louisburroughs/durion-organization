@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/backup-and-recovery-requirements-proposal
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/backup-and-recovery-requirements-proposal]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Technical standards; Decisions from review "Who approves technical standards?" and "Who sets the backup and recovery requirements every product must meet?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (Technical Team, "Standards | AI agent and backup-and-recovery requirements proposed for approval | Into the Management Team")
   - ontologies/management/domain-models/journey-map.md (Approving a technical standard, stage 1)
   - ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason, edges and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason, edges and roles)
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - mgmt:catalog/capability/corporate-continuity-planning
@@ -23,7 +24,7 @@ sources:
 
 # Backup and recovery requirements proposal
 
-Proposes for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against (graph description, which also says "drafts"). It was decided that a specialist subdomain drafts backup and recovery proposals, that Technical standards submits them, and that Standards decides them in its one approval capability (steward survey, Architecture & Standards 4); this capability is the Technical standards step that submits. Reliability & observability practices drafts, and this capability has no drafting of its own (Open questions 3; tech-042; open register 2, tech2-030). A proposal decides nothing: the Management Team's Standards subdomain approves or returns it, and each Product Team meets what is approved.
+Proposes for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against (graph description). It was decided that a specialist subdomain drafts backup and recovery proposals, that Technical standards submits them, and that Standards decides them in its one approval capability (steward survey, Architecture & Standards 4); this capability is the Technical standards step that submits. Reliability & observability practices drafts, and this capability has no drafting of its own (Open questions 3; tech-042; open register 2, tech2-030). A proposal decides nothing: the Management Team's Standards subdomain approves or returns it, and each Product Team meets what is approved.
 
 ## Where it sits
 
@@ -33,18 +34,18 @@ The graph relates the capability to:
 
 - **Standards** (Management Team), "approval of the proposed requirements", on the row "AI agent and backup-and-recovery requirements proposed for approval" ([cross-domain contract](../contracts/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements.md), written with this entry).
 - **Enterprise risk** (Management Team), "the corporation's own continuity plan the requirements sit beside". No context-map row carries the plan to Technical standards (Open questions 2).
-- **Reliability & observability practices** (Technical Team, Delivery Practices & Tooling), "source of reliability practices that help teams meet the requirements". No context-map row joins it to Technical standards (Open questions 3).
+- **Reliability & observability practices** (Technical Team, Delivery Practices & Tooling), "source of reliability practices that help teams meet the requirements". The two-way context-map row "drafted backup and recovery requirements, for submission; the check definitions of the approved requirements back" joins it to Technical standards (tech-042; tech4-058).
 - **SRE** and **DevOps** (Product Team), "meeting of the approved requirements for its product" and "running of the product's backups and restores". Both sit with the Product Team, not here.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Standards proposer (`tech:role/standards-proposer`).
 - **Contributing:** Reference architect (`tech:role/reference-architect`), "Backup and recovery patterns in the reference architectures".
 - **Named in journeys:** Reliability practice engineer (`tech:role/reliability-practice-engineer`, `mgmt:journey/technical-standard-approval`, stage 1); Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`, `pt:journey/backup-and-recovery-assurance`, stage 1); Standards steward (`mgmt:role/standards-steward`) on the receiving side.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it." A draft prepared with AI is not a proposal until the Standards proposer has approved it.
 

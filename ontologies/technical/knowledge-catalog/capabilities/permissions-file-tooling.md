@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/permissions-file-tooling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/api-contract-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/permissions-file-tooling]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, API documentation & contract tooling; AI & Agent Engineering, MCP tool generation; purpose; scope decisions "DevOps, CI/CD & reliability", "Security, identity & compliance" and "Production operations")
@@ -30,20 +31,20 @@ Which permissions an operation requires is decided in the Product Team's own Per
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: API contract steward (`tech:role/api-contract-steward`).
 - Contributing: MCP generator maintainer (`tech:role/mcp-generator-maintainer`), for the "format of permissions.yaml expected by the MCP generators".
-- When a Product Team uses the tooling: its Contract and tool curator and Product engineer (`pt:role/contract-and-tool-curator`, `pt:role/product-engineer`; `pt:journey/existing-product-ontology-build`, stage 19; `pt:journey/agent-tool-exposure-request`, stage 3).
+- When a Product Team uses the tooling: its Contract and tool curator and Product engineer (`pt:role/contract-and-tool-curator`, `pt:role/product-engineer`; `pt:journey/existing-product-ontology-build`, stage 19; `pt:journey/agent-tool-exposure-request`, stage 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: "Keeping permissions.yaml in step with the OpenAPI document is a scripted generation and consistency check."
 
 ## Starts when
 
 - The tooling is to be built or revised: a team starts generating its OpenAPI document (`tech:journey/openapi-generation-onboarding`, stage 2), or the MCP generators' input format changes (`tech:journey/mcp-generator-release`, stage 1; `tech:journey/mcp-catalog-refresh-setup`, stage 1).
-- A Product Team uses the tooling on its own files: when it aligns existing API documentation and permissions (`pt:journey/existing-product-ontology-build`, stage 19), defines a new tool's permissions (`pt:journey/agent-tool-exposure-request`, stage 3), or when an agent's or service's access is scoped against the permissions catalog (`bss:journey/agent-and-service-identity-lifecycle`, stage 2).
+- A Product Team uses the tooling on its own files: when it aligns existing API documentation and permissions (`pt:journey/existing-product-ontology-build`, stage 19), defines a new tool's permissions (`pt:journey/agent-tool-exposure-request`, stage 2), or when an agent's or service's access is scoped against the permissions catalog (`bss:journey/agent-and-service-identity-lifecycle`, stage 2).
 
 ## Ends when
 
@@ -63,18 +64,18 @@ Not settled; each is an open question:
 
 - The format of `permissions.yaml` the MCP generators expect (Open questions, 2).
 - What a proposed entry for an operation with no permission holds (Open questions, 3).
-- Whether the tooling or Documentation and permissions checks rejects a file that is out of step (Open questions, 4).
+- Which capability's check fails an out-of-step file (EP-SEC-06 requires one to; Open questions, 4).
 
 ## Rules it depends on
 
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
 - Product-ontology guide 5, "Generate the human and machine interfaces", "Keep the MCP catalog in sync" and "Enforce authorization at execution time" (*Established*). No catalog entry restates them.
-- Guide 5's proposed CI control "reject missing or stale documentation and permission entries" (*Proposed*): shown only as an open question.
+- [Engineering principles: security](../policies/engineering-principles-security.md) (Technical Team, accepted), EP-SEC-06.
 
 ## Used by
 
 - `pt:journey/existing-product-ontology-build`, stage 19, "Alignment of existing API documentation and permissions".
-- `pt:journey/agent-tool-exposure-request`, stage 3, "Definition of the tool's permissions".
+- `pt:journey/agent-tool-exposure-request`, stage 2, "Definition of the tool's permissions".
 - `bss:journey/agent-and-service-identity-lifecycle`, stage 2, "Scoping of access against the permissions catalog".
 - `tech:journey/openapi-generation-onboarding`, stage 2, "Configuration of generation tooling".
 - `tech:journey/mcp-generator-release`, stage 1, "Intake of the input contracts".
@@ -93,7 +94,7 @@ Not settled; each is an open question:
 1. **The route to Product Teams.** *Closed* (open register 2, Q-126, extending tech2-032; confirmed by The Board on 10 December 2026), as for OpenAPI specification generation: a release of the tooling reaches Product Teams only on the row "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps, `pt:subdomain/devops`), and DevOps takes it into the team's pipeline; the findings stay with the team; no row is drawn from API documentation & contract tooling to Contracts & MCP tool catalog or to Product engineering. The route to Business Support stays open (open question 6).
 2. **The format of `permissions.yaml`.** The graph makes the MCP generator maintainer a contributor for the format the generators expect; no record states the format or how it is agreed between the two subdomains. Needs agreement from `tech-ai-agent-engineering`.
 3. **Proposed entries.** The graph's mode reason speaks of "scripted generation"; what a generated entry for an operation without a permission holds (the operation only, or a permission derived from something) is not recorded. Deriving permissions from the contracts is the Product Team's AI-led capability, so the tooling cannot fill the permission in on its own reading of the sources.
-4. **Rejection of an out-of-step file.** Whether a team's pipeline rejects a permissions file that does not match the OpenAPI document sits with Documentation and permissions checks (`tech:capability/documentation-and-permissions-checks`, CI/CD practices & pipeline tooling), and the control is *Proposed* in guide 5. Here the tooling reports and rejects nothing.
+4. **Rejection of an out-of-step file.** Whether a team's pipeline rejects a permissions file that does not match the OpenAPI document sits with Documentation and permissions checks (`tech:capability/documentation-and-permissions-checks`, CI/CD practices & pipeline tooling), and EP-SEC-06 (approved) requires the pipeline to fail on such a file. Here the tooling reports and rejects nothing.
 5. **Security-policy check of the permission mapping.** The Technical journey map records that no capability checks a generated catalog's permission mapping against Business Support's security policy (`tech:journey/mcp-generator-release`, stage 3, gap), and the Business Support journey map that no security policy specific to agent identities and permissions is described (`bss:journey/agent-and-service-identity-lifecycle`, stage 2, gap). This tooling checks only that the file and the OpenAPI document are in step.
 6. **Business Support's use.** In `bss:journey/agent-and-service-identity-lifecycle`, stage 2, Access provisioning scopes access against the permissions catalog with this tooling; no context-map row carries the tooling or a team's permissions file to Identity & access management.
 7. **Access capabilities and lexicon.** The journey records that no capability covers access capabilities (job-shaped bundles of permissions) or the generated lexicon that guide 8 proposes (`pt:journey/existing-product-ontology-build`, stage 19, gap). Whether this tooling would assemble them is not recorded.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/subscription-end-data-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/subscription-end-data-handling]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Legal, Contract support; Data Management & Security, Records management & retention; Decisions from review, who owns the end of a customer subscription, which subdomains hold customer off-boarding, and how far legal holds and the retention schedule reach)
@@ -32,13 +33,13 @@ The data rules are supplied; the data is handled elsewhere. The same decision pl
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Records manager (`bss:role/records-manager`).
 - Contributing: Privacy officer (`bss:role/privacy-officer`), "Privacy requirements for return and deletion of personal data"; Data steward (`bss:role/data-steward`), "Identification of the customer data in scope".
 - This journey's stage 3 names the Records manager and, for Contract ending and transfer support at the same stage, the Contract counsel (`bss:role/contract-counsel`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: AI can draft return, keep and delete rules per product; a role approves them, after which execution and evidence follow rules.
 
@@ -65,7 +66,7 @@ Settled by a recorded decision, a context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- What the data rules contain. None is written, no retention period is published and no privacy requirement is published.
+- What the data rules contain. None is written and no retention period for customer data is set; the privacy requirements govern off-boarding directly (privacy policy, point 7).
 - What happens where the customer contract's data-return and deletion terms and a data rule differ.
 - What applies to customer data when a product is succeeded or transferred to another team.
 - How the rules reach Product succession & continuity and Contract support: no context-map row carries them there.
@@ -96,11 +97,11 @@ Not settled; each is an open question:
 
 1. **What stage 3 uses this capability for.** The stage comes after the decision (stage 2) and is called a "check". Whether it only makes the approved data rules available for the execution (stage 4), or whether its result can send the decision back, is not recorded. The second would change the journey's stages.
 2. **Succession and transfer.** The description covers the end of a subscription and the retirement of a product. The journey also covers a product succeeded or transferred to another team. Whether any customer data is returned, kept or deleted then, and under which rules, is not recorded.
-3. **The data rules do not exist.** No rule, no retention period for customer data and no privacy requirement for return or deletion is written. Whether the rules are written once for every product or per product (the graph mode reason says "per product") is not decided.
+3. **The data rules do not exist.** No rule, no retention period for customer data and no privacy requirement specific to return or deletion is written (point 7 governs off-boarding in general). Whether the rules are written once for every product or per product (the graph mode reason says "per product") is not decided.
 4. **Contract terms against data rules.** The graph names Contract support as "source of the data-return and deletion terms the customer contract carries". Which prevails where a signed contract and a data rule differ is not recorded. Needs agreement from `bss-legal`.
 5. **Hand-overs with no context-map row.** The only row carries the data rules to Customer success & accounts. None carries them to Product succession & continuity (which the graph names for a retirement), to Contract support (whose process they feed; decided, Data Management & Security 15, that they reach Automation & agent tooling inside that process, so the row needed is to Contract support) or to Product portfolio management. None carries the list of customer data in scope in, or evidence back. Needs agreement from `pt-product-evolution`, `bss-legal`, `tech-ai-agent-engineering`.
 6. **Evidence.** What evidence of return, keeping and deletion is, who keeps it and for how long, and whether Records management & retention checks it, are not recorded (see also Records disposal, open question on evidence from a holder).
 7. **"Kept as a company record."** Which customer data becomes a company record, and where it is held once the product that held it is switched off, is not recorded. "Company record" is used in the domain map and defined nowhere.
 8. **What the law requires.** Which US federal and state laws (the states are not listed) and, later, Canadian federal or provincial laws govern the return and deletion of a customer's data, including personal data, at the end of a service is not in the RAG. No legal rule is stated here.
 9. **No policy entry states the off-boarding decision.** The two "Decisions from review" rows are cited directly. Whether a policy is written, and in which domain's name (Legal's Contract support develops the process), is not decided.
-10. **Customer accounts inside a product.** Whether removing the customer's access falls under Identity & access management or the Product Team alone is a recorded gap (`bss:journey/subscription-end-data-disposition`, stage 5); it is outside this capability.
+10. **Customer accounts inside a product.** Settled (pt4-060; L4-23): a customer's own accounts inside a product are made and removed in the Product Team's DevOps; Identity & access management covers only Durion's people, services and AI agents.

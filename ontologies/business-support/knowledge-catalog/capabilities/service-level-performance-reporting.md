@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/service-level-performance-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/service-level-performance-reporting]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -23,8 +24,7 @@ The graph marks this capability `basis: proposal`: it was proposed by the domain
 
 ## Where it sits
 
-Subdomain **Service catalog & service levels**, in the Business Support Team's **Service Management** domain, beside Service level definition (decisions-steward-survey.md, Service Management 4). (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead". The graph still places the capability in Service usage & demand reporting; moving it there is listed for the graph.
-
+Subdomain **Service catalog & service levels**, in the Business Support Team's **Service Management** domain, beside Service level definition (decisions-steward-survey.md, Service Management 4). (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead".
 The graph relates the capability to the other subdomain of the domain, where the shared model is "Service, service level, request, usage" (context map, section 2), and to Shared services management in the Management Team ("destination of performance against the service agreements").
 
 ## Roles
@@ -36,6 +36,8 @@ Candidates from the graph. The Board chose this split on 10 December 2026 (R-06,
 - **In this journey, stage 1:** the journey map names the Service demand analyst.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic** (also AI-autonomous); provider **in-house**. Reason given there: "Performance against a published level is computed from request timestamps; AI can summarise misses, reviewed afterwards."
 
@@ -59,7 +61,7 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- **No service level has a value** (Business Support glossary, "Service level"), and Service level definition has no catalog entry. What is measured, and when a service level counts as slipping, is not recorded.
+- **No service level has a value** (Business Support glossary, "Service level"). What is measured, and when a service level counts as slipping, is not recorded.
 - When a request counts as answered or handled: "no capability covers closing a request" (Service satisfaction measurement, open questions).
 - Who, outside the Service Management domain, may read a report: the teams the service is for, Team Management, the Management Team.
 - The summary of misses the graph lets AI add, "reviewed afterwards": by whom and against what.
@@ -92,7 +94,7 @@ The sources describe performance by service ("how each service performs"), not b
 ## Open questions
 
 1. **Closed (Service Management 4):** the capability is wanted and sits in Service catalog & service levels, beside Service level definition, feeding stage 1 of the shortfall journey. *(Closed, R-06, bss3-074, The Board, 10 December 2026.)* The accountable role stays the Service demand analyst; the Service catalog owner and the Service request coordinator contribute.
-2. **No service level has a value, and Service level definition has no catalog entry.** Until a level is published, nothing can be measured against it.
+2. **No service level has a value.** Until a level is published, nothing can be measured against it.
 3. **What is measured.** The graph's reason speaks of "request timestamps". What a service level promises (a time to respond, a time to finish, something else), per service, is not recorded, so neither is the measurement.
 4. **The period a report covers, and how often performance is measured.** Not recorded. The usage report's "reporting period" is also undefined.
 5. **When a service level counts as slipping** (the journey's trigger: "service levels start to slip"). No threshold or rule exists. The specification says only that the report is to hand; it does not say what a shortfall is. Team capacity planning records the same gap (`bss.undecided.capacity-shortfall-measure`).

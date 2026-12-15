@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/onboarding-and-feedback-materials
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/onboarding-and-feedback-materials]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5; 6), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)]
 ---
@@ -17,13 +18,13 @@ People-practice training & materials, in the People Enablement domain of the Bus
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/people-practice-trainer`.
 - Contributing: none recorded in the graph.
 - Named beside it in journey stages, without a graph edge to this capability: `bss:role/candidate-screener` (`bss:journey/framework-or-law-change-realignment`, stage 3, for the screening guides updated in the same stage), `bss:role/self-management-coach`, `pt:role/membership-coordinator`, `tech:role/onboarding-guide`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, with **AI-assisted** as a secondary mode; **in-house**. "AI drafts materials and self-serve training; a role approves each release, and feedback practice sessions need a person teams trust."
 
@@ -59,15 +60,15 @@ No rule is recorded for what onboarding must cover, how feedback is to be given,
 
 ## Used by
 
-- `bss:journey/framework-or-law-change-realignment`, stage 3, "Update of training, materials and screening guides"
+- `bss:journey/framework-or-law-change-realignment`, stages 3 ("Update of training, materials and screening guides") and 5
 - `bss:journey/onboarding-feedback-training`, stages 2 and 3
-- `bss:journey/people-practice-materials-upkeep`, stage 4
+- `bss:journey/people-practice-materials-upkeep`, stages 4 and 5
 - `bss:journey/new-team-hiring-readiness`, stage 2
 - `bss:journey/new-member-onboarding`, stage 2
 - `bss:journey/individual-coaching-engagement`, stage 5
 - `bss:journey/tmlu-procedure-change-rollout`, stage 3
 - `bss:journey/legal-awareness-training`, stage 2
-- `bss:journey/anonymised-pattern-sharing`, stage 4
+- `bss:journey/anonymised-pattern-sharing`, stage 3
 - `pt:journey/new-member-integration`, stage 2
 - `mgmt:journey/operating-rule-revision`, stage 6
 - `mgmt:journey/mgmt-new-member-onboarding`, stage 1

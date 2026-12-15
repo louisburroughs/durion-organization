@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/model-decision-record
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/model-decision-record]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -20,7 +21,7 @@ sources:
 
 # Model decision record
 
-The team can record the reasons behind its modeling and context-boundary choices so that successors and other members can understand and continue the ontology without its original authors (graph description, meaning unchanged).
+The team can record the reasons behind its modeling and context-boundary choices, and each business rule's decision as a Domain Decision Record (DDR), so that successors and other members can understand and continue the ontology without its original authors; architecture decisions stay in Product engineering's ADR set, linked both ways (graph description, meaning unchanged).
 
 ## Where it sits
 
@@ -33,13 +34,13 @@ The graph relates the capability to two other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Domain modeler (`pt:role/domain-modeler`).
 - Contributing: Catalog steward (`pt:role/catalog-steward`; "Filing of the reasoning alongside the agreed catalog entries"); Continuity steward (`pt:role/continuity-steward`; "Check of the record for completeness at handover").
 - In `pt:journey/existing-product-ontology-build` the Product engineer (`pt:role/product-engineer`) is also named at stages 7, 8 and 13, and in the Technical Team's journey *Recording an architecture decision* (stage 2, "Recording of the decision by the team") the Product engineer is the role named with this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can write the record from modeling discussions; the people who decided must confirm it states their reasons correctly."
 
@@ -70,6 +71,7 @@ Not settled (open questions):
 - [Consensus, not voting](../invariants/consensus-not-voting.md) (Product Team, draft): where a modeling choice is the team's agreed model, it was agreed by consensus (`pt:catalog/capability/strategic-domain-modeling`); this capability records the reasons, not the agreement.
 - [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft): the record is not approved meaning.
 - Product ontology guidelines, rule 10 (ADRs, *Established*) and rule 12 (DDRs, *Proposed*: favored, not yet mandated). No catalog entry states either; whether DDRs become mandatory is for the Management Team's Standards subdomain.
+- EP-DOM-16 Write down what you chose not to build, and premises you withdrew ([engineering-principles-domain-modelling.md](../../../technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), Technical Team, approved standard).
 
 ## Used by
 

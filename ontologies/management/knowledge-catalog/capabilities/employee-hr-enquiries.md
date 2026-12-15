@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/employee-hr-enquiries
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/employee-hr-enquiries]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review, "Who owns employee relations ...?", "Who owns time worked, leave and the record of where people work?", "Where does a team member's long absence sit?")
@@ -23,7 +24,7 @@ Answers individual employees' questions about their pay, benefits and employment
 
 **Scope of this draft.** Written for the journey *Supporting an employee through a long absence* (`mgmt:journey/long-absence`), where the capability takes part in the notice of the absence (stage 1). Answering a question from records and published rules, and passing on what is really a complaint, are stated as far as the graph and the journey map go.
 
-The capability is a proposal of the domain agents (graph `basis: proposal`); no domain-map row names it. No law is stated here.
+No law is stated here.
 
 ## Where it sits
 
@@ -33,12 +34,12 @@ From the graph's `relates_to` edges: answers to questions about employment agree
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: Employment and separation officer ("Answers on employment agreements"); Well-being and safety coordinator ("Answers on benefits and well-being programmes"); Employee relations investigator ("Receipt of enquiries that turn out to be complaints").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: most pay, benefits and employment questions can be answered from records and policy; sensitive or disputed ones go to a person.
 
@@ -99,4 +100,3 @@ This entry was written for the first journey; the others are listed from the gra
 6. A privacy request raised in an enquiry: the journey passes it to Business Support's Privacy request handling, and no context-map row links Human Resources and Privacy & data protection. Needs agreement from `bss-data-management-security`.
 7. Whether an answer may explain a legal rule. Nothing here is legal advice; Business Support's Legal domain advises Product Teams, and the Management Team takes legal advice from a third-party expert service (Decisions from review).
 8. Whether enquiries are kept, for how long, and whether themes from them count as engagement signals. Nothing is recorded.
-9. The capability is a proposal with no domain-map row; whether it stays in Payroll & benefits or spans the Human Resources subdomains is not decided.

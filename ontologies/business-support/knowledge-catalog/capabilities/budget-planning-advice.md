@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/budget-planning-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/pricing-and-budget-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/budget-planning-advice]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -28,8 +29,6 @@ sources:
 
 Helps a team draft and review its budget against its actual product results. The advice informs the team; the budget, and any decision that rests on it (such as a hire), stays with the team.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it.
-
 ## Where it sits
 
 Subdomain **Pricing, budgeting & expense advisory**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/pricing-budgeting-expense-advisory`). The domain map gives the subdomain "Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit."
@@ -43,13 +42,13 @@ It was decided on 7 December 2026 (steward survey, Financial Advisory 7) that th
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`).
 - **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the actual product results used as the baseline for the budget; Sourcing advisor (`bss:role/sourcing-advisor`), for purchase plans and quotes reflected in the budget.
 - **On the team's side** (in the hiring journey): Team finance steward (`pt:role/team-finance-steward`), who keeps the team's operating budget current so the team can decide on it by consensus.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI can draft and check a budget against actuals; a role reviews the assumptions because the team commits spending on them."
 
@@ -79,10 +78,10 @@ Not a rule entry, but recorded in the domain map: Business Support is funded by 
 ## Used by
 
 - `pt:journey/member-hiring`, "Hiring a team member", **stage 2**, "Check of the hire against the team budget", with Operating budget planning (Product Team).
-- `tech:journey/member-hiring`, stage 2, "Confirmation of budget for the hire".
+- `tech:journey/member-hiring`, stage 2, "Check of the hire against the team budget".
 - `bss:journey/budget-planning-advice`, "Advising a team on its budget", stage 3.
-- `bss:journey/product-pl-explanation`, stage 6; `bss:journey/new-product-economics`, stages 1 and 6; `bss:journey/profit-rule-or-limit-change-impact`, stage 2; `bss:journey/operating-budget-cycle`, stage 1.
-- `pt:journey/operating-budget-setting`, stage 3; `pt:journey/budget-tracking-and-variance`, stage 4; `pt:journey/revenue-and-cost-forecast`, stage 4; `pt:journey/financial-risk-reporting`, stage 2.
+- `bss:journey/product-pl-explanation`, stage 6; `bss:journey/new-product-economics`, stages 1 and 5; `bss:journey/profit-rule-or-limit-change-impact`, stage 2; `bss:journey/operating-budget-cycle`, stage 1.
+- `pt:journey/operating-budget-setting`, stage 4; `pt:journey/budget-tracking-and-variance`, stage 4; `pt:journey/revenue-and-cost-forecast`, stage 4; `pt:journey/financial-risk-reporting`, stage 2.
 - `mgmt:journey/mgmt-operating-budget-cycle`, stage 2; `tech:journey/operating-budget-cycle`, stage 2; `tech:journey/budget-tracking-and-adjustment`, stage 3.
 - `mgmt:journey/yearly-pay-rate-adjustment`, stage 2, "Costing of the adjustment against budgets and envelopes": the capability of Pricing, budgeting & expense advisory that costs the planned pay adjustment against a team's budget (decided 10 December 2026, open register 2, mgmt2-007; the `uses` edge is in the Management graph). The stage's gap on how the adjustment reaches each team's budget stays open there.
 

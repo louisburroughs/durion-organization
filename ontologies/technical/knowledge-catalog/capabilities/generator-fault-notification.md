@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/generator-fault-notification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/generator-fault-notification]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, MCP tool generation; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "Security, identity & compliance" and "Production operations"; Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
   - ontologies/technical/domain-models/context-map.md (section 1, "MCP tool generation | CI/CD practices & pipeline tooling | tool-catalog refresh"; section 2, AI & Agent Engineering shared kernel; section 4, "MCP tool generation | MCP generators | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Contracts & MCP tool catalog | MCP generators | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, reason, role and relations; candidate journey; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, reason, role and relations; candidate journey)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/mcp-tool-catalog-generation
@@ -27,7 +28,7 @@ sources:
 
 # Generator fault notification
 
-Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator (graph description). It confirms the fault and warns; each adopting team regenerates its own catalog with its own pipeline, and nothing here touches a product's catalog.
+Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping (graph description). It confirms the fault and warns; each adopting team regenerates its own catalog with its own pipeline, and nothing here touches a product's catalog.
 
 ## Where it sits
 
@@ -38,11 +39,9 @@ The graph relates it to two other subdomains:
 - **CI/CD practices & pipeline tooling** (Delivery Practices & Tooling): "carrying of the corrected generator into the catalog refresh step". The row "MCP tool generation | CI/CD practices & pipeline tooling | tool-catalog refresh" carries released generator versions as steps ([cross-domain contract](../contracts/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh.md)); in this journey that is stage 5, through MCP tool catalog generation and MCP catalog refresh.
 - **Contracts & MCP tool catalog** (Product Team): "receipt of the warning and regeneration of its own tool catalog". The row "MCP tool generation | MCP generators | Out to the team" carries released generator versions; its [cross-domain contract](../contracts/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md) says notices of a faulty generator "may travel the same row", but its Exposed table does not list a warning, and no row carries a fault report back (its open question 3) (Open questions 3 and 4).
 
-The adopting teams come from the one register in **Reusable frameworks & components** (Architecture & Standards; journey stage 3), which holds every MCP generator version AI & Agent Engineering releases, with the teams that adopted it (decisions-steward-survey, AI & Agent Engineering 1). No context-map row runs between the two domains yet (Open questions 5).
+The adopting teams come from the one register in **Reusable frameworks & components** (Architecture & Standards; journey stage 3), which holds every MCP generator version AI & Agent Engineering releases, with the teams that adopted it (decisions-steward-survey, AI & Agent Engineering 1).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`), whose responsibility includes "the notice of faults to the teams that use them".
 - **Contributing:** none recorded in the graph.
@@ -50,11 +49,13 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both." The graph does not name the role holder; this entry takes the accountable role, the MCP generator maintainer (Open questions 7).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both." The graph does not name the role holder; this entry takes the accountable role, the MCP generator maintainer.
 
 ## Starts when
 
-`tech:journey/generator-fault-correction`, stage 1, "Report and confirmation of the fault". The journey's trigger: "A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping". How a team's report reaches MCP tool generation is not recorded (Open questions 3).
+`tech:journey/generator-fault-correction`, stage 1, "Report and confirmation of the fault". The journey's trigger: "A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping". How a team's report reaches MCP tool generation is not recorded (Open questions 2).
 
 It returns at stage 4, "Warning to adopting teams", after the security referral (stage 2, where it applies) and the identification of adopting teams in the register (stage 3).
 
@@ -78,7 +79,7 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 
 Not settled; each is an open question:
 
-- How teams that took a version without being recorded in the register are reached (Open questions 5).
+- How teams that took a version without being recorded in the register are reached (Open questions 4).
 - What happens to an offered catalog refresh step that runs the faulty version (`tech:catalog/contract/mcp-catalog-refresh`, open question 4).
 
 ## Rules it depends on
@@ -108,12 +109,8 @@ None is needed. A warning names the generator version, the fault and the teams i
 ## Open questions
 
 1. **Security referral route.** Decided: a mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security, which decides whether it is a security incident (decisions-steward-survey, AI & Agent Engineering 3). The row is now drawn: "MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows, to Security operations & incident response" (Technical context map, section 5). Decided (P-14, third open register, bss3-061; draft): a fault is security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE); when in doubt, it is sent. Decided (fourth open register, tech4-052, option (a); draft): the row is widened to "a security-relevant generator fault (P-14), an over-granting mapping among them", with its own cross-domain contract and the event `tech:event/generator-fault-notification/security-relevant-finding-referred`. Still open: the `consumes` entry on Business Support's `record-advisory` (`bss-data-management-security`).
-2. **Must teams regenerate?** Decided: advised, not required (decisions-steward-survey, AI & Agent Engineering 2).
-3. **How a fault report arrives.** No row carries a report from a Product Team or from a pipeline check back to MCP tool generation (MCP generators contract, open question 3). Needs agreement from `pt-product-ontology` and `tech-delivery-practices-tooling`.
-4. **Route of the warning.** The MCP generators row's contract does not list a warning among what it exposes. Whether the warning travels that row is not recorded.
-5. **The register's reach.** Decided: every MCP generator version released is entered in the one register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1), and the owning capability releases it (AI & Agent Engineering 8). Still open: no row carries the adopting teams from Reusable frameworks & components, and how teams that ran a version without being recorded are reached. Needs agreement from `tech-architecture-standards`.
-6. **Warning and release order.** Decided: the warning goes at once with the risk and a workaround, and the corrected version follows (decisions-steward-survey, AI & Agent Engineering 2).
-7. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role.
-8. **The faulty version.** Whether a faulty version or the refresh step that runs it is withdrawn, kept with a warning or superseded is not recorded (`tech.undecided.catalog-refresh-step-withdrawal-not-defined`).
-9. **Description overlap.** The graph description says this capability "releases a corrected generator"; the journey releases it through MCP tool catalog generation at stage 5, and the owning capability approves the release (decisions-steward-survey, AI & Agent Engineering 8). The graph description still states the older wording.
-10. **Role question, parked:** who holds the MCP generator maintainer role is a role question for the Management domain map's open questions.
+2. **How a fault report arrives.** No row carries a report from a Product Team or from a pipeline check back to MCP tool generation (MCP generators contract, open question 3). Needs agreement from `pt-product-ontology` and `tech-delivery-practices-tooling`.
+3. **Route of the warning.** The MCP generators row's contract does not list a warning among what it exposes. Whether the warning travels that row is not recorded.
+4. **The register's reach.** Decided: every MCP generator version released is entered in the one register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1), and the owning capability releases it (AI & Agent Engineering 8). Still open: how teams that ran a version without being recorded are reached. Needs agreement from `tech-architecture-standards`.
+5. **The faulty version.** Whether a faulty version or the refresh step that runs it is withdrawn, kept with a warning or superseded is not recorded (`tech.undecided.catalog-refresh-step-withdrawal-not-defined`).
+6. **Role question, parked:** who holds the MCP generator maintainer role is a role question for the Management domain map's open questions.

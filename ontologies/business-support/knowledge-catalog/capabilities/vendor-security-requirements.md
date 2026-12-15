@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/vendor-security-requirements
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/vendor-security-requirements]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-073)", "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-067, Q-100)", "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-27)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-024, bss3-025, P-13, R-11)"]
 ---
@@ -17,11 +18,9 @@ This entry is written for the journey *Contract from request to signature* (`bss
 
 Security policy & risk, in the Data Management & Security domain of the Business Support Team: "Security policies, standards and security risk assessment" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
 
-The requirements leave the subdomain by one recorded link: Security policy & risk to Vendor management advice, "vendor security requirements", "Vendors must meet security requirements" (Business Support context map, section 1). Vendor management advice, in Procurement Advisory, gives "guidance ... on the security requirements vendors must meet" (domain map); that guidance is a different capability, Vendor security requirements guidance (`bss:capability/vendor-security-requirements-guidance`, no catalog entry yet). The graph also relates this capability to the Management Team's Procurement, for "the corporation's own vendors and ... vendors every product depends on". **Decided 9 December 2026 (open register mgmt-073, bss-041):** two links run into Procurement, from Security policy & risk (the security check, held here by this capability) and from Privacy & data protection (the privacy check), carrying the vendor security requirements and the assessment result before the buying choice, as advice and not an approval gate; they replace the existing row from "Business Support Team" to Procurement. The same security subdomain is the sender in the row "People Enablement 10" for a recruiting partner's check. The context-map rows are drawn by the cartographer; no cross-domain contract exists for them yet (open question 2).
+The requirements leave the subdomain by one recorded link: Security policy & risk to Vendor management advice, "vendor security requirements", "Vendors must meet security requirements" (Business Support context map, section 1). Vendor management advice, in Procurement Advisory, gives "guidance ... on the security requirements vendors must meet" (domain map); that guidance is a different capability, Vendor security requirements guidance ([Vendor security requirements guidance](vendor-security-requirements-guidance.md)). The graph also relates this capability to the Management Team's Procurement, for "the corporation's own vendors and ... vendors every product depends on". **Decided 9 December 2026 (open register mgmt-073, bss-041):** two links run into Procurement, from Security policy & risk (the security check, held here by this capability) and from Privacy & data protection (the privacy check), carrying the vendor security requirements and the assessment result before the buying choice, as advice and not an approval gate; they replace the existing row from "Business Support Team" to Procurement. The same security subdomain is the sender in the row "People Enablement 10" for a recruiting partner's check. The context-map rows are drawn by the cartographer; no cross-domain contract exists for them yet (open question 2).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Security risk architect (`bss:role/security-risk-architect`), "responsibility for Durion's security policies and standards and for security risk assessments, offered to Product Teams with help to meet them". **The Board, 10 December 2026 (R-11, bss3-079):** the Security risk architect signs off a vendor security check; the Privacy officer contributes where personal data is involved.
 - Contributing: Vendor security liaison (`bss:role/vendor-security-liaison`), "translation of the requirements into vendor checks and vendor evidence review". This is the role the journey names at stage 3.
@@ -29,6 +28,8 @@ Candidates from the graph; none is agreed.
 - Beside it at stage 3: the Regulatory advisor (`bss:role/regulatory-advisor`), accountable for the legal and trade side of the same stage. The Contract counsel (`bss:role/contract-counsel`) drafts the contract at stage 4.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can assess vendor evidence against the requirements; a role approves the requirements and each assessment result."
 
@@ -63,15 +64,13 @@ Settled by a recorded source:
 Not settled; each is an open question:
 
 - The content of the requirements: none is in the repository.
-- Whether the requirements bear on a customer or partner contract, where Durion is not the buyer (open question 1).
-- What follows when a vendor does not meet a requirement, beyond the recommended terms (open question 3).
-- Which evidence from a vendor is acceptable (open question 4).
+- Whether the requirements bear on a customer or partner contract, where Durion is not the buyer (open question 1).- Which evidence from a vendor is acceptable (open question 4).
 
 ## Rules it depends on
 
 - [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (Business Support Team, draft): the result of an assessment chooses no vendor and approves no purchase. Its "What it does not change" section records that the non-negotiable security constraints still apply, with an explanation and help to meet them.
 - [Privacy requirements are published once, for every team, with help to meet them](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the source of the privacy side of a vendor's requirements.
-- Context-map coupling "Data Management & Security → other domains: Open host service, published language" and "→ Product Teams: Conformist" (Business Support context map, section 2). A context-map statement, not yet a catalog rule (the same open point is recorded on `bss:catalog/capability/security-awareness-guidance`, open question 7).
+- Context-map coupling "Data Management & Security → other domains: Open host service, published language" and "→ Product Teams: Conformist" (Business Support context map, section 2), stated as points 4 and 5 of the security policies rule.
 - No rule in any catalog states that vendors must meet security requirements. The only text is the context-map row's reason, "Vendors must meet security requirements". No policy was written from it: a context-map reason is not a domain-map statement, a decision or the operating model (open question 7).
 
 ## Used by
@@ -91,7 +90,11 @@ Not settled; each is an open question:
 - `tech:journey/model-integration-provision`, stage 1
 - `tech:journey/build-or-buy-decision`, stage 2
 - `tech:journey/billing-service-sourcing-and-integration`, stage 2
-- To be added to the graph (The Board, 10 December 2026, C-27: the stages that carry out the check): `bss:journey/recruiting-partner-engagement`, stage 3; `bss:journey/recruiting-partner-sourcing-advice`, stage 3; `bss:journey/external-programme-adoption`, stage 2; `pt:journey/product-purchase-to-payment`, stage 3; `tech:journey/technology-scouting-to-experiment`, stage 3 (a `uses` edge only).
+- `bss:journey/recruiting-partner-engagement`, stage 3
+- `bss:journey/recruiting-partner-sourcing-advice`, stage 3
+- `bss:journey/external-programme-adoption`, stage 2
+- `tech:journey/technology-scouting-to-experiment`, stage 3 (a `uses` edge only)
+- Open: `pt:journey/product-purchase-to-payment`, stage 3. The Board asked for this use (10 December 2026, C-27), but the accepted journey uses only Vendor security requirements guidance there. Whether the edge is added or this line is removed is for `pt-finance` and the graph steward.
 
 ## Specification
 
@@ -116,4 +119,4 @@ Nothing in the Business Support or Management RAG covers security requirements f
 7. **Whether "vendors must meet security requirements" becomes a catalog policy**, in which team, and of what kind. It is a context-map reason today.
 8. **What starts a change to the requirements**, how a change is made known, and what happens to vendors already assessed or contracted under the earlier version.
 9. **Whether a vendor's evidence holds personal data** (for example details of the vendor's people). This entry assumes the assessment holds none; to be reviewed.
-10. **The content of the requirements** is not in the repository, and neither are Durion's security policies, so no requirement can be stated or applied today.
+10. **The content of the vendor security requirements** is not in the repository, so no requirement can be stated or applied today.

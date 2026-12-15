@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/payroll-processing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/payroll-processing]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources; Payroll & benefits; Decisions from review, roles and base pay)
@@ -24,12 +25,12 @@ Payroll & benefits subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: Reward and retention specialist (pay and reward decisions feeding each cycle).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-led and human-approved secondary mode. Provider: in-house. Reason given in the graph: pay calculation and posting to the books are rule-based; a role holder approves each pay run before money moves. The set-up of a new employee moves no money; the approval of a pay run belongs to the pay run, which this entry does not cover.
 
@@ -60,7 +61,7 @@ Not settled; each is an open question:
 
 - [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft): the new employee's base pay is the published rate for the role (points 2 and 6); pay and reward decisions within the published rates sit in Talent retention (point 5).
 - "Payroll pays what retention decides" (Management context map, Talent retention to Payroll & benefits). No catalog entry.
-- "Pay must be lawful" (Management context map, Compliance to Payroll & benefits: payroll tax and employment rules). No catalog entry; the rules themselves are not in the RAG.
+- "Pay must be lawful" (Management context map, Compliance to Payroll & benefits: payroll tax and employment rules). No catalog entry; the RAG holds US federal and Canada federal rules only (the policies below); no state or provincial rule.
 - "Payroll is recorded in each team's books" (Management context map, Payroll & benefits to Accounting & financial reporting). No catalog entry.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded; no catalog entry (Management domain map, open question 8).
 - [Payroll tax withholding for a new employee](../policies/payroll-tax-withholding-for-a-new-employee.md) (`mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee`; external constraint, draft): withholding starts with the first wage payment. US federal and Canada federal only; no state or provincial law.

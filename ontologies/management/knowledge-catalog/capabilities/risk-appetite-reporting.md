@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/risk-appetite-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/risk-appetite-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being)
   - ontologies/management/domain-models/context-map.md (Enterprise risk to Governance; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/contract/board-reporting
   - mgmt:catalog/contract/cash-flow-and-treasury-management
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
@@ -31,13 +32,13 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 - Contributing: Compliance officer (`mgmt:role/compliance-officer`): the control status behind the reported risk position.
 - In the journeys that use it: the Corporate secretary and the Chief executive officer receive the report for the board's reporting; the Treasurer reports the financial exposure a cash forecast shows.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can aggregate and draft the position, but a report that Governance and the board rely on needs an accountable role's approval.
 
@@ -59,6 +60,7 @@ Settled by a recorded statement of the domain map:
 - *Decided 9 December 2026 (open register, mgmt-071):* the appetite that crosses from Enterprise risk to Procurement (context-map row 102, with the accepted assessment going back) is the one Governance has set and the board has approved, applied in Enterprise risk's assessment. Enterprise risk does not originate it.
 - *Decided 10 December 2026 (second open register, mgmt2-037):* the approved appetite reaches Enterprise risk over its own Management context-map row, Governance to Enterprise risk: "the risk appetite Governance set and the board approved, and each revision, from `mgmt:capability/risk-appetite-setting`; Enterprise risk applies it and does not originate it". Row 42 (Enterprise risk to Governance, reporting) stays.
 - *Decided 10 December 2026 (second open register, mgmt2-038):* `risk-appetite-setting` is used at stage 2 of `mgmt:journey/delegated-limit-setting`, not in `mgmt:journey/enterprise-risk-reporting-cycle`, whose stage 4 reads the approved appetite over that row. A risk that cannot be brought within appetite reaches Governance on row 42 as Enterprise risk's report; the revision is drafted at stage 2 of `delegated-limit-setting` or as a separate act of `risk-appetite-setting`, not inside stage 4.
+- A position above the appetite is reported to Governance at once, and nobody accepts a residual risk above it (open question 2).
 
 Resting on the candidate mode:
 
@@ -67,7 +69,6 @@ Resting on the candidate mode:
 Not settled; each is an open question:
 
 - No risk appetite has yet been approved by the board (the setting capability is `mgmt:capability/risk-appetite-setting`, a candidate), and the form in which it is stated was policy content (second open register, mgmt2-036), now set: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22, mgmt3-066; policy content The Board set, draft). *Set 11 December 2026 (fourth open register, P-02, mgmt4-062; draft):* the six categories are (1) delivery and product; (2) financial: cash, capital, revenue concentration and fraud; (3) technology and AI; (4) security and privacy; (5) legal and compliance; (6) people and continuity: key-person risk in aggregate, well-being and the continuity plan. *Set 11 December 2026 (fifth open register, P-06, mgmt5-046; draft; the wording is the agent's Proposal that The Board accepted):* (1) delivery and product: "We accept risk in trying new products, never in what we committed to customers"; level open; measure: committed releases late beyond a margin. (2) financial: "We protect runway and accept no fraud"; level cautious, fraud averse; measures: months of runway, share of revenue from the largest customer, fraud losses. (3) technology and AI: "We adopt new technology and AI agents where the risk is reported and reversible"; level cautious; measure: high-rated AI agent incidents per quarter. (4) security and privacy: "We accept the least risk practical"; level averse; measures: notifiable breaches, overdue critical findings. (5) legal and compliance: "We do not knowingly breach an obligation"; level averse; measures: overdue regulator or audit findings, open sanctions hits. (6) people and continuity: "We keep the company running if any one person is lost"; level cautious; measures: key roles without cover, untested continuity plan. The thresholds of the measures are not set: they are for The Board to set after four quarterly team risk reports. *Needs evidence:* the level words (averse, cautious, open) are a common scale that is not sourced in the research library. The financial category names three measures where P-22 allows up to two tolerances (open question 1).
-- The position is above the risk appetite: who accepts a residual risk above appetite for the corporation is not decided (gap, `mgmt:journey/risk-treatment`, stage 3).
 - A domain or team has not reported for the period: no rule says whether the position may be reported without it.
 
 ## Rules it depends on
@@ -98,5 +99,5 @@ Not settled; each is an open question:
 4. Whether the position may be reported when a domain's or team's report is missing.
 5. What "aggregate risk position" contains and how it is measured: the enterprise risk taxonomy is not defined (context map, next steps).
 6. What the Enterprise risk officer's approval tests, and whether Governance or the board may send a report back.
-7. The level of aggregation that keeps a person unidentifiable in people risk in a small company (gap, `mgmt:journey/people-risk-reporting`, stage 1).
+7. *Decided 10 December 2026 (third open register, P-15):* a group of fewer than 5 is not reported; it is merged or withheld, with the reason sent to Enterprise risk.
 8. Whether the report to the board passes through Governance's board reporting only, or also reaches the board directly: the board reporting contract takes it as an input from Enterprise risk.

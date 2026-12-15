@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/team-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/team-risk-reporting]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -40,14 +41,14 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`). "A member answers for what is reported to Management" (graph mode reason).
 - **Contributing:** Business Support budget steward (`bss:role/bss-budget-steward`): "The team's budget risks".
 - **In `bss:journey/team-risk-reporting`, stage 2:** Business Support consensus steward (`bss:role/bss-consensus-steward`), for the agreement of the team's treatment.
 - **On the receiving side:** Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the risk list from plan and budget data; a member answers for what is reported to Management."
 

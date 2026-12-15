@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/incident-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/incident-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/incident-response]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -26,8 +27,6 @@ sources:
 
 Detecting, handling and resolving the product's own incidents, working with security operations where security is involved, and passing on for referral an incident that crosses teams or cannot wait for consensus (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`). The domain map gives SRE "keeping the product reliable, and handling incidents with Business Support's security operations where security is involved". (A subdomain says where the responsibility lives; it does not act.)
@@ -36,8 +35,8 @@ The graph relates the capability to four other subdomains:
 
 - **Security operations & incident response** (Business Support Team): joint handling of security incidents. Carried by the context-map row "SRE | incident handling | Two-way" and its cross-domain contract, which Business Support owns ([`security-operations-incident-response-to-sre-incident-handling`](../../../business-support/knowledge-catalog/contracts/security-operations-incident-response-to-sre-incident-handling.md)).
 - **Customer support** (Product Team, Customer Experience): reports of incidents from customers. Carried by the row "Customer support | SRE | reported incidents".
-- **Consensus decisions & escalation** (Product Team, Management domain): referral of the incident to the Management Team as an emergency. No context-map row carries an incident from SRE to Consensus decisions & escalation (open question 3).
-- **Enterprise risk** (Management Team): declaration and coordination of an emergency that crosses teams or cannot wait for consensus. The context maps carry the referral between Enterprise risk and Consensus decisions & escalation, not SRE (open question 3).
+- **Consensus decisions & escalation** (Product Team, Management domain): referral of the incident to the Management Team as an emergency. Carried by the row "SRE | Consensus decisions & escalation | An incident needing a decision beyond the Incident coordinator" (pt3-047).
+- **Enterprise risk** (Management Team): declaration and coordination of an emergency that crosses teams or cannot wait for consensus. The context maps carry the referral between Enterprise risk and Consensus decisions & escalation, not SRE.
 
 ## Roles
 
@@ -48,6 +47,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named on journey stages, without a graph edge to the capability:** Delivery engineer (`pt:journey/product-incident`, stage 4; `pt:journey/production-release`, stage 6); Team governance liaison (`pt:journey/emergency-referral`, stage 1); Security incident responder, Business Support Team (`pt:journey/security-incident-product-side`, stage 1; `mgmt:journey/cross-team-emergency`, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -130,8 +131,6 @@ Other teams' journeys (from their graphs; not examined for this draft): `mgmt:jo
 
 1. **Classification of incidents** (security, data loss, AI agent, cross-team) is not defined. For the steward: it decides which journey an incident leaves into, so it would change the stages of `pt:journey/product-incident`.
 2. **The criteria for passing an incident on for referral** ("crosses teams or cannot wait for consensus") are not set; they are the same undefined criteria as the declaration's.
-3. **Which Product Team subdomain refers.** The context maps carry the referral from Consensus decisions & escalation; the graph relates both this capability and Enterprise risk's emergency capability to SRE; and no context-map row carries an incident from SRE to Consensus decisions & escalation (Management cross-domain contract, open question 1). Needs agreement from `pt-management`. Product Development 1 (7 December 2026) settles the return path: a declared emergency's binding decisions reach the Incident coordinator through Consensus decisions & escalation. The row from SRE is settled (third open register, pt3-047 `incident-referral-handover-not-agreed`, 10 December 2026, with `pt-management`'s consent): it is drawn and the code retires.
-4. **Containment.** Settled (third open register, conflict A5, option (a), confirmed by The Board, 10 December 2026): see Exceptions. It changes the outcome of stage 2 of `pt:journey/security-incident-product-side`; whether that stage's gap is removed is for the steward. `pt.undecided.containment-decision-side` is retired.
-5. **Customer-facing communication** during an incident: the Support specialist contributes (graph), but no context-map row carries incident status from SRE to Customer support; only reports flow the other way.
-6. **What the incident record holds about people** (customers who reported, members on call, people affected) is not recorded; the flags have not been reviewed by Data Management & Security.
-7. **Preservation of incident evidence** on the product side has no capability.
+3. **Customer-facing communication** during an incident: the Support specialist contributes (graph), but no context-map row carries incident status from SRE to Customer support; only reports flow the other way.
+4. **What the incident record holds about people** (customers who reported, members on call, people affected) is not recorded; the flags have not been reviewed by Data Management & Security.
+5. **Preservation of incident evidence** on the product side has no capability.

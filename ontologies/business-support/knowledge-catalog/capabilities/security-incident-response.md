@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/security-incident-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/security-incident-response]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Security operations & incident response; Decisions from review, emergencies that cross teams)
@@ -29,7 +30,7 @@ This entry is written for one journey: *Advising a team when a vendor fails to d
 
 ## Where it sits
 
-Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring and handling security incidents" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
+Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring products, corporate systems and AI agent activity, and handling security incidents ... Incidents below a declared emergency are coordinated here" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
 
 It sits below the level of a declared emergency: Business Support "keeps coordinating security incidents below that level"; an emergency that crosses teams or cannot wait for consensus is declared and coordinated in the Management Team's Enterprise risk ([policy](../policies/security-incidents-coordinated-below-declared-emergency.md)). The referral sits in Security incident escalation (`bss:capability/security-incident-escalation`, same subdomain).
 
@@ -37,14 +38,14 @@ The graph relates the capability to the Product Team's SRE, "joint handling of p
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security incident responder (`bss:role/security-incident-responder`), "coordinating the handling of security incidents with the Product Team that runs the affected product".
 - Contributing: Privacy officer (`bss:role/privacy-officer`), "Breach-notification assessment during the incident"; Access administrator (`bss:role/access-administrator`), "Emergency revocation of compromised access".
 - On the Product Team's side: the Site reliability engineer (`pt:role/site-reliability-engineer`), whose responsibility includes "its incident handling with Business Support's security operations".
 - In this journey: the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`) reports the vendor failure at stage 1.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "Containment and recovery decisions under uncertainty need an accountable person coordinating teams and responders; AI helps investigate and document."
 
@@ -71,7 +72,7 @@ Settled by a recorded source:
 - **Triage comes first** (Data Management & Security 5): an alert, a customer report or an exploited vulnerability is triaged; a suspected incident is not handled as an incident until triage confirms it.
 - **An AI agent in an incident** (Data Management & Security 3): the owning team's halt control stops the agent first; once triage confirms an incident involving it, Identity & access management suspends its identity; the owning team restores the agent once the Security incident responder agrees. Corporate agents are treated the same.
 - **SRE hands over a confirmed report** (Product Team steward survey, Product Development 2): Incident response in SRE carries a confirmed report into triage and triggers this capability; while the incident is open, Security operations confirms to Product engineering that a hardening closes the cause before it is released.
-- **Vendor failure advice gets a summary only** (Business Support steward survey, Procurement Advisory 10): a summary of the incident's outcome passes to stages 3 to 6 of vendor failure advice, without the incident record itself. No context-map row carries it yet.
+- **Vendor failure advice gets a summary only** (Business Support steward survey, Procurement Advisory 10): a summary of the incident's outcome passes to stages 3 to 6 of vendor failure advice, without the incident record itself. The context-map rows that carry it are drawn (open register pt-082).
 
 Not settled; each is an open question:
 
@@ -86,7 +87,7 @@ Not settled; each is an open question:
 - [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft).
 - [Emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md) (Business Support Team, draft).
 - [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (Business Support Team, draft).
-- Security policies set in Security policy & risk: "Operations enforce the policies" (context-map row). None is written.
+- Security policies set in Security policy & risk: "Operations enforce the policies" (context-map row; [Security policies are published once, for every team](../policies/security-policies-published-once-for-every-team.md)).
 
 ## Used by
 

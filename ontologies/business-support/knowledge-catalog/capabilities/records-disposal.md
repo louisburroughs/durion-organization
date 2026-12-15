@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/records-disposal
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/records-disposal]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)", "ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-53)"]
 ---
@@ -21,14 +22,14 @@ The periods come from [Retention schedule management](retention-schedule-managem
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Records manager (`bss:role/records-manager`). This is the role the journey names at stage 6.
 - Contributing: Privacy officer (`bss:role/privacy-officer`), "privacy requirements for deletion of personal data".
 - Beside it at stage 6: the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`, Management Team), who retires the system, and the Corporate buyer (Management Team), who ends the licence.
 - The holder of the records in the system being retired is not named as a role. The journey's outcome names the system's "owners holding configuration and data" (open question 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, with an AI-led, human-approved secondary mode; **in-house**. "Disposal at period end runs by rule with logged evidence and hold checks; a role approves the disposal method and exceptions."
 
@@ -64,13 +65,13 @@ Not settled; each is an open question:
 - What the disposal method is for records held outside a product (open question 4); for product records see P-53 above.
 - Whether the content-free disposal record (P-53) is checked once it reaches Records management & retention (gap in `bss:journey/retention-and-disposal-cycle`, stage 6).
 - What counts as an exception a role approves (open question 5).
-- No retention period is published for any kind of record, so nothing can be disposed of by rule today.
+- Periods are set for some kinds of record (Retention schedule management, Exceptions; [AI agent log retention](../policies/ai-agent-log-retention.md)); for every other kind no period is set, and nothing of that kind is disposed of by rule.
 
 ## Rules it depends on
 
 - [The retention schedule and legal holds reach everything Durion holds](../policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the holder carries the rule out; a hold suspends disposal.
 - [Who may request a legal hold](../policies/who-may-request-a-legal-hold.md) (Business Support Team, draft): where the holds this capability checks come from.
-- [Privacy requirements are published once, for every team, with help to meet them](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the source of the requirements for deleting personal data, which the Privacy officer contributes. None is published yet.
+- [Privacy requirements are published once, for every team, with help to meet them](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the source of the requirements for deleting personal data, which the Privacy officer contributes. None of its points covers deleting personal data at period end.
 - [Employment and payroll records an employer must keep](../../../management/knowledge-catalog/policies/employment-and-payroll-records-kept.md) (Management Team, draft, external constraint; US federal and Canada federal only): minimum periods the schedule respects for the records of an HR/payroll system. This capability applies the published period; it sets none.
 
 ## Used by

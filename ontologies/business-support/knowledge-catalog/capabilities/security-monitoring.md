@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/security-monitoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/security-monitoring]
 sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
@@ -28,18 +29,18 @@ This entry is written for one journey: *Responding to a security incident* (`bss
 
 ## Where it sits
 
-Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring and handling security incidents" (Business Support domain map). The domain covers "company-wide data and security, for every team including the Technical Team". A subdomain says where the responsibility lives; it does not act.
+Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring products, corporate systems and AI agent activity, and handling security incidents" (Business Support domain map). The domain covers "company-wide data and security, for every team including the Technical Team". A subdomain says where the responsibility lives; it does not act.
 
 The graph relates it to Security policy & risk, "source of the policies monitored against" (context-map row "security policies": "Operations enforce the policies"). An external-party row links Security vendors & incident responders to this subdomain for "monitoring, incident response" (two-way, through an anti-corruption layer); the graph's provider is in-house, and whether outside monitoring is used is not recorded.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security incident responder (`bss:role/security-incident-responder`), "Responsibility for security monitoring and for coordinating the handling of security incidents".
 - No contributing role is recorded.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason: "Detection rules and AI triage watch continuously and raise only alerts needing action; a role tunes limits and reviews outcomes."
 
@@ -71,7 +72,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [Security incidents are coordinated in Business Support below the level of a declared emergency](../policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft).
-- Security policies set in Security policy & risk ("Operations enforce the policies", context-map row). None is written as a catalog policy.
+- Security policies set in Security policy & risk ("Operations enforce the policies", context-map row) ([Security policies are published once, for every team](../policies/security-policies-published-once-for-every-team.md)).
 
 ## Used by
 

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/shared-model-adoption-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/shared-model-adoption-support]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Shared semantic model registry; Decisions from review "Who governs shared semantic models?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | shared model registry; originating team governs | Two-way")
   - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 9)
   - ontologies/technical/domain-models/journey-map.md (Reusing a shared semantic model, stage 1; Registering a shared semantic model, outcome; Equipping a new product ontology, stage 4)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode and role; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode and role)
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
@@ -33,13 +34,13 @@ The coupling is an **open host service**: "Knowledge Engineering → Product Tea
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Semantic registry curator (`tech:role/semantic-registry-curator`): "keeping the shared semantic model registry usable and ... helping teams adopt compatible models, without governing the models themselves".
 - **Contributing:** none in the graph.
 - On the adopting side, the journey maps name the Domain modeler (`pt:role/domain-modeler`) (`pt:journey/existing-product-ontology-build`, stage 9; `tech:journey/shared-model-reuse`, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **AI-assisted** as a secondary mode; provider **in-house**. Reason given there: "An agent can help teams find and adopt registered models within the registry's limits; a person steps in for difficult adoptions." The registry's limits and what makes an adoption difficult are not recorded (Open questions 1 and 2). Under the AI-autonomous mode, what the agent records is reviewed afterwards by the Semantic registry curator.
 
@@ -65,7 +66,7 @@ Settled by a domain map, a context map or a catalog rule:
 Not settled; each is an open question:
 
 - When a person must step in (Open questions 1) and what the registry's limits are (Open questions 2).
-- What is offered when a model has been found faulty, superseded or withdrawn: registry statuses are not defined (Open questions 3).
+- How help treats a superseded model, and the names of the registry statuses (a faulty or withdrawn model stays findable with a warning, Product Ontology 16) (Open questions 3).
 - Help for a team that is not a Product Team (Open questions 4).
 - In an existing product, a model the team already has that overlaps a registered one (Open questions 5).
 
@@ -98,7 +99,7 @@ None intended. What is recorded names the model, its governing team and the team
 
 1. **When a person steps in.** The secondary mode says "a person steps in for difficult adoptions"; what makes an adoption difficult is not recorded, so nothing is handed to a person on an assumed rule.
 2. **The registry's limits.** The mode reason says the agent helps "within the registry's limits"; the limits are not recorded.
-3. **Faulty, superseded or withdrawn models.** "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5); nor is a versioning convention (gap, `tech:journey/shared-model-version-update`, stage 2). Whether such a model is still offered, and with what warning, is open.
+3. **Faulty, superseded or withdrawn models.** "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5); nor is a versioning convention (gap, `tech:journey/shared-model-version-update`, stage 2). A faulty or withdrawn model stays findable in the registry with a warning (Product Ontology 16), and P-33 (draft) sets the line between a minor version and a patch. Still open: the names of the statuses, and how help treats a superseded model.
 4. **Teams other than Product Teams.** The graph description says "other teams"; the only row that carries the registry runs to the Product Teams.
 5. **Existing products.** A product that already runs may already hold its own model of a part of its domain that a registered model also covers. Whether and how help covers replacing or aligning it is not recorded; the decision would be the team's.
 6. **Rights to reuse.** Who authorizes reuse of one product's model in another, given guidelines rule 15 (Established), is not recorded.

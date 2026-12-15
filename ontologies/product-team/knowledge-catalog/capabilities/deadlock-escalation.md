@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/deadlock-escalation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/deadlock-escalation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -41,20 +42,20 @@ This capability is the team's own act of escalating. Seeking consensus is Consen
 
 ## Where it sits
 
-Subdomain **Consensus decisions & escalation**, in the Product Team's **Management** domain (the team's own self-management, not the Management Team): "When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team" (domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Consensus decisions & escalation**, in the Product Team's **Management** domain (the team's own self-management, not the Management Team): "When consensus fails, Business Support can coach the team through it, advise it and facilitate ... If the team and facilitation both fail, the team's Consensus facilitator sends the matter to the Management Team for a decision and records that decision" (domain map). The subdomain says where the responsibility sits; it does not act.
 
 The graph relates the capability to Governance in the Management Team ("receipt and resolution of escalations") and to Consensus facilitation & escalation support in the Business Support Team ("support for the escalation").
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), whose description includes "preparing an escalation when consensus fails, without any authority over members or decisions". It sends the matter to the Management Team and records the Management Team's decision (The Board, E-3; R-40, R-42, 10 December 2026).
-- **Contributing, in the graph:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the escalation to the Management Team and routing of the resolution back to the team". Under E-3 that submission and recording are the Consensus facilitator's; the graph text is for the steward to change.
+- **Contributing:** the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`): receives the escalation (R-12).
 - **Any member of the team** may decide to escalate once consensus facilitation has failed (Management decisions steward survey, Strategy & Governance 7; P-17); the members own the case (graph mode reason). No role is added for a team member as such (R-34, The Board's choice).
-- **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. The Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) receives the escalation, checks that facilitation took place, frames it for the Management Team's consensus and records the decision; the CEO stays accountable for the process (The Board, R-12, 11 December 2026; R-20).
+- **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. The Management Team's Consensus facilitator, besides receiving the escalation, checks that facilitation took place, frames it for the Management Team's consensus and records the decision; the CEO stays accountable for the process (The Board, R-12, 11 December 2026; R-20).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Members decide to escalate and own the case; AI can assemble the record of steps already taken."
 

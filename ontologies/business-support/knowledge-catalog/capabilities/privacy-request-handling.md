@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/privacy-request-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/privacy-request-handling]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Privacy & data protection; Decisions from review, how far legal holds and the retention schedule reach)
@@ -34,13 +35,13 @@ The graph relates the capability to the Management Team's Compliance, "lead of a
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Privacy officer (`bss:role/privacy-officer`).
 - Contributing: Records manager (`bss:role/records-manager`), "Retrieval of retained records for an individual's request or an authority's inquiry"; Data steward (`bss:role/data-steward`), "Location of the individual's data through the business data catalog".
 - At this journey's stage 6 the Compliance officer (`mgmt:role/compliance-officer`, Management Team) is also named, through Government inquiry response.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason: "AI can find the data and draft the response; a role approves each release or deletion of personal data." The approving role is read as the Privacy officer, the accountable role (*Proposed*; the reason says "a role").
 

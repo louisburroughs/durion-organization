@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/responsibility-cover-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/responsibility-cover-planning]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Responsibilities & TMLUs"; Decisions from review, "Who holds the company-wide view of key-person dependency?", "Where does a team member's long absence sit?")
@@ -29,11 +30,9 @@ The graph relates the capability to:
 - Project management, in the same domain: "view of where work depends on a single member".
 - Service catalog & service levels (Service Management, Business Support Team): "publication of the service levels that cover protects".
 
-The context map has no row for either, and none that brings notice of a member's long absence from the Management Team's Payroll & benefits (open question 1).
+The context map has no row for either (open question 1). The fact of a long absence comes in from the Management Team's Payroll & benefits on its own row.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`).
 - **Contributing:** Business Support work coordinator (`bss:role/bss-work-coordinator`): "View of work that depends on a single member".
@@ -42,6 +41,8 @@ Candidates from the graph; none is agreed.
 The member who would cover is a Business Support Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can find responsibilities held by one member only; a second member must agree to cover each."
 
@@ -107,7 +108,7 @@ Which member carries which responsibility, and which member agrees to cover, are
 
 ## Open questions
 
-1. **No context-map row carries what crosses a boundary**: notice of a member's long absence in from Payroll & benefits (Management Team); the service levels that cover protects, from Service catalog & service levels; the view of single-member work, with Project management. The Management Team's leave administration contract lists the same missing row from its side.
+1. **No context-map row carries what crosses a boundary**: the service levels that cover protects, from Service catalog & service levels; the view of single-member work, with Project management. The fact of a long absence comes in from Payroll & benefits on its own row.
 2. **Split with Member departure handover in a long absence.** `mgmt:journey/long-absence`, stage 3, uses this capability for the Business Support Team; the graph gives "reallocating a ... long-absent member's responsibilities ... planning cover for a long absence" to Member departure handover, and `bss:journey/long-absence-cover`, stage 2, uses both with Responsibility allocation. *Proposed reading, used in this entry:* this capability finds what only the absent member can carry and arranges a member able to cover it; the reallocation for the absence and the hand-over of work in progress are Member departure handover's.
 3. **What the record keeper's approval covers** beyond the covering member's agreement, and whether it is wanted at all.
 4. **What counts as a long absence**: no source gives a length.

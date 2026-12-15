@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-need-synthesis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-need-synthesis]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer feedback & discovery)
@@ -27,12 +28,12 @@ Customer feedback & discovery subdomain, Customer Experience domain, Product Tea
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer insight steward (`pt:role/customer-insight-steward`), "without authority over roadmap decisions" (role description).
 - Contributing: Roadmap steward (`pt:role/roadmap-steward`): "Intake of synthesized customer needs for the roadmap".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft stated needs from the feedback, but a person should confirm each before the roadmap acts on it.
 

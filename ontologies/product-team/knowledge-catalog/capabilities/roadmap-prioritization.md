@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/roadmap-prioritization
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/roadmap-prioritization]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -22,8 +23,6 @@ sources:
 
 Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. In the journey "Setting the team's operating budget" it is used at stage 1, "Gathering of revenue expectations and planned spend", where the roadmap is one of the things the budget is gathered from.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product roadmap & improvement**, in the Product Team's **Product Evolution** domain (`pt:subdomain/product-roadmap-improvement`). The domain map gives the subdomain "Improving the product within its existing scope, informed by strategy, feedback and analysis".
@@ -36,7 +35,7 @@ The graph relates the capability to five other subdomains:
 - **Profit participation allocation** (Product Team, Finance): source of the R&D fund. Context-map row "R&D fund": "The profit share can fund R&D".
 - **Strategy** (Management Team): source of strategic themes. Context-map row "Product roadmap & improvement | strategic themes | Into the Product Team"; the cross-domain contract is the Management Team's ([`strategy-to-product-roadmap-improvement-strategic-themes`](../../../management/knowledge-catalog/contracts/strategy-to-product-roadmap-improvement-strategic-themes.md)).
 
-The graph does not relate the capability to **Team budget & P&L**, and no context-map row runs between Product roadmap & improvement and Team budget & P&L, although the budget journey uses the capability (open question 1).
+The graph does not relate the capability to **Team budget & P&L**; the agreed roadmap reaches Team budget & P&L on the row drawn for Finance 6.
 
 ## Roles
 
@@ -51,6 +50,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Setting the team's operating budget", stage 1:** Roadmap steward, beside the Team finance steward, the Pricing steward and the Site reliability engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -76,7 +77,7 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 
 ## Exceptions
 
-- **No consensus on the proposed order.** The order is not the roadmap. Business Support can coach and advise the team; an unresolved issue goes to the Management Team (invariant, point 3). The route is decided (third open register, E-0 to E-3, 10 December 2026): Business Support's consensus facilitation, then the Consensus facilitator sends the matter to the Management Team, whose decision binds the team once the team and facilitation have both failed (K-03); the team never sends it to the board of directors itself. What counts as deadlock is not set beyond that (no test: any member may escalate once facilitation was tried, P-17, bss3-064). The gap on stage 7 of `pt:journey/roadmap-cycle` still states the old position.
+- **No consensus on the proposed order.** The order is not the roadmap. Business Support can coach and advise the team; an unresolved issue goes to the Management Team (invariant, point 3). The route is decided (third open register, E-0 to E-3, 10 December 2026): Business Support's consensus facilitation, then the Consensus facilitator sends the matter to the Management Team, whose decision binds the team once the team and facilitation have both failed (K-03); the team never sends it to the board of directors itself. What counts as deadlock is not set beyond that (no test: any member may escalate once facilitation was tried, P-17, bss3-064).
 - **An improvement goes beyond the product's existing scope.** It is not ordered here as an improvement: recognising and starting a scope change is a separate capability in the same subdomain (`pt:capability/scope-change-initiation`). Where the line falls is not defined (open question 3).
 - **No strategic themes have been set.** The team carries on with its own roadmap; nothing waits on that link (Management Team's cross-domain contract, error row for `mgmt.not-found.themes-and-goals-not-set`).
 - **Themes change while the roadmap rests on them.** Open in the Management Team's contract (`mgmt.undecided.themes-changed-while-relied-on`); the roadmap stays the team's.
@@ -126,7 +127,7 @@ This draft was written for the first row. The others were read for triggers and 
 
 ## Open questions
 
-1. **What the roadmap supplies to the operating budget, and over which link.** *Partly settled (Finance 6):* the agreed roadmap reaches the draft budget through Revenue and cost forecasting, and Operating budget planning requires only the forecast; the context-map row is still to be added, and whether the forecast reads the agreed roadmap or a costed one is not stated. Earlier text: the budget journey lists "Product Evolution: roadmap prioritization" under "Comes from" and uses this capability at stage 1, but no context-map row runs from Product roadmap & improvement to Team budget & P&L, the graph gives the capability no edge to that subdomain, and nothing says whether the budget reads the agreed roadmap, a costed roadmap, or a fresh prioritization. Costing the roadmap's items is not in the capability's description. Needs agreement from `pt-finance`. For the steward.
+1. **What the roadmap supplies to the operating budget, and over which link.** *Partly settled (Finance 6):* the agreed roadmap reaches the draft budget through Revenue and cost forecasting, and Operating budget planning requires only the forecast; whether the forecast reads the agreed roadmap or a costed one is not stated. Earlier text: the budget journey lists "Product Evolution: roadmap prioritization" under "Comes from" and uses this capability at stage 1, but no context-map row runs from Product roadmap & improvement to Team budget & P&L, the graph gives the capability no edge to that subdomain, and nothing says whether the budget reads the agreed roadmap, a costed roadmap, or a fresh prioritization. Costing the roadmap's items is not in the capability's description. Needs agreement from `pt-finance`. For the steward.
 2. **What a roadmap must contain and the period it covers**, and how that relates to the budget period (not recorded either: `operating-budget-planning`, open question 7).
 3. **Where an improvement stops being within the existing scope.** How the scope is stated is not recorded (glossary, "Existing product scope"); the journey "Changing the product's scope" uses this capability for the "Check against the product mandate" and records the gap that the line between an improvement and a replacement of the product mandate is not defined.
 4. **Which inputs must be present before an order is proposed.** The description says "informed by strategy, feedback and analysis"; no rule makes any of them a condition, and the themes are explicitly not waited for.

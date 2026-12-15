@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/complaint-investigation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/complaint-investigation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Governance; Decisions from review, "Who owns employee relations ...?", "Who sets the code of conduct ...?", "Who handles a complaint about a Management Team member?", "Who decides the outcome of a complaint about a Management Team member?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?")
@@ -32,13 +33,14 @@ From the graph's `relates_to` edges: Compliance is the "source of the employment
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Employee relations investigator (`mgmt:role/employee-relations-investigator`).
 - Contributing: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`): "Pay and time records for wage complaints".
+- Contributing: Outside employee relations investigator (`mgmt:role/outside-employee-relations-investigator`): investigates when every holder of the Employee relations investigator role is the subject or is named (R-02).
 - In `mgmt:journey/conduct-complaint`, stage 4, the Governance rules steward and the Compliance officer are also at the stage "Investigation under the code of conduct".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: interviews, credibility and findings need a person's judgement and confidentiality; AI helps organise evidence and draft the record.
 
@@ -59,10 +61,10 @@ Settled by recorded decisions:
 - **Conduct is measured against the code of conduct Governance sets** ([The code of conduct and the conflict-of-interest rule are set in Governance](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), point 3; [cross-domain contract](../contracts/governance-to-employment-separation-code-of-conduct.md)).
 - **The investigation does not decide the outcome of a complaint about a Management Team member.** The C-level executives decide for a member below C-level and the board for a C-level executive (Decisions from review).
 - Further special cases are not modelled (Decisions from review; journey gap at stage 4).
+- **When every holder of the Employee relations investigator role is the subject or is named**, the Outside employee relations investigator investigates (fourth open register, R-02).
 
 Not settled; each is an open question:
 
-- Who steps in when the person holding the investigator role is the subject of the complaint.
 - How the findings reach the C-level executives (no context-map row).
 - How a wage complaint is investigated when the payroll administrator's own calculation is in question (`mgmt:journey/wage-complaint`, stage 3 gap).
 - What an investigation must do, how long it may take, and what the people concerned are told.

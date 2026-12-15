@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/regulator-relationship-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/regulator-relationship-management]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance)
   - "ontologies/management/domain-models/context-map.md (section 3, External parties: Regulators & government agencies and Compliance; Tax authorities and Tax & statutory filings)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stage 7; mgmt:journey/regulatory-filing, stage 5; mgmt:journey/regulatory-inspection, stage 6)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis proposal; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis proposal; roles and journeys)
   - mgmt:catalog/contract/regulatory-filings-and-inspections
   - mgmt:catalog/contract/government-inquiry-response
 ---
@@ -24,12 +25,12 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: Trade compliance officer (`mgmt:role/trade-compliance-officer`), "dealings with sanctions and export-control authorities".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: as described this is keeping a record of regulators, contacts and dealings, which AI can maintain with later review.
 
@@ -51,7 +52,6 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - How Tax & statutory filings shares its dealings with tax authorities (the graph names the sharing; no context-map row carries it).
-- Whether anything is delivered to a regulator from here: `mgmt:journey/emergency-communications`, stage 5, and a Business Support breach-notification journey use the capability in stages named "Delivery".
 - What the review afterwards tests, and what happens to an entry found wrong.
 - What is kept about a contact at a regulator, who is a person.
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/data-classification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/data-classification]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Data governance & stewardship)
@@ -32,8 +33,6 @@ The graph relates the capability to Security policy & risk, "use of classificati
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Data steward (`bss:role/data-steward`).
 - Contributing: Security risk architect (`bss:role/security-risk-architect`), "Security controls tied to each classification level"; Privacy officer (`bss:role/privacy-officer`), "Classification criteria for personal data"; Records manager (`bss:role/records-manager`), "Retention rules tied to each classification".
 - At this journey's stage 2: the Security risk architect and the Vendor security liaison (`bss:role/vendor-security-liaison`), who apply the vendor security requirements.
@@ -41,11 +40,13 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason: "AI proposes each classification against the scheme; a role approves because it decides which privacy, retention and security controls apply." The scheme is not recorded (open question 1).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason: "AI proposes each classification against the scheme; a role approves because it decides which privacy, retention and security controls apply." The scheme's four classes are set; their criteria are not recorded (open question 1).
 
 ## Starts when
 
-- A data asset is to be classified, or its classification reviewed. What starts that in general is not recorded (open question 3).
+- A data asset is to be classified, or its classification reviewed. What starts that in general is not recorded (open question 2).
 - In this journey: a team or the Management Team has asked for a vendor that "will touch Durion data or systems" to be checked (journey trigger), and the data the vendor will touch is to be classified at stage 2.
 
 ## Ends when
@@ -65,7 +66,6 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- The classification scheme and its levels.
 - How the data the vendor will touch is described to the Data steward, and by whom.
 
 ## Rules it depends on
@@ -73,7 +73,8 @@ Not settled; each is an open question:
 - [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (Business Support Team, draft).
 - [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the privacy controls a classification points to come from there.
 - [The retention schedule and legal holds reach everything Durion holds](../policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the retention rules a classification points to.
-- Context-map coupling "Data Management & Security → Product Teams: Conformist" ("Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them"). A context-map statement, not a catalog rule.
+- Context-map coupling "Data Management & Security → Product Teams: Conformist" ("Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them"). Also stated as point 4 of the accepted security and privacy policies.
+- [Data is classified in four classes](../policies/data-classified-in-four-classes.md) (Business Support Team).
 
 ## Used by
 
@@ -90,10 +91,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **The classification scheme.** The mode reason speaks of "the scheme"; no scheme, level or criterion is recorded. Until one is, no classification can be proposed or checked. Which subdomain writes the scheme (Data governance & stewardship, or Security policy & risk with the privacy and retention contributions) is not recorded.
-2. **Where classification sits.** The graph places it in Data governance & stewardship; the domain map's row for that subdomain does not name it, and the shared kernel names it for the whole domain. Recorded for confirmation, not as a conflict.
-3. **What starts a classification** in general, and when one is reviewed.
-4. **How the data a vendor will touch reaches the Data steward**: from the buying team, through Vendor security requirements guidance (Procurement Advisory) or Service request intake. No context-map row carries it into Data governance & stewardship.
-5. **Order within stage 2.** Decided (Data Management & Security 12): the classification sets which vendor security requirements apply, so it comes first. The graph's `parallel_with` edge is to be replaced (listed for the graph).
-6. **What follows a classification no one approves**, or a disagreement between the Data steward and a contributing role.
-7. **Whether a classification ever concerns a person.** Assumed not: it names a kind of data, never its values.
+1. **The classification scheme.** Settled (The Board, 15 December 2026): four classes, Public, Internal, Confidential and Restricted; card data is outside the scale ([policy](../policies/data-classified-in-four-classes.md)). Still open: the criteria for each class. Data Management & Security writes them into its data classification policy; which subdomain holds that policy is not recorded.
+2. **What starts a classification** in general, and when one is reviewed.
+3. **How the data a vendor will touch reaches the Data steward**: from the buying team, through Vendor security requirements guidance (Procurement Advisory) or Service request intake. No context-map row carries it into Data governance & stewardship.
+4. **Order within stage 2.** Decided (Data Management & Security 12): the classification sets which vendor security requirements apply, so it comes first. The graph now has data classification `precedes` vendor security requirements.
+5. **What follows a classification no one approves**, or a disagreement between the Data steward and a contributing role.
+6. **Whether a classification ever concerns a person.** Assumed not: it names a kind of data, never its values.

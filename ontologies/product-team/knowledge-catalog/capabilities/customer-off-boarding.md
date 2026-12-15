@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-off-boarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-off-boarding]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer success & accounts; Decisions from review, off-boarding, legal holds and retention, product retirement, non-payment)
@@ -36,14 +37,14 @@ Customer success & accounts subdomain, Customer Experience domain, Product Team:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer success partner (`pt:role/customer-success-partner`).
 - Contributing: Retirement coordinator (`pt:role/retirement-coordinator`): "Coordination of off-boarding of every customer on product retirement".
 - Contributing: Customer insight steward (`pt:role/customer-insight-steward`): "Intake of the reasons customers give for leaving".
 - In the journeys, the Contract counsel (`bss:role/contract-counsel`), the Records manager (`bss:role/records-manager`), the Pricing steward (`pt:role/pricing-steward`) and the Delivery engineer (`pt:role/delivery-engineer`) act in the capabilities this one calls on.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved (secondary: deterministic). Provider: in-house. Reason given in the graph: the process is defined and tooled for automation, but ending service and handling customer data is irreversible, so a person approves each case.
 
@@ -63,7 +64,7 @@ Settled by a recorded rule or decision:
 - Customer data that a legal hold covers or the retention schedule keeps is not deleted; whoever holds the record carries the rule out ([retention rule](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - Every customer of a product is off-boarded for a retirement only once the Management Team has decided the retirement ([retirement rule](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)).
 - What the signed contract obliges at its end is read from the customer contract register ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
-- Stopping service for non-payment is not off-boarding and is not done by the team: Revenue collection & billing operations stops and resumes service (domain map, Decisions from review, "Who stops and resumes service on non-payment, and who tells the customer?").
+- Stopping service for non-payment is not off-boarding and is not done by the team: service is stopped and resumed in Revenue collection & billing operations (domain map, Decisions from review, "Who stops and resumes service on non-payment, and who tells the customer?").
 - **Off-boarding is governed directly by Business Support's privacy policy**, not only through the data rules. Leaving reasons that name a contact stay in the off-boarding record; they are passed to Customer feedback & discovery with the contact removed, and the Customer success partner is told that they were held back (Decisions from review, steward survey, Customer Experience 8; needs agreement from `bss-data-management-security`).
 - **What in the published process binds.** The data rules, legal holds and contract obligations inside the published off-boarding process bind the team; the rest is a service it may depart from with a recorded reason. At each ending the published process is read, not developed again (steward survey, Legal 13).
 - **A non-renewal** recorded in the customer contract register goes to off-boarding; a written notice is prepared and signed only where the contract requires one (Legal 9).
@@ -96,7 +97,7 @@ Not settled; each is an open question:
 - `pt:journey/product-retirement` (*Retiring a product*), stage 4, "Off-boarding of each customer".
 - `mgmt:journey/non-payment-stop-and-resume`, stage 5.
 - `bss:journey/subscription-end-data-disposition`, stage 3; `bss:journey/customer-off-boarding-process-development`, stage 6 (feedback from teams that carried the process out).
-- `tech:journey/off-boarding-automation-release`, stage 6; `tech:journey/off-boarding-automation-revision`, stage 5.
+- `tech:journey/off-boarding-automation-release`, stage 9; `tech:journey/off-boarding-automation-revision`, stage 5.
 
 ## Specification
 

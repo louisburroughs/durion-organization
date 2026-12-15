@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/knowledge-graph-authoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/knowledge-graph-authoring]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -30,12 +31,12 @@ Catalog stewardship & change control subdomain, Product Ontology domain, Product
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Domain modeler (`pt:role/domain-modeler`).
 - Contributing: Catalog steward (`pt:role/catalog-steward`), "consistency between graph edges and catalog links"; Contract and tool curator (`pt:role/contract-and-tool-curator`), "operation and permission nodes".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Concept nodes derive from the catalog by rule and AI drafts the typed edges; a role holder reviews graph changes before they are merged."
 
@@ -92,4 +93,4 @@ No catalog policy or invariant governs it yet. It rests on:
 2. *Decided for concept nodes (Product Ontology 2):* they wait for approved meaning. Still open: whether candidate capabilities and roles may be nodes before agreement, as guide 9 places them.
 3. *Decided* (Product Development other 17; Product Ontology 10 as amended; confirmed 10 December 2026): a change with a fault may be approved with the fault recorded, unless an approved standard or a check the team adopted into its own pipeline makes it blocking (as in Catalog change control).
 4. Guide 8 says an edge "should" have a link between the two files and a link "should usually" have an edge; whether a mismatch stops a change or is reported only is not decided.
-5. The capability sits in Catalog stewardship & change control while its accountable role works mainly in Domain modeling & context mapping; whether that placement is intended is not recorded.
+5. *Decided (approval rounds 3 and 4a, 15 December 2026):* the capability sits in Catalog stewardship & change control and the Domain modeler is accountable for it.

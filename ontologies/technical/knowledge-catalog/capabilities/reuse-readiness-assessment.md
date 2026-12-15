@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/reuse-readiness-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-generalizer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/reuse-readiness-assessment]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Generalization & validation; purpose "Demonstrate, don't police")
   - ontologies/technical/domain-models/context-map.md (subdomain link "validated innovations"; Experimentation & Innovation shared kernel)
   - ontologies/technical/domain-models/journey-map.md (Generalizing and validating an innovation, outcome and stages 4 and 5 with their gaps; Packaging and releasing a validated innovation, trigger)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; none agreed)
-  - ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, stages 6 and 7)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys)
+  - ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, ends at stage 5)
   - tech:catalog/contract/cross-context-validation
   - tech:catalog/contract/innovation-packaging
   - tech:catalog/capability/innovation-generalization
@@ -27,22 +28,19 @@ Generalization & validation subdomain, Experimentation & Innovation domain, Tech
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Innovation generalizer (`tech:role/innovation-generalizer`), the person deciding (graph mode reason).
 - **Contributing:** Innovation disseminator (`tech:role/innovation-disseminator`), "Packaging and adoption view of readiness" (graph).
-- In `pt:journey/local-innovation-sharing`, stage 6, the Product Team journey map names the same two roles.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: **AI-assisted**. Provider: **in-house**. Reason given in the graph: "Declaring an innovation ready for other teams is an accountable judgement; AI summarizes the validation evidence for the person deciding."
 
 ## Starts when
 
-- In `pt:journey/local-innovation-sharing`, stage 6, "Generalization and packaging", with Innovation generalization and Innovation packaging.
-- Generally: a generalized innovation has an approved validation result (`tech:journey/innovation-generalization-and-validation`, stage 4, after Cross-context validation at stage 3; `tech:catalog/contract/cross-context-validation`, guarantee 1).
-
-Cross-context validation is not a stage of `pt:journey/local-innovation-sharing`. The judgement is made "from the validation evidence" (graph description), so in that journey there is nothing to judge from until an item has been validated (Open questions 1).
+- A generalized innovation has an approved validation result (`tech:journey/innovation-generalization-and-validation`, stage 4, after Cross-context validation at stage 3; `tech:catalog/contract/cross-context-validation`, guarantee 1).
+- For agent tooling, after validation (`tech:journey/domain-agent-tooling-release`, stage 5; `tech:journey/off-boarding-automation-release`, stage 6).
 
 ## Ends when
 
@@ -74,8 +72,11 @@ No rule was written for this capability. No rule defines what "ready" means.
 
 ## Used by
 
-- `pt:journey/local-innovation-sharing`, "Sharing a local innovation with the Technical Team", stage 6, Generalization and packaging. The specification and contract are written for this journey.
-- Also, in the graph, not taken through phase 5 here: `tech:journey/innovation-generalization-and-validation` (stage 4, with the gap "The evidence that counts as 'ready' is not defined").
+- `tech:journey/innovation-generalization-and-validation` (stage 4, with the gap "The evidence that counts as 'ready' is not defined").
+- `tech:journey/domain-agent-tooling-release` (stage 5).
+- `tech:journey/off-boarding-automation-release` (stage 6).
+
+The specification and contract were written for stage 6 of `pt:journey/local-innovation-sharing`, which no longer exists (that journey ends at stage 5); whether they must be rewritten is open.
 
 ## Specification
 
@@ -91,10 +92,10 @@ None. A readiness judgement describes an innovation and the evidence about it; i
 
 ## Open questions
 
-1. **No validation in this journey.** `pt:journey/local-innovation-sharing` puts Innovation generalization, Reuse readiness assessment and Innovation packaging together at stage 6 with no Cross-context validation; the judgement is made from validation evidence and packaging takes only a validated innovation (`tech:catalog/contract/innovation-packaging`, precondition 1). Whether the journey should include validation, or point to `tech:journey/innovation-generalization-and-validation`, is not recorded. Needs agreement from `pt-product-evolution`.
+1. **No validation in the Product Team's journey. Closed:** `pt:journey/local-innovation-sharing` now ends at the hand-off (stage 5), and the judgement follows validation in `tech:journey/innovation-generalization-and-validation`.
 2. **What counts as ready.** "The evidence that counts as 'ready' is not defined" (gap, `tech:journey/innovation-generalization-and-validation`, stage 4). No scenario states a criterion.
 3. **Not ready.** Whether an innovation judged not ready returns to generalization or validation, is closed with what was learned, or waits, is not recorded.
 4. **Report to the origin team.** Settled (tech-079, decided with pt-075; Experimentation & Innovation 2): the outcome and the credit go back to Local innovation from Product Team innovation intake, the one sender, at stage 5 of `tech:journey/innovation-generalization-and-validation`; this capability makes the outcome available to it and sends nothing itself.
-5. **Readiness before packaging.** `tech:journey/innovation-packaging-and-release` starts when "an innovation is judged ready for reuse"; `tech:journey/domain-agent-tooling-release` packages after validation with no judgement (`tech.undecided.reuse-readiness-before-packaging`).
+5. **Readiness before packaging.** `tech:journey/innovation-packaging-and-release` starts when "an innovation is judged ready for reuse"; for agent tooling, the judgement follows validation and shares stage 5 with packaging (AI & Agent Engineering 11). Whether other packaging waits for it stays open (`tech.undecided.reuse-readiness-before-packaging`).
 6. **How long a judgement stands,** and whether a change to the innovation or new evidence calls for a new one, is not recorded.
 7. **Role question, parked:** who holds the Innovation generalizer role, and whether the Innovation disseminator takes part in the judgement or only gives a view, belongs in the Management domain map's open questions.

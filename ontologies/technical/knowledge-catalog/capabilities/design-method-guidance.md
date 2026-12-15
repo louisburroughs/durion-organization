@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/design-method-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/design-system-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/design-method-guidance]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Design systems & UX practices; purpose, "Demonstrate, don't police"; Decisions from review, "Who covers design and user experience?" and "Who approves technical standards?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md (Product design & UX, "using the Technical Team's design methods where they help"; Decisions from review, "Who covers design and user experience?")
   - ontologies/product-team/domain-models/journey-map.md (Delivering a product feature, stage 3)
   - ontologies/technical/domain-models/journey-map.md (Updating design and accessibility practice, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, owner role; tech:role/design-system-steward; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, owner role; tech:role/design-system-steward)
   - ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/user-experience-design relates_to tech:subdomain/design-systems-ux-practices, "source of design methods")
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
 ---
@@ -30,13 +31,13 @@ The same subdomain holds Design system maintenance and Accessibility practice gu
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Design system steward (`tech:role/design-system-steward`), whose graph role note includes "demonstration of design methods and accessibility practice".
 - **Contributing:** none recorded in the graph.
 - **On the receiving side:** Product designer (`pt:role/product-designer`) and Product engineer (`pt:role/product-engineer`), named in `pt:journey/feature-delivery`, stage 3.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Choosing and teaching design methods rests on judgement about users and on working with teams; AI helps prepare material." *Proposed:* material prepared with AI help is a draft; a method is offered only once the Design system steward has accepted it.
 
@@ -65,6 +66,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md): whether design methods count as recommendations in the one register is not settled by that policy (Open questions 4).
+- [Engineering principles: user experience](../policies/engineering-principles-user-experience.md) (accepted), EP-UX-05, -06, -07, -10, -11, -13 and -15.
 - Recorded, not yet as catalog entries: "Only approved standards are binding" (Technical domain map, Decisions from review); interfaces to Product Teams are services or published constraints with help to meet them, never routine approval gates (`CLAUDE.md`, context-map design rules).
 
 ## Used by

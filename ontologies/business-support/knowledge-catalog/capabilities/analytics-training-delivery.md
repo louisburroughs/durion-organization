@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/analytics-training-delivery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-analytics-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/analytics-training-delivery]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -34,13 +35,13 @@ Business analytics methods & training subdomain, Marketing & Analytics Enablemen
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`), who approves delivery.
 - Contributing: Analytics methods steward (`bss:role/analytics-methods-steward`): "Content of the analytics methods and reporting standards taught in the training". The steward approves a training's method content (decided, Marketing & Analytics Enablement 7).
 - Recipients, not roles of this capability: the Business analyst (`pt:role/business-analyst`) in Product Teams (graph: Business analytics, "recipient of the training"); in `bss:journey/management-team-method-support` the Management Team members who produce market intelligence and corporate performance measures, among them the Portfolio steward (`mgmt:role/portfolio-steward`, stage 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: AI can build and deliver self-paced training once content is approved; live help interpreting a team's analysis still needs a person.
 
@@ -54,7 +55,7 @@ One of these, each from a journey map (candidates):
 - Analytics methods and data-use guidance have been updated after a data-governance or privacy policy change, and teams need refresher training (`bss:journey/data-policy-change-update`, stage 4).
 - A reporting standard has been clarified after teams reported the same measure differently, and the teams concerned are helped to report to it (`bss:journey/reporting-inconsistency-resolution`, stage 4).
 - An outside analytics training programme has been contracted and is to be adapted to Durion's methods (`bss:journey/external-programme-adoption`, stage 3).
-- The library's scheduled review point is reached and the training offer is reviewed (`bss:journey/method-library-review`, stage 2; decided, Marketing & Analytics Enablement 5; not yet in the graph). The marks are proposed and approved by operations of the tool design (open register bss-089).
+- The library's scheduled review point is reached and the training offer is reviewed (`bss:journey/method-library-review`, stage 2; decided, Marketing & Analytics Enablement 5). The marks are proposed and approved by operations of the tool design (open register bss-089).
 
 ## Ends when
 
@@ -86,7 +87,6 @@ Not settled; each is an open question:
 
 - Where live help interpreting a team's analysis stops and producing the team's analysis begins.
 - Bringing in an outside analytics programme: no context-map row links Training & coaching providers to this subdomain.
-- Management's use of the training sits in Strategy (decided, open register mgmt-086); reporting standards needed company-wide go to Standards for approval, which is approval and not use.
 
 ## Rules it depends on
 
@@ -102,6 +102,7 @@ Not settled; each is an open question:
 - `bss:journey/data-policy-change-update`, stage 4, "Notice to teams and refresher training".
 - `bss:journey/reporting-inconsistency-resolution`, stage 4, "Help for the teams to report to the clarified standard".
 - `bss:journey/external-programme-adoption`, stage 3, "Adaptation of the programme to Durion's methods".
+- `bss:journey/method-library-review`, stage 2, "Review of methods, templates, standards and training".
 
 ## Specification
 
@@ -123,4 +124,4 @@ Not settled; each is an open question:
 8. Accessibility requirements for training material are not set out for this domain. The law that may apply (US federal and the states involved, not listed; then Canada) has no source in the RAG.
 9. No Business Support capability reviews whether the training was useful (gap in `bss:journey/analytics-training-cycle`, stage 4).
 10. Analytics training for Management Team members may touch market and customer data, personal data among it; the rules for using it (US federal and the states involved; then Canada) have no source in the RAG.
-11. How long the archive keeps a retired training offer. Settled in part (fifth open register; draft): Records management & retention's retention schedule covers the archive, and this subdomain keeps the archive and carries out the rule (bss5-036, A). The archive keeps a retired training offer for one retention period for retired reference material, counted from the date the training offer is withdrawn: the period the retention schedule sets for reference material (The Board, P-15, A, 11 December 2026). The figure is not yet set; P-15 leaves it to The Board.
+11. How long the archive keeps a retired training offer. Settled in part (fifth open register; draft): Records management & retention's retention schedule covers the archive, and the archive sits in this subdomain, where the rule is carried out (bss5-036, A). The archive keeps a retired training offer for one retention period for retired reference material, counted from the date the training offer is withdrawn: the period the retention schedule sets for reference material (The Board, P-15, A, 11 December 2026). The figure is not yet set; P-15 leaves it to The Board.

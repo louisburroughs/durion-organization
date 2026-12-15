@@ -1,17 +1,18 @@
 ---
 id: tech:catalog/capability/mandatory-change-tooling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/mandatory-change-tooling]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, CI/CD practices & pipeline tooling; Scope decisions, "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?" and "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?")
   - "ontologies/technical/domain-models/context-map.md (Management Team: CI/CD practices & pipeline tooling, \"The tooling for a mandatory change every team must make by a fixed date\"; Product Teams: CI/CD practices & pipeline tooling, \"pipeline tooling, CI checks\"; Domain coupling: Delivery Practices & Tooling to Product Teams, open host service)"
   - "ontologies/management/domain-models/context-map.md (Other Durion teams: Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date)"
-  - ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 5; Supplying tooling for a mandatory cross-team change; Supplying the method for a mandatory cross-team change, stage 4; Planning the team's work for a mandatory cross-team change, stage 2)
-  - ontologies/management/domain-models/journey-map.md (Running a mandatory cross-team change, stages 3 and 5)
+  - ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 6; Supplying tooling for a mandatory cross-team change; Supplying the method for a mandatory cross-team change, stage 4; Planning the team's work for a mandatory cross-team change, stage 2)
+  - ontologies/management/domain-models/journey-map.md (Running a mandatory cross-team change, stages 4 and 6)
   - ontologies/product-team/domain-models/journey-map.md (Carrying out a mandatory change in the product, stage 3; Fitting a mandatory change into the team's work, stage 2)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis "map"; owner role and relations; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, basis "map"; owner role and relations)
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - mgmt:catalog/capability/mandatory-cross-team-change-coordination
@@ -41,18 +42,18 @@ What sits elsewhere, by the graph edges of the capability and the recorded decis
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - Contributing: none recorded in the graph. The journeys name, beside it, the Portability method steward (`tech:role/portability-method-steward`; the method the tooling carries out) and, as users of the tooling, the Product Team's Delivery engineer and Product engineer (`pt:role/delivery-engineer`, `pt:role/product-engineer`).
 
 ## How it is done
 
-Candidate. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated. As pipeline tooling, a release of it is versioned with Semantic Versioning and approved by a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4). The graph's "before every team must use it" no longer holds: using the tooling is optional (decision, Delivery Practices & Tooling 6).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: AI builds the change tooling for each declared change; a role approves it before it is offered to teams; completion evidence is generated. As pipeline tooling, a release of it is versioned with Semantic Versioning and approved by a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4). Using the tooling is optional (decision, Delivery Practices & Tooling 6).
 
 ## Starts when
 
-Shared services management declares a change mandatory for every team by a fixed date (trigger of *Supplying tooling for a mandatory cross-team change*). In *Reselecting the vendor for a shared component* it is used at stage 5, "Declaration and tracking of the mandatory change", after the integration to the new vendor's service is ready (stage 4). The declared change and its date reach the Technical Team on the tooling row, widened to two-way (fourth open register, tech4-060; open question 4).
+Shared services management declares a change mandatory for every team by a fixed date (trigger of *Supplying tooling for a mandatory cross-team change*). In *Reselecting the vendor for a shared component* it is used at stage 6, "Declaration and tracking of the mandatory change", after the integration to the new vendor's service is ready (stage 5). The declared change and its date reach the Technical Team on the tooling row, widened to two-way (fourth open register, tech4-060; open question 4).
 
 ## Ends when
 
@@ -91,10 +92,10 @@ Settled by the open register (tech-078, 9 December 2026): when the tooling canno
 
 ## Used by
 
-- `tech:journey/shared-vendor-reselection` (*Reselecting the vendor for a shared component*), stage 5, "Declaration and tracking of the mandatory change".
+- `tech:journey/shared-vendor-reselection` (*Reselecting the vendor for a shared component*), stage 6, "Declaration and tracking of the mandatory change".
 - `tech:journey/mandatory-change-tooling-supply` (*Supplying tooling for a mandatory cross-team change*), stage 3, "Building of the change tooling and its completion evidence".
 - `tech:journey/mandatory-change-method-supply` (stage 4, "Provision of tooling for the change") and `tech:journey/mandatory-change-work-planning` (stage 2, "Scoping of method and tooling work").
-- Per the other teams' graphs: `mgmt:journey/mandatory-cross-team-change` (stage 3 "Supply of method and tooling", stage 5 "Tracking of progress to the date"); `pt:journey/mandatory-change-implementation` (stage 3 "Use of the Technical Team's method and tooling"); `pt:journey/mandatory-change-delivery` (stage 2 "Planning of the change against other commitments").
+- Per the other teams' graphs: `mgmt:journey/mandatory-cross-team-change` (stage 4 "Supply of method and tooling", stage 6 "Tracking of progress to the date"); `pt:journey/mandatory-change-implementation` (stage 3 "Use of the Technical Team's method and tooling"); `pt:journey/mandatory-change-delivery` (stage 2 "Planning of the change against other commitments").
 
 ## Specification
 
@@ -107,7 +108,7 @@ Settled by the open register (tech-078, 9 December 2026): when the tooling canno
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes to Shared services management. Needs agreement from `mgmt-shared-operations`. The context-map row carries the tooling into Shared services management, not the evidence; the evidence goes from the team, nearest on the existing row "Mandatory cross-team changes and their dates out; progress back" (Project management to Shared services management).
-2. *Closed* (Delivery Practices & Tooling 6): use of the tooling is optional. The graph's mode reason ("before every team must use it") is to be reworded.
+2. *Closed* (Delivery Practices & Tooling 6): use of the tooling is optional.
 3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves each release.
 4. *Closed* (fourth open register, tech4-060 and tech4-073, 11 December 2026): the declared change and its fixed date come from Shared services management on the tooling row, whose sender is confirmed as CI/CD practices & pipeline tooling and which is widened to two-way ("The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back"; `mgmt-shared-operations` accepts the Management mirror). The method comes from Technology portability & migration methods on a Technical-internal row, both ways: "the method for a mandatory change, to match the tooling to it; the matched tooling back, or notice that it cannot be ready". `tech.undecided.mandatory-change-tooling-route` is retired, with no replacement. The outward half was already settled (open questions 5 and 8).
 5. *Closed* (Delivery Practices & Tooling 4): as pipeline tooling, a release reaches the Product Teams directly on the row "pipeline tooling, CI checks"; the row to Shared services management still carries the tooling there for tracking. Confirmed by the fifth open register (mgmt5-026): the tools go directly to the Product Teams and Shared services management does not pass them on.

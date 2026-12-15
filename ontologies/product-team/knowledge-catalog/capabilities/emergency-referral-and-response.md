@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/emergency-referral-and-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-governance-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/emergency-referral-and-response]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -33,13 +34,13 @@ The graph relates the capability to SRE ("source of the product incident that ma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Team governance liaison (`pt:role/team-governance-liaison`): "the team's agreed point of contact for requests and notices that cross into the Management Team's and Business Support's governance channels, carrying out what the team has decided".
 - **Contributing:** Consensus facilitator (`pt:role/consensus-facilitator`): "Recording of the referral and of the binding decisions received". Work coordinator (`pt:role/work-coordinator`): "Fitting of the binding decisions into the team's planned work".
 - **In the journey, on other sides:** Incident coordinator (`pt:role/incident-coordinator`, SRE) at stage 1; Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`) on the Management Team's side.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can flag signals and draft the referral, but judging that a situation cannot wait and acting on it needs accountable people."
 
@@ -101,7 +102,7 @@ A product incident may concern people affected or involved (customers, members).
 1. **Criteria.** When a situation crosses teams or cannot wait for consensus is not defined (journey gaps; Management policy, open question 1).
 2. **Who decides to refer.** The referral exists because the matter cannot wait for consensus, so the team's consensus cannot be its condition; whether the Team governance liaison, the Incident coordinator or any member may refer alone is not recorded.
 3. **Waiting for a declaration.** What the team may do between referral and declaration beyond handling its product incident (Management cross-domain contract, open question 3).
-4. **Binding decisions and consensus.** What a binding decision may require of the team, and whether the team records it in its own decision record (stage 5 of `pt:journey/emergency-referral` uses Team decision record) or only as a decision received.
+4. **Binding decisions and consensus.** What a binding decision may require of the team is open. Settled: a binding decision received is held in Team decision record, marked as received (Management 7).
 5. **Closure.** How the team learns that an emergency is closed and the matter returned (Management contract, open question 3).
 6. **Security incidents.** When the product incident is also a security incident, whether the team refers, Business Support refers (`bss:capability/security-incident-escalation`), or both.
 7. **Which subdomain refers.** The Product Team's graph and context map place the referral in Consensus decisions & escalation; the Management graph relates the Management capability to SRE (Management cross-domain contract, open question 1).

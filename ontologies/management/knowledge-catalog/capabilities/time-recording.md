@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/time-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/time-recording]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Payroll & benefits; Decisions from review, "Who owns time worked, leave and the record of where people work?", "Who owns employee relations ...?")
@@ -34,13 +35,13 @@ From the graph's `relates_to` edges: the wage and hour rules the records must me
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`; "Use of time records in wage-complaint investigations").
 - In `mgmt:journey/wage-complaint`, stage 3, the Compliance officer takes part in the investigation against time and pay records.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: capturing time worked and supplying it to payroll is a system function with no judgement.
 

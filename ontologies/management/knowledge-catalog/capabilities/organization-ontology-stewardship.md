@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/organization-ontology-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/organization-ontology-stewardship]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance row; Responsibilities confirmed in review)
@@ -16,23 +17,23 @@ sources:
 
 # Organization ontology stewardship
 
-Maintains the operating rules, the proposed constitution and the `durion-organization` ontology repository with its tooling. (Graph description, meaning unchanged.)
+Keeps the proposed constitution and agrees which parts of the organization ontology, produced by the Durion Product Team, become authoritative. (Graph description.)
 
 ## Where it sits
 
-Governance subdomain, Strategy & Governance domain, Management Team (Management domain map, Governance row; "Responsibilities confirmed in review": "This organization ontology repository (`durion-organization`) and its tooling | Governance"). A subdomain says where the responsibility lives; it does not act.
+Governance subdomain, Strategy & Governance domain, Management Team (Management domain map, Governance row; "Responsibilities confirmed in review": "This organization ontology repository (`durion-organization`) and its tooling | Governance"; since 7 December 2026 the Durion Product Team produces it, and Governance agrees which parts become authoritative). A subdomain says where the responsibility lives; it does not act.
 
 What does not sit here: a product's own ontology (it lives with its Product Team); the ontology methods and validation tooling as methods (Technical Team, Knowledge Engineering); approval of the product-ontology guidelines the repository holds (Standards, Shared Operations); writing and publishing one operating rule's text ([Operating procedure documentation](operating-procedure-documentation.md)).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical oversight of the repository tooling".
 - In the journey *Changing the organization ontology*: the Technical Team's Agent methods engineer, Ontology methodologist and Ontology quality toolsmith, and the Standards steward for a guideline change.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: agents draft changes and scripts validate them; a role holder approves each change because the repository records decisions.
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/billing-provider-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/billing-provider-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Tax & statutory filings; Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?", "Is the standard billing service part of the finance system?", "When does a card chargeback become a legal claim?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Standard billing service, Shared vendor, Billing provider's console)
   - mgmt:catalog/contract/shared-vendor-contract-ownership
   - mgmt:catalog/contract/billing-service-configuration
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
@@ -25,12 +26,12 @@ Revenue collection & billing operations subdomain, Finance & Investor Relations 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: Financial controller (review of the provider's sales tax handling for the tax position).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: day-to-day dealings with the provider are a working relationship a person holds; AI monitors service and prepares issues.
 

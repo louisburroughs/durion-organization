@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/opportunity-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/opportunity-assessment]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,13 +28,13 @@ New product & ontology proposals subdomain, Product Evolution domain, Product Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Venture proposer (`pt:role/venture-proposer`).
 - Contributing: Business analyst (`pt:role/business-analyst`: customer and usage analysis for the opportunity case); Customer insight steward (`pt:role/customer-insight-steward`: evidenced customer needs beyond the existing product's scope).
 - The journey `pt:journey/new-product-proposal` also names the Product marketer at this stage; the graph gives that role no edge to this capability (open question 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with AI-assisted as secondary mode. Provider: in-house. Reason given in the graph: AI can research and assemble the case; a person supplies customer insight and approves the claims about who it serves.
 
@@ -81,7 +82,7 @@ Not settled; each is an open question:
 
 1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review comes straight to New product & ontology proposals. Only the row from Local innovation exists in the context map.
 2. What an assessment must contain beyond who the product serves, why it falls outside the existing scope and evidence of customer needs with its basis (Product Evolution 8). Incubation criteria are settled as set per venture at authorization (fourth open register P-36, C-08).
-3. No context-map row carries customer needs from Customer feedback & discovery, the market study from Marketing, or usage analysis from Business analytics, into New product & ontology proposals; the graph's contributing roles and Product Evolution 8 and 9 imply them.
+3. No context-map row carries usage analysis from Business analytics into New product & ontology proposals (customer needs and the market study arrive on rows drawn for Product Evolution 9); the graph's contributing roles and Product Evolution 8 and 9 imply them.
 4. Whether evidence of customer needs may identify a customer or a person. *Proposed:* the assessment states needs by kind and names no person; the evidence stays where it is held, under the Research privacy safeguards widened by Product Evolution 9.
 5. Whether the Product marketer contributes (named in the journey stage, not in the graph's edges to this capability).
 6. What happens to an idea found to be within the existing scope, or within another team's product.

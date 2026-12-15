@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/responsibility-deputy-cover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/responsibility-deputy-cover]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -21,7 +22,7 @@ sources:
 
 Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current.
 
-The capability is a proposal of the domain agent (graph `basis: proposal`). The domain map's Responsibilities & TMLUs row names "reallocating responsibilities and planning cover in a member's long absence"; it does not name deputies. In the journey *Supporting an employee through a long absence* (`mgmt:journey/long-absence`) it is the Management Team's capability at stage 3, "Reallocation of responsibilities and cover in the team", used when the absent employee is a Management Team member; the other three teams have their own capability at that stage. Nothing in this entry is agreed until its steward approves it.
+The capability is a proposal of the domain agent (graph `basis: proposal`). The domain map's Responsibilities & TMLUs row names "reallocating responsibilities and planning cover in a member's long absence"; it does not name deputies. In the journey *Supporting an employee through a long absence* (`mgmt:journey/long-absence`) it is the Management Team's capability at stage 3, "Reallocation of responsibilities and cover in the team", used when the absent employee is a Management Team member; the other three teams have their own capability at that stage.
 
 ## Where it sits
 
@@ -36,14 +37,14 @@ The Management context map records that four of the five Team Management subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`).
 - Contributing: Management Team work coordinator (`mgmt:role/management-work-coordinator`), "Replanning of the absent member's work".
 - The member named as deputy agrees to it (graph, mode reason). The graph has no role for the team's members as such, so none is named.
 - In `mgmt:journey/long-absence`, stage 3, the Management Team's role is the responsibilities steward.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: "Missing or stale cover can be detected by rule, but a deputy must agree and be able to step in."
 
@@ -123,7 +124,7 @@ Which member holds a responsibility, which member is its deputy, and that a memb
 6. **Who activates a deputy, and on what evidence,** when a member is suddenly unavailable: the journey's stage names the responsibilities steward; no source says what makes a member "unavailable" or who says so. If the steward is the member who is unavailable, nothing is recorded.
 7. **What counts as a long absence.** No source gives a length (`mgmt.undecided.long-absence-not-defined`, existing).
 8. **Subdomain, role or responsibility.** The coverage cycle's outcome speaks of a deputy for every *subdomain*; the description speaks of each *responsibility a member holds*. The unit is not recorded (same question as Responsibility coverage review, open question 5; Management domain map, open question 7).
-9. **Whether a deputy shows in a TMLU.** A TMLU for Management Team members is not ratified (Management domain map, open question 2).
+9. **Whether a deputy shows in a TMLU.** Management Team members have TMLUs (Coaching & Advice 13; Q-001); whether a deputy shows in a TMLU is still open.
 10. **Whether the capability is wanted** as one of its own: it rests on a proposal. The Business Support and Technical Teams have one capability, Responsibility cover planning, and the Product Team has Long-absence cover, for what the Management Team spreads over Responsibility deputy cover, Member departure handover and Responsibility allocation.
 11. **The return.** No capability names handing responsibilities back on return (`mgmt:journey/mgmt-member-long-absence-cover`, stage 5, gap).
 12. **Role question, parked:** who holds the Management Team responsibilities steward role (Management domain map, open question 7).

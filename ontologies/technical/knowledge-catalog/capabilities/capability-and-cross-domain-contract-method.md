@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/capability-and-cross-domain-contract-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/capability-and-cross-domain-contract-method]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relations to tech:subdomain/api-documentation-contract-tooling and pt:subdomain/contracts-mcp-tool-catalog; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, roles and relations to tech:subdomain/api-documentation-contract-tooling and pt:subdomain/contracts-mcp-tool-catalog)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Specification & contract methods; Delivery Practices & Tooling, API documentation & contract tooling)
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 1, row "Specification & contract methods | API documentation & contract tooling | capability & cross-domain contracts"; section 2, "Knowledge Engineering → Product Teams, Open host service" and "Knowledge Engineering ... → Delivery Practices & Tooling, Customer–supplier"; section 4, Product Teams row "Specification & contract methods | specification & contract templates | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Catalog stewardship & change control | specification & contract templates | Into the Product Team")
@@ -27,7 +28,7 @@ Provides the method and templates for capability contracts and contracts between
 
 ## Where it sits
 
-Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, DDR practice (ADR practice sits in Architecture decision practice (ADRs))" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
 Two links carry the method:
 
@@ -38,13 +39,13 @@ The method's current draft output is in this repository: the contract and error 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Specification practice coach (`tech:role/specification-practice-coach`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Context-mapping rules behind contracts between domains".
 - Named at stage 18 of `pt:journey/existing-product-ontology-build`, as users in their own team: the Contract and tool curator, the Catalog steward and the Product engineer (Product Team). At stage 4 of `tech:journey/specification-method-release`, the API contract steward (`tech:role/api-contract-steward`) aligns the method with contract tooling.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can draft contract methods and templates; a role holder approves them because contracts between domains bind several teams." An AI agent drafts; a person holding the Specification practice coach role approves or declines before anything is offered.
 
@@ -64,11 +65,10 @@ Settled by the guidelines, a domain map, a context map or a catalog rule:
 - **What the method follows.** Capability contracts, normally one per capability, define inputs and outputs, preconditions, guarantees and error behavior; cross-domain contracts define what is exposed and required, the owning domain, permitted interactions and shared semantics; each contract links to its capability, its Gherkin scenarios, the catalog rules it enforces and any ADRs or DDRs; business meaning stays authoritative in the catalog (guide 5, *Established*).
 - **Cross-domain contracts follow the context map.** A cross-domain contract is written for a link the context maps carry (Product Team glossary, "Cross-domain contract"; contract template). The method writes no link that is not on a map.
 - **A draft is not the method.** A drafted method or template is offered only once the Specification practice coach has approved it; a declined draft does not stand (graph mode reason; candidate).
-- **The team writes and approves its own contracts.** The method writes no product's contract and approves none; the templates stay *Proposed* until Standards approves them, and only an approved standard binds a team ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3; template headers).
+- **The team writes and approves its own contracts.** The method writes no product's contract and approves none; the templates stay *Proposed* until Standards approves them, and only an approved standard binds a team ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3; template headers). A Technical Team practice is an optional input, and the template binds only once it is approved in Standards (Product Team Product Development 3; open register 2, confirmation 16).
 
 Not settled; each is an open question:
 
-- Whether a team must follow the template (open question 1).
 - The receiving Product Team subdomain (open question 2).
 - How teams and contract tooling learn that the method changed (open question 3).
 
@@ -99,7 +99,6 @@ No legal point arises: the method is internal practice. Nothing here states a la
 
 ## Open questions
 
-1. **Does the template bind?** The Product Team's Contract definition asks "Whether the Technical Team's contract template binds the team" (`pt:catalog/contract/contract-definition`, open question 1). *Decided (Product Team Product Development 3; open register 2, confirmation 16):* a Technical Team practice is an optional input, and the template binds only once it is approved in Standards (policy, point 3; template headers). Needs agreement from `pt-product-ontology` and, for the standards path, `mgmt-shared-operations`.
 2. **Receiving subdomain.** The context maps land the templates in Catalog stewardship & change control; the graph relates this capability to Contracts & MCP tool catalog. Needs agreement from `pt-product-ontology`.
 3. **Notice of a changed method.** No capability tells teams, or API documentation & contract tooling, that the method changed; `tech.undecided.specification-method-change-notice-not-defined`.
 4. **What crosses to contract tooling.** The row "capability & cross-domain contracts" says "Contracts become documented APIs", but the Technical Team holds no product's contracts; what it can expose is the method and templates the tooling works from. Whether the row means more is open. Needs agreement from `tech-delivery-practices-tooling`.

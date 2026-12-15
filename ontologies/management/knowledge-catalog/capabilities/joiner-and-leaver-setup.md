@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/joiner-and-leaver-setup
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/joiner-and-leaver-setup]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation; where granting a new employee's access sits, 4 December 2026)
@@ -14,7 +15,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
-  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 18)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
@@ -39,13 +40,13 @@ Workplace technology & support subdomain, Shared Operations domain, Management T
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - Contributing: Workplace support agent (`mgmt:role/workplace-support-agent`; help to new people with first setup of their devices and software).
 - In this journey's stage 8, Business Support's Access administrator (`bss:role/access-administrator`) works beside them on access.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-led and human-approved secondary mode. Provider: in-house. Reason given in the graph: joining and leaving trigger a fixed checklist of devices and accounts that code can run; a role holder confirms a leaver's access is closed. The confirmation named there concerns a leaver and is outside this draft.
 
@@ -99,11 +100,10 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **When the joiner signal is given, and what it carries.** The trigger is "a selected person has been taken on", but when a person counts as taken on is not recorded ([New-hire intake](new-hire-intake.md), open question 7). This journey puts the setup at stage 8, after the agreement, the eligibility verification and the record; eligibility is verified "before or at the start of work", and the person is to be equipped "on the first day". Decided (Human Resources 6): the joiner signal goes on signing, and access follows by rule. Which facts the signal carries (the person's identity, the published role, the team, the first day) is not stated either.
-2. No context-map row carries the joiner signal from Talent acquisition (Human Resources) to Workplace technology & support (Shared Operations), although the graph relates them. Between domains only agreed messages cross.
 3. **Where granting a new employee's access sits. Answered on 4 December 2026: split** (Management domain map, Decisions from review; see Where it sits). The joiner setup creates the accounts and issues the device; Identity & access management grants, reviews and revokes access under the access policy; joiner setup triggers access provisioning. No longer a cross-team conflict.
-4. The hand-over of the access request from Workplace technology & support to Identity & access management had no context-map row; one is being added with the decision of 4 December 2026. No cross-domain contract is written for it yet (contract, open question 3).
+4. The hand-over of the access request from Workplace technology & support to Identity & access management is carried on the row Workplace technology & support to Business Support ("the joiner signal ... and the accounts created; the leaver, move and hire-not-going-ahead signals, and a request to revoke a leaver's access at once"). No cross-domain contract is written for it yet (contract, open question 3).
 5. "The access their role needs": whether "role" means the published role or the responsibilities the person holds in the team is not stated. The Business Support journey says "the access their responsibilities need" and records as a gap who in a manager-less team asks for or confirms a member's access.
 6. Who is told that the new employee is equipped (Talent acquisition for the hand-over at stage 9, the team's own onboarding, or both), and whether the hand-over waits for it.
 7. What happens when the new employee is not equipped by the first day, and what happens to the device and the accounts when the hire does not go ahead (access revocation is triggered, Data Management & Security 8).
 8. Setting up company software is a stage of its own in *Equipping a new joiner* (`mgmt:capability/company-software-administration`) but that capability is not listed in stage 8 of this journey. Shared Operations 13 puts the standard bundle in joiner and leaver setup; whether company software administration installs it is not recorded.
-9. The leaver side of this capability has only the order of steps from Shared Operations 14. Legal holds are handled in Business Support's Records management & retention (`bss:capability/legal-hold-handling`, as for [Equipment disposal](equipment-disposal.md)); how its clearance reaches Workplace technology & support is not recorded. Decided: the leaver signal comes from Offboarding (Human Resources 2), and this capability triggers access revocation for a leaver, a move and a hire that does not go ahead (Data Management & Security 8); no context-map row carries either yet.
+9. The leaver side of this capability has only the order of steps from Shared Operations 14. Legal holds are handled in Business Support's Records management & retention (`bss:capability/legal-hold-handling`, as for [Equipment disposal](equipment-disposal.md)); its clearance reaches Workplace technology & support on the row from Business Support ("the legal hold check cleared for a leaver"). Decided: the leaver signal comes from Offboarding (Human Resources 2), and this capability triggers access revocation for a leaver, a move and a hire that does not go ahead (Data Management & Security 8); both are drawn: Employment & separation to Workplace technology & support (leaver signal) and Workplace technology & support to Business Support (revocation request).

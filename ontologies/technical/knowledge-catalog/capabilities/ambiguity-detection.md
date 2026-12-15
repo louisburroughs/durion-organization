@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/ambiguity-detection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ambiguity-detection]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Domain agent methods; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police")
   - ontologies/technical/domain-models/context-map.md (section 1, "Ontology engineering methods | Domain agent methods | knowledge-engineering method"; section 4, "Domain agent methods | domain agent methods | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Knowledge acquisition & practitioner research | domain agent methods | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Releasing a domain agent method; Learning from a rule found wrong)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys; basis "map")
   - guidelines/product-ontology/README.md (rules 5 and 6, Established; rules 16 and 17, Proposed)
   - guidelines/product-ontology/02-lifecycle.md (step 6, "Agent-assisted domain engineering", Established)
   - guidelines/product-ontology/07-domain-agents.md (Who may invent; Who decides; Asking the steward; Agents on the same topic cross-reference each other; Proposed)
@@ -42,15 +43,15 @@ Subdomain **Domain agent methods**, in the Technical Team's **AI & Agent Enginee
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Agent methods engineer (`tech:role/agent-methods-engineer`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Criteria for ambiguous or conflicting terms and rules from ontology engineering".
 - **Named in stage 3** of `tech:journey/domain-agent-method-release`: Agent methods engineer and Ontology methodologist.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts the detection method and trial results; a role holder approves it, since missed ambiguities mislead stewards." The graph does not name the role holder; this entry takes the accountable role, the Agent methods engineer (Open questions 4).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts the detection method and trial results; a role holder approves it, since missed ambiguities mislead stewards." The graph does not name the role holder; this entry takes the accountable role, the Agent methods engineer.
 
 ## Starts when
 
@@ -78,7 +79,7 @@ Settled by a guideline, a catalog rule, a domain or context map or the graph (ca
 Not settled; each is an open question:
 
 - The written criteria beyond the six kinds (Open questions 1).
-- What happens to open questions raised under a method version that is later revised (Open questions 5).
+- What happens to open questions raised under a method version that is later revised (Open questions 3).
 
 ## Rules it depends on
 
@@ -91,7 +92,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/domain-agent-method-release`, "Releasing a domain agent method", stage 3. The specification and contract are written for this journey.
-- `tech:journey/domain-agent-method-release`, the stage added after stage 4: "Missed-ambiguity test of the ambiguity-detection method" (open-register tech-071, change 4).
+- `tech:journey/domain-agent-method-release`, stage 5, "Missed-ambiguity test of the ambiguity-detection method".
 - Also, in the graph, not taken through phase 5 here: `tech:journey/wrong-rule-lesson-feedback` (stage 4).
 
 ## Specification
@@ -109,9 +110,7 @@ None is needed to define the method. A team applying it may find ambiguities in 
 ## Open questions
 
 1. **Criteria.** Decided: the Ontology methodologist role writes the criteria first (decisions-steward-survey, AI & Agent Engineering 10). Closed as to where they are written (open-register tech-040): the candidate capability [Ambiguity criteria writing](ambiguity-criteria-writing.md) (`tech:capability/ambiguity-criteria-writing`, Ontology engineering methods; mode and owner role are Proposals) writes them, and this capability `requires` it; it is used at stage 2 of `tech:journey/domain-agent-method-release`. Decided (P-84, third open register, tech3-067; draft): the kinds the method must catch are six: a term with two meanings, an undefined term, a rule without an actor, condition or limit, a contradiction, "where" written as "who", and an unnamed jurisdiction. The written criteria, in Ambiguity criteria writing, are still to be written by the Ontology methodologist against these kinds.
-2. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use" (gap, `tech:journey/domain-agent-method-release`, stage 5). Decided: a method version must pass a trial and a missed-ambiguity test in Domain agent methods before the Agent methods engineer approves it (AI & Agent Engineering 10). Decided (P-84, third open register, tech3-067; draft): the test is run on seeded passages, and a version passes if it finds every seeded case of three kinds and at least 80% of the rest. Decided (P-26, The Board, fourth open register, 11 December 2026, tech4-078; draft): the three kinds are a contradiction, a rule without an actor, condition or limit, and an unnamed jurisdiction; `tech.undecided.ambiguity-detection-check-not-defined` is no longer raised (retirement proposed). Decided (open-register tech-041): the missed-ambiguity test applies to this capability only; the other three domain agent method capabilities are tried in the sandbox (stage 4) and have no such test. Decided (tech-071, change 4): `tech:journey/domain-agent-method-release` gains, after stage 4, the stage "Missed-ambiguity test of the ambiguity-detection method" (uses this capability), and the approval of a version waits on it.
-3. **Route of publication.** The journey publishes through Adoption documentation and Adoption support (stage 6, Packaging & dissemination); no context-map row runs from Domain agent methods to Packaging & dissemination.
-4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
-5. **Revision.** Whether open questions raised under an earlier version are re-checked when the method is revised is not recorded.
-6. **Lessons from a rule found wrong.** `tech:journey/wrong-rule-lesson-feedback`, stage 4, carries the gap "Needs agreement from tech-ai-agent-engineering"; no context-map row carries a lesson from Ontology quality & validation tooling into Domain agent methods.
-7. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.
+2. **Route of publication.** The journey publishes through Adoption documentation and Adoption support (stage 7, Packaging & dissemination); no context-map row runs from Domain agent methods to Packaging & dissemination.
+3. **Revision.** Whether open questions raised under an earlier version are re-checked when the method is revised is not recorded.
+4. **Lessons from a rule found wrong.** `tech:journey/wrong-rule-lesson-feedback`, stage 4, carries the gap "Needs agreement from tech-ai-agent-engineering"; no context-map row carries a lesson from Ontology quality & validation tooling into Domain agent methods.
+5. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.

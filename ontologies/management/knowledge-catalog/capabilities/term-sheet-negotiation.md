@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/term-sheet-negotiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/term-sheet-negotiation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, New investor relations; Governance; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it", "Does the Management Team get its legal advice in-house or from an outside expert service?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Prospective investor, Signing authority)
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
@@ -32,13 +33,13 @@ New investor relations subdomain, Finance & Investor Relations domain, Managemen
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Chief executive officer (representation of the company in negotiation with prospective investors); Treasurer (assessment of terms against the capital plan).
-- In `mgmt:journey/capital-raise`, stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer (`mgmt:role/corporate-buyer`, for the counsel's engagement); Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) advises on request, replacing Contract counsel (leftover L5, confirmed 9 December 2026). Outside legal counsel supports the financing documents (Finance & Investor Relations 2). The stage's gap reads "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded." (open register item mgmt-058, confirmed 9 December 2026; Legal does not instruct counsel). Whether Legal drafts financing documents is not settled here (open register item bss-119).
+- In `mgmt:journey/capital-raise`, stage 5 names the Investor relations officer, the Chief executive officer, the Corporate buyer (`mgmt:role/corporate-buyer`, for the counsel's engagement), the Treasurer, the Management consensus facilitator, the Board member and the Corporate secretary, and Business Support's Regulatory advisor (`bss:role/regulatory-advisor`), who advises on request, replacing Contract counsel (leftover L5, confirmed 9 December 2026). Outside legal counsel supports the financing documents (Finance & Investor Relations 2). The stage's gap reads "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded." (open register item mgmt-058, confirmed 9 December 2026; Legal does not instruct counsel). Legal does not draft financing documents; financing counsel drafts them (open register item bss-119).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: negotiating and agreeing terms commits the company and rests on personal trust; AI models terms and compares options.
 
@@ -63,7 +64,7 @@ Settled by a map or a catalog entry:
 
 Not settled; each is an open question:
 
-- Who on Governance's list may sign financing documents: the list's content for them is not recorded (journey gap, stage 5).
+- What the board's authorisation for the CEO to sign financing documents must state (the CEO signs as the board authorises: R-03, K-12).
 - The terms on offer do not fit the capital plan.
 - The board refuses the terms.
 - The prospective investor withdraws, or the company ends the negotiation.
@@ -100,7 +101,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Who may agree and sign a term sheet for the company: partly settled.** A signatory on Governance's list signs (Finance & Investor Relations 2), but nothing records who is on the list for financing documents, and no context-map row carries signing authority to New investor relations. The contract stops on `mgmt.undecided.signing-authority-not-defined`.
-2. **Legal support of the financing documents: settled.** Outside legal counsel supports them (Finance & Investor Relations 2). The journey's stage 5 still names Business Support's Contract counsel; the route is settled by conflict 26 (confirmed 9 December 2026): counsel is engaged through Corporate purchasing (Procurement), instructed by New investor relations for a raise from new investors (point 5, confirmed 9 December 2026: one instructing subdomain is named and recorded for each engagement, Finance & Investor Relations decides which applies, and Legal advises and does not instruct), with checks in proportion and urgent engagements not gated; `bss-legal` supports the terms. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from New investor relations, Capital planning and Existing investor relations to External legal counsel (instruction on a financing from the one named instructing subdomain; advice, drafts and filings back); the engagement stays on Procurement's Suppliers row. Stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer, and Contract counsel is replaced by the Regulatory advisor, advising on request (a graph change, listed in the notes). **Decided (open register items mgmt-056 and mgmt-057, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; the instructing is done in the new capability `mgmt:capability/financing-counsel-instruction` in Capital planning (candidate), and Governance's row for "advice and drafting for company-level transactions and product sales" excludes financings, which the one named Finance & Investor Relations subdomain instructs. The board's resolution and certified vote for a financing stay in Governance. **Which role instructs counsel: answered** (The Board, R-14, third open register, 10 December 2026): for a raise from new investors, the Investor relations officer. The CEO signs the financing documents, as the board authorises (R-03); The Board confirmed on 10 December 2026 (K-12) that this reads together with Finance & Investor Relations 2: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support.
+2. **Legal support of the financing documents: settled.** Outside legal counsel supports them (Finance & Investor Relations 2). The route is settled by conflict 26 (confirmed 9 December 2026): counsel is engaged through Corporate purchasing (Procurement), instructed by New investor relations for a raise from new investors (point 5, confirmed 9 December 2026: one instructing subdomain is named and recorded for each engagement, Finance & Investor Relations decides which applies, and Legal advises and does not instruct), with checks in proportion and urgent engagements not gated; `bss-legal` supports the terms. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from New investor relations, Capital planning and Existing investor relations to External legal counsel (instruction on a financing from the one named instructing subdomain; advice, drafts and filings back); the engagement stays on Procurement's Suppliers row. Stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer, and Contract counsel is replaced by the Regulatory advisor, advising on request. **Decided (open register items mgmt-056 and mgmt-057, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; the instructing is done in the new capability `mgmt:capability/financing-counsel-instruction` in Capital planning (candidate), and Governance's row for "advice and drafting for company-level transactions and product sales" excludes financings, which the one named Finance & Investor Relations subdomain instructs. The board's resolution and certified vote for a financing stay in Governance. **Which role instructs counsel: answered** (The Board, R-14, third open register, 10 December 2026): for a raise from new investors, the Investor relations officer. The CEO signs the financing documents, as the board authorises (R-03); The Board confirmed on 10 December 2026 (K-12) that this reads together with Finance & Investor Relations 2: the CEO signs as the board authorises, as the signatory on Governance's list, with outside counsel's support.
 3. **Approval of the terms: settled.** Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). Whether the decision to raise (journey stage 2) is approved the same way is for Strategy & Governance to confirm; what follows a board refusal is not recorded.
 4. What happens when the terms on offer do not fit the capital plan: whether the plan is changed, the terms refused, or the matter taken elsewhere.
 5. Whether a term sheet may be agreed with several prospective investors in one raise, and how they relate.

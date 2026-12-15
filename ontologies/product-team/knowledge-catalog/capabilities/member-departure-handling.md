@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/member-departure-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/member-departure-handling]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -28,7 +29,7 @@ It is the team's side only. The employment side of a resignation (the ending of 
 
 ## Where it sits
 
-Subdomain **Membership & hiring**, in the Product Team's **Management** domain ("Also the team's side of a member's resignation, before it passes to Employment & separation", Product Team domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Membership & hiring**, in the Product Team's **Management** domain ("Also the team's side of every member's departure, before it passes to Employment & separation", Product Team domain map). The subdomain says where the responsibility sits; it does not act.
 
 The graph relates the capability to:
 
@@ -40,8 +41,6 @@ The context maps carry the first: "Membership & hiring | A team member's resigna
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`), whose description includes "the team's side of a resignation".
 - **Contributing:** TMLU steward (`pt:role/tmlu-steward`): "Reallocation of the departing member's responsibilities". Continuity steward (`pt:role/continuity-steward`): "Assessment of the departure's effect on product continuity".
 - **On the other side of the resignation:** Employment and separation officer (`mgmt:role/employment-and-separation-officer`; `pt:journey/member-resignation`, stage 2).
@@ -49,6 +48,8 @@ All candidates from the graph; none is agreed.
 The member who resigns is a Product Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "Passing the resignation on is a fixed step; the conversation, handover and reallocation need members, with AI helping capture knowledge."
 
@@ -59,7 +60,7 @@ So a person holding the Membership coordinator role receives the resignation and
 From the journeys that use it:
 
 - A Product Team member resigns (`pt:journey/member-resignation`, trigger; `mgmt:journey/voluntary-separation`, stage 1, "Receipt of the resignation in the team").
-- A member leaves in another way and the team's side has to be handled: `mgmt:journey/death-in-service` uses it at stage 4, "Reallocation of responsibilities", and `bss:journey/person-access-lifecycle` at stage 5, "Leaver signal and revocation", next to Termination execution. Every departure is covered: a departure that is not a resignation is learned from Employment & separation, and in a termination the team is told when the member is told, never before (steward survey, Management 15, 7 December 2026).
+- A member leaves in another way and the team's side has to be handled: `mgmt:journey/death-in-service` uses it at stage 4, "Reallocation of responsibilities". Every departure is covered: a departure that is not a resignation is learned from Employment & separation, and in a termination the team is told when the member is told, never before (steward survey, Management 15, 7 December 2026).
 - The departure of a member who holds ontology knowledge (`pt:journey/ontology-handover-readiness`, trigger and stage 1, "Identification of knowledge held by few").
 
 ## Ends when
@@ -95,7 +96,6 @@ Recorded decision with no catalog entry, cited directly: "Where is a team member
 
 ## Used by
 
-- `bss:journey/person-access-lifecycle`, "Granting, changing and removing a person's access", stage 5, Leaver signal and revocation. The stage carries a gap: "Revocation for a termination may need to happen before the person is told; the order is not described." What this capability gives the stage is not recorded (Open questions 2).
 - `pt:journey/member-resignation`, stages 1 and 2; `mgmt:journey/voluntary-separation`, stages 1 and 3; `mgmt:journey/death-in-service`, stage 4; `pt:journey/ontology-handover-readiness`, stage 1 (none of these taken through phase 5 yet; this entry covers the resignation as far as the recorded decisions settle it).
 
 ## Specification

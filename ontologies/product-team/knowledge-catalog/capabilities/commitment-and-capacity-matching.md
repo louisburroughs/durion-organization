@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/commitment-and-capacity-matching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/commitment-and-capacity-matching]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -26,14 +27,14 @@ The graph relates the capability to one other subdomain: Responsibilities & TMLU
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`), a role "without any project manager authority" (graph description of the role).
 - **Contributing:** TMLU steward (`pt:role/tmlu-steward`): "Current map of who holds which responsibility".
 - **The member whose commitment is matched** accepts the match or does not. No role in the graph stands for a team member as such.
-- **In `pt:journey/operating-budget-setting`, stage 2,** the journey map lists the Membership coordinator, the Team purchasing coordinator and Business Support's Service demand analyst for the stage, and not the Work coordinator. See Open questions, 1.
+- **In `pt:journey/operating-budget-setting`, stage 2,** the stage's roles are the Membership coordinator, the Team purchasing coordinator, Business Support's Service demand analyst, the Work coordinator and the Team finance steward (round 4b). What the stage asks of this capability is open (Open questions, 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can match work to recorded commitments and capacity; each member must accept what is assigned to them."
 
@@ -65,7 +66,7 @@ Each piece of planned work considered is either matched to a commitment of a mem
 ## Used by
 
 - `pt:journey/operating-budget-setting`, "Setting the team's operating budget", stage 2, Collection of people, purchasing and Business Support usage costs.
-- `pt:journey/work-planning-cycle` (stage 3), `pt:journey/roadmap-cycle` (5), `pt:journey/mandatory-change-delivery` (2), `pt:journey/long-absence-cover` (3), `pt:journey/responsibility-reallocation` (4), `pt:journey/member-resignation` (3), `pt:journey/member-removal` (4), `pt:journey/support-service-review` (4), `pt:journey/existing-product-ontology-build` (2); and `mgmt:journey/leave-request` (3), "Notice to the member's team for planning". Only the first journey above was examined for this entry. The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+- `pt:journey/work-planning-cycle` (stage 3), `pt:journey/roadmap-cycle` (5), `pt:journey/mandatory-change-delivery` (2), `pt:journey/long-absence-cover` (3), `pt:journey/responsibility-reallocation` (4), `pt:journey/member-resignation` (3), `pt:journey/member-removal` (5), `pt:journey/support-service-review` (4), `pt:journey/existing-product-ontology-build` (2); and `mgmt:journey/leave-request` (3), "Notice to the member's team for planning". Only the first journey above was examined for this entry. The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification
 
@@ -81,7 +82,7 @@ Which member has committed to what, and which work is matched to which member, a
 
 ## Open questions
 
-1. **What the capability gives the operating budget.** Stage 2 of `pt:journey/operating-budget-setting` collects "people, purchasing and Business Support usage costs" and lists this capability, but the graph describes it as matching work to commitments, not as costing people. No source says whether the stage takes from it the people the planned work needs, a cost of those people, or nothing but a check of capacity; the stage's roles do not include the capability's accountable role; and no context-map row links Project management with Team budget & P&L. For the steward: it would change the stage.
+1. **What the capability gives the operating budget.** Stage 2 of `pt:journey/operating-budget-setting` collects "people, purchasing and Business Support usage costs" and lists this capability, but the graph describes it as matching work to commitments, not as costing people. No source says whether the stage takes from it the people the planned work needs, a cost of those people, or nothing but a check of capacity; and no context-map row links Project management with Team budget & P&L. For the steward: it would change the stage.
 2. **What "capacity" is.** The label and the mode reason name capacity; no source says what a member's capacity is, how it is measured or where it is read from.
 3. **What follows for unmatched work**, and whether it passes to Trade-off reporting with no separate request.
 4. Settled (conflict 9, `OUTCOME.md`, 9 December 2026): **a match or cover arrangement stands on the member's agreement** (and the covering member's); a disagreement goes to the team. The Work coordinator's approval becomes optional recording. Finance 7 applies only where a match changes spending. Which role records a match stays open (question 9).

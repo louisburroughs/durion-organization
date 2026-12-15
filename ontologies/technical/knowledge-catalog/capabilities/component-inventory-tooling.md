@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/component-inventory-tooling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/component-inventory-tooling]
 sources:
   - "ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, CI/CD practices & pipeline tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\"; Decisions from review, \"Who records the third-party and open-source components products ship?\")"
   - "ontologies/technical/domain-models/context-map.md (Product Teams: CI/CD practices & pipeline tooling, \"pipeline tooling, CI checks\", Out to the team; Domain coupling: Delivery Practices & Tooling to Product Teams, open host service, \"Tooling the teams run themselves\")"
   - "ontologies/product-team/domain-models/context-map.md (Technical Team: DevOps, \"pipeline tooling, CI checks\", Into the Product Team)"
   - "ontologies/product-team/domain-models/journey-map.md (Keeping shipped components and dependencies current, stage 1)"
-  - "ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis \"proposal\"; owner role and relations; none agreed)"
+  - "ontologies/technical/knowledge-graph/graph.yaml (capability, basis \"proposal\"; owner role and relations)"
   - pt:catalog/policy/team-records-the-components-its-product-ships
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - pt:catalog/contract/shipped-component-inventory
@@ -31,7 +32,7 @@ Subdomain **CI/CD practices & pipeline tooling**, in the Technical Team's **Deli
 
 The graph relates the capability to:
 
-- The Product Team's **DevOps** ("running of the tooling in the team's pipeline and keeping of its product's component record"). The context-map row "pipeline tooling, CI checks" carries pipeline tooling from this subdomain to DevOps, in both teams' maps. The inventory itself sits in the Product Team's **Product engineering** (`pt:capability/shipped-component-inventory`); DevOps uses it in the pipeline, and this subdomain supplies the tooling (decision, Delivery Practices & Tooling other 8).
+- The Product Team's **DevOps** ("running of the tooling in the team's pipeline and use of the shipped component inventory that sits in Product engineering"). The context-map row "pipeline tooling, CI checks" carries pipeline tooling from this subdomain to DevOps, in both teams' maps. The inventory itself sits in the Product Team's **Product engineering** (`pt:capability/shipped-component-inventory`); DevOps uses it in the pipeline, and this subdomain supplies the tooling (decision, Delivery Practices & Tooling other 8).
 - Business Support's **Security operations & incident response** ("use of the component records to tell teams what needs fixing"). The records reach it from the Product Team's Product engineering, on the drawn row "Dependency-watch findings and shipped-component inventory" (Open questions 3).
 - The Technical Team's **Reusable frameworks & components** ("the one register of what the Technical Team has recommended and who adopted it, used alongside the component records"). The records reach it from the Product Team's Product engineering, on the drawn row "Shipped-component records, read for adoption" (Open questions 3).
 
@@ -39,13 +40,13 @@ The coupling from Delivery Practices & Tooling to the Product Teams is an **open
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - **Contributing:** none recorded in the graph.
 - **Beside it in the journey** (`pt:journey/component-and-dependency-upkeep`, stage 1): Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), who run the build that generates the inventory.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Listing the components and versions a release ships is generated from build manifests by code, with no judgement on each release." Which build manifests are read, and what an entry holds beyond component and version, are not recorded (Open questions 1).
 
@@ -102,7 +103,7 @@ None is needed. The list names a product, components and versions.
 1. **Sources and contents.** Which build manifests the tooling reads, and what an inventory entry holds beyond component and version (for instance licence), are not recorded (also `pt:catalog/contract/shipped-component-inventory`, open question 4).
 2. *Closed* (Delivery Practices & Tooling 4): a release is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it.
 3. *Closed* (third open register, pt3-047; fourth open register, W row pt4-021): both links are drawn, from the Product Team's Product engineering, which keeps the inventory: "Dependency-watch findings and shipped-component inventory" to Business Support, and "Shipped-component records, read for adoption" to the Technical Team. `pt.undecided.shipped-component-inventory-handover-not-agreed` is no longer cited here.
-4. *Closed* (Delivery Practices & Tooling other 8): the inventory sits in Product engineering; DevOps uses it in the pipeline. The Technical graph's relation from this capability to DevOps ("running of the tooling in the team's pipeline and keeping of its product's component record") still names the keeping of the record and is to be reworded.
+4. *Closed* (Delivery Practices & Tooling other 8): the inventory sits in Product engineering; DevOps uses it in the pipeline.
 5. **Unreadable build.** What the team is told when a build's manifests cannot be read.
 6. **Must a team use this tooling?** The decision says teams record "using tooling the Technical Team provides"; whether that binds a team to this tooling, or to any tooling from the Technical Team, is not recorded.
 7. **Role question, parked:** who holds the Pipeline tooling engineer role belongs in the Management domain map's open questions.

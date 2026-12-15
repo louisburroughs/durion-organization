@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/renewal-and-exit-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/renewal-and-exit-advice]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -36,11 +37,11 @@ sources:
 
 Advice on whether and how to renew, renegotiate or end a vendor relationship when its term or the team's need comes up for decision. The advice is handed to the team; the team decides, and the renewal, the renegotiation or the exit is the team's own.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Renewal, renegotiation or termination of a contract* (`bss:journey/contract-renewal-renegotiation-termination`, stage 2). `bss:journey/vendor-renewal-or-exit-advice` was read for where the capability starts and what it draws on. What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for the journey *Renewal, renegotiation or termination of a contract* (`bss:journey/contract-renewal-renegotiation-termination`, stage 2). `bss:journey/vendor-renewal-or-exit-advice` was read for where the capability starts and what it draws on. What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
-Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet". (A subdomain says where the responsibility sits; it does not act.)
+Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance, renewals and exit (including exit and data-return terms), and on the security requirements vendors must meet. On request, supplier-risk guidance and a checklist for a team's own vendor contract; the team makes and keeps its own result". (A subdomain says where the responsibility sits; it does not act.)
 
 The graph relates the capability to two other places:
 
@@ -49,14 +50,14 @@ The graph relates the capability to two other places:
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`).
 - **Contributing:** Sourcing advisor (`bss:role/sourcing-advisor`), "Comparison with alternative sources at renewal"; Vendor security liaison (`bss:role/vendor-security-liaison`), "Re-check of the vendor against current security requirements before renewal".
 - **On the team's side:** the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), named at stage 1 of the journey with Team vendor management and at stage 4 ("Team decision") of `bss:journey/vendor-renewal-or-exit-advice`.
 - **Beside it at stage 2:** the Contract counsel (`bss:role/contract-counsel`), with Contract obligation advice.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can analyse terms, spend and options, but renegotiating or ending a relationship carries commercial and contractual consequences a role should check." Under this mode the advice is prepared by AI and reaches the team only after the accountable role has approved it. The approval is of the advice, never of the team's decision. That is a proposal in the graph, not a decision. Secondary mode **deterministic** (second open register bss2-052): the warning to the team that the advice is not ready before its notice date is sent by rule, with no approval before it, and reviewed by the Vendor relationship advisor after it is sent; it carries no advice.
 
@@ -76,7 +77,7 @@ Settled by a recorded source:
 - **The team decides otherwise than the advice suggests.** The decision is the team's and stands as the team decides: a team "manages its own vendors within its limits" (domain map, Procurement Advisory; rule below). The Product Team's contract for Team vendor management says the same from the other side: "Advice about a vendor never approves or refuses anything" (guarantee 4).
 - **The capability is asked to decide, to give notice, or to draft, negotiate or sign terms.** It does not. The decision is the team's; drafting and negotiation of renewal or termination terms sit in Contract support (graph; domain map, Legal); signature is under the delegated authority or the Management Team's (domain map, Contract support).
 - **The advice is not ready before the team's notice date.** The team is warned, before the date passes, that the advice is not ready; advice the Vendor relationship advisor has not approved is not released (decisions-steward-survey.md, Procurement Advisory 3). The warning is sent deterministically, with no approval before it goes, and the Vendor relationship advisor reviews it after it is sent; the approval before release of the advice itself is unchanged (second open register bss2-052). The warning goes 30 days before the notice date the team stated, and again 7 days before if the advice is still not ready (The Board, third open register P-06, bss3-054 value 1, 10 December 2026; internal practice, not checked against outside evidence). Where the team states a notice date fewer than 30 days away, the first warning goes at once; where it is 7 days away or less, a single warning goes at once (fourth open register bss4-040, 11 December 2026; Open questions, 12).
-- **Exit and data-return terms with a vendor.** At stage 4 of `bss:journey/vendor-dependency-preparation`, securing exit and data-return terms sits here, with Legal's Contract support (Procurement Advisory 8; needs agreement from `bss-data-management-security` and `bss-legal`). This capability advises on the terms; Contract support drafts and negotiates them. Data loss recovery support no longer takes part in that stage. The stage was examined for the contract and specification in the open-register apply (bss-051): guarantee 10 and one scenario state it.
+- **Exit and data-return terms with a vendor.** At stage 4 of `bss:journey/vendor-dependency-preparation`, securing exit and data-return terms sits here, with Legal's Contract support (Procurement Advisory 8). This capability advises on the terms; Contract support drafts and negotiates them. Data loss recovery support no longer takes part in that stage. The stage was examined for the contract and specification in the open-register apply (bss-051): guarantee 10 and one scenario state it.
 - **The vendor failure was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). The advice draws on a summary of the incident's outcome and the notification decision, never on the incident record (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
 - **A vendor already failing.** Renewal and exit advice covers a vendor that is already failing, not only a vendor still to be bought; the team's own dependency and exit plans are drafted and approved in Team vendor exit planning (Purchasing & outside services), and Business Support hands over advice only (Product Team decisions-steward-survey.md, Finance 15; confirmed as the reading of the decision, open register bss-086).
 - **Business Support's own outside training provider.** At stage 6 of `bss:journey/external-training-programme-adoption` the provider is reviewed in People Enablement's Training provider review, held by the People-practice trainer, who decides fit and buys from the Business Support Team's agreed budget; this capability helps on request (People Enablement 8 and 9).
@@ -108,7 +109,8 @@ No new rule is written with this entry. No recorded source states when a team mu
 - `bss:journey/recruiting-partner-performance-cycle`, stage 3
 - `bss:journey/recruiting-partner-exit`, stage 1
 - `bss:journey/external-training-programme-adoption`, stage 6
-- `bss:journey/vendor-dependency-preparation`, stage 4 (exit and data-return terms; Procurement Advisory 8; not yet in the graph)
+- `bss:journey/vendor-dependency-preparation`, stage 4 (exit and data-return terms; Procurement Advisory 8)
+- `pt:journey/team-vendor-exit`, stage 2
 
 The first was examined for this draft; the second was read for where the capability starts.
 

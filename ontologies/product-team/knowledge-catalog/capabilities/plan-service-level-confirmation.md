@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/plan-service-level-confirmation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/plan-service-level-confirmation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -20,7 +21,7 @@ sources:
 
 Confirming, before the team agrees a plan, that the service levels the plan offers can be kept. The confirmation rests on measured reliability where there is some and, where there are no measurements, on the team's own recorded targets.
 
-This is a candidate capability proposed by the open register (pt-052, Board choice, option A). Nothing in this entry is agreed until its steward approves it.
+This is a capability proposed by the open register (pt-052, Board choice, option A).
 
 ## Where it sits
 
@@ -31,6 +32,8 @@ Subdomain **SRE** (`pt:subdomain/sre`), in the Product Team's **Product Developm
 Confirmed by The Board on 9 December 2026 (point 19): the Site reliability engineer (`pt:role/site-reliability-engineer`), accountable and approver, as for Reliability monitoring.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Mode and provider confirmed by The Board on 9 December 2026 (point 19); the open register fixes the capability, its place and its edge:
 
@@ -57,7 +60,7 @@ Settled by the open register (pt-052; confirmed 9 December 2026):
 
 Not settled; an open question:
 
-- Where the team's own targets are recorded (Reliability monitoring, open question 2).
+- Where the team's own targets are recorded (Reliability monitoring, open question 1).
 
 ## Rules it depends on
 
@@ -65,7 +68,11 @@ No catalog rule entry applies. It rests on Go-to-Market 6 and the open register,
 
 ## Used by
 
-No journey stage uses it in the graph yet; it is a precondition of `pt:capability/plan-and-subscription-design` by the `requires` edge.
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/price-and-plan-change` | 2, Design of the plans and their service levels |
+
+It is also a precondition of `pt:capability/plan-and-subscription-design` by the `requires` edge.
 
 ## Specification
 
@@ -77,7 +84,4 @@ No journey stage uses it in the graph yet; it is a precondition of `pt:capabilit
 
 ## Open questions
 
-1. **How the confirmation reaches Pricing & subscriptions.** *Decided 10 December 2026 (open register 2, pt2-032, as FINAL-SET pt-052 settled):* on the `requires` edge; no context-map row.
-2. **What the confirmation holds.** *Decided 10 December 2026 (open register 2, pt2-032):* see Exceptions.
-3. **The roles and the mode** were confirmed by The Board on 9 December 2026 (point 19).
-4. **Realization** is left to Component sourcing (not yet reviewed).
+1. **Realization** is left to Component sourcing (not yet reviewed).

@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/risk-insight-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/risk-insight-sharing]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance; design rules)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and mode)
   - mgmt:catalog/contract/enterprise-risk-register
   - mgmt:catalog/contract/risk-appetite-reporting
 ---
@@ -20,16 +21,16 @@ Shares what the enterprise risk picture shows back with the domains and teams th
 
 ## Where it sits
 
-Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The graph names two destinations: Product portfolio management (risk insight relevant to products and Product Teams) and Business Support's Security policy & risk (enterprise risk context for security risk). Every context-map row between Enterprise risk and a reporting domain or team runs into Enterprise risk; none carries insight back out.
+Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The graph names two destinations: Product portfolio management (risk insight relevant to products and Product Teams) and Business Support's Security policy & risk (enterprise risk context for security risk). Insight goes back on the two-way rows with Organizational well-being, Product portfolio management, Capital planning and each team's report row (mgmt4-041).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 - Contributing: none recorded. Which role receives insight in each reporting domain or team is not recorded.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: routing relevant parts of the risk picture to the teams affected can run within set limits and be reviewed afterwards. The limits are not set.
 
@@ -51,7 +52,6 @@ Settled by a recorded statement:
 
 Not settled; each is an open question:
 
-- No context-map row carries risk insight out of Enterprise risk to any domain or team.
 - The limits the sharing runs within are not set.
 - Whether a risk one team reported may be shown to another team, and in what form.
 
@@ -78,7 +78,7 @@ No catalog rule governs this capability yet. It rests on:
 
 ## Open questions
 
-1. *Decided 7 December 2026 (steward survey Risk & Compliance 6; Management domain map, Decisions from review):* risk insight goes back to every reporter, Product Teams included, over agreed context-map rows. The Management context map now carries "risk insight back" on the rows with Organizational well-being, Product portfolio management, Capital planning, the Product Teams, the Business Support Team and the Technical Team, and on each team's own report row, the Management Team's from its Project management included (second confirmation cycle, Q-083, 10 December 2026); the separate delivery-risk rows are removed (Q-078) and `mgmt.undecided.risk-insight-link-not-agreed` is no longer raised here (Q-047). Still open: the rows from Procurement, Standards and Accounting & financial reporting do not name "risk insight back".
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 6; Management domain map, Decisions from review):* risk insight goes back to every reporter, Product Teams included, over agreed context-map rows. The Management context map now carries "risk insight back" on the rows with Organizational well-being, Product portfolio management, Capital planning, the Product Teams, the Business Support Team and the Technical Team, and on each team's own report row, the Management Team's from its Project management included (second confirmation cycle, Q-083, 10 December 2026); the separate delivery-risk rows are removed (Q-078) and `mgmt.undecided.risk-insight-link-not-agreed` is no longer raised here (Q-047). *Decided (third open register, mgmt3-051):* the rows from Standards and Accounting & financial reporting stay one way. Still open: whether the row from Procurement names "risk insight back".
 2. The limits the AI works within ("within set limits", graph mode reason): none is set.
 3. Whether a risk reported by one domain or team may be shown to another, and how far it is generalised first; whether a named customer or supplier may appear (the register entry's open question 7).
 4. Which role in each domain or team receives the insight; for a Product Team this is an open role question.

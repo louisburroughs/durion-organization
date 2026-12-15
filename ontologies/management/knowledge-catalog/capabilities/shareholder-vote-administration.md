@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/shareholder-vote-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/shareholder-vote-administration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Existing investor relations; Governance, the corporation's own records; Decisions from review, board membership changes)
   - ontologies/management/domain-models/context-map.md (section 1, links of Existing investor relations; section 3, Existing investors & shareholders)
   - ontologies/management/domain-models/journey-map.md (Company-level restructuring, merger, acquisition or exit; Holding a shareholder or investor vote; Raising capital from new investors, stage 8 gap)
   - mgmt:catalog/capability/corporate-restructuring-and-transactions
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
 ---
 
 # Shareholder vote administration
@@ -24,13 +25,13 @@ This is a vote of shareholders and investors on a corporate action. It is not a 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: none named in the graph.
 - In `mgmt:journey/shareholder-vote`, the Corporate secretary takes part in the notice and voting materials (stage 2) and records the outcome (stage 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: notices, counting and records follow rules; a role holder approves the materials and certifies the outcome.
 
@@ -46,7 +47,7 @@ The vote has been held, its outcome certified by the accountable role holder and
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Each is an open question, except the one marked settled.
 
 - Whether the matter needs a vote at all is not established (Open questions 1).
 - The rules of the vote (who may vote, notice, quorum, the majority needed, consent in writing) are not recorded (Open questions 2).
@@ -87,7 +88,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. **Which matters need a shareholder or investor vote**, and who establishes that for a given matter (journey gap, stage 5; transaction entry, open question 1). Delaware (US) law and the corporate documents are not in the RAG.
 2. **The rules of a vote**: who may vote, how much notice, what counts as a quorum, which majority, whether consent may be given in writing instead of at a meeting, and whether classes of investors vote apart. None is recorded, so no scenario states how a count decides.
-3. **Where the share register is kept: settled** (Strategy & Governance 8, 7 December 2026; open register 2, Confirmation 16): with the corporate records in Governance. `mgmt.undecided.share-register-not-located` is no longer raised. Still open: no context-map row is named for Existing investor relations to read it, and the stage 8 gap of `mgmt:journey/capital-raise` still says the register is not named.
+3. **Where the share register is kept: settled** (Strategy & Governance 8, 7 December 2026; open register 2, Confirmation 16): with the corporate records in Governance. `mgmt.undecided.share-register-not-located` is no longer raised. Still open: no context-map row is named for Existing investor relations to read it.
 4. No context-map row carries the matter needing a vote from Governance or Strategy to Existing investor relations, or the certified outcome from Existing investor relations to Governance for the corporate records. The only row from Existing investor relations to Governance carries "the investors' board nominations".
 5. What "certifies" means and whether the Corporate secretary, not the Investor relations officer, certifies an outcome for the corporate record. The graph gives the capability one accountable role.
 6. What happens when the vote does not approve the matter, or when the count is disputed.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/role-and-pay-framework-alignment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/role-and-pay-framework-alignment]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model]
 ---
@@ -17,12 +18,12 @@ People-practice training & materials, in the People Enablement domain of the Bus
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/people-practice-trainer`.
 - Contributing: none recorded on the capability. In the journeys that use it, `mgmt:role/people-and-pay-framework-steward` appears beside it as the source of the frameworks.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI compares materials against the Management Team's frameworks and drafts corrections; a role approves each change because pay wording carries accountability."
 
@@ -48,7 +49,7 @@ The training and materials say the same as the current frameworks, and each corr
 
 ## Used by
 
-- `pt:journey/member-hiring`, stage 3, "Opening of the vacancy within corporate hiring procedures"
+- `pt:journey/member-hiring`, stage 3, "Consensus to open, and opening of the vacancy within corporate hiring procedures"
 - `pt:journey/bonus-structure-and-payout`, stage 1
 - `bss:journey/hiring-practice-training`, stage 3
 - `bss:journey/onboarding-feedback-training`, stage 2
@@ -69,6 +70,6 @@ The training and materials say the same as the current frameworks, and each corr
 ## Open questions
 
 1. How does People Enablement learn that a framework has changed? No agreed message exists (gap in `bss:journey/framework-or-law-change-realignment`).
-2. In `pt:journey/member-hiring` this capability is used at stage 3, but no Business Support role is listed on that stage. Is the capability really used when a vacancy is opened, or does the team simply rely on materials already aligned?
+2. Is the capability really used when a vacancy is opened (`pt:journey/member-hiring`, stage 3), or does the team simply rely on materials already aligned?
 3. What happens to a vacancy that is open when a framework changes is not decided.
 4. Pay wording in hiring materials may be subject to outside rules (pay disclosure in job postings, equal pay). No source is in the RAG; see the missing-evidence list.

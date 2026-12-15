@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/approved-knowledge-publishing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/approved-knowledge-publishing]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -19,8 +20,6 @@ sources:
 
 Making the approved catalog available as the product's published language for support, marketing and customer education.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`). The subdomain says where the responsibility sits; it does not act.
@@ -35,13 +34,13 @@ The pattern between the domains is a **published language**: "Marketing and supp
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Catalog steward (`pt:role/catalog-steward`).
 - **Contributing:** Education content author (`pt:role/education-content-author`; "Use of the published language in guides and help content"); Product marketer (`pt:role/product-marketer`; "Use of the published language in marketing material").
 - **In the journeys, from other roles:** Support specialist (`pt:role/support-specialist`; interpretation of a customer's question against the approved catalog). The graph gives this role no edge to the capability (Open questions, 6). In `pt:journey/product-transfer`, stage 2: Continuity steward (`pt:role/continuity-steward`) and Domain modeler (`pt:role/domain-modeler`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Publishing already approved entries is a build step from the catalog; no judgement is added after approval."
 

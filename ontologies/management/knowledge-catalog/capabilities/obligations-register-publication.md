@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/obligations-register-publication
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/obligations-register-publication]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
@@ -15,7 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
@@ -34,13 +35,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: Trade compliance officer (`mgmt:role/trade-compliance-officer`: sanctions and export-control obligations for the register); Standards steward (`mgmt:role/standards-steward`: translation of published regulatory requirements into working standards).
 - Outside the team: external legal counsel gives regulatory advice to Compliance (Management context map, external parties). In Business Support, the Regulatory advisor (`bss:role/regulatory-advisor`) exchanges legal obligations with Compliance, and the Privacy officer (`bss:role/privacy-officer`) privacy obligations.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: identifying which legal obligations bind the corporation is legal judgement from outside counsel; a role holder approves each published version.
 
@@ -97,8 +98,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **How a changed obligation reaches People Enablement.** *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* People-practice training & materials reads the published register directly. Proposed graph edges: this capability `triggers` `bss:capability/hiring-and-interviewing-training` and `bss:capability/onboarding-and-feedback-materials`. The context-map row for that reading is not yet added.
-2. The form of the published language for an obligation is not yet a catalog entry (context map, Next steps, item 2; gap in `mgmt:journey/obligation-adoption`, stage 5). *Proposed (shape only):* each obligation in the register carries its jurisdiction, its source, the domains it applies to and its required controls. Nothing decides this.
+1. **How a changed obligation reaches People Enablement.** *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* People-practice training & materials reads the published register directly. Proposed graph edges: this capability `triggers` `bss:capability/hiring-and-interviewing-training` and `bss:capability/onboarding-and-feedback-materials`.2. The form of the published language for an obligation is not yet a catalog entry (context map, Next steps, item 2; gap in `mgmt:journey/obligation-adoption`, stage 5). *Proposed (shape only):* each obligation in the register carries its jurisdiction, its source, the domains it applies to and its required controls. Nothing decides this.
 3. Whether "the register" is the knowledge catalog itself ("Changes are versioned in the knowledge catalog") or a record of its own.
 4. The US states and Canadian provinces where people and customers are located are not listed, so the register cannot be complete for state or provincial law, and no entry may assume a state.
 5. *Decided 7 December 2026 (steward survey, Business Support, Legal 14):* the register is the single source, and Business Support keeps no view of its own beside it.

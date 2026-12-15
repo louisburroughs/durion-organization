@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/complaint-route-signposting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/complaint-route-signposting]
 sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/mediation-suitability-screening, bss:catalog/contract/mediation-suitability-screening]
 ---
@@ -21,12 +22,12 @@ The graph relates it to three Management Team subdomains, none of which it hands
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/self-management-coach` (Self-management coach).
 - Contributing: `bss:role/mediator` (label "Conflict coach"): "Consistent wording of the complaint routes with the conflict coaching suitability check".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, with **human-only** as a secondary mode, **in-house**. "The routes are fixed published rules needing no judgement; the coach states them in the confidential session where the concern arises."
 
@@ -47,12 +48,13 @@ The person has been told where such complaints are received, and the decision wh
 - a conduct or wage complaint: Human Resources, mainly Employment & separation, with protection and support in Organizational well-being;
 - a complaint about a Management Team member: Governance;
 - a report about Governance: Human Resources.
+- a report about a C-level executive: the board of directors (Management steward survey, Human Resources 5).
 
 ## Exceptions
 
 - The person does not report: the decision stays with the person (graph description). Whether Business Support or Durion must do anything more is Open (open question 2).
 - The coach is asked to receive, investigate, decide or pass on the complaint: declined. Receiving and investigating sit in Human Resources, or in Governance for a Management Team member (Management domain map, Decisions from review). Whether the coach may pass a complaint on at the person's own wish is Open (open question 4).
-- The concern is about a Management Team member whose own responsibilities are in Governance, so that it is both "about a Management Team member" and "about Governance": the decisions give two routes and no rule says which applies (open question 1; the journey's stage 1 gap says reports about Governance itself go to Human Resources).
+- The concern is about a Management Team member who works in Governance: it is a report about Governance, received at complaint intake in Employment & separation (Management steward survey, Human Resources 5; Team Management 8, as amended).
 - Somebody outside the engagement asks what was said, or whether a concern or complaint was raised: not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; `bss:journey/complaint-signposting`, outcome).
 - The concern is not raised in coaching: there is nothing to signpost here; the person goes to where complaints are received (the journey's trigger, "Someone raises a complaint about a Management Team member", does not need coaching).
 - The concern is a disagreement, not a conduct or wage complaint: not this capability (conflict coaching, `bss:capability/disagreement-mediation`, after the suitability check).
@@ -84,7 +86,7 @@ The last journey's stage name says "referral"; this capability refers nothing, i
 
 ## Open questions
 
-1. A complaint about a Management Team member whose responsibilities are in Governance: is it received in Governance (as about a Management Team member) or in Human Resources (as a report about Governance)? The two decisions overlap and no rule settles it. It changes which intake capability stage 1 of `mgmt:journey/management-member-complaint` uses, and so what the person is told.
+1. Closed (Management steward survey, Human Resources 5; Team Management 8, as amended): a complaint about someone working in Governance goes to complaint intake in Employment & separation.
 2. What law bears on a conduct or wage concern heard in coaching: whether Durion is taken to know of it once a coach has heard it, and whether anything must be reported or acted on when the person chooses not to report (US: federal law and the states where people work; Canada: federal and provincial). No source is in the RAG.
 3. Where the complaint routes are published for coaches to state. They are recorded only in the Management domain map; no context-map row carries them into Team & individual coaching.
 4. Whether the coach may, at the person's own wish, pass a complaint on to where it is received, or go with the person. Nothing records it.

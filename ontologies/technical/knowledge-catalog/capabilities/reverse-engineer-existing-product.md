@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/reverse-engineer-existing-product
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/reverse-engineer-existing-product]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, accountable and contributing roles, and its relations to pt:subdomain/knowledge-acquisition-practitioner-research, pt:subdomain/domain-modeling-context-mapping, pt:subdomain/product-engineering, tech:subdomain/specification-contract-methods and tech:subdomain/ontology-quality-validation-tooling; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, accountable and contributing roles, and its relations to pt:subdomain/knowledge-acquisition-practitioner-research, pt:subdomain/domain-modeling-context-mapping, pt:subdomain/product-engineering, tech:subdomain/specification-contract-methods and tech:subdomain/ontology-quality-validation-tooling)
   - ontologies/technical/domain-models/domain-map.md (Decisions from review "Is there a method for building an ontology from a product that already exists (its code, decision records, stories and business-rule documents)?"; Knowledge Engineering; purpose, "Practices and tooling, not execution")
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 2, open host service; section 4, "Ontology engineering methods | ontology methods, coaching | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team")
@@ -22,7 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (C-05)
 ---
 
-# Reverse engineer existing product
+# Existing-product reverse-engineering method
 
 Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees (graph description).
 
@@ -34,13 +35,13 @@ The "existing ontology-methods link" is the row "Ontology engineering methods | 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Ontology methodologist (`tech:role/ontology-methodologist`).
 - **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`): "Method for recovering capabilities and specifications from stories and decision records"; Practitioner research methodologist (`tech:role/practitioner-research-methodologist`): "Treatment of existing artifacts as evidence alongside practitioner research"; Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`): "Tooling for checking recovered rules and drafts for consistency".
 - Named with it in `pt:journey/existing-product-ontology-build`: the Domain modeler (`pt:role/domain-modeler`), Product engineer (`pt:role/product-engineer`), Practitioner researcher (`pt:role/practitioner-researcher`), Catalog steward (`pt:role/catalog-steward`) and Contract and tool curator (`pt:role/contract-and-tool-curator`), Product Team, who review and agree the drafts.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI produces ontology drafts from code and documents; the method and its outputs need a person's review before a Product Team relies on them." So there are two approval points: a **method revision** (*Proposed* name) stands only once the Ontology methodologist has approved it; and the **ontology drafts** (*Proposed* name) the tooling produces enter the team's working drafts only once a person in the Product Team has reviewed them. That review is the team's own, not a Technical Team gate.
 
@@ -96,8 +97,7 @@ None intended in the method or the drafts. The artifacts the tooling reads (code
 
 ## Open questions
 
-1. **Who reads the artifacts.** Decided 7 December 2026 (Product Ontology 17): at the team's request, the Technical Team may produce drafts from a running product's code and stories, as labelled proposals the team reviews (Exceptions). Settled 10 December 2026 (second confirmation cycle, Q-126): the same terms cover decision records and business-rule documents (Exceptions). `tech.undecided.reverse-engineering-run-by-technical-team-not-agreed` is no longer cited and retires with no replacement. Product Ontology 3 and 4 are unchanged.
-2. **Personal data in artifacts.** Set on 10 December 2026 as policy content, draft (third open register, P-69 A, The Board): read only inside the team's environment, no values in drafts, suspected personal data listed as "found, not copied" (Exceptions). `tech.undecided.artifact-personal-data-handling-not-defined` is no longer cited and can retire. Still open: the decision is marked "needs evidence", now narrowed (evidence review, 11 December 2026). `bss:rag/research-note-de-identification-standards` (finding 6, for tech4-090) found no US federal, California or Canada federal law that names a masking method; California and PIPEDA purpose rules apply; under PIPEDA, removing identifiers alone does not make data anonymous (finding 1, read again). What still needs evidence: a source for the three measures themselves (read only inside the team's environment, no values, "found, not copied"), and a fresh reading of the carried California and PIPEDA purpose findings. `bss-data-management-security` preferred masking before hand-over. Answered on 11 December 2026 (C-05, The Board): personal data is masked before any product material is used for reverse engineering, as a rule of Business Support's privacy policy, and P-69 stands as well (Exceptions). Still open: the masking method (a policy item for Data Management & Security); who masks and how it is recorded; state and provincial law (parked, E-02: US federal and Canada federal only).
+2. **Personal data in artifacts.** Set on 10 December 2026 as policy content, draft (third open register, P-69 A, The Board): read only inside the team's environment, no values in drafts, suspected personal data listed as "found, not copied" (Exceptions). `tech.undecided.artifact-personal-data-handling-not-defined` is no longer cited and can retire. Still open: the decision is marked "needs evidence", now narrowed (evidence review, 11 December 2026). `bss:rag/research-note-de-identification-standards` (finding 6, for tech4-090) found no US federal, California or Canada federal law that names a masking method; California and PIPEDA purpose rules apply; under PIPEDA, removing identifiers alone does not make data anonymous (finding 1, read again). What still needs evidence: a source for the three measures themselves (read only inside the team's environment, no values, "found, not copied"), and a fresh reading of the carried California and PIPEDA purpose findings. `bss-data-management-security` preferred masking before hand-over. Answered on 11 December 2026 (C-05, The Board): personal data is masked before any product material is used for reverse engineering, as a rule of Business Support's privacy policy, and P-69 stands as well (Exceptions). Still open: the masking method (a policy item for Data Management & Security); state and provincial law (parked, E-02: US federal and Canada federal only).
 3. **Receiving subdomains.** The decision routes the method "through the existing ontology-methods link", which lands in Domain modeling & context mapping; the graph relates the capability also to Knowledge acquisition & practitioner research and Product engineering. Reported as hand-overs without a context-map row. Needs agreement from `pt-product-ontology`.
 4. **Decision records at stage 13.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, stage 13). The method cannot say where a recovered rule's decision is drafted until it is.
 5. **Currency.** Drafts made at stage 5 come before material is marked current, superseded or historical (stage 6). *Proposed:* each draft carries the artifact it came from, so its currency can be added once marked; whether a draft from a stale artifact is dropped or kept as historical is the team's choice in Existing knowledge inventory.

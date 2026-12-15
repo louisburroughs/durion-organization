@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/shared-model-registration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/shared-model-registration]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -26,8 +27,6 @@ sources:
 
 Registering and governing the models this team originates in the shared semantic model registry, and reusing models registered by others.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Domain modeling & context mapping**, in the Product Team's **Product Ontology** domain (`pt:subdomain/domain-modeling-context-mapping`). The subdomain says where the responsibility sits; it does not act.
@@ -36,13 +35,13 @@ The graph relates the capability to the **Shared semantic model registry** (Tech
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Domain modeler (`pt:role/domain-modeler`).
 - **Contributing:** Catalog steward (`pt:role/catalog-steward`; "Consistency of registered models with the approved catalog").
 - **In the journeys, from other teams:** Semantic registry curator (`tech:role/semantic-registry-curator`), at the reuse stage of the build journey and in the Technical Team's registration and reuse journeys.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can prepare registry entries and find reusable models; a role holder approves what the team publishes or adopts as shared."
 

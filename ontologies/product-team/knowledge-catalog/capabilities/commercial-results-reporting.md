@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/commercial-results-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/commercial-results-reporting]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
@@ -24,7 +25,7 @@ sources:
 
 Reports the product's commercial results to the team for its collective decisions. (Graph description; candidate capability, `props.basis: map`.)
 
-Nothing in this entry is agreed until its steward approves it. It was written for `pt:journey/budget-tracking-and-variance`, stage 1, "Collection of spend and revenue reports"; the capability's other journeys were read for triggers and inputs only.
+ It was written for `pt:journey/budget-tracking-and-variance`, stage 1, "Collection of spend and revenue reports"; the capability's other journeys were read for triggers and inputs only.
 
 ## Where it sits
 
@@ -36,13 +37,13 @@ The graph relates the capability to one other subdomain:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: Team finance steward (`pt:role/team-finance-steward`): "Reading of the results alongside the product P&L".
 - Named in other journeys' stages beside the capability, with no graph edge to it: Roadmap steward (`pt:role/roadmap-steward`), in the roadmap and product-results journeys.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: deterministic; secondary mode AI-autonomous. Provider: in-house. Reason given in the graph: "The figures must be computed the same way every time for collective decisions; AI adds commentary that the team reads critically."
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/recruiting-partner-search
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/recruiting-partner-search]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11), ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)]
 ---
@@ -17,13 +18,13 @@ Recruiting partner sourcing, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/recruiting-partner-liaison`.
 - Contributing: none recorded on the capability. In `bss:journey/recruiting-partner-engagement` the search stage also lists `bss:role/sourcing-advisor`.
 - On the team's side, in `pt:journey/member-hiring` stage 4: `pt:role/membership-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI researches and ranks partners against the team's need; a role approves each recommendation because Durion's name stands behind it."
 
@@ -51,13 +52,13 @@ No rule entry of People Enablement's own. This capability depends on rules that 
 
 ## Used by
 
-- `pt:journey/member-hiring`, stage 4, "Sourcing and preliminary screening of candidates"
+- `pt:journey/member-hiring`, stage 4, "Sourcing of candidates and application intake"
 - `bss:journey/recruiting-partner-engagement`, stage 2
 - `bss:journey/recruiting-partner-performance-cycle`, stage 4
 - `bss:journey/new-team-hiring-readiness`, stage 4
 - `bss:journey/recruiting-partner-sourcing-advice`, stage 1
 - `bss:journey/member-hiring`, stage 4
-- `mgmt:journey/mgmt-member-hiring`, stage 3
+- `mgmt:journey/mgmt-member-hiring`, stage 4
 - `tech:journey/member-hiring`, stage 4
 
 ## Specification

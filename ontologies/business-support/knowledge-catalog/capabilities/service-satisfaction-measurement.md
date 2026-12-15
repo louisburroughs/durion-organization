@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/service-satisfaction-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/service-satisfaction-measurement]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -28,13 +29,13 @@ The graph relates the capability to Service catalog & service levels ("source of
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service demand analyst (`bss:role/service-demand-analyst`).
 - **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Satisfaction prompts at the close of each request".
 - The People-practice trainer and the Candidate screener no longer take part: feedback on the people-practice materials is collected in People-practice training & materials (People Enablement 6).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Surveys are sent by rule and AI summarises free-text answers; a role reviews results afterwards and follows up on poor ones."
 
@@ -102,5 +103,4 @@ The sources describe usage by team ("What each team uses"), not by person, and u
 8. **What the Service demand analyst's review afterwards covers**, and what happens to a result the review finds wrong, is not recorded.
 9. **Personal data** in answers (see above), how long answers are kept (the retention schedule reaches everything Durion holds; no period is recorded), and whether privacy or employment law limits what may be collected: no source in the RAG. United States (federal and the states involved, which are not listed) first, then Canada.
 10. **How often and what teams are asked** are not defined.
-11. **Typed edges left from the people-practice journey.** The graph still has this capability `parallel_with` Recruiting partner performance review (both directions) and `precedes` Role and pay framework alignment, from that journey's stage 1; with the stage use removed they have no basis.
-12. **Role question, parked:** who holds the Service demand analyst role is a role question for the Management domain map's open questions.
+11. **Role question, parked:** who holds the Service demand analyst role is a role question for the Management domain map's open questions.

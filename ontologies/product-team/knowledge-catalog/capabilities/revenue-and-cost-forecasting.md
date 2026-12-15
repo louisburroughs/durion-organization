@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/revenue-and-cost-forecasting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/revenue-and-cost-forecasting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,8 +24,6 @@ sources:
 # Revenue and cost forecasting
 
 Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. It is the one way in for the draft budget's inputs: capacity cost, the agreed roadmap as it stands and the people the work needs reach the draft through the forecast, and Operating budget planning requires only the forecast (steward survey, Finance 6). In the journey "Advising a team on its budget" it supplies the forecast that is assembled with the product's results and recorded spend before Business Support reviews the team's draft budget.
-
-This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -49,6 +48,8 @@ All roles are candidates from the graph. None is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph:
 
 - **Mode:** AI-led and human-approved, with deterministic as the secondary mode.
@@ -68,8 +69,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 - A forecast of the product's revenue and costs for the coming periods, with the assumptions it rests on, has been approved by the accountable role and is available in Team budget & P&L (graph mode reason; outcome of `pt:journey/revenue-and-cost-forecast`).
 - In "Advising a team on its budget": the forecast is at hand, with the product's results and the recorded spend, for the review of the draft budget at stage 3.
 
-A forecast stands on the accountable role's approval alone; only the budget and any change to it are agreed by consensus (Finance 7). The journey "Forecasting the product's revenue and costs" still names its outcome "an agreed forecast" and uses Consensus decision-making at its last stage; both are listed for the graph.
-
+A forecast stands on the accountable role's approval alone; only the budget and any change to it are agreed by consensus (Finance 7).
 ## Exceptions
 
 - **The draft is not approved.** A drafted forecast whose assumptions the accountable role does not approve is not the forecast; the draft does not stand (graph mode reason; candidate).

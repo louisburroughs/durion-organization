@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/outside-service-contracting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/outside-service-contracting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,8 +28,6 @@ sources:
 
 Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. In the journey "Contract from request to signature" it is where a Product Team's need for a vendor contract starts: the team asks for the contract and gives the deal facts.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map gives the subdomain "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
@@ -36,7 +35,7 @@ Subdomain **Purchasing & outside services**, in the Product Team's **Finance** d
 The graph relates the capability to three subdomains of other teams:
 
 - **Contract support** (Business Support Team): support for the vendor contracts. No row of the Product Team context map carries a vendor contract between Contract support and Purchasing & outside services (open question 2).
-- **Governance** (Management Team): the delegated signature limits, and the handling of contracts above them. The context maps carry the limits and the contracts above them through Consensus decisions & escalation ("limits, contract signature, escalations"), not through this subdomain (open question 3).
+- **Governance** (Management Team): the delegated signature limits, and the handling of contracts above them. Contracts above the limits go to the Management Team, and the decision and signature result come back, on the row "Above-limit purchases for decision and signature" (pt3-031, conflict A11); the limits themselves reach the team through Consensus decisions & escalation (open question 3).
 - **Component sourcing: build or buy** (Technical Team): the build-or-buy position for technical components. No context-map row carries it to this subdomain (open question 2).
 
 The outside service provider itself is an external party: the context map connects "Outside service providers" to Purchasing & outside services ("services within limits", two-way), through an anti-corruption layer.
@@ -50,6 +49,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Contract from request to signature":** stage 1, Team purchasing coordinator, beside the Service request coordinator (Business Support Team) and, for a customer contract, the Account executive. The journey also names the Team purchasing coordinator at stage 5 (negotiation of terms with the counterparty).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

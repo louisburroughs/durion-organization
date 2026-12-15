@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/tmlu-record-keeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/tmlu-record-keeping]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -51,14 +52,14 @@ The original out to Governance has a context-map row; nothing from Records manag
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`). The role is held by a member the team chooses by consensus, rotating at the quarterly TMLU review (The Board, R-12, 10 December 2026; bss3-080). The keeper never keeps their own TMLU record alone (option A as worded in `open-register-3/CHOICES.md`, which The Board accepted). Nobody keeps the record of their own TMLU: when the holder of the role keeping TMLU originals is the member concerned, the Corporate secretary covers, and if one person holds both roles, the team names another member by consensus (R-41, applied to every team by the fourth open register, tech4-043).
 - **Contributing:** none recorded in the graph.
 - **In `bss:journey/new-member-onboarding`, stage 5:** Business Support TMLU record keeper and TMLU facilitator (`bss:role/tmlu-facilitator`); the facilitator supports "without holding any TMLU record" (graph).
 - **In `bss:journey/team-records-retention-and-hold`:** the Records manager (`bss:role/records-manager`) is named beside the record keeper.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with an **AI-led and human-approved** secondary mode; provider **in-house**. Reason given there: "Storage, access and retention follow fixed rules; applying or lifting a legal hold needs a role holder's approval." The second half is superseded: a legal hold needs no approval in the team (steward survey, Coaching & Advice 12).
 

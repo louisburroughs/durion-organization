@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/workplace-technology-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-planner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/workplace-technology-planning]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who plans the company's internal (non-product) systems and disposes of old equipment; who runs workplace technology and buys for the corporation; who runs the HR/payroll and finance systems; is the standard billing service part of the finance system)
@@ -38,13 +39,13 @@ Graph relations (candidates): Procurement, "sourcing and purchase of what the pl
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace technology planner (`mgmt:role/workplace-technology-planner`).
 - Contributing: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; state of the current devices and systems from the asset register); Workplace support agent (`mgmt:role/workplace-support-agent`; recurring problems and needs from support requests); Corporate buyer (`mgmt:role/corporate-buyer`; market and cost input on what the plan calls for).
 - In this journey's stage, with the planner: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`) and Financial controller (`mgmt:role/financial-controller`), the roles of the owning functions (journey map, stage 1). They state what their function needs; they are not contributing roles of the capability in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can gather needs and draft the plan and reviews; a role holder approves it because it commits spending and priorities. In this draft the thing approved is the system requirements; who agrees the plan itself is a stage of another journey (*Planning workplace technology and internal systems*, stage 5).
 
@@ -95,10 +96,10 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **What the stage produces and who approves it.** No source names the result of "Requirements with the owning function". This draft calls it the system requirements (a proposed name) and, following the graph's candidate mode, has the Workplace technology planner approve it. Decided that the owning function must also accept the requirements before sourcing starts (Shared Operations 12); whether the planner's approval stays beside it is not recorded.
-2. **How the owning function's needs reach Workplace technology & support.** The context map's rows run from Workplace technology & support to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations (platform administration and staff access). No row carries a function's needs the other way, and those subdomains are in other domains (Human Resources; Finance & Investor Relations).
+2. **How the owning function's needs reach Workplace technology & support.** The context map's rows run from Workplace technology & support to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations (platform administration and staff access). Those two rows are both ways and carry the function's system requirement needs and acceptance back; no row does so for Revenue collection & billing operations or for any other owning function.
 3. **Which function owns an internal system other than the HR/payroll system, the finance system and the billing service.** Decisions name owners for those three only.
 4. **Whether the billing service is an internal system in this journey.** The journey's stage 1 names the Payroll and benefits administrator and the Financial controller; no role of Revenue collection & billing operations is listed.
-5. **Whether the security and data check is part of this stage.** Decided (Shared Operations 12): a security and data check is made before sourcing, and Business Support's policies arrive by their own context-map row (not yet in the maps). Where the check is made is still open. *Planning workplace technology and internal systems* has a stage "Security and data check of the plan" (Security risk assessment and Data protection impact checks, Business Support Team); this journey has Vendor security requirements at stage 2 and nothing at stage 1. The content of the security policies is not in the repository, and no context-map row carries them to the Management Team.
+5. **Whether the security and data check is part of this stage.** Decided (Shared Operations 12): a security and data check is made before sourcing, and Business Support's policies arrive by their own context-map row. Where the check is made is still open. *Planning workplace technology and internal systems* has a stage "Security and data check of the plan" (Security risk assessment and Data protection impact checks, Business Support Team); this journey has Vendor security requirements at stage 2 and nothing at stage 1. The content of the security policies is not in the repository.
 6. **Whether the workplace technology plan must be agreed before requirements are gathered**, and what "calls for" means when the plan is a draft. The plan's own journey has no catalog entries yet.
 7. **What follows when the requirements do not fit the funding the plan was agreed with.** No context-map row links Workplace technology & support and Team budget; the graph relation is a candidate.
 8. **Build or buy.** Whether an internal system may be built and not bought, and where that would be decided, is not recorded for the corporation's own systems; this journey goes from requirements to sourcing.

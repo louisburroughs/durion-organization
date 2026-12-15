@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/common-hiring-within-corporate-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/common-hiring-within-corporate-procedures]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -50,6 +51,8 @@ No role id is used here; roles are bound per team.
 The accountable role is accountable for the hire being carried through. The choice of person is the team's, made in [Member selection (common)](common-member-selection.md).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 A slot has no mode and no provider. Each filler carries its own candidate mode in its team's graph.
 
@@ -108,7 +111,7 @@ Who the selected person is, and how the hire ended, are the team's own records, 
 Where the versions differ the Product Team's wording is kept. Nothing here is decided, except items 2 and 4.
 
 1. **One capability or two.** In the Product Team the selection and the hand-over are one capability filling two slots; in the other three teams the hand-over is its own capability.
-2. **Budget confirmation as a condition of the hand-over.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of the hand-over. The common contract has no budget condition. The Business Support, Technical and Management versions carried a budget confirmation as a precondition of the hand-over; they were brought into line on 5 December 2026 (the precondition is removed in each contract), and the Product Team's had none. What still differs is in the graphs only: each of the three still relates the capability to the team's budget subdomain, and the Business Support and Management graphs their budget steward to it, for a "confirmation"; those entries list the edges as to be corrected.
+2. **Budget confirmation as a condition of the hand-over.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of the hand-over. The common contract has no budget condition. The Business Support, Technical and Management versions carried a budget confirmation as a precondition of the hand-over; they were brought into line on 5 December 2026 (the precondition is removed in each contract), and the Product Team's had none. The graphs no longer carry the confirmation.
 3. **Approval of the hand-over by the team's membership role.** Technical Team only (from its filler's candidate mode). Left out.
 4. **Budget confirmation inside the capability, at an earlier stage.** The Technical Team's filler was also used at its stage 2 and took the staffing need and the operating budget as inputs. Left out; settled with item 2 (there is no budget confirmation), and that version was brought into line on 5 December 2026: it is no longer used at stage 2 and the two inputs are removed. Still differing, by that entry's own open question 4: the name of stage 2 in `tech:journey/member-hiring`, "Confirmation of budget for the hire".
 5. **The hand-back and placement.** Business Support's version receives the employee back and places the person in the team, then passes to onboarding. The Product Team's says the person is a member of the team once employed by Durion. The Product Team's wording is kept; when a person counts as placed is open.

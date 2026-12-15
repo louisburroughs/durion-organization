@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/billing-operations
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/billing-operations]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Tax & statutory filings; Decisions from review, "Who decides customer credit and what happens on non-payment?", "Is the standard billing service part of the finance system?"; Responsibilities confirmed in review)
@@ -15,7 +16,7 @@ sources:
   - pt:catalog/contract/subscription-order-handling
   - pt:catalog/contract/payment-terms-and-service-suspension
   - mgmt:catalog/contract/central-revenue-collection
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
@@ -31,13 +32,13 @@ Revenue collection & billing operations subdomain, Finance & Investor Relations 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: none named in the graph.
 - In `pt:journey/self-service-subscription`, stage 3, the Product Team's Pricing steward and Delivery engineer are named beside the Billing operations specialist.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: invoicing and charging cards or prepayments run on the billing service's rules with no judgement per case. The billing service itself is run through a billing service provider, an external party (context map: "Invoicing, card payments, sales tax").
 

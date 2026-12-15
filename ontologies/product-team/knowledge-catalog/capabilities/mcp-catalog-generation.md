@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/mcp-catalog-generation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/mcp-catalog-generation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -21,7 +22,7 @@ sources:
 
 # MCP catalog generation
 
-The team can generate its product's MCP tool catalog from its contracts and permissions, using the Technical Team's generators (graph description, meaning unchanged).
+The team can generate the product's catalog of agent tools, holding every documented operation, and its lexicon, from the product's API description and permissions catalog after implementation, using the Technical Team's generators (graph description, meaning unchanged).
 
 ## Where it sits
 
@@ -32,12 +33,12 @@ Contracts & MCP tool catalog subdomain, Product Ontology domain, Product Team ("
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract and tool curator (`pt:role/contract-and-tool-curator`).
 - Contributing: Product engineer (`pt:role/product-engineer`), "integration of the generated MCP catalog into the product".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: "The catalog is generator output from contracts and permissions; the judgement sits in those inputs, not in generation."
 
@@ -64,13 +65,9 @@ Decided 7 December 2026 (steward survey):
 - Tooling reports; findings go to the team's release of the ontology bundle, weighed under its decision rights; nothing outside the team makes a check blocking except an approved standard, and a check the team adopts into its own pipeline may block (Product Ontology 10, as amended).
 - When a generator version is faulty, the adopting team is warned with the risk and a workaround and decides when to move; moving is advised, not required (Product Ontology 19).
 
-Not settled (open questions):
-
-- How the generation result reaches the release decision in DevOps (no row).
-
 ## Rules it depends on
 
-No catalog policy or invariant governs it yet. It rests on guidelines rules 8 and 9 (*Established*) and guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync" (*Established*); rule 14 (*Proposed*) appears only as an open question. No catalog entry restates them.
+It is governed by the approved engineering principles EP-SEC-06 and EP-SEC-13 (`engineering-principles-security.md`), EP-OPS-06 (`engineering-principles-delivery.md`) and EP-AI-08 (`engineering-principles-ai.md`; its Product Teams line binds once `pt-product-ontology` agrees, Management domain map, Decisions from review, "Are the engineering principles approved as standards?", condition 1). It also rests on guidelines rules 8 and 9 (*Established*) and guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync" (*Established*); rule 14 (*Proposed*) appears only as an open question. No catalog entry restates them.
 
 ## Used by
 
@@ -92,7 +89,7 @@ Also, per the graph, `pt:journey/ai-agent-misbehaviour`, `pt:journey/contract-ch
 ## Open questions
 
 1. *Decided (Product Ontology 8 and 10):* reported, not rejected, unless an approved standard or the team's own adopted check makes it blocking.
-2. *Decided (Product Ontology 7):* from `OpenAPI.yaml` and `permissions.yaml` after implementation. The graph description ("from its contracts and permissions") now states the old position.
+2. *Decided (Product Ontology 7):* from `OpenAPI.yaml` and `permissions.yaml` after implementation.
 3. *Decided (Product Ontology 7):* every documented operation; exposure selects a subset. Whether exposure runs before or after generation in a journey is not stated.
-4. No context-map row carries the trigger from the delivery pipeline (DevOps, `pt:capability/delivery-pipeline-operation`) into Contracts & MCP tool catalog, though guide 5 places the refresh in the delivery pipeline. *Decided* (third open register, pt3-043.8, 10 December 2026): a two-way row DevOps and Contracts & MCP tool catalog carries the pipeline run that regenerates the MCP tool catalog, and the generation result back. `pt.undecided.pipeline-regeneration-handover-not-agreed` retires once the row is drawn.
+4. No context-map row carries the trigger from the delivery pipeline (DevOps, `pt:capability/delivery-pipeline-operation`) into Contracts & MCP tool catalog, though guide 5 places the refresh in the delivery pipeline. *Decided* (third open register, pt3-043.8, 10 December 2026): a two-way row DevOps and Contracts & MCP tool catalog carries the pipeline run that regenerates the MCP tool catalog, and the generation result back. The row is drawn; `pt.undecided.pipeline-regeneration-handover-not-agreed` is retired.
 5. The Technical Team's row "MCP generators" has no cross-domain contract yet (the Technical Team's to write), so what a generator release promises the team is not recorded.

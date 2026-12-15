@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/team-process-improvement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/team-process-improvement]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -38,14 +39,14 @@ The domain map's decision "Who measures and improves the company's own processes
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`).
 - **Contributing:** Consensus facilitator (`pt:role/consensus-facilitator`), "Facilitation of the team's agreement on process changes"; TMLU steward (`pt:role/tmlu-steward`), "Updating of responsibility allocation altered by process changes".
 - In `bss:journey/kaizen-gemba-walk`, stage 1, the Improvement walk host (`bss:role/improvement-walk-host`) and the other teams' work coordinators work alongside; they act in their own capabilities, not here.
 - The members who agree a change are the team's members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, provider **in-house**. Reason given there: "AI can surface patterns in how work went, but members must reflect honestly together and agree to change their own habits." *Proposed:* an AI agent may surface patterns and draft a proposed change only in a session a person drives; nothing that changes how the team works is recorded without the team's consensus.
 

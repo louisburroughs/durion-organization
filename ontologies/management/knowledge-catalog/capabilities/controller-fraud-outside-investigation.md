@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/controller-fraud-outside-investigation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/controller-fraud-outside-investigation]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
@@ -43,12 +44,12 @@ Financial fraud investigation (`mgmt:capability/financial-fraud-investigation`, 
 
 ## Roles
 
-Candidates; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`). On the branch, the Compliance officer takes the stages (4 to 6) that the Financial controller holds in any other case.
 - The Corporate buyer (`mgmt:role/corporate-buyer`) holds the engagement as a corporate purchase; that is Procurement's capability, not this one.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only. Provider: third-party (the outside investigator). Reason: who is investigated, and whether the investigator is independent, are matters of trust and judgement that a person in Compliance decides; no AI agent instructs the investigator, receives the findings on the corporation's behalf or decides what follows.
 

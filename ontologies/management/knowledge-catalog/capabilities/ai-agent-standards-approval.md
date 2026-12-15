@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/ai-agent-standards-approval
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/ai-agent-standards-approval]
 sources:
   - "ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, \"Who owns AI governance: how product AI agents behave, how much autonomy they have and how they are checked?\")"
@@ -11,16 +12,16 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - mgmt:catalog/capability/standards-publication-and-versioning
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
-# AI agent standards approval
+# AI agent standards review
 
-Reviews and approves the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within.
+Reviews the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within.
 
 It is a review step: it reviews the proposal and passes the review to Technical standards approval (`mgmt:capability/technical-standards-approval`), where every standard, these requirements included, is decided by Management Team consensus with the CTO's agreement and recorded with its reasons (decisions-steward-survey.md, Shared Operations 1). It does not approve or return a proposal itself, draft the requirements, publish them or oversee any agent. The requirements are drafted and proposed in the Technical Team (`tech:capability/ai-agent-standards-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team owns and oversees its own agent within them (`pt:capability/production-ai-agent-oversight`).
 
@@ -32,13 +33,13 @@ The graph relates it to Technical standards ("proposal of the agent requirements
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on the proposed agent requirements".
 - Upstream, not in this capability: the Standards proposer (`tech:role/standards-proposer`) puts the proposal forward.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: setting how much autonomy product agents have is an accountability judgement a person must make; AI only supports the review.
 
@@ -78,10 +79,8 @@ Laws: none is stated here. Whether any US federal or state law, or Canadian law,
 
 - `mgmt:journey/technical-standard-approval`, stage 2, "Receipt and review of the proposal".
 - `mgmt:journey/ai-agent-risk-reporting`, stage 4, "Check against approved AI agent standards and obligations".
-- `tech:journey/agent-requirements-proposal`, stage 6, "Approval decision".
-- `tech:journey/ai-agent-requirements-proposal`, stage 3, "Decision in Standards".
 - `tech:journey/agent-action-observability-provision`, stage 1, "Intake of agent requirements and frameworks".
-- `pt:journey/agent-tool-exposure-request`, stage 2, "Check against the approved AI standards" (gap: until AI agent standards are approved there is nothing to check against).
+- `pt:journey/agent-tool-exposure-request`, stage 3, "Check against the approved AI standards" (gap: until AI agent standards are approved there is nothing to check against).
 
 ## Specification
 
@@ -93,11 +92,11 @@ Laws: none is stated here. Whether any US federal or state law, or Canadian law,
 
 ## Open questions
 
-1. **This capability and Technical standards approval.** Decided (Shared Operations 1): reviewed here, decided in Technical standards approval. Still open: the Technical Team's journeys use this capability as the approval decision (`tech:journey/ai-agent-requirements-proposal`, stage 3; `tech:journey/agent-requirements-proposal`, stage 6), and the label "approval" now names a review step; both are for the graphs.
+1. **This capability and Technical standards approval.** Decided (Shared Operations 1): reviewed here, decided in Technical standards approval.
 2. **How a proposal is reviewed.** Decided (Shared Operations 2): no consultation of Standards' own; Product Teams' comments come in the Technical Team's proposal.
 3. **Security and obligations check.** Decided (Shared Operations 2): required before the decision; made in this review.
 4. **Who decides.** Decided (Shared Operations 1): Management Team consensus with the CTO's agreement, in Technical standards approval. By when Standards decides is parked as policy content (survey, #1327).
-5. **The decision back.** No context-map row carries Standards' decision on these requirements back to the Technical Team; the row is one-way, into the Management Team.
+5. **The decision back.** A returned proposal goes back on the two-way row Technical Team to Standards ("a proposal returned, with the reason"); the requirements row itself is one-way. Whether an approval is told back on the same row is not recorded.
 6. **After a return.** Decided (third open register, tech3-046, 10 December 2026): it may be redrafted and put forward again as a new version, answering each recorded reason.
 7. **What the requirements hold.** None is proposed or approved; what "behaviour, autonomy and checks" must cover is not written.
 8. **Use as a check.** Three journeys use this capability to check something against approved requirements or to take them in (`mgmt:journey/ai-agent-risk-reporting`, `pt:journey/agent-tool-exposure-request`, `tech:journey/agent-action-observability-provision`) rather than to approve; whether that check sits here or in reading the published standards is not stated.

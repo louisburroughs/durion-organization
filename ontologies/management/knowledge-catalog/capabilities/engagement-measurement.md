@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/engagement-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/engagement-measurement]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent retention and Organizational well-being; "Personal data stays inside this domain"; Decisions from review, how a capability's degree of automation is recorded)
@@ -19,26 +20,24 @@ sources:
 
 # Engagement measurement
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 Gathers engagement signals across the workforce and shares them with retention.
 
 How engagement is measured is not recorded anywhere, and neither is what counts as a signal. This entry states where the measuring sits, what may leave it and what may not. No law is stated here: the RAG holds no source on surveying employees or on keeping what they answer.
 
 ## Where it sits
 
-Organizational well-being subdomain, Human Resources domain, Management Team (graph, `part_of`). A subdomain says where the responsibility lives; it does not act. The domain map's Organizational well-being row names "aggregate people-risk signals for enterprise risk (never individual data)" and does not name engagement measurement; the placement is the graph's proposal.
+Organizational well-being subdomain, Human Resources domain, Management Team (graph, `part_of`). A subdomain says where the responsibility lives; it does not act. The domain map's Organizational well-being row names "aggregate people-risk signals for enterprise risk (never individual data)" and does not name engagement measurement.
 
 Engagement signals pass both ways between Organizational well-being and Talent retention ("Well-being and retention inform each other"; Management context map; graph edge to Talent retention, "exchange of engagement signals"). Both subdomains are in Human Resources, which shares a model of person, role and team; "Personal data stays inside this domain" (Management context map, Human Resources shared kernel).
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`; "Use of engagement signals in retention measures").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: surveys and signal gathering can run within set privacy limits, with a role reviewing the results afterwards. The "set privacy limits" are not recorded anywhere; see Open questions.
 
@@ -65,10 +64,10 @@ Settled by a recorded decision (steward survey Human Resources 17):
 - Engagement signals come from anonymous surveys and are shared in aggregate only, Talent retention included.
 - Patterns from coaching arrive only after a privacy check.
 - Benefits advisers receive aggregates only.
+- A group of fewer than 5 people is not reported; it is merged or withheld, with the reason sent to Enterprise risk (P-15; mgmt4-047 (a)).
 
 Not settled; each is an open question:
 
-- A group is so small that an aggregate would still point to one person.
 - A person does not answer. Nothing says a person must take part or may be asked again.
 - A signal holds a complaint about conduct or pay, which is received in Employment & separation (domain map), or a health and safety report.
 - Another team asks for engagement signals about its own members (`tech:journey/talent-practice-review`, stage 2, uses this capability; no context-map row carries engagement signals to a team).

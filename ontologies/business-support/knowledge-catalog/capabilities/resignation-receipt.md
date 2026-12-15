@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/resignation-receipt
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/resignation-receipt]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -36,8 +37,6 @@ The context maps carry the first: "Membership & hiring | A team member's resigna
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
 - **Contributing:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`): "Tracking of the reallocation of the departing member's responsibilities".
 - **On the other side of the resignation:** Employment and separation officer (`mgmt:role/employment-and-separation-officer`; `bss:journey/member-resignation`, stage 2; `mgmt:journey/voluntary-separation`, stage 2).
@@ -45,6 +44,8 @@ All candidates from the graph; none is agreed.
 The member who resigns is a Business Support Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "A member receives a colleague's resignation in confidence; passing it on to Employment & separation is a fixed step."
 

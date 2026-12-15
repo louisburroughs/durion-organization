@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/employee-expense-reimbursement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/employee-expense-reimbursement]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Decisions from review, "Who owns employee expenses, company cards and financial fraud?")
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/contract/payment-run-planning
   - mgmt:catalog/contract/team-spend-reporting
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
@@ -29,14 +30,14 @@ Payables subdomain, Finance & Investor Relations domain, Management Team. (A sub
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payables specialist (`mgmt:role/payables-specialist`).
 - Contributing: Treasurer (payment runs the reimbursements are paid in).
 - In `bss:journey/operating-budget-cycle`, stage 3 names the Business Support budget steward and the Payables specialist.
 - The employee who claims is not a role in any graph (Open questions 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: AI checks claims against the expense rules and pays those in policy; exceptions go to a role holder.
 
@@ -58,7 +59,7 @@ Settled by a map, a decision or the graph:
 Not settled; each is an open question:
 
 - The expense rules themselves, and where they are set.
-- Whether the team the claim belongs to confirms it before it is paid.
+- Whether the team the claim belongs to confirms it before it is paid, for teams other than the Business Support Team (settled for it: Team Management 12).
 - A claim that names no team, or a team the claimant is not a member of.
 - Whether a reimbursement is paid in a payment run or with payroll.
 - A claim made after the employee has left, or withdrawn by the employee.

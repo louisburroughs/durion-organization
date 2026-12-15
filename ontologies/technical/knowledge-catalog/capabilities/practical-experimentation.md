@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/practical-experimentation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/practical-experimentation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations"; Decisions from review "Lab environments")
   - ontologies/technical/domain-models/context-map.md (subdomain links "promising results", "sandboxes for experiments" and "learning through experiments"; design principle 3)
   - ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool, stage 3; Scouting a new technology into an experiment, stages 3 to 6; Investigating an innovation a Product Team discovered, stages 5 and 6)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability and roles)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
@@ -36,13 +37,13 @@ Links recorded in the Technical context map, section 1:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Technology researcher (`tech:role/technology-researcher`).
-- **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Trials of agent frameworks and automation tools as experiments"; Sandbox steward (`tech:role/sandbox-steward`): "Sandbox environments for each experiment"; Mentor (`tech:role/mentor`): "Supervision of developing members working on the experiments".
+- **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Trials of agent frameworks and automation tools as experiments"; Sandbox steward (`tech:role/sandbox-steward`): "Sandbox environments for each experiment"; Mentor (`tech:role/mentor`): "Supervision of developing members working on the experiments"; Contract counsel (`bss:role/contract-counsel`, Business Support Team): "Answers on unclear licence terms for an evaluation trial (R-52)".
 - In `tech:journey/agent-framework-recommendation`, stage 3, the journey map also names the Agent methods engineer (`tech:role/agent-methods-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Choosing what an experiment should prove and reading its results needs a person; AI can build and run much of it." Which part of the work the secondary mode covers is not recorded (Open questions 8).
 
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). It lists as not settled which data may enter a sandbox, and whether joint experiments with a Product Team or a research partner run in the Technical Team's sandboxes on the same terms.
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). Point 4 sets which data may enter; the policy lists as not settled whether joint experiments with a Product Team or a research partner run in the Technical Team's sandboxes on the same terms.
 - [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): why findings are not a recommendation.
 - [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): experiment records are records the team keeps itself; no period is set.
 - "Generalize at the boundary" (Technical context map, design principle 3). Recorded; no catalog entry.

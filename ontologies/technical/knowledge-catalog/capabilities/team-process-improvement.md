@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/team-process-improvement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/team-process-improvement]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -40,14 +41,14 @@ The review itself sits with the Management Team, in Shared services management (
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`).
 - **Contributing:** Consensus facilitator (`tech:role/consensus-facilitator`), "Facilitation of the team's agreement on process changes".
 - **In `mgmt:journey/service-performance-review`, stage 4:** Shared-services agreement owner (`mgmt:role/shared-services-agreement-owner`), BSS work coordinator (`bss:role/bss-work-coordinator`) and the Work coordinator. What the Management Team's role does in agreeing the Technical Team's improvements is not recorded (open question 1).
 - The members who agree a change are Technical Team members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, secondary **deterministic**; provider **in-house**. Reason given there: "Measurement can be automated, but deciding what to change in how members work together is the members' own judgement." *Proposed:* the deterministic part is gathering measurements by rule; an AI agent may draft a proposed change in a session a person drives; nothing that changes how the team works is recorded without the team's agreement.
 
@@ -88,7 +89,7 @@ No rule in the Technical Team's catalog governs this capability, and none was wr
 ## Used by
 
 - `mgmt:journey/service-performance-review`, "Reviewing shared-service performance", stage 4, Agreement of improvements and improvement actions (this run).
-- Other journeys in the graph, not taken through phase 5 for this capability: `tech:journey/team-process-improvement` (stages 1 and 2), `tech:journey/sandbox-isolation-breach` (stage 4, "Review of the cause and improvement"), `tech:journey/advancement-and-transfer-reporting` (stage 4), `tech:journey/talent-practice-review` (stage 3), `tech:journey/emergency-referral-and-response` (stage 4). The specification covers what these share: a trigger is turned into a change the team agrees. Full list in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+- Other journeys in the graph, not taken through phase 5 for this capability: `tech:journey/team-process-improvement` (stages 1 and 2), `tech:journey/sandbox-isolation-breach` (stage 4, "Review of the cause and improvement"), `tech:journey/talent-practice-review` (stage 3), `tech:journey/emergency-referral-and-response` (stage 4). The specification covers what these share: a trigger is turned into a change the team agrees. Full list in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification
 

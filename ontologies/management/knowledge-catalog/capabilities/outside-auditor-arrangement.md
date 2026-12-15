@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/outside-auditor-arrangement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/outside-auditor-arrangement]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Governance; Decisions from review on the independent audit, the outside auditor as a role, and roles held outside Durion)
@@ -29,14 +30,14 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; "Management Team side of the audit engagement"); Board member (`mgmt:role/board-member`; "Receipt of the outside auditor's report"); Outside auditor (`mgmt:role/outside-auditor`; "Independent audit of the books and controls under the engagement").
 - The Outside auditor is a role held outside Durion: the firm holds the role and still connects as an external party (domain map, Decisions from review).
 - In `mgmt:journey/outside-audit-cycle`, stage 1 also names the Corporate buyer (`mgmt:role/corporate-buyer`), for vendor sourcing and corporate purchasing.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party. Reason given in the graph: the audit needs independent outside expertise; a Durion role holder selects and engages the auditor and works with them, with AI help.
 
@@ -67,7 +68,7 @@ None of the following is settled; each is an open question.
 
 - [The outside audit is arranged in Governance, and the auditor reports to the board](../policies/outside-audit-arranged-in-governance.md) (Management Team, draft; written with this entry).
 - [Buying for the corporation sits in Procurement and is paid through Payables](../policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): its open question asks whether the outside auditor is always bought through Procurement.
-- [Signing authority kept in Governance](../policies/signing-authority-kept-in-governance.md) and [Contracts above delegated limits signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft): the engagement is a contract of the corporation; who signs it is open, and the delegated limits are not defined.
+- [Signing authority kept in Governance](../policies/signing-authority-kept-in-governance.md) and [Contracts above delegated limits signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft): the engagement is a contract of the corporation; as a corporate contract with no team limit it is signed through Above-limit contract signature (Strategy & Governance 5); which signatory is open.
 - [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft): whether what is given to the auditor passes the gate is open (its own open question on which material must pass).
 - External parties connect through an anti-corruption layer (Management context map, section 3; no catalog entry).
 
@@ -94,11 +95,11 @@ The engagement is with a firm, not a person; whether a contact at the firm is a 
 
 1. Settled on 7 December 2026 (Strategy & Governance 1): the board appoints the auditor.
 2. Settled on 7 December 2026 (Strategy & Governance 8): the firm is chosen in Governance and ordered through Procurement (Corporate purchasing). Stage 1 of the journey still lists Vendor sourcing and selection.
-3. What makes an auditor independent, and what a selection is measured against. Nothing is recorded, and the conflict-of-interest rule's content is not in a catalog.
+3. What makes an auditor independent, and what a selection is measured against. Nothing is recorded. Governance's conflict-of-interest rule ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8: the member with the stake declares it and stands aside; P-40 on what standing aside covers) governs a member's stake; its text is not yet published.
 4. What the audit covers and how often it is due ("books and controls" is all the domain map says), and whether one engagement covers the financial audit and the testing of controls. The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out (gap in `mgmt:journey/control-testing-cycle`, stage 3).
 5. How Accounting & financial reporting and Compliance learn that an auditor is arranged: their contracts depend on it and no context-map row carries it.
 6. Settled on 7 December 2026 (Strategy & Governance 8): Governance passes the findings to Compliance. No context-map row carries them yet.
-7. Who signs the engagement, and whether its cost needs a budget confirmation (Team budget & profit-share allocation) or the board's approval. The delegated signature and buying limits are not defined.
+7. *Settled in part*: the engagement is ordered through Corporate purchasing (Strategy & Governance 8), so the team limits do not bind it and it goes to the board where P-39 says (mgmt4-037); it is signed through Above-limit contract signature (Strategy & Governance 5). Still open: which listed signatory signs.
 8. The context map has two rows between the external auditors and Governance; whether they are one link or two is not recorded.
 9. What follows when the auditor does not take the engagement, reports late or is to be replaced.
 10. The journey's "Leads to" names audited statements to investors (Existing investor relations); whether investors may call for an audit directly, and by which link, is not recorded.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/product-ontology-guideline-approval
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/product-ontology-guideline-approval]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards; Responsibilities confirmed in review, "Approving technical standards proposed by the Technical Team")
@@ -41,13 +42,13 @@ The graph relates it to the Technical Team's Knowledge Engineering domain ("prop
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on the proposed guidelines".
 - In the journey *Approving a product-ontology guideline*: the Technical Team's Ontology quality toolsmith at the review (stage 2), and the Governance rules steward at the recording (stage 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can review proposed guidelines against existing rules and decisions; a role holder approves because they bind every product ontology.
 

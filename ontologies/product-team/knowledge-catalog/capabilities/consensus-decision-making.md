@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/consensus-decision-making
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/consensus-decision-making]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -31,15 +32,15 @@ The graph relates the capability to three other Product Team subdomains: Respons
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`).
-- **Contributing (graph-wide):** Work coordinator (progress and trade-offs brought for the team's decision), Roadmap steward (roadmap options presented for consensus), Team finance steward (budget, forecast and variance questions prepared for decision), and others the graph lists per topic.
+- **Contributing (graph-wide):** Work coordinator (progress and trade-offs brought for the team's decision), Roadmap steward (roadmap options presented for consensus), Team finance steward (budget, forecast and variance questions prepared for decision).
 - **In the hiring journey:** Membership coordinator at stage 3; Membership coordinator and People-practice trainer (Business Support Team) at stage 6.
 
 The facilitator is accountable for the decision being reached properly, not for its content. The decision belongs to the members.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, provider **in-house**. Reason given there: "Consensus is the members' own agreement and accountability; AI may prepare material but cannot consent for anyone."
 

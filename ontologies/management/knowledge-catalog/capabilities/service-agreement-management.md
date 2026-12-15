@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/service-agreement-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/service-agreement-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Shared services management row)
@@ -10,7 +11,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md (Management Team, Service catalog & service levels, "service agreements", Two-way)
   - ontologies/business-support/domain-models/journey-map.md (Changing or retiring a Business Support service)
   - ontologies/management/domain-models/journey-map.md (Agreeing and renewing a shared-service agreement; Reviewing shared-service performance)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and mode)
   - bss:catalog/capability/service-level-definition
   - bss:catalog/contract/service-level-definition
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
@@ -40,12 +41,12 @@ Inside Shared Operations, Standards passes service standards to Shared services 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`).
 - The graph names no contributing role. The journey names Business Support's Service catalog owner (`bss:role/service-catalog-owner`) beside the agreement owner at this stage: the other side of the agreement.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted (secondary: AI-led and human-approved). Provider: in-house. Reason given in the graph: agreeing services between teams rests on trust and negotiation between people; AI can draft the agreements and prepare renewals.
 

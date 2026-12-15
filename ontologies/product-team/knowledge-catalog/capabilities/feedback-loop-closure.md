@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/feedback-loop-closure
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/feedback-loop-closure]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer feedback & discovery)
@@ -28,13 +29,13 @@ Customer feedback & discovery subdomain, Customer Experience domain, Product Tea
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer insight steward (`pt:role/customer-insight-steward`).
 - Contributing: Roadmap steward (`pt:role/roadmap-steward`): "Return of roadmap outcomes for reporting back to customers".
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Delivery of outcomes to account customers".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft each reply from roadmap decisions, but telling a customer what was not taken up deserves a person's approval.
 

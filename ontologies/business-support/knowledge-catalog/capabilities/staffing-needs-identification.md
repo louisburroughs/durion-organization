@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/staffing-needs-identification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/staffing-needs-identification]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -27,8 +28,6 @@ The graph relates the capability to Service usage & demand reporting ("source of
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
 - **Contributing:** Business Support work coordinator (`bss:role/bss-work-coordinator`): "View of where the team's work exceeds members' commitments".
 - **In the journey, stage 1:** Service demand analyst (`bss:role/service-demand-analyst`), through Demand and capacity planning.
@@ -36,6 +35,8 @@ Candidates from the graph; none is agreed.
 The coordinator is accountable for the need being worked out and stated. The need itself is not agreed by a consensus decision of its own. Whether the team acts on it is the team's own decision on opening a vacancy, made in Consensus decision-making (`bss:capability/consensus-decision-making`) at stage 3, after the budget check at stage 2 (decision of 5 December 2026, Management domain map, Decisions from review).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can derive skill gaps from demand and commitment data; the team must agree that the gap is real."
 
@@ -55,7 +56,7 @@ Checking the hire against the team budget (stage 2), deciding to open the vacanc
 
 Settled by a recorded decision:
 
-- **No role approves a stated need.** A stated need goes straight to the team's own budget check, in every team (Management steward survey, Team Management 15, 7 December 2026). The membership coordinator's confirmation of a draft's wording (Team Management 4) is not an approval, and declining a draft's wording does not stop a member from stating the need.
+- **No role approves a stated need.** A stated need goes straight to the team's own budget check (Management steward survey, Team Management 15, 7 December 2026). That holds in the Management, Business Support and Technical Teams; the Product Team's Membership coordinator approves a drafted membership need, a recorded deviation of the Product Team's hiring journey from the hiring shape (The Board, round 5b, 15 December 2026). The membership coordinator's confirmation of a draft's wording (Team Management 4) is not an approval, and declining a draft's wording does not stop a member from stating the need.
 - **The workforce plan informs and binds nothing.** The company's people strategy and workforce plan inform teams and bind none (Management steward survey, Human Resources 15); a need that differs from it is stated all the same.
 
 Each of these is an open question:
@@ -91,7 +92,7 @@ A stated staffing need names skills and roles, never a person. The view of work 
 
 ## Open questions
 
-1. **No context-map row carries what this capability takes in from outside Team Management.** The demand view comes from Service usage & demand reporting (Service Management domain) and workforce planning from Talent acquisition (Management Team); the context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)", and Membership & hiring is one of the four. No cross-domain contract was written.
+1. **No context-map row carries what this capability takes in from outside Team Management.** The demand view comes from Service usage & demand reporting (Service Management domain) and workforce planning from Talent acquisition (Management Team). No cross-domain contract was written.
 2. **What makes a shortfall a staffing need** is not defined: no source gives a measure, a threshold or a period.
 3. Settled; no longer open: the membership coordinator drafts the need and confirms its wording before it goes to the budget check; that is a confirmation of the record, not an approval for the team, and the need is not agreed by a consensus decision of its own (steward survey, Team Management 4, 7 December 2026; decision of 5 December 2026, Management domain map, Decisions from review).
 4. Settled; no longer open: the company's workforce planning informs the team's need and binds it to nothing (Management steward survey, Human Resources 15, 7 December 2026).

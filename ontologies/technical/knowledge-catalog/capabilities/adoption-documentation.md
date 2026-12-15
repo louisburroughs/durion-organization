@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/adoption-documentation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/adoption-documentation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Packaging & dissemination; purpose "Demonstrate, don't police"; Decisions from review, "Who owns the end of a customer subscription (off-boarding)?", "Which subdomains hold customer off-boarding in each team?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
   - ontologies/technical/domain-models/context-map.md (Generalization & validation to Packaging & dissemination, "validated innovations"; Packaging & dissemination to Reusable frameworks & components, "reusable components"; Product Teams, "Packaging & dissemination | packaged reusable assets | Out to the team"; Experimentation & Innovation to Product Teams, open host service)
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product engineering | packaged reusable assets | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 5; Packaging and releasing an innovation, stage 3)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - tech:catalog/contract/customer-off-boarding-automation-tooling
   - tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   - pt:catalog/policy/team-carries-out-customer-off-boarding
@@ -26,13 +27,13 @@ Packaging & dissemination subdomain, Experimentation & Innovation domain, Techni
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Innovation disseminator (`tech:role/innovation-disseminator`), who checks each document is accurate and sufficient (graph mode reason).
 - Contributing: Innovation generalizer (`tech:role/innovation-generalizer`): "Validation evidence and limits of the innovation for the documentation" (graph).
 - Named with it in `tech:journey/off-boarding-automation-release`, stage 5: the Component maintainer (`tech:role/component-maintainer`), for the release.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can draft documentation from the package and experiment records; a role holder checks each document is accurate and sufficient."
 
@@ -87,7 +88,7 @@ None. Documentation describes a packaged item, its use and its limits; it holds 
 ## Open questions
 
 1. **Sufficiency.** The mode reason has a role holder check that each document is "accurate and sufficient"; no source says what sufficient means (for example what a document must cover).
-2. **From Automation & agent tooling to Packaging & dissemination.** The off-boarding journey documents the tools here, but no context-map row links Automation & agent tooling to Packaging & dissemination (also tooling entry, open question 5; error `tech.undecided.off-boarding-tools-release-and-fault-route`). The graph description speaks of "packaged innovations"; whether tools built to another team's process are documented here at all is not decided. Needs agreement from `tech-ai-agent-engineering`.
+2. **From Automation & agent tooling to Packaging & dissemination.** The off-boarding journey documents the tools here, and the only context-map row from Automation & agent tooling to Packaging & dissemination carries "recommendation for demonstration and adoption help" (AI & Agent Engineering 9); no row carries approved off-boarding tools for documentation (also tooling entry, open question 5; error `tech.undecided.off-boarding-tools-release-and-fault-route`). The graph description speaks of "packaged innovations"; whether tools built to another team's process are documented here at all is not decided. Needs agreement from `tech-ai-agent-engineering`.
 3. **To the Product Teams.** The recorded row from this subdomain carries "packaged reusable assets" to Product engineering; the off-boarding tools go to Customer success & accounts on Automation & agent tooling's own row. No row carries documentation from Packaging & dissemination to Customer success & accounts (run notes, `handovers_without_row`). No cross-domain contract was written for the "packaged reusable assets" row: in this journey nothing crosses on it.
 4. **Order with the privacy check.** Stage 4 (Business Support's privacy requirements for data return and deletion) comes before stage 5; whether documentation waits for it, and whether it must state those requirements, is not recorded. "Which US state privacy laws apply to a customer's data depends on where the customer is; not recorded" (stage 4, gap). Needs agreement from `bss-data-management-security`.
 5. **Revisions.** How documentation is updated when the tools are revised, and how a team on an older version learns of it, is open (`tech:journey/off-boarding-automation-revision`; tooling entry, open question 6).

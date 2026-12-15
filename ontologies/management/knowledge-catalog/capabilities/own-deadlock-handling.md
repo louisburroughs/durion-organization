@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/own-deadlock-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/own-deadlock-handling]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -30,7 +31,7 @@ Recognizing when the Management Team cannot reach consensus, taking the matter f
 
 What the CEO's or the CTO's answer does depends on the subject (Management domain map, Decisions from review, 7 December 2026, steward survey Team Management 2; founder intention I-11): on **strategy and product direction** the CEO's answer settles the matter; on **technical matters** the CTO's answer settles it; on **people and hiring, finance and sales** the answer is **direction only**, and the team must then reach consensus itself; **reserved matters** (such as debt, equity and a sale of the company) need **both** the CEO and the CTO, with no tie-breaker. Business Support coaches the team first in every case.
 
-It handles the Management Team's **own** deadlocks only. A deadlock another team escalates is resolved in Governance ([Escalated deadlock resolution](escalated-deadlock-resolution.md), a separate capability); this capability comes into that journey only when the Management Team itself cannot reach consensus on the matter before it.
+It handles the Management Team's **own** deadlocks only. A deadlock another team escalates is resolved in Governance ([Escalated deadlock resolution](escalated-deadlock-resolution.md), a separate capability); this capability follows that journey's capability (typed edge) only when the Management Team itself cannot reach consensus on the matter before it.
 
 ## Where it sits
 
@@ -43,19 +44,19 @@ The graph relates the capability to two other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`). The role is accountable for the route being followed, not for the content of the outcome.
 - **Contributing:** the graph names none for this capability.
 - **In the journeys' stages:** Chief executive officer (`mgmt:role/chief-executive-officer`) and Chief technology officer (`mgmt:role/chief-technology-officer`), who decide a matter coaching has not resolved (`mgmt:journey/mgmt-own-deadlock`, stage 4); Consensus facilitator of the Business Support Team (`bss:role/consensus-facilitator`), who coaches (stage 2, in Business Support's own capability).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Admitting a deadlock, being coached through it and accepting a CEO or CTO decision rest on trust between people."
 
 ## Starts when
 
-The Management Team has tried to reach consensus on one of its own decisions and has not reached it (`mgmt:journey/mgmt-own-deadlock`, stage 1; trigger "The Management Team cannot reach consensus on one of its own decisions"). In `mgmt:journey/escalated-deadlock-resolution` that is stage 6, when the team cannot reach consensus on the matter before it; in `mgmt:journey/corporate-strategy-cycle`, stage 5, when it cannot on themes and goals.
+The Management Team has tried to reach consensus on one of its own decisions and has not reached it (`mgmt:journey/mgmt-own-deadlock`, stage 1; trigger "The Management Team cannot reach consensus on one of its own decisions"). In `mgmt:journey/corporate-strategy-cycle` that is stage 5, when it cannot on themes and goals.
 
 When a failed consensus counts as a deadlock is not defined (Open questions, 1).
 
@@ -103,7 +104,6 @@ No new rule is written. The route itself rests on recorded decisions ("How are t
 
 ## Used by
 
-- `mgmt:journey/escalated-deadlock-resolution`, "Resolving a team's deadlock", stage 6, Resolution of the deadlock by the Management Team.
 - `mgmt:journey/mgmt-own-deadlock`, "Resolving a deadlock in the Management Team", stages 1 (recognition of the deadlock), 3 (check of the steps taken and referral to the CEO or the CTO) and 4 (decision by the CEO or the CTO).
 - `mgmt:journey/corporate-strategy-cycle`, stage 5, Drafting of themes and goals by consensus.
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/payroll-tax-withholding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/payroll-tax-withholding]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources; Compliance; Decisions from review, roles and base pay; the record of where people work)
@@ -15,11 +16,9 @@ sources:
 
 # Payroll tax withholding
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
+Withholds and remits payroll taxes, files the payroll returns and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance. This entry covers only what the journey *Employing a person a team has selected* needs: setting up a new employee's withholding for the place where the person works. Withholding in a pay run, remitting and the annual statements are not covered.
 
-Withholds and remits payroll taxes and issues employees' annual tax statements, under the payroll tax and employment rules published in Compliance. This entry covers only what the journey *Employing a person a team has selected* needs: setting up a new employee's withholding for the place where the person works. Withholding in a pay run, remitting and the annual statements are not covered.
-
-No payroll tax law is stated here: none is in the RAG. See Open questions.
+Payroll tax law is stated only through the external-constraint policies linked below (US federal and Canada federal; no state, local or provincial law). See Open questions.
 
 ## Where it sits
 
@@ -27,12 +26,12 @@ Payroll & benefits subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: none recorded in the graph. The rules come from Compliance; the graph's reason says "a role owns the rules" without naming it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: withholding, remitting and annual statements follow published rules and run in the payroll system; a role owns the rules.
 
@@ -83,10 +82,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Outside evidence is missing: what an employer must collect from a new employee, withhold, register for, report and remit, to whom and when, in the US (federal, and the states and localities where people work, which are not listed) and then in Canada (federal and the provinces). Nothing here states it. The points are listed as evidence needed in the run notes.
+1. Outside evidence is missing: what an employer must collect from a new employee, withhold, register for, report and remit, to whom and when, in the US (federal, and the states and localities where people work, which are not listed) and then in Canada (federal and the provinces). US federal and Canada federal points are in the policies below; state, local and provincial law is missing. The points are listed as evidence needed in the run notes.
 2. **Closed** (steward survey Human Resources 7): payroll tax registration (withholding and state unemployment accounts) sits here; every other tax registration in Statutory financial filing. Which states apply is not known.
 3. Which place's rules apply when a remote employee lives in one place and works in another, and what "where the person works" means (employee record keeping, open question 2): depends on law not in the RAG.
 4. How Compliance's rules reach this capability: the context-map row exists, the published form (the obligations register) is a candidate and no cross-domain contract exists. The owner of what is exposed is Compliance (`mgmt-risk-compliance`).
-5. State new-hire reporting sits here (steward survey Human Resources 7); what is reported, to which state agency and when has no source in the RAG. The context map connects tax authorities to Tax & statutory filings only; no row connects them, or a state new-hire reporting agency, to Payroll & benefits (listed in the knock-on notes).
+5. State new-hire reporting sits here (steward survey Human Resources 7); the US federal frame is in the new-hire reporting policy; each state's agency, content and deadline has no source in the RAG. The context map connects tax authorities to Tax & statutory filings only; no row connects them, or a state new-hire reporting agency, to Payroll & benefits (listed in the knock-on notes).
 6. **Closed** (steward survey Human Resources 7): payroll returns sit in Payroll & benefits.
 7. No state model is written.

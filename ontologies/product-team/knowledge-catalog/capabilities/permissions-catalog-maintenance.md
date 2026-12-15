@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/permissions-catalog-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/permissions-catalog-maintenance]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -23,7 +24,7 @@ sources:
 
 # Permissions catalog maintenance
 
-The team can maintain `permissions.yaml`, the record of the permissions the product's capabilities require (graph description, meaning unchanged).
+The team can maintain the product's permissions catalog, the record of the permissions the product's capabilities require, and the access capabilities that group them (graph description, meaning unchanged).
 
 ## Where it sits
 
@@ -33,13 +34,13 @@ The graph records no relation to another subdomain. The record reaches Product e
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract and tool curator (`pt:role/contract-and-tool-curator`).
 - Contributing: Product engineer (`pt:role/product-engineer`; "Enforcement of the recorded permissions in code").
 - In Business Support's journey on scoping an AI agent's access, stage 2, the Access administrator and the Security risk architect (Business Support Team) are named with this capability; in the Technical Team's journey *Putting the MCP catalog refresh into a product's pipeline*, stage 3, the Delivery engineer (`pt:role/delivery-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can derive required permissions from the contracts; permissions control access, so a role holder approves every change."
 
@@ -75,6 +76,7 @@ Not settled (open questions):
 - [The catalog is updated before behavior changes](../policies/catalog-updated-before-behavior-changes.md) (Product Team, draft): permissions follow the approved contracts, which follow the catalog.
 - [Access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md) (Business Support Team, draft): grants of access rest on an access policy set in Security policy & risk; this record grants none. How the two meet for a product's own operations is open.
 - Product ontology guidelines, rules 8 and 9 (*Established*) and rule 14 (*Proposed*). No catalog entry states them.
+- Approved engineering principles (Technical Team): EP-SEC-05 and EP-SEC-06 (`engineering-principles-security.md`), EP-OPS-06 (`engineering-principles-delivery.md`), EP-AI-03 and EP-AI-12 (`engineering-principles-ai.md`).
 
 ## Used by
 

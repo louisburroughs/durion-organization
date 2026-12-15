@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/board-membership-changes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/board-membership-changes]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review on board membership changes, the C-level roles and the board member role)
@@ -25,13 +26,13 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
 - Contributing: Board member (`mgmt:role/board-member`; "Part of the board as a group in a change to its own membership"); Governance rules steward (`mgmt:role/governance-rules-steward`; "Check of an incoming member against the conflict-of-interest rule").
 - In the journeys, the Investor relations officer (`mgmt:role/investor-relations-officer`) brings the investors' board nominations.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "The board and investors decide who sits; AI prepares the resolutions and register updates for an officer to approve."
 
@@ -53,14 +54,14 @@ Settled by a recorded decision or a map:
 Not settled; each is an open question:
 
 - How the change is approved: a board resolution, a shareholder vote or an investor agreement.
-- A nominee does not pass the check against the conflict-of-interest rule. The rule's content is not recorded, so what a finding does is unknown.
+- A nominee does not pass the check against the conflict-of-interest rule. The rule's content is decided ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8; P-27, P-40); whether it reaches a board nominee, and what a finding then does, is not recorded.
 - The removal of a member, and its grounds.
 - A capital raise closes with board seats agreed and no nomination has been passed on.
 
 ## Rules it depends on
 
 - [Changes to the board's membership sit in Governance](../policies/board-membership-changes-sit-in-governance.md) (Management Team, draft).
-- The conflict-of-interest rule, set in Governance ([Conflict-of-interest rule setting](conflict-of-interest-rule-setting.md)); its content is not in a catalog.
+- The conflict-of-interest rule, set in Governance ([Conflict-of-interest rule setting](conflict-of-interest-rule-setting.md)); its content is in the policy, points 4 to 8; its text is not yet published.
 - No external constraint is linked. What Delaware law (US, for the entity) and the corporate documents require for electing, appointing or removing a director has no source in the RAG; where Canada would differ is not researched (see the run's notes, `evidence_needed`).
 
 ## Used by

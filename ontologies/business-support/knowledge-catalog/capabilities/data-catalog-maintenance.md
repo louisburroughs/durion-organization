@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/data-catalog-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/data-catalog-maintenance]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Data governance & stewardship; Decisions from review, how far legal holds and the retention schedule reach)
@@ -36,13 +37,13 @@ The graph relates the capability to Privacy & data protection, "destination of t
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Data steward (`bss:role/data-steward`).
 - Contributing: Privacy officer (`bss:role/privacy-officer`), "Marking of catalog entries that hold personal data, for the personal data inventory".
 - At this journey's stage 4: the Records manager (`bss:role/records-manager`), who finds and collects the records (Records production), and the Data steward.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-autonomous, with deterministic and AI-led, human-approved secondary modes; the second covers only the Data steward's approval, before effect, of a change that settles a disagreement between two records or changes an asset's owner, classification or meaning (open register-2 bss2-011, decided 10 December 2026; the graph's `mode_secondary` is updated by the Business Support steward). Provider: in-house. Reason: "AI can discover and describe data assets within a set catalog format; a role samples entries afterwards." The catalog format is not recorded (open question 2).
 
@@ -101,5 +102,5 @@ Not settled; each is an open question:
 5. **"Business data asset"** is not defined, nor how it relates to "company record" (glossary, undefined) and "retained records".
 6. **Closed** (open register-2 tech2-052, decided 10 December 2026): **the exchange with the Shared semantic model registry** (Technical Team), a two-way context-map row. Decided which side owns what (Data Management & Security 17): the catalog owns business data assets, the registry owns models and lists data assets by reference. The catalog exposes asset id, label, meaning, location, owning subdomain, classification, personal-data marking and status; a comparison uses the fields both sides share (identifier, label, meaning, owner, status); no storage format is set by the contracts. The cross-domain contract is the Technical Team's.
 7. **How the data inventory reaches Privacy & data protection** beyond the Privacy officer's marking: what the inventory holds and when it passes (context-map row, inside the domain).
-8. **Whether an entry may name a person** (for example the person who holds a record). Assumed not; to be reviewed against the privacy requirements, none of which is written.
+8. **Whether an entry may name a person** (for example the person who holds a record). Assumed not; to be reviewed against the privacy requirements, none of which covers catalog entries.
 9. **Closed** (open register bss-078, decided 9 December 2026): "the Data steward approves catalog changes" covers only a change that settles a disagreement between two records, or changes an asset's owner, classification or meaning. Routine additions and refreshes stay AI-autonomous with a role sampling afterwards; the mode does not change.

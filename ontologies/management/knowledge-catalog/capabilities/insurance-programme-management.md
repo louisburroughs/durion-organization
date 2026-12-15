@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/insurance-programme-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/insurance-programme-management]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Responsibilities confirmed in review, Insurance; Decisions from review, how insurers' requirements reach the published conditions of employment)
   - "ontologies/management/domain-models/context-map.md (section 3, External parties: Insurers and Enterprise risk; section 1, Enterprise risk to Talent acquisition)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 4; mgmt:journey/insurance-claim; mgmt:journey/insurance-programme-renewal)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/contract/lawsuit-and-claim-intake
 ---
 
@@ -24,12 +25,12 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 - Contributing: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`), "coordination of insurance claims alongside the defence of a claim".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party. Reason given in the graph: a broker brings market and coverage expertise; a Durion role holder must work with it on coverage choices, claims and surveys. For a third-party capability the mode describes Durion's part (Management domain map, Decisions from review, "How is a capability's degree of automation recorded?").
 
@@ -87,7 +88,7 @@ Not settled; each is an open question:
 4. What happens when a claim is not covered, or the insurer declines or reserves its position.
 5. Whether a broker is an external party on the context map, how it is engaged (Procurement) and paid, and whether notifications go through the broker or to the insurer.
 6. What about the claim reaches the insurer when the other party is a person, and under which privacy rule. Needs a privacy requirement from `bss-data-management-security`.
-7. *Decided 7 December 2026 (steward survey Risk & Compliance 3):* this is the single insurer-facing capability in Enterprise risk. It takes notice of any loss that may be insured, from any incident or team (first-party losses and losses below emergency level included), not only from a declared emergency or a claim. The notice from other teams crosses no context-map row yet.
+7. *Decided 7 December 2026 (steward survey Risk & Compliance 3):* this is the single insurer-facing capability in Enterprise risk. It takes notice of any loss that may be insured, from any incident or team (first-party losses and losses below emergency level included), not only from a declared emergency or a claim. The notice from other teams crosses the rows "Notice of a loss that may be insured".
 8. *Decided 7 December 2026 (steward survey Risk & Compliance 3):* insurers' conditions reach Talent acquisition from here (closes this part of Management domain map, open question 9). *Decided 10 December 2026 (second confirmation cycle, Q-031 and C-06 item 4):* the command `hand-over-condition-required` passes each insurer's condition with its source (`mgmt.not-ready.condition-source-missing` when the source is missing); the conditions the risk position requires are passed by Risk assessment and treatment itself, from `record-agreed-treatment`, on the same event.
 9. Workers' compensation is state-specific and no capability names it (gap in a workplace-injury journey; `mgmt.undecided.workers-compensation-claim`).
 10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

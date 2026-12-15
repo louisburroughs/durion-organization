@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-retirement-execution
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/retirement-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-retirement-execution]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -43,13 +44,13 @@ No context-map row touches it. The row that carries succession decisions into th
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Retirement coordinator (`pt:role/retirement-coordinator`).
 - **Contributing:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`; ending of the team's vendor arrangements at switch-off); Site reliability engineer (`pt:role/site-reliability-engineer`; operational support for data return or deletion and switch-off).
 - **In the journeys, from other roles:** Portfolio steward (`mgmt:role/portfolio-steward`; the decision and the report of completion); Work coordinator (`pt:role/work-coordinator`; planning); Customer success partner (`pt:role/customer-success-partner`; notice and off-boarding); Delivery engineer (`pt:role/delivery-engineer`; switch-off); Contract counsel (`bss:role/contract-counsel`; the prepared notices and terminations); Records manager (`bss:role/records-manager`; keeping or disposal of records).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with a deterministic secondary mode; provider **in-house**. Reason given there: "Customer notice and ending contracts need an accountable person; data return, deletion and switch-off can run as scripted steps."
 
@@ -78,7 +79,7 @@ Settled by a recorded decision or by the sources:
 
 Not settled; each is an open question:
 
-- What a customer notice must hold and when it must be given (gap on stage 3 of `pt:journey/product-retirement`).
+- What a customer notice must hold, and its timing beyond the 60-day minimum (P-35; K-19) (gap on stage 3 of `pt:journey/product-retirement`).
 - A customer who does not answer, or who disputes the ending of the contract.
 - What happens to the team and its members afterwards (gap on stage 9 of `pt:journey/product-retirement`; gap on stage 5 of `mgmt:journey/product-succession-or-retirement`).
 - Telling the shared model registry that the governing team is gone (gap on stage 1 of `tech:journey/shared-model-governance-handover`).
@@ -97,7 +98,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `bss:journey/contract-ending-on-product-retirement-or-sale`, "Ending and transfer of contracts on product retirement, sale or spin-off", stage 6, Carrying out of the retirement or transfer.
-- Other journeys in the graphs, not taken through phase 5 for this capability: `pt:journey/product-retirement` (stages 2, 3 and 7), `mgmt:journey/product-succession-or-retirement` (4), `mgmt:journey/product-financial-wind-down` (2), `bss:journey/subscription-end-data-disposition` (4), `tech:journey/shared-model-governance-handover` (1).
+- Other journeys in the graphs, not taken through phase 5 for this capability: `pt:journey/product-retirement` (stages 2, 3, 8 and 9), `mgmt:journey/product-succession-or-retirement` (4), `mgmt:journey/product-financial-wind-down` (2 and 3), `bss:journey/subscription-end-data-disposition` (4), `tech:journey/shared-model-governance-handover` (1).
 
 ## Specification
 
@@ -109,9 +110,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **No agreed message carries the retirement.** No context-map row carries the retirement decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the prepared notices and terminations from Contract support, or the data rules from Records management & retention (the row ends in Customer success & accounts). *Settled for the end of billing (fourth open register pt4-042, pt4-043, 11 December 2026):* no row from here is needed; each subscription's end travels from Pricing & subscriptions on the widened billing-data row to central billing, and the retired product's plans are withdrawn on the widened configuration row. (The report of completion now travels as `retirement-steps-done` on the drawn two-way row to Product portfolio management, pt3-038; rows for the signed notices, the data rules, off-boarding and the switch-off have since been drawn.) Inside the team, no row links Product succession & continuity with Customer success & accounts, Sales & customer contracts, Pricing & subscriptions or DevOps.
+1. **No agreed message carries the retirement.** No context-map row carries the retirement decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the prepared notices and terminations from Contract support, or the data rules from Records management & retention (the row ends in Customer success & accounts). *Settled for the end of billing (fourth open register pt4-042, pt4-043, 11 December 2026):* no row from here is needed; each subscription's end travels from Pricing & subscriptions on the widened billing-data row to central billing, and the retired product's plans are withdrawn on the widened configuration row. (The report of completion now travels as `retirement-steps-done` on the drawn two-way row to Product portfolio management, pt3-038; rows for the signed notices, the data rules, off-boarding and the switch-off have since been drawn.) Inside the team, no row links Product succession & continuity with Sales & customer contracts or Pricing & subscriptions.
 2. **Coordinating or doing.** *Settled (Product Evolution 13; Legal 12; open register 2, confirmation 16, 10 December 2026):* this capability holds the retirement plan and orders the switch-off, which Production infrastructure operation in DevOps carries out; Work planning schedules steps only; it plans and records the steps that Customer success & accounts, DevOps and Pricing & subscriptions carry out (Business Support's decision Legal 12, `ontologies/business-support/domain-models/decisions-steward-survey.md`). Legal 12's other part (data kept under a legal hold or the retention schedule counts as complete; Product portfolio management confirms completion) is carried into the contract's precondition 4 (open register 2, Q-139, second confirmation cycle, 10 December 2026).
-3. **Customer notice.** What it must hold and by which channel are not defined. *Settled in part (third open register P-35 and P-36, mgmt3-078; draft; needs evidence):* notice 60 days before billing ends at a wind-down; unused prepayments refunded pro rata within 30 days after the end date. These figures are minimums: a customer contract or a law that asks for more wins (The Board, K-19, 10 December 2026). The rest depends on the contracts and on where the customers are; they depend on the contracts and on where the customers are. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian federal or provincial law requires on ending a subscription service or on notice to consumers or business customers.
+3. **Customer notice.** What it must hold and by which channel are not defined. *Settled in part (third open register P-35 and P-36, mgmt3-078; draft; needs evidence):* notice 60 days before billing ends at a wind-down; unused prepayments refunded pro rata within 30 days after the end date. These figures are minimums: a customer contract or a law that asks for more wins (The Board, K-19, 10 December 2026). The rest depends on the contracts and on where the customers are. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian federal or provincial law requires on ending a subscription service or on notice to consumers or business customers.
 4. **Return or deletion of customer data.** Which data is returned, kept or deleted comes from the data rules; the rules themselves, the form of a return and the time allowed are not recorded here. *Settled in part (third open register P-53, pt3-058, 10 December 2026; draft; needs evidence):* records are disposed of by deletion from production with backups expiring normally (key destruction where allowed), vendors delete and confirm in writing, and each disposal leaves a content-free disposal record (class, store, date, method, hold check, role); periods follow the schedule. The disposal is carried out in Backup and restore operation and Customer environment closure. *Settled (fourth open register pt4-059, option A):* Backup and restore operation states the method once; this capability records a customer's data as deleted on Customer environment closure's confirmation (production deletion done, backup expiry date). Evidence in part (`pt:rag/research-note-retention-and-disposal-of-product-and-customer-records`): US federal law asks for reasonable disposal measures, such as erasing electronic media so it cannot be read or rebuilt and choosing and monitoring a disposal vendor with care, but only for consumer-report data (16 CFR 682.3, finding 2); Canadian federal privacy law asks for secure destruction or effective anonymisation (PIPEDA Principle 5, finding 4, carried and not read again). Needs evidence: no federal rule was found on backups expiring normally, on a vendor's written confirmation or on a disposal record as proof; no source covers returning data at the end of a service; state (states not listed) and provincial law is not covered (E-03).
 5. **What "complete" means and who confirms it.** *Settled in part (Legal 12; open register 2, Q-139):* the team reports that its steps are done, Product portfolio management confirms completion (data kept under a legal hold or the retention schedule counted as complete), and only then is the retirement recorded as complete here. *Settled (third open register, 10 December 2026):* the Portfolio steward (`mgmt:role/portfolio-steward`) confirms, on the Retirement coordinator's report (R-43, pt3-083); the report alone goes, as the event `retirement-steps-done` sent when the last step is recorded, and the team does not also agree completion by consensus (pt3-038). The typed edge `triggers` to `mgmt:capability/product-succession-and-retirement` is agreed (fourth open register pt4-045). The confirmation comes back as `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed`, the id Management named (fourth open register pt4-030; still marked Proposed in its design), and `record-retirement-complete` consumes it (fifth open register pt5-028, 11 December 2026).
 6. **The team after retirement.** Where the members go next and what becomes of the team's records, TMLUs, budget and profit participation is not decided (journey gaps; Management policy, open question 3).

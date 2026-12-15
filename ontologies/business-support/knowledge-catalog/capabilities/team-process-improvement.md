@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/team-process-improvement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/team-process-improvement]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Project management"; Decisions from review, "Who measures and improves the company's own processes, and is there a company-wide quality system?")
@@ -26,19 +27,19 @@ Measuring and improving the Business Support Team's own working processes, with 
 
 Subdomain **Project management**, in the Business Support Team's **Team Management** domain ("Planning and coordinating the team's own work, matching it to members' commitments and tracking progress", domain map). A subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to two other subdomains: **Service usage & demand reporting** ("source of service usage and demand figures that show where a process needs improving") and **Consensus decisions & escalation** ("consensus decision on which process changes the team adopts"). The context map records no link between Project management and any other subdomain: "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)" (open question 1).
+The graph relates the capability to two other subdomains: **Service usage & demand reporting** ("source of service usage and demand figures that show where a process needs improving") and **Consensus decisions & escalation** ("consensus decision on which process changes the team adopts"). Project management has context-map rows for walks (with Team & individual coaching, both ways) and for the quarterly risk report; none carries either of these two relations (open question 1).
 
 Each team improves its own processes, teams share improvements through kaizen and gemba walks, and there is no central quality function (domain map, Decisions from review; the same row is in all four teams' domain maps). The walks are organized in Coaching & Advice, Team & individual coaching (same table).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** Business Support consensus steward (`bss:role/bss-consensus-steward`): "Convening of the consensus decision on which process changes the team adopts".
 - **In `mgmt:journey/service-performance-review`, stage 4:** the Management Team's Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`), the Business Support work coordinator and the Technical Team's work coordinator (`tech:role/work-coordinator`). What the Shared services agreement owner's part is in a change to Business Support's own processes is not recorded (open question 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, secondary **deterministic**; provider **in-house**. Reason given there: "Measurement can be automatic, but the team itself decides and carries out the changes to how it works." *Proposed:* measurement is read by rule; AI may help a person draft a proposed change; no AI agent adopts or records a change on its own.
 

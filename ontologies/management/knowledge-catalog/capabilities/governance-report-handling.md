@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/governance-report-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/governance-report-handling]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -41,13 +42,14 @@ The board is an external party connected to Governance through an anti-corruptio
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Employee relations investigator (`mgmt:role/employee-relations-investigator`).
 - **Contributing:** Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`), "Protection and support of the person reporting".
+- **Contributing:** Outside employee relations investigator (`mgmt:role/outside-employee-relations-investigator`): investigates when every holder of the Employee relations investigator role is the subject or is named (R-02).
 - **In the journey:** at stage 2 the Corporate secretary (`mgmt:role/corporate-secretary`) and the Board member (`mgmt:role/board-member`); at stage 5 the Chief executive officer (`mgmt:role/chief-executive-officer`) and the Chief technology officer (`mgmt:role/chief-technology-officer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: **AI-assisted**. Provider: **in-house**. Reason given there: "Investigating a report about Governance needs an independent, trusted person and strict confidentiality; AI only helps with the record."
 
@@ -75,12 +77,12 @@ Settled by a source:
 - **A complaint about a member of Governance is a report about Governance** and is received here, not in Governance (steward survey Human Resources 5).
 - **A report about a C-level executive goes to the board** (steward survey Human Resources 5). The person reporting is protected from intake, once.
 - **Someone other than the investigator decides the outcome** (steward survey Human Resources 5).
+- **When every holder of the Employee relations investigator role is the subject or is named**, the Outside employee relations investigator investigates (fourth open register, R-02).
 
 Not settled; each is an open question:
 
 - By which route a report about a C-level executive reaches the board without passing through Governance, which keeps the board link (journey stage 2 gap). The survey option behind the decision proposed a new row; none is in the context map.
 - Who decides the outcome of a report about Governance that is not about one Management Team member below C-level (Open questions, 4).
-- Who investigates when the investigator is the subject (`mgmt:catalog/capability/complaint-investigation`, open question 1).
 
 ## Rules it depends on
 

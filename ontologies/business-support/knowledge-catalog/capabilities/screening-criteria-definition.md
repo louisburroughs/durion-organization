@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/screening-criteria-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/screening-criteria-definition]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)]
 ---
@@ -19,13 +20,13 @@ Candidate screening support, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/candidate-screener`.
 - Contributing: `bss:role/people-practice-trainer` ("Screening guides and interviewing practice as the basis for the criteria").
 - On the requesting team's side, in `bss:journey/member-hiring` stage 5: `bss:role/bss-membership-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Criteria are agreed in conversation with the requesting team and need judgement on job-relatedness and fairness; AI drafts and checks them." Before screening starts, the criteria are checked against the published hiring practices and US federal equal-employment rules by the screening role in Candidate screening support, which asks Regulatory & compliance advisory only when unsure (decided 7 December 2026, steward survey Team Management 2). Which publication holds "the published hiring practices" is not named.
 
@@ -60,7 +61,7 @@ The criteria for the role have been agreed with the requesting team and checked 
 - `bss:journey/people-practice-materials-upkeep`, stage 4
 - `bss:journey/framework-or-law-change-realignment`, stage 3
 - `bss:journey/screening-challenge-review`, stage 4
-- `mgmt:journey/mgmt-member-hiring`, stage 4
+- `mgmt:journey/mgmt-member-hiring`, stage 5
 - `mgmt:journey/hiring-procedure-maintenance`, stage 4
 - `tech:journey/member-hiring`, stage 5
 

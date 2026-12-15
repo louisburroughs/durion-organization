@@ -1,15 +1,16 @@
 ---
 id: bss:catalog/capability/signature-routing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/delegated-contract-signatory
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/signature-routing]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, mgmt:catalog/contract/above-limit-contract-signature, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-050, pt4-054, C-01, C-02, P-13)", "ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-044, bss5-045, bss5-046)", "ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-32)"]
 ---
 
 # Signature routing
 
-Checks a contract against the delegated signature limits and sends those above them to the Management Team for signature.
+Checks a contract once before signature. A purchase contract is checked against the delegated signature limit, and one above it goes to the Management Team. A customer contract is checked only for the team's own approval and for standard terms, and non-standard terms go to the Management Team. A partner or other contract with no purchase goes to the Management Team for signature.
 
 ## Where it sits
 
@@ -17,12 +18,12 @@ Contract support, in the Legal domain of the Business Support Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Delegated contract signatory (`bss:role/delegated-contract-signatory`), "signing external contracts that fall within delegated limits, and ... passing those above the limits to the Management Team for signature".
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Preparation of the final contract for signature".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, **in-house**. "Not legal advice: comparing a contract's value and type with the delegated limits is a rule check once the limits are defined." The limits have no values yet (`CLAUDE.md`, Known gaps), so the check cannot be carried out today.
 
@@ -48,8 +49,8 @@ A final contract has been prepared for signature (`bss:journey/contract-request-
 Policy answers The Board gave, recommended options accepted; draft, in the [policy](../policies/contract-signature-by-delegated-authority-or-the-management-team.md), points 5 to 7.
 
 - **Results on a team's own vendor contract within its limits** (P-11, bss3-058; screening rests on `mgmt:rag/research-note-sanctions-reporting-dealing-and-compliance-programmes`, finding 4, and `bss:rag/research-note-vendor-contracts-sanctions-screening-and-processor-terms`, finding 1; still marked "needs evidence" for the security check, the privacy check and the obligations-register result). Four results on record: Compliance's screening of the vendor, always; the vendor security check, where the vendor will receive personal or restricted data; the privacy check, where the contract involves personal data; any legal obligation the obligations register lists for that kind of contract. Trade advice only where Contract support raised a trade question. Each is checked for being on record, never judged.
-- **Form of the delegated signature limit** (P-31). Within the outside-buying limit (one purchase up to 10% of the team's approved yearly budget), 12 months or less, on standard terms. The Management Team sets an upper dollar cap at the first operating budget. Applies to purchases only (The Board, K-17, 10 December 2026): a customer contract follows Sales & customer contracts' own approval, not this limit. How that fits the one check kept here (Legal 1) and the way P-62 measures a customer contract is not yet reconciled.
-- **How a customer contract is measured** (P-62, P-63, pt3-067). Total value over the committed term after discounts; terms outside the published standard terms (liability, indemnity, extra credits, termination rights) go higher whatever the value. A discount counts against the team pricing limit; a non-price term against the signature limit.
+- **Form of the delegated signature limit** (P-31). Within the outside-buying limit (one purchase up to 10% of the team's approved yearly budget), 12 months or less, on standard terms. The Management Team sets an upper dollar cap at the first operating budget. Applies to purchases only (The Board, K-17, 10 December 2026): a customer contract follows Sales & customer contracts' own approval, not this limit. Reconciled in the fourth open register (bss4-050, C-01 A): one check, with one rule per contract type.
+- **How a customer contract is measured** (P-62, P-63, pt3-067). Total value over the committed term after discounts; terms outside the published standard terms (liability, indemnity, extra credits, termination rights) go higher whatever the value. A discount counts against the team pricing limit; a non-standard term sends the contract to the Management Team whatever its value (as narrowed by K-17 and C-01 A).
 - **Who signs within the limit** (R-02, bss3-070). The Delegated contract signatory signs, in [Delegated contract signing](delegated-contract-signing.md); this capability still signs nothing.
 
 ## Decided in the fourth open register (11 December 2026)
@@ -74,7 +75,6 @@ Not settled; each is an open question:
 
 - The limit's dollar cap and each team's budget figure are not set yet, so no contract can be tested against one.
 - Who states a contract's value and type.
-- Whether a notice, or a termination or assignment other than a sale's, is tested against the same limits as a new contract.
 - The Management Team returns a contract with reasons.
 - The contract comes from a team with no context-map row to Contract support.
 

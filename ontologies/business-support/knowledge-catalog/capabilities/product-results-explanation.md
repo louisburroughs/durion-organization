@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/product-results-explanation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/product-results-explanation]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -25,28 +26,28 @@ sources:
 
 Walks a team through its numbers, explaining what drove the period's results and how its profit participation was derived. It explains figures that already exist; it changes none of them and decides nothing.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing here is agreed until the steward approves it. It was written for `bss:journey/profit-rule-or-limit-change-impact`, stage 3; the capability's other journeys were not examined.
+ It was written for `bss:journey/profit-rule-or-limit-change-impact`, stage 3; the capability's other journeys were not examined.
 
 ## Where it sits
 
-Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules".
+Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation, using Financial Advisory's profit definition and the participation percentages and reserve set elsewhere (C-04; open register 4 P-12 for the share base and P-37 for the reserve; percentages not yet set)".
 
 The graph relates the capability to two other places:
 
-- **Team budget & P&L** (Product Team, Finance), the "destination of the explanation". It was decided on 7 December 2026 (steward survey, Financial Advisory 3) that Financial Advisory's explanations and analyses reach a Product Team as one message, "team P&L explained", landing in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context map still ends the row in Profit participation allocation and is to be changed (needs agreement from `pt-finance` and `mgmt-finance-investor-relations`).
+- **Team budget & P&L** (Product Team, Finance), the "destination of the explanation". It was decided on 7 December 2026 (steward survey, Financial Advisory 3) that Financial Advisory's explanations and analyses reach a Product Team as one message, "team P&L explained", landing in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there.
 - **Pricing, budgeting & expense advisory** (Business Support, same domain), the "destination of product results, to ground advice" (context-map row "product results").
 
 At domain level the Business Support context map gives the pattern as an open host service: "Financial Advisory → Product Teams ... each team's P&L explained. The team decides; advice never becomes approval."
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Product economics analyst (`bss:role/product-economics-analyst`).
 - **Contributing:** Profit participation calculator (`bss:role/profit-participation-calculator`), for the "explanation of how the team's profit participation was derived"; Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`), for the "link from the period's results to the team's budget and pricing choices".
 - **On the receiving side** in `bss:journey/profit-rule-or-limit-change-impact`, stage 3: Team finance steward (`pt:role/team-finance-steward`) and Pricing steward (`pt:role/pricing-steward`), both Product Team.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI explains drivers and derivations from the reported figures; a Business Support role reviews explanations of figures that feed pay before issue, and a person steps in when a team disputes its numbers (steward survey Financial Advisory 9)."
 
@@ -96,7 +97,7 @@ Not rule entries, but recorded in the domain map: finance transactions are handl
 ## Open questions
 
 1. *Decided 7 December 2026 (Financial Advisory 11):* the effect is explained before the effective date on a modelled figure that states the date; a calculated participation is needed only for a profit-rule change. What each stage 2 capability hands over is still not recorded.
-2. *Decided 7 December 2026 (Financial Advisory 3):* the explanation arrives in Team budget & P&L as "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`; the Product Team context-map row is still to be changed.
+2. *Decided 7 December 2026 (Financial Advisory 3):* the explanation arrives in Team budget & P&L as "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there.
 3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team is told of a change in the profit rules or the pricing limit, including the Technical, Business Support and Management Teams. *Decided 9 December 2026 (open register bss-069):* it lands in Team budget & profit-share allocation in each of those teams; the rows exist.
 4. *Decided 7 December 2026 (Financial Advisory 9):* a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. Where the dispute is recorded is not stated.
 5. **Whether an explanation of a period's results is given without being asked** or only on request (the mode's "on demand"). For a change in rules or the pricing limit, every affected team is told (Financial Advisory 11).

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/new-member-onboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/new-member-onboarding]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management; Decisions from review, "Who keeps TMLU records?")
@@ -30,14 +31,14 @@ The graph relates the capability to Responsibilities & TMLUs in the same domain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
 - **Contributing:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`): "Recording of the new member's first TMLU".
 - **In `bss:journey/new-member-onboarding`, stage 2, from other domains of the team:** People-practice trainer and Self-management coach.
 - **In `mgmt:journey/new-hire-employment`, stage 9:** the People and pay framework steward (Management Team) hands the employee back.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can supply materials and answer questions, but joining a team's ways of working depends on contact with its members."
 
@@ -95,11 +96,11 @@ Who the new member is and what they have been introduced to are the team's own r
 
 ## Open questions
 
-1. **What the team receives at the hand-back.** The intake contract names only "that the person is employed by Durion and is a member of the team". No context-map row carries the hand-back to the Business Support Team's Membership & hiring.
+1. **What the team receives at the hand-back.** The intake contract names only "that the person is employed by Durion and is a member of the team".
 2. **When a person counts as a member of the team** (signature, start date, first day, hand-back) is open in the New-hire intake entry (open question 7). This entry treats the hand-back as the start, as the employment journey orders it.
 3. **What onboarding must cover and who judges that it has ended.** No source defines "the team's ways of working" for this purpose or sets a time limit.
 4. **Devices, accounts and access.** How the team learns that they are ready, and what onboarding does when they are not, is not recorded; no context-map row joins Membership & hiring to Workplace technology & support or to Identity & access management.
-5. **Onboarding materials and team coaching for the team's own members.** `bss:journey/new-member-onboarding` (stage 2) uses Onboarding and feedback training and materials and Team coaching, but the context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)", and Membership & hiring is one of the four. Settled for coaching: the Business Support Team may use its own coaching, on request, from a member not party to the matter, and coaching is not built into every introduction (steward survey, Team Management 16, 7 December 2026). Still open: the context-map rows inside Business Support for onboarding materials and team coaching of its own members.
+5. **Onboarding materials and team coaching for the team's own members.** `bss:journey/new-member-onboarding` (stage 2) uses Onboarding and feedback training and materials and Team coaching. The team's own training request has its row (Membership & hiring to People-practice training & materials; open register 3, bss3-028). Settled for coaching: the Business Support Team may use its own coaching, on request, from a member not party to the matter, and coaching is not built into every introduction (steward survey, Team Management 16, 7 December 2026). Still open: the context-map row inside Business Support for team coaching of its own members.
 6. **A member arriving by transfer.** `tech:journey/transfer-to-business-support` uses this capability; what the Technical Team hands over, and through which link, is not recorded here.
 7. **Introduction to the shared marketing and analytics methods.** `bss:journey/new-member-method-introduction` notes the gap: how a team's onboarding asks for that introduction is not set out.
 8. **Role question, parked:** who holds the Business Support membership coordinator role is a role question for the Management domain map's open questions.

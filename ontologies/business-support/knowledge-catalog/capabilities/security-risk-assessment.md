@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/security-risk-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/security-risk-assessment]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/capability/vendor-security-requirements, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)"]
 ---
@@ -21,14 +22,14 @@ Rated security risk leaves the subdomain by one recorded link: Security policy &
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security risk architect (`bss:role/security-risk-architect`).
 - Contributing: Security incident responder (`bss:role/security-incident-responder`), "incident and threat evidence for risk ratings".
 - Beside it at stage 2 of the journey: the Vendor relationship advisor (vendor selection guidance) and the Vendor security liaison (vendor security requirements). The Team purchasing coordinator (Product Team) is the team's role in the journey.
 - Receiving the rated risk: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`, Management Team), per `bss:journey/security-risk-assessment-cycle`, stage 5.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can identify and rate risks from system and threat data; a role approves ratings and recommended treatment."
 
@@ -63,7 +64,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (Business Support Team, draft): the assessment chooses no provider and approves no purchase.
-- Context-map coupling "Data Management & Security → Product Teams: Conformist. Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them" (Business Support context map, section 2). A context-map statement about policies, not yet a catalog rule; it does not say an assessment's recommendation binds.
+- Context-map coupling "Data Management & Security → Product Teams: Conformist. Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them" (Business Support context map, section 2), stated as points 4 and 5 of the security policies rule; it does not say an assessment's recommendation binds.
 - No rule in any catalog says how security risk is rated, treated or accepted. None was written: no domain map, decision or operating-model text states one.
 
 ## Used by

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/trade-compliance-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/trade-compliance-advice]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)"]
 ---
@@ -17,12 +18,12 @@ Regulatory & compliance advisory, in the Legal domain of the Business Support Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`), "explaining the legal constraints that apply to a team's work and designing compliant alternatives with the team, without holding a veto".
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Trade-compliance terms in contracts".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Sanctions and export-control analysis is specialist legal advice from the outside service; a role holder approves each piece because errors carry serious liability." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

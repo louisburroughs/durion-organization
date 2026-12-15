@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-trade-classification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-trade-classification]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -22,7 +23,7 @@ sources:
 
 Classifying the team's own product for trade compliance from its technical characteristics, and keeping the classification current as the product changes.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it. This entry states no law: the RAG holds no source on export controls or sanctions, in the US, in Canada or elsewhere.
+This entry states no law: the RAG holds no source on export controls or sanctions, in the US, in Canada or elsewhere.
 
 ## Where it sits
 
@@ -30,18 +31,18 @@ Subdomain **Product engineering**, in the Product Team's **Product Development**
 
 The graph relates the capability to:
 
-- **Compliance** (Management Team): "the trade-compliance programme and screening; destination of the classification". The context-map row is "Product engineering | Trade-compliance programme and screening from the Management Team; the product's classification back | Two-way" (Product Team context map, Management Team) and "Product Teams | Compliance | Trade-compliance programme and screening out; each product's classification back | Two-way" (Management context map, team interfaces).
+- **Compliance** (Management Team): "the trade-compliance programme and screening; destination of the classification". The context-map row is "Product engineering | Trade-compliance programme from the Management Team; the product's classification back | Two-way" (Product Team context map, Management Team; the screening is on the Sales & customer contracts row, Q-032) and "Product Teams | Compliance | Trade-compliance programme and screening out; each product's classification back | Two-way" (Management context map, team interfaces).
 - **Regulatory & compliance advisory** (Business Support Team): "advice on the classification". No context-map row carries a request for that advice from Product engineering, or the advice back (open question 4).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Product engineer (`pt:role/product-engineer`).
 - **Contributing:** none recorded in the graph.
 - **Named on the journeys' stages:** Product engineer (classification, and the description of the product's technical characteristics); Regulatory advisor (`bss:role/regulatory-advisor`) on the advice; Trade compliance officer (`mgmt:role/trade-compliance-officer`) on the programme, the recording of the classification and the screening.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-led and human-approved; **provider** in-house. Reason given: "AI can match technical characteristics to classification criteria; a role approves each result because a wrong classification has legal consequences."
 

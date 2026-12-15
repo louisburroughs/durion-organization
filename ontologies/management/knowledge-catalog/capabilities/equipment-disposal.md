@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/equipment-disposal
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/equipment-disposal]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Workplace technology & support; Decisions from review, "Who plans the company's internal (non-product) systems and disposes of old equipment?" and "How far do legal holds and the retention schedule reach?")
@@ -34,13 +35,13 @@ It sets no retention period and places or lifts no legal hold: both sit in Busin
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - Contributing: Corporate buyer (`mgmt:role/corporate-buyer`), arrangement of any outside disposal vendor; Workplace technology planner (`mgmt:role/workplace-technology-planner`), the retirement schedule from the workplace technology plan.
 - In the retention journey, the Records manager (`bss:role/records-manager`, Business Support Team) is named in the same stage.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: wiping and recording can be automated, but a role holder should confirm data removal and each disposal; may be required by law (jurisdiction to check).
 
@@ -96,7 +97,7 @@ Still missing: rules on removing data from equipment and on electronic-waste dis
 ## Open questions
 
 1. Decided (Data Management & Security 14): removing company data from equipment is the disposal of copies, once the records are preserved, not the disposal of records under the retention schedule; no retention period has to pass. How preservation is confirmed is not recorded.
-2. Decided (Data Management & Security 14): Legal hold handling notifies every holder, and each disposal checks again when it takes effect. Still no context-map row carries the notice or the check between Records management & retention and Workplace technology & support (also raised by `bss:catalog/contract/legal-hold-handling`, open question 2).
+2. Decided (Data Management & Security 14): Legal hold handling notifies every holder, and each disposal checks again when it takes effect. The notice and the hold check at disposal reach Workplace technology & support on their own context-map row from Business Support; no cross-domain contract realizes it yet.
 3. What evidence of disposal goes back to Records management & retention (retention journey, stage 6 gap), and by what hand-over: no context-map row.
 4. How the disposal reaches Accounting & financial reporting for the books: no context-map row between Workplace technology & support and Accounting & financial reporting carries it (also open in `mgmt:catalog/contract/fixed-asset-accounting`).
 5. The method of removing company data: the security policies it works within are not in the repository.

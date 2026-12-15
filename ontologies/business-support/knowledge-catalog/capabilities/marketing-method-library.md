@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/marketing-method-library
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/marketing-method-library]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -35,13 +36,13 @@ Marketing methods & training subdomain, Marketing & Analytics Enablement domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Marketing methods steward (`bss:role/marketing-methods-steward`).
 - Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): feedback from training sessions on how usable the methods are. The same role takes part in the review of the library (`bss:journey/method-library-review`, stage 2).
 - Users, not roles of this capability: in Product Team journeys the Product marketer (`pt:role/product-marketer`) and the Business analyst use the methods (journey "Running a marketing campaign", stage 2); in `mgmt:journey/corporate-brand-change`, stage 2, the Brand and communications steward (`mgmt:role/brand-communications-steward`) uses them.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft and maintain method documents from sources; a role holder approves each method before teams rely on it.
 
@@ -116,11 +117,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050), and the Marketing methods steward marks a marketing method to retire (R-04, bss3-072). The gap in `bss:journey/method-library-review`, stage 2, is for the steward to remove.
-2. Settled (Marketing & Analytics Enablement 5): templates and training are reviewed at stage 2 of `bss:journey/method-library-review` by Marketing template provision and the training deliveries; the graph does not yet show them at that stage.
-3. The usage and satisfaction evidence the review uses comes from Service usage & demand reporting (stage 1), and the review's marks go to Service catalog & service levels (decided, Marketing & Analytics Enablement 4). No context-map row yet carries either between Service Management and Marketing methods & training. Service level definition for the method offer waits for an approved review; a declined or pending review keeps the last published level (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).
+1. Settled (third open register, 10 December 2026): the notice period is 90 days after the retirement is approved, then the archive (P-02, bss3-050), and the Marketing methods steward marks a marketing method to retire (R-04, bss3-072).
+2. Settled (Marketing & Analytics Enablement 5): templates and training are reviewed at stage 2 of `bss:journey/method-library-review` by Marketing template provision and the training deliveries.
+3. The usage and satisfaction evidence the review uses comes from Service usage & demand reporting (stage 1), and the review's marks go to Service catalog & service levels (decided, Marketing & Analytics Enablement 4). Both cross on the rows Service usage & demand reporting -> Marketing methods & training and Marketing methods & training -> Service catalog & service levels (BSS context map, section 1). Service level definition for the method offer waits for an approved review; a declined or pending review keeps the last published level (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).
 4. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are advice for the methods unless approved as a standard. Needs agreement from `mgmt-strategy-governance`.
-5. Settled (Marketing & Analytics Enablement 1): a method is published only after its check passes. The law the check carries (advertising and marketing-consent law, US federal and state first, then Canada) still has no source in the RAG.
+5. Settled (Marketing & Analytics Enablement 1): a method is published only after its check passes. The law the check carries (advertising and marketing-consent law, US federal and state first, then Canada) has one research note in the RAG at federal level only (`bss:rag/research-note-marketing-and-consent`); no state or province is checked (E-01).
 6. How a method need reaches this subdomain from Service request intake, and how a published method is listed in the service catalog: both cross to Service Management and no context-map row carries either (`bss:journey/marketing-method-lifecycle`, stages 1 and 5).
 7. Whether a team's practice that is product-specific or competitively sensitive may be shared (gap in `bss:journey/team-practice-harvest`, stage 2).
 8. How a draft method is tried with a team before publication is not described (gap in `bss:journey/marketing-method-lifecycle`, stage 2).
@@ -128,4 +129,4 @@ Not settled; each is an open question:
 10. Whether the Technical Team, or Business Support's own domains, use the library: no context-map row carries marketing methods to the Technical Team.
 11. Settled (third open register, P-03, bss3-051; fourth open register, R-04, bss4-077): the review point is once a year from publication, and earlier if usage reports show no use for six months; the Marketing methods steward sets the review date.
 12. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for marketing methods.
-13. How long the archive keeps a retired method. Settled in part (fifth open register; draft): Records management & retention's retention schedule covers the archive, and this subdomain keeps the archive and carries out the rule (bss5-036, A). The archive keeps a retired method for one retention period for retired reference material, counted from the date the method is withdrawn: the period the retention schedule sets for reference material (The Board, P-15, A, 11 December 2026). The figure is not yet set; P-15 leaves it to The Board.
+13. How long the archive keeps a retired method. Settled in part (fifth open register; draft): Records management & retention's retention schedule covers the archive, and the archive sits in this subdomain, where the rule is carried out (bss5-036, A). The archive keeps a retired method for one retention period for retired reference material, counted from the date the method is withdrawn: the period the retention schedule sets for reference material (The Board, P-15, A, 11 December 2026). The figure is not yet set; P-15 leaves it to The Board.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/external-coach-engagement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/external-coach-engagement]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 3)]
 ---
@@ -19,12 +20,12 @@ Team & individual coaching, in the Coaching & Advice domain of the Business Supp
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/self-management-coach`.
 - Contributing: none recorded in the graph. In `bss:journey/capacity-shortfall-response`, stage 4, the journey names `bss:role/bss-work-coordinator` for the stage as a whole. The role of the capability that owns the service, here the Self-management coach, starts an outside engagement; the work coordinator only coordinates (steward survey, Service Management 2). Who holds each role is parked in the Management domain map's open questions.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **third-party**. "The outside coach brings expertise Durion lacks; a Durion role holder scopes the need and translates terms, with AI help on paperwork."
 

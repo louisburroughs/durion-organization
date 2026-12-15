@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/analytics-data-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/analytics-data-preparation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -31,12 +32,12 @@ Business analytics subdomain, Go-to-Market domain, Product Team: "The team's own
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: none recorded in the graph. In the journeys, the question is framed with the role that needs the analysis (Roadmap steward, Customer insight steward in *Answering a request for analysis*, stage 1; Product marketer and Account executive in the marketing and channel journeys), and Business Support's Analytics methods steward is named beside it in *Reporting commercial results*, stage 1.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: framing the question an analysis must answer needs a person who knows the decision; collecting and preparing the data is programmable.
 

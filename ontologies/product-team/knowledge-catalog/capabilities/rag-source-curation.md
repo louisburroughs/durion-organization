@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/rag-source-curation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/rag-source-curation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -28,13 +29,13 @@ Knowledge acquisition & practitioner research subdomain, Product Ontology domain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`), "identification of modeling areas short of evidence".
 - In `tech:journey/domain-agent-tooling-release`, stage 6, the roles named are the Innovation disseminator (Technical Team) and the Domain modeler.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can find, summarise and record sources; a person must confirm the licence and accept each source as evidence."
 

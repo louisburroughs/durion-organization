@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/outbound-disclosure-compliance-check
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/outbound-disclosure-compliance-check]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Governance)
   - ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains; Finance & Investor Relations to investors and regulators; section 3, External parties)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 3; mgmt:journey/outbound-disclosure-check)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/disclosure-policy
@@ -28,13 +29,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: none recorded in the graph.
 - In `mgmt:journey/capital-raise`, stage 3, the Investor relations officer prepares the pitch and materials that are brought to the gate; the journey also names the Brand and communications steward.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can check material against published obligations; releasing it outside the company carries accountability, so a role holder approves each result.
 
@@ -94,6 +95,6 @@ Not settled; each is an open question:
 5. Whether a clearance holds when the material is changed afterwards, or for a later use of the same material with another audience.
 6. Whether the check needs outside counsel for some material (the context map has "External legal counsel and Compliance, Regulatory advice"; the graph gives the provider as in-house).
 7. Whether the material may hold personal data, and what the check does with it. Nothing is recorded; Human Resources sends Risk & Compliance aggregates only (context map, section 2).
-8. No context-map row carries material to Compliance for the check, or the result back, for any subdomain; and no row links Governance and Compliance for the shared gate. The only footing is the design text of sections 2 and 3.
+8. Only New and Existing investor relations have a row carrying material to the check and the result back; and no row links Governance and Compliance for the shared gate. The only footing is the design text of sections 2 and 3.
 9. The graph's `basis` for this capability is `proposal`, not `map`: the capability itself is a candidate that no domain-map row names beyond the shared gate.
 10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

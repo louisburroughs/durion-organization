@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/corporate-capital-spending-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-capital-spending-planning]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -43,13 +44,13 @@ What it is not:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team budget steward (`mgmt:role/management-budget-steward`).
 - **Contributing:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`), "Facilitation of the team's decision on routine items and on items for the board"; Board member (`mgmt:role/board-member`), "Approval by the board as a group of the corporation's larger capital items".
 - The members of the Management Team decide routine items; the graph has no role for a team member as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can prepare cases and compare options, but members judge priorities and take larger items to the board."
 
@@ -75,7 +76,6 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- Whether the annual operating budget the 5% is taken of includes the corporation's own capital spending.
 - The item does not fit the team's budget, or the cash forecast.
 - The board does not approve a larger item: what the team may then do.
 - A member has a personal stake in the item.
@@ -111,12 +111,12 @@ None expected: the plan is about items and their cost.
 
 ## Open questions
 
-1. **Routine or larger.** *Settled (third open register, P-39, mgmt3-079):* see Exceptions. Still open: whether the 5% is taken of an operating budget that includes capital spending (open question 2), and whether the portfolio capital policy and the gap at stage 3 of `mgmt:journey/mgmt-corporate-capital-spending` are updated to carry the line (for `mgmt-finance-investor-relations` and the steward).
+1. **Routine or larger.** *Settled (third open register, P-39, mgmt3-079):* see Exceptions. Settled (mgmt4-044 (a)): the 5% is taken of the board-approved annual operating budget, which includes the corporation's own capital spending. Still open: whether the portfolio capital policy and the gap at stage 3 of `mgmt:journey/mgmt-corporate-capital-spending` are updated to carry the line (for `mgmt-finance-investor-relations` and the steward).
 2. **Capital or operating.** No source says what makes spending "capital"; the same stage of `mgmt:journey/corporate-purchase` uses Team spending decisions for the operating budget. Whether that follows an accounting rule is a question for Accounting & financial reporting; needs agreement from `mgmt-finance-investor-relations`.
 3. **"Confirmation of need and budget".** *Settled (steward survey decision, Shared Operations 9):* Corporate purchasing waits for a recorded capital decision, this capability's for a routine item and the board's, through Board reporting, for a larger one; the recorded decision goes to Procurement with what the plan provides for. Whether it and the Corporate buyer's approval are one or two is for `mgmt-shared-operations`.
 4. **The route to the board.** The context map links the board to this subdomain directly; `mgmt:journey/mgmt-corporate-capital-spending`, stage 4, takes larger items through Board reporting (Governance). No context-map row links this subdomain with Governance for it. How a larger item is put between board meetings is open in Board reporting.
 5. **No rows** to Capital planning (the check against funding and cash, stage 2 of that journey) or to Procurement (what the plan provides for). Both cross a domain boundary; no cross-domain contract was written.
-6. **Does not fit.** What follows when an item does not fit the team's budget or the cash forecast is not recorded; and whether the corporation's own capital spending is a part of the team's operating budget or a plan beside it ("within the Management Team's own budget", graph description).
+6. **Does not fit.** What follows when an item does not fit the team's budget or the cash forecast is not recorded.
 7. **The outside-buying limit** Governance sets is not defined (gap at stage 1 of `mgmt:journey/corporate-purchase`); whether it binds the corporation's own purchases is not recorded.
 8. **How often the plan is made**, and whether it is a yearly plan with items added between rounds, is not recorded.
 9. **Law.** Whether corporate law or the corporation's own documents require board approval of some spending (United States: Delaware for the entity; Canada would differ) is not in the RAG. No law is stated here.

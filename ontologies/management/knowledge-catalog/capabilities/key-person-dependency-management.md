@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/key-person-dependency-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/key-person-dependency-management]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -22,7 +23,7 @@ sources:
 
 Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency beyond the cover a named deputy gives.
 
-The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row covers allocating and reallocating responsibilities and planning cover, and the decision "Who holds the company-wide view of key-person dependency? Nobody centrally. Each team manages its own, including the Management, Business Support and Technical Teams" places the Management Team's own dependency with the Management Team. Nothing in this entry is agreed until its steward approves it.
+The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row covers allocating and reallocating responsibilities and planning cover, and the decision "Who holds the company-wide view of key-person dependency? Nobody centrally. Each team manages its own, including the Management, Business Support and Technical Teams" places the Management Team's own dependency with the Management Team.
 
 ## Where it sits
 
@@ -38,14 +39,14 @@ The first is inside the Team Management domain, where subdomains may share a mod
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`).
 - Contributing: Management Team membership steward (`mgmt:role/management-membership-steward`), "Intake of dependencies only a new member can relieve".
 - In *Keeping the corporate continuity plan ready*, stage 1, the journey map names no Management Team role at this capability; the inputs go to the Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`), accountable for Corporate continuity planning.
 - The members who hold the knowledge, access or relationships take part as members of the team (graph, mode reason: "reducing reliance on relationships takes members' own effort"). The graph has no role for the team's members as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "AI can spot single-holder knowledge and access from records; reducing reliance on relationships takes members' own effort."
 
@@ -122,6 +123,6 @@ That a responsibility, a piece of knowledge, an account or a relationship rests 
 7. **What counts as a key-person dependency** and when one is serious enough to act on: no measure or threshold is recorded. What makes an account critical is open too (`mgmt.undecided.critical-account-not-defined`).
 8. **How this capability, Responsibility coverage review and Responsibility deputy cover divide the work.** The coverage review looks for subdomains with no responsible member; deputy cover for responsibilities with no deputy; this capability for work resting on one member "beyond the cover a named deputy gives". Whether a responsibility with a named deputy can still be a key-person dependency (for example, through relationships the deputy lacks) is implied by the description but not recorded.
 9. **No Management catalog entry for the decision** "Each team manages its own" key-person dependency: only the Product Team's policy states it.
-10. **Whether members' commitments show in a TMLU.** A TMLU for Management Team members is not ratified (Management domain map, open question 2).
+10. **Whether members' commitments show in a TMLU.** Management Team members have TMLUs (Coaching & Advice 13; Q-001); whether commitments show in a TMLU is still open.
 11. **Role question, parked:** who holds the Management Team responsibilities steward role (Management domain map, open question 7).
 12. **Law.** No legal point is stated. Whether any law bears on recording that a business process depends on one employee, or on passing that fact to a risk function, is not in the RAG: US federal law and the states involved first, which are not listed; then Canada, federally and by province.

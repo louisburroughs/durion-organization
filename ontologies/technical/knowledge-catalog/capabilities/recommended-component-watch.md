@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/recommended-component-watch
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/recommended-component-watch]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Component sourcing (build or buy); Reusable frameworks & components; scope decision "Production operations"; Decisions from review, "Who records the third-party and open-source components products ship?", "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?", "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
   - ontologies/technical/domain-models/context-map.md (subdomain link Component sourcing to Reusable frameworks & components; External parties, "Technology vendors & open-source communities"; Management Team, "Selection of vendors every product depends on")
   - ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component; Reviewing a recommendation after an outside change)
   - ontologies/technical/domain-models/role-map.md
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys; basis "proposal")
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - tech:catalog/contract/recommendation-and-adoption-register
@@ -33,19 +34,19 @@ The graph relates the capability to:
 - **Reusable frameworks & components**, in the same domain ("warning of adopters through the register and advisories"). Inside one domain subdomains may share a model (context-map design rule; shared kernel "Pattern, decision, standard, component"). The register that shows which teams adopted a recommended item is kept there ([one register](../policies/one-register-of-recommendations-and-adoptions.md)); its contract takes "a change to a recommendation" from Component sourcing ([register contract](../contracts/recommendation-and-adoption-register.md), Inputs).
 - Business Support's **Security operations & incident response** ("source of vulnerability and threat advisories"). No context-map row carries advisories from there to Component sourcing (Open questions 4).
 - Business Support's **Intellectual property support** ("advice on changed licence terms"). No context-map row runs between it and Component sourcing (Open questions 4).
-- The Management Team's **Procurement**, through Supplier risk and exit planning, which feeds its findings into the watch (steward survey, Architecture & Standards 13; needs agreement from `mgmt-shared-operations`). No context-map row carries them yet (Open questions 4).
+- The Management Team's **Procurement**, through Supplier risk and exit planning, which feeds its findings into the watch (steward survey, Architecture & Standards 13; needs agreement from `mgmt-shared-operations`). They arrive on the row "Supplier-risk findings for the watch".
 
 The outside side is the external party **Technology vendors & open-source communities** (Technical context map, External parties: "Technology vendors & open-source communities | Component sourcing (build or buy) | components, licences | Two-way"), reached through an anti-corruption layer.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Sourcing analyst (`tech:role/sourcing-analyst`).
 - **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Warning of adopters through the register and advisories".
 - **Beside it in the journey this entry is written for** (`tech:journey/shared-vendor-reselection`, stage 1): Corporate buyer (`mgmt:role/corporate-buyer`, Management Team), through Supplier risk and exit planning.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **deterministic** and **AI-led and human-approved** as secondary modes; provider **in-house**. Reason given there: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation." It was decided that the approval sits in Build-or-buy evaluation (steward survey, Architecture & Standards 13), so the AI-led and human-approved secondary mode no longer applies here (graph change listed in the survey knock-on notes). Which feeds and what counts as a change worth a review are not recorded (Open questions 2).
 
@@ -109,7 +110,7 @@ None is needed. A finding names a component, its vendor or project, and what cha
 1. **What counts as a recommended component.** What counts as a recommendation is not decided (register contract, `tech.undecided.what-counts-as-a-recommendation`). In this journey it decides whether the vendor's service behind a shared component, such as the standard billing service, is watched here.
 2. **The limits.** "Needs nobody per case" (mode reason); no limit is recorded: which feeds and advisories are read, what counts as a change worth a review, when a person is asked first.
 3. **Who approves a changed recommendation, and in which capability.** Decided (steward survey, Architecture & Standards 13): Build-or-buy evaluation approves it (Sourcing analyst, candidate). The watch only proposes.
-4. **Links the graph has and the context maps do not:** vulnerability and threat advisories from Business Support's Security operations & incident response into Component sourcing; advice on changed licence terms from Business Support's Intellectual property support; and supplier-risk findings from Procurement (Supplier risk and exit planning) into the watch, which the steward survey decision now implies (Architecture & Standards 13; listed in the survey knock-on notes). Whether a finding also goes from Component sourcing to Procurement is not recorded.
+4. **Links the graph has and the context maps do not:** vulnerability and threat advisories from Business Support's Security operations & incident response into Component sourcing; and advice on changed licence terms from Business Support's Intellectual property support. Whether a finding also goes from Component sourcing to Procurement is not recorded.
 5. **Vendor failure.** Decided (steward survey, Architecture & Standards 13): the watch covers vendor failure and unmet requirements as well. The graph description still names only vulnerabilities, licence changes and end of support.
 6. **Outside sources cannot be read.** Through whom the vendors' and projects' notices are received, and what follows when they cannot be read, is not recorded.
 7. **The review afterwards.** What the review of the watch's unattended work covers, and what follows a missed or false finding, is not recorded.

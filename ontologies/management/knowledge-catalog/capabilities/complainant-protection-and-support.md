@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/complainant-protection-and-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/complainant-protection-and-support]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Organizational well-being; Decisions from review, "Who owns employee relations ...?", "Who handles a complaint about a Management Team member?")
@@ -30,12 +31,12 @@ From the graph's `relates_to` edge: receipt and investigation of the complaint, 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`): "Hand-off of complainants needing protection from intake and investigation".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only. Provider: in-house. Reason given in the graph: protecting and supporting a complainant rests on personal trust, confidentiality and accountability that need a person.
 

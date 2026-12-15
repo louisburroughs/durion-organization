@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/team-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/team-risk-reporting]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Team Management; Project management; Team budget & profit-share allocation)
@@ -14,7 +15,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position)
   - mgmt:catalog/contract/enterprise-risk-register
   - tech:catalog/capability/technical-risk-reporting
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
@@ -34,11 +35,9 @@ The graph relates the capability to:
 - the Management Team's **Enterprise risk** subdomain ("destination of the team's delivery and financial risk");
 - the Technical Team's **Team budget & profit-share allocation** subdomain ("source of budget risk"), in the same domain, where subdomains may share a model (Technical context map, Team Management: "Member, responsibility, commitment, work item, decision").
 
-The Management domain map describes Enterprise risk as "drawing delivery, financial, technical, security and aggregate people risk from every domain and team". **No context-map row carries this report.** The only row from the Technical Team into Enterprise risk for risk is "Architecture decision practice (ADRs) | technical risk | Out to the team" (Technical context map), mirrored as "Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team" (Management context map). That row belongs to a different capability, Technical risk reporting (`tech:capability/technical-risk-reporting`). The receiving capability in the journeys is the Enterprise risk register (`mgmt:capability/enterprise-risk-register`, candidate), which today stops on a report that arrives over a link no context map records (Open questions 1).
+The Management domain map describes Enterprise risk as "drawing delivery, financial, technical, security and aggregate people risk from every domain and team". The Technical context map carries the report on the row "One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input; risk insight back" (Project management, two-way). A separate row from the Technical Team into Enterprise risk is "Architecture decision practice (ADRs) | technical risk | Out to the team" (Technical context map), mirrored as "Technical Team | Enterprise risk | Technical risk (security is Business Support's; each product runs and owns its own reliability) | Into the Management Team" (Management context map). That row belongs to a different capability, Technical risk reporting (`tech:capability/technical-risk-reporting`). The receiving capability in the journeys is the Enterprise risk register (`mgmt:capability/enterprise-risk-register`, candidate), for which no cross-domain contract is written yet (Open questions 1).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`), "accountable for what Management is told" (graph mode reason).
 - **Contributing:** Team budget steward (`tech:role/team-budget-steward`): "Identification of budget and financial risk".
@@ -46,11 +45,13 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the risk report from plans, commitments and budget data; a role holder is accountable for what Management is told."
 
 ## Starts when
 
-- "A reporting period for enterprise risk opens" (`mgmt:journey/enterprise-risk-reporting-cycle`, trigger; stage 1, "Collection of risk reports from domains and teams", which names the Technical Team's Work coordinator).
+- "A reporting period for enterprise risk opens" (`mgmt:journey/enterprise-risk-reporting-cycle`, trigger; stage 1, "Collection of risk reports from domains and teams", which names the Technical Team's Work coordinator and Reference architect).
 - "A risk reporting point falls due, or a new risk to the team's work or budget appears" (`tech:journey/team-risk-reporting`, trigger).
 
 Whether the capability reports at each enterprise reporting period, on each new risk as it appears, or both, and what a reporting point is, is not recorded (Open questions 3).
@@ -68,13 +69,13 @@ Settled by a domain map, the graph or an existing catalog contract:
 - **Reporting agrees no treatment and changes no plan.** Agreement of treatments and their reflection in the team's plans are later stages using other capabilities (`tech:journey/team-risk-reporting`, stages 3 and 4; candidate).
 - **Technical risk found in architecture decisions is not reported here.** It sits in Architecture decision practice (ADRs), with its own accountable role and its own context-map row (`tech:catalog/capability/technical-risk-reporting`).
 - **Nothing about one person goes into the register.** The Enterprise risk register records nothing about one person (`mgmt:catalog/contract/enterprise-risk-register`, guarantee 4), so a report that names a member is not taken in as given. *Proposed shape:* the report names the work, the commitment or the budget line at risk, never a member.
+- *Settled (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle (the agreed report says so where there is no risk); "the team's own rules" in Risk & Compliance 5 is read as the Technical Team's consensus (Open questions 4).
 
 Not settled; each is an open question:
 
 - No cross-domain contract yet for the report the context-map row carries (Open questions 1).
 - What a risk to the team's work, commitments or budget is, and how it is described (Open questions 2).
 - When reporting happens (Open questions 3). A report is given each cycle and says "no risk" when there is none (Risk & Compliance 5).
-- *Settled (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle (the agreed report says so where there is no risk); "the team's own rules" in Risk & Compliance 5 is read as the Technical Team's consensus (Open questions 4).
 - Risks that other journeys bring here: a breached sandbox isolation, a budget that diverges (Open questions 5). A gap that remains after Team work planning has replanned for something the plan cannot meet in time is reported here (Technical decisions from the steward survey, Team Management 14).
 
 ## Rules it depends on
@@ -111,7 +112,7 @@ No law is stated here.
 4. *Closed (open register tech-068, 9 December 2026):* the Technical Team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle; the Work coordinator's approval of the draft stays as the step that puts the report to the team. The graph makes one role accountable for what Management is told; the team decides by consensus (domain map, Consensus decisions & escalation).
 5. **What the other journeys ask of this capability.** `tech:journey/sandbox-isolation-breach`, stage 3, names Business Support's roles only and reports "to security and risk"; security risk is Business Support's to report (Technical domain map, scope decision "Security, identity & compliance"). Whether a breach of sandbox isolation is also a team risk reported here is not recorded. Needs agreement from `tech-experimentation-innovation` and `bss-data-management-security`.
 6. *Closed (Team Management 14, 7 December 2026):* when the method or tooling work for a mandatory change cannot be ready, Team work planning tells Shared services management at once, which decides what gives way; a gap that remains after replanning in other work is reported here. The notice is sent by CI/CD practices & pipeline tooling or Technology portability & migration methods (open register 3, mgmt3-040 option B; fourth open register, tech4-031).
-7. **The line between this capability and Technical risk reporting.** Two capabilities, two accountable roles (Work coordinator, Reference architect), one destination. `mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, names only the Work coordinator for the Technical Team. Whether the team sends one report or two is not recorded. Role question, parked in the Management domain map's open questions.
+7. **The line between this capability and Technical risk reporting.** Two capabilities, two accountable roles (Work coordinator, Reference architect), one destination. `mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, names both the Work coordinator and the Reference architect for the Technical Team. Whether the team sends one report or two is not recorded. Role question, parked in the Management domain map's open questions.
 8. **People risk in the team.** A dependency on a single member is a delivery risk; aggregate people risk is reported by the Management Team's Organizational well-being (`mgmt:capability/aggregate-people-risk-reporting`). Whether a dependency without cover is reported here, and in what form, is not recorded.
 9. **What comes back.** `mgmt:journey/enterprise-risk-reporting-cycle`, stage 6, returns risk insight to the reporting teams; no context-map row carries it to the Technical Team's Project management, and how an agreed treatment reaches the team's plans rests on a candidate journey only. *Narrowed (fourth open register, mgmt4-041):* the insight is the event `mgmt:event/risk-insight-sharing/risk-insight-issued`; the tool design names `receive-risk-insight` to take it in (a Proposal); the row and its contract are still missing on the Technical side.
 10. **Whether the Team budget steward approves the financial part.** The graph gives the role a contributing part only.

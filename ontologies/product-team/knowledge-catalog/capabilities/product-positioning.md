@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-positioning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-positioning]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,13 +28,13 @@ Marketing subdomain, Go-to-Market domain, Product Team. (A subdomain says where 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Product marketer (`pt:role/product-marketer`).
 - Contributing: Business analyst (`pt:role/business-analyst`: "customer and segment findings behind the positioning").
 - At the team's agreement (`pt:journey/product-positioning`, stage 5) the journey names the Consensus facilitator (`pt:role/consensus-facilitator`); the graph gives that role no edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Choosing who the product is for is a strategic judgement the team agrees by consensus; AI drafts options from the ontology."
 
@@ -92,7 +93,7 @@ Not settled:
 ## Open questions
 
 1. Settled (open-register pt-110, Go-to-Market 12): the corporate brand's usage rules (`mgmt:capability/brand-usage-rules`) do not bind a product's positioning or product brand; the undecided code on corporate brand rules for product marketing is retired. The Proposal for material naming both brands (see Exceptions) stays a Proposal.
-2. Whether a product's positioning and the material carrying it pass Governance's disclosure gate (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company` leaves open whether a Product Team's own messages are covered). Needs agreement from `mgmt-strategy-governance`.
+2. Settled (Marketing & Analytics Enablement 9): product marketing passes no disclosure gate. The decision records that it needs agreement from `mgmt-strategy-governance`, whose disclosure-gate policy still lists a Product Team's own messages as open.
 3. What a positioning must state beyond who the product is for and how it is described (for example segments, competitors, claims), and whether it must follow a method published by Business Support.
 4. Whether a market study is a condition of drafting the positioning, or only an input when there is one (the positioning journey puts the study at stage 1; no source makes it a condition).
 5. What becomes of material already in circulation when the positioning changes (gap in `pt:journey/catalog-change-to-market-material`, stage 2: no inventory of material in circulation).

@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/revenue-concentration-monitoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/revenue-concentration-monitoring]
 sources:
   - ontologies/management/domain-models/context-map.md (External parties, Large clients & key accounts to Enterprise risk)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability from a proposal, role and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability from a proposal, role and mode)
 ---
 
 # Revenue concentration monitoring
@@ -23,12 +24,12 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 - Contributing: none recorded in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: concentration is a calculation on revenue data against set thresholds; a role owns the thresholds and the rules.
 
@@ -75,5 +76,5 @@ No catalog rule governs this capability yet. It rests on:
 3. Whether the measure names a customer. A customer may be a person; whether a named account is personal data here, and who may read the measure, are not recorded. Needs agreement from `bss-data-management-security`.
 4. What the context-map row means by "Into the team" from an external party: nothing is recorded as coming from a client directly, and this entry reads the row as the exposure the dependence creates.
 5. How often the measure is made, and whether a change in a key account (a loss, a non-renewal) starts one. Customer contracts and renewals sit with the Product Team (`pt-go-to-market`).
-6. Whether the exposure reaches the portfolio review directly or only through the register: no row runs from Enterprise risk to Product portfolio management.
+6. Whether the exposure reaches the portfolio review directly or only through the register: the row Enterprise risk to Product portfolio management carries the register summary; whether the exposure goes beyond that summary is open.
 7. Whether this proposal capability is confirmed.

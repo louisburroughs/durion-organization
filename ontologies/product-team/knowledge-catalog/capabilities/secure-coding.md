@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/secure-coding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/secure-coding]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,8 +24,6 @@ sources:
 
 Building the product so that it meets the security policies and approved standards it must accept. In the journey *Handling a security incident in the product* (`pt:journey/security-incident-product-side`) it is where the product is hardened once the incident is contained (stage 5, "Recovery and hardening of the product").
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product engineering**, in the Product Team's **Product Development** domain (`pt:subdomain/product-engineering`): "Building, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards" (domain map).
@@ -41,13 +40,13 @@ The capability also works within:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product engineer (`pt:role/product-engineer`).
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): "Security checks in the delivery pipelines".
 - **Named on stage 5 of the journey:** Delivery engineer and Product engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-led and human-approved, with deterministic as the secondary mode; **provider** in-house. Reason given: "Scanners enforce the rules as code and AI fixes findings; a role approves because security failures carry accountability." *Proposed:* the Product engineer, the accountable role, is the role that approves.
 
@@ -87,7 +86,7 @@ Not settled; each is an open question:
 
 | Journey | Stage |
 | --- | --- |
-| `pt:journey/security-incident-product-side` | 5, Recovery and hardening of the product; a new stage after the joint review for the review's fixes (decided, not yet in the graph) |
+| `pt:journey/security-incident-product-side` | 5, Recovery and hardening of the product; 8, Building of the review fixes |
 | `pt:journey/feature-delivery` | 5, Building of the feature |
 | `pt:journey/vulnerability-remediation` | 3, Fix, patch or upgrade |
 
@@ -103,11 +102,10 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Confirmation of the hardening.** Settled on 7 December 2026 (Product Development 2): while the incident is open, Security operations & incident response confirms that a hardening change closes the cause before it is released, and fixes from the joint review are built in a new stage through this capability. Needs agreement from `bss-data-management-security`.
-2. **No security policy content and no approved standard is written,** so nothing yet says what a change is checked against.
-3. **Security standards and approved standards.** Whether a security standard written in Security policy & risk binds as a security policy, or only once the Management Team's Standards approves it (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 2; Management domain map, "Only approved standards bind teams").
-4. **Interim exception to a security policy:** whether one can be asked for, and who grants it.
-5. **Boundary with Live product maintenance:** which changes after a security incident sit here and which there.
-6. **Findings and notices with no row.** Rated security-test findings (`bss:catalog/contract/security-testing`, open question 1) and vulnerability notices from Security operations & incident response reach Product engineering by no context-map row; nor does published privacy guidance (the privacy-requirements row lands in Knowledge acquisition & practitioner research).
-7. **Help and shortfalls going back.** The security-policies row runs one way, into the team; how the team asks for help or reports a shortfall is not carried by a row.
-8. **Outside law** on how a product holding customer personal data must be secured (US federal and the states involved, which are not listed; then Canada): no source in the RAG.
+1. **No security policy content and no approved standard is written,** so nothing yet says what a change is checked against.
+2. **Security standards and approved standards.** Whether a security standard written in Security policy & risk binds as a security policy, or only once the Management Team's Standards approves it (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 2; Management domain map, "Only approved standards bind teams").
+3. **Interim exception to a security policy:** whether one can be asked for, and who grants it.
+4. **Boundary with Live product maintenance:** which changes after a security incident sit here and which there.
+5. **Findings and notices with no row.** Rated security-test findings (`bss:catalog/contract/security-testing`, open question 1) reach Product engineering by no context-map row (vulnerability notices from Security operations & incident response come on the row "Product engineering | Single vulnerability notice"); nor does published privacy guidance (the privacy-requirements row lands in Knowledge acquisition & practitioner research).
+6. **Help and shortfalls going back.** The security-policies row runs one way, into the team; how the team asks for help or reports a shortfall is not carried by a row.
+7. **Outside law** on how a product holding customer personal data must be secured (US federal and the states involved, which are not listed; then Canada): no source in the RAG.

@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/product-ontology-guideline-drafting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/product-ontology-guideline-drafting]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its description, mode, mode reason, accountable and contributing roles, and its relation to mgmt:subdomain/standards, "approval of the guidelines as standards"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its description, mode, mode reason, accountable and contributing roles, and its relation to mgmt:subdomain/standards, "approval of the guidelines as standards")
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; Ontology engineering methods; purpose, "Demonstrate, don't police"; Decisions from review "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?")
   - ontologies/technical/domain-models/context-map.md (section 4, Management Team rows for Technical standards only; no row for Ontology engineering methods)
   - ontologies/management/domain-models/context-map.md (Technical Team rows into Standards, all from Technical standards)
@@ -35,17 +36,17 @@ Drafts and revises the product-ontology guidelines that are put forward for appr
 
 Subdomain **Ontology engineering methods**, in the Technical Team's **Knowledge Engineering** domain: "The domain-first lifecycle: strategic domain modeling, decomposition and context mapping, the knowledge graph and the authoritative catalog" (Technical domain map). The guidelines themselves name it: "proposed_by: Technical Team (Ontology engineering methods)", "owner: Management Team (Standards)" (`guidelines/product-ontology/README.md`, front matter). The subdomain says where the responsibility sits; it does not act.
 
-The graph related the capability to the Management Team's **Standards** subdomain for "approval of the guidelines as standards"; that direct relation is removed (open-register-2 `FINAL-SET.md` tech2-047), and the route to Standards is the edge `precedes` `tech:capability/standards-proposal-drafting`, which relates to Standards and submits. The `precedes` edge to `mgmt:capability/standards-publication-and-versioning` (journey order) stays. No context-map row carries a guideline from Ontology engineering methods to Standards: every Technical Team row into Standards starts in Technical standards (Technical context map, section 4; Management context map, Technical Team rows). How a draft reaches Standards was the gap at stage 4 of *Revising the product-ontology guidelines*; it was decided on 7 December 2026 that the draft goes to Technical standards, which submits it to Standards (Exceptions; Open questions 1).
+The graph related the capability to the Management Team's **Standards** subdomain for "approval of the guidelines as standards"; that direct relation is removed (open-register-2 `FINAL-SET.md` tech2-047), and the route to Standards is the edge `precedes` `tech:capability/standards-proposal-drafting`, which relates to Standards and submits. The `precedes` edge to `mgmt:capability/standards-publication-and-versioning` (journey order) stays. No context-map row carries a guideline from Ontology engineering methods to Standards: every Technical Team row into Standards starts in Technical standards (Technical context map, section 4; Management context map, Technical Team rows). How a draft reaches Standards was the gap at stage 4 of *Revising the product-ontology guidelines*; it was decided on 7 December 2026 that the draft goes to Technical standards, which submits it to Standards (Exceptions).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Ontology methodologist (`tech:role/ontology-methodologist`).
 - **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`), "the guideline sections on specifications, contracts and decision records"; Practitioner research methodologist (`tech:role/practitioner-research-methodologist`), "the guideline sections on practitioner research and its safeguards"; Agent methods engineer (`tech:role/agent-methods-engineer`, AI & Agent Engineering), "the guideline sections on domain agents".
 - Named with it in the journeys: the Standards steward (`mgmt:role/standards-steward`) at stage 1 of *Bringing the ontology into line with a new or changed guideline* and stage 4 of *Revising the product-ontology guidelines*; the Semantic registry curator (`tech:role/semantic-registry-curator`) at stage 1 of *Approving a product-ontology guideline*.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and revise guideline text from recorded decisions; a role holder must approve it before it goes forward as a standard." So an AI agent drafts a **guideline change** (*Proposed* name: a new, changed or retired product-ontology rule, with the source of its wording and its tag), and it goes forward for approval as a standard only once a person holding the Ontology methodologist role has approved it.
 
@@ -68,10 +69,10 @@ Settled by a domain map, the graph, the guidelines or a catalog rule:
 - **Nothing is Established or binding until Standards approves it.** "Only approved rules are binding" (guidelines README); "never upgrade a proposed rule to established without a recorded decision" (`CLAUDE.md`); "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review).
 - **AI drafts; a person decides.** Guidelines rule 5 (Established): "AI-generated work stays subject to human accountability"; rule 6 (Established): "Don't treat a plausible AI-generated rule as an established industry fact."
 - **It changes nothing in a team's ontology.** [Policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3. Conforming is the Product Team's own work (`pt:journey/guideline-change-adoption`, stages 2 to 5), and an exception is asked of Standards (Technical domain map, Decisions from review on exceptions).
-- **The draft goes to Technical standards for submission.** Specialist subdomains draft product ontology guideline proposals; Technical standards submits them; Standards decides them in its one approval capability (decided 7 December 2026, Technical survey decisions, Architecture & Standards 4). This capability hands an approved draft to Technical standards and submits nothing to Standards itself.
-- **Product Teams' ontology stewards are heard before the change goes to Standards.** They are heard through the Technical Team's proposal, which records their comments, with no separate Standards consultation (Product Team steward-survey decisions, Product Ontology 18; Management steward-survey decisions, Shared Operations 2). The hearing sits in `tech:capability/standards-proposal-drafting`, after this capability hands the approved draft over (Open questions 2).
-- **A guideline's retirement is drafted here.** It is a guideline change whose content is withdrawal, and it follows the route of any change: approval by the Ontology methodologist, hand-over to `tech:capability/standards-proposal-drafting`, the stewards' hearing there, and Standards' decision (second confirmation cycle, 10 December 2026: open-register-2 `confirm-apply/ROUND-2-OUTCOME.md` Q-126, agreed by `tech-architecture-standards`, confirmed by The Board in `BOARD-ANSWERS.md`; Open questions 4).
-- **A returned change may be put forward again.** A change Standards leaves Proposed with reasons may be redrafted and put forward again as a new version, through the same route as a first change, saying how it answers each of Standards' recorded reasons. The returned version stays on record as returned. There is no limit on resubmissions and no waiting period (third open register, tech3-046, 10 December 2026, agreed by `tech-architecture-standards` and `mgmt-shared-operations`; Open questions 3).
+- **The draft goes to Technical standards for submission.** Specialist subdomains draft product ontology guideline proposals; Technical standards submits them; Standards decides them in its one approval capability (decided 7 December 2026, Technical survey decisions, Architecture & Standards 4). This capability hands an approved draft to Technical standards and submits nothing to Standards itself. The capability that submits is `tech:capability/standards-proposal-drafting`, and the context-map row Ontology engineering methods to Technical standards (customer-supplier) is drawn in the Technical map only (`FINAL-SET.md` tech-043).
+- **Product Teams' ontology stewards are heard before the change goes to Standards.** They are heard through the Technical Team's proposal, which records their comments, with no separate Standards consultation (Product Team steward-survey decisions, Product Ontology 18; Management steward-survey decisions, Shared Operations 2). The hearing sits in `tech:capability/standards-proposal-drafting`, after this capability hands the approved draft over (code there `tech.not-ready.binding-teams-not-heard`, tech2-034; open-register-2 `CONFIRMATIONS.md` point 15).
+- **A guideline's retirement is drafted here.** It is a guideline change whose content is withdrawal, and it follows the route of any change: approval by the Ontology methodologist, hand-over to `tech:capability/standards-proposal-drafting`, the stewards' hearing there, and Standards' decision (second confirmation cycle, 10 December 2026: open-register-2 `confirm-apply/ROUND-2-OUTCOME.md` Q-126, agreed by `tech-architecture-standards`, confirmed by The Board in `BOARD-ANSWERS.md`).
+- **A returned change may be put forward again.** A change Standards leaves Proposed with reasons may be redrafted and put forward again as a new version, through the same route as a first change, saying how it answers each of Standards' recorded reasons. The returned version stays on record as returned. There is no limit on resubmissions and no waiting period (third open register, tech3-046, 10 December 2026, agreed by `tech-architecture-standards` and `mgmt-shared-operations`). A change put forward again without answering each reason is declined with `tech.declined.resubmission-without-response-to-reasons`.
 
 Not settled; each is an open question:
 
@@ -96,7 +97,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/product-ontology-guideline-drafting.md`](../contracts/product-ontology-guideline-drafting.md) (draft). No cross-domain contract: no context-map row carries a guideline from Ontology engineering methods to Standards or to the Product Teams (Open questions 1 and 5).
+[`../contracts/product-ontology-guideline-drafting.md`](../contracts/product-ontology-guideline-drafting.md) (draft). No cross-domain contract: no context-map row carries a guideline from Ontology engineering methods to Standards or to the Product Teams (Open questions 5).
 
 ## Personal data
 
@@ -104,10 +105,6 @@ None. Guidelines are rules for every product ontology; a draft names no person.
 
 ## Open questions
 
-1. **Route to Standards.** Settled 7 December 2026 (Architecture & Standards 4): through Technical standards, which submits the draft (Exceptions). Decided 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` is the capability that submits product ontology guideline proposals, with this capability handing its draft to it, and the context-map row Ontology engineering methods to Technical standards (customer-supplier) is drawn in the Technical map only. Decided 10 December 2026 (open-register-2 `FINAL-SET.md` tech2-047): the direct `relates_to` `mgmt:subdomain/standards` is removed; the route to Standards is the `precedes` edge to `standards-proposal-drafting` (removal in the graph by the Technical steward).
-2. **Hearing Product Teams first.** Settled (Product Ontology 18; Shared Operations 2): stewards are heard before the change goes to Standards, through the Technical Team's proposal assembled and submitted by `tech:capability/standards-proposal-drafting` (code there `tech.not-ready.binding-teams-not-heard`, tech2-034). `tech.undecided.standards-consultation-before-submission` is no longer cited by this capability (open-register-2 `CONFIRMATIONS.md` point 15). The gap at stage 2 of `mgmt:journey/product-ontology-guideline-approval` is Management's to update.
-3. **A draft left Proposed.** Standards may leave a guideline "Proposed with reasons" (outcome, `mgmt:journey/product-ontology-guideline-approval`); settled 10 December 2026 (third open register, tech3-046): redrafted as a new version through the same route, answering each recorded reason, no limit (Exceptions). `tech.undecided.standard-proposal-resubmission-after-decline` is no longer cited here; a change put forward again without answering each reason is declined with `tech.declined.resubmission-without-response-to-reasons`.
-4. **Retiring a guideline.** Settled 10 December 2026 (second confirmation cycle, Q-126): a guideline's retirement is drafted here, as a change whose content is withdrawal, and follows the route of any change (Exceptions). `tech.undecided.guideline-retirement-drafting-not-defined` is no longer cited and retires with no replacement (Technical steward).
 5. **What reaches the Product Teams with an approved change.** *Proposed* above: the case for change and each rule's source. The row "ontology methods, coaching" carries methods, not guidelines; approved guidelines reach teams through Standards' publication. Whether anything goes from here directly is not recorded.
 6. **Security and privacy policies.** Stage 3 of the revision journey incorporates them after drafting; whether a draft is put forward before or after that stage is not recorded.
 7. **Role question, parked:** who holds the Ontology methodologist role belongs in the Management domain map's open questions.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/expense-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/pricing-and-budget-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/expense-advice]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -22,8 +23,6 @@ sources:
 
 Advises a team on planned and recurring expenses and how they affect its product economics and budget. The advice informs the team; whether to spend, and on what, stays with the team.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it.
-
 ## Where it sits
 
 Subdomain **Pricing, budgeting & expense advisory**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/pricing-budgeting-expense-advisory`). The domain map gives the subdomain "Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit."
@@ -37,13 +36,13 @@ The advice itself goes to the team over the row "pricing, expense, budget and fu
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`).
 - **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the effect of planned and recurring expenses on product economics; Sourcing advisor (`bss:role/sourcing-advisor`), for the coordination of purchase advice with the expense advice.
 - **On the team's side** (in this journey): Team finance steward (`pt:role/team-finance-steward`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the advice on an expense's effect on product economics and budget, and a Business Support role reviews it before issue; the team makes the decision (steward survey Financial Advisory 4)." Expense advice, like budget planning advice, is reviewed by a Business Support role **before** issue (Financial Advisory 4). The tool design shows this as two operations, `propose-expense-advice` (AI prepares, nothing reaches the team) and `approve-expense-advice` (a Business Support role accepts and issues, approval before the effect), decided on 9 December 2026 (open register bss-080).
 
@@ -75,7 +74,7 @@ Not rule entries, but recorded in the domain map: teams are not charged for this
 
 - `bss:journey/budget-planning-advice`, "Advising a team on its budget", **stage 3**, "Review of the draft budget", with Budget planning advice.
 - Other Business Support journeys: `bss:journey/expense-advice` (stage 3), `bss:journey/plan-does-not-fit` (2), `bss:journey/spend-variance-advice` (2), `bss:journey/product-end-economics` (3), `bss:journey/purchase-advice` (5), `bss:journey/vendor-performance-review` (3).
-- Product Team journeys: `pt:journey/operating-budget-setting` (3), `pt:journey/budget-tracking-and-variance` (4).
+- Product Team journeys: `pt:journey/operating-budget-setting` (4), `pt:journey/budget-tracking-and-variance` (4).
 - Management Team journey: `mgmt:journey/employee-expense-reimbursement` (1).
 
 Only the first was examined for this draft.

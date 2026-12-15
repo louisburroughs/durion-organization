@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/role-and-pay-frameworks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/role-and-pay-frameworks]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -28,13 +29,14 @@ Talent acquisition subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Reward and retention specialist (yearly inflation adjustment of the published base pay rates); Payroll and benefits administrator (loading of the published rates into the HR/payroll system).
+- Contributing: Board member (`mgmt:role/board-member`): sets a successor CEO's or CTO's base pay at appointment; Corporate secretary (`mgmt:role/corporate-secretary`): records it (R-33).
 - In the hiring journey, the team's Membership coordinator (Product Team) reads the frameworks when it opens a vacancy.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can benchmark market pay and draft the rates; setting published pay is an accountable decision a role holder approves.
 
@@ -76,7 +78,7 @@ Other cases:
 
 - `pt:journey/member-hiring`, stage 3, "Opening of the vacancy within corporate hiring procedures".
 - `mgmt:journey/role-and-pay-framework-publication`, stages 3 and 6.
-- Also, per the journey maps: "Adding a role a team needs" (Management, stages 3 and 4); the yearly pay rate adjustment (Management, stages 1 and 4); the company-wide people strategy journey (stage 6); employee HR enquiries (stage 2); the Management Team's own member hiring (stage 3); Business Support's training-material and framework-change journeys and its own hiring; the Technical Team's role-framework intake and advancement check.
+- Also, per the journey maps: "Adding a role a team needs" (Management, stages 3 and 4); the yearly pay rate adjustment (Management, stages 1, 3 and 4); the company-wide people strategy journey (stage 6); employee HR enquiries (stage 2); the Management Team's own member hiring (stage 3); Business Support's training-material and framework-change journeys and its own hiring; the Technical Team's role-framework intake and advancement check.
 
 ## Specification
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/tmlu-commitment-negotiation-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/tmlu-commitment-negotiation-support]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118), ontologies/business-support/domain-models/decisions-steward-survey.md (bss-065), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)]
 ---
@@ -17,12 +18,12 @@ TMLU facilitation, in the Coaching & Advice domain of the Business Support Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/tmlu-facilitator`.
 - Contributing: none recorded on the capability. In `mgmt:journey/product-team-rebuild`, stage 5 also lists `pt:role/tmlu-steward`, which acts in the team's own TMLU negotiation (`pt:capability/tmlu-negotiation`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Negotiation between a member and the team needs a trusted facilitator; AI helps with wording options, and the team keeps the record."
 
@@ -30,7 +31,7 @@ Candidate, from the graph: **AI-assisted**, **in-house**. "Negotiation between a
 
 A team asks for facilitation of a negotiation of TMLU commitments between one of its members and the team. In `mgmt:journey/product-team-rebuild` that is stage 5, "TMLUs for the rebuilt team", after the people chosen have been taken in and product knowledge has been transferred.
 
-It is a service the team requests (context map, section 4: "Every interface is a service they request or a published constraint with help to meet it"). How the request reaches TMLU facilitation is open (open question 1).
+It is a service the team requests (context map, section 4: "Every interface is a service they request or a published constraint with help to meet it"). The request reaches TMLU facilitation through Service request intake (steward survey, Coaching & Advice 4).
 
 ## Ends when
 
@@ -77,7 +78,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. How a request for TMLU facilitation arrives. The context map has coaching and conflict coaching "requested like any other service" through Service catalog & service levels, on a row that names Team & individual coaching; no row names TMLU facilitation, and what a request for a confidential service may record at intake is itself undecided (`bss.undecided.confidential-request-record`).
+1. Partly closed (steward survey, Coaching & Advice 4): a request arrives through Service request intake. What a request for a confidential service may record at intake is itself undecided (`bss.undecided.confidential-request-record`).
 2. Closed (steward survey, Coaching & Advice 1 and 12; OUTCOME.md, conflict 20): a TMLU is recorded only after agreement of those affected, the member and the colleagues the TMLU affects; whole-team consensus applies only to a dispute. A negotiation that does not conclude records nothing and goes to consensus facilitation, then to the Management Team for a decision (The Board, E-0 to E-3). For a Business Support Team member's renegotiation after a held review, FINAL-SET bss-118 applies instead (consensus of the member and the team); both rules stand (Board answer 8, open register 2, tech2-017).
 3. What the TMLU procedures require of a negotiation, and of its facilitation. They sit in Governance and are not in the catalog or the RAG; needs agreement from `mgmt-strategy-governance`.
 4. What an engagement note of a facilitated negotiation may hold. Engagement and case notes stay inside each subdomain (context map, section 2), and Business Support holds no TMLU record (domain map); where the line falls is not stated.

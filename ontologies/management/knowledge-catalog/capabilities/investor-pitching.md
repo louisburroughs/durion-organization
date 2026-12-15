@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/investor-pitching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/investor-pitching]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, New investor relations; Governance, the disclosure policy; Decisions from review, "Is investor relations its own domain?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Raising capital from new investors)
   - ontologies/management/knowledge-catalog/glossary.md (Prospective investor, Investor record, Disclosure gate)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
 ---
 
 # Investor pitching
@@ -23,13 +24,13 @@ New investor relations subdomain, Finance & Investor Relations domain, Managemen
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Chief executive officer (representation of the company to prospective investors); Treasurer (funding needs from the capital plan).
 - In `mgmt:journey/capital-raise`, stage 3 also names the Compliance officer and the Brand and communications steward.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: investors back people they have met and trust; AI prepares the material but a person presents and answers.
 

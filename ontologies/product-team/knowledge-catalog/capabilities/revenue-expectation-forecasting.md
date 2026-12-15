@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/revenue-expectation-forecasting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/revenue-expectation-forecasting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -20,8 +21,6 @@ sources:
 # Revenue expectation forecasting
 
 Turning prices, plans and subscription numbers into revenue expectations for the team budget. In the journey "Setting the team's operating budget" it supplies, at stage 1, what the product is expected to earn, so that the forecast and the draft budget rest on it.
-
-This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -44,6 +43,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Setting the team's operating budget", stage 1:** Pricing steward, beside the Team finance steward, the Site reliability engineer and the Roadmap steward, who work on the stage's other capabilities.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

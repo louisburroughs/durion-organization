@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/investor-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/investor-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Existing investor relations; Governance, the disclosure policy)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Company-level restructuring, merger, acquisition or exit; Reporting to investors and shareholders; Holding a shareholder or investor vote)
   - ontologies/management/knowledge-catalog/glossary.md (Use of capital; Disclosure gate; Closed period)
   - mgmt:catalog/capability/funding-envelope-accounting
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
 ---
 
 # Investor reporting
@@ -23,12 +24,12 @@ Existing investor relations subdomain, Finance & Investor Relations domain, Mana
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Financial controller (financial statements and use of capital against funding envelopes); Treasurer (use of capital and returns from capital planning); Chief executive officer (presentation of portfolio progress to investors and shareholders).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI drafts reports from the books and portfolio data; a role holder approves each one under the disclosure policy.
 

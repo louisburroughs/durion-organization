@@ -1,15 +1,14 @@
 ---
 id: bss:catalog/capability/anonymised-pattern-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/anonymised-pattern-sharing]
 sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, mgmt:catalog/capability/retention-risk-review, mgmt:catalog/contract/retention-risk-review, mgmt:catalog/policy/people-risk-reported-in-aggregate-only, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11), ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-16), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-063), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-034, bss5-035)]
 ---
 
 # Anonymised pattern sharing
-
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
 
 Distils recurring themes from coaching into anonymised patterns that can cross the confidentiality wall without naming people.
 
@@ -21,13 +20,13 @@ The graph relates it to Conflict coaching & advice ("exchange of anonymised patt
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Self-management coach (`bss:role/self-management-coach`).
 - Contributing: Conflict coach (`bss:role/mediator`), "Anonymised recurring themes from conflict coaching, without case content"; Improvement walk host (`bss:role/improvement-walk-host`), "Recurring improvement themes seen across the kaizen and gemba walks".
 - In `mgmt:journey/engagement-and-retention-review`, stage 3, the journey names the Self-management coach only. The Management Team's Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`) uses the review that follows in stage 4; whether that role receives anything from this capability is open (open question 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Only the coach holds the confidential content and must judge re-identification risk; AI helps word patterns the coach has already stripped." So the coach strips the content and judges whether a pattern could identify anyone; AI only helps with the wording of what is already stripped.
 
@@ -56,8 +55,7 @@ Settled by recorded statements:
 Not settled; each is an open question:
 
 - The test for adequate anonymisation (open question 2).
-- Which capability holds the privacy check before Organizational well-being (open question 3).
-- The context-map row and message to Organizational well-being (open question 1).
+- Whether patterns reach Talent retention, and by which message (open question 1).
 
 ## Rules it depends on
 
@@ -69,7 +67,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/engagement-and-retention-review`, stage 3, "Use of anonymised coaching patterns". This entry, its specification and its contract were written for this use.
-- `bss:journey/anonymised-pattern-sharing` (home journey), stages 1 and 3. Listed from the graph; covered where its sources are clear. The fourth open register (bss4-063, option (b)) moves the check for re-identification risk from stage 2 to a new stage 4, scoped to patterns that leave Business Support, before the kaizen and gemba walks (stage 5); the graph now follows, and this capability is used at stages 1 and 2 (distillation; exchange between the two kinds of coaching). Treating a pattern shown in a walk with other teams as leaving Business Support is *Proposed*. Data protection impact checks holds the check (fifth open register, bss5-034, option C; contract open question 3).
+- `bss:journey/anonymised-pattern-sharing` (home journey), stages 1 and 2. Listed from the graph; covered where its sources are clear. The fourth open register (bss4-063, option (b)) moves the check for re-identification risk from stage 2 to a new stage 4, scoped to patterns that leave Business Support, before the kaizen and gemba walks (stage 5); the graph now follows, and this capability is used at stages 1 and 2 (distillation; exchange between the two kinds of coaching). Treating a pattern shown in a walk with other teams as leaving Business Support is *Proposed*. Data protection impact checks holds the check (fifth open register, bss5-034, option C; contract open question 3).
 
 ## Specification
 
@@ -81,9 +79,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **No context-map row carries anonymised patterns to the Management Team.** The Management journey uses this capability at stage 3, before Talent retention's review (stage 4), but neither the Business Support nor the Management context map has a row for it; the Management Team's retention-risk review lists the patterns as an input with an open source (`mgmt:catalog/contract/retention-risk-review`, input "Anonymised coaching patterns" and open question 4). Design principle 3 lets anonymised patterns cross the wall; it does not say to whom. Decided since: coaching patterns reach Organizational well-being after a privacy check (Management steward survey, Human Resources 17). The row is not yet in either context map.
+1. **No context-map row carries anonymised patterns to the Management Team.** The Management journey uses this capability at stage 3, before Talent retention's review (stage 4). The row to Organizational well-being is drawn in both context maps (coaching patterns after a privacy check). No row carries patterns to Talent retention, which the Management journey uses at stage 4; the Management Team's retention-risk review lists the patterns as an input with an open source (`mgmt:catalog/contract/retention-risk-review`, input "Anonymised coaching patterns" and open question 4). Design principle 3 lets anonymised patterns cross the wall; it does not say to whom. Decided since: coaching patterns reach Organizational well-being after a privacy check (Management steward survey, Human Resources 17).
 2. **The test for adequate anonymisation is not defined** (gap in `bss:journey/anonymised-pattern-sharing`, stage 1). In a small company a theme from few engagements could point to a team or a person; the Management Team has the same undecided point for aggregates (`mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, open questions). Until defined, the coach's judgement is the only test (graph mode reason).
-3. **Privacy check.** Partly closed: a privacy check is required before patterns reach the Management Team's Organizational well-being (Management steward survey, Human Resources 17). The home journey puts a re-identification check by the Privacy officer at stage 4 (Data protection impact checks; bss4-063); the Management journey has no such stage. For patterns shared inside Business Support, The Board decided on 10 December 2026 that no separate check is required (P-16, bss3-063), so `bss.undecided.privacy-check-before-pattern-sharing` (split from `bss.undecided.privacy-check-required`, Q-102 option A) retires with no replacement; the vendor and recruiting-partner half of the old code is settled (Data Management & Security 12; People Enablement 10). The home journey's re-identification check by the Privacy officer (stage 2 then, stage 4 now) may then no longer fit a pattern that stays inside Business Support; that is a journey-stage question for The Board (listed in `open-register-3/apply-3/bss-coaching-advice.md`). The point reopens if a context-map row carries patterns to a Business Support capability that decides about a person. The holder of the check is settled (fifth open register, bss5-034, option C): Data protection impact checks (`bss:capability/data-protection-impact-checks`, the Privacy officer) holds the re-identification check before a pattern reaches Organizational well-being or a kaizen or gemba walk; the coach hands over the pattern already stripped. A checked pattern may be offered at a walk as a theme from Business Support's coaching practice (bss5-035). "Needs evidence" on P-16 stays (bss5-075), narrowed on 11 December 2026: the Canada federal test is sourced (`bss:rag/research-note-de-identification-standards`); US state law, Canadian provincial law and whether that test reaches these patterns are not (open question 6).
+3. **Privacy check.** Partly closed: a privacy check is required before patterns reach the Management Team's Organizational well-being (Management steward survey, Human Resources 17). The home journey puts a re-identification check by the Privacy officer at stage 4 (Data protection impact checks; bss4-063); the Management journey has no such stage. For patterns shared inside Business Support, The Board decided on 10 December 2026 that no separate check is required (P-16, bss3-063), so `bss.undecided.privacy-check-before-pattern-sharing` (split from `bss.undecided.privacy-check-required`, Q-102 option A) retires with no replacement; the vendor and recruiting-partner half of the old code is settled (Data Management & Security 12; People Enablement 10). The journey-stage question is settled: the check at stage 4 is scoped to patterns that leave Business Support (bss4-063). The point reopens if a context-map row carries patterns to a Business Support capability that decides about a person. The holder of the check is settled (fifth open register, bss5-034, option C): Data protection impact checks (`bss:capability/data-protection-impact-checks`, the Privacy officer) holds the re-identification check before a pattern reaches Organizational well-being or a kaizen or gemba walk; the coach hands over the pattern already stripped. A checked pattern may be offered at a walk as a theme from Business Support's coaching practice (bss5-035). "Needs evidence" on P-16 stays (bss5-075), narrowed on 11 December 2026: the Canada federal test is sourced (`bss:rag/research-note-de-identification-standards`); US state law, Canadian provincial law and whether that test reaches these patterns are not (open question 6).
 4. What a pattern holds, how long it is kept, and whether recipients may pass it on: nothing records it. The shape of a pattern in the contract is *Proposed*.
 5. Whether patterns go to People-practice training & materials on the row "People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching". The graph relates them; the row names coaching, not patterns. Not needed for the Management journey.
 6. Outside evidence is missing: whether any US federal or state law, or Canadian federal or provincial law, bears on drawing anonymised patterns from coaching conversations or on what counts as de-identified information about employees. The US states where people work are not listed. Nothing here states the law. In part now: the Canada federal test for when information is personal, and the California definition of de-identified data (carried, not read again), are in `bss:rag/research-note-de-identification-standards`; US federal law (the FTC test there is from a search summary only), other states and the provinces are not.

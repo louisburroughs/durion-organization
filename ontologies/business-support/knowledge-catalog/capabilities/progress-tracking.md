@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/progress-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/progress-tracking]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Project management")
@@ -26,11 +27,9 @@ Tracking the progress of the Business Support Team's work items against the team
 
 Subdomain **Project management**, in the Business Support Team's **Team Management** domain ("Planning and coordinating the team's own work, matching it to members' commitments and tracking progress", domain map). A subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to no other subdomain. The context map says four of the five Team Management subdomains, this one among them, have no recorded links yet; inside the domain the subdomains may share a model ("Team Management: Partnership", shared model "Member, responsibility, commitment, work item, decision"). What tracking gives to TMLU review, in Responsibilities & TMLUs, stays inside that domain.
+The graph relates the capability to no other subdomain. Project management's context-map rows (walks, the quarterly risk report) carry nothing for this capability; inside the domain the subdomains may share a model ("Team Management: Partnership", shared model "Member, responsibility, commitment, work item, decision"). What tracking gives to TMLU review, in Responsibilities & TMLUs, stays inside that domain.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** none recorded on the capability.
@@ -40,6 +39,8 @@ Candidates from the graph; none is agreed.
 The team's members, who see the progress, are not a role in the graph, so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, secondary **deterministic**; provider **in-house**. Reason given there: "Status against plan can be gathered and reported without action per item; the team reviews the outcome periodically."
 

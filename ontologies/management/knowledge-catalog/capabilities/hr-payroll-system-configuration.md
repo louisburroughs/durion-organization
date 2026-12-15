@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/hr-payroll-system-configuration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/hr-payroll-system-configuration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Payroll & benefits; Shared Operations, Workplace technology & support; Decisions from review, "Who runs the corporation's HR/payroll and finance systems?")
@@ -28,13 +29,13 @@ The roles and their rates are determined and published in Talent acquisition ([R
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`): platform administration, meaning accounts, integrations and vendor contact.
 - In this journey the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) is accountable for the published rates that are loaded; that role is not a contributor to this capability in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can prepare configuration and data changes; a role holder approves each because errors affect pay and personal data.
 
@@ -88,7 +89,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Closed** (steward survey Human Resources 11): pay moves when a loaded rate takes effect, with no case approval.
-2. **Closed** (steward survey Human Resources 11; open register mgmt-067): a change is tested before it takes effect, and the testing sits in this capability as a precondition (contract precondition 4); no new capability, and the load stays with Role and pay frameworks. The gap in `mgmt:journey/hr-payroll-system-change`, stage 4, should name this capability.
+2. **Closed** (steward survey Human Resources 11; open register mgmt-067): a change is tested before it takes effect, and the testing sits in this capability as a precondition (contract precondition 4); no new capability, and the load stays with Role and pay frameworks.
 3. The form of a published rate (a single figure or a range; yearly or hourly): Role and pay frameworks entry, open question 5; Payroll processing entry, open question 2.
 4. Who approves a change: the graph says "a role holder approves each" and names only the accountable role. Whether the role holder who approves may be the one for whom the change was prepared is not recorded (a role question; Management domain map, open question 7).
 5. How a need for platform work reaches Workplace technology & support, and what a load does while it waits. The context-map row carries platform administration to Payroll & benefits; its cross-domain contract is not written (it belongs to Workplace technology & support, the side that owns what is exposed).

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/responsibility-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/responsibility-allocation]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Responsibilities & TMLUs"; Decisions from review, "Where does a team member's long absence sit?", "Who keeps TMLU records?")
@@ -35,8 +36,6 @@ The graph relates the capability to no other subdomain. The Business Support con
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`).
 - **Contributing:** Business Support work coordinator (`bss:role/bss-work-coordinator`): "Matching of allocated responsibilities to the team's planned work".
 - **In `bss:journey/new-member-onboarding`, stage 4:** Business Support TMLU record keeper and Business Support work coordinator.
@@ -44,6 +43,8 @@ Candidates from the graph; none is agreed.
 The member who takes a responsibility and the rest of the team are Business Support Team members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "Members commit themselves to responsibilities by agreement; AI can only show the current spread and gaps."
 

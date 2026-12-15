@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/tax-assessment-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/tax-assessment-handling]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Tax & statutory filings; Risk & Compliance, Compliance; Decisions from review, "Who leads when a government agency opens an inquiry or audit?", "Who may request a legal hold?")
@@ -11,7 +12,7 @@ sources:
   - bss:catalog/policy/who-may-request-a-legal-hold
   - bss:catalog/contract/legal-hold-handling
   - mgmt:catalog/contract/regulatory-filings-and-inspections
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
@@ -25,14 +26,14 @@ Tax & statutory filings subdomain, Finance & Investor Relations domain, Manageme
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Payables specialist (payment and expense records requested by the tax authority); Billing operations specialist (billing and sales tax records requested by the tax authority).
 
 The Compliance officer leads the response; that role is accountable for Government inquiry response (`mgmt:capability/government-inquiry-response`, Compliance), not for this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI assembles the facts and records; a role holder approves what goes to Compliance because it reaches a tax authority.
 
@@ -59,7 +60,7 @@ Not settled; each is an open question:
 
 - The context map connects Tax authorities to Tax & statutory filings two-way ("Filings, assessments"), while the decision makes Compliance the single contact: what, if anything, of an assessment passes between the tax authority and this subdomain directly.
 - Whether a contested assessment becomes a matter for Disputes & claims (gap in `mgmt:journey/tax-assessment-or-audit`, stage 5).
-- Whether an outside tax adviser takes part (the filing journey records that the use of an outside tax preparer is not decided).
+- Whether an outside tax adviser takes part in an assessment (one outside tax firm prepares returns: Finance & Investor Relations 11; none is named for assessments).
 
 ## Rules it depends on
 

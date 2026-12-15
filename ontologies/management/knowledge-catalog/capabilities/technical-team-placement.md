@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/technical-team-placement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/technical-team-placement]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition; Decisions from review, 5 December 2026, hiring ends where the shape ends)
@@ -11,7 +12,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md (Management Team, Onboarding & capability assessment)
   - ontologies/technical/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
@@ -32,13 +33,13 @@ Talent acquisition subdomain, Human Resources domain, Management Team (Managemen
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Employment and separation officer (`mgmt:role/employment-and-separation-officer`): update of the employment record and work location on placement.
 - In the journeys that use it: the Technical Team's Talent pathway steward (identification of the person to place) and Membership coordinator (agreement of the placement with the Technical Team), both in `mgmt:journey/technical-team-placement`; the Onboarding guide receives the placed person (`tech:journey/new-hire-onboarding-and-assessment`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: placing a person depends on judgement about their development and on agreement with the Technical Team; AI can prepare the options. A role holder decides the placement; prepared options place nobody.
 
@@ -74,7 +75,7 @@ Not settled; each is an open question:
 - [Published roles and base pay](../policies/published-roles-and-base-pay.md) (Management Team, draft): a placed person's base pay stays the published rate for the published role held; the work location is a fact of its own in the employment record.
 - [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft): a new hire arrives as a person taken on under it.
 - "Hiring ends where the shape ends, for every team": placement is a journey of its own, not a stage of hiring (Management domain map, Decisions from review, 5 December 2026). A recorded decision; no catalog entry.
-- "Selecting and hiring the team's own members" sits in the Technical Team's Membership & hiring (Technical domain map). Recorded, with no catalog entry; how it fits a placement by the Management Team is open (open question 1). See also the Technical Team's [transfer needs selection by the receiving team](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md), which covers a transfer out of the Technical Team, not a placement into it.
+- "Selecting and hiring the team's own members" sits in the Technical Team's Membership & hiring (Technical domain map). Recorded, with no catalog entry; a placed person needs no further selection by the Technical Team (steward survey Human Resources 8; admission by consensus, conflict 7). See also the Technical Team's [transfer needs selection by the receiving team](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md), which covers a transfer out of the Technical Team, not a placement into it.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Recorded, with no catalog entry: a placement tells the Technical Team about a person, and which facts may cross is open (open question 3).
 
 No rule was written for this capability: no domain map, decision or operating-model line states one beyond where the placement sits.

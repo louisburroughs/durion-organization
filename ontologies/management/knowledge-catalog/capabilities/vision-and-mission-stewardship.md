@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/vision-and-mission-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/vision-and-mission-stewardship]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
@@ -10,7 +11,7 @@ sources:
   - "ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy, Governance, Brand & corporate communications; open question 6)"
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Strategy; section 2, Strategy & Governance shared kernel)
   - ontologies/management/domain-models/journey-map.md
-  - "ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)"
+  - "ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys; basis: proposal)"
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
 ---
@@ -25,12 +26,12 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
-- Contributing: Chief technology officer (technology side of the vision); Brand and communications steward (wording and communication of the vision and mission); Corporate secretary (submission to the board for oversight and approval).
+- Contributing: Chief technology officer (technology side of the vision); Brand and communications steward (wording and communication of the vision and mission); Corporate secretary (submission to the board for oversight).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: vision and mission express what the people accountable for the company intend; AI helps draft and check alignment.
 
@@ -52,8 +53,6 @@ Settled by the maps:
 
 Not settled; each is an open question:
 
-- Who decides the vision and mission: the Management Team by consensus, the CEO, or the board.
-- Whether the board approves the vision and mission or only oversees them.
 - The themes and goals are found not to align with the vision and mission.
 - The vision or mission is changed while themes, goals or communications rest on it.
 

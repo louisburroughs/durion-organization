@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/corporate-records-keeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-records-keeping]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Governance; Decisions from review on the corporation's own records, the C-level roles, the board member, outside auditor and registered agent roles, board membership changes, legal holds and the retention schedule)
@@ -32,13 +33,13 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
 - Contributing: Board member (`mgmt:role/board-member`; "Board resolutions, including those setting the C-level roles, as the source of the minutes and resolutions kept"); Registered agent (`mgmt:role/registered-agent`; "Receipt and hand-over of service of process and official mail").
 - The registered agent is a role that an outside firm may hold; it then still connects as an external party through an anti-corruption layer (Management domain map, Decisions from review, "Can someone outside Durion hold a role ...?").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "AI can draft minutes and update registers, but an officer must approve corporate records; filing and mail routing follow rules."
 
@@ -62,7 +63,7 @@ Settled by a recorded decision or a map:
 - A change to the board's membership is kept in the register of directors (domain map, "Where do changes to the board's membership ... sit?" "**Governance**, which keeps the register of directors").
 - Official notices that create obligations or open an inquiry go to Compliance, and lawsuits and claims served on the corporation go to Disputes & claims (graph edges of this capability; no context-map row carries either, see Open questions).
 - The retention schedule and legal holds reach the corporate records, and are carried out in Governance on the records held there ([retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); graph edge).
-- **Corporate records keeping is a hold-notice holder** (open register 2, mgmt2-027, confirming the condition of FINAL-SET bss-059): Governance confirms that this capability is on the Management Team's list of holders for the records it keeps (the register of directors and officers, board minutes and resolutions, the shareholder register and official mail), and the hold notice from Records management & retention reaches Governance on that list.
+- **Corporate records keeping is a hold-notice holder** (open register 2, mgmt2-027, confirming the condition of FINAL-SET bss-059): it is confirmed in Governance that this capability is on the Management Team's list of holders for the records it keeps (the register of directors and officers, board minutes and resolutions, the shareholder register and official mail), and the hold notice from Records management & retention reaches Governance on that list.
 - **The record of a within-limit signing is not kept here** (open register 2, bss2-027): who signed, when, under which entry of the signing authority register and which limit is kept by Contract support in `bss:capability/delegated-contract-signing`, and the signed contract goes to the team. This capability holds the corporation's own records.
 - Official mail is received and routed by rule, with no approval (Strategy & Governance 8).
 - A matter about a person is recorded only as "a decision was made" (Strategy & Governance 8).

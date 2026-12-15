@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/contract-ending-and-transfer-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/contract-ending-and-transfer-support]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/product-sale-and-spin-off, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)", "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)"]
 ---
@@ -11,7 +12,7 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 
 Prepares the notices, terminations and assignments of customer and vendor contracts for any contract ending a team or the Management Team asks support for, including a product's retirement, sale or spin-off and a single team vendor's exit, for the Product Team or the Management Team to carry out.
 
-The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it. The steward survey widened it on 7 December 2026 (Legal 11) from a product's ending to any contract ending a team or the Management Team asks support for; the graph's description ("when a product is retired, sold or spun off") now states an old position.
+The steward survey widened it on 7 December 2026 (Legal 11) from a product's ending to any contract ending a team or the Management Team asks support for; the domain map's Contract support row and the graph description now say so.
 
 ## Where it sits
 
@@ -19,13 +20,13 @@ Contract support, in the Legal domain of the Business Support Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract counsel (`bss:role/contract-counsel`).
 - Contributing: IP recorder (`bss:role/ip-recorder`), "IP assignments a sale or spin-off needs"; Delegated contract signatory (`bss:role/delegated-contract-signatory`), "Signature or referral of the notices, terminations and assignments".
 - Other teams, from the graph: the Product Team's Product succession & continuity carries out the retirement, "including customer notice and ending contracts"; its Sales & customer contracts holds "the register of signed customer contracts affected" and its Purchasing & outside services "the team's vendor contracts affected"; the decision on the retirement, sale or spin-off sits in the Management Team's Product portfolio management.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved** (secondary: AI-assisted), **third-party**. "The outside service prepares notices and assignments for approval; a sale or spin-off needs a role holder working closely with it." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
@@ -91,10 +92,10 @@ The RAG holds no source on ending or assigning a contract, on a customer's or ve
 
 ## Open questions
 
-1. *Closed by Legal 11:* the capability covers any contract ending a team or the Management Team asks support for, so the seven journeys that use it where no product ends are in scope. The graph description is to be widened (survey knock-on notes).
+1. *Closed by Legal 11:* the capability covers any contract ending a team or the Management Team asks support for, so the seven journeys that use it where no product ends are in scope.
 2. In the sale journey, are notices, terminations and assignments prepared during negotiation (stage 3), before the transaction is approved and signed (stage 4)? The Business Support journey starts on the Management Team's decision; how and when that decision is reached is itself open (`mgmt.undecided.product-sale-decision-authority`).
 3. No context-map row carries the portfolio decision to Contract support, the list of affected contracts in from the Product Team, or the prepared documents out to the Product Team's Product succession & continuity or to the Management Team. The only rows are "contract drafts for deals" (Sales & customer contracts) and "contracts above delegated limits" (Governance).
-4. Who gives a notice or signs a termination or an assignment of a contract, and whether the delegated limits apply to them as they do to new contracts. Legal 1 settles a sale's terminations and assignments (straight to Management Team signature); the other cases stay open.
+4. *Closed by bss5-045 (signature policy, point 10):* a termination or assignment other than a sale's is routed as the contract it ends or transfers was; a settlement goes to the Management Team; a notice on the existing terms is not measured again; a sale's go straight to Management Team signature (Legal 1). Who gives a notice stays open.
 5. A buyer, or a spin-off entity, is an external party no context map names; so is a customer or vendor whose consent an assignment may need.
 6. Customer contracts and the list of affected contracts may hold personal data (a customer who is a person, named contacts). Which subdomain holds it, and what may go to the outside service, is not recorded.
 7. How this capability relates to the customer off-boarding process Contract support develops (`bss:capability/off-boarding-process-development`): a product's retirement ends many subscriptions at once.

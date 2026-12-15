@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/tax-return-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/tax-return-preparation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Tax & statutory filings, Capital planning; Risk & Compliance, Compliance; Decisions from review, "Who leads when a government agency opens an inquiry or audit?", "Who may request a legal hold?", "How is a capability's degree of automation recorded?", "Who keeps the corporation's own records and the list of who may bind it?"; Responsibilities confirmed in review)
@@ -16,7 +17,7 @@ sources:
   - mgmt:catalog/capability/sales-tax-oversight
   - mgmt:catalog/capability/tax-assessment-handling
   - mgmt:catalog/capability/statutory-financial-filing
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
@@ -30,14 +31,14 @@ Tax & statutory filings subdomain, Finance & Investor Relations domain, Manageme
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: none recorded in the graph for this capability.
 - In `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4 ("Sign-off and submission") also names the Chief executive officer; stage 5 names the Treasurer. In `mgmt:journey/annual-financial-statements-and-audit`, stage 5 names the Investor relations officer.
 - The outside tax firm (the graph's words) is a third-party expert service, not a Durion role; no role for it is in a graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: an outside tax firm prepares returns from the books; a role holder approves and may have to sign by law (jurisdiction to check). For a third-party capability the mode describes Durion's part in it (domain map, Decisions from review): instructing the outside tax firm, recording what it hands back, approving or declining it, and filing. `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4, records that whether an outside tax preparer is used is not decided (Open questions 2).
 
@@ -111,4 +112,4 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 7. What is passed to Capital planning and Accounting & financial reporting for payment or recording of tax due or a refund, and when.
 8. Whether a return names persons, and which safeguards then apply.
 9. Whether the sales tax the billing provider handles appears in any return prepared here ([Sales tax oversight](sales-tax-oversight.md), open question 5).
-10. Whether payroll tax returns sit here, in Payroll & benefits, or with the statutory filings (see [Statutory financial filing](statutory-financial-filing.md), open question 5).
+10. **Settled (Finance & Investor Relations 12):** payroll returns stay in Payroll & benefits.

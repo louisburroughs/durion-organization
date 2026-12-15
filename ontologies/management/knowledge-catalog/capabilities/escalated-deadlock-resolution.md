@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/escalated-deadlock-resolution
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/escalated-deadlock-resolution]
 sources:
   - ontologies/management/domain-models/domain-map.md (introduction; Strategy & Governance, Governance; Decisions from review, 5 December 2026, on the route of a hiring decision and on what an escalation's outcome yields)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support; Decisions from review, "What is shared on escalation?")
   - ontologies/product-team/domain-models/domain-map.md (Consensus decisions & escalation; open question 2)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
@@ -41,13 +42,13 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`), for running the process; the outcome stays the Management Team's (The Board, R-20, 10 December 2026). A CEO or CTO who is party to the matter steps aside.
 - Contributing: Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`): receives the team's escalation, checks that facilitation took place (P-17), frames it for the Management Team's consensus under the conflict-of-interest rule and the executive decision list, and records the decision, and the referral to the board if the Management Team cannot agree (The Board, R-12, 11 December 2026; K-07); Chief technology officer (technical judgement on escalated technical deadlocks); Governance rules steward (checks whether the matter is reserved, R-12, and records the resolution against the operating rules).
 - On the other side: in each team the **Consensus facilitator** sends the matter to the Management Team and records the Management Team's decision (The Board, E-3, 10 December 2026; R-40, R-42 and R-55 settle the same way). The journey's stage 3 still names the Team governance liaison (Product Team) and the Business Support consensus steward; the graph change is listed for the steward. The Consensus facilitator and the Conflict coach (Business Support Team) report the steps already taken.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: a team accepts a deadlock ruling only from accountable people it trusts; AI at most summarizes the steps already taken.
 
@@ -68,7 +69,7 @@ Settled by a recorded decision:
 - A matter is taken up when Business Support's consensus facilitation has been tried and consensus is still not reached; for a hiring decision, after Business Support's consensus facilitation (Strategy & Governance 7). Direct discussion is expected and asked about, never a gate (conflict 4).
 - A reserved matter is referred to the Management Team, not escalated as a deadlock (Strategy & Governance 7).
 - The resolution is the Management Team's consensus. Before it decides, the Management Team applies the conflict-of-interest check (Strategy & Governance 3); a CEO or CTO who is party to the matter steps aside for the other (Strategy & Governance 6, kept for that point only; K-03 replaces it for the outcome of a team's decision).
-- **The outcome binds only on a decision that belongs to the team, and not on hiring** (The Board, E-2 and K-03, 10 December 2026; K-03 replaces Strategy & Governance 6 for team decisions). It binds after the team and Business Support's facilitation have both failed to reach consensus. The team records it as the Management Team's decision, apart from its own consensus. On a hiring decision the outcome is the Management Team's input and the matter goes back to the team, which must still reach consensus itself; no vacancy is opened and nobody is handed over for employment on the outcome alone. A matter that does not belong to a team (a reserved matter) is not decided this way: it is referred, and the board's approval is still needed where the board's reserved set says so.
+- **The outcome binds only on a decision that belongs to the team, and not on hiring** (The Board, E-2 and K-03, 10 December 2026; K-03 replaces Strategy & Governance 6 for team decisions). It binds after the team and Business Support's facilitation have both failed to reach consensus. The team records it as the Management Team's decision, apart from its own consensus. On a hiring decision the outcome is the Management Team's input and the matter goes back to the team, which must still reach consensus itself; no vacancy is opened and nobody is handed over for employment on the outcome alone. This holds for opening a vacancy too: when a team other than the Management Team cannot agree to open a vacancy and facilitation fails, the Management Team's decision is input, and the team must still agree before a vacancy is opened; L-29a (it binds) is the Management Team's own case only (The Board, round 5b, 15 December 2026). A matter that does not belong to a team (a reserved matter) is not decided this way: it is referred, and the board's approval is still needed where the board's reserved set says so.
 - **The Management Team cannot agree.** Its own-deadlock route applies ([Own-deadlock handling](own-deadlock-handling.md): Business Support coaching, then the CEO or the CTO), and the escalating team is told when the matter stalls (Strategy & Governance 6). **The board weighs in only here**, when the Management Team cannot reach consensus (E-0). The referral to the board is recorded by the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`; The Board, K-07, 10 December 2026), and the board's answer on the Management side (E-3): Board reporting puts the matter to the board and brings the answer in, and this capability returns the answer to the team as the outcome. The referral and the board's answer are recorded in Own-deadlock handling's two existing operations, widened with "whose matter" (mgmt4-035 A), and a team's matter goes straight to the board with no CEO-or-CTO step (mgmt4-022). The board's answer binds the team on a decision that belongs to it (C-02), and on a hiring decision it is input (K-03, K-04; C-32's "direction" aligned to K-03, mgmt4-014); the team records it as "The board's answer, given on the Management Team's referral" (bss4-059).
 - **The team is told when the matter stalls** (The Board, P-09, 11 December 2026): at once if the Management Team finds it cannot agree, and in any case after 10 working days with no Management Team decision, then every 10 working days; each notice says only that the matter has stalled and which step it is at.
 - **The team settles it itself** (pt4-038): the team's consensus stands, its Consensus facilitator withdraws the escalation and the resolution stops; a decision already handed back stands as recorded.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-account-reviews
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-account-reviews]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer success & accounts)
@@ -30,13 +31,13 @@ Customer success & accounts subdomain, Customer Experience domain, Product Team:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer success partner (`pt:role/customer-success-partner`).
 - Contributing: Customer insight steward (`pt:role/customer-insight-steward`): "Intake of renewal and expansion signals from reviews".
 - In *Recovering an at-risk account*, stage 2, the Support specialist (`pt:role/support-specialist`) works beside the Customer success partner on the diagnosis. The graph gives that role no edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Reviews are conversations between people about value and needs; AI prepares the evidence and records the outcome."
 
@@ -78,7 +79,7 @@ Jurisdiction: a review handles what a business customer's contacts say and may i
 ## Used by
 
 - `pt:journey/customer-account-review`, stages 2 and 3.
-- `pt:journey/at-risk-account-recovery`, stage 2 (written for this journey).
+- `pt:journey/at-risk-account-recovery`, stages 2, 3 and 4 (written for stage 2).
 - `pt:journey/customer-experience-design`, stage 5 ("Carrying of the design into support, onboarding and success").
 
 ## Specification

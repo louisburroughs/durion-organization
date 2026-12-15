@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/enterprise-risk-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/enterprise-risk-register]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
@@ -13,7 +14,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being; Decisions from review, customer data loss report and AI agents' risk)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
   - mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
   - mgmt:catalog/contract/team-failure-determination
@@ -42,13 +43,13 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 - Contributing: Compliance officer (control status and obligations arising from risks); Continuity and emergency coordinator (continuity and supplier-dependence risks for the register).
 - In the journeys that use it, the reports come from roles of every team, among them the Well-being and safety coordinator, the Portfolio steward, the Treasurer, the Corporate buyer, the Security risk architect (Business Support Team), the Reference architect (Technical Team), and the Team finance steward and the Site reliability engineer (Product Team). Which Product Team role sends delivery risk and AI agent risk is an open role question (domain map, open question 7).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: collecting reports and mapping them to one taxonomy is pattern work AI can do; a role reviews the register afterwards.
 
@@ -86,7 +87,7 @@ Settled by a recorded statement or decision:
 
 Not settled; each is an open question:
 
-- The enterprise risk taxonomy is not defined (context map, next steps; gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2).
+- The six enterprise categories are set (fourth open register, P-02); still open: anything the taxonomy holds beyond them, and where it is published (gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2).
 - The Technical Team sees a risk in a product's decisions that the Product Team has not reported (gap, `tech:journey/technical-risk-reporting`, stage 2).
 - What the review afterwards tests, and what happens to an entry the review finds wrong.
 
@@ -114,7 +115,7 @@ No catalog rule governs this capability yet. It rests on:
 
 ## Open questions
 
-1. The enterprise risk taxonomy: its categories and where it is published. Until it exists no report can be translated.
+1. The enterprise risk taxonomy. The six enterprise categories are set (fourth open register, P-02); still open: anything the taxonomy holds beyond them, and where it is published.
 2. *Decided 7 December 2026 (steward survey Strategy & Governance 11; carried through 10 December 2026, confirmations point 16):* Enterprise risk's register summary reaches the portfolio review on a new row to Product portfolio management. Still open: what the summary holds and how often (the row is drawn: Enterprise risk to Product portfolio management).
 3. What a risk report must contain beyond what was decided, and which role in a Product Team reports. *Decided 7 December 2026 (steward survey Risk & Compliance 5):* each team pushes one approved report per cycle from its Team Management, saying "no risk" when there is none, carrying its residual key-person dependency and continuity input; consensus follows the team's own rules. *Decided 10 December 2026 (third open register, P-32):* the cycle is quarterly, with the content and the "not reported" mark in Exceptions; which role sends is decided for the Product Team (the Work coordinator, SRE contributing; R-26, R-34) and the Management Team (the Management work coordinator; R-30). *Decided (steward survey Risk & Compliance 4):* a Product Team sends a first report of customer data loss as soon as it is known and a final report at the end; a security cause found later passes the case to the security incident journey and Enterprise risk is still told.
 4. What the Enterprise risk officer's review afterwards tests, the limits the AI works within, and what happens to an entry found wrong.

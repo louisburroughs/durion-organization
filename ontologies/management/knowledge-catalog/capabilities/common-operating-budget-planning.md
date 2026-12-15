@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/common-operating-budget-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/common-operating-budget-planning]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
@@ -24,7 +25,7 @@ sources:
 
 The team plans and keeps its operating budget and checks a planned cost against it. In the common shape "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
 
-This is a **slot**: an abstract capability of the common journey shape (`props.abstract: true`, `props.status: candidate`), which each team fills with its own capability through `is_a`. This entry, its specification and its contract are written once, for "the team" (any of the four); a team adds only its bindings and its recorded differences (decision of 5 December 2026, Management domain map). Nothing here is invented for the slot: it is drawn from the two fillers that have catalog entries (Product Team, Business Support Team). Where they differ, the Product Team's wording is kept as the pattern and the point is listed under "Differences between the teams' versions", not decided. Nothing in this entry is agreed until its steward approves it.
+This is a **slot**: an abstract capability of the common journey shape (`props.abstract: true`, `props.status: accepted`), which each team fills with its own capability through `is_a`. This entry, its specification and its contract are written once, for "the team" (any of the four); a team adds only its bindings and its recorded differences (decision of 5 December 2026, Management domain map). Nothing here is invented for the slot: it is drawn from the two fillers that have catalog entries (Product Team, Business Support Team). Where they differ, the Product Team's wording is kept as the pattern and the point is listed under "Differences between the teams' versions", not decided.
 
 ## Where it sits
 
@@ -36,8 +37,8 @@ In each team's **Team Management** domain (in the Product Team, the **Finance** 
 | --- | --- | --- | --- |
 | Product Team | `pt:capability/operating-budget-planning` | Team budget & P&L (`pt:subdomain/team-budget-pl`), Finance | [entry](../../../product-team/knowledge-catalog/capabilities/operating-budget-planning.md) |
 | Business Support Team | `bss:capability/operating-budget-management` | Team budget & profit-share allocation, Team Management | [entry](../../../business-support/knowledge-catalog/capabilities/operating-budget-management.md) |
-| Technical Team | `tech:capability/operating-budget-planning` | `tech:subdomain/team-budget-profit-share-allocation` | none yet |
-| Management Team | `mgmt:capability/operating-budget-planning` | `mgmt:subdomain/team-budget` | none yet |
+| Technical Team | `tech:capability/operating-budget-planning` | `tech:subdomain/team-budget-profit-share-allocation` | [binding entry](../../../technical/knowledge-catalog/capabilities/operating-budget-planning.md) |
+| Management Team | `mgmt:capability/operating-budget-planning` | `mgmt:subdomain/team-budget` | [binding entry](operating-budget-planning.md) |
 
 ## Roles
 
@@ -49,6 +50,8 @@ A slot names no team's role. The roles are bound per team, from each filler's gr
 - **From Business Support, on the team's request:** the budget advice of `bss:capability/budget-planning-advice`, which the common shape lists at stage 2 as optional.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 A slot has no mode and no provider. Each filler carries its own (candidates); they differ (see Differences).
 
@@ -65,7 +68,7 @@ A slot has no mode and no provider. Each filler carries its own (candidates); th
 ## Exceptions
 
 - **The planned hire does not fit the budget.** The result binds: the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits" (decision of 5 December 2026, Management domain map, Decisions from review). The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, were put to the steward and not chosen. Kept from the Product Team's version, as advice only: Business Support explores funding, phasing, pricing or cost alternatives with the team; it advises and the team decides (operating model, section 09; evidence only). Taking an alternative does not by itself open the vacancy; which alternatives can still lead to a result of "fits" against the existing budget is not recorded (open question 9). The two fillers' versions, written before the decision, were brought into line on 5 December 2026 (see Differences, 4).
-- **The team cannot reach consensus on the budget or on a change to it.** The budget is not settled by a vote or a tie-breaker and stays as it was. Business Support can coach and advise; an unresolved issue goes to the Management Team (both fillers; what "escalation" means for the Management Team's own budget is not recorded).
+- **The team cannot reach consensus on the budget or on a change to it.** The budget is not settled by a vote or a tie-breaker and stays as it was. Business Support can coach and advise; an unresolved issue goes to the Management Team (both fillers). For the Management Team's own budget: Business Support's coaching, then the CEO or the CTO, whose answer on finance is direction, then the board of directors (Team Management 2; D-02; E-1).
 - **Fit with the corporate personnel and budget procedures.** They are not defined; this capability speaks for the team's own budget only (both fillers).
 - **The team has no operating budget yet.** No check can be made (both fillers).
 
@@ -97,10 +100,10 @@ None. The cost set against the budget is the cost of a planned position, never o
 
 ## Differences between the teams' versions
 
-Listed, not decided, except items 1, 2 and 4. Unless stated, the common files keep the Product Team's wording. The Technical and Management fillers have no entry, so nothing is known of their versions beyond the graph descriptions ("Preparing and agreeing the Technical Team's operating budget"; "Setting the Management Team's own operating budget").
+Listed, not decided, except items 1, 2 and 4. Unless stated, the common files keep the Product Team's wording. The Technical and Management fillers have binding entries only (graph descriptions: "Preparing and agreeing the Technical Team's operating budget"; "Setting the Management Team's own operating budget").
 
 1. **Where the check falls in the hiring journey, and so its first precondition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the need is stated at stage 1, the planned hire is checked against the budget at stage 2, and the only consensus before selection is the consensus to open the vacancy, at stage 3. The need is not agreed by a consensus decision of its own, so the first precondition of the check is that a membership need has been stated. The two fillers' versions were written before the decision and differed from it (Product Team: the need was identified by consensus before the check; Business Support: the check came at stage 3, after the consensus to open a vacancy); both were brought into line on 5 December 2026.
-2. **What the check hands on.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is self-managed by the hiring team and is a check, not an approval. It gives a result only (the hire fits, or it does not, with what would have to change), which the team weighs in its consensus decision to open the vacancy; by the later decision of the same day the result binds (item 4). There is no budget confirmation: no role, no other team and not the Management Team confirms or approves the budget for a hire, and none is a condition of opening the vacancy or of the hand-over. The common files state the result only, as the Product Team's version does. The Business Support, Technical and Management versions carried a budget confirmation (Business Support: given by its budget role to Membership & hiring and taken as a precondition by Vacancy definition and Hiring under corporate procedures; the Management Team's hand-over contract: a precondition and an error code for an unconfirmed budget fit); their catalog files were brought into line on 5 December 2026. What still differs is in the graphs only: relations and contributing-role edges worded as a "confirmation", which those entries list as to be corrected.
+2. **What the check hands on.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is self-managed by the hiring team and is a check, not an approval. It gives a result only (the hire fits, or it does not, with what would have to change), which the team weighs in its consensus decision to open the vacancy; by the later decision of the same day the result binds (item 4). There is no budget confirmation: no role, no other team and not the Management Team confirms or approves the budget for a hire, and none is a condition of opening the vacancy or of the hand-over. The common files state the result only, as the Product Team's version does. The Business Support, Technical and Management versions carried a budget confirmation (Business Support: given by its budget role to Membership & hiring and taken as a precondition by Vacancy definition and Hiring under corporate procedures; the Management Team's hand-over contract: a precondition and an error code for an unconfirmed budget fit); their catalog files were brought into line on 5 December 2026.
 3. **What is costed.** Product Team: "the cost of the planned hire" (a planned position). Business Support: "the cost of the planned vacancy" for a published role, supplied from Vacancy definition, which in the common shape comes a stage later.
 4. **A hire that does not fit.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"): the vacancy cannot be opened until the hire fits the existing budget. The check stays the team's own and nobody approves it, but its result binds: a result of "does not fit" stops the vacancy, and the team's consensus to open it can only be taken on a result of "fits". Opening anyway by consensus, and changing the budget by consensus first so that the hire fits, were not chosen. The common files state this. The two fillers' versions, written earlier, were brought into line on 5 December 2026: the Product Team's (`operating-budget-planning`) and the Business Support Team's own (`operating-budget-management`) both state that the result binds (guarantee 6 of each contract). Still not recorded: whether the Business Support Team takes budget advice from its own Financial Advisory domain for its own budget.
 5. **Mode (candidates).** Product Team: AI-led and human-approved, AI-assisted second. Business Support: AI-assisted. The slot has none.

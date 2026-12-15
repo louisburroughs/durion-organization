@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/payment-dispute-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/payment-dispute-handling]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Risk & Compliance, Disputes & claims; Decisions from review, "Where do card chargebacks end and disputes begin, and does Disputes & claims cover claims against parties other than suppliers?", "When does a card chargeback become a legal claim?", "How is a capability's degree of automation recorded?"; open question 7)
@@ -17,7 +18,7 @@ sources:
   - mgmt:catalog/capability/refund-and-credit-issuance
   - mgmt:catalog/contract/lawsuit-and-claim-intake
   - pt:catalog/capability/customer-dispute-referral
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; candidate roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "map"; roles and journeys)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
@@ -39,13 +40,13 @@ The billing provider is an external party reached through an anti-corruption lay
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: Financial controller (`mgmt:role/financial-controller`; recording of reversed revenue and dispute costs).
 - In the journeys: the Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`) receives a handed-back chargeback; the Product Team's Customer success partner (`pt:role/customer-success-partner`) is named at the evidence stage of `mgmt:journey/card-chargeback`. Chargeback evidence is supplied from Sales & customer contracts (Go-to-Market 16) by the team's Account executive (`pt:role/account-executive`; The Board, R-38, third open register item pt3-078, 10 December 2026).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: routine chargebacks are evidence-gathering within set limits; a role holder approves large ones and any hand-over as a legal claim. The limits are not set (Open questions 3), so what counts as routine or large is open.
 
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 - What the "set limits" are, and what makes a chargeback large enough for a role holder's approval.
 - The Product Team does not supply evidence, or not in time.
 - The billing provider does not answer, or a response is late against the provider's or card scheme's deadline (no source in the RAG).
-- What is passed to the books for a reversed payment and its costs, and whether a chargeback reduces the team's revenue (`mgmt.undecided.revenue-by-team-content-not-defined`).
+- What is passed to the books for a reversed payment and its costs (lost card chargebacks and their fees count in the product's profit and loss: P-09).
 - Whether a lost chargeback affects the customer's service (non-payment stops service, domain map), and what the customer is told.
 
 ## Rules it depends on
@@ -116,7 +117,7 @@ No outside evidence is in the RAG for this capability. Nothing here states a car
 2. *Settled* (Go-to-Market 16; FINAL-SET pt-057; second open register, pt2-034): the evidence comes from Sales & customer contracts' evidence-supply step (`hand-over-chargeback-evidence` of `pt:capability/customer-contract-register`), drawn from the contract register, and the request and the evidence travel on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts). *Answered* (The Board, R-38, 10 December 2026): the Account executive supplies it.
 3. The "set limits" within which routine chargebacks are handled without a person, and what makes one "large".
 4. Whether the hand-over to Disputes & claims needs a role holder's approval (the graph's mode reason says so) when the decision makes the hand-back itself the test.
-5. What is passed to the books for a won or accepted chargeback (reversed revenue, dispute costs), and whether a chargeback is taken out of the team's revenue.
+5. What is passed to the books for a won or accepted chargeback (reversed revenue, dispute costs); that a lost chargeback and its fees count in the product's profit and loss is settled (P-09).
 6. Whether the Product Team concerned is told the outcome, and through which link.
 7. What a lost chargeback means for the customer's service and what the customer is told.
 8. Response deadlines and what follows a late or missing response from the provider or the Product Team; no source in the RAG.

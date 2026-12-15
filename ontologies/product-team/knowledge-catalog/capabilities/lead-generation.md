@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/lead-generation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/lead-generation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market)
@@ -22,12 +23,12 @@ Marketing subdomain, Go-to-Market domain, Product Team. (A subdomain says where 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Product marketer (`pt:role/product-marketer`).
 - Contributing: Account executive (`pt:role/account-executive`): "Intake of the leads into sales".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: capturing, scoring and handing over leads is high-volume and low-risk per case; a role reviews lead quality afterwards. The scoring the reason names is not described anywhere (open question 1).
 

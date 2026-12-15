@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/disagreement-mediation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/disagreement-mediation]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/contract/member-removal-from-team, pt:catalog/invariant/consensus-not-voting, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 8), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)]
 ---
@@ -19,12 +20,12 @@ Conflict coaching & advice (`bss:subdomain/mediation-conflict-resolution`), in t
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/mediator` (label "Conflict coach").
-- Contributing: none recorded in the graph. In `pt:journey/member-removal`, stage 1, the journey names `pt:role/tmlu-steward` and `bss:role/self-management-coach` beside it; they belong to the team's own TMLU review and to team coaching, not to this capability.
+- Contributing: `bss:role/tmlu-facilitator`: "Hand-over of the unfulfilled commitment after direct discussion and renegotiation, without the TMLU record". In `pt:journey/member-removal`, stage 1, the journey names `pt:role/tmlu-steward` and `bss:role/self-management-coach` beside it; they belong to the team's own TMLU review and to team coaching, not to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **human-only**, **in-house**. "People in conflict need a trusted person, and confidential coaching content should not pass through AI."
 
@@ -39,7 +40,7 @@ In `pt:journey/member-removal` that is stage 1, "Attempt to resolve the concern,
 Conflict coaching when a TMLU commitment is not fulfilled is one case of this capability, not a capability of its own (steward survey, Coaching & Advice 8; domain map, Conflict coaching & advice: "including when a TMLU commitment is not fulfilled"). In that case:
 
 - direct discussion and renegotiation come first in the usual order (context map, section 1: "An unmet commitment goes to conflict coaching after direct discussion and renegotiation"), as information only; none is a condition of conflict coaching (steward survey, Coaching & Advice 1);
-- where TMLU facilitation supported the renegotiation, it hands the unfulfilled commitment over without the TMLU record (context map, section 1, "TMLU facilitation | Conflict coaching & advice | unfulfilled commitments");
+- where TMLU facilitation supported the renegotiation, the TMLU facilitator hands the unfulfilled commitment over without the TMLU record (context map, section 1, "TMLU facilitation | Conflict coaching & advice | unfulfilled commitments");
 - the Conflict coach holds no TMLU record and does not say whether the commitment was fulfilled or what it should now be; a commitment is agreed only by the member and the team, by consensus, and recorded by the team (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`; `pt:catalog/policy/team-keeps-its-own-tmlu-records`);
 - a commitment that stays unresolved is the team's to take to consensus facilitation and then to escalation (steward survey, Coaching & Advice 1).
 

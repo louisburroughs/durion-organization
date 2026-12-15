@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/experiment-based-learning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/experiment-based-learning]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development, Mentoring & skill growth)
@@ -38,13 +39,13 @@ Mentoring & skill growth subdomain, Talent Development domain, Technical Team. (
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Mentor (`tech:role/mentor`).
 - Contributing: no role has a `relates_to` edge to this capability in the graph. The journey names the Technology researcher (`tech:role/technology-researcher`) at stage 1 and the Sandbox steward (`tech:role/sandbox-steward`) at stage 2. Decided that the Technology researcher who owns an experiment agrees to host the member (Talent Development 8); the Sandbox steward's part is not recorded (Open questions, 2).
 - The member who learns takes part, but no role for the person in development is in any graph (as in [Mentor matching](mentor-matching.md), open question 8).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: learning happens through a member working with a mentor on real experiments; AI helps with the work but cannot replace the mentoring.
 

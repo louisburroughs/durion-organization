@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/facilitation-and-mediation-requests
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/facilitation-and-mediation-requests]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -39,13 +40,13 @@ The graph relates the capability to two Business Support subdomains: Consensus f
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`).
-- **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): submission of a request to Business Support; "the team's agreed request" in the graph states the old position, since any member may ask alone (steward survey, Management 11; open register, pt-065).
+- **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): submission of a request for help to Business Support; any member may also ask alone (steward survey, Management 11).
 - **On the Business Support side, in the journey:** Service request coordinator (`bss:role/service-request-coordinator`) and Business Support's Consensus facilitator (`bss:role/consensus-facilitator`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Deciding to ask for outside help in a disagreement rests on trust between members and is rare, sensitive and confidential."
 
@@ -102,7 +103,7 @@ That a named team, or named members, asked for help with a disagreement is perso
 
 ## Open questions
 
-1. **Who may ask.** Settled: any member may ask alone (steward survey, Management 11). The graph's "the team's agreed request" (Team governance liaison) states the old position; reworded wording is in the notes file for the graph (open register, pt-065).
+1. **Who may ask.** Settled: any member may ask alone (steward survey, Management 11).
 2. **The route.** Settled: through Service request intake as a catalog service (Coaching & Advice 4), on the Product Team context-map row "Requests for consensus facilitation on any matter ..." beside "conflict coaching" (Exceptions; second-register confirmation 16).
 3. **What the request says.** Which facts about the matter and the members a request carries, and what Business Support may record of it.
 4. **Coaching for one member, and team coaching.** Business Support's journeys for individual and team coaching use this capability at stage 1, while the context map carries "coaching" to Responsibilities & TMLUs, not to Consensus decisions & escalation. Settled for a disagreement: every request for help in one sits here (steward survey, Management 11). Whether requests for coaching outside a disagreement sit here is not recorded.

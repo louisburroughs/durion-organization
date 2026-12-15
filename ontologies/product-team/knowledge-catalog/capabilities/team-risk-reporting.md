@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/team-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/team-risk-reporting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Management, Project management; Decisions from review)
@@ -40,8 +41,7 @@ Assembling the Product Team's one risk report for each reporting cycle ("no risk
 
 ## Where it sits
 
-Subdomain **Project management** (`pt:subdomain/project-management`), in the Product Team's **Management** domain, as in the Business Support and Technical Teams (L3). The subdomain says where the responsibility sits; it does not act. The Product Team domain map's description of Project management does not yet mention risk reporting; L3 asks that it does (domain map, for the knowledge steward).
-
+Subdomain **Project management** (`pt:subdomain/project-management`), in the Product Team's **Management** domain, as in the Business Support and Technical Teams (L3). The subdomain says where the responsibility sits; it does not act.
 ## Inputs and what stays outside
 
 The report is assembled from what the team's other capabilities already hold:
@@ -55,13 +55,13 @@ The report is assembled from what the team's other capabilities already hold:
 
 ## Roles
 
-Candidates from the graph; none is agreed. Which role holds the report is parked in the Management domain map's open questions.
-
-- **Accountable:** Work coordinator (`pt:role/work-coordinator`): assembles the report and records the team's consensus. The role has no project-manager authority.
-- **Contributing:** Team finance steward (`pt:role/team-finance-steward`, financial risks); Team purchasing coordinator (`pt:role/team-purchasing-coordinator`, vendor risk result); Consensus facilitator (`pt:role/consensus-facilitator`, the team's agreement).
+- **Accountable:** Work coordinator (`pt:role/work-coordinator`): assembles and sends the report. The role has no project-manager authority.
+- **Contributing:** Team finance steward (`pt:role/team-finance-steward`, financial risks); Team purchasing coordinator (`pt:role/team-purchasing-coordinator`, vendor risk result); Consensus facilitator (`pt:role/consensus-facilitator`, records the team's consensus on the report; R-34).
 - **On the receiving side:** Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate: mode **AI-led and human-approved**; provider **in-house**. AI gathers the inputs and drafts the report; the team approves it by consensus before anything is sent. Nobody outside the team approves it.
 

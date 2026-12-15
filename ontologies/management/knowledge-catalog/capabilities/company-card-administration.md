@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/company-card-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/company-card-administration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Decisions from review, "Who owns employee expenses, company cards and financial fraud?", "Who keeps the corporation's own records and the list of who may bind it")
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - mgmt:catalog/contract/team-spend-reporting
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
@@ -29,13 +30,13 @@ Payables subdomain, Finance & Investor Relations domain, Management Team. (A sub
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payables specialist (`mgmt:role/payables-specialist`).
 - Contributing: Treasurer (bank controls the card programme runs under).
 - In `bss:journey/operating-budget-cycle`, stage 3 names the Business Support budget steward and the Payables specialist.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: issuing and withdrawing a card needs a role holder's approval; limits, settlement and reconciliation run by rule.
 
@@ -58,7 +59,7 @@ Settled by a map, a decision or the graph:
 Not settled; each is an open question:
 
 - Who may hold a card, with what limit, and who asks for one.
-- Whether the card holder's team confirms the request or the spend.
+- Whether the card holder's team confirms the request (spend is confirmed by the Business Support Team against its budget: Team Management 12).
 - Spend that cannot be matched to a team, has no evidence, or is outside whatever rules apply.
 - A card lost, stolen or misused, and how that reaches the fraud controls.
 - The leaver signal does not arrive, or arrives late.

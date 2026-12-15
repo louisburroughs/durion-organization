@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/agent-conducted-practitioner-interviews
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/agent-conducted-practitioner-interviews]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its description, mode, mode reason, owner, contributing role and relation to tech:subdomain/practitioner-research-methods; basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its description, mode, mode reason, owner, contributing role and relation to tech:subdomain/practitioner-research-methods; basis "proposal")
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Domain agent methods; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review, "Who owns AI governance for product AI agents?" and "How far do legal holds and the retention schedule reach?")
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 1, rows "interview & observation agents", "knowledge-engineering method" and "agent tooling"; section 2, "Knowledge Engineering ↔ AI & Agent Engineering, Partnership"; section 3, "AI model providers | Domain agent methods | models, APIs"; section 4, "Domain agent methods | domain agent methods | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Knowledge acquisition & practitioner research | domain agent methods | Into the Product Team")
@@ -34,26 +35,26 @@ Adapts interview and observation methods so that agents can run structured sessi
 
 Subdomain **Domain agent methods**, in the Technical Team's **AI & Agent Engineering** domain ("How domain agents research, find ambiguities and propose rules, with human stewards deciding meaning", Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
-- **From Knowledge Engineering** (partnership, "Domain agents apply the knowledge-engineering methods"): the interview and observation methods and their safeguards arrive on "Practitioner research methods | Domain agent methods | interview & observation agents | Agents conduct structured interviews and observation" (Technical context map, section 1; graph relation "source of the interview and observation methods and safeguards"). The knowledge-engineering lifecycle arrives on the row "knowledge-engineering method". The AI-assisted interview method entry names a cross-domain contract for the first row (`practitioner-research-methods-to-domain-agent-methods-interview-observation-agents`), owned by Practitioner research methods; it was not in the catalog when this entry was written (Open questions 7).
-- **Out to Product Teams:** the method goes on "Domain agent methods | domain agent methods | Out to the team" (Technical context map, section 4), received in **Knowledge acquisition & practitioner research** ("Into the Product Team", Product Team context map). Cross-domain contract: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](../contracts/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md); its Exposed table does not yet name this method (Open questions 8).
+- **From Knowledge Engineering** (partnership, "Domain agents apply the knowledge-engineering methods"): the interview and observation methods and their safeguards arrive on "Practitioner research methods | Domain agent methods | interview & observation agents | Agents conduct structured interviews and observation" (Technical context map, section 1; graph relation "source of the interview and observation methods and safeguards"). The knowledge-engineering lifecycle arrives on the row "knowledge-engineering method". The AI-assisted interview method entry names a cross-domain contract for the first row, owned by Practitioner research methods: [`practitioner-research-methods-to-domain-agent-methods-interview-observation-agents`](../contracts/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents.md).
+- **Out to Product Teams:** the method goes on "Domain agent methods | domain agent methods | Out to the team" (Technical context map, section 4), received in **Knowledge acquisition & practitioner research** ("Into the Product Team", Product Team context map). Cross-domain contract: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](../contracts/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md); its Exposed table does not yet name this method (Open questions 6).
 - **Same domain:** Automation & agent tooling turns a published method into tooling teams run themselves ("agent tooling" row; *Agent tooling from methods*).
 - **External party:** AI model providers ("AI model providers | Domain agent methods | models, APIs | Two-way", section 3), reached only through an anti-corruption layer. The method names no model or provider.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Agent methods engineer (`tech:role/agent-methods-engineer`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Fit of agent-run interview output with how evidence enters the ontology".
-- Named with it in the journeys but not related to it in the graph: the Practitioner research methodologist (`tech:role/practitioner-research-methodologist`), at stage 2 of `pt:journey/practitioner-research-round` and stage 3 of `tech:journey/practitioner-research-method-release`; the Practitioner researcher (`pt:role/practitioner-researcher`, Product Team), who chooses a research method at stage 2 of `pt:journey/practitioner-research-round`.
+- Named with it in the journeys but not related to it in the graph: the Practitioner research methodologist (`tech:role/practitioner-research-methodologist`), at stage 3 of `pt:journey/practitioner-research-round` and stage 3 of `tech:journey/practitioner-research-method-release`; the Practitioner researcher (`pt:role/practitioner-researcher`, Product Team), who chooses a research method at stage 3 of `pt:journey/practitioner-research-round`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Adapting interviews for agents depends on practitioners' trust and consent, so a person designs and trials it with AI help." An AI agent may draft or compare in a session a person drives; a version of the method stands only once a person holding the Agent methods engineer role has completed it. Trialling with practitioners sits in *Research method piloting* (Knowledge Engineering), not here.
 
 ## Starts when
 
-- In `pt:journey/practitioner-research-round` (stage 2, "Choice of research method"): a research question has been framed (stage 1), and a Product Team's Practitioner researcher, with the Practitioner research methodologist, chooses how to gather the evidence. This capability's part is a published agent-conducted method the team may choose.
+- In `pt:journey/practitioner-research-round` (stage 3, "Choice of research method"): a research question has been framed (stage 1) and privacy requirements applied (stage 2), and a Product Team's Practitioner researcher, with the Practitioner research methodologist, chooses how to gather the evidence. This capability's part is a published agent-conducted method the team may choose.
 - In `tech:journey/agent-interview-method-adaptation` (stage 3): the interview and observation methods and safeguards have been taken in (stage 1) and checked against privacy and retention rules (stage 2).
 - In `tech:journey/practitioner-research-method-release` (stage 3) and `tech:journey/practitioner-safeguard-update` (stage 3): a method or the safeguards are new or revised and the agent-run form is brought into line.
 
@@ -97,7 +98,7 @@ No law is stated here. The RAG holds no source on consent to record an interview
 
 ## Used by
 
-- `pt:journey/practitioner-research-round`, "Running a round of practitioner research", stage 2, Choice of research method. The specification and contract are written for this journey.
+- `pt:journey/practitioner-research-round`, "Running a round of practitioner research", stage 3, Choice of research method. The specification and contract are written for this journey.
 - Also, in the graphs: `tech:journey/agent-interview-method-adaptation` (stage 3), `tech:journey/practitioner-research-method-release` (3), `tech:journey/practitioner-safeguard-update` (3).
 
 ## Specification
@@ -115,11 +116,9 @@ None in the method: it describes how an agent takes part in a session, by kind, 
 ## Open questions
 
 1. **An agent alone with a practitioner.** The capability lets "agents ... run structured sessions"; the Product Team's contract promises that AI "never leads them alone" (`pt:catalog/contract/practitioner-interviews-and-observation`, guarantee 4). Whether the method may let an agent conduct a session with no person present is not decided (`tech.undecided.unattended-agent-session-not-decided`). Needs agreement from `pt-product-ontology`.
-2. **Pilot before choice.** Decided: a new version is piloted before it is offered, judged against success criteria written beforehand, and the judgement is recorded in Practitioner research methods (decisions-steward-survey, Knowledge Engineering 8). Still open: `pt:journey/practitioner-research-round` names no pilot at stage 2, and what counts as a new version (against a revised one) is not stated.
-3. **Consent.** How a practitioner's consent is obtained and recorded is not defined (gap, `pt:journey/practitioner-research-round`, stage 3); the method cannot say at what point an agent asks for it (`tech.undecided.consent-recording-not-defined`).
+2. **Pilot before choice.** Decided: a new version is piloted before it is offered, judged against success criteria written beforehand, and the judgement is recorded in Practitioner research methods (decisions-steward-survey, Knowledge Engineering 8). Still open: `pt:journey/practitioner-research-round` names no pilot at stage 3, and what counts as a new version (against a revised one) is not stated.
+3. **Consent.** Decided: written or electronic consent is obtained before any session, and an AI agent taking part needs a separate yes (P-60; `pt:journey/practitioner-research-round`, stage 2). Still open: at what point in an agent-run session the agent asks for that yes (`tech.undecided.consent-recording-not-defined`).
 4. **Jurisdiction.** Which US states' (and, if practitioners there take part, Canadian) privacy, recording-consent and AI-disclosure rules apply is not recorded (gap, `tech:journey/agent-interview-method-adaptation`, stage 2); `bss.undecided.privacy-jurisdictions-in-scope`. No source in the RAG.
-5. **Order in this journey.** The method carries the safeguards set in Practitioner research methods, but `pt:journey/practitioner-research-round` names the safeguards at stage 3, after the choice at stage 2. Needs agreement from `pt-product-ontology`.
-6. **Request route.** `tech:journey/agent-interview-method-adaptation` starts when "a Product Team or Practitioner research methods asks"; no context-map row carries a Product Team's request into Domain agent methods.
-7. **Inbound contract.** The cross-domain contract for "interview & observation agents" is owned by Practitioner research methods (`tech-knowledge-engineering`): `tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents` (found 10 December 2026); the tool design now consumes its two events. Closed.
-8. **Outbound contract.** The existing "domain agent methods" contract exposes the rule-proposal, research and ambiguity-detection methods, not this one; adding it is a change to that contract.
-9. **Role question, parked:** who holds the Agent methods engineer role, and whether the Practitioner research methodologist also completes a version, belong in the Management domain map's open questions.
+5. **Request route.** `tech:journey/agent-interview-method-adaptation` starts when "a Product Team or Practitioner research methods asks"; no context-map row carries a Product Team's request into Domain agent methods.
+6. **Outbound contract.** The existing "domain agent methods" contract exposes the rule-proposal, research and ambiguity-detection methods, not this one; adding it is a change to that contract.
+7. **Role question, parked:** who holds the Agent methods engineer role, and whether the Practitioner research methodologist also completes a version, belong in the Management domain map's open questions.

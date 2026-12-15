@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/compliant-path-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/compliant-path-design]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Legal; stance of the Business Support Team; Decisions from review, "Is legal advice given in-house or by an outside expert service?")
@@ -30,13 +31,13 @@ The graph relates it to the Product Team's Go-to-market domain: "typical request
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`), "explaining the legal constraints that apply to a team's work and designing compliant alternatives with the team, without holding a veto".
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Contract terms that make the compliant path work".
 - At this journey's stage 4 the Privacy officer (`bss:role/privacy-officer`) appears beside the Regulatory advisor, for the privacy side (Data protection impact checks). The team's own roles at stage 3 are the Product marketer (`pt:role/product-marketer`) and the Business analyst (`pt:role/business-analyst`). In `bss:journey/compliant-path-design`, the team chooses a path at stage 5 with the Consensus facilitator (`pt:role/consensus-facilitator`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, provider **third-party**. "The outside service judges what is compliant; a role holder works closely with it and the team to shape the alternative." The provider follows the decision that the Legal domain's legal advice comes from a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
@@ -97,7 +98,7 @@ The RAG holds no source on the legal constraints that marketing or analytics met
 
 1. **By which link the alternatives reach the asker in this journey.** Partly closed by Marketing & Analytics Enablement 15: the method steward refers the question and the alternatives go to the team subdomain that asked. The context-map row runs to the Product Team's Product roadmap & improvement; the graph names Go-to-market as the typical requester; in this journey the question comes from a team's Marketing or Business analytics while applying a method (stage 3), or from the Management Team (trigger), or through Marketing & Analytics Enablement. No row carries compliant-path design to Marketing, Business analytics, the Management Team or Marketing methods & training.
 2. *Closed by Marketing & Analytics Enablement 15:* when no compliant alternative is found, the team decides with Legal's advice on record, and legal obligations still bind. `bss.undecided.no-compliant-path-found` is still raised by Data protection impact checks.
-3. **A reserved matter.** *Narrowed (third open register, bss3-039, 10 December 2026):* where the constraint can only be settled by the Management Team's Compliance, this capability tells the team that the matter is reserved and to whom it goes; the team refers it (Q-046: referred, not escalated), and Legal makes no referral and keeps no gate. *Closed (fourth open register, bss4-049, 11 December 2026):* `mgmt:capability/obligations-register-publication` receives every reserved matter a team refers; a sanctions or export-control matter passes on inside Compliance to `mgmt:capability/trade-compliance-programme`. The stage 6 gap text of `bss:journey/compliant-path-design` is to be reworded in the graph (steward).
+3. **A reserved matter.** *Narrowed (third open register, bss3-039, 10 December 2026):* where the constraint can only be settled by the Management Team's Compliance, this capability tells the team that the matter is reserved and to whom it goes; the team refers it (Q-046: referred, not escalated), and Legal makes no referral and keeps no gate. *Closed (fourth open register, bss4-049, 11 December 2026):* `mgmt:capability/obligations-register-publication` receives every reserved matter a team refers; a sanctions or export-control matter passes on inside Compliance to `mgmt:capability/trade-compliance-programme`.
 4. **A team that keeps to its blocked path.** No source says what follows; this capability gates nothing.
 5. **Where legal and privacy sides meet.** The glossary holds "Compliant-path design" (this capability) and "Compliant path" (given with a data protection impact check); whether one alternative must meet both, and who brings them together, is not recorded.
 6. **What may go to the outside service** when a plan involves personal data or a named customer; in this journey none is needed.

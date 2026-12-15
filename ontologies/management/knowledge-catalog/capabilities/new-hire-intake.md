@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/new-hire-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/new-hire-intake]
 sources:
   - ontologies/management/domain-models/domain-map.md (including Decisions from review, hire approval and who makes the offer)
@@ -27,7 +28,7 @@ sources:
 
 # New-hire intake
 
-Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake approves the hire against the published conditions of employment only, turns the team's selection into employment by the corporation and returns the person to the team as an employee. The offer to the selected person is made by the Management Team in Talent acquisition, by decision; see [Offer of employment](offer-of-employment.md) (proposed capability).
+Takes on the people a team has selected and hands them over as employees. The team has already made the hiring decision; intake approves the hire against the published conditions of employment only, turns the team's selection into employment by the corporation and returns the person to the team as an employee. The offer to the selected person is made by the Management Team in Talent acquisition, by decision; see [Offer of employment](offer-of-employment.md).
 
 ## Where it sits
 
@@ -35,13 +36,13 @@ Talent acquisition subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Employment and separation officer (issue of the employment agreement and opening of the employee record); Payroll and benefits administrator (enrolment in payroll and benefits); Workplace technology administrator (device and account setup for the new hire).
 - In the hiring journey, the team's Membership coordinator (Product Team) hands over the selected hire and receives the employee back.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: intake steps are mostly programmable; a person approves each hire, and identity or eligibility checks may be required by law (jurisdiction to check).
 
@@ -57,7 +58,7 @@ The selected person is employed by Durion and handed to the team as an employee 
 
 None of these is settled by a recorded decision; each is an open question.
 
-- The selection does not fit the hiring procedures, the team budget, or a published role and base pay rate.
+- The selection does not fit the hiring procedures or a published role and base pay rate. (The team budget is the team's own check before the vacancy opens; intake does not test it: P-19.)
 
 Settled by a recorded decision:
 
@@ -89,7 +90,7 @@ Settled by steward survey Human Resources 6 and 8 (7 December 2026):
 ## Used by
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `mgmt:journey/new-hire-employment`, stages 1, 3 and 9.
+- `mgmt:journey/new-hire-employment`, stages 1, 4 and 9.
 - Also, per the journey maps: forming the first members of a new venture and rebuilding a team (Management); the joiner signal for workplace technology (Management) and for identity creation (Business Support); the Management Team's own member hiring; Business Support's applicant-record transfer and its own hiring; the Technical Team's placement, graduate hiring and own hiring.
 
 ## Specification
@@ -112,7 +113,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 ## Open questions
 
 1. *Partly decided (4 December 2026):* intake approves each hire against specific published conditions of employment and does not otherwise substitute its judgment for the team's. Still open: the list of conditions, and what intake does when a selected hire does not fit the hiring procedures, the team budget or the published rate (whether those count as conditions).
-2. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the offer is a candidate capability of its own, [Offer of employment](offer-of-employment.md), started by the receipt of the selected hire. **Closed** (open register mgmt-094): the offer is conditional and comes first. The order is: intake receives the selected person; the offer, conditional on the published conditions, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The Technical Team journey map still records the gap.
+2. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). The offer is a capability of its own, [Offer of employment](offer-of-employment.md), started by the receipt of the selected hire. **Closed** (open register mgmt-094): the offer is conditional and comes first. The order is: intake receives the selected person; the offer, conditional on the published conditions, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The Technical Team journey map still records the gap.
 3. The checks are candidate capabilities of their own, [Employment eligibility verification](employment-eligibility-verification.md) and [Pre-employment background check](pre-employment-background-check.md), and the conditions are kept in [Conditions of employment publication](conditions-of-employment-publication.md). **Closed** (open register mgmt-092): both checks stay in Employment & separation; intake receives the result (met or not met) and does not run them. **Closed** (mgmt-093): every journey that reaches intake for a person new to Durion as an employee (any team's hire, a new venture's first members, a team rebuild, a placed new hire) uses the published conditions and eligibility verification; the background check runs only where a published condition calls for it; a transfer or member exchange uses none of the three. **Closed** (mgmt-095): if eligibility is not verified, intake declines the hire on that published condition and on no other ground, the conditional offer lapses by its own condition, no agreement is prepared and nothing is handed to the team; the team is told, and its hiring journey returns to selection, then sourcing (Product Team route). The legal effect on an offer already accepted is evidence, not decided.
 4. What the team hands over at intake (which facts about the selected person, in what form) is still open. **Closed in part** (open register mgmt-078, mgmt-096): Talent acquisition, through this capability, receives the selected person's applicant record directly from Candidate screening support on a new context-map row; the team hands the hire over to Talent acquisition and Talent acquisition hands the hire to each team's Membership & hiring on the first day. Hand-overs between Human Resources subdomains need no row.
 5. How far "Personal data stays inside this domain" reaches: Business Support's screening holds applicant records before intake, so the statement cannot cover all personal data about candidates as written.

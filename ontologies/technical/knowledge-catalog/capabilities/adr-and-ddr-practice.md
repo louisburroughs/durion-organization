@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/adr-and-ddr-practice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/adr-and-ddr-practice]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relation to tech:subdomain/architecture-decision-practice-adrs; tech:capability/adr-method-and-templates; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, roles and relation to tech:subdomain/architecture-decision-practice-adrs; tech:capability/adr-method-and-templates)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Specification & contract methods; Architecture & Standards, Architecture decision practice (ADRs))
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 2, "Knowledge Engineering → Product Teams, Open host service"; section 4, Product Teams row "Specification & contract methods | specification & contract templates | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Catalog stewardship & change control | specification & contract templates | Into the Product Team")
@@ -28,21 +29,21 @@ Maintains the practice for recording domain decisions (DDRs) alongside specifica
 
 ## Where it sits
 
-Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, DDR practice (ADR practice sits in Architecture decision practice (ADRs))" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
 The practice reaches Product Teams with the specification and contract templates, on the row "Specification & contract methods | specification & contract templates | Out to the team" (Technical context map, section 4), received in the Product Team's **Catalog stewardship & change control**. The coupling is an **open host service** (section 2).
 
-The graph relates the capability to **Architecture decision practice (ADRs)**, in Architecture & Standards ("the architecture decision record practice"), whose responsibility is "How architecture decisions are recorded and linked to the business decisions they implement" (Technical domain map). That subdomain holds *ADR method and templates* (`tech:capability/adr-method-and-templates`), "Defining how architecture decisions are recorded, with the templates and guidance teams use to record them". The overlap the journeys flagged is settled: **ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link between them** (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 10). This capability therefore keeps the DDR practice and its link to ADR practice; the ADR method and templates are Architecture decision practice's. No context-map row carries the agreed link yet (open question 1).
+The graph relates the capability to **Architecture decision practice (ADRs)**, in Architecture & Standards ("the architecture decision record practice"), whose responsibility is "How architecture decisions are recorded and linked to the business decisions they implement" (Technical domain map). That subdomain holds *ADR method and templates* (`tech:capability/adr-method-and-templates`), "Defining how architecture decisions are recorded, with the templates and guidance teams use to record them". The overlap the journeys flagged is settled: **ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link between them** (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 10). This capability therefore keeps the DDR practice and its link to ADR practice; the ADR method and templates are Architecture decision practice's. The agreed link is the row "Specification & contract methods | Architecture decision practice (ADRs) (both ways) | decision-record link (DDR to ADR)" (Technical context map, section 1; tech-057).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Specification practice coach (`tech:role/specification-practice-coach`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Domain decision records within the ontology lifecycle".
 - Named at stage 13 of `pt:journey/existing-product-ontology-build`, as users in their own team: the Catalog steward, the Domain modeler and the Product engineer (Product Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "The decision-record practice is largely template and convention that AI can maintain; a role holder approves changes to it." An AI agent drafts; a person holding the Specification practice coach role approves or declines before anything is offered.
 
@@ -64,7 +65,7 @@ Settled by the guidelines, a domain map, a context map or a catalog rule:
 - **Structural decisions while modelling** are recorded in the owning domain map's "Decisions from review" table (guide 3, "Decisions while modelling", *Proposed*); "Decisions that change product behaviour later become DDRs".
 - **A draft is not the practice.** A drafted practice is offered only once the Specification practice coach has approved it; a declined draft does not stand (graph mode reason; candidate).
 - **The team records and approves its own decisions.** The practice records no team's decision and approves none; only a standard approved in Standards binds a team ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3).
-- **DDRs here, ADRs there.** The ADR method and templates are maintained in Architecture decision practice (ADRs); this capability maintains the DDR practice and keeps it linked to ADR practice, so that a DDR can point to the ADRs that implement it and an ADR to the DDR it implements. It drafts or changes no ADR method or template of its own (Knowledge Engineering 10).
+- **DDRs here, ADRs there.** The ADR method and templates are maintained in Architecture decision practice (ADRs); this capability maintains the DDR practice and keeps it linked to ADR practice, so that a DDR can point to the ADRs that implement it and an ADR to the DDR it implements. It drafts or changes no ADR method or template of its own (Knowledge Engineering 10). The ADR-DDR link carries identifiers only, in both directions (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with) and no text; the ADR's link to its business decision stays in `business-decision-traceability`; neither practice changes or approves the other's records (`FINAL-SET.md` tech-057).
 
 Not settled; each is an open question:
 
@@ -98,7 +99,6 @@ No legal point arises: the practice is internal method. Whether decision records
 
 ## Open questions
 
-1. **Where ADR practice sits.** Decided 7 December 2026 (Knowledge Engineering 10): ADRs in Architecture decision practice (ADRs), DDRs here, with an agreed link (Where it sits; Exceptions). Decided 9 December 2026 (`FINAL-SET.md` tech-057 and tech-058): the capability is relabelled "DDR practice" (id unchanged) with the description above, and **the ADR-DDR link carries identifiers only, in both directions** (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with) and no text; the ADR's link to its business decision stays in `business-decision-traceability`; neither practice changes or approves the other's records. Still to carry through (steward): the Technical domain map's wording for Specification & contract methods ("ADR and DDR practice" becomes "DDR practice"), and a context-map row for the agreed link, if one is wanted.
 2. **What a product's decision record holds.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, `pt:journey/existing-product-ontology-build`, stage 13). The practice can say what a DDR records (guide 3) but not which of a product's decisions go into which record. Needs agreement from `pt-product-ontology`.
 3. **Notice of a changed practice.** No capability tells teams that the practice changed; `tech.undecided.specification-method-change-notice-not-defined`.
 4. **Who a DDR names as approver.** Guide 3 asks for "the steward who approved it"; whether the record names a role or a person is not decided.

@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/credit-facility-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/credit-facility-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it")
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning; section 2, Finance & Investor Relations to investors and regulators; section 3, external parties, Banks & lenders)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/cash-flow-and-treasury-management
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
@@ -28,13 +29,13 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Treasurer (`mgmt:role/treasurer`).
 - Contributing: Financial controller (`mgmt:role/financial-controller`): financial figures for covenant reporting.
 - In the journey *Arranging and maintaining a credit facility* the journey map also names the Corporate secretary (signing authority register) at the arrangement stage, who is not a contributor to this capability in the graph. The arrangement stage uses the Treasurer, the Corporate buyer and Business Support's Regulatory advisor, and no longer Contract counsel (open register item mgmt-059).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with an AI-led and human-approved part. Provider: in-house. Reason given in the graph: arranging facilities rests on trust with lenders and needs a person; AI can draft covenant reports for approval.
 
@@ -101,5 +102,5 @@ No outside evidence is in the RAG for this capability, and no facility agreement
 4. What happens when a covenant is at risk or is not met, and whether that is reported to Enterprise risk as financial exposure.
 5. Whether covenant figures may come from a period that is not closed.
 6. Who approves a covenant report: the graph names only the accountable role. A role question (Management domain map, open questions).
-7. **Legal support: settled.** Outside legal counsel supports the facility documents, not Business Support's Contract counsel (Finance & Investor Relations 2). The journey map's arrangement stage still names Contract counsel; how counsel is instructed is settled by conflict 26 (confirmed 9 December 2026): through Corporate purchasing (Procurement), instructed by Capital planning for a credit facility with no investor audience (point 5, confirmed 9 December 2026: one instructing subdomain is named and recorded for each engagement, Finance & Investor Relations decides which applies, and Legal advises and does not instruct), with checks in proportion and urgent engagements not gated; Risk & Compliance's route for disputes and inquiries is unchanged. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from Capital planning to External legal counsel (instruction from the named instructing subdomain; advice, drafts and filings back); the engagement stays on Procurement's Suppliers row. **Decided (open register items mgmt-056 and mgmt-059, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; Capital planning instructs through the new capability `mgmt:capability/financing-counsel-instruction`; and the journey's stage "Arrangement with the lender" uses the Treasurer, the Corporate buyer and Business Support's Regulatory advisor (advising on request) in place of Contract counsel. **Which role instructs: answered** (The Board, R-14, third open register, 10 December 2026): for a credit facility or other planned capital, the Treasurer. The firm holds the new candidate role Outside financing counsel (R-19), not yet in the graph.
+7. **Legal support: settled.** Outside legal counsel supports the facility documents, not Business Support's Contract counsel (Finance & Investor Relations 2). How counsel is instructed is settled by conflict 26 (confirmed 9 December 2026): through Corporate purchasing (Procurement), instructed by Capital planning for a credit facility with no investor audience (point 5, confirmed 9 December 2026: one instructing subdomain is named and recorded for each engagement, Finance & Investor Relations decides which applies, and Legal advises and does not instruct), with checks in proportion and urgent engagements not gated; Risk & Compliance's route for disputes and inquiries is unchanged. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from Capital planning to External legal counsel (instruction from the named instructing subdomain; advice, drafts and filings back); the engagement stays on Procurement's Suppliers row. **Decided (open register items mgmt-056 and mgmt-059, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; Capital planning instructs through the new capability `mgmt:capability/financing-counsel-instruction`; and the journey's stage "Arrangement with the lender" uses the Treasurer, the Corporate buyer and Business Support's Regulatory advisor (advising on request) in place of Contract counsel. **Which role instructs: answered** (The Board, R-14, third open register, 10 December 2026): for a credit facility or other planned capital, the Treasurer. The firm holds the role Outside financing counsel (`mgmt:role/outside-financing-counsel`, R-19).
 8. Outside evidence is missing (US first, Delaware for the entity, federal law and the states involved; then Canada): whether the corporation's governing documents or Delaware corporate law reserve approval of borrowing to the board; what lending, security-interest or disclosure law requires of a borrower and its covenant reports; what an investor agreement says about taking on debt. None is in the RAG, and nothing here states it.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/hiring-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/hiring-procedures]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -23,13 +24,13 @@ Talent acquisition subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Employment and separation officer (employment-agreement and record steps within the procedures); Management Team membership steward (feedback from the Management Team's own use of the procedures).
 - In the hiring journey, the team's Membership coordinator (Product Team) is the role that reads and follows the procedures.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft and maintain the procedures; a role holder must approve them because every team is bound by them.
 

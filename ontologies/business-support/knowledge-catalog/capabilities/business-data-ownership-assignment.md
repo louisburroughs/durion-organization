@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/business-data-ownership-assignment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/business-data-ownership-assignment]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Data governance & stewardship; Decisions from review, who owns customer data lost or corrupted inside a product without a security breach, and which Business Support subdomain helps)
@@ -32,8 +33,6 @@ The graph gives the capability no `relates_to` edge to another subdomain. The Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Data steward (`bss:role/data-steward`), "advising teams on business data ownership, the data catalog and data quality, and ... leading help to a Product Team when customer data is lost or corrupted without a security breach" (graph role description).
 - Contributing: none in the graph.
 - At this journey's stage 3: the Data steward and the Product Team's Site reliability engineer (`pt:role/site-reliability-engineer`), who works out with the Data steward what was lost and whose it is (journey map).
@@ -41,6 +40,8 @@ Candidates from the graph; none is agreed.
 Whether the "steward" the capability names for an asset is the Data steward role or someone else is not recorded (open question 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "AI can suggest owners from the catalog, but accepting accountability for a data asset is agreed between people." So an agent may suggest; no owner or steward is named without the people concerned agreeing, and no step runs without a person.
 
@@ -96,5 +97,5 @@ Nothing in the RAG covers who must be accountable for customer data a business h
 2. **What an owner and a steward are**: a team, a subdomain or a role; whether the asset's steward is the Data steward role; and whether a name of a person is ever recorded (assumed not; to be reviewed with Privacy & data protection).
 3. **What starts an assignment** and how assignments are kept current when teams or responsibilities change.
 4. **When agreement fails.** Who settles it when nobody accepts accountability for an asset is not recorded.
-5. **How ownership reaches other teams.** No context-map row carries recorded ownership to a Product Team or to the Management Team; in this journey it goes only to Data loss recovery support, in the same subdomain.
+5. **How ownership reaches other teams.** Decided (open register bss-060): the Data governance & stewardship link goes to Payroll & benefits and Accounting & financial reporting (Management Team) and to DevOps (each Product Team). Whether that link carries recorded ownership is not recorded; in this journey ownership goes only to Data loss recovery support.
 6. **"Business data asset"** is not defined further (glossary).

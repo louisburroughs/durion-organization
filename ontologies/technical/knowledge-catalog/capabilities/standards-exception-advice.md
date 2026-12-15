@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/standards-exception-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/standards-exception-advice]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Technical standards; purpose, "Demonstrate, don't police"; scope decision "Architecture & platform services"; Decisions from review, "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards; Decisions from review, same question)
   - ontologies/product-team/domain-models/journey-map.md (Taking an imposed change into the roadmap; Obtaining an exception to a standard)
   - ontologies/management/domain-models/journey-map.md (Deciding a request for an exception to a standard; Handling a shortfall against an approved standard)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journey tech:journey/standards-exception-advice; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journey tech:journey/standards-exception-advice)
   - mgmt:catalog/capability/standards-exception-and-non-conformance-handling
   - mgmt:catalog/contract/standards-exception-and-non-conformance-handling
   - mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions
@@ -33,14 +34,14 @@ The graph relates the capability to the Management Team's **Standards** subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Standards proposer (`tech:role/standards-proposer`).
 - **Contributing:** Reference architect (`tech:role/reference-architect`), "Assessment of the architectural effect of the requested exception".
 - **On the receiving side:** Standards steward (`mgmt:role/standards-steward`).
 - Who in a team asks Standards for an exception is a parked role question (Management domain map, open question 7).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Each request is a particular case needing technical judgement and talk with the team; AI helps analyse the effect." *Proposed:* an analysis of the effect prepared with AI help is a working draft; the advice is what the Standards proposer gives.
 
@@ -73,7 +74,7 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-No catalog policy or invariant governs this capability, and none was written. Recorded, not yet as catalog entries:
+Engineering principles (accepted): EP-ARC-04 ([architecture](../policies/engineering-principles-architecture.md)); EP-SEC-15 ([security](../policies/engineering-principles-security.md)). Recorded, not yet as catalog entries:
 
 - A team asks Standards for an exception, and Standards decides after the Technical Team's advice (Technical and Management domain maps, Decisions from review).
 - Only approved standards bind teams (Technical domain map, Technical standards row; Management domain map, Standards row).
@@ -83,7 +84,7 @@ No catalog policy or invariant governs this capability, and none was written. Re
 
 - `pt:journey/external-change-into-roadmap`, stage 4, "Request for an exception, where needed", with Standards exception and non-conformance handling. The specification and contract are written for this journey.
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/standards-exception-advice` (stage 2), `mgmt:journey/standard-exception-request` (stage 2), `mgmt:journey/standard-non-conformance` (stage 2), `pt:journey/standards-exception` (stage 2) and `bss:journey/policy-non-conformance` (stage 3).
-- Decided (tech-072 (b), 9 December 2026; the graph change is listed in the notes): `mgmt:journey/certification-and-external-audit`, a new stage named "Advice on the technical effect of a standards exception" between the external audit (stage 4) and the correction of findings (stage 5), using this capability (its roles are an R row, parked; needs agreement from `mgmt-shared-operations`), so that Standards decides an exception arising from an audit only after this advice (steward survey, Architecture & Standards 6; needs agreement from `mgmt-shared-operations`).
+- `mgmt:journey/certification-and-external-audit` (stage 5, Advice on the technical effect of a standards exception; tech-072 (b)), so that Standards decides an exception arising from an audit only after this advice (steward survey, Architecture & Standards 6).
 
 ## Specification
 

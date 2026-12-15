@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/defence-direction
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/defence-direction]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation; legal advice from a third-party expert service)
   - ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes & claims; Business Support Team and Disputes & claims)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 6)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
@@ -25,13 +26,13 @@ Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdo
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "management of the insurance claim alongside the defence".
 - The journey also names, at stage 6, Business Support's Contract counsel and Records manager.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party. Reason given in the graph: outside counsel conducts the defence with expertise Durion lacks; a Durion role holder works closely with them and decides how the case runs. For a third-party capability the mode describes Durion's part.
 
@@ -53,8 +54,8 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- Who in the Management Team decides to settle, and at what level the board is involved (journey gap, stage 6).
-- How much control the insurer takes over the defence (gap in `mgmt:journey/insurance-claim`, stage 3).
+- The dollar values of the settlement limit and the material line, fixed at the first operating budget (open question 1).
+- What the insurance policy's consent terms say about the defence (decided in principle, Risk & Compliance 14; no policy recorded).
 - How the records the case needs are asked for and handed over (no context-map row to or from Records management & retention for production).
 - How provisions and costs arising from the case reach the books (no context-map row).
 - Counsel does not deliver, or the corporation and counsel disagree on how the case is run.

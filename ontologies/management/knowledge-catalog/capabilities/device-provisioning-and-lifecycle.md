@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/device-provisioning-and-lifecycle
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/device-provisioning-and-lifecycle]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation)
@@ -26,12 +27,12 @@ Workplace technology & support subdomain, Shared Operations domain, Management T
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - Contributing: Corporate buyer (`mgmt:role/corporate-buyer`; purchase of the devices); Workplace support agent (`mgmt:role/workplace-support-agent`; day-to-day repair and replacement requests from users, outside this journey).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-autonomous secondary mode. Provider: in-house. Reason given in the graph: device enrolment, configuration, refresh and recovery follow set rules in device-management tooling; AI can handle the routine exceptions.
 

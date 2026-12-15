@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/practitioner-interviews-and-observation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/practitioner-interviews-and-observation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -38,13 +39,13 @@ Knowledge acquisition & practitioner research subdomain, Product Ontology domain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`; "Research questions drawn from open modeling choices").
 - In the Technical Team's journey *Equipping a new product ontology*, stage 5 ("Set-up of practitioner research"), the Practitioner research methodologist (Technical Team) is named with this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Practitioners give access and candour to people they trust; AI helps run, transcribe and analyse sessions but a person leads the relationship."
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/marketing-fund-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/marketing-fund-allocation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,11 +26,11 @@ sources:
 
 Committing part of the team's profit share to the team's own marketing. What is committed is the **marketing fund**: the part of the team's profit participation it has agreed to allocate to marketing, committed to uses here (Product Team glossary, "Marketing portion (marketing fund)").
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it. It is written for `pt:journey/marketing-campaign`, stage 1 ("Commitment of the marketing fund"); its other journey was read for triggers and outcomes only. It is the marketing counterpart of [R&D fund allocation](r-d-fund-allocation.md), and is written to the same shape.
+It is written for `pt:journey/marketing-campaign`, stage 1 ("Commitment of the marketing fund"); its other journey was read for triggers and outcomes only. It is the marketing counterpart of [R&D fund allocation](r-d-fund-allocation.md), and is written to the same shape.
 
 ## Where it sits
 
-Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map gives the subdomain "Allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules", and lists allocating the profit participation to marketing, bonuses and R&D among the decisions delegated to the team.
+Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map gives the subdomain "Allocating the team's share of distributable profit, as Business Support Financial Advisory defines it (C-04), to marketing, bonuses or R&D, and setting its bonus structure within corporate rules", and lists allocating the profit participation to marketing, bonuses and R&D among the decisions delegated to the team.
 
 The graph relates the capability to **Marketing** (Product Team, Go-to-Market): "destination of the marketing fund". The context map carries that link as a row between two domains of the team: "Profit participation allocation | Marketing | marketing fund | The profit share can fund marketing". Only an agreed message crosses between domains; it is written as the cross-domain contract [`profit-participation-allocation-to-marketing-marketing-fund`](../contracts/profit-participation-allocation-to-marketing-marketing-fund.md). (At domain level the map has only "Finance → Product Evolution | Funding | The profit share can fund R&D (and marketing)"; no Finance → Go-to-Market funding row exists. See Open questions.)
 
@@ -37,11 +38,13 @@ The graph relates the capability to **Marketing** (Product Team, Go-to-Market): 
 
 All roles are candidates from the graph. None is agreed.
 
-- **Accountable:** Profit participation steward (`pt:role/profit-participation-steward`): prepares the team's consensus decision on how its share of net subscription profits is split and used. It has no authority to decide the commitment for the team. The graph also gives it "Handover of the committed marketing fund" to Marketing and to Campaign management.
+- **Accountable:** Profit participation steward (`pt:role/profit-participation-steward`): prepares the team's consensus decision on how its share of distributable profit is split and used. It has no authority to decide the commitment for the team. The graph also gives it "Handover of the committed marketing fund" to Marketing and to Campaign management.
 - **Contributing:** Product marketer (`pt:role/product-marketer`): "Proposals for the use of the marketing fund, for the team to agree".
 - **Named at the stages that use it** (journey map): in "Running a marketing campaign", stage 1, and "Committing profit-share funds to marketing and R&D", stage 1, the Profit participation steward and the Product marketer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -109,5 +112,5 @@ Product Team journeys (from the graph):
 6. **Whether marketing goals must be agreed before the fund is committed**, and whether goals must fit what the fund pays for (Marketing goal setting, open question 5).
 7. *Settled* (Management 7): a commitment, once made, is reopened only by the team's consensus.
 8. **No Finance → Go-to-Market funding row at domain level**: the only domain-level funding row is "Finance → Product Evolution … (and marketing)". Parked for the Product Team context map.
-9. **A nil share or a loss** leaves no marketing portion (Product Team domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of positive period profit whose first value is set at the first operating budget. What happens to a held share is still open.
+9. **A nil share or a loss** leaves no marketing portion (Product Team domain map, open question 4). Settled in part (fourth open register, C-04 and P-37, The Board, 11 December 2026; draft): profit for sharing is the product P&L's operating profit less a reserve share, with losses carried forward; the reserve is a percentage of positive period profit whose first value is set at the first operating budget. A held share is carried into the team's next allocation and split by consensus (fifth open register, P-28 option A); the time limit after which it lapses to the company is not set.
 10. The roles are candidates; who holds them is a role question, parked in the Management domain map's open questions.

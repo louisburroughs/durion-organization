@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/vendor-dependency-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/vendor-dependency-advice]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -29,27 +30,25 @@ sources:
 
 Advising a Product Team on spotting the vendors its product cannot run without and on preparing for the loss of one: a fallback source, the return of its data and a planned way out. The advice is handed to the team; the team decides what to prepare and what to do, and the exit plan is the team's own.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: proposal` in the graph: the capability itself is a proposal, not taken from the domain map). It is written for the journey *Exiting or replacing a team vendor* (`pt:journey/team-vendor-exit`, stage 2). `bss:journey/vendor-dependency-preparation` was read for where the capability starts and what it draws on. What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for the journey *Preparing a team for the loss of a critical vendor* (`bss:journey/vendor-dependency-preparation`, stages 1 and 3). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
-Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet"; it does not name dependency or exit preparation, which is why the graph marks the capability a proposal (Open questions, 1). (A subdomain says where the responsibility sits; it does not act.)
+Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance, renewals and exit (including exit and data-return terms), and on the security requirements vendors must meet. On request, supplier-risk guidance and a checklist for a team's own vendor contract; the team makes and keeps its own result". (A subdomain says where the responsibility sits; it does not act.)
 
 The graph relates the capability to three other places:
 
 - **Purchasing & outside services** (Product Team, Finance), "management of its own vendors; destination of the advice and the decision on what to prepare". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has one row of its own to a Product Team for supplier-risk guidance and the checklist (open register bss-022: "Vendor management advice", on request, for a team's own vendor contract, out to the team, carried through this capability with Vendor security requirements guidance for the security part; the row is drawn in both context maps by the cartographer; the existing row "sourcing and vendor advice" is left as it is). The Product Team's contract for Team vendor exit planning takes this advice as an input over that row, "when the team asks for it".
-- **Procurement** (Management Team, Shared Operations), "supplier risk and exit planning for vendors every product depends on". No context-map row joins Vendor management advice and Procurement (Open questions, 5).
-- **Contract support** (Legal, Business Support), "drafting of the exit and data-return terms in the vendor contract". The Business Support context map's row "vendor contracts" joins Sourcing & purchasing advice and Contract support; no row joins Vendor management advice and Contract support (Open questions, 6).
+- **Procurement** (Management Team, Shared Operations), "supplier risk and exit planning for vendors every product depends on". No context-map row joins Vendor management advice and Procurement (Open questions, 4).
+- **Contract support** (Legal, Business Support), "drafting of the exit and data-return terms in the vendor contract". The Business Support context map's row "vendor contracts" joins Sourcing & purchasing advice and Contract support; no row joins Vendor management advice and Contract support (Open questions, 5).
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`).
 - **Contributing:** Sourcing advisor (`bss:role/sourcing-advisor`), "Identification of fallback sources"; Vendor security liaison (`bss:role/vendor-security-liaison`), "Data-return and exit expectations from the security and privacy policies".
-- **On the team's side, at stage 2 of the journey:** the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`) and the Team finance steward (`pt:role/team-finance-steward`), with Team vendor exit planning. The stage names the Sourcing advisor on the Business Support side and not the Vendor relationship advisor (Open questions, 10).
-
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can map critical vendors and draft fallback and exit plans; judging what a product cannot run without needs a person's review." Under this mode the advice is prepared by AI and reaches the team only after the accountable role has approved it. The approval is of the advice, never of the team's plan or decision. That is a proposal in the graph, not a decision.
 
@@ -58,8 +57,6 @@ The mode reason speaks of drafting "fallback and exit plans". The vendor exit pl
 ## Starts when
 
 A Product Team asks for advice on a vendor its product depends on. `bss:journey/vendor-dependency-preparation` gives the trigger: "A team takes on a vendor its product depends on, or reviews its dependencies".
-
-In `pt:journey/team-vendor-exit` the trigger is later and harder: "A team vendor fails, announces the end of a service or model, or the team decides not to renew". The capability is used at stage 2, "Activation of the exit plan and choice of replacement", after notice of the failure or service end (stage 1). The graph's description is of preparing for a loss; what the advice covers once the loss has come is taken here only as far as that description reaches: a fallback source, the return of the team's data and a planned way out (Open questions, 3).
 
 ## Ends when
 
@@ -82,11 +79,11 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- What makes a vendor one the product "cannot run without", and who determines it (Open questions, 7).
-- What the advice is prepared from, and how each fact reaches Vendor management advice (Open questions, 8).
-- What the security and privacy policies expect on data return and exit (Open questions, 9).
-- What follows when the Vendor relationship advisor does not accept the prepared advice (Open questions, 11).
-- A request from a team that is not a Product Team (Open questions, 12).
+- What makes a vendor one the product "cannot run without", and who determines it (Open questions, 6).
+- What the advice is prepared from, and how each fact reaches Vendor management advice (Open questions, 7).
+- What the security and privacy policies expect on data return and exit (Open questions, 8).
+- What follows when the Vendor relationship advisor does not accept the prepared advice (Open questions, 9).
+- A request from a team that is not a Product Team (Open questions, 10).
 
 ## Rules it depends on
 
@@ -100,7 +97,6 @@ No new rule is written with this entry. No recorded source states that a team mu
 
 ## Used by
 
-- `pt:journey/team-vendor-exit`, stage 2, "Activation of the exit plan and choice of replacement"
 - `pt:journey/team-vendor-review-and-renewal`, stage 2
 - `bss:journey/vendor-dependency-preparation`, stages 1 and 3
 - `bss:journey/vendor-failure-advice`, stage 4
@@ -123,17 +119,15 @@ Nothing in the Business Support or Management RAG covers supplier concentration 
 
 ## Open questions
 
-1. **Whether the capability exists.** It is `basis: proposal`: the domain map's wording for Vendor management advice does not name dependency, fallback or exit preparation. Until the steward agrees it, everything here is a proposal. Needs agreement from `pt-finance` (whose Team vendor exit planning does the assessing and planning) and `mgmt-shared-operations`.
-2. **Settled: advice only.** Business Support hands over advice; Team vendor exit planning drafts and approves the team's own dependency and exit plans (Finance 15).
-3. **Settled in part: the way out once the loss has come.** Renewal and exit advice covers a vendor already failing (Finance 15). The graph still uses this capability at stage 2 of `pt:journey/team-vendor-exit` and stage 4 of `bss:journey/vendor-failure-advice`, beside Renewal and exit advice; whether it leaves those stages is a graph change not made here.
-4. **Settled: the row from Vendor management advice to a Product Team** (open register bss-022, confirmed 9 December 2026). One row, "Vendor management advice": supplier-risk guidance and checklist, on request, for a team's own vendor contract, out to the team, carried through this capability (and `bss:capability/vendor-security-requirements-guidance` for the security part). The row "Sourcing & purchasing advice" is left as it is; the Product Team map's receiving row gets the same words (`pt:capability/team-vendor-management`, advice only; `pt-finance` stands aside). The cross-domain contract for the row is [`vendor-management-to-purchasing-outside-services-vendor-management-advice`](../contracts/vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (second open register bss2-051). The rest of this capability's advice (a fallback source, the return of data, a planned way out) still travels on "sourcing and vendor advice".
-5. **No context-map row joins Vendor management advice and Procurement (Management Team).** The graph relates the two; how a team, or this capability, learns that a vendor is one every product depends on is not recorded (the same question is open as `bss.undecided.shared-vendor-pointer-source` and `mgmt.undecided.shared-vendor-not-defined`). `mgmt:journey/supplier-exit` uses this capability at its stage 1, for a vendor the Management Team holds; whether the advice is given to Procurement at all is Open question 12. Needs agreement from `mgmt-shared-operations`.
-6. **No context-map row joins Vendor management advice and Contract support.** Whether exit and data-return expectations pass to Contract support directly, or only through the team with its own contract request, is not recorded. Needs agreement from `bss-legal`.
-7. **What "cannot run without" means.** No source says what makes a vendor critical to a product or who determines it; the graph's mode reason leaves the judgement to "a person's review". The Product Team's contract has the same question open ("What a dependency assessment tests"). The team's SRE and Key dependency tracking hold what the product's reliability depends on; no row carries it here.
-8. **What the advice is prepared from.** No context-map row carries the team's vendor record, its contract or its dependency list to Vendor management advice, and "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap). Meanwhile the team states them itself.
-9. **Data-return and exit expectations.** The Vendor security liaison contributes them "from the security and privacy policies". Which policy states them is not recorded; the context-map row "vendor security requirements" (Security policy & risk to Vendor management advice) carries the published vendor security requirements, and whether they include data return is not recorded. The advice may state a published requirement as published and may not set, change or waive one. Needs agreement from `bss-data-management-security`.
-10. **The role at stage 2.** The journey names the Sourcing advisor (a contributing role) and not the Vendor relationship advisor (the accountable role) on the Business Support side.
-11. **The approval.** What the Vendor relationship advisor's approval covers, and what follows a refusal beyond preparing the advice again, is not recorded. In `pt:journey/team-vendor-exit` the trigger is a failure; whether an approval before the advice reaches the team suits an urgent case is not recorded either.
-12. **Which teams may ask.** The graph's description names a Product Team; `mgmt:journey/supplier-exit` uses the capability for a Management Team vendor. Needs agreement from `mgmt-shared-operations`.
-13. **Personal data.** The advice names the kinds of data a vendor holds for the team, never the data. Where those kinds include personal data, what the advice may say about its return is for Privacy & data protection; and whether a vendor can be an individual is not recorded.
-14. **Whether the advice is recorded, where and for how long** (Records management & retention); the service level (service catalog); the candidate role names.
+1. **Settled: advice only.** Business Support hands over advice; Team vendor exit planning drafts and approves the team's own dependency and exit plans (Finance 15).
+2. **Settled: the way out once the loss has come.** Renewal and exit advice covers a vendor already failing (Finance 15). The graph still uses this capability at stage 4 of `bss:journey/vendor-failure-advice`, beside Renewal and exit advice.
+3. **Settled: the row from Vendor management advice to a Product Team** (open register bss-022, confirmed 9 December 2026). One row, "Vendor management advice": supplier-risk guidance and checklist, on request, for a team's own vendor contract, out to the team, carried through this capability (and `bss:capability/vendor-security-requirements-guidance` for the security part). The row "Sourcing & purchasing advice" is left as it is; the Product Team map's receiving row gets the same words (`pt:capability/team-vendor-management`, advice only; `pt-finance` stands aside). The cross-domain contract for the row is [`vendor-management-to-purchasing-outside-services-vendor-management-advice`](../contracts/vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (second open register bss2-051). The rest of this capability's advice (a fallback source, the return of data, a planned way out) still travels on "sourcing and vendor advice".
+4. **No context-map row joins Vendor management advice and Procurement (Management Team).** The graph relates the two; how a team, or this capability, learns that a vendor is one every product depends on is not recorded (the same question is open as `bss.undecided.shared-vendor-pointer-source` and `mgmt.undecided.shared-vendor-not-defined`). `mgmt:journey/supplier-exit` uses this capability at its stage 1, for a vendor the Management Team holds; whether the advice is given to Procurement at all is Open question 10. Needs agreement from `mgmt-shared-operations`.
+5. **No context-map row joins Vendor management advice and Contract support.** Whether exit and data-return expectations pass to Contract support directly, or only through the team with its own contract request, is not recorded. Needs agreement from `bss-legal`.
+6. **What "cannot run without" means.** No source says what makes a vendor critical to a product or who determines it; the graph's mode reason leaves the judgement to "a person's review". The Product Team's contract has the same question open ("What a dependency assessment tests"). The team's SRE and Key dependency tracking hold what the product's reliability depends on; no row carries it here.
+7. **What the advice is prepared from.** No context-map row carries the team's vendor record, its contract or its dependency list to Vendor management advice, and "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap). Meanwhile the team states them itself.
+8. **Data-return and exit expectations.** The Vendor security liaison contributes them "from the security and privacy policies". Which policy states them is not recorded; the context-map row "vendor security requirements" (Security policy & risk to Vendor management advice) carries the published vendor security requirements, and whether they include data return is not recorded. The advice may state a published requirement as published and may not set, change or waive one. Needs agreement from `bss-data-management-security`.
+9. **The approval.** What the Vendor relationship advisor's approval covers, and what follows a refusal beyond preparing the advice again, is not recorded.
+10. **Which teams may ask.** The graph's description names a Product Team; `mgmt:journey/supplier-exit` uses the capability for a Management Team vendor. Needs agreement from `mgmt-shared-operations`.
+11. **Personal data.** The advice names the kinds of data a vendor holds for the team, never the data. Where those kinds include personal data, what the advice may say about its return is for Privacy & data protection; a vendor may be one person, a sole trader, recorded by trading name only, with privacy requirements applying (The Board, C-02, bss5-061).
+12. **Whether the advice is recorded, where and for how long** (Records management & retention); the service level (service catalog); the candidate role names.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/vacancy-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/vacancy-definition]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -21,7 +22,7 @@ sources:
 
 Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. It is the Management Team's step between agreeing to open a vacancy of its own and looking for candidates.
 
-This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Management Team's own. Nothing here is agreed until its steward approves it.
+This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Management Team's own.
 
 ## Where it sits
 
@@ -31,13 +32,13 @@ The graph relates the capability to no other subdomain.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team membership steward (`mgmt:role/management-membership-steward`).
 - **Contributing:** the graph names none for this capability.
 - **In the hiring journey, stage 3:** Management Team membership steward, Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`) and People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) are the stage's roles.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
 
@@ -76,7 +77,7 @@ Other Management Team capabilities it meets. The graph holds no typed edge from 
 
 Where the slot leaves a point to the team:
 
-- **A consensus to open the vacancy that the team cannot reach.** For the Management Team's own hires: Business Support coaches the team through it and, if that does not resolve it, the matter goes to the CEO or the CTO; what the CEO or the CTO decides is direction to the team, and no vacancy is opened on it alone (Management domain map, Decisions from review, 5 December 2026; slot entry, Exceptions). The context map carries the coaching ("Coaching through the Management Team's own deadlocks").
+- **A consensus to open the vacancy that the team cannot reach.** For the Management Team's own hires: Business Support coaches the team through it and, if that does not resolve it, the matter goes to the CEO or the CTO; if that does not resolve it, the CEO's or the CTO's answer, or the board's, binds the team on opening the vacancy (The Board, L-29a, 11 December 2026; Management domain map, Decisions from review, 5 December 2026; slot entry, Exceptions). This is the Management Team's own case only: for the other teams the Management Team's decision on opening a vacancy is input (The Board, round 5b, 15 December 2026). The context map carries the coaching ("Coaching through the Management Team's own deadlocks").
 - **Across the domain boundary.** The hiring procedures and the role and pay frameworks are kept in Talent acquisition, in the Management Team's Human Resources domain. No context-map row carries them to the Management Team's own Membership & hiring; the cross-domain contract `talent-acquisition-to-membership-hiring-procedures-and-hires` covers Product Teams only (slot entry, Differences, 5). The same holds for the role's requirements going to Business Support's Candidate screening support.
 
 ## Recorded differences

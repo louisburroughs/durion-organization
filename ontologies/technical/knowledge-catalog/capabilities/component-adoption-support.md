@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/component-adoption-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/component-adoption-support]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reusable frameworks & components; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "Production operations" and "Billing"; Decisions from review, "Who records the third-party and open-source components products ship?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product engineering | frameworks, standard billing integration | Into the Product Team")
   - ontologies/product-team/domain-models/journey-map.md (Keeping shipped components and dependencies current, stage 3)
   - ontologies/technical/domain-models/journey-map.md (Shared component from intake to retirement, stages 3 and 5)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and role, basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability and role, basis "proposal")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/one-standard-billing-service-for-every-product
@@ -37,13 +38,13 @@ What reaches the Product Teams from this subdomain is recorded in both teams' co
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`).
 - **Contributing:** none is recorded in the graph for this capability.
 - **On the adopting side:** Product engineer (`pt:role/product-engineer`), named with this capability in stage 3 of `pt:journey/component-and-dependency-upkeep` ("Product engineer, Component maintainer (Technical Team)").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "AI can write documentation and answer most embedding and upgrade questions; a person steps in only for hard cases." What counts as a hard case is not recorded (Open questions 2).
 
@@ -82,6 +83,7 @@ Not settled; each is an open question:
 - [There is one register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft), points 1 and 3.
 - [There is one standard billing service for every product](../policies/one-standard-billing-service-for-every-product.md) (Technical Team, draft), point 1.
 - [The team records the components its product ships](../../../product-team/knowledge-catalog/policies/team-records-the-components-its-product-ships.md) (Product Team, draft).
+- [Engineering principles: architecture](../policies/engineering-principles-architecture.md) (accepted), EP-ARC-08.
 - No law is stated. The RAG holds no source on licence terms that attach to documentation or to help in embedding a component (see the notes' evidence needed).
 
 ## Used by

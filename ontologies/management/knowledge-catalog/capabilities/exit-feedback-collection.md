@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/exit-feedback-collection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/reward-and-retention-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/exit-feedback-collection]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent retention and Organizational well-being; "Personal data stays inside this domain"; Decisions from review, "Where is a team member's resignation handled?")
@@ -18,32 +19,30 @@ sources:
 
 # Exit feedback collection
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 Gathers the reasons people give for leaving and feeds them into retention work.
 
 No law is stated here: the RAG holds no source on asking a person who leaves for their reasons, or on what may be kept of the answer.
 
 ## Where it sits
 
-Talent retention subdomain, Human Resources domain, Management Team (graph, `part_of`). A subdomain says where the responsibility lives; it does not act. The domain map's Talent retention row ("Keeping people: pay and reward decisions within the published pay rates ... informed by engagement signals") does not name exit feedback; the placement is the graph's proposal.
+Talent retention subdomain, Human Resources domain, Management Team (graph, `part_of`). A subdomain says where the responsibility lives; it does not act. The domain map's Talent retention row ("Keeping people: pay and reward decisions within the published pay rates ... informed by engagement signals") does not name exit feedback.
 
 From the graph's `relates_to` edges: the signal of a departure comes from Employment & separation during offboarding; the feedback goes on to Organizational well-being as an engagement signal.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`).
 - Contributing: Employment and separation officer ("Signal of each departure during offboarding"); Well-being and safety coordinator ("Use of the feedback as an aggregate engagement signal").
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-autonomous, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: AI can gather and summarise leavers' reasons within set limits; a person should be available where a leaver prefers to talk. The "set limits" are not recorded anywhere; see Open questions.
 
 ## Starts when
 
-A departure is signalled from offboarding (graph: "signal of a departure during offboarding"). In `mgmt:journey/voluntary-separation` that is a resignation or retirement that the member's team has passed on to Employment & separation; exit feedback is stage 6.
+A departure is signalled from offboarding (graph: "signal of a departure during offboarding"). In `mgmt:journey/voluntary-separation` that is a resignation or retirement that the member's team has passed on to Employment & separation; exit feedback is stage 5, before access is recovered at stage 6.
 
 ## Ends when
 
@@ -55,6 +54,7 @@ Settled by a recorded statement:
 
 - What a person said stays inside Human Resources: "Personal data stays inside this domain" (Management domain map). Outside Human Resources, people-risk signals are aggregate only, "never individual data" (domain map, Organizational well-being; context map, Organizational well-being to Enterprise risk).
 - Exit feedback is voluntary: the person may decline. It sits beside offboarding, not in it, and is asked before access is recovered. Teams receive aggregates only, never what one person said (steward survey Human Resources 4).
+- No aggregate covers fewer than 5 people; feedback is merged across periods or teams until a group reaches 5, else withheld with the reason sent to Enterprise risk (P-15; fourth open register, mgmt4-047 (a)).
 
 Stated in the graph only (candidate):
 
@@ -65,7 +65,6 @@ Not settled; each is an open question:
 
 - Whether a person who declines is asked again.
 - The person leaves by termination or in a collective separation, or has died. Only the resignation and retirement journey uses the capability.
-- So few people leave that an aggregate would still point to one person, and so what a team may receive.
 - What the person says is a complaint about conduct or pay, which is received in Employment & separation (domain map).
 
 ## Rules it depends on
@@ -79,7 +78,7 @@ No catalog policy or invariant covers exit feedback. Recorded statements it rest
 
 ## Used by
 
-- `mgmt:journey/voluntary-separation`, stage 6, "Exit feedback".
+- `mgmt:journey/voluntary-separation`, stage 5, "Exit feedback".
 - `mgmt:journey/engagement-and-retention-review`, stage 2, "Gathering of exit feedback".
 - The Technical Team's journey map: `tech:journey/departure-during-development`, stage 3, "Learning from the departure", and `tech:journey/member-resignation`, stage 2, "Passing of the resignation to Employment & separation".
 - The Business Support and Product Team journey maps name it as what a member's resignation leads to.
@@ -97,7 +96,7 @@ This entry was written for the first journey; the others are listed from the gra
 ## Open questions
 
 1. **Closed** (steward survey Human Resources 4): beside [Offboarding](offboarding.md), not part of it.
-2. **Closed** (steward survey Human Resources 4): asked before access is recovered. `mgmt:journey/voluntary-separation` still puts exit feedback at stage 6, after access removal at stage 5; the reorder is listed for the graph in the knock-on notes.
+2. **Closed** (steward survey Human Resources 4): asked before access is recovered.
 3. The "set limits" within which AI gathers and summarises: what may be asked, what may be kept, and what a person reviews afterwards. Not recorded; the capability's mode rests on them.
 4. A person may decline (steward survey Human Resources 4); whether a person is asked again is open.
 5. Which departures it covers: a termination, a collective separation and a death are not in any journey that uses it.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-process-improvement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-process-improvement]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -20,9 +21,7 @@ sources:
 
 # Team process improvement
 
-Measuring and improving the Management Team's own working processes (graph description). In the journey *Kaizen and gemba walk* it is where the Management Team's carried-out process changes are available to be collected and shown to the other teams (stage 1, "Collection of improvements to show").
-
-Nothing here is agreed until its steward approves it.
+Measuring and improving the Management Team's own working processes (graph description).
 
 ## Where it sits
 
@@ -36,13 +35,13 @@ The one context-map row touching Project management is with the Business Support
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team work coordinator (`mgmt:role/management-work-coordinator`).
 - **Contributing:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`): "Facilitation of the team's decision on which process changes to adopt".
 - **In `bss:journey/kaizen-gemba-walk`, stage 1:** the Management Team work coordinator, beside Business Support's improvement walk host (`bss:role/improvement-walk-host`) and the other teams' work coordinators.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, secondary **AI-autonomous**; provider **in-house**. Reason given there: "Measurement can run unattended, but choosing and adopting changes to how members work needs their own agreement." *Proposed:* reading measurements may run with no person present; an AI agent may help a person draft a proposed change; no AI agent proposes, adopts or records a change on its own.
 
@@ -64,12 +63,11 @@ Settled by a source:
 - **The team decides.** A process change is the team's only when the team adopts it by consensus (graph mode reason and edge to Consensus decisions & escalation; `mgmt:catalog/contract/common-consensus-decision-making`, guarantees 1 and 2; `pt:catalog/invariant/consensus-not-voting`). A measurement, a proposal or a draft made with AI help changes nothing.
 - **An improvement seen at a walk is not adopted by being shown.** Each team decides for itself what to adopt (`bss:journey/kaizen-gemba-walk`, outcome and stage 4 gap "There is no central quality function; adoption is each team's own decision").
 - **Own processes only; no central quality function.** The capability neither decides nor approves another team's process changes (domain map, Decisions from review).
-- **A deadlock follows the Management Team's own route.** Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain and the weight of the matter (domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?"; `mgmt:catalog/capability/own-deadlock-handling`). There is no weight test: every matter coaching did not resolve may be referred, and weight only decides who answers (third open register P-28; fifth open register mgmt5-079).
+- **A deadlock follows the Management Team's own route.** Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the subject (no weight test: P-28, P-10) (domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?"; `mgmt:catalog/capability/own-deadlock-handling`). There is no weight test: every matter coaching did not resolve may be referred, and weight only decides who answers (third open register P-28; fifth open register mgmt5-079).
 - **Improving is not planning or allocating.** The work a change needs is planned in Team work planning; allocating responsibilities sits in Responsibilities & TMLUs (domain map; `mgmt:journey/mgmt-process-improvement`, stage 3).
 
 Not settled; each is an open question:
 
-- Whether an outcome the CEO or the CTO decides on a deadlocked process change is carried out as it stands or returns to the team (open question 3).
 - What the team's processes are measured by, and how often (open question 1).
 - Whether a measure may show an individual member's work (open question 2).
 
@@ -82,8 +80,7 @@ No catalog entry yet states "each team improves its own processes; there is no c
 
 ## Used by
 
-- `bss:journey/kaizen-gemba-walk`, "Kaizen and gemba walk", stage 1, Collection of improvements to show.
-- Not taken through phase 5 yet: `mgmt:journey/mgmt-process-improvement` (stages 1 and 2).
+- `mgmt:journey/mgmt-process-improvement`, stages 1 and 2.
 
 ## Specification
 
@@ -101,7 +98,7 @@ None by design: the capability deals in the team's processes and process changes
 
 1. **Measures and cadence.** No source says what the Management Team's processes are measured by or how often; nor how often walks happen (`bss:journey/kaizen-gemba-walk`, stage 1 gap).
 2. **Measures that name a member.** Whether a process measure may show an individual member's work, and what an AI agent reading measures may see.
-3. **A deadlocked process change decided by the CEO or the CTO.** For hiring, the outcome is direction to the team (decision of 5 December 2026); for other matters no source says whether it is carried out as it stands (`mgmt:catalog/capability/own-deadlock-handling`, open question 3).
+3. Settled (mgmt-085): a process change fits no subject, so the CEO's or the CTO's answer is direction and the team must reach consensus.
 4. **Which changes are shown.** Whether every adopted change is offered for a walk, or the team chooses what to show, is not recorded.
 5. **The company-wide decision is in no catalog.** Which team's catalog should hold "each team improves its own processes; there is no central quality function" as a policy is for the steward.
 6. **Whether "no change needed" is a recorded outcome** of a measurement.

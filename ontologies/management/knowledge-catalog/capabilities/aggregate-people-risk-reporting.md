@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/aggregate-people-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/aggregate-people-risk-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -27,14 +28,14 @@ Organizational well-being subdomain, Human Resources domain, Management Team. (A
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`: aggregate complaint trends, never individual cases); Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`: aggregate retention-risk trends).
 - On the receiving side: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), accountable for the enterprise risk register.
 - This capability leaves stage 5 of `mgmt:journey/mgmt-key-person-dependency`: a team's residual key-person dependency goes into the team's own risk report (third open register, mgmt3-025 (b); D-04).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can compile the aggregate report; a person approves each one to confirm no individual can be identified.
 

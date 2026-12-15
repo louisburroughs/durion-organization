@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/period-close
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/period-close]
 sources:
   - "ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Responsibilities confirmed in review, \"The books: per-team and consolidated accounts, the period close and financial statements\")"
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - mgmt:catalog/contract/team-and-consolidated-bookkeeping
   - mgmt:catalog/contract/funding-envelope-accounting
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-37)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
@@ -29,12 +30,12 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Billing operations specialist (cut-off of billing and collection data for the period); Payables specialist (cut-off of payables, expenses and card spend for the period); Treasurer (bank and cash reconciliation for the period).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI runs reconciliations and accruals; a role holder must approve the close because it makes the figures final.
 
@@ -62,12 +63,12 @@ Not settled; each is an open question:
 - What a financial period is (its length) and by when it is closed.
 - What must be complete before a close may be proposed (the cut-offs, the reconciliations, the provisions and asset entries, the allocation of shared costs).
 - How a team's accounts are closed for good when its product is retired, sold or spun off.
+- Whether a closed period can be reopened, and by whom.
 
 Settled by the steward survey (7 December 2026):
 
 - Profit participation of a product that ends is settled to its end date; late or unattributed money waits in a suspense account (Finance & Investor Relations 7). Supplier invoices and receipts received within 90 days after the end go to the closing accounts, and the team's participation is finalised after that window (The Board, P-37, third open register, draft, "needs evidence").
 - A period locks only when every fraud alert is cleared or carried forward with a reason (Finance & Investor Relations 9).
-- Whether a closed period can be reopened, and by whom.
 
 ## Rules it depends on
 

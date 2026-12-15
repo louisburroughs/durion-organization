@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/capital-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/capital-allocation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Decisions from review, the corporation's own capital spending)
   - ontologies/management/domain-models/context-map.md (section 1, links of Capital planning; section 2, Strategy & Governance to Finance & Investor Relations)
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
@@ -27,13 +28,13 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Treasurer (`mgmt:role/treasurer`).
 - Contributing: Portfolio steward (investment cases from the product portfolio as input to the funding envelopes); Management Team budget steward (liaison on retained funds and the corporation's own capital spending plan); Financial controller (actuals and spend against envelopes from the books).
 - In the journey *Setting the people strategy and workforce plan*, the People and pay framework steward takes in the funding envelopes at stage 1 (journey map). No context-map row carries them to Human Resources; see Open questions.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: deciding where capital goes is a judgement a role holder is accountable for; AI supplies the scenarios and figures.
 

@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/regulatory-filings-and-inspections
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/regulatory-filings-and-inspections]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; New investor relations; Tax & statutory filings; Decisions from review, who leads a government inquiry or audit)
   - "ontologies/management/domain-models/context-map.md (section 1, Compliance to New investor relations; section 3, External parties: Regulators & government agencies and Compliance; Securities regulators and New investor relations)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 6; mgmt:journey/regulatory-filing; mgmt:journey/regulatory-inspection; mgmt:journey/government-inquiry-response, stage 1)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/signing-authority-kept-in-governance
@@ -25,13 +26,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: none recorded in the graph.
 - In `mgmt:journey/capital-raise`, stage 6, the journey names the Investor relations officer (Offering filings) beside the Compliance officer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: AI can prepare routine filings; a person approves each and may have to sign, which may be required by law (jurisdiction to check).
 
@@ -68,7 +69,7 @@ Not settled; each is an open question:
 - [Obligations are published once, for every domain](../policies/obligations-published-once-for-every-domain.md) (Management Team, draft): the filings that fall due are identified from the published obligations (`mgmt:journey/regulatory-filing`, stage 1).
 - [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft).
 - [The list of who may bind the company is kept in Governance](../policies/signing-authority-kept-in-governance.md) (Management Team, draft): whoever signs a filing is on that list. Who signs is not recorded.
-- "Compliance always leads [a government inquiry or audit] and is the single point of contact" (Management domain map, Decisions from review). Recorded; no catalog entry states it yet, and writing it belongs with `mgmt:capability/government-inquiry-response`.
+- "Compliance always leads [a government inquiry or audit] and is the single point of contact" (Management domain map, Decisions from review). Stated in [Compliance leads every government inquiry or audit as the single point of contact](../policies/compliance-leads-every-government-inquiry.md).
 - No external constraint is linked. Which filings bind the corporation (Delaware and US federal law, and the law of each US state involved; in Canada, federal and provincial law) is not in the RAG, and no law is stated here.
 
 ## Used by

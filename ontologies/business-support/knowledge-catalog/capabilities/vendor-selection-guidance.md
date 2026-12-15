@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/vendor-selection-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/vendor-selection-guidance]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -25,11 +26,11 @@ sources:
 
 Guidance on the criteria and steps a team uses to choose a vendor. The guidance is handed to the team; the team applies it, or not, and chooses its vendor itself.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for two journeys: *Contracting an outside service provider* (`pt:journey/outside-service-contracting`, stage 2) and *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 4). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for two journeys: *Contracting an outside service provider* (`pt:journey/outside-service-contracting`, stage 2) and *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 4). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
-Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet". (A subdomain says where the responsibility sits; it does not act.)
+Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance, renewals and exit (including exit and data-return terms), and on the security requirements vendors must meet. On request, supplier-risk guidance and a checklist for a team's own vendor contract; the team makes and keeps its own result". (A subdomain says where the responsibility sits; it does not act.)
 
 The graph relates the capability to three other places:
 
@@ -39,13 +40,13 @@ The graph relates the capability to three other places:
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`).
 - **Contributing:** Sourcing advisor (`bss:role/sourcing-advisor`), "Hand-over of the shortlisted vendors and compared quotes"; Vendor security liaison (`bss:role/vendor-security-liaison`), "Security criteria in the selection checklist"; Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Upkeep of the vendor selection checklist".
-- **On the team's side:** the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), named with this capability at stage 4 of `bss:journey/recruiting-partner-engagement` and at stage 2 of `bss:journey/vendor-selection-advice`.
+- **On the team's side:** the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), named with this capability at stage 4 of `bss:journey/recruiting-partner-engagement` and at stage 5 of `bss:journey/vendor-selection-advice`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**; provider **in-house**. Reason given there: "Criteria and steps are standing guidance AI can tailor to a case; the team chooses the vendor and a role reviews the guidance periodically." Under this mode the guidance reaches the team without a prior review by a Business Support role, and the accountable role reviews it afterwards. That is a proposal in the graph, not a decision (Open questions, 7).
 
@@ -89,7 +90,7 @@ No new rule is written with this entry. No recorded source states what criteria 
 
 - `pt:journey/outside-service-contracting`, stage 2, "Vendor selection and security requirements"
 - `bss:journey/recruiting-partner-engagement`, stage 4, "Choice of partner by the team"
-- `bss:journey/vendor-selection-advice`, stages 1 and 2
+- `bss:journey/vendor-selection-advice`, stage 5
 - `bss:journey/vendor-security-assessment`, stage 5
 - `bss:journey/recruiting-partner-sourcing-advice`, stage 3
 - `bss:journey/external-coach-engagement`, stage 2

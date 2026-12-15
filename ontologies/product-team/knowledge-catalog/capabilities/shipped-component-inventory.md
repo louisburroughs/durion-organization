@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/shipped-component-inventory
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/shipped-component-inventory]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,8 +24,6 @@ sources:
 
 Recording which third-party and open-source components and versions the product ships, using the Technical Team's tooling. In the journey *Licence clearance of a third-party or open-source component* (`bss:journey/open-source-licence-clearance`) it shows the component a team wants to ship when licence advice is asked for (stage 1), and it is updated once the component is adopted (stage 4).
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product engineering**, in the Product Team's **Product Development** domain (`pt:subdomain/product-engineering`). The domain map's decision: "Who records the third-party and open-source components the product ships? **The Product Team**, using tooling from the Technical Team" ([policy](../policies/team-records-the-components-its-product-ships.md)).
@@ -36,13 +35,13 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product engineer (`pt:role/product-engineer`).
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): generation of the component inventory in the build pipeline.
 - **Named on stages 1 and 4 of the licence clearance journey:** Product engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** deterministic; **provider** in-house. Reason given: "The build tooling generates the component list from the code with no judgement; a role owns the tooling configuration."
 
@@ -97,9 +96,8 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Licence advice before shipping.** Settled (third open register, pt3-047, 10 December 2026): advice is optional, never a gate; the inventory marks "no licence advice on record" (contract guarantee 6). `pt.undecided.licence-advice-before-shipping` retires.
-2. **Hand-overs.** The rows to Security operations & incident response and to the Technical Team's register are drawn (Product Team context map lines 325 and 389), so `pt.undecided.shipped-component-inventory-handover-not-agreed` retires (third open register, pt3-047). No cross-domain contract carries either yet. A request for licence advice to Intellectual property support still has no row.
-3. **The tooling.** Which Technical Team tooling generates the inventory, and on which row it reaches the team.
-4. **What an entry holds** beyond component and version, for instance its licence or clearance status.
-5. **How long the inventory is kept**: the retention schedule sets no period.
-6. **Outside law** on disclosing the components a product ships, for instance to customers or under export control (US federal; Canada): no source in the RAG.
+1. **Hand-overs.** The rows to Security operations & incident response and to the Technical Team's register are drawn (Product Team context map, rows "Product engineering | Dependency-watch findings and shipped-component inventory" and "Product engineering | Shipped-component records, read for adoption"), so `pt.undecided.shipped-component-inventory-handover-not-agreed` retires (third open register, pt3-047). No cross-domain contract carries either yet. A request for licence advice to Intellectual property support still has no row.
+2. **The tooling.** Which Technical Team tooling generates the inventory, and on which row it reaches the team.
+3. **What an entry holds** beyond component and version, for instance its licence or clearance status.
+4. **How long the inventory is kept**: the retention schedule sets no period.
+5. **Outside law** on disclosing the components a product ships, for instance to customers or under export control (US federal; Canada): no source in the RAG.

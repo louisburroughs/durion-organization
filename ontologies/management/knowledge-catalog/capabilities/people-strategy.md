@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/people-strategy
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/people-strategy]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition; Decisions from review, people strategy and workforce planning)
@@ -26,19 +27,19 @@ The corporate themes and goals the strategy follows are set in Strategy (Strateg
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Reward and retention specialist (carrying of the strategy into pay and reward); Well-being and safety coordinator (carrying of the strategy into benefits and well-being programmes).
 - In the journey, the Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`) is the role at the stage where the Management Team agrees the strategy.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: strategy is a judgement the Management Team is accountable for; AI helps with analysis and drafting only.
 
 ## Starts when
 
-The corporate strategy or the product portfolio plan changes, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`). Funding envelopes are not taken in: the plan takes the portfolio's team capacity needs, not funding envelopes (steward survey Human Resources 15); the journey's trigger and stage 1 still name them. In that journey the drafting is stage 3, after the intake of corporate themes and portfolio plans (stage 1) and the collection of the teams' own staffing intentions (stage 2).
+The corporate strategy or the product portfolio plan changes, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`). Funding envelopes are not taken in: the plan takes the portfolio's team capacity needs, not funding envelopes (steward survey Human Resources 15). In that journey the drafting is stage 3, after the intake of corporate themes and portfolio plans (stage 1) and the collection of the teams' own staffing intentions (stage 2).
 
 ## Ends when
 

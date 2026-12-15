@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-terms-negotiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-terms-negotiation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review, customer credit and non-payment)
@@ -27,13 +28,13 @@ Sales & customer contracts subdomain, Go-to-Market domain, Product Team: "Winnin
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: Pricing steward (`pt:role/pricing-steward`): "Plans and prices the terms rest on".
 - In the journeys, the Contract counsel (`bss:role/contract-counsel`, Business Support Team) supports the negotiation at the team's request.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: agreeing terms binds Durion and depends on trust and accountability; AI prepares positions and checks them against set plans and prices.
 

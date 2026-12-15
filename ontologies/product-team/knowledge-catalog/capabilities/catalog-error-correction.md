@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/catalog-error-correction
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/catalog-error-correction]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -30,8 +31,6 @@ sources:
 
 The team can correct an approved catalog entry found to be wrong, and tell everything that relies on it (contracts, the product's AI agent tools, support answers, help content) what was wrong and since when (graph description, meaning unchanged).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`): "The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact" (Product Team domain map). The subdomain says where the responsibility sits; it does not act.
@@ -47,13 +46,13 @@ Neither cross-domain contract lists a notice of what was wrong and since when in
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Catalog steward (`pt:role/catalog-steward`).
 - **Contributing:** Contract and tool curator (`pt:role/contract-and-tool-curator`), "Regeneration of contracts and MCP tools from the corrected rule"; Education content author (`pt:role/education-content-author`), "Correction of help content written from the wrong entry"; Product engineer (`pt:role/product-engineer`), "Correction of product behaviour built on the wrong entry".
 - **In the journeys, from other roles:** at stage 4 of `pt:journey/ai-agent-misbehaviour` ("Finding the cause: rule, tool exposure or model"), the Catalog steward with the Contract and tool curator and the Product engineer. In `pt:journey/catalog-error-correction`, the Support specialist reports the suspected error (stage 1) and the Practitioner researcher and Domain modeler confirm it against evidence with the Catalog steward (stage 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the correction and notify everything that relies on the entry; a role holder approves the corrected meaning and the notice." The graph names no approver beyond "a role holder"; the accountable role is the Catalog steward (Open questions, 1).
 

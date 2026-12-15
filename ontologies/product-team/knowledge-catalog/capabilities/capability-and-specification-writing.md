@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/capability-and-specification-writing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/capability-and-specification-writing]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -27,13 +28,13 @@ Contracts & MCP tool catalog subdomain, Product Ontology domain, Product Team (P
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract and tool curator (`pt:role/contract-and-tool-curator`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`), "placement of each capability in its subdomain"; Product engineer (`pt:role/product-engineer`), "source stories and the tests that run the acceptance criteria"; Catalog steward (`pt:role/catalog-steward`), "preparation of specifications for approval".
 - In `pt:journey/existing-product-ontology-build`, stage 12, the Specification practice coach (Technical Team) is also named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI groups stories and writes traceability records and Gherkin specifications well; a role holder approves each specification's acceptance criteria."
 

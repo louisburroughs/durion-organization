@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/technical-standards-approval
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/technical-standards-approval]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, "Does Standards belong with governance or shared services?", "Who owns AI governance?", "Who owns business continuity?", "Who proposes retiring an approved standard, and who decides an exception to one?"; Responsibilities confirmed in review, "Approving technical standards proposed by the Technical Team"; open question 6)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards
   - tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   - tech:catalog/contract/standards-proposal-drafting
@@ -37,17 +38,18 @@ Standards subdomain, Shared Operations domain, Management Team (domain map, Stan
 
 The graph relates it to the Technical Team's Technical standards subdomain ("proposal of the standards, and of the retirement of a standard, for approval") and to Governance ("source of the approval authority"; context map, section 1: Governance to Standards, "Approval of standards", "Standards carry governance authority").
 
-Sibling capabilities in Standards handle other kinds of standard and are not this one: AI agent standards approval and Backup and recovery requirements approval (review steps whose review is decided here; Shared Operations 1), Product-ontology guideline approval, and Regulatory requirements translation (working standards from Compliance's requirements). A team's request for an exception is decided in Standards exception and non-conformance handling (`mgmt:capability/standards-exception-and-non-conformance-handling`), not here.
+Sibling capabilities in Standards handle other kinds of standard and are not this one: AI agent standards review and Backup and recovery requirements review (review steps whose review is decided here; Shared Operations 1), Product-ontology guideline approval, and Regulatory requirements translation (working standards from Compliance's requirements). A team's request for an exception is decided in Standards exception and non-conformance handling (`mgmt:capability/standards-exception-and-non-conformance-handling`), not here.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on each proposed standard and retirement".
+- Contributing: Management consensus facilitator (`mgmt:role/management-consensus-facilitator`), the team record of the consensus decision (R-22).
 - On the other side, not in this capability: the Standards proposer (`tech:role/standards-proposer`) approves a draft as the Technical Team's proposal and submits it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can check a proposed standard for conflicts and impact, but approval binds every team, so a role holder decides each one.
 
@@ -59,7 +61,7 @@ The decision is taken in Standards by Management Team consensus with the CTO's a
 
 Standards receives a proposal from the Technical Team: a proposed standard or revision, approved by the Standards proposer and submitted on the row "proposed ⇄ approved standards (Standards)" (`tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards`), or a proposal to retire a standard, on the row "Proposals to retire a standard, and advice on a team's request for an exception" (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`).
 
-It also decides proposed AI agent requirements and product backup and recovery requirements, which reach it as the review prepared in AI agent standards approval or Backup and recovery requirements approval; those are review steps and decide nothing (decisions-steward-survey.md, Shared Operations 1).
+It also decides proposed AI agent requirements and product backup and recovery requirements, which reach it as the review prepared in AI agent standards review or Backup and recovery requirements review; those are review steps and decide nothing (decisions-steward-survey.md, Shared Operations 1).
 
 In `bss:journey/security-policy-lifecycle`, stage 4, the proposal is one into which the Technical Team has built a published security policy (`tech:capability/security-policy-incorporation`).
 
@@ -106,6 +108,9 @@ Laws: none is stated here. Where a standard must meet a regulatory obligation, t
 - `tech:journey/technical-standard-proposal`, stage 5, "Submission and decision in Standards".
 - `tech:journey/technical-standard-revision`, stage 3, "Decision on the revision in Standards".
 - `tech:journey/api-documentation-standard-revision`, stage 3, "Approval in Standards".
+- `tech:journey/ai-agent-requirements-proposal`, stage 3.
+- `tech:journey/agent-requirements-proposal`, stage 6.
+- `pt:journey/backup-and-recovery-assurance`, stage 2.
 
 ## Specification
 
@@ -119,11 +124,11 @@ Laws: none is stated here. Where a standard must meet a regulatory obligation, t
 
 1. **Who approves.** Decided (decisions-steward-survey.md, Shared Operations 1): Management Team consensus with the CTO's agreement, recorded in Standards with its reasons. Decided (The Board, R-22, third open register, 10 December 2026): the Standards steward records a Standards consensus decision, with the CTO's agreement; the consensus facilitator contributes the team record.
 2. **How a proposal is reviewed.** Decided (Shared Operations 2): no separate consultation; Product Teams are heard through the Technical Team's proposal, which records their comments.
-3. **The check against security policy and obligations.** Decided (Shared Operations 2): the check is required before Standards decides. Still open: no context-map row carries Business Support's security policies to Standards (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 3), and whether the check is a stage of its own in `mgmt:journey/technical-standard-approval` (stage 3) is for the graph.
+3. **The check against security policy and obligations.** Decided (Shared Operations 2): the check is required before Standards decides. Still open: whether the check is a stage of its own in `mgmt:journey/technical-standard-approval` (stage 3) is for the graph.
 4. **Security standards.** Whether a security standard written in Security policy & risk binds as a security policy, or only once incorporated into a technical standard approved here (same policy, open question 2; `bss:journey/security-policy-lifecycle`, stage 4).
 5. **After a return.** Decided (third open register, tech3-046, 10 December 2026): a returned proposal may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on resubmissions; one that does not answer each reason is declined (`tech.declined.resubmission-without-response-to-reasons`).
 6. **What a proposal holds,** including whether a retirement names a successor (`tech:catalog/contract/standards-proposal-drafting`, open question 4).
-7. **The retirement decision going back.** The retirement row is one-way, into the Management Team; how a refused retirement reaches the Technical Team, or the team that asked for it, is not carried by any row.
+7. **The retirement decision going back.** A returned proposal, a retirement proposal among them, goes back on the two-way row Technical Team to Standards; how a refused retirement reaches a team that asked for it is not recorded.
 8. **Working standards.** If the Technical Team proposes a working standard drawn from a regulatory requirement, whether its approval sits here or in Regulatory requirements translation (`mgmt.undecided.working-standard-drafting-route`).
 9. **When an approved standard binds**: on approval or on publication. The journey outcome names both together.
 10. **By when** Standards decides a proposal (cross-domain contract, open question 3).

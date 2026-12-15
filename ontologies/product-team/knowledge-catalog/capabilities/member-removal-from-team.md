@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/member-removal-from-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/member-removal-from-team]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -41,15 +42,15 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`).
 - **Contributing:** Consensus facilitator (`pt:role/consensus-facilitator`; "Facilitation and record of the removal decision"); TMLU steward (`pt:role/tmlu-steward`; "Reallocation of the removed member's responsibilities").
-- **In `mgmt:journey/termination`, stage 1, from the Management Team:** Employee relations investigator, Portfolio steward. In `pt:journey/member-removal`, stage 5: Employment and separation officer.
+- **In `mgmt:journey/termination`, stage 1, from the Management Team:** Employee relations investigator, Portfolio steward. In `pt:journey/member-removal`, stage 6: Employment and separation officer.
 
 The people who decide are the team's members. The graph has no role for "a member of the team" or for the member concerned (open question 8).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Removing a colleague needs the members' own judgement, accountability and confidentiality; AI should have no part in the decision."
 
@@ -72,11 +73,11 @@ Settled by a source:
 - **No AI agent takes part** (graph mode, a candidate), and no AI agent prepares the comparison of the member's commitments for the review (steward survey, Management 12).
 - **Resolution comes first.** A TMLU review or direct renegotiation is a condition before a removal is decided; Business Support's coaching stays offered and is never a condition (steward survey, Management 10).
 - **A personal stake.** A member with a personal stake in the removal declares it and stands aside (steward survey, Management other 18).
+- **A removal the team cannot agree on.** Settled: facilitation first, then the Management Team decides; a removal belongs to the team, so the decision binds it (K-03).
 
 Not settled; each is an open question:
 
 - Whether a removal leads to termination or to redeployment, and what the team passes to Employment & separation.
-- A removal the team cannot agree on.
 - What becomes of the removed member's TMLU record.
 
 ## Rules it depends on
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/termination`, "Terminating employment", stage 1, Referral of the case.
-- Not taken through phase 5 yet: `pt:journey/member-removal`, "Removing a member from the team", stages 2 and 5.
+- Not taken through phase 5 yet: `pt:journey/member-removal`, "Removing a member from the team", stages 1, 3 and 6.
 
 ## Specification
 
@@ -106,11 +107,11 @@ That members have raised that a named member should leave, the team's decision, 
 
 ## Open questions
 
-1. **No context-map row** carries a removal, or the employment question that follows one, from Membership & hiring to Employment & separation. The graph relation, `pt:journey/member-removal` (stage 5) and `mgmt:journey/termination` (stage 1) show a hand-over; the only rows from Membership & hiring to the Management Team are "hiring procedures & conditions ⇄ hires" and the resignation.
+1. **No context-map row** carries a removal, or the employment question that follows one, from Membership & hiring to Employment & separation. The graph relation, `pt:journey/member-removal` (stage 6) and `mgmt:journey/termination` (stage 1) show a hand-over; the only rows from Membership & hiring to the Management Team are "hiring procedures & conditions ⇄ hires" and the resignation.
 2. Settled; no longer open: **resolution before a removal.** A TMLU review or direct renegotiation is a condition; the removal is raised and recorded first, then reviewed (steward survey, Management 10 and 12). `pt:journey/member-removal` gains a raising stage (listed for the graph).
 3. **Whether the member concerned takes part in the consensus** (journey gap, stage 2). Settled: the conflict-of-interest rule requires a member with a personal stake to declare it and stand aside (steward survey, Management other 18). Settled (open register, pt-099): the member whose removal is decided is such a member: they declare the stake, stand aside and are heard first.
-4. **What a removal leads to.** "Whether a team removing a member from the team leads to termination or to redeployment is not decided" (`mgmt:journey/termination`, stage 1, gap); how a removed member finds another team is not defined (`pt:journey/member-removal`, stage 5, gap); the invariant's first open question is the same point.
-5. **A removal the team cannot agree on.** The recorded route for a failed consensus (Business Support's consensus facilitation, then escalation, the outcome returning the matter to the team) was decided for hiring decisions only.
+4. **What a removal leads to.** "Whether a team removing a member from the team leads to termination or to redeployment is not decided" (`mgmt:journey/termination`, stage 1, gap); how a removed member finds another team is not defined (`pt:journey/member-removal`, stage 6, gap); the invariant's first open question is the same point.
+5. **A removal the team cannot agree on.** Settled: facilitation first, then the Management Team decides; a removal belongs to the team, so the decision binds it (K-03).
 6. **The removed member's TMLU record.** Settled for the original: the team keeps it, and it goes to Governance only when a termination case starts, from the member's team (open register, confirmation 2, 9 December 2026); the hand-over is an operation of TMLU record keeping (`pt:catalog/contract/tmlu-record-keeping`, guarantee 9). Still open: what becomes of the record otherwise when a member is removed.
 7. **No policy entry states the delegation.** Whether a Product Team policy "the team may remove a member from the team" should be written, as for selection and exchanges.
 8. **Role question, parked:** who holds the Membership coordinator role, who coordinates when that role holder is the member concerned, and whether "member" needs a role of its own.

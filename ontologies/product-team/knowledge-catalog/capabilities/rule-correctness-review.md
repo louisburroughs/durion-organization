@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/rule-correctness-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/rule-correctness-review]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -26,8 +27,6 @@ sources:
 
 The team can review an approved rule against practitioner evidence and real cases, using the Technical Team's method, to confirm it is right in practice and not only consistent with the rest of the catalog (graph description, meaning unchanged).
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`): "The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact. Also reviewing that a rule is right, using the Technical Team's method" (Product Team domain map). The subdomain says where the responsibility sits; it does not act.
@@ -41,13 +40,13 @@ The graph relates the capability to two other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Catalog steward (`pt:role/catalog-steward`).
 - **Contributing:** Practitioner researcher (`pt:role/practitioner-researcher`), "Practitioner evidence and real cases to test the rule against"; Domain modeler (`pt:role/domain-modeler`), "Fit of the rule with the domain model".
 - **In the journeys:** at stage 2 of `pt:journey/catalog-error-correction` the same three roles; at stage 3 of `pt:journey/defect-resolution` the Catalog steward with the Product engineer (`pt:role/product-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Judging whether a rule is right in practice needs a person weighing real cases and practitioners' views; AI gathers and compares the evidence."
 

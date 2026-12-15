@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/certification-and-external-audits
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/certification-and-external-audits]
 sources:
   - 'ontologies/management/domain-models/domain-map.md (Shared Operations, Standards: "Only approved standards bind teams"; Decisions from review, "Does Standards belong with governance or shared services?"; "Does the Management Team get its legal advice in-house or from an outside expert service?" for the meaning of provider third-party; "How is a capability''s degree of automation recorded?")'
   - ontologies/management/domain-models/context-map.md (External parties, "Standards & certification bodies | Standards | Certifications, audits | Two-way"; External auditors rows; section 3, every external interface goes through an anti-corruption layer)
   - ontologies/management/domain-models/journey-map.md (Testing controls and closing shortfalls, stage 3; Gaining and keeping a certification, stages 1, 2 and 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "proposal"; roles and journeys)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/policy/outside-audit-arranged-in-governance
   - mgmt:catalog/contract/control-testing
@@ -36,13 +37,13 @@ What sits elsewhere, by the journeys that use it and recorded decisions:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; technical input to the choice of certifications and to audit evidence); Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; evidence from the workplace systems and asset register for audits).
 - In the journeys: the Chief executive officer at the decision to seek a certification (stage 1, with the gap that who decides is not set); the Corporate buyer at the engagement (stage 2); the Records manager (Business Support Team) at the audit (stage 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party (a certification body, which may be a person, AI or both). For a third-party capability the mode describes Durion's part in it (Management domain map, Decisions from review). Reason given in the graph: certification bodies and auditors bring independent expertise; a Durion role holder works closely with them, with AI gathering the evidence.
 
@@ -72,7 +73,6 @@ Following from the capability's candidate mode and provider (not a decision):
 
 Not settled; each is an open question:
 
-- The row that carries an audit's findings to Compliance: decided that they go there (Shared Operations 3), but no context-map row carries them yet.
 - The body does not take the audit, is late, or does not give an outcome.
 
 ## Rules it depends on
@@ -93,14 +93,14 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/certification-and-external-audits.md`](../contracts/certification-and-external-audits.md) (draft). No cross-domain contract was written: the certification bodies are an external party, and no context-map row carries records from Business Support or findings to Compliance.
+[`../contracts/certification-and-external-audits.md`](../contracts/certification-and-external-audits.md) (draft). No cross-domain contract was written: the certification bodies are an external party, no context-map row carries records from Business Support, and no cross-domain contract is written yet for the findings row to Compliance.
 
 ## Open questions
 
 1. **Who decides which certifications Durion pursues.** Decided (Risk & Compliance 9): the Management Team, on Standards' proposal. The journey also uses Strategic theme setting at that stage; no context-map row links Strategy to Standards.
 2. **Single point of contact.** Decided (Risk & Compliance 9): Standards deals with the certification body; Compliance receives the findings, a refusal or a loss as shortfalls.
 3. How a certification audit, the outside financial audit (Governance) and control testing (Compliance) divide one cycle (gap, *Testing controls and closing shortfalls*, stage 3). The context map connects external auditors to Governance, Compliance and Accounting & financial reporting, and certification bodies to Standards.
-4. **Findings to Compliance.** Decided (Shared Operations 3): certification findings go to Compliance. Still open: the only row between them runs from Compliance to Standards ("Regulatory requirements"); a row from Standards to Compliance is needed.
+4. **Findings to Compliance.** Decided (Shared Operations 3): certification findings go to Compliance. The row is drawn (Standards to Compliance, "Certification findings, refusal or loss, as shortfalls"); no cross-domain contract realizes it yet.
 5. **The certification body.** Decided (Shared Operations 7): chosen and bought, with its contract held, in Procurement. Still open: who signs the engagement (delegated signature limits not defined).
 6. How Business Support's records production supplies records for an audit (journey stage 4): no context-map row runs from Business Support to Standards for it.
 7. Which certifications Durion seeks or holds, and what each certification standard requires of its audits (surveillance and renewal), are not recorded; no certification standard is in the RAG.

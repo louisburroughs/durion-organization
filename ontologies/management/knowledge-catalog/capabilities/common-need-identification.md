@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/common-need-identification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/common-need-identification]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -31,9 +32,9 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 | Team | Filler |
 | --- | --- |
 | Business Support Team | Staffing needs identification (`bss:capability/staffing-needs-identification`) |
-| Technical Team | Staffing needs planning (`tech:capability/staffing-needs-planning`); no catalog entry yet |
-| Management Team | Membership needs assessment (`mgmt:capability/membership-needs-assessment`); no catalog entry yet |
-| Product Team | Membership need identification (`pt:capability/membership-need-identification`), added on 5 December 2026, mirroring Business Support's filler until the team's domain agent reviews it; no catalog entry yet |
+| Technical Team | Staffing needs planning (`tech:capability/staffing-needs-planning`); binding entry |
+| Management Team | Membership needs assessment (`mgmt:capability/membership-needs-assessment`); binding entry |
+| Product Team | Membership need identification (`pt:capability/membership-need-identification`), added on 5 December 2026, mirroring Business Support's filler until the team's domain agent reviews it; binding entry |
 
 ## Roles
 
@@ -45,6 +46,8 @@ No role id is used here; roles are bound per team.
 The accountable role is accountable for the need being worked out and stated. The need itself is not agreed by a consensus decision of its own. Whether the team acts on it is the team's own decision on opening a vacancy, made in [Consensus decision-making (common)](common-consensus-decision-making.md) at stage 3, after the budget check (decision of 5 December 2026, Management domain map, Decisions from review).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 A slot has no mode and no provider. Each filler carries its own candidate mode in its team's graph.
 
@@ -94,16 +97,16 @@ A stated membership need names skills, roles and responsibilities, never a perso
 
 Only the Business Support Team's filler has a catalog entry, so the common content is derived from it and from the shape. Nothing here is decided, except items 3 and 4.
 
-1. **The Product Team's filler.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review) that every team fills every slot: the Product Team had no filler, and Membership need identification (`pt:capability/membership-need-identification`) was added, mirroring Business Support's filler until the team's domain agent reviews it. It has no catalog files of its own. Its stage 1 also uses Responsibility allocation, a deliberate difference. The wording "membership need" is the Product Team's (glossary); the Business Support and Technical Teams say "staffing need".
+1. **The Product Team's filler.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review) that every team fills every slot: the Product Team had no filler, and Membership need identification (`pt:capability/membership-need-identification`) was added, mirroring Business Support's filler until the team's domain agent reviews it. It has a binding entry only. Its stage 1 also uses Responsibility allocation, a deliberate difference. The wording "membership need" is the Product Team's (glossary); the Business Support and Technical Teams say "staffing need".
 2. **What the need is worked out from.** Business Support: service demand and members' commitments (it adds Team capacity planning and Demand and capacity planning). Product Team: a responsibility no present member takes. Management Team: adds Responsibility coverage review. Technical Team: adds Mentor capacity monitoring and Responsibility cover planning. The common text says only "the team's views of its work, responsibilities and members' commitments".
-3. **Approval of the drafted need by the accountable role before it reaches the team.** Settled by the steward survey decision (Team Management 15): no role approves a drafted membership need; a stated need goes straight to the team's own budget check in every team. Business Support's specification, which has an approval resting on its filler's candidate mode, is to be brought into line (needs `bss-team-management`).
+3. **Approval of the drafted need by the accountable role before it reaches the team.** Settled by the steward survey decision (Team Management 15), narrowed by The Board (round 5b, 15 December 2026): in the Management, Business Support and Technical Teams no role approves a drafted membership need, and a stated need goes straight to the team's own budget check. In a Product Team the Membership coordinator approves the drafted need (PT steward survey, Management 1; R-34), a recorded deviation of the Product Team's hiring journey from the shape. Business Support's specification, which has an approval resting on its filler's candidate mode, is to be brought into line (needs `bss-team-management`).
 4. **What the consensus decision that follows is about.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): opening the vacancy, at stage 3, after the budget check at stage 2; the need is not agreed by a consensus decision of its own. The Product Team's version, written earlier, had the team agree at its stage 1 that it needed a new member; it was brought into line on 5 December 2026.
 
 ## Open questions
 
 1. What makes a gap a membership need is not defined: no source gives a measure, a threshold or a period.
 2. How the company's workforce planning bears on a team's own need (information only, or a constraint) is not recorded.
-3. *Settled (steward survey decision, Team Management 15):* no role approves the drafted need; it goes straight to the budget check (difference 3).
+3. *Settled (steward survey decision, Team Management 15; The Board, round 5b, 15 December 2026):* in the Management, Business Support and Technical Teams no role approves the drafted need, and it goes straight to the budget check; in a Product Team the Membership coordinator approves it, a recorded deviation from the shape (difference 3).
 4. Settled; no longer open: the Product Team has a filler, and no slot is unfilled (difference 1; decision of 5 December 2026). The number is kept so that references to the questions below still hold.
 5. No context-map row carries what a filler takes in from outside its own domain (Business Support entry, open question 1).
 6. What is recorded when no need is stated, and for how long.

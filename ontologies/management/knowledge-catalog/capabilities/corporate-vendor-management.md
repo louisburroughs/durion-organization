@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/corporate-vendor-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-vendor-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from review, "Who runs workplace technology and buys for the corporation?"; "Who owns disputes and litigation ...?")
   - ontologies/management/domain-models/context-map.md (Suppliers and Procurement; Benefits & wellness providers and Organizational well-being; Human Resources, "Personal data stays inside this domain")
   - ontologies/management/domain-models/journey-map.md (Choosing and renewing the benefits programme, stage 4; Managing a corporate vendor from selection to exit, stages 4 and 5; Resolving a vendor performance issue, stages 1 and 3; Renewing or ending a subscription or licence, stage 2)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/corporate-purchasing
   - mgmt:catalog/contract/renewal-and-licence-tracking
@@ -27,12 +28,12 @@ Procurement subdomain, Shared Operations domain, Management Team. (A subdomain s
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate buyer (`mgmt:role/corporate-buyer`).
 - Contributing: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; day-to-day experience of vendor service for performance review).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: vendor relationships and performance conversations rest on trust between people; AI can monitor performance and prepare the reviews.
 

@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/portability-pattern-capture
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/portability-pattern-capture]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason and roles; relation to tech:subdomain/reference-architectures-patterns; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason and roles; relation to tech:subdomain/reference-architectures-patterns)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods; Architecture & Standards; purpose "Demonstrate, don't police"; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Technology portability & migration methods | Reference architectures & patterns | portability patterns"; section 2, "Experimentation & Innovation → Architecture & Standards, Customer–supplier"; design principle 3)
   - ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory cross-team change, stage 9 and outcome; Developing a technology migration method, stage 5; Supporting a Product Team's technology transfer, stage 6)
@@ -35,13 +36,13 @@ The lessons come from capabilities of the same subdomain: **Technology transfer 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
 - **Contributing:** Innovation disseminator (`tech:role/innovation-disseminator`): "Documentation of the patterns for other teams".
 - Named with it in `tech:journey/migration-method-development`, stage 5: the Reference architect (`tech:role/reference-architect`, Architecture & Standards), with Pattern catalog curation.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft patterns from transfer records; a role holder approves each before reference architectures rely on it." A drafted pattern is not a portability pattern until a person holding the Portability method steward role has approved it.
 

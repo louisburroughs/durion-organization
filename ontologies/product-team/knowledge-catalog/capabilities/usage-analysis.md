@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/usage-analysis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/usage-analysis]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market, Business analytics)
@@ -29,13 +30,13 @@ Business analytics subdomain, Go-to-Market domain, Product Team: "The team's own
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: Roadmap steward (`pt:role/roadmap-steward`): "Intake of usage insights for the roadmap"; Customer insight steward (`pt:role/customer-insight-steward`): "Use of usage findings to support feedback findings".
 - In *Introducing or changing prices and plans*, stage 1, the Pricing steward (`pt:role/pricing-steward`) uses the insights.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason (graph, reworded to Go-to-Market 9; open register pt-069): AI can analyse usage data continuously and report insights; routine usage insights are reviewed afterwards, and insights that inform a decision are approved by the Business analyst before use. The approval is the operation `approve-insight-for-decision` (open register pt-070).
 

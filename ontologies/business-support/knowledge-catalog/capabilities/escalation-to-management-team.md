@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/escalation-to-management-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-consensus-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/escalation-to-management-team]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -40,7 +41,7 @@ Taking an issue the Business Support Team cannot resolve by consensus, after fac
 
 ## Where it sits
 
-Subdomain **Consensus decisions & escalation**, in the Business Support Team's **Team Management** domain ("Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team", Business Support domain map). The subdomain says where the responsibility sits; it does not act. This is the team's own escalation; helping *other* teams escalate sits in Coaching & Advice.
+Subdomain **Consensus decisions & escalation**, in the Business Support Team's **Team Management** domain ("Making the team's own collective decisions by consensus. Unresolved issues go first to consensus facilitation by a Coaching & Advice member who steps outside the debate and helps the team reach consensus (Business Support carries no message between sides), then to the Management Team for a decision, which returns to the team on a hiring decision", Business Support domain map). The subdomain says where the responsibility sits; it does not act. This is the team's own escalation; helping *other* teams escalate sits in Coaching & Advice.
 
 The graph relates the capability to:
 
@@ -52,14 +53,14 @@ The Business Support context map (Management Team table) carries, from this subd
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support consensus steward (`bss:role/bss-consensus-steward`): "convening the Business Support Team's own consensus decisions, keeping their record, and carrying unresolved issues to the Management Team, without authority over members" (graph). It sends the matter to the Management Team and records the Management Team's decision: The Board gave this task to each team's "Consensus facilitator" (E-3, `open-register-3/REVISIT.md`); in the Business Support Team the role that convenes and records the team's own consensus is the consensus steward, because `bss:role/consensus-facilitator` is Coaching & Advice's role, which helps other teams and must stay outside the team's own debate (The Board, K-02, 10 December 2026: the consensus steward sends and records, not the Coaching & Advice facilitator). The role is held by a member the team chooses by consensus, rotating at the quarterly TMLU review, and the steward never takes part in facilitating the same matter (The Board, R-12, 10 December 2026, option A as worded in `open-register-3/CHOICES.md`; bss3-080).
 - **Contributing:** none in the graph.
 - **Who judges and presents the issue:** the Business Support Team's members ("Members judge that consensus has failed and present the issue", graph mode reason). No role in the graph stands for "a member", so none is named.
 - **On the other side:** in `bss:journey/unresolved-issue-escalation`, stage 3, the Chief executive officer (`mgmt:role/chief-executive-officer`). In `mgmt:journey/escalated-deadlock-resolution`, stage 6, the Chief executive officer, the Chief technology officer, the Governance rules steward and the Management Team consensus facilitator. The Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) receives a team's escalation, checks that facilitation took place, frames it for the Management Team's consensus and records the decision and any referral to the board of directors; the CEO stays accountable for the process (The Board, R-12, option A, fourth open register).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Members judge that consensus has failed and present the issue; AI drafts the escalation record from the steps already taken."
 
@@ -87,7 +88,7 @@ Settled by a source:
 
 - **The path (The Board, E-0 to E-3, 10 December 2026; `open-register-3/REVISIT.md`).** A matter the team cannot reach by consensus goes to Business Support for facilitation (for this team's own disagreement, a Coaching & Advice member who steps outside the debate), then to the **Management Team for a decision**. The consensus steward sends it and records the Management Team's decision. The team never sends a matter to the board of directors itself: The board of directors weighs in only when the Management Team cannot reach consensus, and that referral is recorded on the Management side. This replaces the earlier route through Governance to the board of directors "with each member's position" (Strategy & Governance 6 and 7, pt2-039 and C-32 as far as they concern it).
 - **A hiring decision goes to facilitation first.** The same route as every other matter: consensus facilitation first (Consensus facilitation & escalation support), then the Management Team (Business Support domain map, Decisions from review, 5 December 2026; E-0).
-- **The Management Team's decision on a hiring decision is not the team's decision.** It is input: the matter goes back to the team, which must then reach consensus itself, and no vacancy is opened and nobody is handed over for employment on it alone (E-2; K-03 and K-04; Management domain map, Decisions from review, 5 December 2026; [Consensus decision-making (common)](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md), guarantee 8).
+- **The Management Team's decision on a hiring decision is not the team's decision.** It is input: the matter goes back to the team, which must then reach consensus itself, and no vacancy is opened and nobody is handed over for employment on it alone (E-2; K-03 and K-04; on opening a vacancy, L-29a (it binds) is the Management Team's own case only, The Board, round 5b, 15 December 2026; Management domain map, Decisions from review, 5 December 2026; [Consensus decision-making (common)](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md), guarantee 8).
 - **The matter stays undecided in the team until the Management Team decides.** A matter without consensus is not a decision of the team, and no vote or tie-breaker settles it ([Consensus decision-making](consensus-decision-making.md), Exceptions, "No consensus").
 - **The team does not lead an emergency that crosses teams.** "Does Business Support lead emergencies that cross teams? No. The Management Team declares and coordinates them and makes the binding decisions. Business Support keeps coordinating security incidents below that level" (Business Support domain map, Decisions from review). The capability refers; it does not declare.
 - **What the Management Team learns of the earlier steps is the process history only.** "Only that process history is shared, not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [Coaching content stays behind the confidentiality wall](../policies/coaching-content-stays-behind-confidentiality-wall.md)). That report sits in Consensus facilitation & escalation support (`bss:capability/escalation-process-history`), not here; the escalation record drafted here names steps, never what was said in coaching.

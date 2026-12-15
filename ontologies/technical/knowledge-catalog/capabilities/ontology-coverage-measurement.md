@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/ontology-coverage-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ontology-coverage-measurement]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; Ontology quality & validation tooling; purpose)
@@ -31,13 +32,13 @@ Ontology quality & validation tooling subdomain, Knowledge Engineering domain, T
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`).
 - Contributing: Ontology methodologist (`tech:role/ontology-methodologist`; "Definition of coverage against the domain model").
 - When a Product Team runs the tooling on its own ontology, the journeys name its Catalog steward (`pt:role/catalog-steward`) (`pt:journey/pre-release-ontology-check`, stage 3; `pt:journey/rule-correctness-review`, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Estimating how much of a domain is covered needs AI comparison against sources, within set limits; counting entries is plain code." The limits are not recorded (Open questions, 3). *Proposed:* the Ontology quality toolsmith reviews an AI estimate after it is recorded, as the AI-autonomous mode implies; nothing waits on that review.
 
@@ -62,12 +63,12 @@ Settled by recorded decisions:
 - **What a transfer is measured against, and what coverage states.** "Without losing its ontology" is measured against the product's catalog and graph before the transfer: the same concepts, rules and contracts, with their specifications still passing. Coverage states both domain coverage and guide 6 completeness. The Product Team runs the check; Technology portability & migration methods supplies tooling and helps on request (decided 7 December 2026, Technical survey decisions, Experimentation & Innovation 9).
 - **What a transfer must preserve, and how it is checked** (policy content, draft: The Board, P-83 A, third open register, 10 December 2026, tech3-066). After a product's transfer is released, the transfer has preserved the ontology when three things hold: coverage measurement finds nothing covered before the transfer that is uncovered after it; consistency checking finds no new inconsistency; and every specification scenario that passed before still passes. Any loss is listed as a gap for the team's steward, and the check blocks nothing.
 - **A fault in the tooling is warned about here.** A fault in coverage tooling goes to Ontology quality & validation tooling, which warns its adopters using the one register (Experimentation & Innovation 4); no capability of this subdomain yet carries the warning.
+- **Only against a product's catalog.** The ontology measure applies only to a product's catalog and graph before the transfer; a trial or pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (decided 9 December 2026, `FINAL-SET.md` tech-053). Where a catalog exists, this capability and Ontology consistency checking run the check in a Technical Team trial or pattern, as at stage 4 of `tech:journey/migration-method-development` (open register 2, tech2-041).
+- **Masked before a sandbox.** Personal data is masked before any product material goes to a Technical Team sandbox, as a rule of Business Support's privacy policy (C-05, The Board, draft); the masking method is not named.
 
 Not settled; each is an open question:
 
-- (Decided 9 December 2026, `FINAL-SET.md` tech-053: the ontology measure applies only to a product's catalog and graph before the transfer; a trial or pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology.)
 - How domain coverage and guide 6 completeness are each computed: no coverage definition is written (Open questions, 1).
-- A product's ontology or data is to enter a Technical Team sandbox: which data may enter a sandbox is not stated.
 
 ## Rules it depends on
 
@@ -95,10 +96,8 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What "coverage" means and what it is measured against. The graph says "how much of a product's domain its ontology covers", with the Ontology methodologist defining coverage "against the domain model"; guide 6 of the product-ontology guidelines (Proposed) defines coverage as whether capabilities have specifications, contracts, catalog rules and tests, and API operations documentation and permission entries. Decided 7 December 2026 (Experimentation & Innovation 9): coverage states both. Still open: no coverage definition is written for either.
-2. What "without losing its ontology" is measured against in a technology transfer. Decided 7 December 2026 (Experimentation & Innovation 9): the product's catalog and graph before the transfer, the same concepts, rules and contracts with their specifications still passing; the Product Team runs the check. Decided 9 December 2026 (`FINAL-SET.md` tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial transfer in `tech:journey/migration-method-development` (stage 4) or a pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology. Decided 10 December 2026 (open register 2, tech2-041): where a catalog exists, this capability and Ontology consistency checking run the ontology check in a Technical Team trial or pattern, as at stage 4 of `tech:journey/migration-method-development`; which role runs it is a role question, parked. Decided 10 December 2026 (third open register, P-83 A, policy content, draft): what the check must show (nothing covered before is uncovered after, no new inconsistency, every passing scenario still passes; losses listed as gaps, nothing blocked; Exceptions).
 3. The "set limits" within which AI compares an ontology against its sources (graph mode reason) are not recorded, nor which sources it compares against.
-4. Whether a Product Team's results reach the Technical Team. Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions).
 5. Two hand-overs in the migration journey have no context-map row: the ontology of a trial transfer from Technology transfer experiments (Experimentation & Innovation) and the measurement back to Technology portability & migration methods. The only rows for this subdomain run from Ontology engineering methods ("quality criteria"), to CI/CD practices & pipeline tooling ("ontology checks") and out to Product Teams.
 6. What follows when the Ontology quality toolsmith finds an AI estimate wrong at the review afterwards is not recorded.
-7. Whether coverage tooling is listed in the one register. Decided 7 December 2026 (Knowledge Engineering 4): yes, as a component in Reusable frameworks & components; adoption is shown by the team's own dependency record (Exceptions).
 8. Whether a product ontology's RAG may hold personal data (practitioner interview records, for example) that a measurement would read is not recorded.
+9. Which role runs the ontology check in a Technical Team trial or pattern is a role question, parked (tech2-041).

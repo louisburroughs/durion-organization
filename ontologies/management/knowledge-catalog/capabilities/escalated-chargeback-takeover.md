@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/escalated-chargeback-takeover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/escalated-chargeback-takeover]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, "Where do card chargebacks end and disputes begin, and does Disputes & claims cover claims against parties other than suppliers?", "When does a card chargeback become a legal claim?"; open question 7)
   - ontologies/management/domain-models/context-map.md (section 1, Revenue collection & billing operations to Disputes & claims, "Chargebacks the billing provider hands back"; section 3, Business Support Team to Disputes & claims, "Legal advice and case support on disputes and litigation")
   - ontologies/management/domain-models/journey-map.md (Handling a chargeback handed back as a legal claim, stages 2 and 4; Handling a card chargeback, stage 4)
   - ontologies/product-team/domain-models/journey-map.md (Referring a customer contract dispute, stage 2)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "map"; roles and journeys)
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - mgmt:catalog/capability/lawsuit-and-claim-intake
   - pt:catalog/capability/customer-dispute-referral
@@ -36,13 +37,13 @@ What sits elsewhere, by the capability's graph edges and recorded decisions:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
 - No contributing role has a graph edge to this capability.
 - Named on journey stages: Billing operations specialist (`mgmt:role/billing-operations-specialist`; *Handling a chargeback handed back as a legal claim*, stage 2, and *Referring a customer contract dispute*, stage 2, with Payment dispute handling); Customer success partner (Product Team, `pt:role/customer-success-partner`; the same Management journey, stage 4). Who in a Product Team supplies chargeback evidence is a parked role question (Management domain map, open question 7).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can assemble the evidence and history into a claim file; a role holder accepts each takeover as a legal claim.
 
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft), points 1, 2, 4 and 5. The graph has no `governed_by` edge from this capability to the policy (reported in the review notes of `mgmt:journey/lawsuit-defence`).
+- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft), points 1, 2, 4 and 5.
 - No external constraint is linked: no law, card network rule or consumer protection rule on chargebacks is in the RAG (US federal and the states involved, which are not listed; Canada federal and provincial).
 
 ## Used by

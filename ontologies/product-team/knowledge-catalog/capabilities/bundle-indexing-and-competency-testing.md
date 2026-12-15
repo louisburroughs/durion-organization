@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/bundle-indexing-and-competency-testing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/bundle-indexing-and-competency-testing]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -26,8 +27,6 @@ sources:
 
 Generating the bundle's indexes, running its format and ontology checks on every change and on a schedule, and writing and testing each domain's competency questions before a release.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`). The domain map gives the subdomain "The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact." (A subdomain says where the responsibility lives; it does not act.)
@@ -48,6 +47,8 @@ Candidates from the graph. None is agreed.
 - **In the journeys:** the Delivery engineer (`pt:role/delivery-engineer`; existing build, stage 22; pre-release check, stages 2 and 6), the Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`; pre-release check, stage 2) and the Support specialist (`pt:role/support-specialist`; pre-release check, stage 5). None has an edge to this capability (open question 6).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

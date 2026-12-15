@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/pattern-catalog-curation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/pattern-catalog-curation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reference architectures & patterns; Technical standards; purpose "Demonstrate, don't police"; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Technology portability & migration methods | Reference architectures & patterns | portability patterns" and "Reference architectures & patterns | Technical standards | proven patterns"; section 2, Architecture & Standards shared kernel "Pattern, decision, standard, component"; section 4, Product Teams, "Reference architectures & patterns | reference architectures | Out to the team")
   - ontologies/technical/domain-models/journey-map.md (Developing a technology migration method, stage 5; Proposing a technical standard, stage 1; Revising a technical standard, stage 1; Reference architecture lifecycle, stage 1; Packaging and releasing a validated innovation, stage 7)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason and roles, basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason and roles, basis "proposal")
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/portability-pattern-capture
   - tech:catalog/contract/portability-pattern-capture
@@ -37,13 +38,13 @@ Whether the catalog reaches the Product Teams on the row "Reference architecture
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Reference architect (`tech:role/reference-architect`), who "confirms each was really proven in use before it enters the catalog" (graph mode reason).
-- **Contributing:** Standards proposer (`tech:role/standards-proposer`): "Identification of proven patterns as candidates for standards" (graph).
+- **Contributing:** Standards proposer (`tech:role/standards-proposer`): "Identification of proven patterns as candidates for standards" (graph). Observability tooling engineer (`tech:role/observability-tooling-engineer`) and Component maintainer (`tech:role/component-maintainer`): "Contributes to the decision between revising and withdrawing a reference pattern (R-50)".
 - **In stage 5 of `tech:journey/migration-method-development`:** Portability method steward (`tech:role/portability-method-steward`) and Innovation disseminator (`tech:role/innovation-disseminator`), for Portability pattern capture.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can collect, describe and refresh patterns; a role confirms each was really proven in use before it enters the catalog." A described pattern is not in the catalog until a person holding the Reference architect role has confirmed it.
 
@@ -82,12 +83,13 @@ Not settled; each is an open question:
 - [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft), point 1.
 - "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review). Recorded; no Technical catalog entry.
 - "Between domains, only agreed messages cross" (Technical context map, design principle 4; repository context-map rules): portability patterns arrive only on their cross-domain contract.
+- Engineering principles (accepted): EP-ARC-02 ([architecture](../policies/engineering-principles-architecture.md)); EP-UX-07, -08, -09, -12 and -14 ([user experience](../policies/engineering-principles-user-experience.md)).
 - No law is stated here.
 
 ## Used by
 
 - `tech:journey/migration-method-development`, "Developing a technology migration method", stage 5, Capture as a portability pattern. The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `tech:journey/technical-standard-proposal` (stage 1), `tech:journey/technical-standard-revision` (stage 1), `tech:journey/reference-architecture-lifecycle` (stage 1) and `tech:journey/innovation-packaging-and-release` (stage 7).
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/technical-standard-proposal` (stage 1), `tech:journey/technical-standard-revision` (stage 1), `tech:journey/reference-architecture-lifecycle` (stages 1 and 6) and `tech:journey/innovation-packaging-and-release` (stage 7).
 
 ## Specification
 

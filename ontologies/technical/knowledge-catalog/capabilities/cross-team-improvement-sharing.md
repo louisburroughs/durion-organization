@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/cross-team-improvement-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/cross-team-improvement-sharing]
 sources:
   - ontologies/technical/domain-models/domain-map.md
@@ -36,13 +37,13 @@ The graph relates the capability to `bss:subdomain/team-individual-coaching` ("o
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`).
 - **Contributing:** none in the graph.
 - **In `bss:journey/kaizen-gemba-walk`, stage 3:** Improvement walk host (`bss:role/improvement-walk-host`, Business Support) hosts the walk; the Work coordinators of the other teams (`pt:role/work-coordinator`, `mgmt:role/management-work-coordinator`, `bss:role/bss-work-coordinator`) take part for their own teams.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, provider **in-house**. Reason given there: "Kaizen and gemba walks depend on people observing and talking with other teams; AI can prepare and write up material." *Proposed:* an AI agent may prepare the material to show and write up what other teams showed, in a session a person drives; nothing is shown to another team or brought back as the team's record without a person taking it up.
 
@@ -83,7 +84,7 @@ No rule in the Technical Team's catalog governs this capability, and none was wr
 
 ## Used by
 
-- `bss:journey/kaizen-gemba-walk`, "Kaizen and gemba walk", stage 3, Hosting of the walk (this run).
+- `bss:journey/kaizen-gemba-walk`, "Kaizen and gemba walk", stage 1, Collection of improvements to show, and stage 3, Hosting of the walk (this run).
 - Not taken through phase 5 for this capability: `tech:journey/team-process-improvement` (stage 4), `tech:journey/talent-practice-review` (stage 4). The specification covers what these share: an agreed change is shown at a walk the Business Support Team organizes. Full list in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/sales-target-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/sales-target-setting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -29,13 +30,13 @@ Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subd
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: Business analyst (`pt:role/business-analyst`: baselines and metric definitions for the targets); Team finance steward (`pt:role/team-finance-steward`: intake of the targets into the budget and forecast).
 - `bss:journey/method-application-help`, stage 3, names the Product marketer and the Business analyst and not the Account executive (open question 7).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: targets are commitments the team agrees by consensus and affect its budget; AI models scenarios and proposes measures.
 

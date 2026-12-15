@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/above-limit-contract-signature
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/above-limit-contract-signature]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it ...?")
   - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Business Support Team rows for Governance)"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/product-sale-or-spin-off, stage 4; mgmt:journey/above-limit-contract-signature)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - mgmt:catalog/contract/product-sale-and-spin-off
   - mgmt:rag/organizational-operating-model
@@ -23,17 +24,17 @@ Reviews and signs contracts that exceed a team's delegated signature limit.
 
 ## Where it sits
 
-Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The limit itself is set in the same subdomain (`mgmt:capability/delegated-limit-setting`), as is the list of who may sign for or bind the company (`mgmt:capability/signing-authority-register`). The contract stays the business of whoever prepared it: a Product Team's customer contract stays in Sales & customer contracts, and Business Support's Contract support prepares contracts and passes them on.
+Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The limit itself is set in the same subdomain (`mgmt:capability/delegated-limit-setting`), as is the list of who may sign for or bind the company (`mgmt:capability/signing-authority-register`). The contract stays the business of whoever prepared it: a Product Team's customer contract stays in Sales & customer contracts, and contracts are prepared, and passed on, in Business Support's Contract support.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Corporate secretary (`mgmt:role/corporate-secretary`; check of the signatory list and record of the signed contract); Chief technology officer (`mgmt:role/chief-technology-officer`; review of technical commitments in the contract).
 - On the other side: Contract counsel and Delegated contract signatory (Business Support Team) prepare and route the contract.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can review the contract against rules and flag issues; an authorized person must decide and sign each one.
 
@@ -58,7 +59,7 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- The limits have no values, so whether a contract exceeds one cannot be tested.
+- The limits have draft values relative to each team's yearly budget (P-31, P-62); the upper dollar cap has no figure until the first operating budget is approved (P-02, P-03), so a contract cannot yet be tested against the cap.
 - The signatory declines: the contract goes back with reasons; what the team may then do (change and bring it again, or drop it) is not recorded.
 - Whether the review needs risk input above a further threshold (gap in `mgmt:journey/above-limit-contract-signature`, stage 4).
 - The other party withdraws before signature.
@@ -85,7 +86,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The values of the delegated signature limits are not defined, and neither is how a contract's size is measured against one (value, term, kind of commitment).
+1. *Draft values set* (The Board, P-31, P-62): a purchase is measured by value (10% of the team's yearly budget) and term (12 months or less, standard terms); a customer contract by its total value over the committed term after discounts, and any non-standard term goes higher; a contract with no purchase comes to the Management Team for signature (C-01, C-02). Still open: the upper dollar cap's figure, set at the first operating budget (P-02, P-03).
 2. Who signs which contract. The graph makes the Chief executive officer accountable and the journeys name "an authorized signatory"; the list of who may sign is kept in Governance and its content is not recorded. Whether the CEO signs every contract above a limit, or any listed signatory may, is a role question (Management domain map, open question 7).
 3. Settled on 7 December 2026 (Strategy & Governance 9): the board's resolution, and any required vote, certified, come before signature. Which votes Delaware (US) law or the corporate documents require is still evidence to gather; outside counsel advises Governance on it.
 4. What the review tests (the "rules" of the graph's mode reason are not recorded). Security, privacy and sanctions checks are conditions of the vendor choice, not of signature (Strategy & Governance other 16); whether any other risk or trade-compliance input is a condition of signature is not recorded.

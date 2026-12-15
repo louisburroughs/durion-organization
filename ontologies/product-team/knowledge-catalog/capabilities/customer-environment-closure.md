@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-environment-closure
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-environment-closure]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,8 +26,6 @@ sources:
 
 Carrying out the production side of customer off-boarding: closing the customer's environment and access and returning or deleting its data in the product. In the journey "Retiring a product" it is done for each customer of the product (stage 4, "Off-boarding of each customer").
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`). The decision: "Which subdomains hold customer off-boarding in each team? Product Team: **Customer success & accounts** carries it out, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription. Technical Team: **Automation & agent tooling** builds the tools. Business Support: **Contract support** develops the process, with Records management & retention supplying the data rules" (domain map, Decisions from review).
@@ -39,7 +38,7 @@ The graph relates the capability to five other subdomains:
 - **Contract support** (Business Support Team): development of the off-boarding process.
 - **Automation & agent tooling** (Technical Team): building of the tools that automate off-boarding.
 
-No context-map row ends in DevOps for any of the five. The three rows on off-boarding that enter the Product Team (the process, the data rules, the tools) all end in Customer success & accounts (open question 1).
+The closure call reaches DevOps on the row "Customer success & accounts | DevOps | Per-customer environment closure call" (Customer Experience 9), and legal holds on the Business Support row "DevOps | Notice to suspend disposal and the hold check at disposal". The rows for the process, the data rules and the tools end in Customer success & accounts (open question 1).
 
 ## Roles
 
@@ -50,6 +49,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named on a journey stage, without a graph edge to the capability:** Customer success partner (`pt:role/customer-success-partner`) and Data steward (Business Support Team), in "Retiring a product", stage 4; Site reliability engineer, Records manager, Access administrator (both Business Support Team) and Off-boarding automation engineer (Technical Team), in "Closing a departing customer's environment".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -111,11 +112,9 @@ No rule is recorded for what the data rules are, any retention period, or any la
 
 ## Open questions
 
-1. **No context-map row reaches DevOps for off-boarding.** The closure call from Customer success & accounts, the confirmation back, the data rules from Records management & retention and the tools from Automation & agent tooling all cross a domain boundary to or from DevOps with no row. The policy entry already records the gap inside the team.
-2. **Who calls for closure in a retirement.** Settled (Customer Experience 9): each customer's closure is called for from the off-boarding case opened for it in Customer success & accounts, and the Delivery engineer approves each closure on its own.
-3. **How deletion reaches backups.** Settled (fourth open register, pt4-059 option A): Backup and restore operation states P-53's method once; this capability cites it and confirms deletion from production and the backup expiry date; Records disposal (Business Support) is where the rule comes from, not where the deletion is done. The stage 5 gap of `pt:journey/customer-environment-closure` can be cleared (graph change for the steward).
-4. **What is returned, in what form and by when.** The evidence of deletion is P-53's content-free disposal record. No law is stated: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG.
-5. **Customer user accounts.** Settled (third open register, pt3-047, 10 December 2026, with `bss-data-management-security`'s consent): the customer's own user accounts are closed here, in DevOps; Identity & access management covers Durion's people only, so Access revocation on stage 4 of "Closing a departing customer's environment" concerns only Durion people's access (contract guarantee 6). Whether stage 4 should keep Access revocation is a journey question for the steward.
-6. **One approval or several.** The graph says "a role approves each closure"; whether return, closure of access and deletion are approved together or one by one is not recorded.
-7. **A withdrawn cancellation** after a closure has begun, and a customer that does not take its returned data.
-8. **Whether the tools the Technical Team builds are a condition of a closure**, and what the team does before they exist.
+1. **Some off-boarding hand-overs have no context-map row to or from DevOps:** the confirmation back to Customer success & accounts, the data rules from Records management & retention and the tools from Automation & agent tooling. The policy entry already records the gap inside the team.
+2. **What is returned, in what form and by when.** The evidence of deletion is P-53's content-free disposal record. No law is stated: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG.
+3. **Access revocation on stage 4.** Whether stage 4 of "Closing a departing customer's environment" should keep Access revocation is a journey question for the steward.
+4. **One approval or several.** The graph says "a role approves each closure"; whether return, closure of access and deletion are approved together or one by one is not recorded.
+5. **A withdrawn cancellation** after a closure has begun, and a customer that does not take its returned data.
+6. **Whether the tools the Technical Team builds are a condition of a closure**, and what the team does before they exist.
