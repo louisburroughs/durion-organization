@@ -147,3 +147,65 @@ I have read the other three members' files and `ROUND-2.md`. I object to no othe
 
 - **Condition, not an objection.** The approval must state the risk-appetite limit and the report to Enterprise risk, either in EP-ARC-04 and EP-SEC-15 (points 3 and 4) or in the general clause (point 5).
 - **No other open objection.**
+
+## Round 3
+
+I consent to all five sections of Shared Operations' merged set and to Finance's proposal, and I object to nothing. My round-2 condition is met: the merged set puts the risk-appetite limit and the report to Enterprise risk in EP-ARC-04, EP-SEC-15 and EP-OPS-14.
+
+### 1. EP-AI-08
+
+I consent and can live with either formulation:
+- (a) approve now, with the Product Teams line binding only once `pt-product-ontology` agrees and guidance until then;
+- (b) approve the whole principle later.
+
+My round-2 move to "later" was made only to join the others. Nothing in EP-AI-08 involves risk or compliance, so I stand aside on which formulation is chosen.
+
+### 2. EP-OPS-10
+
+I consent and can live with either formulation:
+- (a) Shared Operations' interim sentence: the product's team signs off by recorded decision until the role is agreed;
+- (b) Strategy & Governance's wording: the sign-off binds once its role is agreed.
+
+Neither decides a role, so open question 16 stays parked.
+
+Position change:
+- `previous`: keep my legal-hold change ("unless a legal hold applies").
+- `updated`: I drop it. The general clause in section 5 covers legal holds.
+- `new_evidence`: Shared Operations' merged set adopts the general clause.
+- `constraint_check`: legal holds still prevail, through the clause and through the Management domain map (holds reach everything Durion holds).
+
+### 3. EP-ARC-04
+
+I consent to Shared Operations' merged wording, together with its round-1 change to the Principle's last clause. The wording keeps hard constraints 1 to 3:
+- an exception that leaves a risk stays within the board-approved appetite;
+- it is reported to Enterprise risk as a risk entry (mgmt-068);
+- security and privacy exceptions stay with Security policy & risk.
+
+Shared Operations stood aside on whether a team's exceptions to its own boundary rules are also reported as risk entries. The merged wording reports every exception that leaves a risk. I accept that: it is a report, not an approval, so it adds no gate.
+
+### 4. Changes proposed by one member
+
+I consent to every row of Shared Operations' table.
+- **EP-SEC-15:** I consent to the merge, which is Shared Operations' two sentences with my risk-appetite sentence added.
+- **EP-OPS-14:** I keep the risk-appetite phrase.
+- **EP-ARC-16:** I keep my wording. It is not blocking.
+- **EP-OPS-11:**
+  - `previous`: legal-hold part and data-loss report.
+  - `updated`: data-loss report only. The general clause carries the legal hold.
+  - `new_evidence`: the general clause is adopted.
+  - `constraint_check`: unchanged.
+- **EP-DOM-06:** I consent, subject to the records owner's agreement, as Finance notes.
+
+### 5. Conditions on the approval
+
+I consent to all three conditions: the general clause, the start date and transition rule with P1, and P2.
+
+**My reading, to note in the approval.** The general clause makes legal obligations, legal holds and Business Support's security and privacy policies prevail over "these rules", the transition rule included. A dated transition plan therefore excuses a gap only in a principle, never in a legal obligation, a hold or a Business Support policy (`CLAUDE.md`, context-map design rules). I ask that this be added as one drafting sentence to the transition rule. If it is not added, I do not block, because the clause already carries the meaning.
+
+### Finance's proposal
+
+I consent to adding "and Durion's own accounting policies govern its books and financial statements" to the general clause. The clause is my own, and how accounting policy is set is Finance's matter. Finance would then drop its EP-DOM-08 change. I can live with that too, since the clause protects the same interest.
+
+### Open after round 3
+
+None. Nothing from this domain needs to go to the Founder agents.

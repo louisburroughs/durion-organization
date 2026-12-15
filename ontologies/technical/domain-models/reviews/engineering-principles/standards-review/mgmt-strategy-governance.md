@@ -154,3 +154,65 @@ This needs agreement from `tech-knowledge-engineering`, which owns the method.
 - **My transition rule** does not overlap with P1. P1 covers what a team must use. Mine covers what is already built on the approval date.
   - `updated` (*Proposal*): fold it into P1 as a second sentence: "Parts already built when a principle is approved are brought into line by a dated plan in the team's own backlog; a gap the plan lists is not a breach before the plan's date."
   - `constraint_check`: the plan is the team's own. Standards is told of it and does not approve it, so it adds no gate. An exception beyond the plan still goes to Standards. This needs agreement from `mgmt-shared-operations`.
+
+## Round 3
+
+**In short.** I consent to all five sections of Shared Operations' merged set and to Finance's proposal. I have no objection open, so nothing from me goes to the Founder agents.
+
+### Section 1: EP-AI-08
+
+**Consent.** I can live with both formulations:
+
+- **Approve now, with the Product Teams line binding only once `pt-product-ontology` agrees.** This is the third option I offered in Round 2.
+- **Approve later.**
+
+Either way, no line binds on `pt-product-ontology`'s side before it agrees. That was my only objection, and it is now met.
+
+### Section 2: EP-OPS-10
+
+**Consent.** I can live with both formulations:
+
+- **Mine:** "the sign-off binds once its role is agreed".
+- **Shared Operations':** "Until the sign-off role is agreed, the sign-off for a standing change is a recorded decision of the product's team".
+
+I prefer Shared Operations' sentence, because it gives teams a rule they can carry out now. It names no role, so open question 16 stays parked. It also keeps the decision inside the team, so it adds no gate. The legal hold is covered by the general clause in section 5, and I consent to that.
+
+My position changes:
+
+- `previous`: my own interim wording.
+- `updated`: either wording, with Shared Operations' preferred.
+- `new_evidence`: Shared Operations' point that a decision of the product's team is not a role.
+- `constraint_check`: no role is decided (open question 16), no gate is added outside the team, and legal holds prevail through the general clause.
+
+### Section 3: EP-ARC-04, the merged wording
+
+**Consent.** The merged wording meets the decision in the Management domain map: Standards decides an exception to an approved standard, after the Technical Team's advice. It also takes in Board answer 6 and mgmt-068. A team's exceptions to its own boundary rules stay with the team, so this adds no routine gate.
+
+### Section 4: changes proposed by one member
+
+**Consent to all of them, with one stand-aside.**
+
+- The changes I consent to are Risk & Compliance's changes to EP-ARC-16, EP-SEC-15, EP-OPS-11 and EP-OPS-14, Finance's changes to EP-ARC-10 and EP-DOM-08, and my own change to EP-UX-05.
+- On Finance's suggestion for EP-DOM-06 I stand aside, because records retention is outside my domain.
+- My portfolio note on EP-ARC-10 stands. The wording does not settle whether Durion takes a fee on customers' card payments.
+
+### Section 5: conditions on the approval
+
+**Consent** to all three conditions:
+
+- the general clause;
+- the start date and transition rule, merged with P1;
+- P2, publishing the set as version 1.
+
+These meet the condition I set in round 1.
+
+### Finance's proposal
+
+Finance proposes adding "and Durion's own accounting policies govern its books and financial statements" to the general clause. **Consent.** It places Durion's own accounting policy where it already sits, in Accounting & financial reporting. It does not reach a product's operational measures, and it contradicts nothing in Governance. If it is adopted, Finance drops its EP-DOM-08 change, and I can live with that too.
+
+### Still parked (not objections)
+
+- **Two cross-team notes**, which change no journey's stages, no capability's owner and no specification's outcome:
+  - "design system" meaning two things: Technical domain map;
+  - approved principles entering the guides tagged Proposed: Management domain map, for The Board.
+- **The Positivity IP question**, which needs a check by `bss-legal`.

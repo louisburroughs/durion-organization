@@ -309,3 +309,63 @@ I agree to park both:
 - approved principles entering the guides tagged Proposed (Management domain map, for The Board).
 
 Neither changes a journey's stages, a capability's owner or a specification's outcome.
+
+## Round 3
+
+**I consent to all five sections and to Finance's proposal. I have no objection open.** My only change is on EP-ARC-04, where I take Risk & Compliance's narrower risk sentence in place of mine. This set is still the Management agents' proposal. Standards approves only with the CTO's agreement (Management domain map, Standards row), so the CTO agent should be asked next. The approval binds only once The Board records it.
+
+### 1. EP-AI-08: consent
+
+I can live with both formulations:
+
+- **(a) approve later**, once `pt-product-ontology` agrees (Risk & Compliance's updated position);
+- **(b) approve now**, with the Product Teams line reading "binds once `pt-product-ontology` agrees; until then it is guidance" (Strategy & Governance's third option, the same as mine).
+
+Under either one, no line binds Product Ontology's side before it agrees. I lean to (b) because it lets the rest bind, but I do not insist.
+
+### 2. EP-OPS-10: consent
+
+I can live with any of the three formulations:
+
+- **mine:** an interim sign-off by the product's team's recorded decision;
+- **Strategy & Governance's:** "(the sign-off binds once its role is agreed: Management domain map, open question 16)";
+- **Risk & Compliance's proposal:** approve now without the sign-off sentence.
+
+None decides a role, and none adds a gate. I lean to Strategy & Governance's wording, because two members now accept it. The legal hold is carried by the general clause in section 5.
+
+### 3. EP-ARC-04: consent, with one change of my own
+
+- **previous:** my merged wording, ending "An exception that leaves a risk stays within the risk appetite the board of directors has approved and is reported to Enterprise risk as a risk entry."
+- **updated:** the same merged wording, with that sentence replaced by Risk & Compliance's:
+
+  > An exception to an approved standard or to a security or privacy policy stays within the risk appetite the board of directors has approved, and each one that leaves a risk is reported to Enterprise risk as a risk entry.
+
+- **new_evidence:** Risk & Compliance limited the sentence to exceptions to a standard or a policy. That leaves a team's own boundary departures out, as my round-2 stand-aside asked.
+- **constraint_check:** Standards still decides exceptions to an approved standard (Management domain map, exceptions decision). The exceptions register stays with `mgmt:capability/standards-exception-and-non-conformance-handling` (mgmt-068). The report is a hand-over, not a gate.
+
+### 4. One-member changes: consent
+
+I consent to all of them:
+
+- **Risk & Compliance:** EP-ARC-16, EP-OPS-11 and EP-OPS-14.
+- **EP-SEC-15:** my wording plus Risk & Compliance's sentence "An exception stays within the risk appetite the board of directors has approved; nobody accepts a risk above it."
+- **Strategy & Governance:** EP-UX-05.
+- **Finance:** EP-ARC-10, EP-DOM-08, and EP-DOM-06 subject to agreement from the records owner.
+
+Where the general clause in section 5 makes a change redundant, either form is acceptable to me.
+
+### 5. Conditions on the approval: consent
+
+The set as it now stands:
+
+- **General clause, in each theme policy.** "Legal obligations, legal holds, Business Support's security and privacy policies and the risk appetite the board of directors has approved prevail over these rules. Each exception that leaves a risk is reported to Enterprise risk." This is Risk & Compliance's widened clause.
+- **P1, with Strategy & Governance's sentence folded in.**
+  - Where a Product Teams line depends on a Technical Team deliverable not yet published, the outcome the principle states binds at once, and use of the deliverable binds from its publication.
+  - Parts already built when a principle is approved are brought into line by a dated plan in the team's own backlog. A gap the plan lists is not a breach before the plan's date.
+  - Standards is told of the plan and does not approve it.
+  - Risk & Compliance's limit applies: a plan never excuses a gap in a legal obligation, a legal hold or a Business Support security or privacy policy.
+- **P2.** Publish the set as version 1 through `mgmt:capability/standards-publication-and-versioning`.
+
+### Finance's proposal: consent
+
+The proposal adds "and Durion's own accounting policies govern its books and financial statements" to the general clause. I stand aside on its substance, which belongs to Accounting & financial reporting. As Standards, I see no conflict in carrying it in the clause, and Finance then drops its EP-DOM-08 change.
