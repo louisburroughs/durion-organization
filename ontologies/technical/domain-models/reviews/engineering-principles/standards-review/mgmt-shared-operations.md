@@ -207,3 +207,105 @@ Whether the catalog checks accept many rules sourced from one policy is for Know
   - add the policy entries to the Technical catalog and the `Rule` nodes to the Technical graph (only when asked);
   - add Proposed rules to the product-ontology guides the domain-modelling principles name;
   - record the approval in the Management and Technical domain maps' Decisions from review.
+
+## Round 2
+
+I read all four round-1 answers. **One objection stays open, on EP-ARC-04, and only against Risk & Compliance's wording if it is used alone.** Below I offer merged wording that I believe meets all three members' interests. I can live with every other position, sometimes with a small merge. I changed my position on two points (EP-AI-08 and EP-OPS-10).
+
+### 1. EP-AI-08
+
+**Restating the positions.**
+
+- **Strategy & Governance** wants EP-AI-08 approved later. This protects Product Ontology's side of the line, within the rule that a line binding another domain needs that domain's agreement.
+- **Risk & Compliance** wants it approved now. This protects against holding back a control that can already bind, within its pattern that anything still open binds only once it is settled.
+- **Finance** stands aside.
+
+**My position changes.**
+
+- **previous:** approve later (the whole principle).
+- **updated:** approve now, except the Product Teams line, which binds only once `pt-product-ontology` agrees. The Principle, Why and Technical Team lines bind on approval.
+- **new_evidence:** Risk & Compliance's round-1 reasoning. EP-OPS-14 shows that an approved principle can carry a part that binds only once another party settles it, without holding up the rest. That is new to my reasoning, though not a new fact.
+- **constraint_check:** No line binds on `pt-product-ontology`'s side before it agrees. That was my only reason for "later". No hard constraint of Standards is touched.
+
+**Can I live with the others?**
+
+- Strategy & Governance's "later": yes.
+- Risk & Compliance's "now" for the whole principle: yes, if the Product Teams line carries the deferral above. Without it, that line would bind a domain that has not been asked. I see that as a consensus point, not a hard constraint, so I don't block on it.
+
+### 2. EP-OPS-10
+
+**Restating the positions.**
+
+- **Strategy & Governance** wants it approved later. This protects teams from a binding rule nobody can carry out, within the rule that role questions are parked, not decided by an approval (open question 16).
+- **Risk & Compliance** wants the change "unless a legal hold applies". This protects legal holds, within the decision that they reach everything Durion holds. Risk & Compliance would drop the change if the general clause (point 5) is adopted.
+
+**My position changes.**
+
+- **previous:** approve now as written.
+- **updated:** approve now, with the legal hold covered by the general clause in point 5. Add this interim sentence to the Product Teams line (Proposal):
+
+  > Until the sign-off role is agreed, the sign-off for a standing change is a recorded decision of the product's team.
+
+- **new_evidence:** Strategy & Governance's point that a sign-off nobody can give leaves every team out of compliance.
+- **constraint_check:** The interim sentence names no role. A team decision is not a role, so open question 16 stays parked. It also adds no gate outside the team.
+
+**Can I live with the others?**
+
+- If Strategy & Governance does not accept the interim sentence, I can live with "later". I have no objection.
+- I can live with Risk & Compliance's change in either form.
+
+### 3. EP-ARC-04
+
+**Restating the positions.**
+
+- **Strategy & Governance** wants an exception to the principle itself to go to Standards. This protects one clear line of authority, within the Management domain map's decision on exceptions. It is the same as mine in substance.
+- **Risk & Compliance** wants each exception that leaves a risk kept inside the board of directors' risk appetite and reported to Enterprise risk as a risk entry. This protects visibility of risk, within mgmt-068 and Data Management & Security 11.
+
+**Can I live with them?**
+
+- **Strategy & Governance:** yes.
+- **Risk & Compliance's risk entry and register:** yes. Mgmt-068 confirms it (Management `decisions-steward-survey.md`): the exceptions register is kept by `mgmt:capability/standards-exception-and-non-conformance-handling`, and Enterprise risk holds only the risk entry each exception creates.
+- **Risk & Compliance's sentence used alone: no.** It keeps "The decision is the product's team's, unless … an approved standard names who decides". Once EP-ARC-04 is approved, it is itself the approved standard naming the team. So exceptions to every approved principle would stay with the team, and Standards would only record them.
+  - **Hard constraint:** a team asks Standards for an exception to an approved standard, and Standards decides after the Technical Team's advice (Management domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?").
+
+**Merged wording I propose.** Replace from "The decision is the product's team's" to the end of the Product Teams section with:
+
+> An exception record under this principle is a way of meeting it: the product's team decides an exception to its own boundary rules. An exception to a requirement an approved standard states is asked of Management's Standards subdomain, which decides after the Technical Team's advice and keeps it in its exceptions register. An exception to a Business Support security or privacy control is granted only by Business Support's Security policy & risk (EP-SEC-15; The Board, 15 December 2026, answer 6). An exception that leaves a risk stays within the risk appetite the board of directors has approved and is reported to Enterprise risk as a risk entry. Every one of them is kept as the same exception record, which EP-OPS-14 and EP-SEC-15 use.
+
+Also keep my round-1 change to the Principle's last clause ("needs a recorded decision of whoever decides that exception").
+
+On whether a team's exceptions to its own boundary rules must also be reported as risk entries, I stand aside. That is Risk & Compliance's domain.
+
+### 4. Changes proposed by one member
+
+| Change | Restated | Can I live with it? |
+|---|---|---|
+| Risk & Compliance, EP-ARC-16 (trade compliance before a new country) | Wants legal checks before go-live, to keep a new country lawful, within Compliance's trade-compliance programme. | Yes. |
+| Risk & Compliance, EP-SEC-15 (risk appetite) | Wants no risk accepted above the appetite, within Data Management & Security 11. | Yes. Merge it with the wording Strategy & Governance and I proposed: keep my two sentences and add Risk & Compliance's "and stays within the risk appetite the board of directors has approved; nobody accepts a risk above it". |
+| Risk & Compliance, EP-OPS-11 (legal hold; data loss reported to Enterprise risk) | Wants recovery data kept under a hold and losses made visible, within the legal-hold decision. | Yes. This also concerns the backup and recovery requirements review, which is a Standards review step, and I have no objection. |
+| Risk & Compliance, EP-OPS-14 (risk appetite) | Same as EP-SEC-15. | Yes. |
+| Strategy & Governance, EP-UX-05 (right-to-left support before the first right-to-left language) | Wants cost to follow the market order, US then Canada, within the strategy. | Yes. English and French are both left-to-right. |
+| Finance, EP-ARC-10 (customer money never passes through Durion; billing configuration sits in Revenue collection & billing operations) | Wants books and revenue kept clean, within the billing decision. | Yes. I stand aside on the substance. For my side: the billing vendor relationship stays with Procurement, and Workplace technology & support handles console access (Management domain map). Neither is contradicted. Where the payment platform account sits for customers' own payments is Finance's cross-team conflict. I support sending it to the steward. |
+| Finance, EP-DOM-08 (Durion's own books follow accounting policy) | Wants accounting policy decided in Accounting & financial reporting, within its open questions. | Yes. |
+| Finance, EP-DOM-06 (deleted only when retention ends it) | Wants ledgers and retention to agree. | Yes, subject to the records owner's agreement, as Finance notes. |
+
+### 5. Conditions on the approval
+
+I can live with all three members' conditions and propose one merged set, to be decided by Standards with the CTO's agreement (Proposal):
+
+1. **General clause (Risk & Compliance):** each theme policy states that legal obligations, legal holds and Business Support's security and privacy policies prevail over these rules.
+2. **Start and transition (Strategy & Governance, merged with my P1):**
+   - Approved principles bind new and changed work from the approval date.
+   - Existing parts are brought into line through a dated plan in the team's own backlog. Standards is told of the plan; it does not approve it. Until the plan's date, a gap the plan lists is not a breach.
+   - Where a Product Teams line depends on a Technical Team deliverable not yet published, the outcome binds at once and use of the deliverable binds from its publication.
+
+   I agree with Strategy & Governance's test for dropping this condition: the exceptions route would otherwise have to take a request for every existing gap in an existing product, which would be a routine gate. So the transition rule is needed.
+3. **Publication (my P2):** publish the set as version 1 through `mgmt:capability/standards-publication-and-versioning`.
+
+### Strategy & Governance's cross-team notes
+
+I agree to park both:
+- "design system" meaning two things (Technical domain map);
+- approved principles entering the guides tagged Proposed (Management domain map, for The Board).
+
+Neither changes a journey's stages, a capability's owner or a specification's outcome.
