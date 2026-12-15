@@ -47,7 +47,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## EP-ARC-04 Boundary rules are checked by the build, and every exception is an exception record
 
-**Principle.** Express each boundary rule as an automated check that fails the build, not only as a review point. Keep every exception in one list, as an **exception record** with four fields: its reason, the recorded decision that allows it, its owner, and a date by which it is reviewed or expires; a record missing any field fails the check, and widening the list needs a recorded decision of the product's team.
+**Principle.** Express each boundary rule as an automated check that fails the build, not only as a review point. Keep every exception in one list, as an **exception record** with four fields: its reason, the recorded decision that allows it, its owner, and a date by which it is reviewed or expires; a record missing any field fails the check, and widening the list needs a recorded decision of whoever decides that exception (see Product Teams).
 
 **Why.** Rules enforced only by review erode one change at a time. Scattered, unexplained or undated exceptions look like mistakes and quietly grow.
 

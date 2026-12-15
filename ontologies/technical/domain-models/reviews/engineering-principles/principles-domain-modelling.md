@@ -196,7 +196,7 @@ These principles say how to model a product's business domain so that each fact 
 
 **Why.** Unrecorded non-goals are argued again in every review; half-built safeguards give false assurance; a false reason left in place invites someone to reach the opposite conclusion later.
 
-**Technical Team.** Add "non-goal with revisit trigger" and "withdrawn premise" sections to the decision-record (DDR) template.
+**Technical Team.** Add "non-goal with revisit trigger" and "withdrawn premise" sections to the domain decision-record (DDR) template, and, with Architecture & Standards, a non-goals section to the architecture decision-record (ADR) template (The Board, 15 December 2026, answer 7).
 
 **Product Teams.** Record non-goals and withdrawn premises as decision records in the product's catalog.
 

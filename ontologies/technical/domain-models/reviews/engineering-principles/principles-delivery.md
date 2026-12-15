@@ -1,7 +1,8 @@
 ---
 id: tech:review/engineering-principles/delivery
-status: draft
+status: accepted
 owner: tech:domain/delivery-practices-tooling
+approved: 2026-12-15
 ---
 # Delivery, quality and operations: proposed engineering principles
 

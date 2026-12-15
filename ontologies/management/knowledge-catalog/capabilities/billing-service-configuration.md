@@ -116,3 +116,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 9. **Settled (Finance & Investor Relations 13, 7 December 2026):** this capability sets a new plan's sales tax treatment before the plan goes live; a plan does not go live without it. A sales tax difference found later is corrected here only after Tax & statutory filings has decided it. What the treatment must be (which states, which product taxability) is not stated and no source is in the RAG.
 10. **Settled (Finance & Investor Relations 7):** at a product's financial wind-down, billing for the product ends only after the unused prepayments have been refunded.
 11. **Settled (Finance & Investor Relations 5):** Durion runs billing itself on a bought service; the mode and in-house provider stand. The split with the Product Team's own configuration capability (question 1) is not settled by it.
+12. **Settled (The Board, 15 December 2026, "Where does the payment platform account for a product's own customer payments sit?"):** the payment platform account sits here (Exceptions). Still open:
+    - No context-map row or cross-domain contract carries a customer account a Product Team has onboarded, or a change the platform account needs, between Revenue collection & billing operations and `pt:capability/billing-integration-operation`.
+    - No graph edge links the two capabilities for this purpose.
+    - Whether any fee is earned on customers' payments is not recorded.
+
+    The request to the Product Team and the graph is in `ontologies/technical/domain-models/reviews/engineering-principles/standards-review/payment-account-knock-on.md`.

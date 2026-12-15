@@ -2,7 +2,7 @@
 id: mgmt:catalog/contract/billing-service-configuration
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/billing-service-configuration
