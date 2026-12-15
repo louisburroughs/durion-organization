@@ -4,9 +4,9 @@ status: accepted
 owner: tech:domain/architecture-standards
 approved: 2026-12-15
 ---
-# Architecture, boundaries and integration: proposed engineering principles
+# Architecture, boundaries and integration: engineering principles
 
-These principles say how a product is divided into parts, how the parts and outside parties talk to each other, and how they stay correct when messages are late, repeated or lost. They are proposed standards: guidance until the Management Team's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+These principles say how a product is divided into parts, how the parts and outside parties talk to each other, and how they stay correct when messages are late, repeated or lost. They are **approved standards** (The Board, 15 December 2026; Management domain map, Decisions from review) and bind under the conditions recorded with that decision.
 
 A few words used throughout. A **part** is a separately owned piece of a product (a module or service). A **domain part** owns business data; a **shared service** offers a capability many parts need and owns little or no business data. A **customer** here means one organization a product serves, whose data is kept apart from every other customer's (EP-ARC-15).
 
@@ -160,7 +160,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Why.** Counting identifiers reveal how many records exist and invite guessing. Locally unique ones collide when data is merged, and an identifier typed as free text lets invalid values travel deep into the product.
 
-**Technical Team.** Include the identifier rule in the proposed standards and supply a shared generator. Explain when a record legitimately takes its key from another record, and how to declare that with a reason.
+**Technical Team.** Include the identifier rule in the standards and supply a shared generator. Explain when a record legitimately takes its key from another record, and how to declare that with a reason.
 
 **Product Teams.** Generate identifiers only in the owning part, never in clients.
 
@@ -196,7 +196,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Why.** A hidden default currency works until the first customer in another country, and then amounts are booked at face value in the wrong currency. Fixed two-decimal rounding is wrong for currencies with other subdivisions.
 
-**Technical Team.** Supply a shared money type and a single list of currencies with their decimal places, and include the rule in the proposed standards.
+**Technical Team.** Supply a shared money type and a single list of currencies with their decimal places, and include the rule in the standards.
 
 **Product Teams.** Give each customer one base currency from the start, and refuse amounts in an unsupported currency instead of booking them as if they were in the base one. Check the rules of each new country (tax, payments, cash rounding) and the legal and trade-compliance obligations Compliance publishes for it (sanctions screening and export control) before going live there.
 

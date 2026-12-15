@@ -4,9 +4,9 @@ status: accepted
 approved: 2026-12-15
 owner: tech:domain/knowledge-engineering
 ---
-# Domain modelling: proposed engineering principles
+# Domain modelling: engineering principles
 
-These principles say how to model a product's business domain so that each fact has one meaning, one owner and an honest history. They are proposed standards from the Technical Team's Knowledge Engineering domain, guidance until the Management Team's Standards subdomain approves them, and where one fits a product-ontology guide, "Applies to" names that guide as a Proposal without changing it.
+These principles say how to model a product's business domain so that each fact has one meaning, one owner and an honest history. They are approved standards, drafted by the Technical Team's Knowledge Engineering domain (The Board, 15 December 2026; Management domain map, Decisions from review), and where one fits a product-ontology guide, "Applies to" names that guide as a Proposal without changing it.
 
 ## EP-DOM-01 One owner per fact, placed by meaning
 

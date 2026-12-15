@@ -4,9 +4,9 @@ status: accepted
 owner: tech:domain/architecture-standards
 approved: 2026-12-15
 ---
-# Security, identity, access and data protection: proposed engineering principles
+# Security, identity, access and data protection: engineering principles
 
-These principles say how a product proves who is calling, decides what the caller may do, and keeps sensitive data where it belongs. They are proposed standards of the Technical Team, guidance until the Management Team's Standards subdomain approves them. They **apply** Business Support's security and privacy policies, which bind as they are; where a principle and one of those policies differ, the policy wins and the difference is listed under "Points left open" at the end. A **customer** is one organization a product serves, whose data is kept apart from every other customer's (some systems call it a tenant).
+These principles say how a product proves who is calling, decides what the caller may do, and keeps sensitive data where it belongs. They are approved standards, drafted by the Technical Team (The Board, 15 December 2026; Management domain map, Decisions from review), and bind under the conditions recorded with that decision. They **apply** Business Support's security and privacy policies, which bind as they are; where a principle and one of those policies differ, the policy wins and the difference is listed under "Points left open" at the end. A **customer** is one organization a product serves, whose data is kept apart from every other customer's (some systems call it a tenant).
 
 Three words are used in a narrow sense here. A **permission** is the right to call one operation. An **access bundle** is a named set of permissions that together let a person do one whole task (the tool designs in this repository call it an access capability). An **access role** is a named set of access bundles that is granted to people; it is not a role in this repository's role maps.
 
@@ -111,7 +111,7 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 ## EP-SEC-15 Write down what a control does not cover, and weaken one only by a recorded decision
 **Principle.** Each security control states what it protects and what it does not (for example, what a signed proof does not bind), and any choice weaker than the security recommendation is an exception record (EP-ARC-04) that also states its trade-off and its compensating controls.
 **Why.** Unstated gaps are mistaken for protection, and quiet relaxations of a control (a shorter code, a wider origin list) remove the reason the other controls were sized as they are.
-**Technical Team.** Require a "not covered" section and a "risk accepted" section in architecture decision records on security, and advise on exceptions to proposed standards.
+**Technical Team.** Require a "not covered" section and a "risk accepted" section in architecture decision records on security, and advise on exceptions to approved standards.
 **Product Teams.** Record accepted gaps in the product's decision records, and ask Security policy & risk before relaxing a control a security policy sets; an exception it grants is time-limited and rests on a recorded security risk assessment (runtime access policy, rule 9). The same route covers every Business Support security and privacy policy: Security policy & risk decides the exception (The Board, 15 December 2026). An exception to an approved standard that is not a security or privacy policy is decided by Management's Standards subdomain after the Technical Team's advice (EP-ARC-04). An exception stays within the risk appetite the board of directors has approved; nobody accepts a risk above it.
 **Applies to.** `tech:subdomain/architecture-decision-practice-adrs`, `tech:capability/standards-exception-advice`; it applies `bss:capability/security-risk-assessment` and rule 9 (exceptions) of the policy *Access to a published ontology at run time*.
 

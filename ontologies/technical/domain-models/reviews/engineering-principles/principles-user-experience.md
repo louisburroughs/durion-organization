@@ -4,9 +4,9 @@ status: accepted
 owner: tech:domain/architecture-standards
 approved: 2026-12-15
 ---
-# User experience and front ends: proposed engineering principles
+# User experience and front ends: engineering principles
 
-These principles say how a product's screens, apps and messages should behave for the people who use them, whatever technology builds them. They are proposed standards from the Design systems & UX practices subdomain: guidance until Management's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+These principles say how a product's screens, apps and messages should behave for the people who use them, whatever technology builds them. They are approved standards, drafted by the Design systems & UX practices subdomain (The Board, 15 December 2026; Management domain map, Decisions from review), and bind under the conditions recorded with that decision.
 
 A few terms used below. A **screen** is any view a person uses, on a computer or a phone. A **read** is a request that fetches data to show; a **command** is a request that changes data. **Assistive technology** means tools such as screen readers and switch controls. A **design token** is a named value (a colour, a size, a spacing) kept once in a design system and used everywhere instead of a raw value. A **customer** is one organization a product serves, whose data is kept apart from every other customer's.
 

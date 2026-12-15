@@ -4,9 +4,9 @@ status: accepted
 approved: 2026-12-15
 owner: tech:domain/ai-agent-engineering
 ---
-# AI and agent tools: proposed engineering principles
+# AI and agent tools: engineering principles
 
-These principles say how a product should use AI models and agent tools so that the model helps without taking control: what it may decide, what it may see, and how a change to it is proven safe. They are proposals of the AI & Agent Engineering domain, guidance until Management's Standards subdomain approves them, and they follow rule 26 of the product-ontology guidelines (a runtime reads a published, generated revision; a model's choice is only a proposal).
+These principles say how a product should use AI models and agent tools so that the model helps without taking control: what it may decide, what it may see, and how a change to it is proven safe. They are approved standards, drafted by the AI & Agent Engineering domain (The Board, 15 December 2026; Management domain map, Decisions from review), bind under the conditions recorded with that decision, and follow rule 26 of the product-ontology guidelines (a runtime reads a published, generated revision; a model's choice is only a proposal).
 
 A few terms used below. A *turn* is one request from a user to an AI assistant and its answer. A *classifier* is a step that labels the request (for example "is this about orders?") before the main model runs. *Confidence* is how sure a classifier says it is, from 0 to 1. *Shadow mode* means a new step runs and is recorded, but nothing acts on its result. A *customer* is one organization a product serves, whose data is kept apart.
 
