@@ -12,7 +12,8 @@ nodes:
     label: Technical Team
     props:
       subtitle: "Lab & talent pipeline: runs nothing in production"
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 1 (the team nodes)"
 
   # Experimentation & Innovation
   - id: tech:domain/experimentation-innovation

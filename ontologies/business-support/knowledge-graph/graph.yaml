@@ -12,7 +12,8 @@ nodes:
     label: Business Support Team
     props:
       subtitle: "Back office: Product Teams are customers"
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 1 (the team nodes)"
 
   # Service Management
   - id: bss:domain/service-management

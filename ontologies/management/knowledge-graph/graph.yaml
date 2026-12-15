@@ -12,7 +12,8 @@ nodes:
     label: Management Team
     props:
       subtitle: "Reserved authority, not line management"
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 1 (the team nodes)"
 
   # Human Resources
   - id: mgmt:domain/human-resources

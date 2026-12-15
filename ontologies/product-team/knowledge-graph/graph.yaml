@@ -12,7 +12,8 @@ nodes:
     label: Product Team
     props:
       subtitle: "Autonomous enterprise (one per product)"
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 1 (the team nodes)"
 
   # Product Development
   - id: pt:domain/product-development
