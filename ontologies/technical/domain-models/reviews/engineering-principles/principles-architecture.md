@@ -185,13 +185,13 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Provide the reference architecture for shared and dedicated hosting from the same build, and the isolation tests. Record its relation to Business Support's security and privacy policies, which bind as they are.
 
-**Product Teams.** Decide early whether customers share a system. If they do, apply the pattern from the first table, and run the cross-customer test in every pipeline.
+**Product Teams.** Decide early whether customers share a system. If they do, keep customers apart as the principle states from the first table, using the reference pattern or the team's own design, and run the cross-customer test in every pipeline.
 
-**Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:capability/reference-architecture-publication`, `pt:subdomain/product-engineering`, `pt:subdomain/devops`; Business Support's `bss:subdomain/security-policy-risk` sets the binding policy (needs agreement from `bss-data-management-security`).
+**Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:capability/reference-architecture-publication`, `pt:subdomain/product-engineering`, `pt:subdomain/devops`; Business Support's `bss:subdomain/security-policy-risk` sets the binding policy.
 
 ## EP-ARC-16 Every amount carries its currency
 
-**Principle.** Store and send every money amount together with its currency code, with no assumed default anywhere. Round each amount by its currency's own rules, and keep conversion between currencies in one authoritative part (EP-ARC-02).
+**Principle.** Store and send every money amount together with its currency code, with no assumed default anywhere. Round each amount by its currency's own rules, and keep conversion between currencies in one authoritative part (EP-ARC-02). This is the money case of EP-DOM-13.
 
 **Why.** A hidden default currency works until the first customer in another country, and then amounts are booked at face value in the wrong currency. Fixed two-decimal rounding is wrong for currencies with other subdivisions.
 
@@ -203,7 +203,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## EP-ARC-17 Decision records say what is true now
 
-**Principle.** Change an architecture decision record in place with a dated amendment that says what changed and why, and keep the replaced wording for the record. Label anything decided but not built as planned, correct the record wherever the system contradicts it, and fold retired documents into it rather than leaving parallel copies.
+**Principle.** Change an architecture decision record in place with a dated amendment that says what changed and why, and keep the replaced wording for the record. Label anything decided but not built as planned, correct the record wherever the system contradicts it, and fold retired documents into it rather than leaving parallel copies. A dated amendment that keeps the replaced wording is the new version of a decision record (EP-DOM-09).
 
 **Why.** A record that describes intent as fact sends people to build against things that do not exist, and scattered or stale copies give conflicting answers.
 
