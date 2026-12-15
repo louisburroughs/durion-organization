@@ -29,7 +29,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Technical Team.** Keep the shared shape as a reference contract and change it only by amending that one contract. Provide a check that every failure answer in a generated contract uses it.
 
-**Product Teams.** Use the shared shape for every failure. Add a new itemised field by proposing an amendment, not by inventing a body. Document each item code where the product's contract lives.
+**Product Teams.** Use the shared shape for every failure. Add a new itemised field as a named field in the shared shape, never as a body of the product's own, and offer it to the Technical Team for the reference contract; the team does not wait for the amendment before shipping. Document each item code where the product's contract lives.
 
 **Applies to.** `tech:capability/api-documentation-standards`, `tech:capability/contract-compatibility-checking`, `tech:capability/documentation-and-permissions-checks`, `pt:capability/contract-definition`.
 
@@ -45,6 +45,8 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Applies to.** `tech:capability/api-documentation-standards`, `tech:capability/reliability-practice-guidance`, `pt:capability/contract-definition`.
 
+**See also.** EP-ARC-12 (the server degrades or refuses rather than inventing an answer) and EP-UX-09 (what the screen shows). This principle covers the answer code for "not here yet".
+
 ## EP-OPS-04 No failure leaves a product unhandled
 
 **Principle.** Every service has a shared last-resort handler that turns any unexpected failure into the common failure shape, with a generic message and a correlation id, and logs the full detail under that id. Server faults are never reported as the caller's fault, and values the caller sent are never echoed back. A build check, not memory, makes sure the handler is present.
@@ -53,7 +55,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Technical Team.** Provide the last-resort handler as a reusable component and a pipeline check that fails a service without it. Publish the mapping from storage-rule failures (duplicate, missing value, broken reference) to the classification of EP-OPS-01.
 
-**Product Teams.** Use the shared handler; keep the product's own specific mappings in front of it. Do not switch the check off outside tests.
+**Product Teams.** Use the shared handler, or one of the team's own that passes the same check; keep the product's own specific mappings in front of it. Do not switch the check off outside tests.
 
 **Applies to.** `tech:subdomain/ci-cd-practices-pipeline-tooling`, `tech:capability/pipeline-tooling-provision`, `tech:capability/standards-check-definition`, `pt:capability/delivery-pipeline-operation`.
 
@@ -75,7 +77,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Why.** A thin description makes agents pick the wrong operation and leaves people reading code. A hand-written description describes a contract the code does not have and is lost at the next generation. An operation with no stated permission cannot be safely offered as an agent tool.
 
-**Technical Team.** Maintain the documentation standard with a template and examples, the generator, and the pipeline check. Refuse to put an operation with no stated permission into a tool catalog. Score description quality where the catalog is published. *Needs agreement from `tech-ai-agent-engineering` on what the tool catalog requires.*
+**Technical Team.** Maintain the documentation standard with a template and examples, the generator, and the pipeline check. Put an operation into a tool catalog only if the permission it states is defined in the published permissions catalog. Build the tool catalog only from the generated description and that permissions catalog, never from hand-written text. Score description quality where the catalog is published.
 
 **Product Teams.** Document each operation in the code to the standard, publish the generated description with the change that alters the contract, and fix check failures before merging. Describe asynchronous messages in a versioned contract of their own.
 
@@ -119,7 +121,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 ## EP-OPS-10 In an incident, act first and review after
 
-**Principle.** During a live incident, the person on call may temporarily raise the detail of one named component's logging, in any environment, without asking first. The change cannot outlive a restart, is noted on the incident record, is undone when the investigation ends and is reviewed afterwards. A standing change finer than the baseline needs a recorded sign-off. Logging whose extra detail could only be data barred from logs cannot be raised at all.
+**Principle.** During a live incident, the person on call may temporarily raise the detail of one named component's logging, in any environment, without asking first. The change cannot outlive a restart, is noted on the incident record, is undone when the investigation ends and is reviewed afterwards. A standing change finer than the baseline needs a recorded sign-off. Logging whose extra detail could only be data barred from logs cannot be raised at all. Raised logging still obeys what may never be logged and is deleted by the retention schedule. If the incident may be a security incident, Security operations & incident response is told at once, and its logs are kept as security-incident logs.
 
 **Why.** Approval gates slow incident response. Temporary settings that become permanent are how debug logging leaks into live. Some detail is never safe to write, so the safeguard must be in the code, not in people's memory.
 
@@ -161,30 +163,38 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Technical Team.** Provide the dependency-watch tooling: automatic update requests, grouped; findings filed per component, not per part; and a check for stale overrides and local shadows of a shared version.
 
-**Product Teams.** Turn on the tooling, take the upstream upgrade first, keep overrides central and annotated, and remove stale ones when they upgrade.
+**Product Teams.** Turn on the tooling, take the upstream upgrade first, keep overrides in one central place in the product's own build, each annotated, and remove stale ones when they upgrade.
 
 **Applies to.** `tech:capability/dependency-watch-tooling`, `tech:capability/pipeline-tooling-provision`, `pt:capability/delivery-pipeline-operation`; it works with `bss:capability/vulnerability-tracking`.
 
 ## EP-OPS-14 A breaking upgrade is planned work, and exceptions expire
 
-**Principle.** When the only fix is a breaking upgrade, take the nearest safe release now, open dedicated upgrade work aimed at the current major line, and record a temporary exception for what remains. Each exception states a reason someone else can check, the work that removes it, and an expiry that is shorter the more severe the finding; it is tied to the affected version, and renewing it is a new decision. The most severe findings, and serious ones reachable from outside without logging in, get no exception: they get the upgrade first.
+**Principle.** When the only fix is a breaking upgrade, take the nearest safe release now, open dedicated upgrade work aimed at the current major line, and record what remains as an exception, using the exception record of EP-ARC-04 (reason, recorded decision, owner, review or expiry date). What this principle adds: a vulnerability exception names the upgrade work that removes it, is tied to the affected version, and expires sooner the more severe the finding; renewing it is a new decision. The most severe findings, and serious ones reachable from outside without logging in, get no exception: they get the upgrade first.
 
 **Why.** Breaking upgrades done inside a quick fix get poor review. Exceptions with no date are forgotten. Landing on an already outdated line means paying for the move twice.
 
-**Technical Team.** Provide an exceptions file format and a pipeline check that fails on an expired exception or one with a missing field. *Needs agreement from `bss-data-management-security`: the severity limits, the expiry periods and who may accept a remaining risk are security policy.*
+**Technical Team.** Provide the shared format for vulnerability exceptions and a pipeline check that fails on an expired exception or one with a missing field. The severity limits and the expiry period for each severity are set by Business Support's Security policy & risk. Accepting a remaining risk beyond the planned upgrade is an exception that only Security policy & risk grants, time-limited and resting on a recorded security risk assessment. Each exception is reported through `bss:capability/vulnerability-tracking`. Until the figures are published, this principle carries no numbers.
 
-**Product Teams.** Follow the order above, keep exceptions in the shared file, and plan the upgrade work in their own backlog.
+**Product Teams.** Follow the order above, keep exceptions in the product's own exceptions file, in the shared format, and plan the upgrade work in their own backlog. The severity limits, expiry periods and who accepts the risk bind only once Business Support's security policy sets them.
 
 **Applies to.** `tech:capability/dependency-watch-tooling`, `tech:capability/release-and-roll-back-practice`, `pt:capability/delivery-pipeline-operation`; it works with `bss:capability/vulnerability-tracking`.
 
 ## EP-OPS-15 Agents act unasked only on routine, rule-given steps
 
-**Principle.** An AI agent working the delivery queue applies, without asking, the fixes a written rule gives it, and lets the pipeline prove them. It stops and asks before a breaking upgrade, before a change whose scope it cannot show, and before accepting any risk.
+**Principle.** An AI agent working the delivery queue applies, without asking, the fixes a written rule gives it, and lets the pipeline prove them. It stops and asks before a breaking upgrade, before a change whose scope it cannot show, before any step outside the permissions it was granted, and before accepting any risk, and it records each stop with what it needs from a person.
 
 **Why.** Agents stall, or each make their own choice, when no written rule answers a recurring question. Risk acceptance and breaking changes need a person's judgement.
 
-**Technical Team.** Write each delivery rule so that it says which steps an agent may take alone and where it must stop, and record agent actions in the action trail. *Needs agreement from `tech-ai-agent-engineering`.*
+**Technical Team.** Write each delivery rule so that it says which steps an agent may take alone and where it must stop, and record agent actions and stops in the action trail.
 
 **Product Teams.** Give agents that work on their product only the delivery rules that state these limits, and answer agent stops promptly.
+
+## Points left open
+
+1. **EP-OPS-14 figures and risk owner.** Business Support's Security policy & risk has not yet published the severity limits, the expiry periods per severity or the risk-assessment route. Until it does, the principle carries no numbers.
+2. **A general exception route.** Whether security policies other than the runtime access policy have an exception route is still open (Business Support security policy, open question 1). It affects EP-OPS-14 and EP-SEC-15.
+3. **Delegated risk acceptance.** Whether accepting a risk may ever be delegated to an agent (EP-OPS-15) is a security-policy question for `bss-data-management-security`.
+4. **Testing practice has no Technical capability.** EP-OPS-07 and EP-OPS-08 rest on `pt:capability/automated-testing` only.
+5. **Sign-off roles.** Who signs off a standing log change (EP-OPS-10) is a role question, parked for the Management domain map's open questions.
 
 **Applies to.** `tech:subdomain/automation-agent-tooling`, `tech:capability/dependency-watch-tooling`, `tech:capability/agent-action-trail-tooling`.

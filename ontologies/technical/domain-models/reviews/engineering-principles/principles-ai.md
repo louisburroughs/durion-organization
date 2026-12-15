@@ -7,7 +7,7 @@ owner: tech:domain/ai-agent-engineering
 
 These principles say how a product should use AI models and agent tools so that the model helps without taking control: what it may decide, what it may see, and how a change to it is proven safe. They are proposals of the AI & Agent Engineering domain, guidance until Management's Standards subdomain approves them, and they follow rule 26 of the product-ontology guidelines (a runtime reads a published, generated revision; a model's choice is only a proposal).
 
-A few terms used below. A *turn* is one request from a user to an AI assistant and its answer. A *classifier* is a step that labels the request (for example "is this about orders?") before the main model runs. *Confidence* is how sure a classifier says it is, from 0 to 1. *Shadow mode* means a new step runs and is recorded, but nothing acts on its result.
+A few terms used below. A *turn* is one request from a user to an AI assistant and its answer. A *classifier* is a step that labels the request (for example "is this about orders?") before the main model runs. *Confidence* is how sure a classifier says it is, from 0 to 1. *Shadow mode* means a new step runs and is recorded, but nothing acts on its result. A *customer* is one organization a product serves, whose data is kept apart.
 
 ## EP-AI-01 Make each pre-model decision once, in one place, as a typed record
 
@@ -71,11 +71,11 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 ## EP-AI-06 Send a model provider only what the decision needs
 
-**Principle.** Send a model only the text it must judge and the fixed questions. Never send identity, account or customer identifiers, history or retrieved content it does not need. Never log the text sent. Run the model inside the product's own environment where that is practical; any hosted provider receives data only as Business Support's policy allows.
+**Principle.** Send a model only the text it must judge and the fixed questions. Never send identity, account or customer identifiers, history or retrieved content it does not need. Do not log the text sent, unless the product's decision definition says why and Privacy & data protection agrees; then mask it and keep it no longer than 30 days (AI agent log retention, rules 2 and 5). Run the model inside the product's own environment where that is practical; any hosted provider receives data only as Business Support's policy allows.
 
 **Why.** Each extra field sent is data another party may keep. A request that does not depend on who asked is also easier to move between providers.
 
-**Technical Team.** Show the smallest request in the reference pattern, with a test that checks the request body and a test that a failure log holds no message text.
+**Technical Team.** Show the smallest request in the reference pattern, with a test that checks the request body and a test that a log holds no message text unless the decision definition allows it, and then only masked.
 
 **Product Teams.** Follow `bss:catalog/policy/data-sent-to-a-hosted-ai-provider` and `bss:catalog/policy/ai-agent-log-retention`, which bind as they are: no customer or personal data to a hosted provider without an approved data-handling entry, and test environments use synthetic data until there is one.
 
@@ -93,17 +93,17 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 **Applies to.** `tech:capability/model-provider-watch`, `tech:capability/agent-framework-evaluation`, `tech:capability/model-integration`.
 
-## EP-AI-08 Build the model's map of the product from existing sources, never by a model
+## EP-AI-08 Build the model's map of the product from reviewed sources, never by a model at build time
 
-**Principle.** Give the AI the product's structure (its business concepts, their names in each language, tools, documents, screens and permissions) as a graph generated from sources that already exist, such as interface descriptions and permission lists. Keep the node and link types a closed, reviewed set. Keep the few hand-written inputs small and reviewed as code, and fail the build on any gap: an unlinked tool, an unlabelled document, a name that resolves to nothing, or a concept missing a term in a supported language.
+**Principle.** Give the AI the product's structure (its business concepts, their names in each language, tools, documents, screens and permissions) as a graph generated from reviewed sources that already exist: the product's knowledge catalog and glossary, interface descriptions and permission lists. Keep the node and link types a closed, reviewed set. A model may propose a concept or a link, but only a person's confirmation puts it in a source. Keep the few hand-written inputs small and reviewed as code, and fail the build on any gap: an unlinked tool, an unlabelled document, a name that resolves to nothing, or a concept missing a term in a supported language.
 
 **Why.** A map a model extracts from documents is costly, changes from run to run and cannot be reviewed. A map drawn by hand drifts from the product. One built from the sources stays true and can be checked.
 
-**Technical Team.** Generate the tool and permission part of the map from interface descriptions and permission files, as the MCP tool generation subdomain does, and provide the build-time checks. Agreement on the concept vocabulary sits with Knowledge Engineering (needs agreement from `tech-knowledge-engineering`).
+**Technical Team.** Generate the tool and permission part of the map from interface descriptions and permission files, from the files EP-SEC-06 and EP-OPS-06 require, as the MCP tool generation subdomain does, and provide the build-time checks. The concept vocabulary method (how a concept, its owning domain, its terms per language and its related concepts are recorded in the glossary and turned into graph concepts) sits with Knowledge Engineering, and the build-time concept checks sit with Ontology quality & validation tooling.
 
-**Product Teams.** Keep the product's concept list (owning domain, terms per language, related concepts) as the one new source of truth, and link glossary terms to it instead of copying them.
+**Product Teams.** Keep each concept once, in the product's glossary in its knowledge catalog, with its owning domain, its definition, its terms per language and its related concepts. Generate the map's concepts and the agents' lexicon from that glossary, and never keep a second concept list.
 
-**Applies to.** `tech:subdomain/mcp-tool-generation`, `tech:capability/mcp-tool-catalog-generation`, `tech:capability/mcp-catalog-refresh`, `tech:capability/tool-catalog-refresh-in-pipelines`, `pt:capability/mcp-catalog-generation`.
+**Applies to.** `tech:subdomain/mcp-tool-generation`, `tech:capability/mcp-tool-catalog-generation`, `tech:capability/mcp-catalog-refresh`, `tech:capability/tool-catalog-refresh-in-pipelines`, `pt:capability/mcp-catalog-generation`, `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/ontology-consistency-checking`, `pt:capability/glossary-drafting`.
 
 ## EP-AI-09 The map holds definitions, never records
 
@@ -167,7 +167,7 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 ## EP-AI-14 Trace every pre-model decision and alert on real failures
 
-**Principle.** Record, for every request, each decision's value, confidence, source and fallback reason, and the map version used. Alert when the provider fails often, not when a designed low-confidence fallback happens.
+**Principle.** Record, for every request, each decision's value, confidence, source and fallback reason, and the map version used, keyed by the request's correlation id (EP-OPS-05). Alert when the provider fails often, not when a designed low-confidence fallback happens.
 
 **Why.** Without a trace nobody can tell why a request went the way it did or whether the model is drifting. Alerting on designed fallbacks would page people for the system working as intended.
 
@@ -176,3 +176,7 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 **Product Teams.** Keep the traces for the time Business Support's log-retention policy sets, and watch the fallback rate as a sign of provider trouble.
 
 **Applies to.** `tech:capability/agent-action-observability`, `tech:capability/agent-action-trail-tooling`, `tech:capability/agent-tooling-fault-notification`.
+
+## Points left open
+
+1. **EP-AI-08, Product Teams line.** Knowledge Engineering's wording (keep each concept once, in the product's glossary) was applied. Knowledge Engineering asked for agreement from `pt-product-ontology` on this line. Product Development's check accepts EP-AI-08, but `pt-product-ontology` has not been asked yet.

@@ -7,7 +7,7 @@ owner: tech:domain/architecture-standards
 
 These principles say how a product is divided into parts, how the parts and outside parties talk to each other, and how they stay correct when messages are late, repeated or lost. They are proposed standards: guidance until the Management Team's Standards subdomain approves them, binding after (The Board, 15 December 2026).
 
-A few words used throughout. A **part** is a separately owned piece of a product (a module or service). A **domain part** owns business data; a **shared service** offers a capability many parts need and owns little or no business data. A **customer** here means one organization a product serves; where one running system serves many customers, each is kept apart (EP-ARC-15).
+A few words used throughout. A **part** is a separately owned piece of a product (a module or service). A **domain part** owns business data; a **shared service** offers a capability many parts need and owns little or no business data. A **customer** here means one organization a product serves, whose data is kept apart from every other customer's (EP-ARC-15).
 
 ## EP-ARC-01 One owner for every fact
 
@@ -17,7 +17,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Show the owner-and-copies pattern in a reference architecture, with how a copy is named so its owner is visible. Review designs for facts with two writers.
 
-**Product Teams.** For each kind of record, name its owning part in the product's domain model. Never write to another part's store or copy, and never read another part's database directly.
+**Product Teams.** For each kind of record, name its owning part in the product's domain model. Never write to another part's store or copy, and never read another part's database directly. Where a fact belongs by meaning is EP-DOM-01; this principle covers how the owning part holds it and feeds copies. Identities and grants are the case EP-SEC-01 covers.
 
 **Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:capability/reference-architecture-publication`, `pt:subdomain/product-engineering`, `pt:capability/architecture-and-framework-selection`, `pt:subdomain/domain-modeling-context-mapping`.
 
@@ -41,19 +41,19 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Provide a template for a part's responsibility statement and a reference pattern for a granted contract surface. Contract generation and compatibility tooling sit with Delivery Practices & Tooling.
 
-**Product Teams.** Keep a responsibility statement per part. Publish only granted operations, keep the published types separate from internal ones, and consume other parts and back ends only through generated clients.
+**Product Teams.** Keep a responsibility statement per part. Publish only granted operations (granted by a recorded decision of the team that owns the part), keep the published types separate from internal ones, and consume other parts and back ends only through generated clients.
 
 **Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:subdomain/technical-standards`, `tech:subdomain/api-documentation-contract-tooling`, `tech:capability/openapi-specification-generation`, `pt:subdomain/product-engineering`, `pt:capability/api-documentation`.
 
-## EP-ARC-04 Boundary rules are checked by the build, and every exception is listed with its reason
+## EP-ARC-04 Boundary rules are checked by the build, and every exception is an exception record
 
-**Principle.** Express each boundary rule as an automated check that fails the build, not only as a review point. Keep every exception in one list, each with a written reason; an exception with no reason fails the check, and widening the list needs a recorded decision.
+**Principle.** Express each boundary rule as an automated check that fails the build, not only as a review point. Keep every exception in one list, as an **exception record** with four fields: its reason, the recorded decision that allows it, its owner, and a date by which it is reviewed or expires; a record missing any field fails the check, and widening the list needs a recorded decision of the product's team.
 
-**Why.** Rules enforced only by review erode one change at a time. Scattered or unexplained exceptions look like mistakes and quietly grow.
+**Why.** Rules enforced only by review erode one change at a time. Scattered, unexplained or undated exceptions look like mistakes and quietly grow.
 
-**Technical Team.** Offer reusable checks for the common rules (layering, no reach into another part's internals, published types free of internal ones) and a standard form for an exception list. Advise on exceptions when asked.
+**Technical Team.** Offer reusable checks for the common rules (layering, no reach into another part's internals, published types free of internal ones) and the exception record as one shared format. Advise on exceptions when asked.
 
-**Product Teams.** Run the checks in every build. Add an exception only with a reason and a recorded decision, and remove it when its reason ends.
+**Product Teams.** Run the checks in every build. Add an exception only as a full exception record, and remove it when its reason ends or its date passes without renewal. The decision is the product's team's, unless a security policy or an approved standard names who decides: an exception to a security control is granted only by Business Support's Security policy & risk (EP-SEC-15), which binds now. This is the one exception record that EP-OPS-14 and EP-SEC-15 use.
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:capability/standards-check-definition`, `tech:capability/standards-exception-advice`, `pt:subdomain/devops`.
 
@@ -65,7 +65,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Publish the reference pattern: fact and request channels, local copies, a pending state while a request is open, and the form of a recorded exception.
 
-**Product Teams.** Design cross-domain flows with a visible pending state and accept that copies may lag by seconds. Ask for an exception only for a path a person is waiting on, and state how it degrades (EP-ARC-12).
+**Product Teams.** Design cross-domain flows with a visible pending state and accept that copies may lag by seconds. Record an exception, as the team's own decision, only for a path a person is waiting on, and state how it degrades (EP-ARC-12).
 
 **Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:capability/reference-architecture-publication`, `tech:capability/architecture-demonstration`, `pt:subdomain/product-engineering`, `pt:subdomain/domain-modeling-context-mapping`.
 
@@ -113,13 +113,13 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Publish the adapter pattern (one adapter per protocol family, versions selectable by configuration, fields the internal model cannot hold recorded rather than dropped, test files from the provider's specifications). Apply it to the standard billing integration.
 
-**Product Teams.** Keep each outside party behind its adapter. Add a provider or a protocol version as new adapter code and configuration, never by forking business logic.
+**Product Teams.** Keep each outside party behind its adapter. Add a provider or a protocol version as new adapter code and configuration, never by forking business logic. Translating a partner's vocabulary and codes at the edge follows EP-DOM-04.
 
 **Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:subdomain/component-sourcing-build-or-buy`, `tech:capability/standard-billing-integration`, `tech:capability/shared-vendor-selection`, `pt:capability/customer-integration-building`, `pt:capability/billing-integration-operation`.
 
 ## EP-ARC-10 Keep regulated data with the provider that is regulated for it
 
-**Principle.** Design so that data carrying heavy legal or compliance duties, such as payment card numbers and identity or bank details collected at onboarding, never enters the product: the provider collects and holds it on its own pages or devices, and the product keeps only references and the minimum shown to people. Hold each provider's secret credentials in one platform account, in a secret store; where a customer takes payments, make the customer the merchant of record on its own account under that platform account.
+**Principle.** Design so that data carrying heavy legal or compliance duties, such as payment card numbers and identity or bank details collected at onboarding, never enters the product: the provider collects and holds it on its own pages or devices, and the product keeps only references and, for card data, only a provider's reference token, the last four digits and the card type, and only where a report needs them (Business Support's security policy point 6 and privacy requirements point 13, which bind now). Hold each provider's secret credentials in one platform account, in a secret store; where a customer takes payments, make the customer the merchant of record on its own account under that platform account.
 
 **Why.** Once such data passes through a product, the product inherits the whole compliance regime. Holding and forwarding other businesses' money brings obligations of its own.
 
@@ -127,7 +127,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Product Teams.** Use the provider's hosted collection for regulated data. Store only references, and never log or forward provider secrets or hand-over tokens.
 
-**Applies to.** `tech:subdomain/component-sourcing-build-or-buy`, `tech:capability/billing-service-sourcing`, `tech:capability/standard-billing-integration`, `pt:capability/billing-service-configuration`, `pt:capability/billing-integration-operation`; Business Support's `bss:subdomain/security-policy-risk` and `bss:subdomain/privacy-data-protection` set the binding policy (needs agreement from `bss-data-management-security`).
+**Applies to.** `tech:subdomain/component-sourcing-build-or-buy`, `tech:capability/billing-service-sourcing`, `tech:capability/standard-billing-integration`, `pt:capability/billing-service-configuration`, `pt:capability/billing-integration-operation`; Business Support's `bss:subdomain/security-policy-risk` and `bss:subdomain/privacy-data-protection` set the binding policy.
 
 ## EP-ARC-11 A retried request never repeats its effect
 
@@ -141,7 +141,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:subdomain/reusable-frameworks-components`, `tech:capability/standard-billing-integration`, `pt:subdomain/product-engineering`, `pt:capability/billing-integration-operation`.
 
-## EP-ARC-12 Degrade or refuse; never invent an answer
+## EP-ARC-12 Say only what you know: degrade or refuse, never invent an answer
 
 **Principle.** When a dependency is down or an answer cannot be given in full, return a clear status, show the value as missing (empty, never zero) with the time it was true, or refuse the whole request and name the reason. Never return a shortened result, a guessed default or a stale value where a wrong number would reach a customer.
 
@@ -149,19 +149,19 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Make a degradation contract a required part of every recorded exception and every shared-service contract, with standard status values.
 
-**Product Teams.** For each dependency, state what the screen or flow does when it fails. Let only the affected component degrade, and refuse outright where the result would be wrong rather than incomplete.
+**Product Teams.** For each dependency, state what the screen or flow does when it fails. Let only the affected component degrade, and refuse outright where the result would be wrong rather than incomplete. This is the server's layer; the answer code for "not here yet" is EP-OPS-03 and what the screen shows is EP-UX-09.
 
 **Applies to.** `tech:subdomain/reference-architectures-patterns`, `tech:subdomain/reliability-observability-practices`, `pt:subdomain/product-engineering`, `pt:subdomain/sre`.
 
 ## EP-ARC-13 Identifiers are unique, unguessable, owned and typed
 
-**Principle.** Give every record an identifier that is globally unique, never reused, not guessable, assigned by the part that owns the record and ordered by creation time where order matters. Type identifiers as identifiers in every contract, and keep identifiers from outside parties as plain attributes, never as keys.
+**Principle.** Give every record an identifier that is globally unique, never reused, not guessable, assigned by the part that owns the record and ordered by creation time where order matters. Type identifiers as identifiers in every contract; outside codes follow EP-DOM-04.
 
 **Why.** Counting identifiers reveal how many records exist and invite guessing. Locally unique ones collide when data is merged, and an identifier typed as free text lets invalid values travel deep into the product.
 
 **Technical Team.** Include the identifier rule in the proposed standards and supply a shared generator. Explain when a record legitimately takes its key from another record, and how to declare that with a reason.
 
-**Product Teams.** Generate identifiers only in the owning part, never in clients. Name outside identifiers clearly so they are not mistaken for the product's own.
+**Product Teams.** Generate identifiers only in the owning part, never in clients.
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:capability/standards-proposal-drafting`, `tech:subdomain/reusable-frameworks-components`, `pt:subdomain/product-engineering`.
 
@@ -179,7 +179,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## EP-ARC-15 Customers sharing one system are kept apart at the lowest layer, and the check fails closed
 
-**Principle.** Where one running system serves many customers, every record a customer owns carries its customer, and the data store itself refuses to show or accept another customer's records, showing nothing when no customer is set. Take the customer only from verified identity, never from request content. Carry it through messages, background jobs, caches, files and logs, keep shared data to an explicit list with reasons, and prove isolation with tests that try to cross it.
+**Principle.** Where one running system serves many customers, every record a customer owns carries its customer, and the data store itself refuses to show or accept another customer's records, showing nothing when no customer is set. Take the customer as EP-SEC-04 says. Carry it through messages, background jobs, caches, files and logs; keep shared data to an explicit list with reasons, where shared data holds no customer or personal data (Business Support's runtime access policy, rule 5) and another customer's data is never sent to a hosted AI provider (hosted-provider policy, rule 1), both binding now; and prove isolation with tests that try to cross it.
 
 **Why.** Separation enforced only in application code fails the first time one query forgets it, and a customer taken from a request can be forged. One deployment per customer does not scale in cost or operation.
 

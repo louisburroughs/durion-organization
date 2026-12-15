@@ -17,7 +17,7 @@ These principles say how to model a product's business domain so that each fact 
 
 **Product Teams.** Record the owner of each concept in the knowledge graph and catalog. When a story names a fact another domain owns, the story uses that domain's published contract; it does not copy the fact.
 
-**Applies to.** `tech:subdomain/ontology-engineering-methods`, `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/ontology-consistency-checking`, `pt:subdomain/domain-modeling-context-mapping`, `pt:capability/bounded-context-mapping`. *Proposal:* guide 2 (context-mapping guidance) and guide 9 (where, not who).
+**Applies to.** `tech:subdomain/ontology-engineering-methods`, `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/ontology-consistency-checking`, `pt:subdomain/domain-modeling-context-mapping`, `pt:capability/bounded-context-mapping`. *Proposal:* guide 2 (context-mapping guidance) and guide 9 (where, not who). This principle covers *where* a fact belongs by meaning; how the owning part holds it and feeds copies is in EP-ARC-01 (see EP-ARC-01).
 
 ## EP-DOM-02 One name, one concept
 
@@ -41,7 +41,7 @@ These principles say how to model a product's business domain so that each fact 
 
 **Product Teams.** Write each question as its own competency question and capability, with its own permission. Grant the narrower answer (a total) separately from the wider one (a list that shows where every item is).
 
-**Applies to.** `tech:subdomain/specification-contract-methods`, `tech:capability/capability-and-cross-domain-contract-method`, `tech:capability/ontology-coverage-measurement`, `pt:subdomain/contracts-mcp-tool-catalog`. *Proposal:* guide 5 (backend contracts) and guide 6 (competency questions). Needs agreement from `bss-data-management-security` where it touches access policy.
+**Applies to.** `tech:subdomain/specification-contract-methods`, `tech:capability/capability-and-cross-domain-contract-method`, `tech:capability/ontology-coverage-measurement`, `pt:subdomain/contracts-mcp-tool-catalog`. *Proposal:* guide 5 (backend contracts) and guide 6 (competency questions).
 
 ## EP-DOM-04 Our identifiers; outside codes are aliases
 
@@ -53,11 +53,11 @@ These principles say how to model a product's business domain so that each fact 
 
 **Product Teams.** Name alias fields as aliases in the catalog. Translate partner terms to the product's own terms in one place at the edge (the anti-corruption layer).
 
-**Applies to.** `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/capability-and-cross-domain-contract-method`, `tech:capability/cross-context-validation`, `pt:capability/bounded-context-mapping`. *Proposal:* guide 1 (identifiers) and guide 2 (context-mapping guidance).
+**Applies to.** `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/capability-and-cross-domain-contract-method`, `tech:capability/cross-context-validation`, `pt:capability/bounded-context-mapping`. *Proposal:* guide 1 (identifiers) and guide 2 (context-mapping guidance). This principle holds the alias rule; the identifier's form is in EP-ARC-13 and the adapter at the edge in EP-ARC-09.
 
 ## EP-DOM-05 One master record per party; connections hang off it
 
-**Principle.** Keep one master record for each party the product deals with (a person, a supplier, a customer). Accounts, connections, logins and team-specific settings are separate records that belong to exactly one master record; business records name the master record, not the connection. Deactivate a party, never delete it, and keep inactive parties in every copy because history still names them.
+**Principle.** Keep one master record for each party the product deals with (a person, a supplier, a customer). Accounts, connections, logins and team-specific settings are separate records that belong to exactly one master record; business records name the master record, not the connection. Deactivate a party rather than delete it while its history is needed. When the retention schedule ends its record, or a valid deletion request applies and no legal hold or longer legal period stands, remove or de-identify the personal data in it and keep a stub with the identifier, so history still resolves. Keep inactive parties in every copy until then.
 
 **Why.** A party recorded in three places under three identifiers gives wrong totals by party and lets a business record point at nothing. Deleting a party orphans its history.
 
@@ -65,7 +65,7 @@ These principles say how to model a product's business domain so that each fact 
 
 **Product Teams.** Identify the master record for each kind of party in the domain model and record status changes that must flow to dependent records (a disabled person disables their login).
 
-**Applies to.** `tech:subdomain/shared-semantic-model-registry`, `tech:capability/semantic-model-registration`, `tech:capability/ontology-consistency-checking`, `pt:capability/strategic-domain-modeling`. Touches `bss:subdomain/data-governance-stewardship` (business data ownership): needs agreement from `bss-data-management-security`.
+**Applies to.** `tech:subdomain/shared-semantic-model-registry`, `tech:capability/semantic-model-registration`, `tech:capability/ontology-consistency-checking`, `pt:capability/strategic-domain-modeling`. Business data ownership sits in `bss:subdomain/data-governance-stewardship`; retention follows Business Support's retention schedule, which binds as it is.
 
 ## EP-DOM-06 Ledgers are never altered
 
@@ -105,7 +105,7 @@ These principles say how to model a product's business domain so that each fact 
 
 ## EP-DOM-09 Approval freezes; a change makes a new version
 
-**Principle.** A document can change freely until it is approved. After approval, a change creates a new version linked to the old one, the old one is marked replaced, and everything that depended on it is moved to the new one by an explicit, recorded step. A refusal always records its reason, and the evidence of an approval (what was shown, when and how the approver was identified) is kept unchanged.
+**Principle.** This covers the business documents a product approves (quotes, contracts, specifications); for decision records, a dated amendment that keeps the replaced wording is the new version (EP-ARC-17). A document can change freely until it is approved. After approval, a change creates a new version linked to the old one, the old one is marked replaced, and everything that depended on it is moved to the new one by an explicit, recorded step. A refusal always records its reason, and the evidence of an approval (what was shown, when and how the approver was identified) is kept unchanged.
 
 **Why.** Editing an approved document means what was agreed no longer exists. Silent updates to dependent records leave them pointing at terms nobody approved.
 
@@ -129,7 +129,7 @@ These principles say how to model a product's business domain so that each fact 
 
 ## EP-DOM-11 Match by confidence tiers; park ambiguity; a person's decision sticks
 
-**Principle.** When matching records from different sources, match exact identifiers first. For scored matches, use tiers: attach automatically only above a high threshold and only if one candidate claims the record; park the middle tier for a person; record nothing below. Treat a hard disagreement (a different maker, say) as disqualifying, not as a lower score. Keep unmatched items with all their data and retry them later; never overwrite a person's decision automatically, and let a rejection stand until the source content changes.
+**Principle.** When matching records from different sources, match exact identifiers first. For scored matches, use tiers: attach automatically only above a high threshold and only if one candidate claims the record; park the middle tier for a person; record nothing below. Treat a hard disagreement (a different maker, say) as disqualifying, not as a lower score. Keep unmatched items with all their data and retry them later; never overwrite a person's decision automatically, and let a rejection stand until the source content changes. Attaching a match is linking, not merging: merging or discarding records always needs a person (EP-UX-11).
 
 **Why.** One threshold with "last write wins" silently re-points records and leaves no trace of why. An automatic tie-break is a guess. Dropping unmatched items loses data.
 
@@ -145,15 +145,17 @@ These principles say how to model a product's business domain so that each fact 
 
 **Why.** A measure built on the wrong basis is wrong in a way the answer's shape does not show (counting the same money twice, or a share whose parts come from different definitions). A half-fed figure reads as complete.
 
-**Technical Team.** Add a measure-definition template (basis, inclusions, exclusions, period rule, sources) to the specification method, and a coverage check that each measure names its sources.
+**Technical Team.** Use the measure-definition template (basis, inclusions, exclusions, period rule, sources) in the specification method, and add a coverage check that each measure names its sources.
+
+**Business Support.** Keep the same template as a reporting standard in the analytics methods, and teach it in analytics training. One template serves both.
 
 **Product Teams.** Write each measure as a catalog entry with that template, and a scenario per exclusion.
 
-**Applies to.** `tech:subdomain/specification-contract-methods`, `tech:capability/ontology-coverage-measurement`, `pt:subdomain/business-analytics`. Touches analytics methods in Business Support: needs agreement from `bss-marketing-analytics-enablement`. *Proposal:* guide 6 (measures).
+**Applies to.** `tech:subdomain/specification-contract-methods`, `tech:capability/ontology-coverage-measurement`, `bss:subdomain/business-analytics-methods-training`, `pt:subdomain/business-analytics`. *Proposal:* guide 6 (measures).
 
 ## EP-DOM-13 Rules about an item are declared data, with a safe default
 
-**Principle.** When a rule differs between items (whether a quantity may be fractional, which costing method applies), declare it once as data on the item, owned by the domain that owns the item, rather than fixing it in code for everything. An undeclared item gets the safe default; the same declared rule applies on every side that uses it; every quantity carries its unit; and rounding never promises more than exists.
+**Principle.** When a rule differs between items (whether a quantity may be fractional, which costing method applies), declare it once as data on the item, owned by the domain that owns the item, rather than fixing it in code for everything. An undeclared item gets the safe default; the same declared rule applies on every side that uses it; every quantity carries its unit; and rounding never promises more than exists (money: EP-ARC-16).
 
 **Why.** A rule fixed for the whole product has to be reversed across many places when the first exception arrives. A rule enforced on one side only lets the other side record what the first will refuse.
 
@@ -198,3 +200,10 @@ These principles say how to model a product's business domain so that each fact 
 **Product Teams.** Record non-goals and withdrawn premises as decision records in the product's catalog.
 
 **Applies to.** `pt:capability/model-decision-record`, `tech:subdomain/specification-contract-methods`, `pt:subdomain/catalog-stewardship-change-control`. *Proposal:* guide 3 (decision records). Architecture decision records themselves sit with `tech-architecture-standards`.
+
+## Points left open
+
+- EP-DOM-05: which US states and Canadian provinces apply is not recorded, so which deletion rights bind is open (Business Support's parked E-02 and E-03). Whether the California rules apply depends on thresholds not yet assessed.
+- EP-DOM-09 and EP-DOM-11 rely on matching wording in EP-ARC-17 and EP-UX-11. If those files do not take it, contradictions C1 and C2 stay open and go to the team-consensus step.
+- EP-DOM-12: who drafts the shared measure-definition template first (the Technical Team's specification method or Business Support's analytics methods) is not recorded. Park it in the Business Support domain map's open questions.
+- EP-DOM-16: whether its sections also go into the ADR template is for Architecture & Standards.
