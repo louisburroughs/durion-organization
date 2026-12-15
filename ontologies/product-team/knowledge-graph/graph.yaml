@@ -12,122 +12,192 @@ nodes:
     label: Product Team
     props:
       subtitle: "Autonomous enterprise (one per product)"
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 1 (the team nodes)"
 
   # Product Development
   - id: pt:domain/product-development
     type: Domain
     label: "Product Development"
+    props:
+      status: draft
   - id: pt:subdomain/product-design-ux
     type: Subdomain
     label: "Product design & UX"
+    props:
+      status: draft
   - id: pt:subdomain/product-engineering
     type: Subdomain
     label: "Product engineering"
+    props:
+      status: draft
   - id: pt:subdomain/devops
     type: Subdomain
     label: "DevOps"
+    props:
+      status: draft
   - id: pt:subdomain/sre
     type: Subdomain
     label: "SRE"
+    props:
+      status: draft
 
   # Go-to-Market
   - id: pt:domain/go-to-market
     type: Domain
     label: "Go-to-Market"
+    props:
+      status: draft
   - id: pt:subdomain/marketing
     type: Subdomain
     label: "Marketing"
+    props:
+      status: draft
   - id: pt:subdomain/sales-customer-contracts
     type: Subdomain
     label: "Sales & customer contracts"
+    props:
+      status: draft
   - id: pt:subdomain/pricing-subscriptions
     type: Subdomain
     label: "Pricing & subscriptions"
+    props:
+      status: draft
   - id: pt:subdomain/business-analytics
     type: Subdomain
     label: "Business analytics"
+    props:
+      status: draft
 
   # Customer Experience
   - id: pt:domain/customer-experience
     type: Domain
     label: "Customer Experience"
+    props:
+      status: draft
   - id: pt:subdomain/customer-support
     type: Subdomain
     label: "Customer support"
+    props:
+      status: draft
   - id: pt:subdomain/customer-success-accounts
     type: Subdomain
     label: "Customer success & accounts"
+    props:
+      status: draft
   - id: pt:subdomain/customer-feedback-discovery
     type: Subdomain
     label: "Customer feedback & discovery"
+    props:
+      status: draft
   - id: pt:subdomain/customer-onboarding-education
     type: Subdomain
     label: "Customer onboarding & education"
+    props:
+      status: draft
 
   # Product Ontology
   - id: pt:domain/product-ontology
     type: Domain
     label: "Product Ontology"
+    props:
+      status: draft
   - id: pt:subdomain/domain-modeling-context-mapping
     type: Subdomain
     label: "Domain modeling & context mapping"
+    props:
+      status: draft
   - id: pt:subdomain/knowledge-acquisition-practitioner-research
     type: Subdomain
     label: "Knowledge acquisition & practitioner research"
+    props:
+      status: draft
   - id: pt:subdomain/catalog-stewardship-change-control
     type: Subdomain
     label: "Catalog stewardship & change control"
+    props:
+      status: draft
   - id: pt:subdomain/contracts-mcp-tool-catalog
     type: Subdomain
     label: "Contracts & MCP tool catalog"
+    props:
+      status: draft
 
   # Management
   - id: pt:domain/management
     type: Domain
     label: "Management"
+    props:
+      status: draft
   - id: pt:subdomain/consensus-decisions-escalation
     type: Subdomain
     label: "Consensus decisions & escalation"
+    props:
+      status: draft
   - id: pt:subdomain/membership-hiring
     type: Subdomain
     label: "Membership & hiring"
+    props:
+      status: draft
   - id: pt:subdomain/responsibilities-tmlus
     type: Subdomain
     label: "Responsibilities & TMLUs"
+    props:
+      status: draft
   - id: pt:subdomain/project-management
     type: Subdomain
     label: "Project management"
+    props:
+      status: draft
 
   # Finance
   - id: pt:domain/finance
     type: Domain
     label: "Finance"
+    props:
+      status: draft
   - id: pt:subdomain/team-budget-pl
     type: Subdomain
     label: "Team budget & P&L"
+    props:
+      status: draft
   - id: pt:subdomain/profit-participation-allocation
     type: Subdomain
     label: "Profit participation allocation"
+    props:
+      status: draft
   - id: pt:subdomain/purchasing-outside-services
     type: Subdomain
     label: "Purchasing & outside services"
+    props:
+      status: draft
 
   # Product Evolution
   - id: pt:domain/product-evolution
     type: Domain
     label: "Product Evolution"
+    props:
+      status: draft
   - id: pt:subdomain/product-roadmap-improvement
     type: Subdomain
     label: "Product roadmap & improvement"
+    props:
+      status: draft
   - id: pt:subdomain/local-innovation
     type: Subdomain
     label: "Local innovation"
+    props:
+      status: draft
   - id: pt:subdomain/new-product-ontology-proposals
     type: Subdomain
     label: "New product & ontology proposals"
+    props:
+      status: draft
   - id: pt:subdomain/product-succession-continuity
     type: Subdomain
     label: "Product succession & continuity"
+    props:
+      status: draft
 
   # Capabilities of Product design & UX
   - id: pt:capability/user-experience-design
