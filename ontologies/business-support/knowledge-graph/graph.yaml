@@ -20,208 +20,246 @@ nodes:
     type: Domain
     label: "Service Management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/service-catalog-service-levels
     type: Subdomain
     label: "Service catalog & service levels"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/service-usage-demand-reporting
     type: Subdomain
     label: "Service usage & demand reporting"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Financial Advisory
   - id: bss:domain/financial-advisory
     type: Domain
     label: "Financial Advisory"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/product-economics-profit-participation
     type: Subdomain
     label: "Product economics & profit participation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/pricing-budgeting-expense-advisory
     type: Subdomain
     label: "Pricing, budgeting & expense advisory"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Legal
   - id: bss:domain/legal
     type: Domain
     label: "Legal"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/contract-support
     type: Subdomain
     label: "Contract support"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/regulatory-compliance-advisory
     type: Subdomain
     label: "Regulatory & compliance advisory"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/intellectual-property-support
     type: Subdomain
     label: "Intellectual property support"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Coaching & Advice
   - id: bss:domain/coaching-mediation
     type: Domain
     label: "Coaching & Advice"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/team-individual-coaching
     type: Subdomain
     label: "Team & individual coaching"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/mediation-conflict-resolution
     type: Subdomain
     label: "Conflict coaching & advice"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/consensus-facilitation-escalation-support
     type: Subdomain
     label: "Consensus facilitation & escalation support"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/tmlu-facilitation
     type: Subdomain
     label: "TMLU facilitation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # People Enablement
   - id: bss:domain/people-enablement
     type: Domain
     label: "People Enablement"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/people-practice-training-materials
     type: Subdomain
     label: "People-practice training & materials"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/candidate-screening-support
     type: Subdomain
     label: "Candidate screening support"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/recruiting-partner-sourcing
     type: Subdomain
     label: "Recruiting partner sourcing"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Marketing & Analytics Enablement
   - id: bss:domain/marketing-analytics-enablement
     type: Domain
     label: "Marketing & Analytics Enablement"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/marketing-methods-training
     type: Subdomain
     label: "Marketing methods & training"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/business-analytics-methods-training
     type: Subdomain
     label: "Business analytics methods & training"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Procurement Advisory
   - id: bss:domain/procurement-vendors
     type: Domain
     label: "Procurement Advisory"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/sourcing-purchasing
     type: Subdomain
     label: "Sourcing & purchasing advice"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/vendor-management
     type: Subdomain
     label: "Vendor management advice"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Data Management & Security
   - id: bss:domain/data-management-security
     type: Domain
     label: "Data Management & Security"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/data-governance-stewardship
     type: Subdomain
     label: "Data governance & stewardship"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/privacy-data-protection
     type: Subdomain
     label: "Privacy & data protection"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/records-management-retention
     type: Subdomain
     label: "Records management & retention"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/security-policy-risk
     type: Subdomain
     label: "Security policy & risk"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/security-operations-incident-response
     type: Subdomain
     label: "Security operations & incident response"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/identity-access-management
     type: Subdomain
     label: "Identity & access management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Team Management
   - id: bss:domain/team-management
     type: Domain
     label: "Team Management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/consensus-decisions-escalation
     type: Subdomain
     label: "Consensus decisions & escalation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/membership-hiring
     type: Subdomain
     label: "Membership & hiring"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/responsibilities-tmlus
     type: Subdomain
     label: "Responsibilities & TMLUs"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/project-management
     type: Subdomain
     label: "Project management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: bss:subdomain/team-budget-profit-share-allocation
     type: Subdomain
     label: "Team budget & profit-share allocation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Capabilities of Service catalog & service levels
   - id: bss:capability/service-catalog-publication

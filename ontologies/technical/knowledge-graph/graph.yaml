@@ -20,199 +20,236 @@ nodes:
     type: Domain
     label: "Experimentation & Innovation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/technology-research-experiments
     type: Subdomain
     label: "Technology research & experiments"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/generalization-validation
     type: Subdomain
     label: "Generalization & validation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/packaging-dissemination
     type: Subdomain
     label: "Packaging & dissemination"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/technology-portability-migration-methods
     type: Subdomain
     label: "Technology portability & migration methods"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/tools-development-sandboxes
     type: Subdomain
     label: "Tools-development sandboxes"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Knowledge Engineering
   - id: tech:domain/knowledge-engineering
     type: Domain
     label: "Knowledge Engineering"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/ontology-engineering-methods
     type: Subdomain
     label: "Ontology engineering methods"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/shared-semantic-model-registry
     type: Subdomain
     label: "Shared semantic model registry"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/practitioner-research-methods
     type: Subdomain
     label: "Practitioner research methods"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/specification-contract-methods
     type: Subdomain
     label: "Specification & contract methods"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/ontology-quality-validation-tooling
     type: Subdomain
     label: "Ontology quality & validation tooling"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # AI & Agent Engineering
   - id: tech:domain/ai-agent-engineering
     type: Domain
     label: "AI & Agent Engineering"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/domain-agent-methods
     type: Subdomain
     label: "Domain agent methods"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/mcp-tool-generation
     type: Subdomain
     label: "MCP tool generation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/automation-agent-tooling
     type: Subdomain
     label: "Automation & agent tooling"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Architecture & Standards
   - id: tech:domain/architecture-standards
     type: Domain
     label: "Architecture & Standards"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/reference-architectures-patterns
     type: Subdomain
     label: "Reference architectures & patterns"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/architecture-decision-practice-adrs
     type: Subdomain
     label: "Architecture decision practice (ADRs)"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/technical-standards
     type: Subdomain
     label: "Technical standards"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/reusable-frameworks-components
     type: Subdomain
     label: "Reusable frameworks & components"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/component-sourcing-build-or-buy
     type: Subdomain
     label: "Component sourcing (build or buy)"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/design-systems-ux-practices
     type: Subdomain
     label: "Design systems & UX practices"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Delivery Practices & Tooling
   - id: tech:domain/delivery-practices-tooling
     type: Domain
     label: "Delivery Practices & Tooling"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/ci-cd-practices-pipeline-tooling
     type: Subdomain
     label: "CI/CD practices & pipeline tooling"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/reliability-observability-practices
     type: Subdomain
     label: "Reliability & observability practices"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/api-documentation-contract-tooling
     type: Subdomain
     label: "API documentation & contract tooling"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Talent Development
   - id: tech:domain/talent-development
     type: Domain
     label: "Talent Development"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/onboarding-capability-assessment
     type: Subdomain
     label: "Onboarding & capability assessment"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/mentoring-skill-growth
     type: Subdomain
     label: "Mentoring & skill growth"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/advancement-transfer-pathways
     type: Subdomain
     label: "Advancement & transfer pathways"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Team Management
   - id: tech:domain/team-management
     type: Domain
     label: "Team Management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/consensus-decisions-escalation
     type: Subdomain
     label: "Consensus decisions & escalation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/membership-hiring
     type: Subdomain
     label: "Membership & hiring"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/responsibilities-tmlus
     type: Subdomain
     label: "Responsibilities & TMLUs"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/project-management
     type: Subdomain
     label: "Project management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: tech:subdomain/team-budget-profit-share-allocation
     type: Subdomain
     label: "Team budget & profit-share allocation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Capabilities of Technology research & experiments
   - id: tech:capability/technology-scouting

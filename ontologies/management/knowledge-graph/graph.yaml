@@ -20,182 +20,216 @@ nodes:
     type: Domain
     label: "Human Resources"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/talent-acquisition
     type: Subdomain
     label: "Talent acquisition"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/talent-retention
     type: Subdomain
     label: "Talent retention"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/organizational-well-being
     type: Subdomain
     label: "Organizational well-being"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/payroll-benefits
     type: Subdomain
     label: "Payroll & benefits"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/employment-separation
     type: Subdomain
     label: "Employment & separation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Strategy & Governance
   - id: mgmt:domain/strategy-governance
     type: Domain
     label: "Strategy & Governance"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/strategy
     type: Subdomain
     label: "Strategy"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/governance
     type: Subdomain
     label: "Governance"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/product-portfolio-management
     type: Subdomain
     label: "Product portfolio management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/brand-corporate-communications
     type: Subdomain
     label: "Brand & corporate communications"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Risk & Compliance
   - id: mgmt:domain/risk-compliance
     type: Domain
     label: "Risk & Compliance"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/enterprise-risk
     type: Subdomain
     label: "Enterprise risk"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/compliance
     type: Subdomain
     label: "Compliance"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/disputes-claims
     type: Subdomain
     label: "Disputes & claims"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Finance & Investor Relations
   - id: mgmt:domain/finance-investor-relations
     type: Domain
     label: "Finance & Investor Relations"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/capital-planning
     type: Subdomain
     label: "Capital planning"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/new-investor-relations
     type: Subdomain
     label: "New investor relations"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/existing-investor-relations
     type: Subdomain
     label: "Existing investor relations"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/revenue-collection-billing-operations
     type: Subdomain
     label: "Revenue collection & billing operations"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/accounting-financial-reporting
     type: Subdomain
     label: "Accounting & financial reporting"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/payables
     type: Subdomain
     label: "Payables"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/tax-statutory-filings
     type: Subdomain
     label: "Tax & statutory filings"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Shared Operations
   - id: mgmt:domain/shared-operations
     type: Domain
     label: "Shared Operations"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/standards
     type: Subdomain
     label: "Standards"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/shared-services-management
     type: Subdomain
     label: "Shared services management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/workplace-technology-support
     type: Subdomain
     label: "Workplace technology & support"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/procurement
     type: Subdomain
     label: "Procurement"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Team Management
   - id: mgmt:domain/team-management
     type: Domain
     label: "Team Management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/consensus-decisions-escalation
     type: Subdomain
     label: "Consensus decisions & escalation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/membership-hiring
     type: Subdomain
     label: "Membership & hiring"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/responsibilities-tmlus
     type: Subdomain
     label: "Responsibilities & TMLUs"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/project-management
     type: Subdomain
     label: "Project management"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
   - id: mgmt:subdomain/team-budget
     type: Subdomain
     label: "Team budget & profit-share allocation"
     props:
-      status: draft
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 2 (domains and subdomains)"
 
   # Capabilities of Talent acquisition
   - id: mgmt:capability/hiring-procedures

@@ -74,7 +74,7 @@ How a team without managers governs itself. This is the team's own self-manageme
 | Subdomain | Responsibility |
 | --- | --- |
 | Team budget & P&L | The team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books. |
-| Profit participation allocation | Allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules |
+| Profit participation allocation | Allocating the team's share of distributable profit, as Business Support Financial Advisory defines it (C-04), to marketing, bonuses or R&D, and setting its bonus structure within corporate rules |
 | Purchasing & outside services | Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays. |
 
 ### Product Evolution
