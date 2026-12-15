@@ -105,3 +105,52 @@ This needs agreement from `tech-knowledge-engineering`, which owns the method.
 - **The Positivity IP.** The principles are lessons drawn from Positivity's ADRs, and who owns the Positivity IP is still undecided (Management domain map; `CLAUDE.md`, Known gaps). The Board directed the import, and no ADR text is copied, so I do not block. Business Support Legal (`bss-legal`) should still confirm that adopting the lessons as Durion standards does not depend on that decision. Product portfolio management owns Durion's IP.
 - **Stale "Points left open".** The sections in `principles-security.md`, `principles-architecture.md`, `principles-user-experience.md` and `principles-delivery.md` still list points The Board answered on 15 December 2026. They should be updated before approval.
 - **Files the approval would touch:** the Technical catalog (six policy entries) and graph (92 `Rule` nodes); product-ontology guides 1, 2, 3, 5, 6 and 9 (EP-DOM, tagged Proposed); the ADR and DDR templates (non-goals); deletion of `side-notes/`; and the Management domain map's Decisions from review (the approval itself).
+
+## Round 2
+
+**In short.** I can live with every other member's position except one: approving EP-AI-08 **now**. I change my position on EP-OPS-10 (from "later" to "now, with a change") and on EP-ARC-04 (I drop my wording for Shared Operations', adding Risk & Compliance's risk-entry sentence). I keep my change to EP-UX-05 and my transition condition, but neither blocks the rest of the set.
+
+### 1. EP-AI-08
+
+- **Risk & Compliance** wants EP-AI-08 approved now, so that every AI control can be traced and tested, within its view that open points already bind only once they are settled. **Shared Operations** wants it approved later, so that a line binding Product Ontology practice is not approved before that domain is asked. **Finance** stands aside.
+- **I cannot live with "now". This objection stays open.** Its Product Teams line binds a practice on `pt-product-ontology`'s side, and that agent has not been asked (`principles-ai.md`, Points left open 1). A proposal that touches another agent's side needs that agent's agreement before it is adopted. Sources: `CLAUDE.md` (agents on the same topic; ask rather than guess when responsibility moves between teams) and this agent's instructions (mark a proposal on another agent's side "needs agreement from"). The cost of waiting is low: one question to one agent. Unlike EP-OPS-14, the principle does not say it binds only once the missing answer exists.
+- **What would move me:** `pt-product-ontology`'s recorded agreement. A third option would also do: approve it now with the Product Teams line reading "binds once `pt-product-ontology` agrees; until then it is guidance".
+
+### 2. EP-OPS-10
+
+- **Shared Operations and Finance** want it approved now, so that a parked role question does not hold back a sound rule. **Risk & Compliance** wants it approved now with "unless a legal hold applies", so that raised logs cannot be deleted while a legal hold stands (Management domain map, reach of legal holds).
+- **Change of position.**
+  - `previous`: approve later, because nobody is named to sign off a standing change.
+  - `updated`: consent with change. Take Risk & Compliance's legal-hold change. Add to the Principle, after "needs a recorded sign-off": "(the sign-off binds once its role is agreed: Management domain map, open question 16)".
+  - `new_evidence`: Shared Operations' and Risk & Compliance's point that EP-OPS-14 already binds its parked parts only once they are settled. EP-OPS-10 can follow the same pattern, so approving it decides no role and leaves no team unable to comply.
+  - `constraint_check`: role questions stay parked (open question 16); no role is decided; no team is gated.
+
+### 3. EP-ARC-04
+
+- **Shared Operations** wants Standards to decide an exception to an approved standard, while the team keeps its own boundary exceptions, so that the reserved authority in the Management domain map is respected without a routine gate. **Risk & Compliance** wants every exception that leaves a risk recorded as a risk entry for Enterprise risk, so that risk stays within the board of directors' risk appetite (Management steward survey mgmt-068).
+- **I can live with both, and I combine them.**
+  - `previous`: my own added sentence.
+  - `updated`: Shared Operations' wording in full, with Risk & Compliance's last sentence added: "Each exception that leaves a risk is reported to Enterprise risk as a risk entry."
+  - `new_evidence`: Shared Operations' wording separates "a departure this standard allows" from "an exception to the standard" more exactly than mine did.
+  - `constraint_check`: it matches the Management domain map's decision on exceptions, Board answer 6, and mgmt-068. The report to Enterprise risk is a hand-over, not an approval, so it adds no gate.
+
+### 4. Other wording changes
+
+- **Risk & Compliance's changes.** It wants these changes so that risk stays within the board-approved appetite, holds prevail and controls stay traceable. I can live with all four:
+  - EP-ARC-16: check legal and trade obligations before a new country. This fits the market order in Strategy.
+  - EP-SEC-15: the risk appetite. Merge it with Shared Operations' wording of the same line.
+  - EP-OPS-11: the legal hold, and reporting data loss to Enterprise risk.
+  - EP-OPS-14: the risk appetite.
+- **Finance's change to EP-DOM-08** limits it to a product's measures, so that an engineering standard does not decide Durion's open accounting policy. I can live with it.
+- **Finance's change to EP-ARC-10.** Finance wants customer money kept out of Durion's accounts and Durion's billing configuration placed in Revenue collection & billing operations, so that books and revenue stay clean. **I can live with it.** One note for Product portfolio management: whether Durion takes a fee on customers' card payments is an open portfolio and strategy question (Finance's own open question). This wording does not settle it, and it should not be read as settling it.
+- **Finance's suggestion on EP-DOM-06** (deletion at the end of retention): I stand aside, because records retention is outside my domain.
+- **Shared Operations' change to EP-DOM-16** (non-goals in the ADR template, The Board's answer 7): I consent.
+- **My change to EP-UX-05** (right-to-left layouts before the first right-to-left language): no other member answered it. I keep it, because of the market order in Strategy (US first, then Canada). It is not a block: if another member objects, I would accept the text as written and park the point in the Management domain map's open questions (Strategy).
+
+### 5. Conditions on the approval
+
+- **Shared Operations P1** wants an outcome to bind at once and the use of an unpublished Technical deliverable to bind from its publication, so that teams are never bound to something that does not exist. **P2** wants the set published as version 1. I can live with both.
+- **Risk & Compliance** wants one clause in each policy saying that legal obligations, legal holds and Business Support's security and privacy policies prevail. I can live with it, and I consent.
+- **My transition rule** does not overlap with P1. P1 covers what a team must use. Mine covers what is already built on the approval date.
+  - `updated` (*Proposal*): fold it into P1 as a second sentence: "Parts already built when a principle is approved are brought into line by a dated plan in the team's own backlog; a gap the plan lists is not a breach before the plan's date."
+  - `constraint_check`: the plan is the team's own. Standards is told of it and does not approve it, so it adds no gate. An exception beyond the plan still goes to Standards. This needs agreement from `mgmt-shared-operations`.

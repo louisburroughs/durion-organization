@@ -76,3 +76,74 @@ Compliance needs this. Control testing, an exception record and an audit finding
 - **Which state laws apply.** Which US states, and later which Canadian provinces, set the accessibility, money-transmission and deletion-right duties behind EP-UX-01, EP-ARC-10 and EP-DOM-05. This is not recorded, and I have not researched it (US federal and state law first; Canada next).
 - **Records rules.** If the changes to EP-OPS-10 and EP-OPS-11 are adopted, Records management & retention's rules should say the same thing. That needs agreement from `bss-data-management-security`.
 - **Missing context-map row.** There is no context-map row for a granted security exception reaching Enterprise risk as a risk entry. The existing row "Business Support Team → Enterprise risk: security risk" may already cover it. To confirm with `bss-data-management-security`.
+
+## Round 2
+
+I have read the other three members' files and `ROUND-2.md`. I object to no other member's position. I can live with every one of them. I have one condition, and no member has opposed it: the approval must say, in one place or the other, that exceptions stay within the risk appetite and are reported to Enterprise risk (point 3 and point 5 below).
+
+### 1. EP-AI-08
+
+- **Shared Operations and Strategy & Governance** want EP-AI-08 approved later. This protects consensus with `pt-product-ontology`, within the open point the principle itself records. **Finance** stands aside.
+- **I can live with "later."** Nothing in EP-AI-08 touches risk or compliance, and I stand aside on its content.
+- **Position change:**
+  - `previous`: approve now.
+  - `updated`: approve later, once `pt-product-ontology` agrees, as the other two members propose.
+  - `new_evidence`: their point that approving now would bind a domain that has not been asked (`principles-ai.md`, Points left open 1).
+  - `constraint_check`: none of my hard constraints is involved.
+
+### 2. EP-OPS-10
+
+- **Strategy & Governance** wants EP-OPS-10 approved later. This protects teams from a binding rule that nobody can carry out, within the parked role question (Management domain map, open question 16).
+- **Shared Operations and Finance** want it approved now. This protects incident response, within the parked role.
+- **I can live with either.** A legal hold binds whether or not EP-OPS-10 is approved, because legal holds reach everything Durion holds (Management domain map). Leaving the principle as guidance for a while creates no legal risk.
+- **My wording change.** I keep my legal-hold wording for whenever EP-OPS-10 is approved. I drop it if the general clause in point 5 is adopted.
+- **Proposal, not insisted on.** Approve EP-OPS-10 now without its "standing change … needs a recorded sign-off" sentence, and add that sentence once the role is agreed.
+
+### 3. EP-ARC-04
+
+- **Shared Operations and Strategy & Governance** want:
+  - an exception to the approved standard decided by Standards after the Technical Team's advice;
+  - a team's exceptions to its own boundary rules left with the team.
+
+  This protects one clear line of authority without a routine gate, within the Management domain map's decision on exceptions to approved standards.
+- **I can live with Shared Operations' wording,** and I take it as the base text.
+- **Position change:**
+  - `previous`: my own replacement sentence.
+  - `updated`: Shared Operations' wording, with this sentence added after "…granted only by Business Support's Security policy & risk (EP-SEC-15).":
+    > "An exception to an approved standard or to a security or privacy policy stays within the risk appetite the board of directors has approved, and each one that leaves a risk is reported to Enterprise risk as a risk entry."
+  - `new_evidence`: Shared Operations separates exceptions to the standard from a team's own departures, which the standard allows. My sentence therefore covers only exceptions to the standard or to a policy. It does not cover the team's own boundary exceptions.
+  - `constraint_check`: the sentence keeps hard constraints 1 to 3 (Business Support steward survey, Data Management & Security 11; Management domain map, risk appetite; mgmt-068). It is a report, not an approval, so it adds no gate (`CLAUDE.md`, context-map design rules).
+
+### 4. Wording changes proposed by one member only
+
+- **My own changes:**
+  - **EP-SEC-15.** I take Shared Operations' wording and add one sentence: "An exception stays within the risk appetite the board of directors has approved; nobody accepts a risk above it." The source is the same as in point 3.
+  - **EP-UX-01.** I take Shared Operations' wording (both lines). It already says which laws apply remains a legal question.
+    - `previous`: my own Technical Team line.
+    - `updated`: Shared Operations' text.
+    - `new_evidence`: it covers my point.
+    - `constraint_check`: The Board's answer 1 is kept.
+  - **EP-OPS-14.** I keep the risk-appetite phrase. Point 5 can carry it instead.
+  - **EP-ARC-16 and EP-OPS-11.** I keep these but do not block on them. EP-OPS-11's legal-hold part becomes redundant if point 5 is adopted. Its report to Enterprise risk of data lost without a breach is already a recorded decision (Management domain map), so the wording only makes that visible.
+- **Strategy & Governance, EP-UX-05.** It wants right-to-left layouts deferred until a product ships a right-to-left language. This protects each product's cost, within the US-then-Canada market order. I can live with it. It falls outside my domain, so I stand aside.
+- **Finance, EP-ARC-10.**
+  - **Their aim:** money a customer collects as merchant of record never passes through Durion's accounts, and Durion's own billing configuration sits in Revenue collection & billing operations. This protects the books, within the billing decision.
+  - **My answer:** I can live with it and support it. Keeping customers' money out of Durion's accounts lowers the money-transmission exposure I listed as open.
+- **Finance, EP-DOM-08.**
+  - **Their aim:** the rule is limited to a product's operational measures, and restating Durion's own books is left to accounting policy. This protects accounting policy from being set indirectly, within the open points in `accounting-policy-maintenance.md`.
+  - **My answer:** I can live with it. It is the point I left to Finance in round 1.
+- **Finance, EP-DOM-06 (suggested).** I can live with it. Its pointer to EP-DOM-05 carries EP-DOM-05's rule that nothing is deleted while a legal hold or a longer legal period stands, so the hold is kept.
+
+### 5. Conditions on the approval
+
+- **Shared Operations P1** wants the outcome to bind at once, and the use of a Technical deliverable to bind from its publication. This protects standards that teams can meet. **P2** wants the set published as version 1. I can live with both.
+- **Strategy & Governance** wants a start date and a transition rule. This protects existing products from being in breach on the day of approval. I can live with it, on one condition: the transition rule covers only the principles themselves. A gap in a legal obligation, a legal hold or a Business Support security or privacy policy is never excused by a transition plan, because those bind as they are (`CLAUDE.md`, context-map design rules).
+- **My own clause, widened.** This is a Proposal; the general clause was first proposed in round 1, and adding the risk appetite is new.
+  - "Legal obligations, legal holds, Business Support's security and privacy policies and the risk appetite the board of directors has approved prevail over these rules. Each exception that leaves a risk is reported to Enterprise risk."
+  - If the approval carries this clause, I drop my changes to EP-OPS-10, EP-OPS-11 (legal-hold part) and EP-OPS-14, and the added sentences in points 3 and 4 become optional.
+  - Needs agreement from `mgmt-shared-operations` (Standards).
+
+### Open after round 2
+
+- **Condition, not an objection.** The approval must state the risk-appetite limit and the report to Enterprise risk, either in EP-ARC-04 and EP-SEC-15 (points 3 and 4) or in the general clause (point 5).
+- **No other open objection.**
