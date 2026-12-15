@@ -1,0 +1,7 @@
+# Standards review: round 3 (final consent), 15 December 2026
+
+In round 2 the positions crossed: Risk & Compliance moved EP-AI-08 to "later" while Strategy & Governance and Shared Operations moved toward "now, with its Product Teams line binding only once `pt-product-ontology` agrees"; Strategy & Governance and Shared Operations moved EP-OPS-10 to "now", with different interim wording. Shared Operations, a member, has written a merged set in its "## Round 2" section (`mgmt-shared-operations.md`, sections 1 to 5): merged wording for EP-ARC-04, the two formulations for EP-AI-08 and EP-OPS-10, and one set of approval conditions (the general clause, the start date and transition rule with P1, and P2). Finance's proposal to add "Durion's own accounting policies govern its books and financial statements" to the general clause is in `mgmt-finance-investor-relations.md`.
+
+**For each of the five sections of Shared Operations' merged set, and for Finance's proposal, say: consent, stand aside (outside your domain) or object (with the hard constraint it breaks and its source).** Where two formulations are offered (EP-AI-08, EP-OPS-10), say which you can live with; you may live with both. A change of your own position needs `previous`, `updated`, `new_evidence`, `constraint_check`. This is the last round: an objection still open goes to the Founder agents.
+
+Append "## Round 3" to your own file. Report back in under 80 words.
