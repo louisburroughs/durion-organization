@@ -128,13 +128,13 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Technical Team.** Include temporary elevation, its record and its review in the incident practice guidance. Provide a way to fix chosen components at a level no setting can raise.
 
-**Product Teams.** Use elevation only for an incident or investigation, record and revert it, review it in the post-incident review, and list the components whose logging is held down.
+**Product Teams.** Use elevation only for an incident or investigation, record and revert it, review it in the post-incident review, and list the components whose logging is held down. Until the sign-off role is agreed, the sign-off for a standing change is a recorded decision of the product's team.
 
 **Applies to.** `tech:capability/incident-practice-guidance`, `tech:capability/monitoring-tooling-provision`, `pt:capability/incident-response`, `pt:capability/post-incident-review`.
 
 ## EP-OPS-11 Automated operations act inside a safety contract
 
-**Principle.** Automated operational changes (clean-up, resizing, restarts, pre-loading caches) may run without human approval only if each one is checked first, held to a health test, watched for a settling period, reverted automatically to the last known-good setting if the test fails, then barred from repeating on that target for a while; a failed revert freezes the environment. Every action leaves a machine-readable after-action record, people are told only of anomalies, and changes that are hard to undo stay recommendations for a person to carry out. Recovery data is deleted only after a restore from what remains has been shown to work.
+**Principle.** Automated operational changes (clean-up, resizing, restarts, pre-loading caches) may run without human approval only if each one is checked first, held to a health test, watched for a settling period, reverted automatically to the last known-good setting if the test fails, then barred from repeating on that target for a while; a failed revert freezes the environment. Every action leaves a machine-readable after-action record, people are told only of anomalies, and changes that are hard to undo stay recommendations for a person to carry out. Recovery data is deleted only after a restore from what remains has been shown to work. If an automated action loses or corrupts customer data without a security breach, the Product Team reports it to Enterprise risk.
 
 **Why.** Running each environment by hand does not grow with the number of customers, and approval queues bring that toil back. Safety comes from automatic checks and reverts, and evidence comes from the records.
 
@@ -174,7 +174,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Why.** Breaking upgrades done inside a quick fix get poor review. Exceptions with no date are forgotten. Landing on an already outdated line means paying for the move twice.
 
-**Technical Team.** Provide the shared format for vulnerability exceptions and a pipeline check that fails on an expired exception or one with a missing field. The severity limits and the expiry period for each severity are set by Business Support's Security policy & risk. Accepting a remaining risk beyond the planned upgrade is an exception that only Security policy & risk grants, time-limited and resting on a recorded security risk assessment. Each exception is reported through `bss:capability/vulnerability-tracking`. Until the figures are published, this principle carries no numbers.
+**Technical Team.** Provide the shared format for vulnerability exceptions and a pipeline check that fails on an expired exception or one with a missing field. The severity limits and the expiry period for each severity are set by Business Support's Security policy & risk. Accepting a remaining risk beyond the planned upgrade is an exception that only Security policy & risk grants, time-limited and resting on a recorded security risk assessment and within the risk appetite the board of directors has approved. Each exception is reported through `bss:capability/vulnerability-tracking`. Until the figures are published, this principle carries no numbers.
 
 **Product Teams.** Follow the order above, keep exceptions in the product's own exceptions file, in the shared format, and plan the upgrade work in their own backlog. The severity limits, expiry periods and who accepts the risk bind only once Business Support's security policy sets them.
 

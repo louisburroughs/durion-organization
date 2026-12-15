@@ -1,7 +1,8 @@
 ---
 id: tech:review/engineering-principles/architecture
-status: draft
+status: accepted
 owner: tech:domain/architecture-standards
+approved: 2026-12-15
 ---
 # Architecture, boundaries and integration: proposed engineering principles
 
@@ -53,7 +54,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Offer reusable checks for the common rules (layering, no reach into another part's internals, published types free of internal ones) and the exception record as one shared format. Advise on exceptions when asked.
 
-**Product Teams.** Run the checks in every build. Add an exception only as a full exception record, and remove it when its reason ends or its date passes without renewal. The decision is the product's team's, unless a security policy or an approved standard names who decides: an exception to a security control is granted only by Business Support's Security policy & risk (EP-SEC-15), which binds now. This is the one exception record that EP-OPS-14 and EP-SEC-15 use.
+**Product Teams.** Run the checks in every build. Add an exception only as a full exception record, and remove it when its reason ends or its date passes without renewal. An exception record under this principle is a way of meeting it: the product's team decides an exception to its own boundary rules. An exception to a requirement an approved standard states is asked of Management's Standards subdomain, which decides after the Technical Team's advice and keeps it in its exceptions register. An exception to a Business Support security or privacy control is granted only by Business Support's Security policy & risk (EP-SEC-15; The Board, 15 December 2026, answer 6). An exception to an approved standard or to a security or privacy policy stays within the risk appetite the board of directors has approved, and each one that leaves a risk is reported to Enterprise risk as a risk entry. Every one of them is kept as the same exception record, which EP-OPS-14 and EP-SEC-15 use.
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:capability/standards-check-definition`, `tech:capability/standards-exception-advice`, `pt:subdomain/devops`.
 
@@ -119,7 +120,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## EP-ARC-10 Keep regulated data with the provider that is regulated for it
 
-**Principle.** Design so that data carrying heavy legal or compliance duties, such as payment card numbers and identity or bank details collected at onboarding, never enters the product: the provider collects and holds it on its own pages or devices, and the product keeps only references and, for card data, only a provider's reference token, the last four digits and the card type, and only where a report needs them (Business Support's security policy point 6 and privacy requirements point 13, which bind now). Hold each provider's secret credentials in one platform account, in a secret store; where a customer takes payments, make the customer the merchant of record on its own account under that platform account.
+**Principle.** Design so that data carrying heavy legal or compliance duties, such as payment card numbers and identity or bank details collected at onboarding, never enters the product: the provider collects and holds it on its own pages or devices, and the product keeps only references and, for card data, only a provider's reference token, the last four digits and the card type, and only where a report needs them (Business Support's security policy point 6 and privacy requirements point 13, which bind now). Hold each provider's secret credentials in one platform account, in a secret store; where a customer takes payments, make the customer the merchant of record on its own account under that platform account. Money a customer collects as merchant of record is the customer's, and never passes through Durion's own accounts. The configuration and data of the billing service that collects Durion's own revenue sit in Management's Revenue collection & billing operations.
 
 **Why.** Once such data passes through a product, the product inherits the whole compliance regime. Holding and forwarding other businesses' money brings obligations of its own.
 
@@ -197,7 +198,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Technical Team.** Supply a shared money type and a single list of currencies with their decimal places, and include the rule in the proposed standards.
 
-**Product Teams.** Give each customer one base currency from the start, and refuse amounts in an unsupported currency instead of booking them as if they were in the base one. Check the rules of each new country (tax, payments, cash rounding) before going live there.
+**Product Teams.** Give each customer one base currency from the start, and refuse amounts in an unsupported currency instead of booking them as if they were in the base one. Check the rules of each new country (tax, payments, cash rounding) and the legal and trade-compliance obligations Compliance publishes for it (sanctions screening and export control) before going live there.
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:subdomain/reusable-frameworks-components`, `pt:subdomain/product-engineering`, `pt:subdomain/pricing-subscriptions`.
 
