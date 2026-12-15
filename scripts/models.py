@@ -113,6 +113,7 @@ class Deviation(Props):
 class JourneyProps(Props):
     status: Status = None
     basis: Basis = None
+    decision: StrictStr = None  # the Decisions from review row that approved it
     kind: Literal["lifecycle", "cycle", "event", "request"] = None
     trigger: StrictStr = None
     outcome: StrictStr = None

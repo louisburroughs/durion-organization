@@ -1,0 +1,19 @@
+# bss-financial-advisory: round 4b findings
+
+| Journey id | Stage | Kind (1-6) | Source | Proposal |
+| --- | --- | --- | --- | --- |
+| `bss:journey/profit-participation-calculation` | - | 4 | `ontologies/business-support/domain-models/decisions-steward-survey.md`, row "C-04 Profit" (profit is Financial Advisory's definition); `ontologies/business-support/domain-models/domain-map.md`, Product economics & profit participation row | Old: "Applies the Management Team's profit rules to the period's results so that every team (Product, Technical, Business Support and Management) receives its profit participation figure and an explanation of how it was derived." New: "Applies Financial Advisory's profit definition, and the participation percentages and reserve set by the Management Team, to the period's results so that every team (Product, Technical, Business Support and Management) receives its profit participation figure and an explanation of how it was derived." |
+| `bss:journey/profit-participation-query` | 5 | 6 | `ontologies/business-support/domain-models/decisions-steward-survey.md`, row "Financial Advisory 9" (a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules); row Q-095 | Remove the gap. The stage's capability (`mgmt:capability/profit-participation-rule-setting`, in Accounting & financial reporting) and role (`mgmt:role/financial-controller`) already match the decision. |
+| `bss:journey/cost-allocation-method-upkeep` | 4 | 2 | `ontologies/business-support/domain-models/decisions-steward-survey.md`, row X6 (pt5-074): the method is set by Accounting & financial reporting as an accounting policy; L-53 | On stage 4 add `mgmt:capability/accounting-policy-maintenance` (stage now names no capability). |
+| `bss:journey/cost-allocation-method-upkeep` | 4 | 6 | Same, row X6 (pt5-074) and L-53 | Remove the gap ("Who agrees the cost allocation method is not decided..."): Accounting & financial reporting issues it as accounting policy. |
+| `bss:journey/spend-variance-advice` | 1 | 6 | `ontologies/business-support/domain-models/decisions-steward-survey.md`, rows "Financial Advisory 7" and "Conflict 5" (Payables sends the spend report to the team; the team shares it with Financial Advisory when it asks for advice; no standing link) | Remove the gap. |
+| `bss:journey/spend-variance-advice` | 1 | 3 | Same rows | Add role `pt:role/team-finance-steward` (the team, not Payables, hands the report to Financial Advisory). |
+| `bss:journey/plan-does-not-fit` | 6 | 6 | `ontologies/product-team/domain-models/decisions-steward-survey.md`, rows "Finance 9" and pt-055; `ontologies/management/domain-models/decisions-steward-survey.md`, row 9 (pt2-027): extra funding is a separate funding request to Product portfolio management, which decides with Capital planning | Remove the gap. |
+| `bss:journey/plan-does-not-fit` | 6 | 2 | `ontologies/product-team/domain-models/decisions-steward-survey.md`, row pt-055 (`pt:capability/budget-tracking-and-variance` sends a running team's funding request) | On stage 6 add `pt:capability/budget-tracking-and-variance`. |
+| `bss:journey/plan-does-not-fit` | 6 | 3 | Same row | Add role `pt:role/team-finance-steward` (the accountable role of the sending capability; same role as stages 1 and 5). |
+
+Notes, not flags:
+- `bss:journey/product-pl-explanation` stage 2: the gap says no method is agreed. L-53 decided the method (direct costs only) but it is not in force until Accounting & financial reporting issues it, so the gap stays open; its wording may need refreshing in the later gap work.
+- `bss:journey/budget-planning-advice` stage 1: no recorded decision settles whether the Technical, Business Support and Management Teams use budget advice for their own budgets; the gap stays.
+
+No other findings: I consent to the rest.

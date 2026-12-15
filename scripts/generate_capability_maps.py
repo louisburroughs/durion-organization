@@ -304,7 +304,8 @@ def render_journeys(g, nodes, team, used):
         f"A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): "
         f"{len(journeys)} journeys with {n_stages} stages. A journey takes something from a trigger to an outcome, "
         "usually across subdomains and teams; it sits in the domain that answers for its outcome.", "",
-        "The domain agents proposed these in December 2026. **None is agreed.**", "",
+        f"The domain agents proposed these in December 2026. {agreed(journeys, 'journeys')} "
+        "Approval covers each journey's name, home domain, stage order and the capabilities and roles of each stage; its gaps stay open.", "",
         "- **Kind:** *lifecycle* (from start to end of something), *cycle* (recurring), *event* (something happens) or *request* (one team asks another).",
         "- **Stages:** in order, with the [capabilities](capability-map.md) each uses and the [roles](role-map.md) involved, from any team. A *gap* marks a stage with no fitting capability or an open question.",
         "- To change a journey, edit the graph and run `python3 scripts/generate_capability_maps.py`.", "",

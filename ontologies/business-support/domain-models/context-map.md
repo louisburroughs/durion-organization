@@ -25,7 +25,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 <!-- generated-diagrams:subdomain-links -->
 **Service Management**
 
-<a href="diagrams/subdomain-links-service-management.svg"><img src="diagrams/subdomain-links-service-management.svg" alt="Business Support Team subdomain links of Service Management: 2 links among its 2 subdomains and 13 links with 10 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-service-management.svg"><img src="diagrams/subdomain-links-service-management.svg" alt="Business Support Team subdomain links of Service Management: 2 links among its 2 subdomains and 14 links with 11 subdomains of other domains" width="100%"></a>
 
 **Financial Advisory**
 
@@ -33,7 +33,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **Legal**
 
-<a href="diagrams/subdomain-links-legal.svg"><img src="diagrams/subdomain-links-legal.svg" alt="Business Support Team subdomain links of Legal: 2 links among its 3 subdomains and 19 links with 14 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-legal.svg"><img src="diagrams/subdomain-links-legal.svg" alt="Business Support Team subdomain links of Legal: 2 links among its 3 subdomains and 20 links with 14 subdomains of other domains" width="100%"></a>
 
 **Coaching & Advice**
 
@@ -141,6 +141,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Project management | Team & individual coaching (both ways) | a process improvement to show at a walk, process only, and a request for a walk; improvements shared at walks back | Business Support shares its own improvements at walks, the same as the two-way walk rows for the other teams (open register decision bss-066) |
 | Service usage & demand reporting | Team budget & profit-share allocation | usage reports, counted per team and per service only (no named individuals) | Every team receives a usage report (Team Management other 17); receiving subdomain confirmed by Board answer C-11 |
 | Records management & retention | Intellectual property support | Notice to suspend disposal and the hold check at disposal, for the licence clearance record and the IP record | Legal hold handling notifies every holder (Data Management & Security 14); agreed by Data Management & Security (Q-082) |
+| Service catalog & service levels | Regulatory & compliance advisory | requests for compliant-path design | Compliant-path design is requested through service request intake |
 
 All five Team Management subdomains now have recorded links.
 
@@ -212,7 +213,7 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 60 interfaces with 24 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 64 interfaces with 24 subdomains" width="100%"></a>
 
 **Technical Team**
 
@@ -220,7 +221,7 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 90 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 91 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -255,7 +256,7 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Privacy & data protection | Help with a non-breach data loss when personal data is involved | Out to the team |
 | Contract support | Advice on what a contract obliges when a service credit or refund is considered | Out to the team |
 | Pricing, budgeting & expense advisory | Advice on the financial effect of a service credit or refund | Out to the team |
-| Consensus facilitation & escalation support | Consensus facilitation on every matter, at the request of the team's Consensus decisions & escalation, with a check of the remaining steps; "help has ended" back | Two-way |
+| Consensus facilitation & escalation support | Facilitation and a check of remaining steps, after the request through service request intake; notice that help has ended, back | Two-way |
 | Security operations & incident response | Agreed security events and agent activity, forwarded from the team's SRE through its observability | Into Business Support |
 | Security operations & incident response | Customer security reports out of hours, from the team's customer support | Into Business Support |
 | Security operations & incident response | Dependency-watch findings and the shipped-component inventory, from Product engineering | Into Business Support |
@@ -289,6 +290,10 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Security policy & risk | A request for a vendor check and the vendor's evidence, from Purchasing & outside services; the signed-off result back, as advice before the team's choice and not an approval of the purchase (Q-100; Board answer C-27) | Two-way |
 | Pricing, budgeting & expense advisory | Pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back (Q-089) | Two-way |
 | Pricing, budgeting & expense advisory | Pricing advice to Pricing & subscriptions: the request from Price setting (and Revenue expectation forecasting); the advice back (Q-089) | Two-way |
+| Identity & access management | The AI agent's identity suspended once triage confirms an incident, after the team's own halt control has stopped the agent; the team's request to reinstate the identity, once the Security incident responder agrees to restoring the agent, and the reinstatement back (DMS 3) | Two-way |
+| Service catalog & service levels | A request for a catalog service (conflict coaching, consensus or TMLU facilitation, start-up coaching) from the team's Consensus decisions & escalation, raised by a person; acknowledgement and routing back (Coaching & Advice 4) | Two-way |
+| Service catalog & service levels | A request for compliant-path design from Product roadmap & improvement; acknowledgement and routing back (round 4b, Product Evolution stage 2 finding) | Two-way |
+| Consensus facilitation & escalation support | Offer of consensus facilitation to a new team at start-up; acceptance comes as the team's request through service request intake (Coaching & Advice 4) | Out to the team |
 
 ### Technical Team
 
@@ -432,6 +437,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Responsibilities & TMLUs | Request for emergency (break-glass) access to a critical account, authorised by a holder of a different role, to Workplace technology & support; the record of the use back (open register 3, mgmt3-041) | Two-way |
 | Project management | The team's quarterly risk report, in its own terms, to Enterprise risk; risk insight back (open register 3, bss3-044; Board answer C-14) | Two-way |
 | Responsibilities & TMLUs | Notice from Employment & separation that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Into Business Support |
+| Privacy & data protection | An internal system's requirements, stated by its owning function (Payroll & benefits or Accounting & financial reporting) before sourcing; the data protection impact check result back, for the owner to accept (Shared Operations 12) | Two-way |
 
 ## Candidate roles by domain
 

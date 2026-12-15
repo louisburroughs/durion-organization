@@ -3147,7 +3147,8 @@ nodes:
     label: "Allocating capital and funding envelopes across the product portfolio"
     description: "Turns the corporate strategy and the portfolio's investment cases into a funding envelope for the portfolio and for each Product Team venture within it, that the books can track."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A capital planning round opens, or the strategy, the cash position or the portfolio changes materially"
@@ -3172,7 +3173,8 @@ nodes:
     label: "Raising capital from new investors"
     description: "Takes a funding need in the capital plan to committed capital from new investors, with the offering filed and the investors handed to existing investor relations."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The capital plan shows a funding need that retained funds and credit facilities do not cover"
@@ -3183,17 +3185,17 @@ nodes:
         - name: "Sizing of the funding need"
           roles: ["mgmt:role/treasurer"]
         - name: "Decision to raise"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary", "mgmt:role/management-consensus-facilitator", "mgmt:role/board-member"]
           gap: "Whether the decision to raise sits with the board, the CEO or Management Team consensus is not recorded."
         - name: "Preparation of the pitch and materials cleared for release"
-          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/compliance-officer", "mgmt:role/brand-communications-steward"]
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/compliance-officer", "mgmt:role/brand-communications-steward", "mgmt:role/governance-rules-steward"]
         - name: "Due diligence by prospective investors"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/financial-controller", "mgmt:role/corporate-secretary"]
         - name: "Negotiation of the term sheet"
-          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor"]
-          gap: "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded."
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor", "mgmt:role/management-consensus-facilitator", "mgmt:role/board-member", "mgmt:role/corporate-secretary", "mgmt:role/treasurer"]
+          gap: "Legal advises on request through bss:role/regulatory-advisor."
         - name: "Offering filing with securities regulators"
-          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/compliance-officer"]
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/compliance-officer", "mgmt:role/treasurer"]
         - name: "Receipt and recording of the capital"
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Recording of new shareholders and handover to existing investor relations"
@@ -3203,7 +3205,8 @@ nodes:
     label: "Reporting to investors and shareholders"
     description: "Produces and delivers the periodic report on use of capital, portfolio progress and financial statements under the disclosure policy, and carries investor feedback back to strategy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A reporting date under the disclosure policy or investor agreements arrives"
@@ -3214,7 +3217,7 @@ nodes:
         - name: "Assembly of closed results and use of capital"
           roles: ["mgmt:role/financial-controller"]
         - name: "Assembly of portfolio progress"
-          roles: ["mgmt:role/portfolio-steward"]
+          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
         - name: "Drafting of the investor report"
           roles: ["mgmt:role/investor-relations-officer"]
         - name: "Disclosure clearance"
@@ -3228,7 +3231,8 @@ nodes:
     label: "Holding a shareholder or investor vote"
     description: "Takes a matter that needs shareholder or investor consent from notice to a recorded outcome."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A corporate action needs shareholder or investor approval under the charter, investor agreements or law"
@@ -3238,7 +3242,7 @@ nodes:
         - name: "Identification of the matter needing a vote"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
         - name: "Notice and voting materials"
-          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/corporate-secretary", "mgmt:role/governance-rules-steward"]
         - name: "Conduct and count of the vote"
           roles: ["mgmt:role/investor-relations-officer"]
         - name: "Recording of the outcome"
@@ -3250,7 +3254,8 @@ nodes:
     label: "Billing subscriptions and collecting revenue"
     description: "Takes a customer subscription from the billing run to cash collected centrally and attributed to the Product Team that earned it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A subscription billing date arrives or a customer buys or tops up a prepayment"
@@ -3259,13 +3264,13 @@ nodes:
       hands_to: ["Non-payment service stop and resumption (this domain)", "Period close (this domain)"]
       stages:
         - name: "Subscription in place in the billing service"
-          roles: ["pt:role/account-executive", "pt:role/delivery-engineer"]
+          roles: ["pt:role/account-executive", "pt:role/delivery-engineer", "pt:role/pricing-steward"]
         - name: "Billing run and card charge or prepayment draw-down"
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Central collection and attribution to the earning team"
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Settlement into the corporate bank account"
-          roles: ["mgmt:role/treasurer"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Reconciliation and posting to the books"
           roles: ["mgmt:role/financial-controller", "mgmt:role/billing-operations-specialist"]
           gap: "No capability covers the interface between the billing service and the finance system (they are separate systems); revenue recognition policy sits in mgmt:capability/accounting-policy-maintenance but is not yet defined."
@@ -3274,7 +3279,8 @@ nodes:
     label: "Stopping and resuming service for non-payment"
     description: "Handles a failed card payment or exhausted prepayment through to payment and resumed service, or to the end of the subscription."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A customer's card payment fails or the prepayment runs out"
@@ -3287,19 +3293,19 @@ nodes:
           roles: ["mgmt:role/billing-operations-specialist"]
           gap: "The number and timing of retries before service stops are not decided."
         - name: "Stop of service and in-app notice to the customer"
-          roles: ["mgmt:role/billing-operations-specialist"]
-          gap: "pt:capability/payment-terms-and-service-suspension sits in the Product Team graph although the domain map says the stop is done in Revenue collection & billing operations; how the two capabilities divide the work is not stated."
+          roles: ["mgmt:role/billing-operations-specialist", "pt:role/pricing-steward", "pt:role/delivery-engineer"]
         - name: "Visibility of the stop to the Product Team"
           roles: ["pt:role/customer-success-partner", "pt:role/support-specialist"]
         - name: "Resumption on payment, or hand-over to off-boarding"
-          roles: ["mgmt:role/billing-operations-specialist", "pt:role/customer-success-partner"]
-          gap: "When an unpaid stopped subscription ends and passes to off-boarding is not decided."
+          roles: ["mgmt:role/billing-operations-specialist", "pt:role/customer-success-partner", "pt:role/delivery-engineer"]
+          gap: "The length of the set period after which a stopped subscription ends is not set (the rule is F&IR 6)."
   - id: mgmt:journey/card-chargeback
     type: Journey
     label: "Handling a card chargeback"
     description: "Takes a customer's card chargeback raised through the billing provider to a recorded outcome, or to Disputes & claims if the provider hands it back as a legal claim."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The billing provider reports a chargeback or payment dispute"
@@ -3322,7 +3328,8 @@ nodes:
     label: "Issuing a service credit or refund"
     description: "Carries a Product Team's decision on a service credit or refund through central billing to the customer and into the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team's Customer success & accounts decides a credit or refund within the team pricing limit"
@@ -3332,7 +3339,7 @@ nodes:
         - name: "Decision on the credit or refund"
           roles: ["pt:role/customer-success-partner", "bss:role/service-credit-financial-advisor", "bss:role/contract-counsel"]
         - name: "Check against the team pricing limit"
-          roles: ["mgmt:role/billing-operations-specialist"]
+          roles: ["mgmt:role/billing-operations-specialist", "bss:role/service-catalog-owner"]
           gap: "The team pricing limit is not yet defined; what billing operations does with a request above it is not stated."
         - name: "Issue through central billing"
           roles: ["mgmt:role/billing-operations-specialist"]
@@ -3343,7 +3350,8 @@ nodes:
     label: "Setting up a product or plan in central billing"
     description: "Takes a Product Team's new product, plan or price change to a live configuration in the standard billing service so revenue flows centrally to the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team designs a new plan or price, or a new product is ready to sell"
@@ -3353,19 +3361,20 @@ nodes:
           roles: ["pt:role/pricing-steward", "bss:role/pricing-and-budget-advisor"]
         - name: "Configuration in the billing service"
           roles: ["mgmt:role/billing-operations-specialist", "pt:role/pricing-steward"]
-          gap: "Both graphs hold a billing service configuration capability; the domain map puts the configuration and data in Revenue collection & billing operations. Who may change a plan's configuration is not stated."
+          gap: "Who may change a plan's configuration is not stated."
+        - name: "Sales tax set-up with the billing provider"
+          roles: ["mgmt:role/billing-operations-specialist", "mgmt:role/financial-controller"]
         - name: "Integration of billing in the product"
           roles: ["tech:role/component-maintainer", "pt:role/delivery-engineer"]
         - name: "Mapping of the plan's revenue to the team in the finance system"
           roles: ["mgmt:role/financial-controller", "mgmt:role/billing-operations-specialist"]
-        - name: "Sales tax set-up with the billing provider"
-          roles: ["mgmt:role/billing-operations-specialist", "mgmt:role/financial-controller"]
   - id: mgmt:journey/venture-financial-setup
     type: Journey
     label: "Financial set-up of a newly authorized product venture"
     description: "Gives a newly authorized product and Product Team its funding envelope, its accounts in the books and its place in central billing and payables."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Product portfolio management authorizes a new venture"
@@ -3388,7 +3397,8 @@ nodes:
     label: "Financial wind-down of a retired, sold or transferred product"
     description: "Closes the money side of a product that is retired, sold or spun off: final billing and refunds, closing its accounts and its envelope, and releasing what remains."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Product portfolio management decides to retire, sell or spin off a product"
@@ -3400,7 +3410,7 @@ nodes:
         - name: "Ending of billing and final credits or refunds"
           roles: ["mgmt:role/billing-operations-specialist", "pt:role/retirement-coordinator"]
         - name: "Settlement of the product's suppliers and withdrawal of cards"
-          roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator"]
+          roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator", "pt:role/retirement-coordinator"]
         - name: "Provision for remaining obligations and disposal of assets"
           roles: ["mgmt:role/financial-controller"]
         - name: "Final profit participation and closing of the team's accounts"
@@ -3412,7 +3422,8 @@ nodes:
     label: "Closing the books for a period"
     description: "Takes a period's transactions from open to final per-team and consolidated accounts that planning, reporting and profit participation can rely on."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A financial period ends"
@@ -3427,7 +3438,6 @@ nodes:
           roles: ["mgmt:role/financial-controller"]
         - name: "Allocation of shared costs to teams"
           roles: ["bss:role/product-economics-analyst", "mgmt:role/financial-controller"]
-          gap: "The cost allocation method that Business Support applies is not yet written down as a Finance rule; who owns it (Accounting & financial reporting or Business Support) is not recorded."
         - name: "Review and lock of the period"
           roles: ["mgmt:role/financial-controller"]
         - name: "Release of closed actuals to teams and Business Support"
@@ -3437,7 +3447,8 @@ nodes:
     label: "Producing the annual financial statements and their audit"
     description: "Turns the closed year into audited consolidated financial statements for the board, investors and filings."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The financial year is closed"
@@ -3449,10 +3460,9 @@ nodes:
         - name: "Preparation of the financial statements"
           roles: ["mgmt:role/financial-controller"]
         - name: "Audit by the outside auditor"
-          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/financial-controller", "mgmt:role/compliance-officer", "mgmt:role/outside-auditor"]
+          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/financial-controller", "mgmt:role/compliance-officer", "mgmt:role/outside-auditor", "mgmt:role/corporate-secretary"]
         - name: "Board approval of the statements"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
-          gap: "Whether the board approves the financial statements, or receives them with the auditor's report, is not recorded in the domain map."
         - name: "Release to investors and filings"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/financial-controller"]
   - id: mgmt:journey/profit-participation-determination
@@ -3460,7 +3470,8 @@ nodes:
     label: "Determining and funding each team's profit share"
     description: "Takes closed results through the profit participation rules to each team's confirmed share, funded and ready for the team to allocate."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A profit participation period is closed"
@@ -3470,10 +3481,9 @@ nodes:
         - name: "Release of closed per-team and corporate results"
           roles: ["mgmt:role/financial-controller", "bss:role/product-economics-analyst"]
         - name: "Calculation of each team's share under the rules"
-          roles: ["bss:role/profit-participation-calculator"]
+          roles: ["bss:role/profit-participation-calculator", "mgmt:role/financial-controller"]
         - name: "Confirmation of the shares and recording of the liability"
           roles: ["mgmt:role/financial-controller"]
-          gap: "The shares are confirmed against the books in `mgmt:capability/calculated-allocation-confirmation` before Business Support issues them; a team's dispute of a confirmed share goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Financial Advisory 9)."
         - name: "Board approval of the Management Team's corporate share"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
           gap: "How the Management Team's share of corporate profits is set is tabled (domain map open question 5)."
@@ -3484,14 +3494,15 @@ nodes:
     label: "Changing the profit participation rules"
     description: "Takes a proposed change to the profit participation rules from proposal to rules in force that Business Support applies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team, Business Support or the Management Team raises a need to change the profit participation rules"
       outcome: "The changed rules are approved, published and applied from a stated period"
       stages:
         - name: "Intake of the change need"
-          roles: ["bss:role/profit-participation-calculator", "pt:role/profit-participation-steward"]
+          roles: ["bss:role/profit-participation-calculator", "pt:role/profit-participation-steward", "bss:role/product-economics-analyst", "pt:role/team-finance-steward"]
           gap: "No capability covers receiving a request to change the rules."
         - name: "Drafting of the rule change and its effect"
           roles: ["mgmt:role/financial-controller"]
@@ -3507,7 +3518,8 @@ nodes:
     label: "Paying a supplier invoice"
     description: "Takes a supplier invoice for a corporate or team purchase from receipt to payment, recorded and charged to the right budget."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A supplier invoice arrives for a purchase by the corporation or by a Product Team within its limits"
@@ -3521,9 +3533,9 @@ nodes:
         - name: "Receipt and matching of the invoice"
           roles: ["mgmt:role/payables-specialist"]
         - name: "Approval for payment"
-          roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer"]
+          roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer", "mgmt:role/financial-controller"]
         - name: "Inclusion in a payment run"
-          roles: ["mgmt:role/treasurer"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Payment and recording"
           roles: ["mgmt:role/payables-specialist", "mgmt:role/financial-controller"]
   - id: mgmt:journey/employee-expense-reimbursement
@@ -3531,7 +3543,8 @@ nodes:
     label: "Reimbursing an employee expense"
     description: "Takes an employee's expense claim from submission to reimbursement, charged to the team it belongs to."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An employee submits an expense claim"
@@ -3541,11 +3554,10 @@ nodes:
           roles: ["bss:role/pricing-and-budget-advisor"]
           gap: "No capability covers the employee's own submission; the expense policy itself is not yet in the catalog."
         - name: "Check of the claim"
-          roles: ["mgmt:role/payables-specialist"]
+          roles: ["mgmt:role/payables-specialist", "mgmt:role/financial-controller"]
           gap: "Whether the team confirms a claim before Payables checks it is not stated."
         - name: "Reimbursement"
           roles: ["mgmt:role/payables-specialist", "mgmt:role/treasurer"]
-          gap: "Whether reimbursement is paid through payroll or through payables is not stated."
         - name: "Charge to the team's budget"
           roles: ["mgmt:role/financial-controller", "mgmt:role/payables-specialist"]
   - id: mgmt:journey/company-card-lifecycle
@@ -3553,7 +3565,8 @@ nodes:
     label: "Issuing, controlling and withdrawing a company card"
     description: "Carries a company card from request through use and reconciliation to withdrawal when it is no longer needed or its holder leaves."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team asks for a company card for a member or for team purchases"
@@ -3576,7 +3589,8 @@ nodes:
     label: "Reporting spend and results to each team against its budget"
     description: "Gives every team, including the Management, Business Support and Technical Teams, its spend and results against its budget and envelope after each close."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A period is closed"
@@ -3597,7 +3611,8 @@ nodes:
     label: "Managing cash and releasing payment runs"
     description: "Keeps the corporation's cash position forecast and controlled, and releases payment runs for suppliers, expenses and payroll within the cash plan."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A cash forecasting or payment run date arrives"
@@ -3610,7 +3625,7 @@ nodes:
         - name: "Scheduling of the payment run"
           roles: ["mgmt:role/treasurer"]
         - name: "Release under the bank mandate"
-          roles: ["mgmt:role/treasurer", "mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/corporate-secretary", "mgmt:role/financial-controller"]
           gap: "Treasury controls administration releases a run under the bank mandate in a role separate from scheduling and paying (Finance & Investor Relations 4); who holds that role and the signatories are not recorded; Governance holds the bank mandate."
         - name: "Recording and reconciliation"
           roles: ["mgmt:role/financial-controller"]
@@ -3621,7 +3636,8 @@ nodes:
     label: "Arranging and maintaining a credit facility"
     description: "Takes a credit facility from identified need through arrangement and covenant reporting to renewal or end."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The cash plan shows a need for borrowing capacity"
@@ -3632,7 +3648,7 @@ nodes:
         - name: "Approval to borrow"
           roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Arrangement with the lender"
-          roles: ["mgmt:role/treasurer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor", "mgmt:role/corporate-secretary"]
         - name: "Covenant reporting"
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Renewal or closure of the facility"
@@ -3642,7 +3658,8 @@ nodes:
     label: "Filing tax returns and statutory financial filings"
     description: "Prepares and files the corporation's tax returns and statutory financial filings from the closed books, including checking the sales tax the billing provider handles."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A filing obligation falls due"
@@ -3657,8 +3674,8 @@ nodes:
         - name: "Preparation of returns and filings from the books"
           roles: ["mgmt:role/financial-controller"]
         - name: "Sign-off and submission"
-          roles: ["mgmt:role/financial-controller", "mgmt:role/chief-executive-officer"]
-          gap: "Who signs returns for the corporation is not recorded; whether an outside tax preparer is used is not decided."
+          roles: ["mgmt:role/financial-controller", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
+          gap: "Who signs returns for the corporation is not recorded."
         - name: "Payment or refund and recording"
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
   - id: mgmt:journey/tax-obligation-in-new-jurisdiction
@@ -3666,7 +3683,8 @@ nodes:
     label: "Registering for tax where Durion newly creates an obligation"
     description: "Responds when new employees, customers or revenue in a US state or in Canada create a new tax obligation or registration."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team hires in a new state, or customers or revenue arrive from a new state or from Canada"
@@ -3680,13 +3698,14 @@ nodes:
         - name: "Registration with the tax authority"
           roles: ["mgmt:role/financial-controller", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up of payroll withholding and sales tax collection"
-          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/billing-operations-specialist"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/billing-operations-specialist", "mgmt:role/financial-controller"]
   - id: mgmt:journey/tax-assessment-or-audit
     type: Journey
     label: "Responding to a tax assessment, enquiry or audit"
     description: "Supplies the facts and records when a tax authority opens an assessment, enquiry or audit, with Compliance leading, through to a settled and recorded outcome."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A tax authority raises an assessment, enquiry or audit"
@@ -3695,7 +3714,7 @@ nodes:
         - name: "Receipt and hand-over to Compliance as single point of contact"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller"]
         - name: "Legal hold on the records concerned"
-          roles: ["mgmt:role/compliance-officer", "bss:role/records-manager"]
+          roles: ["mgmt:role/compliance-officer", "bss:role/records-manager", "mgmt:role/financial-controller"]
         - name: "Supply of facts and records"
           roles: ["mgmt:role/financial-controller"]
         - name: "Provision for the expected outcome"
@@ -3708,7 +3727,8 @@ nodes:
     label: "Investigating suspected financial fraud"
     description: "Takes a fraud alert or report in payments, expenses, cards, billing or the books to established facts, recovered losses and fixed controls."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A fraud control flags an anomaly, or someone reports suspected financial fraud"
@@ -3725,7 +3745,7 @@ nodes:
         - name: "Detection or report of suspected fraud"
           roles: ["mgmt:role/financial-controller", "mgmt:role/payables-specialist", "mgmt:role/billing-operations-specialist"]
         - name: "Containment of the exposure"
-          roles: ["mgmt:role/payables-specialist", "mgmt:role/treasurer", "mgmt:role/workplace-technology-administrator"]
+          roles: ["mgmt:role/payables-specialist", "mgmt:role/treasurer", "mgmt:role/workplace-technology-administrator", "mgmt:role/financial-controller"]
         - name: "Preservation of records"
           roles: ["bss:role/records-manager", "mgmt:role/compliance-officer"]
           gap: "Compliance holds the legal hold notice and Accounting & financial reporting is told only what to preserve (Confirmation 5 of open register 2, 10 December 2026); which Accounting & financial reporting capability receives it is not decided."
@@ -3750,7 +3770,8 @@ nodes:
     label: "Changing the finance system's configuration"
     description: "Takes a needed change to the finance system, such as a new team, accounting policy or rule, to a tested configuration in use."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An accounting policy, team structure, profit participation rule or reporting need changes"
@@ -3770,7 +3791,8 @@ nodes:
     label: "Setting the people strategy and workforce plan"
     description: "Turns the corporate strategy and the product portfolio plans into a company-wide people strategy and workforce plan that the role frameworks and hiring procedures follow."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The corporate strategy or the product portfolio plan changes, or the planning cycle comes round"
@@ -3779,7 +3801,7 @@ nodes:
       hands_to: ["collective-separation (this domain)", "role-and-pay-framework-publication (this domain)"]
       stages:
         - name: "Intake of corporate themes and the portfolio's team capacity needs"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/portfolio-steward"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
         - name: "Collection of the teams' own staffing intentions"
           roles: ["mgmt:role/management-membership-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator"]
           gap: "Hiring decisions stay with the teams; how their intentions are gathered without becoming an approval gate is not decided."
@@ -3790,13 +3812,14 @@ nodes:
         - name: "Agreement of the strategy and plan by the Management Team"
           roles: ["mgmt:role/management-consensus-facilitator"]
         - name: "Carrying of the plan into frameworks, reward, benefits and separation measures"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist", "mgmt:role/well-being-and-safety-coordinator"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/employment-and-separation-officer"]
   - id: mgmt:journey/role-and-pay-framework-publication
     type: Journey
     label: "Defining and publishing roles and base pay"
     description: "Determines the roles, their competencies and their published base pay rates (South Carolina market in the US; the corporate headquarters' market elsewhere) and publishes them on the company intranet for teams to hire within."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A workforce plan, a new country or region, or a market review calls for roles or rates to be set or revised"
@@ -3806,7 +3829,7 @@ nodes:
         - name: "Identification of the roles needed"
           roles: ["mgmt:role/people-and-pay-framework-steward"]
         - name: "Definition of role competencies"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist", "tech:role/talent-pathway-steward"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist", "tech:role/talent-pathway-steward", "tech:role/capability-assessor"]
         - name: "Benchmarking of base pay against the reference market"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist"]
           gap: "Which pay data sources are used is not decided. Whether high-wage US areas get adjustment bands is open question 4 in the Management domain map. Which corporate headquarters applies outside the US is not yet named."
@@ -3824,7 +3847,8 @@ nodes:
     label: "Adding a role a team needs"
     description: "Lets a team that needs a role not yet in the published frameworks have one defined and priced."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team finds that the role it wants to hire for is not in the published role framework"
@@ -3845,14 +3869,15 @@ nodes:
     label: "Maintaining the hiring procedures"
     description: "Keeps the corporate hiring procedures every team follows current with employment law and with what teams learn, and gets them into Business Support's training and screening."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A change in employment rules, a lesson from a hire, or a team's request"
       outcome: "Current hiring procedures are published and reflected in hiring training and screening criteria"
       stages:
         - name: "Intake of rule changes and team feedback"
-          roles: ["mgmt:role/compliance-officer", "mgmt:role/people-and-pay-framework-steward", "bss:role/recruiting-partner-liaison"]
+          roles: ["mgmt:role/compliance-officer", "mgmt:role/people-and-pay-framework-steward", "bss:role/recruiting-partner-liaison", "bss:role/people-practice-trainer"]
         - name: "Revision of the procedures"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
         - name: "Privacy check of applicant data handling"
@@ -3864,7 +3889,8 @@ nodes:
     label: "Employing a person a team has selected"
     description: "Takes a person a team has selected through to employee: agreement, eligibility, record, payroll, benefits and equipment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team passes on the person it has selected"
@@ -3878,7 +3904,7 @@ nodes:
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
           gap: "Which role may make an offer that binds the corporation is not decided (the signing-authority list sits with Governance). Whether an accepted conditional offer is in law an agreement depends on the US state or Canadian province and is not in the RAG."
         - name: "Verification of employment eligibility and the background check where a published condition calls for one"
-          roles: ["mgmt:role/employment-and-separation-officer"]
+          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "If eligibility is not verified, intake declines the hire on that published condition; the conditional offer lapses; no agreement is prepared and nothing is handed to the team; the team's hiring journey returns to selection, then sourcing. The legal effect on an offer already accepted is evidence, not decided. The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
         - name: "Approval of the hire on the published conditions only"
           roles: ["mgmt:role/people-and-pay-framework-steward"]
@@ -3892,13 +3918,14 @@ nodes:
         - name: "Provision of devices and accounts"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Handover to the team for onboarding"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/membership-coordinator", "tech:role/onboarding-guide"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/membership-coordinator", "tech:role/onboarding-guide", "bss:role/bss-membership-coordinator", "mgmt:role/management-membership-steward"]
   - id: mgmt:journey/technical-team-placement
     type: Journey
     label: "Placing a person in the Technical Team"
     description: "Places a new hire or a developing employee in the Technical Team so that it can develop them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A new hire or an existing employee is to be developed through the Technical Team"
@@ -3910,17 +3937,17 @@ nodes:
           gap: "Who proposes a developing employee for placement, and with whose consent, is not decided."
         - name: "Agreement of the placement with the Technical Team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator"]
-          gap: "A decline by the Technical Team starts nothing and returns the person to stage 1, where the role holder decides again; a further ask into the same team must state what has changed against the Technical Team's decline record (L2)."
         - name: "Update of the employment record and agreement"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Onboarding and capability assessment in the Technical Team"
-          roles: ["tech:role/onboarding-guide", "tech:role/capability-assessor", "tech:role/mentor"]
+          roles: ["tech:role/onboarding-guide", "tech:role/capability-assessor", "tech:role/mentor", "tech:role/talent-pathway-steward"]
   - id: mgmt:journey/employee-transfer-between-teams
     type: Journey
     label: "Moving an employee between teams"
     description: "Carries the employment side of a move between teams, such as a Technical Team transfer into a Product Team or a member exchange."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Two teams agree that an employee moves from one to the other"
@@ -3928,7 +3955,7 @@ nodes:
       hands_from: ["Technical Team transfer pathways (tech-talent-development)"]
       stages:
         - name: "Receipt of the agreed move"
-          roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/reward-and-retention-specialist"]
+          roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/reward-and-retention-specialist", "tech:role/mentor"]
         - name: "Update of role, pay and agreement"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Change of profit-share eligibility (corporate to product, or the reverse)"
@@ -3943,7 +3970,8 @@ nodes:
     label: "Recording a change in where an employee works"
     description: "Keeps the work-location record current so that payroll tax, leave, safety and notice rules follow the place the person actually works."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An employee tells Durion they are moving to work from another US state or another country"
@@ -3964,7 +3992,8 @@ nodes:
     label: "Adjusting published pay for inflation"
     description: "Applies the yearly inflation adjustment to the published base pay rates and to every employee's pay."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The yearly adjustment point is reached"
@@ -3974,7 +4003,7 @@ nodes:
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Which inflation measure is used, and when, is not decided."
         - name: "Costing of the adjustment against budgets and envelopes"
-          roles: ["mgmt:role/treasurer", "bss:role/product-economics-analyst"]
+          roles: ["mgmt:role/treasurer", "bss:role/product-economics-analyst", "bss:role/pricing-and-budget-advisor"]
           gap: "How the adjustment reaches each team's budget and P&L is not decided."
         - name: "Agreement of the adjusted frameworks by Management Team consensus, once costed"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/management-consensus-facilitator"]
@@ -3987,7 +4016,8 @@ nodes:
     label: "Changing an employee's pay after advancement"
     description: "Turns a Technical Team advancement or another change of role into a pay decision within the published rates."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Technical Team reports an advancement or transfer outcome, or an employee moves into a different published role"
@@ -4006,7 +4036,8 @@ nodes:
     label: "Running a payroll"
     description: "Pays every employee correctly for a pay period, with taxes withheld and the cost recorded in the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A pay period closes"
@@ -4016,7 +4047,7 @@ nodes:
         - name: "Collection of time worked and leave"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Collection of pay changes, bonuses and corrections"
-          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/reward-and-retention-specialist"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Calculation of pay, deductions and withholding"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Funding and payment"
@@ -4030,7 +4061,8 @@ nodes:
     label: "Closing the payroll year"
     description: "Issues employees' annual tax statements and the year-end payroll returns."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The payroll tax year ends"
@@ -4042,13 +4074,13 @@ nodes:
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Year-end payroll filings"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/compliance-officer"]
-          gap: "Whether payroll returns sit in Payroll & benefits or Tax & statutory filings is not decided."
   - id: mgmt:journey/profit-share-bonus-payout
     type: Journey
     label: "Paying the bonuses a team allocates"
     description: "Pays the bonuses each team allocates from its profit participation."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team allocates part of its profit share to bonuses for its members"
@@ -4058,7 +4090,7 @@ nodes:
         - name: "Calculation of the team's profit share"
           roles: ["bss:role/profit-participation-calculator", "mgmt:role/financial-controller"]
         - name: "Allocation of bonuses by the team"
-          roles: ["pt:role/profit-participation-steward", "bss:role/bss-budget-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
+          roles: ["pt:role/profit-participation-steward", "bss:role/bss-budget-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward", "mgmt:role/board-member", "pt:role/consensus-facilitator", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator"]
           gap: "How the board's approval of the Management Team's allocation reaches payroll is not modelled."
         - name: "Receipt and check of the allocation (recorded decision, payroll status and total)"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
@@ -4071,7 +4103,8 @@ nodes:
     label: "Choosing and renewing the benefits programme"
     description: "Chooses, shapes and renews the benefits plans offered to employees with the benefits providers."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A benefits plan comes up for renewal, or the people strategy calls for a change"
@@ -4096,7 +4129,8 @@ nodes:
     label: "Enrolling in benefits and handling a claim"
     description: "Enrols an employee in benefit plans, records life-event changes and helps with claims."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An employee joins, reaches an enrolment period, has a life event or needs help with a claim"
@@ -4115,7 +4149,8 @@ nodes:
     label: "Taking leave"
     description: "Records and pays an employee's leave and lets the team plan around it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An employee asks for leave"
@@ -4135,7 +4170,8 @@ nodes:
     label: "Supporting an employee through a long absence"
     description: "Administers the leave, pay and benefits of an employee who is away for a long time, and supports the return."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An employee will be or has been away for a long period, for example for illness, parental or family leave"
@@ -4148,20 +4184,21 @@ nodes:
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/compliance-officer"]
           gap: "Leave and disability rights depend on the state where the person works, which is not listed."
         - name: "Reallocation of responsibilities and cover in the team"
-          roles: ["pt:role/tmlu-steward", "tech:role/tmlu-steward", "mgmt:role/management-responsibilities-steward"]
+          roles: ["pt:role/tmlu-steward", "tech:role/tmlu-steward", "mgmt:role/management-responsibilities-steward", "bss:role/bss-tmlu-record-keeper"]
         - name: "Administration of pay and benefits during the absence"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Well-being support during the absence"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Return to work, including any adjustments"
-          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/workplace-technology-administrator"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/workplace-technology-administrator", "mgmt:role/employment-and-separation-officer", "pt:role/tmlu-steward"]
           gap: "Accommodation sits in Organizational well-being (Human Resources 16), and no capability names it."
   - id: mgmt:journey/well-being-programme-cycle
     type: Journey
     label: "Running well-being programmes"
     description: "Plans, runs and reviews well-being programmes for a remote workforce."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The people strategy, engagement signals or people-risk trends call for a programme"
@@ -4182,7 +4219,8 @@ nodes:
     label: "Handling a workplace health and safety report"
     description: "Follows up a hazard, injury or work-related illness reported by a remote employee, and gets the facts to Compliance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An employee reports a hazard, injury or work-related illness"
@@ -4204,7 +4242,8 @@ nodes:
     label: "Reviewing engagement and retention"
     description: "Gathers engagement and exit signals, spots where people may leave, and acts within the published pay rates and programmes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "An engagement survey or review point, or a rise in departures"
@@ -4225,7 +4264,8 @@ nodes:
     label: "Reporting aggregate people risk"
     description: "Gives enterprise risk an aggregate view of people risk, such as attrition, burnout and health and safety trends, without individual data."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Enterprise risk's reporting cycle, or a people-risk signal that cannot wait"
@@ -4242,7 +4282,8 @@ nodes:
     label: "Handling a conduct complaint"
     description: "Takes an employee's conduct complaint about someone below the Management Team from intake to an outcome short of termination, while protecting the person who raised it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An employee raises a conduct complaint"
@@ -4266,7 +4307,8 @@ nodes:
     label: "Handling a wage complaint"
     description: "Investigates an employee's complaint about pay or hours and corrects pay where it is upheld."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An employee complains they were not paid correctly"
@@ -4281,15 +4323,16 @@ nodes:
           roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/payroll-and-benefits-administrator", "mgmt:role/compliance-officer"]
           gap: "Nobody investigates their own work; how that is ensured when the payroll administrator's own calculation is in question is not modelled."
         - name: "Decision on the outcome"
-          roles: ["mgmt:role/employee-relations-investigator"]
+          roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Correction of pay"
-          roles: ["mgmt:role/payroll-and-benefits-administrator"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/employment-and-separation-officer"]
   - id: mgmt:journey/management-member-complaint-investigation
     type: Journey
     label: "Investigating a complaint about a Management Team member"
     description: "Investigates a complaint about a Management Team member below C-level, received in Governance, and passes the findings to the C-level executives who decide. When every holder of the Employee relations investigator role is the subject of the complaint or named in it, Employment & separation asks Procurement to engage the outside employee relations investigator as a corporate purchase, and that investigator passes the findings to the deciding role only (R-02; mgmt5-017)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Governance passes on a complaint about a Management Team member who is not a C-level executive"
@@ -4298,21 +4341,22 @@ nodes:
       hands_to: ["Outcome decision by the C-level executives (mgmt-strategy-governance)", "termination if that is the outcome (this domain)"]
       stages:
         - name: "Receipt of the complaint from Governance"
-          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/employee-relations-investigator"]
+          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/employee-relations-investigator", "mgmt:role/corporate-secretary"]
         - name: "Check that no investigator is the subject"
-          roles: ["mgmt:role/employee-relations-investigator"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/governance-rules-steward"]
         - name: "Protection and support for the complainant"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Investigation"
           roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/outside-employee-relations-investigator"]
         - name: "Passing of findings to the C-level executives"
-          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/outside-employee-relations-investigator", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/outside-employee-relations-investigator", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/corporate-secretary"]
   - id: mgmt:journey/governance-report-handling
     type: Journey
     label: "Handling a report about Governance"
     description: "Receives and investigates a report about Governance so that Governance is not judging itself, and passes the findings to whoever decides."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Someone reports a concern about Governance or a person acting in it"
@@ -4335,7 +4379,8 @@ nodes:
     label: "Terminating employment"
     description: "Takes a case that may end in dismissal from referral through the Management Team's reserved decision to a lawful, carried-out termination."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An investigation outcome, a team's removal of a member, or another case raises termination"
@@ -4343,7 +4388,7 @@ nodes:
       hands_to: ["mgmt:journey/workplace-leaver-recovery: Recovering technology from a leaver: access, preservation, the hold check and disposal (mgmt-shared-operations)", "Disputes & claims if the person brings a claim (mgmt-risk-compliance)"]
       stages:
         - name: "Referral of the case"
-          roles: ["mgmt:role/employee-relations-investigator", "pt:role/membership-coordinator", "mgmt:role/portfolio-steward"]
+          roles: ["mgmt:role/employee-relations-investigator", "pt:role/membership-coordinator", "mgmt:role/portfolio-steward", "mgmt:role/employment-and-separation-officer"]
           gap: "Whether a team removing a member from the team leads to termination or to redeployment is not decided."
         - name: "Retrieval of the original TMLU from Governance"
           roles: ["mgmt:role/governance-rules-steward"]
@@ -4362,7 +4407,8 @@ nodes:
     label: "Closing out a resignation or retirement"
     description: "Carries the employment side of a resignation or retirement that starts in the member's team through to a closed employment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member tells their team they are resigning or retiring"
@@ -4376,9 +4422,9 @@ nodes:
         - name: "Passing of the resignation to Employment & separation"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Handover of the member's responsibilities in the team"
-          roles: ["pt:role/tmlu-steward", "mgmt:role/management-responsibilities-steward"]
+          roles: ["pt:role/tmlu-steward", "mgmt:role/management-responsibilities-steward", "pt:role/membership-coordinator", "bss:role/bss-tmlu-record-keeper"]
         - name: "Settlement of final pay, leave balance and benefits"
-          roles: ["mgmt:role/payroll-and-benefits-administrator"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/employment-and-separation-officer"]
           gap: "How profit share is treated for someone leaving mid-year is not decided."
         - name: "Exit feedback"
           roles: ["mgmt:role/reward-and-retention-specialist"]
@@ -4392,7 +4438,8 @@ nodes:
     label: "Closing out employment after an employee's death"
     description: "Handles the employment side of an employee's death with care for the family and the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Durion learns that an employee has died"
@@ -4404,10 +4451,10 @@ nodes:
         - name: "Support for the family and the team"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Settlement of final pay and benefits to beneficiaries"
-          roles: ["mgmt:role/payroll-and-benefits-administrator"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/employment-and-separation-officer"]
           gap: "Payment to estates and beneficiaries follows state law; no capability names it."
         - name: "Reallocation of responsibilities"
-          roles: ["pt:role/tmlu-steward", "mgmt:role/management-responsibilities-steward"]
+          roles: ["pt:role/tmlu-steward", "mgmt:role/management-responsibilities-steward", "pt:role/membership-coordinator", "bss:role/bss-tmlu-record-keeper"]
         - name: "Recovery of equipment and closing of accounts"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Closing of the employee record"
@@ -4417,7 +4464,8 @@ nodes:
     label: "Carrying out a collective separation"
     description: "Plans and carries out the measures when many people leave at once, for example after a product retirement, sale or company restructuring."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A product retirement, sale, team change or company restructuring means many people will leave at once"
@@ -4428,14 +4476,13 @@ nodes:
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
         - name: "Identification of who is affected and of redeployment options"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer", "tech:role/talent-pathway-steward"]
-          gap: "Whether affected people are offered places in other teams first, and who decides, is not decided; teams decide their own membership."
         - name: "Determination of notice and consultation obligations"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/employment-and-separation-officer"]
           gap: "US federal and state notice rules depend on where people work, which is not listed."
         - name: "Communication to the people affected and the company, and start of well-being support"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/brand-communications-steward", "mgmt:role/well-being-and-safety-coordinator"]
         - name: "Termination decisions and execution"
-          roles: ["mgmt:role/employment-and-separation-officer"]
+          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
         - name: "Outplacement support"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/corporate-buyer"]
         - name: "Offboarding of each person"
@@ -4447,7 +4494,8 @@ nodes:
     label: "Answering an employee's HR question"
     description: "Answers an employee's question about their pay, benefits, leave or employment and passes on anything that is really a complaint."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An employee asks a question about pay, benefits, leave or employment"
@@ -4456,7 +4504,7 @@ nodes:
         - name: "Receipt of the question"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Answer from records and published rules"
-          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/employment-and-separation-officer", "mgmt:role/well-being-and-safety-coordinator"]
+          roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/employment-and-separation-officer", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Passing on of a complaint or a privacy request"
           roles: ["mgmt:role/employee-relations-investigator", "bss:role/privacy-officer"]
   - id: mgmt:journey/hr-payroll-system-change
@@ -4464,7 +4512,8 @@ nodes:
     label: "Changing the HR/payroll system configuration"
     description: "Makes a configuration or data change in the HR/payroll system, with the platform side handled in Workplace technology & support."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A pay rule, plan, rate, law or integration needs the HR/payroll system changed"
@@ -4485,7 +4534,8 @@ nodes:
     label: "Reporting the enterprise risk position"
     description: "Gathers risk from every domain and team, translates it into one register and reports the aggregate position against the risk appetite to Governance and the board."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A reporting period for enterprise risk opens"
@@ -4494,8 +4544,7 @@ nodes:
       hands_to: ["Strategy & Governance: board reporting cycle", "Strategy: internal capability assessment for strategy"]
       stages:
         - name: "Collection of risk reports from domains and teams"
-          roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/portfolio-steward", "mgmt:role/treasurer", "mgmt:role/corporate-buyer", "bss:role/security-risk-architect", "bss:role/bss-work-coordinator", "tech:role/work-coordinator", "pt:role/team-finance-steward"]
-          gap: "Which Product Team role sends delivery and product risk is an open role question (domain map, open question 7)."
+          roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/portfolio-steward", "mgmt:role/treasurer", "mgmt:role/corporate-buyer", "bss:role/security-risk-architect", "bss:role/bss-work-coordinator", "tech:role/work-coordinator", "pt:role/team-finance-steward", "tech:role/reference-architect", "pt:role/work-coordinator"]
         - name: "Translation into the enterprise risk taxonomy"
           roles: ["mgmt:role/enterprise-risk-officer"]
           gap: "The enterprise risk taxonomy itself is not yet defined or in the knowledge catalog (context-map.md next steps)."
@@ -4512,7 +4561,8 @@ nodes:
     label: "Treating an enterprise risk"
     description: "Takes a single risk from entry in the register through an agreed treatment with the domain or team that owns it until it is closed or accepted."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A risk is entered in the enterprise risk register or rises above the risk appetite"
@@ -4537,7 +4587,8 @@ nodes:
     label: "Placing and renewing the corporation's insurance"
     description: "Keeps the corporation's insurance coverage matched to the enterprise risk picture, from coverage review through placement with insurers and their risk surveys."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A policy approaches renewal, or a new or changed risk calls for cover"
@@ -4561,7 +4612,8 @@ nodes:
     label: "Making an insurance claim"
     description: "Takes a loss or a claim against the corporation that may be insured from notice to the insurer through recovery and recording."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A loss, incident, fraud loss or claim against the corporation that may be covered by insurance"
@@ -4576,7 +4628,7 @@ nodes:
           roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/disputes-and-claims-coordinator"]
           gap: "How much control the insurer takes over a defence depends on the policy; nothing is recorded."
         - name: "Recovery and recording of what the insurance covers"
-          roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/financial-controller"]
+          roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/financial-controller", "mgmt:role/disputes-and-claims-coordinator"]
         - name: "Update of the risk register"
           roles: ["mgmt:role/enterprise-risk-officer"]
   - id: mgmt:journey/corporate-continuity-plan
@@ -4584,7 +4636,8 @@ nodes:
     label: "Keeping the corporate continuity plan ready"
     description: "Prepares, exercises and revises the corporation's own continuity plan for loss of people, funding, systems or a critical supplier."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The plan is due for review, an exercise is scheduled, or a change in people, systems, suppliers or funding affects it"
@@ -4592,7 +4645,7 @@ nodes:
       hands_to: ["Product Teams: product continuity planning (each product's own plan, separate from the corporate one)"]
       stages:
         - name: "Gathering of inputs on critical people, systems, suppliers and cash"
-          roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator", "mgmt:role/treasurer"]
+          roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator", "mgmt:role/treasurer", "mgmt:role/management-responsibilities-steward"]
         - name: "Check against the approved backup and recovery requirements"
           roles: ["mgmt:role/standards-steward", "mgmt:role/continuity-and-emergency-coordinator"]
         - name: "Preparation or revision of the plan"
@@ -4607,7 +4660,8 @@ nodes:
     label: "Declaring and coordinating an emergency"
     description: "Handles an event that crosses teams or cannot wait for consensus, from referral through declaration, coordinated response and closure."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team, Business Support security operations or a Management domain refers an incident that crosses teams or cannot wait for consensus"
@@ -4616,13 +4670,13 @@ nodes:
       hands_to: ["Brand & corporate communications: emergency communications", "Product portfolio management: product cover arrangement"]
       stages:
         - name: "Referral of the incident"
-          roles: ["pt:role/incident-coordinator", "bss:role/security-incident-responder"]
+          roles: ["pt:role/incident-coordinator", "bss:role/security-incident-responder", "pt:role/team-governance-liaison", "tech:role/consensus-facilitator"]
           gap: "The Technical Team role that makes a referral is not named."
         - name: "Declaration of the emergency"
-          roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/chief-executive-officer"]
-          gap: "The criteria for declaring and who in the Management Team may declare are not recorded; Governance defines the reserved authority."
+          roles: ["mgmt:role/continuity-and-emergency-coordinator"]
+          gap: "The criteria for declaring are not recorded; Governance defines the reserved authority."
         - name: "Coordination of the response and binding decisions"
-          roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/workplace-technology-administrator", "mgmt:role/portfolio-steward"]
+          roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/workplace-technology-administrator", "mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
         - name: "Coordination of what is said outside"
           roles: ["mgmt:role/brand-communications-steward", "mgmt:role/compliance-officer", "bss:role/privacy-officer"]
         - name: "Notification of regulators and insurers where required"
@@ -4636,7 +4690,8 @@ nodes:
     label: "Receiving a report of customer data loss without a security breach"
     description: "Takes a Product Team's report of actions after customer data was lost or corrupted without a security breach into the enterprise risk picture."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team learns that customer data has been lost or corrupted without a security breach"
@@ -4645,7 +4700,7 @@ nodes:
       hands_to: ["Disputes & claims: a customer claim arising from the loss (customer-dispute-claim)", "The security incident journey, when a security cause is found later; Enterprise risk is still told (Risk & Compliance 4)"]
       stages:
         - name: "Handling of the loss inside the Product Team"
-          roles: ["pt:role/site-reliability-engineer", "pt:role/incident-coordinator", "bss:role/data-steward"]
+          roles: ["pt:role/site-reliability-engineer", "pt:role/incident-coordinator", "bss:role/data-steward", "pt:role/delivery-engineer"]
         - name: "First report to Enterprise risk as soon as the loss is known"
           roles: ["pt:role/site-reliability-engineer", "mgmt:role/enterprise-risk-officer"]
         - name: "Check for legal, contractual or notice obligations"
@@ -4662,7 +4717,8 @@ nodes:
     label: "Reporting the risk from Product Teams' AI agents"
     description: "Brings each Product Team's report of its own AI agents' risk, and model-provider changes, into the enterprise risk picture."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A Product Team's periodic risk report is due, or an agent or the model provider it depends on changes"
@@ -4673,8 +4729,7 @@ nodes:
         - name: "Notice of model changes or endings"
           roles: ["tech:role/model-provider-watcher"]
         - name: "Report of the team's AI agent risk"
-          roles: ["mgmt:role/enterprise-risk-officer"]
-          gap: "Who in a Product Team reports its AI agents' risk is an open role question (domain map, open question 7)."
+          roles: ["mgmt:role/enterprise-risk-officer", "pt:role/work-coordinator", "pt:role/site-reliability-engineer"]
         - name: "Check against approved AI agent standards and obligations"
           roles: ["mgmt:role/standards-steward", "mgmt:role/compliance-officer"]
         - name: "Assessment, treatment and reporting"
@@ -4684,7 +4739,8 @@ nodes:
     label: "Adopting a new or changed legal obligation"
     description: "Takes a new or changed law, regulation or regulator expectation from identification to a published obligation with controls that every domain applies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A law or regulation that binds Durion is made or changed, or Durion's activity, location or customers change so that a new one applies"
@@ -4704,7 +4760,7 @@ nodes:
         - name: "Translation into working standards"
           roles: ["mgmt:role/standards-steward"]
         - name: "Planning of a mandatory change by every team where one is needed"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
+          roles: ["mgmt:role/shared-services-agreement-owner", "pt:role/work-coordinator"]
         - name: "Advice to teams on meeting the obligation"
           roles: ["bss:role/regulatory-advisor"]
         - name: "Recording of the obligation's risk"
@@ -4714,7 +4770,8 @@ nodes:
     label: "Testing controls and closing shortfalls"
     description: "Tests whether the controls meeting each obligation work, including external audit, and follows every shortfall to a retested fix."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A control testing period opens, or an external audit is scheduled"
@@ -4728,7 +4785,6 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/treasurer"]
         - name: "Testing by the outside auditor"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/standards-steward", "mgmt:role/outside-auditor"]
-          gap: "Certification findings, a refusal or a loss reach Compliance from Standards as shortfalls that start remediation and a retest (Risk & Compliance 9); no capability edge carries them yet."
         - name: "Recording of shortfalls and agreement of fixes"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
         - name: "Reporting of control status to Enterprise risk"
@@ -4742,7 +4798,8 @@ nodes:
     label: "Making a routine compliance filing"
     description: "Prepares and submits the corporation's routine compliance filings and notices to regulators and government agencies, apart from tax, statutory financial and offering filings."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A compliance filing or notice falls due"
@@ -4765,7 +4822,8 @@ nodes:
     label: "Hosting a regulatory inspection"
     description: "Handles a routine inspection or notice from a regulator from arrival to closed findings, short of a formal inquiry or audit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A regulator or government agency announces an inspection or sends a routine notice"
@@ -4790,7 +4848,8 @@ nodes:
     label: "Responding to a government inquiry or audit"
     description: "Leads the corporation's response to any government inquiry or audit as its single point of contact, from notice to closure."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A notice from a government agency opens an inquiry or audit, on any subject (tax, employment, privacy, trade, securities or other)"
@@ -4808,8 +4867,7 @@ nodes:
         - name: "Responses to the agency"
           roles: ["mgmt:role/compliance-officer"]
         - name: "Carrying out of the outcome"
-          roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller"]
-          gap: "An agency penalty is agreed in Disputes & claims within delegated limits and by the CEO above a limit, once Governance lists it (Risk & Compliance 13); the role that decides within limits (a Disputes and claims lead) is a parked role question."
+          roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/disputes-and-claims-coordinator"]
         - name: "Report of the outcome and release of the hold"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
           gap: "No capability names the release of a legal hold."
@@ -4818,7 +4876,8 @@ nodes:
     label: "Requesting and releasing a legal hold"
     description: "Takes a legal hold requested from Compliance or Disputes & claims, including on behalf of Tax & statutory filings, from request to release."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An inquiry, audit, dispute or tax matter makes it necessary to preserve records"
@@ -4840,7 +4899,8 @@ nodes:
     label: "Tracking and reporting health and safety obligations"
     description: "Tracks the workplace health and safety obligations that apply to a remote workforce and makes the reporting they require from day-to-day records."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A health and safety report falls due, or a reportable injury or illness is recorded"
@@ -4861,7 +4921,8 @@ nodes:
     label: "Setting and revising the fraud-prevention strategy"
     description: "Sets the strategy for preventing financial fraud, has Finance operate it, and revises it from control tests and fraud findings."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The strategy is due for review, or a fraud case or control test shows a weakness"
@@ -4884,7 +4945,8 @@ nodes:
     label: "Screening a party against sanctions and export restrictions"
     description: "Screens a prospective customer, vendor or other counterparty and decides what follows a match."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team refers a prospective customer, Procurement proposes a vendor, or a screening list changes"
@@ -4907,7 +4969,8 @@ nodes:
     label: "Checking material before it leaves the company"
     description: "Checks material leaving the company against legal and regulatory obligations as Compliance's half of the disclosure gate shared with Governance."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A domain or team prepares material for an outside audience that passes the disclosure gate"
@@ -4928,7 +4991,8 @@ nodes:
     label: "Defending a lawsuit or claim against the corporation"
     description: "Takes a lawsuit, claim or legal demand against the corporation, by any party, from service to final resolution."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A lawsuit, claim or legal demand is served on or made against the corporation"
@@ -4961,7 +5025,8 @@ nodes:
     label: "Resolving a customer dispute that has become a claim"
     description: "Takes over a customer disagreement that a Product Team refers as a dispute or claim and brings it to resolution while the team keeps the relationship."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team refers a customer disagreement that has become a dispute or legal claim"
@@ -4972,7 +5037,7 @@ nodes:
           roles: ["pt:role/account-executive", "pt:role/customer-success-partner"]
           gap: "The point at which a customer disagreement counts as a dispute to refer is not defined."
         - name: "Intake and first legal reading"
-          roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/contract-counsel", "bss:role/regulatory-advisor"]
         - name: "Legal hold and insurer notice"
           roles: ["bss:role/records-manager", "mgmt:role/enterprise-risk-officer"]
         - name: "Direction of the case"
@@ -4986,7 +5051,8 @@ nodes:
     label: "Handling a chargeback handed back as a legal claim"
     description: "Takes over a card chargeback once the third-party billing provider hands it back to Durion and handles it as a claim."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The third-party billing provider hands a chargeback or payment dispute back to Durion"
@@ -4994,8 +5060,7 @@ nodes:
       hands_from: ["Revenue collection & billing operations: payment dispute handling"]
       stages:
         - name: "Routine handling of the chargeback"
-          roles: ["mgmt:role/billing-operations-specialist"]
-          gap: "Who in a Product Team supplies chargeback evidence is an open role question (domain map, open question 7)."
+          roles: ["mgmt:role/billing-operations-specialist", "pt:role/account-executive"]
         - name: "Hand-over with evidence to Disputes & claims"
           roles: ["mgmt:role/billing-operations-specialist", "mgmt:role/disputes-and-claims-coordinator"]
         - name: "Legal reading of the claim"
@@ -5009,7 +5074,8 @@ nodes:
     label: "Pursuing a claim against a supplier or other party"
     description: "Pursues what a supplier or any other party owes the corporation, from the reported failure to recovery."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Procurement, a Product Team or Finance reports that a supplier or another party has failed to meet what it owes the corporation"
@@ -5019,10 +5085,9 @@ nodes:
         - name: "Report of the failure"
           roles: ["mgmt:role/corporate-buyer", "pt:role/team-purchasing-coordinator", "mgmt:role/financial-controller"]
         - name: "Intake and assessment of the claim"
-          roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/contract-counsel", "bss:role/regulatory-advisor"]
         - name: "Decision to pursue"
           roles: ["mgmt:role/disputes-and-claims-coordinator"]
-          gap: "Who decides whether a claim is worth pursuing is not recorded."
         - name: "Pursuit of the claim, with counsel where needed"
           roles: ["mgmt:role/disputes-and-claims-coordinator"]
         - name: "Recovery and recording"
@@ -5034,7 +5099,8 @@ nodes:
     label: "Approving a technical standard"
     description: "Takes a standard the Technical Team proposes to an approved, published standard that binds every team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Technical Team submits a proposed technical standard (including AI agent requirements or backup and recovery requirements) for approval"
@@ -5046,13 +5112,11 @@ nodes:
           roles: ["tech:role/standards-proposer", "tech:role/reference-architect", "tech:role/reliability-practice-engineer", "tech:role/agent-methods-engineer"]
         - name: "Receipt and review of the proposal"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
-          gap: "How Standards reviews a proposal (who is consulted, whether Product Teams comment before approval) is not set in the domain map."
         - name: "Check against security policy and regulatory obligations"
           roles: ["bss:role/security-risk-architect", "mgmt:role/compliance-officer"]
           gap: "The check against Business Support's security policies and Compliance's obligations is required before Standards decides (Shared Operations 2); no capability names it as a step of approval."
         - name: "Approval decision"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
-          gap: "Whether approval is a Management Team consensus decision or sits on the CEO/CTO list is open (domain map open question 6)."
         - name: "Publication and versioning of the approved standard"
           roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer"]
         - name: "Help to meet the standard and automated checks"
@@ -5064,7 +5128,8 @@ nodes:
     label: "Approving a product-ontology guideline"
     description: "Takes a guideline the Technical Team proposes for every product ontology from Proposed to an approved rule."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Technical Team proposes a new or changed product-ontology guideline"
@@ -5073,7 +5138,7 @@ nodes:
       hands_to: ["Product Team: product ontology upkeep (pt-product-ontology)"]
       stages:
         - name: "Drafting of the guideline"
-          roles: ["tech:role/ontology-methodologist", "tech:role/semantic-registry-curator"]
+          roles: ["tech:role/ontology-methodologist", "tech:role/semantic-registry-curator", "tech:role/standards-proposer"]
         - name: "Review against product ontology practice"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer", "tech:role/ontology-quality-toolsmith"]
         - name: "Approval decision and recording"
@@ -5082,13 +5147,14 @@ nodes:
         - name: "Publication of the approved guideline"
           roles: ["mgmt:role/standards-steward"]
         - name: "Adoption in each product ontology"
-          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler", "tech:role/ontology-methodologist"]
+          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler", "tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
   - id: mgmt:journey/regulatory-requirement-to-standard
     type: Journey
     label: "Turning a regulatory requirement into a working standard"
     description: "Converts an obligation Compliance publishes into a standard teams can apply."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Compliance publishes a new or changed legal or regulatory obligation that affects how products or shared services are built or run"
@@ -5106,7 +5172,7 @@ nodes:
         - name: "Approval and publication"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
         - name: "Declaration of a compliance date where one applies"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
+          roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/compliance-officer"]
         - name: "Control testing of the resulting standard"
           roles: ["mgmt:role/compliance-officer"]
   - id: mgmt:journey/standard-exception-request
@@ -5114,7 +5180,8 @@ nodes:
     label: "Deciding a request for an exception to a standard"
     description: "Gives a team a decision on its request not to meet, or to meet differently, an approved standard."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks Standards for an exception to an approved standard"
@@ -5128,7 +5195,6 @@ nodes:
           roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
         - name: "Security and compliance view where the standard carries a policy or obligation"
           roles: ["bss:role/security-risk-architect", "mgmt:role/compliance-officer"]
-          gap: "A standard that embeds a Business Support security policy or a legal obligation cannot be excepted by Standards alone; the hand-off is not modelled."
         - name: "Exception decision"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
         - name: "Registration of the accepted risk"
@@ -5141,7 +5207,8 @@ nodes:
     label: "Handling a shortfall against an approved standard"
     description: "Takes a report that a product or service does not meet an approved standard to correction or an accepted, registered risk."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A pipeline check, audit, review or team report shows a product or shared service does not meet an approved standard"
@@ -5149,14 +5216,13 @@ nodes:
       hands_to: ["standard-exception-request", "Risk & Compliance: control remediation follow-up"]
       stages:
         - name: "Detection and report of the shortfall"
-          roles: ["pt:role/product-engineer", "tech:role/pipeline-tooling-engineer", "mgmt:role/compliance-officer"]
+          roles: ["pt:role/product-engineer", "tech:role/pipeline-tooling-engineer", "mgmt:role/compliance-officer", "tech:role/standards-proposer", "tech:role/ontology-quality-toolsmith"]
         - name: "Receipt and assessment"
           roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer"]
         - name: "Correction in the product or service"
-          roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
+          roles: ["pt:role/product-engineer", "pt:role/delivery-engineer", "tech:role/innovation-disseminator"]
         - name: "Decision on an open shortfall"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
-          gap: "What follows when a team does not correct a shortfall is not set; it must stay a service with help, not a routine gate."
         - name: "Registration of residual risk"
           roles: ["mgmt:role/enterprise-risk-officer"]
   - id: mgmt:journey/standard-retirement
@@ -5164,7 +5230,8 @@ nodes:
     label: "Retiring an approved standard"
     description: "Takes an approved standard that is no longer needed from a request or proposal to retire it, through the Technical Team's proposal and the Standards decision, to a retirement that teams are told about, with its successor named and its checks removed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Any team asks for a standard to be retired, or the Technical Team finds it obsolete and proposes retiring it"
@@ -5176,7 +5243,7 @@ nodes:
         - name: "Technical assessment of what depends on the standard"
           roles: ["tech:role/standards-proposer", "tech:role/component-maintainer"]
         - name: "Drafting of the retirement proposal"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
+          roles: ["tech:role/standards-proposer", "tech:role/reference-architect", "tech:role/component-maintainer"]
         - name: "Impact review in Standards"
           roles: ["mgmt:role/standards-steward", "mgmt:role/shared-services-agreement-owner"]
           gap: "No capability traces which teams, service agreements and controls depend on a standard."
@@ -5192,7 +5259,8 @@ nodes:
     label: "Gaining and keeping a certification"
     description: "Takes Durion from a decision to seek a certification through the external audits that maintain it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Durion decides to seek a certification, or a surveillance or renewal audit falls due"
@@ -5210,6 +5278,7 @@ nodes:
           roles: ["mgmt:role/standards-steward", "bss:role/records-manager"]
           gap: "Whether Compliance acts as single point of contact for a certification body (as it does for regulators) is not set."
         - name: "Advice on the technical effect of a standards exception"
+          roles: ["tech:role/standards-proposer"]
         - name: "Correction of findings"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
   - id: mgmt:journey/service-agreement-lifecycle
@@ -5217,7 +5286,8 @@ nodes:
     label: "Agreeing and renewing a shared-service agreement"
     description: "Puts in place, maintains and renews the agreement under which the Business Support or Technical Team provides a service, keeping the published service levels in step with the agreement so teams know what to expect."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A new shared service is offered, an existing agreement falls due for renewal, the approved service standards change, or a service changes"
@@ -5243,7 +5313,8 @@ nodes:
     label: "Reviewing shared-service performance"
     description: "Measures how the Business Support and Technical Team services performed against their agreements and published service levels, reviews the result with the Management Team, and acts on the gaps."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A review period or review point under a service agreement ends, or a pattern of complaints from Product Teams"
@@ -5258,9 +5329,8 @@ nodes:
           gap: "Equivalent measurement for Technical Team services has no capability."
         - name: "Review against the agreement with the Management Team"
           roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
-          gap: "Shared-services review enables rather than gates; what follows from a poor review is not decided."
         - name: "Agreement of improvements and improvement actions"
-          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/bss-work-coordinator", "tech:role/work-coordinator"]
+          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/bss-work-coordinator", "tech:role/work-coordinator", "bss:role/service-demand-analyst"]
         - name: "Publication of results to teams"
           roles: ["bss:role/service-demand-analyst"]
           gap: "Whether service-level performance is published to Product Teams, not only to the Management Team, is not decided."
@@ -5271,7 +5341,8 @@ nodes:
     label: "Running a mandatory cross-team change"
     description: "Gets every Product Team to make a required change in its own product by a fixed date."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A standard, regulation, shared vendor change or vendor exit forces every Product Team to change by a fixed date"
@@ -5279,10 +5350,9 @@ nodes:
       hands_from: ["supplier-exit", "regulatory-requirement-to-standard", "technical-standard-approval"]
       stages:
         - name: "Recognition of the forcing change"
-          roles: ["mgmt:role/corporate-buyer", "mgmt:role/standards-steward", "tech:role/model-provider-watcher"]
+          roles: ["mgmt:role/corporate-buyer", "mgmt:role/standards-steward", "tech:role/model-provider-watcher", "tech:role/sourcing-analyst"]
         - name: "Declaration of the change as mandatory"
-          roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/chief-technology-officer"]
-          gap: "Whether declaring a change mandatory is a consensus decision or on the CEO/CTO list is open (open question 6)."
+          roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator", "mgmt:role/compliance-officer"]
         - name: "Trial of the migration method"
           roles: ["tech:role/portability-method-steward"]
         - name: "Supply of method and tooling"
@@ -5290,16 +5360,17 @@ nodes:
         - name: "Planning and doing of the work in each product"
           roles: ["pt:role/work-coordinator", "pt:role/delivery-engineer", "pt:role/product-engineer"]
         - name: "Tracking of progress to the date"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
+          roles: ["mgmt:role/shared-services-agreement-owner", "tech:role/pipeline-tooling-engineer"]
         - name: "Handling of teams that will miss the date"
           roles: ["mgmt:role/standards-steward", "mgmt:role/enterprise-risk-officer"]
-          gap: "What happens when a team misses the date (cover, exception, escalation) is not set in the domain map."
+          gap: "What follows when a team misses the date with no later date or exception granted is not set."
   - id: mgmt:journey/workplace-joiner-equipping
     type: Journey
     label: "Equipping a new joiner"
     description: "Gives a newly hired person the devices, accounts and software they need to work remotely from day one."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "Talent acquisition signals that a selected person has been taken on"
@@ -5315,17 +5386,18 @@ nodes:
         - name: "Creation of identity and access"
           roles: ["bss:role/access-administrator", "mgmt:role/workplace-technology-administrator"]
         - name: "Set-up of company software and licences"
-          roles: ["mgmt:role/workplace-technology-administrator"]
+          roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/corporate-buyer"]
         - name: "Recording in the asset register"
           roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "First-day support"
-          roles: ["mgmt:role/workplace-support-agent"]
+          roles: ["mgmt:role/workplace-support-agent", "bss:role/security-risk-architect"]
   - id: mgmt:journey/workplace-leaver-recovery
     type: Journey
     label: "Recovering technology from a leaver"
     description: "Closes a departing person's accounts and recovers their devices and licences."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Employment & separation signals offboarding of a person"
@@ -5345,16 +5417,16 @@ nodes:
           roles: ["bss:role/records-manager", "mgmt:role/workplace-technology-administrator"]
         - name: "Recovery of devices from a remote location"
           roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/workplace-support-agent", "mgmt:role/employment-and-separation-officer"]
-          gap: "Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032)."
+          gap: "When a device counts as not returned is policy content (Q-074)."
         - name: "Release of licences and update of the asset register"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator"]
-          gap: "The hold is re-checked when the disposal takes effect (open register mgmt-032)."
   - id: mgmt:journey/workplace-support-request
     type: Journey
     label: "Resolving a workplace support request"
     description: "Takes a person's problem or request with a device, company software or service to resolution."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A person reports a fault or asks for help or a change with workplace technology"
@@ -5375,7 +5447,8 @@ nodes:
     label: "Handling a lost or stolen workplace device"
     description: "Protects company data and gets the person working again after a device is lost or stolen."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A person reports a workplace device lost or stolen"
@@ -5398,7 +5471,8 @@ nodes:
     label: "Device from purchase to disposal"
     description: "Carries a workplace device through issue, maintenance, refresh and secure disposal."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A device is bought for the corporation"
@@ -5413,7 +5487,7 @@ nodes:
         - name: "Refresh decision"
           roles: ["mgmt:role/workplace-technology-planner"]
         - name: "Data removal"
-          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/records-manager"]
+          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/records-manager", "bss:role/security-risk-architect"]
         - name: "Disposal through a vendor and recording"
           roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/corporate-buyer", "mgmt:role/financial-controller"]
           gap: "E-waste rules vary by US state; which states apply is open."
@@ -5422,7 +5496,8 @@ nodes:
     label: "Planning workplace technology and internal systems"
     description: "Turns what people and functions need into a plan for devices and internal systems, funded and reviewed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A planning point in the Management Team's own budget cycle, or a significant change in needs"
@@ -5432,7 +5507,7 @@ nodes:
         - name: "Gathering of needs"
           roles: ["mgmt:role/workplace-technology-planner", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Review of current systems and service performance"
-          roles: ["mgmt:role/workplace-technology-planner", "mgmt:role/workplace-technology-administrator"]
+          roles: ["mgmt:role/workplace-technology-planner", "mgmt:role/workplace-technology-administrator", "mgmt:role/workplace-support-agent"]
         - name: "Security and data check of the plan"
           roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer"]
         - name: "Costing and funding in the Management Team budget"
@@ -5445,16 +5520,17 @@ nodes:
     label: "Introducing, running and retiring an internal system"
     description: "Brings a company system (such as the HR/payroll or finance system) into use, administers its platform and retires it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The workplace technology plan calls for a new or replacement internal system"
       outcome: "The system runs with accounts, integrations and vendor contact administered, its owners holding configuration and data; or it is retired with data kept or disposed of under the retention rules"
       stages:
         - name: "Requirements with the owning function"
-          roles: ["mgmt:role/workplace-technology-planner", "mgmt:role/payroll-and-benefits-administrator", "mgmt:role/financial-controller"]
+          roles: ["mgmt:role/workplace-technology-planner", "mgmt:role/payroll-and-benefits-administrator", "mgmt:role/financial-controller", "bss:role/privacy-officer"]
         - name: "Sourcing and contracting"
-          roles: ["mgmt:role/corporate-buyer", "bss:role/vendor-security-liaison", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/corporate-buyer", "bss:role/vendor-security-liaison", "bss:role/contract-counsel", "bss:role/security-risk-architect"]
         - name: "Platform set-up, integrations and accounts"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Configuration and data load by the owner"
@@ -5468,7 +5544,8 @@ nodes:
     label: "Granting and removing access to a corporate system"
     description: "Gives or removes a person's access to a corporate system, including the billing provider's console, within the access policy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A person or function asks for access to a corporate system, or a role change makes existing access wrong"
@@ -5476,7 +5553,6 @@ nodes:
       stages:
         - name: "Request and check against the access policy"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
-          gap: "Who approves access to the finance, HR/payroll and billing consoles (the data owner or the access administrator) is not set."
         - name: "Grant of access"
           roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "Record of privileged access"
@@ -5488,7 +5564,8 @@ nodes:
     label: "Holding and using emergency access to critical accounts"
     description: "Registers critical single-holder accounts for emergency access and uses that access to recover them when the holder is unavailable."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team registers a critical account, or a holder of a critical account becomes unavailable"
@@ -5502,7 +5579,7 @@ nodes:
         - name: "Request to use emergency access"
           roles: ["mgmt:role/workplace-technology-administrator"]
         - name: "Recovery and hand-over to the authorised holder"
-          roles: ["mgmt:role/workplace-technology-administrator"]
+          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Record and reset after use"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/security-incident-responder"]
   - id: mgmt:journey/workplace-records-hold-and-retention
@@ -5510,7 +5587,8 @@ nodes:
     label: "Carrying out retention and legal holds on workplace mail and chat"
     description: "Applies the retention schedule and any legal hold to the records held in workplace mail and chat."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "Records management issues or changes a retention rule, or a legal hold is placed or lifted"
@@ -5530,7 +5608,8 @@ nodes:
     label: "Buying for the corporation"
     description: "Takes a corporate need from request to delivered goods or service and a paid supplier."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Management Team function or the workplace technology plan needs something bought for the corporation"
@@ -5541,7 +5620,7 @@ nodes:
           roles: ["mgmt:role/management-budget-steward"]
           gap: "The outside-buying limit Governance sets is not yet defined."
         - name: "Choice of supplier"
-          roles: ["mgmt:role/corporate-buyer", "mgmt:role/trade-compliance-officer"]
+          roles: ["mgmt:role/corporate-buyer", "mgmt:role/trade-compliance-officer", "bss:role/security-risk-architect"]
         - name: "Contract and signature"
           roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "mgmt:role/chief-executive-officer"]
           gap: "Delegated signature limits are not yet defined."
@@ -5556,7 +5635,8 @@ nodes:
     label: "Managing a corporate vendor from selection to exit"
     description: "Selects, contracts, manages and ends the relationship with a vendor the corporation itself uses."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A corporate need calls for a new vendor"
@@ -5576,20 +5656,21 @@ nodes:
         - name: "Requirements and sourcing"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-planner"]
         - name: "Screening and security review"
-          roles: ["mgmt:role/trade-compliance-officer", "bss:role/vendor-security-liaison"]
+          roles: ["mgmt:role/trade-compliance-officer", "bss:role/vendor-security-liaison", "bss:role/security-risk-architect", "mgmt:role/corporate-buyer", "bss:role/privacy-officer"]
         - name: "Contracting"
           roles: ["bss:role/contract-counsel", "mgmt:role/corporate-buyer", "bss:role/delegated-contract-signatory"]
         - name: "Performance management"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator"]
         - name: "Exit and contract closure"
-          roles: ["mgmt:role/corporate-buyer", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/corporate-buyer", "bss:role/contract-counsel", "bss:role/records-manager"]
           gap: "Getting Durion's data back or destroyed at vendor exit has no Procurement-side capability."
   - id: mgmt:journey/vendor-renewal
     type: Journey
     label: "Renewing or ending a subscription or licence"
     description: "Makes sure each corporate subscription, licence and vendor contract is renewed, renegotiated or ended on time."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A subscription, licence or vendor contract approaches its renewal point"
@@ -5607,19 +5688,20 @@ nodes:
   - id: mgmt:journey/shared-vendor-contracting
     type: Journey
     label: "Contracting a vendor every product depends on"
-    description: "Takes a vendor the Technical Team selected for every product, such as the billing provider, to a contract Procurement holds and a relationship it owns."
+    description: "Takes a vendor the Technical Team recommends for every product, such as the billing provider, to a contract Procurement holds and a relationship it owns, or back to the Technical Team if a check fails or the vendor will not sign."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
-      trigger: "The Technical Team selects a vendor that every product will depend on"
-      outcome: "A signed contract held by Procurement, with relationship, billing-console access and day-to-day work assigned"
+      trigger: "The Technical Team recommends a vendor that every product will depend on"
+      outcome: "A signed contract held by Procurement, with relationship, billing-console access and day-to-day work assigned, or the vendor is returned to the Technical Team with reasons"
       hands_to: ["supplier-exit", "Finance: billing operations"]
       stages:
         - name: "Selection of the vendor"
           roles: ["tech:role/sourcing-analyst", "tech:role/reference-architect"]
         - name: "Screening, security and supplier risk"
-          roles: ["mgmt:role/trade-compliance-officer", "bss:role/vendor-security-liaison", "mgmt:role/corporate-buyer"]
+          roles: ["mgmt:role/trade-compliance-officer", "bss:role/vendor-security-liaison", "mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "bss:role/security-risk-architect"]
         - name: "Drafting and negotiation"
           roles: ["bss:role/contract-counsel", "mgmt:role/corporate-buyer"]
         - name: "Signature"
@@ -5633,7 +5715,8 @@ nodes:
     label: "Exiting or replacing a critical vendor"
     description: "Prepares for and carries out leaving a vendor the corporation or every product depends on."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Supplier risk review, vendor failure, price or terms change, or the vendor announces an end of service"
@@ -5641,13 +5724,13 @@ nodes:
       hands_to: ["mandatory-cross-team-change", "Risk & Compliance: emergency declaration, if the vendor fails suddenly"]
       stages:
         - name: "Assessment of supplier risk"
-          roles: ["mgmt:role/corporate-buyer", "mgmt:role/shared-services-agreement-owner", "bss:role/vendor-relationship-advisor"]
+          roles: ["mgmt:role/corporate-buyer", "mgmt:role/shared-services-agreement-owner", "bss:role/vendor-relationship-advisor", "mgmt:role/chief-technology-officer"]
         - name: "Report to the enterprise risk register"
           roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/continuity-and-emergency-coordinator"]
         - name: "Evaluation of replacement vendors"
           roles: ["tech:role/sourcing-analyst"]
         - name: "Decision to exit"
-          roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
+          roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator", "mgmt:role/continuity-and-emergency-coordinator"]
         - name: "Migration of every team"
           roles: ["mgmt:role/shared-services-agreement-owner"]
         - name: "Contract termination and data return"
@@ -5657,7 +5740,8 @@ nodes:
     label: "Resolving a vendor performance issue"
     description: "Takes a corporate or shared vendor's failure to perform to correction or to a claim handed to Disputes & claims."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A corporate or shared vendor fails to deliver what the contract promises"
@@ -5678,27 +5762,29 @@ nodes:
     label: "Reviewing company-wide vendor spend"
     description: "Builds a company-wide view of what Durion spends with which vendors and sets the approach to each buying category."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A review point in the Management Team's own planning"
       outcome: "A current spend overview and category approach, shared with Business Support's procurement advice"
       stages:
-        - name: "Collection of payments and team purchases"
-          roles: ["mgmt:role/payables-specialist", "pt:role/team-purchasing-coordinator"]
+        - name: "Collection of payments, including team purchases, from Payables' records."
+          roles: ["mgmt:role/payables-specialist"]
         - name: "Consolidation of the overview"
           roles: ["mgmt:role/corporate-buyer"]
         - name: "Setting of the category approach"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-planner"]
           gap: "Any approach that would bind Product Teams' own buying needs a recorded decision; teams buy within their limits."
         - name: "Sharing with Business Support's procurement advice"
-          roles: ["bss:role/sourcing-advisor", "bss:role/procurement-guidance-curator"]
+          roles: ["bss:role/sourcing-advisor", "bss:role/procurement-guidance-curator", "bss:role/vendor-relationship-advisor"]
   - id: mgmt:journey/corporate-strategy-cycle
     type: Journey
     label: "Setting and renewing the corporate strategy"
     description: "Turns market, investor, partner and internal evidence into the corporate themes and goals that the product portfolio and capital follow."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The strategy is due for renewal, or a material change in the market, investors or the portfolio calls it into question"
@@ -5707,8 +5793,7 @@ nodes:
       hands_to: ["Finance & Investor Relations: capital allocation and funding envelopes", "Human Resources: people strategy and workforce planning", "portfolio-review-cycle (this domain)"]
       stages:
         - name: "Gathering of market intelligence"
-          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "bss:role/analytics-methods-steward"]
-          gap: "Which Management subdomain uses Business Support's analytics methods is open question 3 in the Management domain map; placed in Strategy until decided."
+          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "bss:role/analytics-methods-steward", "bss:role/marketing-methods-steward"]
         - name: "Intake of investor expectations and feedback"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/investor-relations-officer", "mgmt:role/governance-rules-steward"]
         - name: "Assessment of the corporation's own capability and position"
@@ -5729,7 +5814,8 @@ nodes:
     label: "Revising the corporate business model"
     description: "Revises the corporate business model from evidence of how it works in practice, within the decision rights Governance defines."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Feedback from teams, product results or investors shows the business model is not working as intended"
@@ -5738,7 +5824,7 @@ nodes:
       hands_to: ["Accounting & financial reporting: profit participation rule change"]
       stages:
         - name: "Collection of evidence on how the model works"
-          roles: ["mgmt:role/portfolio-steward", "pt:role/team-finance-steward", "bss:role/product-economics-analyst"]
+          roles: ["mgmt:role/portfolio-steward", "pt:role/team-finance-steward", "bss:role/product-economics-analyst", "mgmt:role/chief-executive-officer", "pt:role/roadmap-steward"]
         - name: "Confirmation of who may change the model"
           roles: ["mgmt:role/governance-rules-steward"]
         - name: "Drafting of the revised model"
@@ -5754,7 +5840,8 @@ nodes:
     label: "Planning a strategic partnership"
     description: "Takes a potential strategic partner from identification to an agreed partnership that serves the corporate goals."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A potential strategic partner is identified, by Strategy or brought by a team or investor"
@@ -5774,7 +5861,8 @@ nodes:
     label: "Company-level restructuring, merger, acquisition or exit"
     description: "Takes a company-level restructuring, merger, acquisition or exit from proposal to completion, with board and shareholder approval."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A restructuring is needed, or an approach or opportunity for a merger, acquisition or exit arises"
@@ -5804,7 +5892,8 @@ nodes:
     label: "Reporting to the board and recording its decisions"
     description: "Brings the corporate measures, risk and control findings and matters for approval to the board, and records and carries back its decisions."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A board meeting is due, or a matter needs board approval between meetings"
@@ -5813,24 +5902,25 @@ nodes:
       hands_to: ["Team budget & profit-share allocation: approved spending and profit share", "Existing investor relations where a decision needs shareholder action"]
       stages:
         - name: "Collection of measures, risk and control findings"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/enterprise-risk-officer", "mgmt:role/compliance-officer", "mgmt:role/financial-controller"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/enterprise-risk-officer", "mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/chief-executive-officer"]
         - name: "Collection of matters for board approval"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-budget-steward"]
           gap: "Which matters need board approval is only partly decided (larger capital spending, the Management Team's profit share, C-level roles); there is no consolidated list."
         - name: "Preparation and passing of the board pack"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward"]
         - name: "Board meeting and decisions"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Minuting and recording of resolutions"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Passing of decisions to the teams concerned"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/brand-communications-steward"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/brand-communications-steward", "mgmt:role/governance-rules-steward"]
   - id: mgmt:journey/escalated-deadlock-resolution
     type: Journey
     label: "Resolving a team's deadlock"
-    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team only on a decision that belongs to the team, after the team and Business Support's facilitation have both failed; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus (The Board, E-0 to E-3 and K-03, open-register-3/REVISIT.md and CONFIRMATIONS-3.md)."
+    description: "Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team only on a decision that belongs to the team, after the team and Business Support's facilitation have both failed; on a hiring decision it is input and the matter goes back to the team, which must still reach consensus; if the Management Team cannot reach consensus, it refers the matter to the board of directors (The Board, E-0 to E-3 and K-03, open-register-3/REVISIT.md and CONFIRMATIONS-3.md)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team cannot reach consensus on a matter"
@@ -5850,7 +5940,7 @@ nodes:
         - name: "Check for conflicts of interest"
           roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Resolution of the deadlock by the Management Team"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator", "pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "bss:role/bss-consensus-steward"]
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator", "pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "bss:role/bss-consensus-steward", "mgmt:role/board-member", "mgmt:role/corporate-secretary"]
         - name: "Recording, return and carrying out of the decision"
           roles: ["mgmt:role/management-consensus-facilitator", "pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "bss:role/bss-consensus-steward"]
   - id: mgmt:journey/delegated-limit-setting
@@ -5858,7 +5948,8 @@ nodes:
     label: "Setting and revising delegated limits"
     description: "Sets or revises the limits for outside buying, delegated contract signature and team pricing (including service credits and refunds) that every team works within."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Limits are first needed, are due for review, or a team or Finance shows a limit no longer fits"
@@ -5866,10 +5957,10 @@ nodes:
       hands_to: ["Business Support Service management: publication", "Product Teams: pricing, purchasing, signature and credits within the limits"]
       stages:
         - name: "Collection of evidence on current limits"
-          roles: ["mgmt:role/governance-rules-steward", "bss:role/pricing-and-budget-advisor", "mgmt:role/payables-specialist"]
+          roles: ["mgmt:role/governance-rules-steward", "bss:role/pricing-and-budget-advisor", "mgmt:role/payables-specialist", "bss:role/sourcing-advisor"]
           gap: "The limits themselves are not yet defined (CLAUDE.md known gaps)."
         - name: "Risk and capital input"
-          roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/treasurer"]
+          roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/treasurer", "mgmt:role/governance-rules-steward"]
         - name: "Drafting of the limits"
           roles: ["mgmt:role/governance-rules-steward", "mgmt:role/chief-executive-officer"]
         - name: "Decision on the limits"
@@ -5884,7 +5975,8 @@ nodes:
     label: "Signing a contract above a delegated limit"
     description: "Reviews and signs, or declines, a contract that exceeds a team's delegated signature limit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team's contract exceeds its delegated signature limit"
@@ -5894,7 +5986,7 @@ nodes:
         - name: "Preparation of the contract by the team"
           roles: ["pt:role/account-executive", "pt:role/team-purchasing-coordinator", "bss:role/contract-counsel"]
         - name: "Routing for signature"
-          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory"]
+          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "pt:role/account-executive"]
         - name: "Check of signing authority"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Review of the contract"
@@ -5910,7 +6002,8 @@ nodes:
     label: "Revising an operating rule"
     description: "Revises one of Governance's operating rules (reserved authority, disclosure policy, code of conduct, conflict-of-interest rule, TMLU procedures) and publishes it to every team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A rule is due for review, a law changes, an investigation or escalation exposes a gap, or a team asks for a change"
@@ -5935,7 +6028,8 @@ nodes:
     label: "Changing the executive decision list"
     description: "Adds, changes or removes a decision that belongs to the CEO or the CTO, so that everything else stays a consensus decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "The Management Team or the board proposes that a decision should belong to the CEO or the CTO, or no longer should"
@@ -5943,18 +6037,17 @@ nodes:
       stages:
         - name: "Proposal of the change"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/management-consensus-facilitator"]
-          gap: "Open question 6: which decisions beyond complaint outcomes belong to the CEO or CTO is tabled."
         - name: "Decision on the change"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward"]
-          gap: "Whether the board must approve, given it sets the C-level roles, is not decided."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward", "mgmt:role/board-member", "mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary"]
         - name: "Recording and publication of the list"
-          roles: ["mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/brand-communications-steward"]
   - id: mgmt:journey/c-level-role-change
     type: Journey
     label: "Setting or changing the C-level roles"
     description: "Records the board's decision to create, change or fill a C-level role and updates the corporation's authority records."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The board decides to set, change or fill a C-level role"
@@ -5963,11 +6056,10 @@ nodes:
       stages:
         - name: "Board decision on the role"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/board-member"]
-          gap: "A founder is not hired: when a founder leaves, the Management Team states the need, describes the role, and screens and proposes candidates through `mgmt:journey/mgmt-member-hiring`, giving its view by consensus; the board chooses and appoints (Governance), and the appointee joins through new-hire intake (Confirmation 1 of open register 2, 10 December 2026; to be checked against the founding documents once they are in the RAG)."
         - name: "Recording of the resolution and officer register"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Update of signing authority and bank mandate"
-          roles: ["mgmt:role/corporate-secretary", "mgmt:role/treasurer"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Update of the executive decision list"
           roles: ["mgmt:role/corporate-secretary"]
         - name: "Announcement of the change"
@@ -5977,7 +6069,8 @@ nodes:
     label: "Updating who may bind the company"
     description: "Keeps the list of who may sign for or bind the company, and the bank mandate, current when people or roles change."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A person with signing authority joins, changes role or leaves, or a delegation changes"
@@ -5989,7 +6082,7 @@ nodes:
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer"]
           gap: "Whether a register change needs a board resolution is not decided."
         - name: "Update of bank controls"
-          roles: ["mgmt:role/treasurer"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Notice to those who check authority"
           roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory"]
   - id: mgmt:journey/official-mail-and-service-routing
@@ -5997,7 +6090,8 @@ nodes:
     label: "Handling official mail and service of process"
     description: "Receives what arrives through the registered agent or official mail and routes it to the subdomain that must act."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The registered agent or official mail receives a notice, lawsuit, government inquiry or statutory request"
@@ -6018,7 +6112,8 @@ nodes:
     label: "Arranging the outside audit"
     description: "Engages an outside auditor who audits Durion's books and controls and reports to the board."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "An audit is due, or the board or investors call for one"
@@ -6039,7 +6134,8 @@ nodes:
     label: "Handling a complaint about a Management Team member"
     description: "Takes a complaint about a Management Team member from intake to a decided outcome, with the right investigator and decider and protection for the person who raised it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Someone raises a complaint about a Management Team member"
@@ -6047,17 +6143,17 @@ nodes:
       hands_to: ["Employment & separation: investigation, corrective outcomes, termination"]
       stages:
         - name: "Intake of the complaint"
-          roles: ["mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/corporate-secretary", "bss:role/self-management-coach"]
           gap: "Reports about Governance itself go to Human Resources (governance-report-handling) instead; the intake role is open question 7."
         - name: "Protection and support of the complainant"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Routing to the investigator"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Investigation"
-          roles: ["mgmt:role/employee-relations-investigator"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/governance-rules-steward"]
           gap: "Nobody investigates a complaint about themselves; further special cases are not modelled."
         - name: "Decision on the outcome"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member"]
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member", "mgmt:role/corporate-secretary", "mgmt:role/employment-and-separation-officer"]
           gap: "How a C-level executive steps out of a decision about a peer is not modelled."
         - name: "Recording of the outcome"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/employment-and-separation-officer"]
@@ -6067,7 +6163,8 @@ nodes:
     label: "Holding the original TMLU in a termination case"
     description: "Secures the original TMLU when a case may lead to termination and supplies it to Employment & separation."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "Employment & separation opens a case that may lead to termination"
@@ -6079,16 +6176,17 @@ nodes:
         - name: "Transfer of the original from the team"
           roles: ["pt:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper", "tech:role/tmlu-steward", "mgmt:role/governance-rules-steward", "mgmt:role/management-responsibilities-steward"]
         - name: "Custody and supply to the decision"
-          roles: ["mgmt:role/corporate-secretary"]
+          roles: ["mgmt:role/corporate-secretary", "mgmt:role/governance-rules-steward"]
           gap: "Originals are held outside this repository; no personal data is recorded here."
         - name: "Retention or disposal under the records rules"
           roles: ["bss:role/records-manager"]
   - id: mgmt:journey/organization-ontology-change
     type: Journey
     label: "Changing the organization ontology"
-    description: "Takes a proposed change to durion-organization from request to a recorded decision carried into the maps, graphs, agents and guidelines."
+    description: "Takes a proposed change to the organization ontology, produced by the Durion Product Team, from request to a recorded decision carried into the maps, graphs, agents and guidelines."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team, agent or reviewer proposes a change to how Durion is organized or to the product-ontology guidelines"
@@ -6101,7 +6199,7 @@ nodes:
           roles: ["mgmt:role/governance-rules-steward", "tech:role/agent-methods-engineer"]
           gap: "Changes that shift responsibility between teams must be asked of the user; no capability names that check."
         - name: "Decision on the change"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/standards-steward"]
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/standards-steward", "mgmt:role/management-consensus-facilitator"]
           gap: "Guideline changes go through Standards after the Technical Team proposes them."
         - name: "Recording of the decision and update of maps and graphs"
           roles: ["mgmt:role/governance-rules-steward", "tech:role/ontology-methodologist"]
@@ -6112,7 +6210,8 @@ nodes:
     label: "Reviewing the product portfolio"
     description: "Reviews every product and Product Team against the strategy and sends updated investment cases to Capital planning."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A portfolio review is due, or the strategy changes"
@@ -6120,9 +6219,9 @@ nodes:
       hands_to: ["Capital planning: funding envelopes", "Existing investor relations: portfolio progress", "failing-team-response, product-succession-or-retirement (this domain)"]
       stages:
         - name: "Collection of product results and health"
-          roles: ["pt:role/team-finance-steward", "pt:role/continuity-steward", "bss:role/product-economics-analyst"]
+          roles: ["pt:role/team-finance-steward", "pt:role/continuity-steward", "bss:role/product-economics-analyst", "pt:role/roadmap-steward"]
         - name: "Collection of risk signals"
-          roles: ["mgmt:role/enterprise-risk-officer"]
+          roles: ["mgmt:role/enterprise-risk-officer", "tech:role/reference-architect"]
         - name: "Update of investment cases"
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
         - name: "Setting of funding envelopes"
@@ -6136,7 +6235,8 @@ nodes:
     label: "Authorizing and establishing a new venture"
     description: "Takes a new product or ontology proposal through authorization to a funded Product Team that runs itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team, the Technical Team or the Management Team submits a new product or ontology proposal"
@@ -6149,11 +6249,11 @@ nodes:
         - name: "Investment case and strategic fit"
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
         - name: "Authorization decision"
-          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
+          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
         - name: "Funding envelope"
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Forming of the first members"
-          roles: ["mgmt:role/portfolio-steward", "tech:role/talent-pathway-steward", "mgmt:role/people-and-pay-framework-steward"]
+          roles: ["mgmt:role/portfolio-steward", "tech:role/talent-pathway-steward", "mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
         - name: "Handover of the venture to its team"
           roles: ["pt:role/venture-proposer", "mgmt:role/portfolio-steward"]
         - name: "Follow-up until the team runs itself"
@@ -6162,19 +6262,20 @@ nodes:
   - id: mgmt:journey/failing-team-response
     type: Journey
     label: "Determining and responding to a failing Product Team"
-    description: "Determines from results and risk signals whether a Product Team is failing and chooses the response."
+    description: "Determines from signs of poor decision-making, not from its product's results alone, whether a Product Team is failing, and chooses the response."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Product results or risk signals suggest a Product Team is failing"
       outcome: "A determination is recorded and, if the team is failing, a response (support, cover, rebuilding, transfer or retirement) is decided and handed to the right journey"
       hands_to: ["product-cover-arrangement, product-team-rebuild, product-succession-or-retirement (this domain)"]
       stages:
-        - name: "Collection of results and risk signals"
-          roles: ["pt:role/team-finance-steward", "mgmt:role/enterprise-risk-officer"]
+        - name: "Collection of signs of the team's decision-making, with results and risk signals as context."
+          roles: ["pt:role/team-finance-steward", "mgmt:role/enterprise-risk-officer", "pt:role/roadmap-steward", "pt:role/continuity-steward", "pt:role/consensus-facilitator"]
         - name: "Hearing of the team"
-          roles: ["pt:role/team-governance-liaison", "mgmt:role/portfolio-steward"]
+          roles: ["pt:role/team-governance-liaison", "mgmt:role/portfolio-steward", "pt:role/team-finance-steward"]
           gap: "No capability gives the team a hearing before determination; the step is a proposal."
         - name: "Determination of failure"
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
@@ -6188,7 +6289,8 @@ nodes:
     label: "Arranging cover for a product its team cannot run"
     description: "Keeps a product running, case by case and from whoever is available, while its Product Team cannot run it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team cannot run its product (for example most members are unavailable)"
@@ -6206,7 +6308,7 @@ nodes:
         - name: "Recovery of critical accounts"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Handover of what is needed to run the product"
-          roles: ["pt:role/continuity-steward"]
+          roles: ["pt:role/continuity-steward", "pt:role/site-reliability-engineer"]
         - name: "Return of the product to a team"
           roles: ["mgmt:role/portfolio-steward"]
   - id: mgmt:journey/product-team-rebuild
@@ -6214,7 +6316,8 @@ nodes:
     label: "Rebuilding a Product Team"
     description: "Rebuilds a Product Team that has lost most of its people until it can select and hire for itself again."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team has lost most of its people"
@@ -6225,13 +6328,13 @@ nodes:
         - name: "Choice of new members"
           roles: ["mgmt:role/portfolio-steward", "tech:role/talent-pathway-steward", "pt:role/membership-coordinator"]
         - name: "Intake of the people chosen"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer", "tech:role/mentor"]
         - name: "Transfer of product knowledge"
-          roles: ["pt:role/continuity-steward"]
+          roles: ["pt:role/continuity-steward", "pt:role/membership-coordinator"]
         - name: "Identification of the rebuilt team's needs"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
         - name: "TMLUs for the rebuilt team"
-          roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
+          roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator", "pt:role/consensus-facilitator"]
         - name: "Return of hiring to the team"
           roles: ["pt:role/membership-coordinator", "mgmt:role/portfolio-steward"]
           gap: "What shows the team can hire for itself again is not defined."
@@ -6240,7 +6343,8 @@ nodes:
     label: "Deciding the succession, transfer or retirement of a product"
     description: "Decides whether a product is succeeded, transferred to another team or retired, and follows the Product Team's execution to completion."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team prepares a succession case, or the portfolio review or a failure determination calls for one"
@@ -6256,7 +6360,7 @@ nodes:
         - name: "Execution by the Product Team"
           roles: ["pt:role/retirement-coordinator", "pt:role/continuity-steward", "pt:role/customer-success-partner"]
         - name: "Workforce consequences"
-          roles: ["mgmt:role/employment-and-separation-officer"]
+          roles: ["mgmt:role/employment-and-separation-officer", "tech:role/talent-pathway-steward"]
           gap: "Where members of a retired product's team go next is not decided."
         - name: "Close of the product in the portfolio"
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/treasurer"]
@@ -6265,7 +6369,8 @@ nodes:
     label: "Selling or spinning off a product"
     description: "Decides and leads the sale or spin-off of a product, from strategic case to closing and handover."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A buyer approaches, or strategy or the portfolio review proposes selling or spinning off a product"
@@ -6286,13 +6391,14 @@ nodes:
         - name: "Receipt of proceeds and adjustment of envelopes"
           roles: ["mgmt:role/treasurer"]
         - name: "Announcement"
-          roles: ["mgmt:role/brand-communications-steward"]
+          roles: ["mgmt:role/brand-communications-steward", "mgmt:role/governance-rules-steward", "mgmt:role/compliance-officer"]
   - id: mgmt:journey/ip-assignment-approval
     type: Journey
     label: "Approving an IP assignment"
     description: "Approves an assignment of intellectual property to or from Durion that Business Support has prepared, and records Durion's ownership."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "An IP assignment is needed (new hire or contractor work, a venture, a transaction or a registration)"
@@ -6313,7 +6419,8 @@ nodes:
     label: "Changing the corporate brand"
     description: "Changes the Durion Software Solutions logos, design system or style guide and rolls the change out to every team that uses them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A brand refresh is decided, or a team asks for a change or new element in the corporate brand"
@@ -6327,7 +6434,7 @@ nodes:
         - name: "Update of usage rules"
           roles: ["mgmt:role/brand-communications-steward"]
         - name: "Decision on the change"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/brand-communications-steward"]
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/brand-communications-steward", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
         - name: "Publication and roll-out"
           roles: ["mgmt:role/brand-communications-steward", "tech:role/design-system-steward"]
           gap: "How the corporate design system relates to the Technical Team's design system is not decided; product brands stay with Product Teams."
@@ -6336,7 +6443,8 @@ nodes:
     label: "Releasing a corporate communication"
     description: "Takes a statement made in the corporation's name from draft through the disclosure check to release."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "Something needs to be said in Durion's name to an outside audience (news, results, a change, an industry briefing)"
@@ -6357,7 +6465,8 @@ nodes:
     label: "Answering a media enquiry"
     description: "Answers a journalist's enquiry about Durion in a way that passes the disclosure policy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A journalist asks Durion, or any team member, for comment"
@@ -6369,7 +6478,7 @@ nodes:
         - name: "Referral of product-brand enquiries"
           roles: ["pt:role/product-marketer"]
         - name: "Preparation of the answer and spokesperson"
-          roles: ["mgmt:role/brand-communications-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
+          roles: ["mgmt:role/brand-communications-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/governance-rules-steward"]
         - name: "Answer and record"
           roles: ["mgmt:role/brand-communications-steward"]
   - id: mgmt:journey/emergency-communications
@@ -6377,7 +6486,8 @@ nodes:
     label: "Communicating during a declared emergency"
     description: "Coordinates and approves what Durion says to every outside audience during a declared emergency, with Product Teams delivering to their own customers."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Enterprise risk declares an emergency"
@@ -6396,14 +6506,15 @@ nodes:
         - name: "Delivery to customers and other audiences"
           roles: ["pt:role/support-specialist", "mgmt:role/brand-communications-steward", "mgmt:role/compliance-officer"]
         - name: "Record for the post-emergency review"
-          roles: ["mgmt:role/brand-communications-steward"]
+          roles: ["mgmt:role/brand-communications-steward", "mgmt:role/corporate-secretary"]
           gap: "No capability names the post-emergency review on the Management side."
   - id: mgmt:journey/mgmt-member-hiring
     type: Journey
     label: "Hiring a Management Team member"
     description: "Takes the Management Team from a gap in its own membership to a selected person who is employed. Onboarding and the allocation of responsibilities follow in their own journey."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team finds a responsibility uncovered or a role and skills it lacks"
@@ -6448,7 +6559,7 @@ nodes:
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Hiring and employment of the selected person"
           of: employment
-          roles: ["mgmt:role/management-membership-steward", "mgmt:role/employment-and-separation-officer"]
+          roles: ["mgmt:role/management-membership-steward", "mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Closing of the applicant record and disposal of records of candidates not hired"
           of: close
           roles: ["bss:role/candidate-screener", "mgmt:role/management-membership-steward"]
@@ -6457,7 +6568,8 @@ nodes:
     label: "Onboarding a new Management Team member"
     description: "Takes a person the Management Team has hired from employment to working in the team and carrying allocated responsibilities. Moved out of Hiring a Management Team member by the decision of 5 December 2026 that hiring ends where the common shape ends."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A person the Management Team selected has been employed"
@@ -6473,7 +6585,8 @@ nodes:
     label: "Handing over a departing Management Team member's responsibilities"
     description: "Makes sure that when a Management Team member leaves, by resignation or otherwise, the team's work and responsibilities continue."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Management Team member resigns, or Employment & separation tells the team that a member's employment is ending"
@@ -6501,7 +6614,8 @@ nodes:
     label: "Covering a Management Team member's long absence"
     description: "Keeps the Management Team's responsibilities held while a member is away for a long period, and restores them on return."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Management Team member is going to be, or is, absent for a long period"
@@ -6525,7 +6639,8 @@ nodes:
     label: "Stepping in when a Management Team member is suddenly unavailable"
     description: "Keeps the Management Team's work and critical access going when a member becomes unavailable without notice."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Management Team member becomes unavailable without notice"
@@ -6545,7 +6660,8 @@ nodes:
     label: "Keeping the Management Team's responsibilities allocated"
     description: "Regularly checks and resets who in the Management Team holds which responsibility, so every subdomain is held and nobody is overcommitted."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A scheduled review, or a change in the Management Team's domain map or membership"
@@ -6568,7 +6684,8 @@ nodes:
     label: "Agreeing and reviewing a Management Team member's TMLU"
     description: "Gives each Management Team member an agreed and current TMLU."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A member joins the Management Team, their responsibilities change, or a TMLU review falls due"
@@ -6591,7 +6708,8 @@ nodes:
     label: "Making a Management Team decision by consensus"
     description: "Takes a matter that the Management Team must decide collectively from being raised to a recorded decision that the team's work then carries out."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A member, another team or an external party brings the Management Team a matter that is its own collective decision"
@@ -6599,25 +6717,26 @@ nodes:
       hands_to: ["Deadlock in the Management Team (this domain), if consensus fails", "Board reporting (mgmt-strategy-governance), for decisions needing the board", "The executive the executive decision list names, for a matter found on the list (the journey ends for the team)"]
       stages:
         - name: "Check whether the matter is a consensus decision or a named executive decision"
-          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/governance-rules-steward"]
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/governance-rules-steward", "mgmt:role/corporate-secretary"]
         - name: "Declaration and handling of conflicts of interest"
-          roles: ["mgmt:role/management-consensus-facilitator"]
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Facilitated discussion and consensus"
           roles: ["mgmt:role/management-consensus-facilitator", "bss:role/consensus-facilitator"]
         - name: "Entry of the decision in the record, as the consensus outcome"
-          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-work-coordinator"]
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-work-coordinator", "bss:role/records-manager"]
         - name: "Turning the decision into planned work"
           roles: ["mgmt:role/management-work-coordinator"]
   - id: mgmt:journey/mgmt-own-deadlock
     type: Journey
     label: "Resolving a deadlock in the Management Team"
-    description: "Takes a Management Team decision that cannot reach consensus to coaching from Business Support and, if still unresolved, to the CEO or the CTO, whose answer depends on the matter's subject (Decisions from review, 7 December 2026; open register mgmt-085): on strategy and product direction the CEO's answer settles it, on technical matters the CTO's, on people and hiring and on finance and sales it is direction only and the team must then reach consensus itself, and a reserved matter needs both with no tie-breaker; a matter that fits no subject or two is direction only. The outcome is then recorded and carried out."
+    description: "Takes a Management Team decision that cannot reach consensus first to Business Support for coaching through it. If coaching does not resolve it, the matter goes to the CEO or the CTO, depending on the domain it belongs to, and then to the board of directors. Their answer binds, including on opening a vacancy. On choosing a candidate it is direction only, and the team must still reach consensus. The outcome is then recorded and carried out."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team cannot reach consensus on one of its own decisions"
-      outcome: "The matter is resolved by the team after coaching, or decided by the CEO or the CTO; the outcome is recorded and carried out"
+      outcome: "The matter is resolved by the team after coaching, or answered by the CEO or the CTO, or then by the board of directors; the outcome is recorded and carried out"
       hands_from: ["Any Management Team consensus decision that deadlocks, including Strategy & Governance's corporate-strategy-cycle and escalated-deadlock-resolution"]
       hands_to: ["mgmt-work-planning-cycle (this domain): carrying out of the outcome"]
       stages:
@@ -6627,10 +6746,9 @@ nodes:
           roles: ["bss:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator"]
         - name: "Check of the steps taken and referral to the CEO or the CTO"
           roles: ["mgmt:role/management-consensus-facilitator", "bss:role/consensus-facilitator"]
-          gap: "Which subject a matter falls under follows the classification of open register mgmt-085; which matters count as weighty enough is not set. The referral carries the steps taken only, never coaching content."
-        - name: "Decision by the CEO or the CTO"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
-          gap: "Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review)."
+          gap: "Which domain a matter belongs to follows the classification of open register mgmt-085. The referral carries the steps taken only, never coaching content."
+        - name: "Answer by the CEO or the CTO, then by the board of directors."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member", "mgmt:role/management-consensus-facilitator"]
         - name: "Entry of the outcome in the record (the team's own consensus outcome is the entry; a CEO's or CTO's answer is entered as a received decision)"
           roles: ["mgmt:role/management-consensus-facilitator"]
         - name: "Carrying out of the outcome"
@@ -6640,14 +6758,15 @@ nodes:
     label: "Planning and tracking the Management Team's own work"
     description: "Turns the Management Team's decisions and obligations into planned work matched to members' commitments and followed to completion."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A planning period starts, or decisions and obligations add new work"
       outcome: "The team's work is planned, matched to members' commitments, and its progress is known and acted on"
       stages:
         - name: "Collection of the work to plan"
-          roles: ["mgmt:role/management-work-coordinator"]
+          roles: ["mgmt:role/management-work-coordinator", "mgmt:role/management-consensus-facilitator"]
         - name: "Matching of the work to members' commitments"
           roles: ["mgmt:role/management-work-coordinator", "mgmt:role/management-responsibilities-steward"]
         - name: "Costing of the planned work against the budget"
@@ -6661,7 +6780,8 @@ nodes:
     label: "Improving the Management Team's own processes"
     description: "Finds, adopts and shares improvements to how the Management Team works, and takes up other teams' improvements."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The team sees a problem in how it works, or a kaizen or gemba walk surfaces an improvement"
@@ -6681,7 +6801,8 @@ nodes:
     label: "Setting and running the Management Team's operating budget"
     description: "Sets the Management Team's own operating budget and keeps its spending on track through the period."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A budget period starts"
@@ -6704,7 +6825,8 @@ nodes:
     label: "Spending the Management Team's operating budget"
     description: "Takes a Management Team spending need from decision to purchase, payment and reporting against the team's budget."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A member identifies something the Management Team needs to buy or pay for from its own budget"
@@ -6724,7 +6846,8 @@ nodes:
     label: "Allocating the Management Team's profit share"
     description: "Takes the Management Team's share of corporate profits from calculation to an allocation the board has approved and that has been paid out or applied."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The Management Team's share of corporate profits for a period is available"
@@ -6747,7 +6870,8 @@ nodes:
     label: "Planning and approving the corporation's own capital spending"
     description: "Takes a capital need of the corporation from plan to approval, purchase and recording in the books."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The corporation needs a capital item for itself (not portfolio capital)"
@@ -6774,7 +6898,8 @@ nodes:
     label: "Reducing key-person dependency in the Management Team"
     description: "Finds and reduces places where the Management Team's work depends on a single member's knowledge, access or relationships."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A scheduled review, or a change in membership or responsibilities"
@@ -6790,14 +6915,15 @@ nodes:
         - name: "Referral of dependencies only a new member can relieve"
           roles: ["mgmt:role/management-membership-steward"]
         - name: "Input to the team's risk report"
-          roles: ["mgmt:role/management-responsibilities-steward"]
+          roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-work-coordinator"]
           gap: "A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5)."
   - id: mgmt:journey/mgmt-code-of-conduct-in-team
     type: Journey
     label: "Applying the code of conduct within the Management Team"
     description: "Keeps the Management Team's own decisions and members' conduct within the code of conduct and refers concerns to the right place."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member raises, or the team notices, a conduct concern in its own work or decisions"
@@ -6805,9 +6931,9 @@ nodes:
       hands_to: ["A complaint, or a conduct concern the members have not settled, to Governance's intake (mgmt-strategy-governance); a complaint or concern about someone working in Governance, a disputed personal stake of someone working in Governance, or about the whole Management Team, to complaint intake in Employment & separation (mgmt-human-resources); a C-level subject, or a mixed complaint, to the board; investigation in Employment & separation"]
       stages:
         - name: "Recognition of the concern against the code"
-          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-membership-steward"]
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-membership-steward", "mgmt:role/governance-rules-steward"]
         - name: "Settling of the concern in conversation, or referral of a complaint to intake"
-          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
+          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary"]
         - name: "Adjustment of the team's work while a complaint is open"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-work-coordinator"]
           gap: "Whether and how responsibilities change during an investigation is not modelled."
@@ -6816,7 +6942,8 @@ nodes:
     label: "Changing the board's membership"
     description: "Takes the addition or removal of a board member, including a member the investors put on the board, from nomination to the register of directors and notice of the change."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Investors nominate a board member, a capital raise brings new investors with board seats, or a board member is to be added or removed"
@@ -7505,7 +7632,8 @@ nodes:
     description: "The one shape of hiring a team member for every team: from a need for a new member to the selected person employed, with the applicant record closed. Each team's own hiring journey is a kind of this one."
     props:
       abstract: true
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The team identifies a need for a new member"
@@ -20894,6 +21022,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/non-payment-stop-and-resume
+    to: pt:capability/billing-integration-operation
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/non-payment-stop-and-resume
+    to: pt:capability/billing-integration-operation
+    type: uses
+    props:
+      stage: 5
   - from: mgmt:journey/card-chargeback
     to: mgmt:capability/payment-dispute-handling
     type: uses
@@ -21008,27 +21146,27 @@ edges:
     to: tech:capability/standard-billing-integration
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/product-billing-setup
     to: pt:capability/billing-integration-operation
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/product-billing-setup
     to: mgmt:capability/finance-system-configuration
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/product-billing-setup
     to: mgmt:capability/central-revenue-collection
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/product-billing-setup
     to: mgmt:capability/billing-provider-management
     type: uses
     props:
-      stage: 5
+      stage: 3
   - from: mgmt:journey/product-billing-setup
     to: mgmt:domain/finance-investor-relations
     type: relates_to
@@ -21159,6 +21297,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/product-financial-wind-down
+    to: pt:capability/product-retirement-execution
+    type: uses
+    props:
+      stage: 3
   - from: mgmt:journey/period-close
     to: mgmt:capability/central-revenue-collection
     type: uses
@@ -22290,11 +22433,6 @@ edges:
     props:
       stage: 2
   - from: mgmt:journey/technical-team-placement
-    to: tech:capability/member-selection
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/technical-team-placement
     to: mgmt:capability/employee-record-keeping
     type: uses
     props:
@@ -22615,15 +22753,15 @@ edges:
     props:
       stage: 3
   - from: mgmt:journey/year-end-payroll-reporting
-    to: mgmt:capability/statutory-financial-filing
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/year-end-payroll-reporting
     to: mgmt:domain/human-resources
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/year-end-payroll-reporting
+    to: mgmt:capability/obligations-register-publication
+    type: uses
+    props:
+      stage: 3
   - from: mgmt:journey/profit-share-bonus-payout
     to: bss:capability/profit-participation-calculation
     type: uses
@@ -23874,6 +24012,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/insurance-claim
+    to: mgmt:capability/insurance-programme-management
+    type: uses
+    props:
+      stage: 4
   - from: mgmt:journey/corporate-continuity-plan
     to: mgmt:capability/corporate-continuity-planning
     type: uses
@@ -24150,6 +24293,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/ai-agent-risk-reporting
+    to: pt:capability/team-risk-reporting
+    type: uses
+    props:
+      stage: 3
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/obligations-register-publication
     type: uses
@@ -24641,11 +24789,6 @@ edges:
     props:
       stage: 2
   - from: mgmt:journey/sanctions-screening
-    to: mgmt:capability/billing-operations
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/sanctions-screening
     to: mgmt:capability/sanctions-and-export-screening
     type: uses
     props:
@@ -24935,6 +25078,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/escalated-chargeback
+    to: pt:capability/customer-contract-register
+    type: uses
+    props:
+      stage: 1
   - from: mgmt:journey/supplier-or-third-party-claim
     to: mgmt:capability/corporate-vendor-management
     type: uses
@@ -25850,6 +25998,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/internal-system-lifecycle
+    to: bss:capability/data-protection-impact-checks
+    type: uses
+    props:
+      stage: 1
   - from: mgmt:journey/corporate-system-access-request
     to: bss:capability/access-provisioning
     type: uses
@@ -26040,6 +26193,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/corporate-purchase
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/corporate-purchase
+    to: bss:capability/vendor-security-requirements
+    type: uses
+    props:
+      stage: 2
   - from: mgmt:journey/corporate-vendor-lifecycle
     to: mgmt:capability/vendor-sourcing-and-selection
     type: uses
@@ -26327,16 +26490,6 @@ edges:
       home: true
   - from: mgmt:journey/spend-overview-cycle
     to: mgmt:capability/team-spend-reporting
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/spend-overview-cycle
-    to: pt:capability/product-purchasing
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/spend-overview-cycle
-    to: pt:capability/team-vendor-management
     type: uses
     props:
       stage: 1
@@ -26956,6 +27109,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/executive-decision-list-change
+    to: mgmt:capability/board-reporting
+    type: uses
+    props:
+      stage: 2
   - from: mgmt:journey/c-level-role-change
     to: mgmt:capability/board-reporting
     type: uses
@@ -27497,6 +27655,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/failing-team-response
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 1
   - from: mgmt:journey/product-cover-arrangement
     to: pt:capability/emergency-referral-and-response
     type: uses
@@ -29218,6 +29381,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: mgmt:journey/escalated-deadlock-resolution
+    to: mgmt:capability/board-reporting
+    type: uses
+    props:
+      stage: 6
   - from: mgmt:journey/board-membership-change
     to: mgmt:capability/board-membership-changes
     type: uses
@@ -29335,11 +29503,6 @@ edges:
     type: uses
     props:
       stage: 5
-  - from: mgmt:journey/escalated-deadlock-resolution
-    to: mgmt:capability/own-deadlock-handling
-    type: uses
-    props:
-      stage: 6
   - from: mgmt:capability/conditions-of-employment-publication
     to: mgmt:subdomain/talent-acquisition
     type: part_of
@@ -36968,6 +37131,11 @@ edges:
     type: uses
     props:
       stage: 4
+  - from: mgmt:journey/technical-team-placement
+    to: tech:capability/placed-person-admission
+    type: uses
+    props:
+      stage: 2
   - from: mgmt:journey/employee-transfer-between-teams
     to: tech:capability/advancement-and-transfer-reporting
     type: uses
@@ -36991,6 +37159,11 @@ edges:
       basis: "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-007)"
   - from: mgmt:journey/long-absence
     to: pt:capability/long-absence-cover
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/long-absence
+    to: mgmt:capability/employee-record-keeping
     type: uses
     props:
       stage: 6
@@ -37154,7 +37327,7 @@ edges:
     to: mgmt:capability/billing-service-configuration
     type: uses
     props:
-      stage: 5
+      stage: 3
   - from: mgmt:capability/offering-filings
     to: mgmt:capability/outbound-disclosure-compliance-check
     type: requires
@@ -37338,6 +37511,11 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: mgmt:journey/mandatory-cross-team-change
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
   - from: mgmt:journey/product-ontology-guideline-approval
     to: tech:capability/standards-proposal-drafting
     type: uses
@@ -38065,6 +38243,16 @@ edges:
       branch: "wider-vendor"
       adds: true
       basis: "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-032; branch names confirmed by The Board, K-25, 10 December 2026)"
+  - from: mgmt:journey/corporate-vendor-lifecycle
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/corporate-vendor-lifecycle
+    to: bss:capability/data-protection-impact-checks
+    type: uses
+    props:
+      stage: 2
   - from: mgmt:role/investor-relations-officer
     to: mgmt:capability/financing-counsel-instruction
     type: relates_to
@@ -38458,6 +38646,26 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-051 A)"
       note: "At stage 6 the check covers what is filed and anything changed since the stage 3 check."
+      stage: 6
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/board-reporting
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/signing-authority-register
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/financing-counsel-instruction
+    type: uses
+    props:
       stage: 6
   - from: mgmt:role/compliance-officer
     to: mgmt:capability/finance-system-configuration

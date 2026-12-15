@@ -1,0 +1,15 @@
+# pt-finance: round 4b findings
+
+Sources are in `ontologies/product-team/domain-models/decisions-steward-survey.md` (PT-DSS below), with the row id.
+
+| Journey id | Stage | Kind (1-6) | Source | Proposal |
+| --- | --- | --- | --- | --- |
+| pt:journey/profit-share-allocation | - | 4 | PT-DSS, fourth open register, The Board's answers, C-04 (profit is Business Support Financial Advisory's definition: product P&L operating profit less a reserve share, losses carried forward) | Description. Old: "The team receives its calculated share of net subscription profits and decides by consensus how it is split between marketing, bonuses and R&D." New: "The team receives its calculated share of distributable profit and decides by consensus how it is split between marketing, bonuses and R&D." |
+| pt:journey/profit-share-allocation | 1 | 6 | PT-DSS, C-04 (definition, losses carried forward) and P-37 (reserve: a percentage of positive period profit, rule decided, figure set by The Board at the first operating budget) | Remove the gap "Distributable profit, treatment of losses and reserves are open (Product Team domain map open question 4)." The reserve's value is a figure waiting for the first operating budget, not an open definition. |
+| pt:journey/new-product-initial-budget | 2 | 6 | PT-DSS, third open register P-01 (own funding envelope per approved product); fourth open register P-37 (pre-profit funding comes from the P-01 envelope, counts as a loss carried forward, repaid before participation) and C-08 (envelope set in two steps) | Remove the gap "Funding for products that are not yet profitable is an open question in the Product Team domain map (open question 4, profit definitions)." |
+| pt:journey/product-p-l-review | 2 | 6 | PT-DSS, fifth open register P-29 (direct costs only; corporate costs not allocated to products) | Remove the gap "Cost allocation between products is an open question in the Product Team domain map (open question 4)." P-29 keeps the method's "provisional" label until The Board adopts it; that label belongs to the capability, not to a gap on this stage. |
+| pt:journey/product-purchase-to-payment | 1 | 6 | PT-DSS, third open register P-31 (outside buying: one purchase up to 10% of the approved yearly budget; dollar cap at the first operating budget) | Remove only the gap's first sentence, "The limits for outside buying are not yet defined (CLAUDE.md known gaps)." The rest of the gap (rule decided, dollar value waits) stays. |
+| pt:journey/outside-service-contracting | 4 | 6 | PT-DSS, P-31 (signature: within the outside-buying limit, 12 months or less, standard terms) and K-17 (that form applies to purchases) | Remove only "Delegated signature limits are not yet defined, and"; the role question (who in a Product Team may sign) stays open. |
+| pt:journey/team-vendor-exit | 2 | 2 | PT-DSS, third open register R-37 (exit and the exit plan are decided by team consensus) | Add `pt:capability/consensus-decision-making` and `pt:capability/team-decision-record` to stage 2; the Consensus facilitator is already named there. |
+
+No other findings: I consent to the rest.

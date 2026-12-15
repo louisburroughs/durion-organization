@@ -183,7 +183,7 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 35 interfaces with 24 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 37 interfaces with 24 subdomains" width="100%"></a>
 
 **Business Support Team**
 
@@ -201,7 +201,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Technology research & experiments | innovations discovered locally; adoption report back to the team where the innovation started | Two-way |
-| Packaging & dissemination | packaged reusable assets | Out to the team |
+| Packaging & dissemination | packaged reusable assets; for a packaged innovation outside the maintained reusable set, a warning of a fault in it, then the corrected package or notice that it is withdrawn; advice, the team decides (steward survey EI 3; open register, tech-046; The Board, R-47) | Out to the team |
 | Technology portability & migration methods | technology transfer support; the method for a mandatory change, as help to meet it (fourth open register, tech4-060 and tech4-073 link 1) | Two-way |
 | Ontology engineering methods | ontology methods, coaching | Out to the team |
 | Practitioner research methods | practitioner research methods; method pilots run in a willing team's research, de-identified findings about the method back (the team holds recordings, transcripts and consent) | Two-way |
@@ -235,6 +235,8 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Reusable frameworks & components | Shipped-component records, read for adoption; component adoptions recorded in the recommendation and adoption register by the adopting team's Product engineer (R-28; fourth open register, pt4-061) | Into the Technical Team |
 | Component sourcing (build or buy) | A request for a build-or-buy evaluation and a vendor and licence assessment; the evaluation and assessment back | Two-way |
 | Mentoring & skill growth | A request for a mentor for a directly hired member; the mentoring service | Two-way |
+| Automation & agent tooling | Verified agent confirmation and halt controls (autonomy level, confirmation before an action, halt); the team applies and operates them, and adopting them is its own choice | Out to the team |
+| Shared semantic model registry | Notice to adopting teams of every new version, fault or withdrawal of an adopted shared model, through Shared model notification; each team decides when to act and records the risk, and the version it chooses comes back for the registry's record (Product Ontology 16; fourth open register, tech4-063) | Two-way |
 
 ### Business Support Team
 

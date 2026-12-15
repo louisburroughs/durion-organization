@@ -2434,7 +2434,8 @@ nodes:
     label: "Coaching a colleague on self-management"
     description: "Takes a colleague's request for management coaching to the point where the colleague has built their own sustainable solution."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A colleague in any team asks for coaching on working without a manager"
@@ -2442,26 +2443,25 @@ nodes:
       hands_to: ["People Enablement: people-practice training", "Human Resources: complaint handling (when the colleague chooses to report)"]
       stages:
         - name: "Intake of the coaching request"
-          roles: ["bss:role/service-request-coordinator", "bss:role/self-management-coach"]
-          gap: "Whether an individual's request goes through Service request intake or reaches the coach directly (to protect confidentiality) is not decided."
+          roles: ["bss:role/service-request-coordinator", "bss:role/self-management-coach", "pt:role/consensus-facilitator"]
         - name: "Agreement of the coaching focus"
           roles: ["bss:role/self-management-coach"]
         - name: "Coaching sessions"
           roles: ["bss:role/self-management-coach"]
         - name: "Signposting of complaints raised in coaching"
           roles: ["bss:role/self-management-coach"]
-          gap: "Only applies when a conduct or wage concern surfaces; the capability is a proposal."
         - name: "Reinforcement with people-practice training"
           roles: ["bss:role/people-practice-trainer", "bss:role/self-management-coach"]
         - name: "Closure of the engagement"
-          roles: ["bss:role/self-management-coach"]
-          gap: "What may be recorded as usage without revealing who was coached is not decided."
+          roles: ["bss:role/self-management-coach", "bss:role/service-request-coordinator"]
+          gap: "The number of reporting periods after which a merged confidential-service line is withheld is open (DM open question 2)."
   - id: bss:journey/team-coaching-engagement
     type: Journey
     label: "Coaching a team on working without managers"
     description: "Supports a whole team, in any of the four teams, until it has its own sustainable way of working without managers."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks for coaching on self-management"
@@ -2477,15 +2477,15 @@ nodes:
           roles: ["bss:role/self-management-coach", "bss:role/consensus-facilitator", "bss:role/tmlu-facilitator"]
         - name: "Team's own adoption of practices"
           roles: ["pt:role/work-coordinator", "pt:role/consensus-facilitator"]
-          gap: "The team decides what it adopts; Coaching & Advice does not approve it."
         - name: "Closure of the engagement"
-          roles: ["bss:role/self-management-coach"]
+          roles: ["bss:role/self-management-coach", "bss:role/service-request-coordinator"]
   - id: bss:journey/new-team-self-management-start
     type: Journey
     label: "Starting a new team in self-management"
     description: "Helps a newly formed team set up how it decides, commits and coaches itself before it runs on its own."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A new Product Team is formed"
@@ -2494,16 +2494,16 @@ nodes:
       hands_to: ["Quarterly TMLU review (this domain)"]
       stages:
         - name: "Introduction of self-management to the team"
-          roles: ["bss:role/self-management-coach"]
+          roles: ["bss:role/self-management-coach", "pt:role/consensus-facilitator", "bss:role/service-request-coordinator"]
           gap: "How Coaching & Advice learns that a team has been formed is not defined."
+        - name: "Facilitation of the first consensus decisions"
+          roles: ["bss:role/consensus-facilitator", "pt:role/consensus-facilitator"]
         - name: "Explanation of the TMLU procedures"
           roles: ["bss:role/tmlu-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Identification of the team's needs"
           roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward"]
         - name: "Negotiation of the first TMLUs"
-          roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward"]
-        - name: "Facilitation of the first consensus decisions"
-          roles: ["bss:role/consensus-facilitator", "pt:role/consensus-facilitator"]
+          roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward", "pt:role/consensus-facilitator"]
         - name: "Hand-over to the team's own running"
           roles: ["bss:role/self-management-coach"]
           gap: "No criterion for when start-up coaching ends; the team decides."
@@ -2512,7 +2512,8 @@ nodes:
     label: "Engaging an outside coach"
     description: "Brings in an outside coaching provider when a need exceeds in-house coaching."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A coaching need cannot be met in house"
@@ -2522,12 +2523,10 @@ nodes:
       stages:
         - name: "Recognition that the need exceeds in-house coaching"
           roles: ["bss:role/self-management-coach"]
-          gap: "Capability is a proposal."
         - name: "Sourcing advice on coaching providers"
-          roles: ["bss:role/sourcing-advisor"]
+          roles: ["bss:role/sourcing-advisor", "bss:role/vendor-relationship-advisor"]
         - name: "Purchase of the coaching service"
-          roles: ["mgmt:role/corporate-buyer", "pt:role/team-purchasing-coordinator"]
-          gap: "Whether the buyer is the requesting team or the corporation, and whose budget pays, is not decided."
+          roles: ["pt:role/team-purchasing-coordinator"]
         - name: "Contract review with the provider"
           roles: ["bss:role/contract-counsel"]
           gap: "Confidentiality terms for coaching content are not defined."
@@ -2538,35 +2537,34 @@ nodes:
     label: "Kaizen and gemba walk"
     description: "Organizes a walk in which teams show each other their process improvements and take back what they choose."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
-      trigger: "A walk is due or a team offers an improvement to show"
+      trigger: "A team offers an improvement to show or asks for a walk"
       outcome: "Teams have seen each other's improvements and each has decided for itself what to adopt"
       hands_from: ["Project management (each team): team process improvement"]
       hands_to: ["Project management (each team): adoption of improvements"]
       stages:
         - name: "Collection of improvements to show"
           roles: ["bss:role/improvement-walk-host", "pt:role/work-coordinator", "tech:role/work-coordinator", "mgmt:role/management-work-coordinator", "bss:role/bss-work-coordinator"]
-          gap: "How often walks happen is not decided."
         - name: "Planning of the walk"
           roles: ["bss:role/improvement-walk-host"]
           gap: "For a remote US workforce the form of a 'walk' (visit to where the work happens) is not defined."
         - name: "Hosting of the walk"
           roles: ["bss:role/improvement-walk-host", "pt:role/work-coordinator", "tech:role/work-coordinator", "mgmt:role/management-work-coordinator", "bss:role/bss-work-coordinator"]
-          gap: "A walk shows only the process: no coaching content and nothing that identifies a member, unless that member agrees (open register bss-049)."
         - name: "Each team's decision on what to adopt"
           roles: ["pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "bss:role/bss-consensus-steward"]
-          gap: "There is no central quality function; adoption is each team's own decision."
         - name: "Review of how the walk worked"
-          roles: ["bss:role/improvement-walk-host"]
+          roles: ["bss:role/improvement-walk-host", "pt:role/roadmap-steward"]
           gap: "How a walk's usefulness is judged is not defined; pt:capability/improvement-outcome-review covers product improvements, not walks."
   - id: bss:journey/disagreement-mediation
     type: Journey
     label: "Coaching the people in a disagreement"
     description: "Coaches colleagues or teams in a disagreement and advises them on ways through it, so they reach their own resolution."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Colleagues or teams in a disagreement ask for conflict coaching"
@@ -2575,27 +2573,25 @@ nodes:
       hands_to: ["Consensus facilitation (this domain)", "Human Resources: complaint intake", "Governance: Management Team member complaint intake"]
       stages:
         - name: "Request for conflict coaching"
-          roles: ["pt:role/consensus-facilitator", "bss:role/mediator"]
+          roles: ["pt:role/consensus-facilitator", "bss:role/mediator", "bss:role/service-request-coordinator"]
         - name: "Suitability check"
           roles: ["bss:role/mediator"]
-          gap: "Proposal: separates disagreements from conduct or wage complaints, which belong to Human Resources or Governance."
         - name: "Agreement of the coaching focus"
           roles: ["bss:role/mediator"]
-          gap: "Business Support does not arrange an outside mediator; a team that wants one buys it itself within its limits."
         - name: "Conflict coaching sessions"
           roles: ["bss:role/mediator"]
         - name: "Recording that conflict coaching took place"
-          roles: ["bss:role/mediator"]
+          roles: ["bss:role/mediator", "bss:role/consensus-facilitator"]
           gap: "Where the process history (not the content) is kept, and for how long, is not decided."
         - name: "Hand-over of unresolved collective issues"
           roles: ["bss:role/mediator", "bss:role/consensus-facilitator"]
-          gap: "Proposal."
   - id: bss:journey/tmlu-commitment-dispute
     type: Journey
     label: "Resolving an unfulfilled TMLU commitment"
     description: "Takes a TMLU commitment a member has not fulfilled through direct discussion, renegotiation and conflict coaching."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team finds that a member's TMLU commitment is not being fulfilled"
@@ -2605,28 +2601,25 @@ nodes:
       stages:
         - name: "Direct discussion within the team"
           roles: ["pt:role/tmlu-steward"]
-          gap: "Coaching & Advice is not involved unless asked."
         - name: "Renegotiation of the commitment"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
         - name: "Request for conflict coaching"
-          roles: ["bss:role/tmlu-facilitator", "bss:role/mediator"]
+          roles: ["bss:role/mediator", "pt:role/consensus-facilitator", "bss:role/service-request-coordinator"]
         - name: "Suitability check"
           roles: ["bss:role/mediator"]
-          gap: "Proposal."
         - name: "Conflict coaching on the commitment"
           roles: ["bss:role/mediator"]
         - name: "Recording of the outcome in the team's TMLU record"
-          roles: ["pt:role/tmlu-steward"]
-          gap: "The team keeps the record; Business Support holds none."
+          roles: ["pt:role/tmlu-steward", "pt:role/consensus-facilitator", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator"]
         - name: "Escalation when the commitment stays unresolved"
           roles: ["bss:role/consensus-facilitator", "pt:role/consensus-facilitator", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator"]
-          gap: "Gives escalation readiness guidance and the process history (steps taken, never their content); does not send the matter and carries no messages between sides (E-3, K-01). The sender is the escalating team's own Consensus facilitator, by team; for a Management Team member, that team's own route (E-1). Fourth open register, bss4-062 (C-07)."
   - id: bss:journey/consensus-facilitation
     type: Journey
     label: "Facilitating a team's consensus decision"
     description: "Facilitates a team's discussion so it can reach its own consensus decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks for help reaching consensus on a decision"
@@ -2647,13 +2640,13 @@ nodes:
           gap: "Only Business Support has a decision-log capability; where other teams record decisions is not modelled."
         - name: "Check of remaining steps when deadlocked"
           roles: ["bss:role/consensus-facilitator"]
-          gap: "Proposal."
   - id: bss:journey/escalation-support
     type: Journey
     label: "Supporting an escalation to the Management Team"
     description: "Gives the Management Team the history of which steps were taken on an escalated issue, never their content, before it acts."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team escalates an unresolved issue to the Management Team"
@@ -2680,7 +2673,8 @@ nodes:
     label: "Facilitating a new member's first TMLU"
     description: "Supports a team and its new member in identifying needs and negotiating the first TMLU."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A new member joins a team"
@@ -2695,14 +2689,14 @@ nodes:
         - name: "Negotiation of commitments"
           roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward", "tech:role/tmlu-steward", "mgmt:role/management-responsibilities-steward", "bss:role/bss-tmlu-record-keeper"]
         - name: "Recording by the team"
-          roles: ["pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper"]
-          gap: "The Management Team's own record is kept by mgmt:capability/member-tmlu-record-keeping, a candidate not yet agreed (open register bss-035)."
+          roles: ["pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper", "mgmt:role/management-responsibilities-steward", "pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "bss:role/bss-consensus-steward"]
   - id: bss:journey/quarterly-tmlu-review
     type: Journey
     label: "Quarterly TMLU review"
     description: "Supports a team through the quarterly review of each member's TMLU."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A quarterly TMLU review is due"
@@ -2715,17 +2709,18 @@ nodes:
         - name: "Review of commitments"
           roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper"]
         - name: "Renegotiation of commitments that no longer fit"
-          roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward"]
-        - name: "Coaching where the review shows a self-management need"
+          roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper"]
+        - name: "Coaching, on the member's or the team's own request, where the review shows a self-management need"
           roles: ["bss:role/self-management-coach"]
         - name: "Recording by the team"
-          roles: ["pt:role/tmlu-steward"]
+          roles: ["pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper", "pt:role/consensus-facilitator", "bss:role/bss-consensus-steward", "tech:role/consensus-facilitator"]
   - id: bss:journey/tmlu-procedure-change-rollout
     type: Journey
     label: "Helping teams apply changed TMLU procedures"
     description: "Carries a change in the Management Team's TMLU procedures into the guidance teams receive."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team changes the TMLU procedures"
@@ -2738,7 +2733,6 @@ nodes:
           gap: "How the change is notified to Business Support is not defined."
         - name: "Update of facilitation guidance"
           roles: ["bss:role/tmlu-facilitator"]
-          gap: "Proposal."
         - name: "Explanation to teams"
           roles: ["bss:role/tmlu-facilitator", "bss:role/people-practice-trainer"]
         - name: "Application at the next review"
@@ -2748,7 +2742,8 @@ nodes:
     label: "Signposting a conduct or wage concern"
     description: "Points a colleague who raises a conduct or wage concern during coaching, including conflict coaching, to where complaints are received, leaving the choice to them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A conduct or wage concern surfaces in coaching or conflict coaching"
@@ -2758,7 +2753,6 @@ nodes:
       stages:
         - name: "Recognition that the matter is a complaint"
           roles: ["bss:role/mediator", "bss:role/self-management-coach"]
-          gap: "Both capabilities are proposals."
         - name: "Pausing of conflict coaching where needed"
           roles: ["bss:role/mediator"]
           gap: "Whether conflict coaching stops or continues alongside a complaint is not decided."
@@ -2773,7 +2767,8 @@ nodes:
     label: "Sharing anonymised patterns from coaching"
     description: "Turns recurring themes into anonymised patterns that improve training and practice without naming anyone."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Recurring themes appear across coaching and conflict coaching engagements"
@@ -2783,14 +2778,14 @@ nodes:
       stages:
         - name: "Distillation of recurring themes"
           roles: ["bss:role/self-management-coach", "bss:role/mediator"]
-          gap: "Proposal; the test for adequate anonymisation is not defined."
+          gap: "The test for adequate anonymisation is not defined."
         - name: "Exchange between self-management coaching and conflict coaching"
           roles: ["bss:role/self-management-coach", "bss:role/mediator"]
         - name: "Use in people-practice training"
           roles: ["bss:role/people-practice-trainer"]
         - name: "Check for re-identification risk before a pattern leaves Business Support"
           roles: ["bss:role/privacy-officer", "bss:role/self-management-coach"]
-          gap: "Required before Organizational well-being (Management steward survey, Human Resources 17) and, before a kaizen or gemba walk with other teams, which receives only a pattern that has passed the check (bss5-035). The check is held by bss:capability/data-protection-impact-checks (fifth open register, bss5-034, option C); the coach hands over the pattern already stripped. A check before the pattern leaves is supported (bss:rag/research-note-de-identification-standards, findings 1 to 3). P-16 still needs evidence for the coach's judgement inside Business Support and for US law: the federal test is from a search summary only, California's rule was not read again, and other states are not covered (E-03) (bss5-075; bss4-080). Fourth open register, bss4-063."
+          gap: "P-16 still needs evidence for the coach's judgement inside Business Support and for US law: the federal test is from a search summary only, California's rule was not read again, other states are not covered (E-03; bss5-075)."
         - name: "Use in kaizen and gemba walks"
           roles: ["bss:role/improvement-walk-host"]
   - id: bss:journey/security-incident-response
@@ -2798,7 +2793,8 @@ nodes:
     label: "Responding to a security incident"
     description: "Takes a suspected security incident anywhere in Durion from first signal to contained, recovered and reviewed, for the affected team and the company."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A security alert is raised by monitoring, or a person, team, customer or vendor reports a suspected security incident"
@@ -2812,7 +2808,7 @@ nodes:
           roles: ["bss:role/security-incident-responder", "bss:role/privacy-officer"]
           gap: "How an event is classified as an incident and rated for severity is not defined in any domain map."
         - name: "Containment with the affected team"
-          roles: ["bss:role/security-incident-responder", "bss:role/access-administrator", "pt:role/incident-coordinator", "pt:role/site-reliability-engineer"]
+          roles: ["bss:role/security-incident-responder", "bss:role/access-administrator", "pt:role/incident-coordinator", "pt:role/site-reliability-engineer", "tech:role/agent-tooling-engineer"]
           gap: "For corporate systems the counterpart is Workplace technology & support; break-glass access stays with the Management Team (mgmt:capability/break-glass-access-custody), and how it is invoked during an incident is not described."
         - name: "Escalation of an incident that crosses teams or cannot wait for consensus"
           roles: ["bss:role/security-incident-responder", "mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/brand-communications-steward"]
@@ -2820,7 +2816,7 @@ nodes:
         - name: "Hand-off of breach notification triggers"
           roles: ["bss:role/security-incident-responder", "bss:role/privacy-officer"]
         - name: "Investigation and recovery"
-          roles: ["bss:role/security-incident-responder", "pt:role/site-reliability-engineer"]
+          roles: ["bss:role/security-incident-responder", "pt:role/site-reliability-engineer", "pt:role/delivery-engineer"]
           gap: "Forensic evidence preservation and its link to a legal hold are not described; outside incident responders are named in the capability but no engagement route exists."
         - name: "Post-incident review and feedback of lessons"
           roles: ["bss:role/security-incident-responder", "bss:role/security-risk-architect", "pt:role/incident-coordinator"]
@@ -2831,7 +2827,8 @@ nodes:
     label: "Notifying a personal data breach"
     description: "Decides whether a security incident triggers breach notification duties and, where it does, gets the notices to authorities and affected people."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A security incident is found to involve, or possibly involve, personal data"
@@ -2849,7 +2846,6 @@ nodes:
           gap: "Where Durion acts as a service provider to a business customer, the contract decides who notifies the individuals; no standard term is recorded."
         - name: "Preparation and approval of notices to authorities and individuals"
           roles: ["bss:role/privacy-officer", "mgmt:role/brand-communications-steward", "mgmt:role/compliance-officer"]
-          gap: "Who approves an outside notice outside a declared emergency is not decided."
         - name: "Delivery of notices and record of what was sent"
           roles: ["bss:role/privacy-officer", "mgmt:role/compliance-officer"]
         - name: "Follow-up of authority questions"
@@ -2859,7 +2855,8 @@ nodes:
     label: "Recovering from customer data loss without a security breach"
     description: "Helps a Product Team establish, restore and account for customer data lost or corrupted inside its product when no security breach lies behind it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team finds customer data lost or corrupted inside its product"
@@ -2878,9 +2875,9 @@ nodes:
           roles: ["bss:role/privacy-officer"]
           gap: "Whether a non-breach loss of personal data triggers notification depends on the jurisdiction; not yet set out per state."
         - name: "Restoration of the data"
-          roles: ["pt:role/site-reliability-engineer"]
+          roles: ["pt:role/site-reliability-engineer", "pt:role/delivery-engineer"]
         - name: "Notice to affected customers"
-          roles: ["pt:role/support-specialist", "pt:role/customer-success-partner"]
+          roles: ["pt:role/support-specialist", "pt:role/customer-success-partner", "pt:role/site-reliability-engineer"]
         - name: "Account of actions taken to the Management Team"
           roles: ["bss:role/data-steward", "mgmt:role/enterprise-risk-officer"]
   - id: bss:journey/security-policy-lifecycle
@@ -2888,7 +2885,8 @@ nodes:
     label: "Setting and maintaining a security policy"
     description: "Takes a security policy or standard from identified need to published, explained, followed and revised, for every Durion team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A risk assessment, incident lesson, new obligation or team request shows a security policy is needed or out of date"
@@ -2896,19 +2894,18 @@ nodes:
       hands_to: ["Technical Team technical-standards proposal", "Management Team Standards approval"]
       stages:
         - name: "Identification of the need for a policy or change"
-          roles: ["bss:role/security-risk-architect", "bss:role/regulatory-advisor"]
+          roles: ["bss:role/security-risk-architect", "bss:role/regulatory-advisor", "bss:role/security-incident-responder"]
         - name: "Drafting of the policy with affected teams"
           roles: ["bss:role/security-risk-architect", "bss:role/access-administrator"]
           gap: "How affected teams are consulted before publication is not described."
         - name: "Publication of the policy"
           roles: ["bss:role/security-risk-architect"]
-          gap: "Who in Business Support signs off a security policy before publication is not decided; it is a published constraint teams must accept, but its own approval step is open."
-        - name: "Incorporation into technical standards"
+        - name: "Incorporation into a technical standard where one is needed"
           roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward"]
         - name: "Explanation and awareness for teams"
           roles: ["bss:role/security-risk-architect", "bss:role/security-incident-responder"]
         - name: "Monitoring of adherence"
-          roles: ["bss:role/security-incident-responder"]
+          roles: ["bss:role/security-incident-responder", "tech:role/standards-proposer"]
         - name: "Revision or retirement of the policy"
           roles: ["bss:role/security-risk-architect"]
   - id: bss:journey/security-risk-assessment-cycle
@@ -2916,7 +2913,8 @@ nodes:
     label: "Assessing security risk"
     description: "Identifies and rates security risks to Durion's data, systems and products and passes them to enterprise risk with recommended treatment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A scheduled assessment falls due, or a significant change, incident or new threat calls for one"
@@ -2926,7 +2924,7 @@ nodes:
         - name: "Scoping of the assessment"
           roles: ["bss:role/security-risk-architect", "bss:role/data-steward"]
         - name: "Gathering of inputs"
-          roles: ["bss:role/security-risk-architect", "bss:role/security-incident-responder", "bss:role/access-administrator"]
+          roles: ["bss:role/security-risk-architect", "bss:role/security-incident-responder", "bss:role/access-administrator", "tech:role/reference-architect"]
         - name: "Identification and rating of risks"
           roles: ["bss:role/security-risk-architect"]
           gap: "The rating scale is not defined; it should align with the Management Team's enterprise risk method, which this domain does not own."
@@ -2934,13 +2932,13 @@ nodes:
           roles: ["bss:role/security-risk-architect"]
         - name: "Report to enterprise risk"
           roles: ["bss:role/security-risk-architect", "mgmt:role/enterprise-risk-officer"]
-          gap: "Who accepts a security risk left untreated is not decided."
   - id: bss:journey/security-testing-cycle
     type: Journey
     label: "Testing Durion's security independently"
     description: "Arranges independent security tests of products and corporate systems and turns findings into rated risks the owning team fixes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A test falls due, or a product release, new system or risk assessment calls for one"
@@ -2964,7 +2962,8 @@ nodes:
     label: "Remediating a known vulnerability"
     description: "Takes a published vulnerability or threat advisory to the products and systems it affects and tracks the fix to closure."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A vulnerability or threat advisory is published that may affect a component Durion uses"
@@ -2972,22 +2971,22 @@ nodes:
       hands_to: ["Responding to a security incident (this domain), if exploited"]
       stages:
         - name: "Intake of the advisory"
-          roles: ["bss:role/security-incident-responder", "tech:role/component-maintainer"]
+          roles: ["bss:role/security-incident-responder", "tech:role/component-maintainer", "tech:role/sourcing-analyst", "tech:role/pipeline-tooling-engineer"]
         - name: "Finding of affected products and systems"
-          roles: ["bss:role/security-incident-responder", "pt:role/product-engineer"]
-        - name: "Rating and notice to owning teams"
+          roles: ["bss:role/security-incident-responder", "pt:role/product-engineer", "tech:role/component-maintainer"]
+        - name: "Notice to owning teams, with the rating following"
           roles: ["bss:role/security-incident-responder", "bss:role/security-risk-architect", "tech:role/component-maintainer"]
         - name: "Fixing by the owning team"
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer", "tech:role/component-maintainer"]
         - name: "Confirmation of closure or handling as an incident"
           roles: ["bss:role/security-incident-responder"]
-          gap: "If the vulnerability has been exploited, the journey hands to `bss:journey/security-incident-response`."
   - id: bss:journey/policy-non-conformance
     type: Journey
     label: "Handling a team that cannot yet meet a security or privacy policy"
     description: "Records a team's shortfall against a security or privacy policy, assesses the risk it leaves and agrees a path to meeting the policy."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team reports, or monitoring or testing finds, that it cannot yet meet a security or privacy policy"
@@ -3000,18 +2999,17 @@ nodes:
           roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer"]
         - name: "Design of a path to meeting the policy with the team"
           roles: ["bss:role/security-risk-architect", "tech:role/standards-proposer"]
-          gap: "Whether an interim exception can be granted, and by whom, is not decided; the enabling stance rules out a routine veto, but security and privacy policies are constraints teams must accept."
         - name: "Report of the open risk"
           roles: ["mgmt:role/enterprise-risk-officer", "mgmt:role/standards-steward"]
         - name: "Follow-up until the policy is met"
           roles: ["bss:role/security-risk-architect"]
-          gap: "What happens if the agreed path is not followed is not decided."
   - id: bss:journey/vendor-security-assessment
     type: Journey
     label: "Checking a vendor against security and privacy requirements"
     description: "Helps a team or the Management Team check a prospective or existing vendor against Durion's vendor security and privacy requirements before buying or renewing."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team, another team or the Management Team considers buying from or renewing a vendor that will touch Durion data or systems"
@@ -3020,9 +3018,9 @@ nodes:
       hands_to: ["Product Team or Management Team purchasing", "Assessing security risk (this domain)"]
       stages:
         - name: "Request for a vendor check"
-          roles: ["bss:role/vendor-security-liaison", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer"]
+          roles: ["bss:role/vendor-security-liaison", "pt:role/team-purchasing-coordinator", "mgmt:role/corporate-buyer", "bss:role/service-request-coordinator"]
         - name: "Application of the vendor security requirements"
-          roles: ["bss:role/security-risk-architect", "bss:role/vendor-security-liaison"]
+          roles: ["bss:role/security-risk-architect", "bss:role/vendor-security-liaison", "bss:role/data-steward"]
         - name: "Privacy impact check of the vendor"
           roles: ["bss:role/privacy-officer"]
         - name: "Contract terms for data protection, return and exit"
@@ -3034,7 +3032,8 @@ nodes:
     label: "Setting and maintaining privacy requirements"
     description: "Turns privacy law in the jurisdictions Durion works in into published requirements every team must meet, with help to meet them, and keeps them current."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A new or changed privacy law applies to Durion, or Durion enters a new jurisdiction or market"
@@ -3045,7 +3044,7 @@ nodes:
           roles: ["bss:role/regulatory-advisor", "mgmt:role/compliance-officer"]
           gap: "The US states and Canadian provinces in scope are not recorded."
         - name: "Translation into privacy requirements"
-          roles: ["bss:role/privacy-officer", "bss:role/regulatory-advisor"]
+          roles: ["bss:role/privacy-officer", "bss:role/regulatory-advisor", "mgmt:role/standards-steward"]
         - name: "Alignment of retention and classification rules"
           roles: ["bss:role/records-manager", "bss:role/data-steward"]
         - name: "Publication and explanation to teams"
@@ -3057,7 +3056,8 @@ nodes:
     label: "Checking a plan for privacy impact"
     description: "Checks a planned product feature, process, AI agent use or vendor for privacy impact and helps the team design a compliant path."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team plans a feature, process, agent use or vendor that collects or uses personal data in a new way"
@@ -3080,7 +3080,8 @@ nodes:
     label: "Answering an individual's request about their personal data"
     description: "Handles a request from a person about the personal data Durion holds about them, whether a customer's user, a candidate, an employee or anyone else."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A person asks to see, correct, delete, move or stop the use of their personal data, directly or through a customer"
@@ -3093,7 +3094,7 @@ nodes:
           roles: ["bss:role/privacy-officer", "bss:role/regulatory-advisor"]
           gap: "Depends on the state or province of the individual; not recorded."
         - name: "Finding of the person's data across Durion"
-          roles: ["bss:role/privacy-officer", "bss:role/data-steward", "bss:role/records-manager"]
+          roles: ["bss:role/privacy-officer", "bss:role/data-steward", "bss:role/records-manager", "mgmt:role/employment-and-separation-officer", "bss:role/candidate-screener"]
         - name: "Check against legal holds and retention"
           roles: ["bss:role/records-manager"]
         - name: "Action by whoever holds the data"
@@ -3105,7 +3106,8 @@ nodes:
     label: "Placing and lifting a legal hold"
     description: "Preserves the records a dispute, claim, inquiry or audit needs across everything Durion holds, and releases them when the matter ends."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Legal, Disputes & claims or Compliance requests a hold (Tax & statutory filings through Compliance)"
@@ -3116,11 +3118,11 @@ nodes:
         - name: "Receipt of the hold request"
           roles: ["bss:role/records-manager", "bss:role/legal-hold-requester", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/compliance-officer"]
         - name: "Setting of what the hold covers"
-          roles: ["bss:role/records-manager", "bss:role/data-steward", "bss:role/regulatory-advisor"]
+          roles: ["bss:role/records-manager", "bss:role/data-steward", "bss:role/regulatory-advisor", "bss:role/privacy-officer"]
         - name: "Notice to record holders to suspend disposal"
           roles: ["bss:role/records-manager"]
         - name: "Suspension of disposal by each holder"
-          roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/corporate-secretary", "pt:role/site-reliability-engineer", "pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper"]
+          roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/corporate-secretary", "pt:role/site-reliability-engineer", "pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper", "pt:role/product-engineer"]
           gap: "How holders confirm they have applied the hold is not described."
         - name: "Upkeep of the hold while the matter runs"
           roles: ["bss:role/records-manager"]
@@ -3132,7 +3134,8 @@ nodes:
     label: "Producing records for an inquiry, audit or dispute"
     description: "Finds and hands over the company records a government inquiry, an audit or a dispute calls for, and records what was handed over."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "Compliance, Disputes & claims or Governance asks for records for an inquiry, audit or dispute"
@@ -3159,7 +3162,8 @@ nodes:
     label: Keeping and disposing of records under the retention schedule
     description: Keeps the retention schedule current and makes sure every holder of Durion's records keeps and disposes of them as the schedule says, with evidence.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: The schedule falls due for review, a law or record kind changes, or records reach the end of their retention period
@@ -3188,6 +3192,7 @@ nodes:
             - mgmt:role/workplace-technology-administrator
             - pt:role/site-reliability-engineer
             - pt:role/product-engineer
+            - pt:role/delivery-engineer
           gap: Workplace mail and chat disposal runs in Workplace technology & support; no capability there names it explicitly. Automated disposal tooling for AI agent logs is not named in the Technical Team graph.
         - name: Evidence of disposal
           roles:
@@ -3198,7 +3203,8 @@ nodes:
     label: "Settling a customer's data when a subscription ends or a product is retired"
     description: "Makes sure a departing customer's data is returned, kept as a company record or deleted, with evidence, under the data rules this domain supplies."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A customer subscription ends, or a product is retired"
@@ -3210,9 +3216,9 @@ nodes:
         - name: "Check of the contract terms and any legal hold"
           roles: ["bss:role/contract-counsel", "bss:role/records-manager", "pt:role/account-executive"]
         - name: "Return of data to the customer"
-          roles: ["pt:role/customer-success-partner", "pt:role/site-reliability-engineer", "tech:role/off-boarding-automation-engineer"]
+          roles: ["pt:role/customer-success-partner", "pt:role/site-reliability-engineer", "tech:role/off-boarding-automation-engineer", "pt:role/delivery-engineer"]
         - name: "Keeping of company records and deletion of the rest"
-          roles: ["pt:role/site-reliability-engineer", "pt:role/retirement-coordinator", "bss:role/data-steward"]
+          roles: ["pt:role/site-reliability-engineer", "pt:role/retirement-coordinator", "bss:role/data-steward", "bss:role/records-manager", "pt:role/delivery-engineer"]
         - name: "Removal of the customer's access"
           roles: ["bss:role/access-administrator"]
           gap: "Whether customer user accounts inside a product fall under Identity & access management or under the Product Team alone is not decided."
@@ -3223,7 +3229,8 @@ nodes:
     label: "Bringing a business data asset under governance"
     description: "Gives a new or newly found business data asset an owner, a steward, a classification and a catalog entry, so privacy, retention and security controls apply."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team creates, buys or finds a business data asset that is not yet catalogued"
@@ -3235,7 +3242,6 @@ nodes:
           roles: ["bss:role/data-steward"]
         - name: "Classification of the asset"
           roles: ["bss:role/data-steward", "bss:role/security-risk-architect", "bss:role/privacy-officer", "bss:role/records-manager"]
-          gap: "The classification scheme itself is not yet defined."
         - name: "Catalog entry and alignment with the semantic model registry"
           roles: ["bss:role/data-steward", "tech:role/semantic-registry-curator"]
         - name: "Recording of personal data"
@@ -3249,7 +3255,8 @@ nodes:
     label: "Resolving a business data quality problem"
     description: "Takes a quality problem in business data from report to fixed at source by the data's owner."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team, analysis or check finds business data that does not meet its quality expectations"
@@ -3262,7 +3269,6 @@ nodes:
           roles: ["bss:role/data-steward"]
         - name: "Assessment of impact and cause"
           roles: ["bss:role/data-steward"]
-          gap: "If customer data inside a product is lost or corrupted, the journey continues as non-breach data loss."
         - name: "Fixing at source by the owner"
           roles: ["pt:role/product-engineer", "pt:role/catalog-steward"]
           gap: "Owners of corporate business data (finance, people) are Management Team subdomains; no capability there names fixing data quality."
@@ -3273,7 +3279,8 @@ nodes:
     label: "Granting, changing and removing a person's access"
     description: "Gives a person the identity and access they need when they join, changes it when their responsibilities change and removes it when they leave."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A person joins Durion, changes team or responsibilities, or leaves"
@@ -3281,26 +3288,27 @@ nodes:
       hands_from: ["Management Team hiring and new-hire intake", "Team membership changes and resignations", "Management Team employment separation"]
       stages:
         - name: "Joiner signal and identity creation"
-          roles: ["bss:role/access-administrator", "mgmt:role/employment-and-separation-officer", "mgmt:role/workplace-technology-administrator"]
+          roles: ["bss:role/access-administrator", "mgmt:role/employment-and-separation-officer", "mgmt:role/workplace-technology-administrator", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Provisioning of access for the person's responsibilities"
           roles: ["bss:role/access-administrator", "pt:role/membership-coordinator", "tech:role/onboarding-guide"]
           gap: "Who in a manager-less team asks for or confirms a member's access is a role question, not decided."
         - name: "Change of access on a move or change of responsibilities"
-          roles: ["bss:role/access-administrator", "pt:role/membership-coordinator", "tech:role/membership-coordinator"]
+          roles: ["bss:role/access-administrator", "pt:role/membership-coordinator", "tech:role/membership-coordinator", "pt:role/tmlu-steward", "tech:role/mentor", "mgmt:role/workplace-technology-administrator"]
           gap: "No signal from a team to Identity & access management when responsibilities move is described."
         - name: "Recording of privileged access"
           roles: ["bss:role/access-administrator"]
-        - name: "Leaver signal and revocation"
-          roles: ["bss:role/access-administrator", "mgmt:role/employment-and-separation-officer", "mgmt:role/workplace-technology-administrator"]
+        - name: "Leaver signal, handover and revocation"
+          roles: ["bss:role/access-administrator", "mgmt:role/employment-and-separation-officer", "mgmt:role/workplace-technology-administrator", "mgmt:role/management-responsibilities-steward", "bss:role/bss-tmlu-record-keeper"]
           gap: "Revocation for a termination may need to happen before the person is told; the order is not described."
-        - name: "Retirement of the identity and handover of shared secrets"
+        - name: "Retirement of the identity"
           roles: ["bss:role/access-administrator", "bss:role/records-manager"]
   - id: bss:journey/agent-and-service-identity-lifecycle
     type: Journey
     label: "Giving an AI agent or service an identity and access"
     description: "Creates, scopes, reviews and retires the identity and access of an AI agent or service account, in a product or in corporate systems."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team deploys an AI agent, integration or service that needs to act on Durion systems or data"
@@ -3309,14 +3317,14 @@ nodes:
         - name: "Request for an agent or service identity"
           roles: ["bss:role/access-administrator", "pt:role/contract-and-tool-curator"]
         - name: "Scoping of access against the permissions catalog"
-          roles: ["bss:role/access-administrator", "bss:role/security-risk-architect", "pt:role/contract-and-tool-curator"]
+          roles: ["bss:role/access-administrator", "bss:role/security-risk-architect", "pt:role/contract-and-tool-curator", "tech:role/api-contract-steward"]
           gap: "A security policy specific to agent identities and permissions is not yet described."
         - name: "Controls on agent actions"
           roles: ["tech:role/agent-tooling-engineer", "pt:role/site-reliability-engineer"]
         - name: "Recording of shared secrets and privileged access"
           roles: ["bss:role/access-administrator"]
         - name: "Monitoring of agent and service activity"
-          roles: ["bss:role/security-incident-responder"]
+          roles: ["bss:role/security-incident-responder", "tech:role/observability-tooling-engineer"]
         - name: "Retirement of the identity and its secrets"
           roles: ["bss:role/access-administrator"]
           gap: "The agent's logs then fall under the retention schedule; no trigger links withdrawal to retention."
@@ -3325,28 +3333,30 @@ nodes:
     label: "Reviewing who holds access"
     description: "Checks that every person and agent still needs the access they hold, including privileged access, and removes what is no longer needed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "An access review falls due, or a risk, incident or reorganisation calls for one"
-      outcome: "Access no longer needed is removed, and single-holder privileged access is reported as a risk"
+      outcome: "Access no longer needed is removed, and single-holder privileged access is flagged to the team that holds it"
       hands_to: ["Management Team enterprise risk register", "Management Team break-glass access custody"]
       stages:
         - name: "Extraction of current access and privileged holders"
-          roles: ["bss:role/access-administrator", "pt:role/site-reliability-engineer"]
+          roles: ["bss:role/access-administrator", "pt:role/site-reliability-engineer", "pt:role/delivery-engineer"]
         - name: "Confirmation of need by the data and system owners"
           roles: ["bss:role/access-administrator", "bss:role/data-steward"]
           gap: "Who confirms need inside a manager-less team is a role question, not decided."
         - name: "Removal of access no longer needed"
           roles: ["bss:role/access-administrator"]
-        - name: "Report of single-holder dependencies"
-          roles: ["bss:role/access-administrator", "mgmt:role/enterprise-risk-officer", "mgmt:role/workplace-technology-administrator"]
+        - name: "Flag of single-holder dependencies to the holding team"
+          roles: ["bss:role/access-administrator", "mgmt:role/workplace-technology-administrator"]
   - id: bss:journey/restricted-record-custody
     type: Journey
     label: "Keeping a sensitive record in a restricted repository"
     description: "Places a sensitive company record in a restricted repository, controls who may see it and releases or disposes of it under the schedule."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team or the Management Team has a sensitive company record that must be kept with restricted access"
@@ -3366,7 +3376,8 @@ nodes:
     label: "Explaining a team's product P&L for a closed period"
     description: "Turns the books the Management Team closes for a period into a product-level P&L for each Product Team and walks the team through what drove its results."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The Management Team closes the books for a period and releases the team books and actuals"
@@ -3391,9 +3402,10 @@ nodes:
   - id: bss:journey/profit-participation-calculation
     type: Journey
     label: "Calculating each team's profit participation"
-    description: "Applies the Management Team's profit rules to the period's results so that every team (Product, Technical, Business Support and Management) receives its profit participation figure and an explanation of how it was derived."
+    description: "Applies Financial Advisory's profit definition, and the participation percentages and reserve set by the Management Team, to the period's results so that every team (Product, Technical, Business Support and Management) receives its profit participation figure and an explanation of how it was derived."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Period results are available and the Management Team's profit rules apply to that period"
@@ -3405,7 +3417,7 @@ nodes:
           roles: ["mgmt:role/financial-controller", "bss:role/profit-participation-calculator"]
           gap: "The profit rules themselves are not yet in any knowledge catalog."
         - name: "Gathering of product results and team books"
-          roles: ["bss:role/product-economics-analyst", "bss:role/profit-participation-calculator"]
+          roles: ["bss:role/product-economics-analyst", "bss:role/profit-participation-calculator", "mgmt:role/financial-controller"]
         - name: "Calculation of each team's participation"
           roles: ["bss:role/profit-participation-calculator", "bss:role/product-economics-analyst"]
         - name: "Return of the calculated allocations to the Management Team"
@@ -3414,13 +3426,14 @@ nodes:
           roles: ["bss:role/profit-participation-calculator"]
           gap: "The profit participation statement is listed as a message to define in the knowledge catalog (context-map.md, Next steps) and does not exist yet."
         - name: "Explanation of the derivation to each team"
-          roles: ["bss:role/profit-participation-calculator", "pt:role/profit-participation-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward"]
+          roles: ["bss:role/profit-participation-calculator", "pt:role/profit-participation-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward", "bss:role/product-economics-analyst"]
   - id: bss:journey/profit-participation-query
     type: Journey
     label: "Resolving a team's question or challenge on its numbers"
     description: "Handles a team's challenge to its product P&L or profit participation figure, tracing it to the allocation, the calculation or the underlying books and getting a correction where one is due."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team questions or disputes its product P&L or profit participation figure"
@@ -3437,13 +3450,13 @@ nodes:
           roles: ["bss:role/product-economics-analyst", "bss:role/profit-participation-calculator"]
         - name: "Escalation of a disagreement on the rules themselves"
           roles: ["mgmt:role/financial-controller"]
-          gap: "Where a team's disagreement with how a rule is applied goes, and who decides it, is open; Financial Advisory applies the rules and does not decide them."
   - id: bss:journey/cost-allocation-method-upkeep
     type: Journey
     label: "Establishing and revising the cost allocation method"
     description: "Keeps one consistent method for assigning shared and direct costs to products so product results compare like with like across teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "No method exists yet, or a change in cost structure, reporting standards or accounting policy makes the current method misleading"
@@ -3458,7 +3471,6 @@ nodes:
           roles: ["bss:role/product-economics-analyst", "pt:role/team-finance-steward", "tech:role/team-budget-steward"]
         - name: "Agreement of the method"
           roles: ["mgmt:role/financial-controller"]
-          gap: "Who agrees the cost allocation method is not decided. Because the method moves profit participation between teams, it may belong with the Management Team's profit rules; open question."
         - name: "Publication and first application"
           roles: ["bss:role/product-economics-analyst"]
           gap: "No catalog entry is planned for the method; the knowledge catalog is nearly empty."
@@ -3467,7 +3479,8 @@ nodes:
     label: "Advising a team on pricing"
     description: "Gives a Product Team priced options for a new or changed plan, grounded in its product results and within the published pricing limits, so the team can set its prices."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team asks for advice on a new price, plan, subscription or discount"
@@ -3477,12 +3490,12 @@ nodes:
         - name: "Intake of the pricing request"
           roles: ["bss:role/service-request-coordinator", "pt:role/pricing-steward"]
         - name: "Check of the published team pricing limit"
-          roles: ["bss:role/service-catalog-owner", "bss:role/pricing-and-budget-advisor"]
+          roles: ["bss:role/service-catalog-owner", "bss:role/pricing-and-budget-advisor", "mgmt:role/governance-rules-steward"]
           gap: "The team pricing limit is not yet defined (CLAUDE.md, Known gaps)."
         - name: "Analysis of product results and cost drivers"
           roles: ["bss:role/product-economics-analyst"]
         - name: "Preparation of pricing options and their effect"
-          roles: ["bss:role/pricing-and-budget-advisor", "pt:role/business-analyst"]
+          roles: ["bss:role/pricing-and-budget-advisor", "pt:role/business-analyst", "pt:role/pricing-steward"]
         - name: "Decision on prices by the team"
           roles: ["pt:role/pricing-steward"]
   - id: bss:journey/budget-planning-advice
@@ -3490,7 +3503,8 @@ nodes:
     label: "Advising a team on its budget"
     description: "Helps a team draft and review its operating budget against its actual product results and expected revenue, leaving the budget decision with the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A team starts drafting or revising its operating budget"
@@ -3501,7 +3515,7 @@ nodes:
           roles: ["bss:role/service-request-coordinator", "pt:role/team-finance-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward"]
           gap: "The domain map scopes financial advice to Product Teams; whether the Technical, Business Support and Management Teams also use it for their own budgets is not stated."
         - name: "Assembly of results, forecasts and recorded spend"
-          roles: ["pt:role/team-finance-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward"]
+          roles: ["pt:role/team-finance-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward", "bss:role/product-economics-analyst", "mgmt:role/payables-specialist"]
         - name: "Review of the draft budget"
           roles: ["bss:role/pricing-and-budget-advisor", "bss:role/product-economics-analyst"]
         - name: "Options where the draft does not fit"
@@ -3513,7 +3527,8 @@ nodes:
     label: "Finding a viable path when a plan does not fit the budget"
     description: "Works out funding, phasing or lower-cost alternatives when a team's plan cannot be paid for from its budget, so the team can choose a way forward."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team finds that a plan (a feature, a hire, a purchase, a mandatory change) does not fit its budget"
@@ -3522,7 +3537,7 @@ nodes:
       hands_to: ["Investment case management (mgmt-strategy-governance or portfolio agent)", "Sourcing advice (bss-procurement-advisory)"]
       stages:
         - name: "Statement of the plan and the shortfall"
-          roles: ["pt:role/team-finance-steward"]
+          roles: ["pt:role/team-finance-steward", "pt:role/delivery-engineer"]
         - name: "Costing of the plan against product results"
           roles: ["bss:role/product-economics-analyst", "bss:role/pricing-and-budget-advisor"]
         - name: "Search for lower-cost sourcing"
@@ -3532,14 +3547,14 @@ nodes:
         - name: "Choice among the options by the team"
           roles: ["pt:role/team-finance-steward"]
         - name: "Funding case to the Management Team, where chosen"
-          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
-          gap: "Whether a running Product Team may ask for extra funding outside its profit share, and through which route, is not decided in the domain maps."
+          roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "pt:role/team-finance-steward", "mgmt:role/financial-controller"]
   - id: bss:journey/spend-variance-advice
     type: Journey
     label: "Advising a team whose spend drifts from its budget"
     description: "Uses the spend the Management Team reports against a team's budget to give the team early advice on the effect of the variance and the options to correct it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Reported expense and company-card spend shows a team departing from its budget"
@@ -3547,8 +3562,7 @@ nodes:
       hands_to: ["Budget tracking and variance (pt-finance)", "Financial risk reporting (pt-finance)"]
       stages:
         - name: "Receipt of spend reported against the budget"
-          roles: ["mgmt:role/financial-controller", "bss:role/pricing-and-budget-advisor"]
-          gap: "The context map routes spend reports into Business Support's own Team budget subdomain; whether Financial Advisory also receives every team's spend reports is not stated."
+          roles: ["mgmt:role/financial-controller", "bss:role/pricing-and-budget-advisor", "pt:role/team-finance-steward", "mgmt:role/payables-specialist", "bss:role/bss-budget-steward"]
         - name: "Analysis of the variance and its causes"
           roles: ["bss:role/pricing-and-budget-advisor", "bss:role/product-economics-analyst"]
         - name: "Explanation of the effect on results and participation"
@@ -3563,7 +3577,8 @@ nodes:
     label: "Advising a team on a planned or recurring expense"
     description: "Gives a team the effect of a planned purchase or recurring cost on its budget and product economics before it buys."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team plans a purchase, outside service or recurring cost and asks what it will do to its numbers"
@@ -3585,7 +3600,8 @@ nodes:
     label: "Advising on the financial effect of a service credit or refund"
     description: "Tells a Product Team what a service credit or refund it is considering or has promised does to its costs, product P&L and profit participation, alongside Legal's advice on what the contract obliges."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team considers or promises a service credit or refund to a customer"
@@ -3620,7 +3636,8 @@ nodes:
     label: "Setting up the economics of a new product"
     description: "Gives a proposed or newly approved product a costed business model and then its own product P&L and cost allocation. No profit participation figure is given until the product makes a profit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team proposes a new product or venture, or the Management Team approves one into the product portfolio"
@@ -3642,7 +3659,8 @@ nodes:
     label: "Closing the economics of a retired, sold or spun-off product"
     description: "Produces the final product results and profit participation for a product that is retired, sold or spun off, and the financial view the decision needs beforehand."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team considers or decides the retirement, sale or spin-off of a product"
@@ -3659,7 +3677,7 @@ nodes:
         - name: "Final product P&L"
           roles: ["bss:role/product-economics-analyst", "mgmt:role/financial-controller"]
         - name: "Final profit participation and its explanation"
-          roles: ["bss:role/profit-participation-calculator", "pt:role/profit-participation-steward"]
+          roles: ["bss:role/profit-participation-calculator", "pt:role/profit-participation-steward", "bss:role/product-economics-analyst"]
           gap: "How profit rules treat a team whose product ends mid-period, and where its members' participation goes if the team dissolves, is not in the repository."
         - name: "Removal of the product from cost allocation"
           roles: ["bss:role/product-economics-analyst"]
@@ -3668,7 +3686,8 @@ nodes:
     label: "Advising teams on a change in profit rules or limits"
     description: "When the Management Team changes the profit rules, the team pricing limit or the outside-buying limit, shows each team what the change does to its numbers and its plans."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team changes the profit rules or a delegated limit"
@@ -3677,19 +3696,20 @@ nodes:
       hands_to: ["Limit publication in the service catalog (bss-service-management)"]
       stages:
         - name: "Receipt of the changed rules or limits"
-          roles: ["mgmt:role/financial-controller", "mgmt:role/chief-executive-officer", "bss:role/service-catalog-owner"]
+          roles: ["mgmt:role/financial-controller", "mgmt:role/chief-executive-officer", "bss:role/service-catalog-owner", "mgmt:role/governance-rules-steward"]
         - name: "Modelling of the effect per team"
           roles: ["bss:role/profit-participation-calculator", "bss:role/pricing-and-budget-advisor"]
         - name: "Explanation to each affected team"
           roles: ["bss:role/product-economics-analyst", "pt:role/team-finance-steward", "pt:role/pricing-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward"]
         - name: "Adjustment of prices or budgets by the teams"
-          roles: ["pt:role/pricing-steward", "pt:role/team-finance-steward"]
+          roles: ["pt:role/pricing-steward", "pt:role/team-finance-steward", "tech:role/team-budget-steward", "bss:role/bss-budget-steward", "mgmt:role/management-budget-steward"]
   - id: bss:journey/contract-request-to-signature
     type: Journey
     label: Contract from request to signature
     description: Takes a team's need for a customer, partner or vendor contract to a legally sound contract signed by whoever holds the authority to sign it.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A Product Team, or the Management Team's Procurement, asks for a contract for a deal, partnership or purchase
@@ -3717,6 +3737,8 @@ nodes:
             - bss:role/regulatory-advisor
             - bss:role/privacy-officer
             - bss:role/vendor-security-liaison
+            - bss:role/data-steward
+            - bss:role/security-risk-architect
         - name: Drafting of the contract
           roles:
             - bss:role/contract-counsel
@@ -3727,27 +3749,33 @@ nodes:
             - bss:role/contract-counsel
             - pt:role/account-executive
             - pt:role/team-purchasing-coordinator
-        - name: Check against the delegated signature limits
+        - name: "Check for signature: a purchase contract against the delegated signature limit, a customer contract for the team's own approval and standard terms"
           roles:
             - bss:role/delegated-contract-signatory
             - bss:role/contract-counsel
+            - mgmt:role/corporate-secretary
+            - bss:role/service-catalog-owner
+            - pt:role/account-executive
           gap: The delegated signature limits are not yet defined (CLAUDE.md, Known gaps).
-        - name: Signature within the limits or by the Management Team above them
+        - name: "Signature under delegated authority, or by the Management Team for a purchase above the limit, non-standard customer terms or a contract with no purchase"
           roles:
             - bss:role/delegated-contract-signatory
+            - mgmt:role/chief-executive-officer
           gap: The domain map names the signer above the limits only as 'the Management Team'; which role signs is an open role question.
         - name: Filing of the signed contract
           roles:
             - pt:role/account-executive
             - pt:role/team-purchasing-coordinator
             - mgmt:role/corporate-buyer
+            - mgmt:role/corporate-secretary
           gap: No register is named for signed partner contracts.
   - id: bss:journey/contract-obligation-question
     type: Journey
     label: "Answering what a signed contract obliges"
     description: "Gives a team a clear answer on what a signed contract requires of Durion and the other party, including service levels, notice, credits, refunds and liability."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks what a signed customer or vendor contract requires, for example when it considers a service credit or refund"
@@ -3770,7 +3798,8 @@ nodes:
     label: "Renewal, renegotiation or termination of a contract"
     description: "Takes a signed contract that comes up for decision to renewed, amended or ended terms that are signed and recorded."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A contract's term, a renewal date or a team's changed need brings a contract up for decision"
@@ -3786,7 +3815,7 @@ nodes:
         - name: "Negotiation with the counterparty"
           roles: ["bss:role/contract-counsel", "pt:role/account-executive"]
         - name: "Signature routing of the new terms"
-          roles: ["bss:role/delegated-contract-signatory"]
+          roles: ["bss:role/delegated-contract-signatory", "mgmt:role/chief-executive-officer"]
           gap: "Delegated signature limits not yet defined."
         - name: "Update of the contract register"
           roles: ["pt:role/account-executive", "pt:role/team-purchasing-coordinator"]
@@ -3795,7 +3824,8 @@ nodes:
     label: "Upkeep of contract templates and clauses"
     description: "Keeps the standard templates and clauses teams start from current with law, Durion's obligations and the lessons of negotiations."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A review falls due, the law or an obligation changes, or negotiations show a clause no longer works"
@@ -3804,9 +3834,9 @@ nodes:
         - name: "Collection of changes in law, obligations and negotiation experience"
           roles: ["bss:role/regulatory-advisor", "mgmt:role/compliance-officer", "bss:role/contract-counsel"]
         - name: "Specialist drafting by outside counsel where needed"
-          roles: ["bss:role/contract-counsel"]
+          roles: ["bss:role/contract-counsel", "bss:role/regulatory-advisor"]
         - name: "Revision of templates, including IP, privacy, security and trade clauses"
-          roles: ["bss:role/contract-counsel", "bss:role/ip-recorder", "bss:role/regulatory-advisor", "bss:role/privacy-officer"]
+          roles: ["bss:role/contract-counsel", "bss:role/ip-recorder", "bss:role/regulatory-advisor", "bss:role/privacy-officer", "bss:role/security-risk-architect"]
         - name: "Publication of the templates to teams"
           roles: ["bss:role/service-catalog-owner", "bss:role/contract-counsel"]
           gap: "No capability names where templates are published; the service catalog is the nearest fit. Whether any template needs Management Team approval is not decided."
@@ -3815,7 +3845,8 @@ nodes:
     label: "Development of the customer off-boarding process"
     description: "Develops and keeps current the process Product Teams follow when a customer's subscription ends, in step with contract ending terms and data rules."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The need for a standard off-boarding process, a change in contract terms or data rules, or feedback from teams that carried it out"
@@ -3839,7 +3870,8 @@ nodes:
     label: "Ending and transfer of contracts on product retirement, sale or spin-off"
     description: "Prepares the notices, terminations and assignments of the customer and vendor contracts a product's retirement, sale or spin-off affects."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team decides to retire, sell or spin off a product"
@@ -3850,21 +3882,22 @@ nodes:
         - name: "Receipt of the portfolio decision"
           roles: ["mgmt:role/portfolio-steward"]
         - name: "Inventory of affected customer and vendor contracts"
-          roles: ["pt:role/retirement-coordinator", "pt:role/account-executive", "pt:role/team-purchasing-coordinator"]
+          roles: ["pt:role/retirement-coordinator", "pt:role/account-executive", "pt:role/team-purchasing-coordinator", "pt:role/continuity-steward"]
         - name: "Analysis of notice, termination and assignment terms"
           roles: ["bss:role/contract-counsel"]
         - name: "Preparation of notices, terminations and assignments"
           roles: ["bss:role/contract-counsel", "bss:role/ip-recorder"]
         - name: "Signature routing of terminations and assignments"
-          roles: ["bss:role/delegated-contract-signatory"]
+          roles: ["bss:role/delegated-contract-signatory", "mgmt:role/chief-executive-officer"]
         - name: "Carrying out of the retirement or transfer"
-          roles: ["pt:role/retirement-coordinator"]
+          roles: ["pt:role/retirement-coordinator", "pt:role/continuity-steward"]
   - id: bss:journey/compliant-path-design
     type: Journey
     label: "Legal advice and design of a compliant path"
     description: "Helps a team understand the legal constraints on what it wants to do and, where its path is blocked, design a compliant alternative."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks whether a plan (a feature, campaign, market, deal or practice) is legally possible"
@@ -3874,7 +3907,7 @@ nodes:
         - name: "Intake of the question"
           roles: ["bss:role/service-request-coordinator"]
         - name: "Explanation of the applicable constraints and jurisdictions"
-          roles: ["bss:role/regulatory-advisor"]
+          roles: ["bss:role/regulatory-advisor", "mgmt:role/compliance-officer"]
           gap: "Which US states (and whether Canada) apply to the team's people and customers is not recorded; each answer must list it as an open question."
         - name: "Specialist advice from outside counsel where needed"
           roles: ["bss:role/regulatory-advisor"]
@@ -3883,14 +3916,15 @@ nodes:
         - name: "Team choice of a path"
           roles: ["pt:role/consensus-facilitator"]
         - name: "Referral to the Management Team where the constraint is a reserved matter"
-          roles: ["mgmt:role/compliance-officer"]
+          roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
           gap: "The team refers a reserved matter to Compliance's Obligations register publication (Q-046: referred, not escalated); a sanctions or export-control matter passes on inside Compliance to the trade compliance programme (fourth open register, bss4-049)."
   - id: bss:journey/legal-obligation-tracking
     type: Journey
     label: "Tracking a change in the law"
     description: "Turns a new or changed law, regulation or binding obligation into an updated view of Durion's obligations and passes it to those who must act."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A law, regulation or binding obligation affecting Durion is enacted, amended or newly applies (for example on entering a new US state or Canada)"
@@ -3906,14 +3940,15 @@ nodes:
         - name: "Hand-off of requirements to privacy, security and templates"
           roles: ["bss:role/privacy-officer", "bss:role/security-risk-architect", "bss:role/contract-counsel"]
         - name: "Notice to affected teams"
-          roles: ["bss:role/regulatory-advisor"]
+          roles: ["bss:role/regulatory-advisor", "mgmt:role/shared-services-agreement-owner", "pt:role/work-coordinator"]
           gap: "How a legal change becomes a mandatory change for teams is not decided."
   - id: bss:journey/trade-compliance-advice
     type: Journey
     label: "Advice on sanctions and export-control constraints"
     description: "Gives the compliance owner and Product Teams advice on the sanctions and export-control constraints that apply, including how a team classifies its own product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team classifies its product, meets a customer or deal with a trade question, or Compliance asks for advice"
@@ -3935,7 +3970,8 @@ nodes:
     label: "Legal hold requested by Legal, from request to release"
     description: "Puts Legal's own holds on the records a matter needs, across everything Durion holds, and releases them when the matter ends."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A matter Legal advises on makes records likely to be needed as evidence"
@@ -3947,7 +3983,7 @@ nodes:
         - name: "Request of the hold from Records management"
           roles: ["bss:role/legal-hold-requester", "bss:role/records-manager"]
         - name: "Application of the hold by whoever holds the records"
-          roles: ["bss:role/records-manager"]
+          roles: ["bss:role/records-manager", "mgmt:role/corporate-secretary"]
           gap: "Holders in Product Teams and on workplace systems have no named capability for applying a hold."
         - name: "Production of records for the matter"
           roles: ["bss:role/records-manager"]
@@ -3958,7 +3994,8 @@ nodes:
     label: "Legal support to a dispute or claim"
     description: "Supplies the legal analysis, contract history and earlier advice that a dispute or claim run by the Management Team needs."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Disputes & claims opens a dispute or claim, or a team refers a customer dispute"
@@ -3970,18 +4007,19 @@ nodes:
         - name: "Preservation of the records"
           roles: ["bss:role/legal-hold-requester", "bss:role/records-manager"]
         - name: "Assembly of contract history and earlier advice"
-          roles: ["bss:role/contract-counsel"]
+          roles: ["bss:role/contract-counsel", "bss:role/regulatory-advisor", "pt:role/account-executive"]
           gap: "No capability keeps a record of advice Legal has given, apart from licence clearance."
         - name: "Legal analysis for the case"
           roles: ["bss:role/regulatory-advisor", "bss:role/contract-counsel"]
         - name: "Hand-over to Disputes & claims and its outside counsel"
-          roles: ["bss:role/contract-counsel", "mgmt:role/disputes-and-claims-coordinator"]
+          roles: ["bss:role/contract-counsel", "mgmt:role/disputes-and-claims-coordinator", "bss:role/regulatory-advisor"]
   - id: bss:journey/outside-counsel-engagement
     type: Journey
     label: Engagement of outside counsel for specialist advice
     description: Obtains specialist advice or drafting from an external law firm and translates it into Durion's terms for the team that needs it.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: A question or draft needs expertise Legal does not hold (excluding disputes and litigation)
@@ -3996,6 +4034,7 @@ nodes:
             - bss:role/regulatory-advisor
             - bss:role/contract-counsel
             - bss:role/sourcing-advisor
+            - bss:role/vendor-relationship-advisor
         - name: Translation of the advice into Durion's terms
           roles:
             - bss:role/regulatory-advisor
@@ -4008,7 +4047,8 @@ nodes:
     label: "Legal awareness training for teams"
     description: "Teaches teams the legal constraints that recur in their work so they recognise them before asking for advice."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Recurring questions, a change in the law, or a team's request show a training need"
@@ -4016,7 +4056,7 @@ nodes:
       hands_to: ["Marketing & Analytics Enablement carries advertising and consent constraints in its own training"]
       stages:
         - name: "Identification of recurring questions"
-          roles: ["bss:role/service-demand-analyst"]
+          roles: ["bss:role/service-demand-analyst", "bss:role/service-request-coordinator"]
         - name: "Preparation of materials"
           roles: ["bss:role/regulatory-advisor", "bss:role/people-practice-trainer"]
         - name: "Delivery to teams"
@@ -4028,7 +4068,8 @@ nodes:
     label: "Recording of a new IP asset"
     description: "Records a new piece of Durion intellectual property and where it came from, so ownership is clear."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team creates or acquires software, content, a brand or another asset that may be Durion IP"
@@ -4049,7 +4090,8 @@ nodes:
     label: "IP assignment from need to execution"
     description: "Prepares an assignment of intellectual property into or out of Durion for Management Team approval and records the result."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A contractor, employee, partner, acquisition, sale or spin-off needs IP to move into or out of Durion"
@@ -4070,7 +4112,8 @@ nodes:
     label: "IP registration from proposal to maintained registration"
     description: "Prepares, files and keeps up a patent, trademark or similar registration that the Management Team approves."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A recorded asset is proposed for registration"
@@ -4079,7 +4122,7 @@ nodes:
         - name: "Proposal of the registration"
           roles: ["bss:role/ip-recorder", "mgmt:role/brand-communications-steward"]
         - name: "Preparation of the application"
-          roles: ["bss:role/ip-recorder"]
+          roles: ["bss:role/ip-recorder", "bss:role/regulatory-advisor"]
         - name: "Approval by the Management Team"
           roles: ["mgmt:role/portfolio-steward"]
         - name: "Filing and prosecution with the offices"
@@ -4094,7 +4137,8 @@ nodes:
     label: "Licence clearance of a third-party or open-source component"
     description: "Advises a team on the licence terms of a component it wants to use and records the clearance so the team can show it later."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team or the Technical Team wants to use or ship a third-party or open-source component"
@@ -4105,7 +4149,7 @@ nodes:
         - name: "Licence assessment"
           roles: ["bss:role/ip-recorder", "bss:role/contract-counsel", "tech:role/sourcing-analyst"]
         - name: "Recording of the clearance"
-          roles: ["bss:role/ip-recorder"]
+          roles: ["bss:role/ip-recorder", "tech:role/sourcing-analyst"]
           gap: "Two capabilities record licence clearance (bss and tech); which record is authoritative is not decided."
         - name: "Adoption and register update"
           roles: ["tech:role/component-maintainer", "pt:role/product-engineer"]
@@ -4114,7 +4158,8 @@ nodes:
     label: "Marketing method from identified need to retirement"
     description: "Takes a shared marketing method or template (including market and competitor research methods) from a need teams raise to a published, maintained and eventually retired version that Product Teams and the Management Team use for their own marketing."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team or the Management Team asks for a marketing method or template that the library lacks, or one in use no longer fits"
@@ -4134,16 +4179,16 @@ nodes:
         - name: "Publication of the method in the shared library"
           roles: ["bss:role/marketing-methods-steward", "bss:role/service-catalog-owner"]
         - name: "Use of the method by teams for their own marketing"
-          roles: ["pt:role/product-marketer", "mgmt:role/brand-communications-steward"]
+          roles: ["pt:role/product-marketer", "mgmt:role/brand-communications-steward", "pt:role/business-analyst"]
         - name: "Revision or retirement of the method"
           roles: ["bss:role/marketing-methods-steward"]
-          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is is open (bss2-036)."
   - id: bss:journey/analytics-method-lifecycle
     type: Journey
     label: "Analytics method from identified need to retirement"
     description: "Takes a shared analytics method (including the goal and measure-setting method) from a need teams raise to a published, maintained and retired version teams use to produce their own analysis."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team or the Management Team asks for an analytics method the library lacks, or a method in use no longer fits"
@@ -4160,16 +4205,16 @@ nodes:
         - name: "Publication of the method in the shared library"
           roles: ["bss:role/analytics-methods-steward", "bss:role/service-catalog-owner"]
         - name: "Use of the method by teams for their own analysis"
-          roles: ["pt:role/business-analyst", "pt:role/customer-insight-steward"]
+          roles: ["pt:role/business-analyst", "pt:role/customer-insight-steward", "mgmt:role/chief-executive-officer"]
         - name: "Revision or retirement of the method"
           roles: ["bss:role/analytics-methods-steward"]
-          gap: "A retired method stays readable, marked retired, for a notice period; how long the notice period is, is open."
   - id: bss:journey/reporting-standard-lifecycle
     type: Journey
     label: "Reporting standard and metric definition from proposal to adoption"
-    description: "Defines or changes a reporting standard or common metric definition so that every team reports the same way and product economics compares like with like."
+    description: "Defines or changes a reporting standard or common metric definition that teams adopt by choice, and that binds only once Standards approves it for company-wide reporting, so that product economics compares like with like."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A need for a common metric or a change to an existing reporting standard is raised by a team or by Product economics & profit participation"
@@ -4177,24 +4222,24 @@ nodes:
       hands_to: ["Product P&L and profit participation reporting (bss-financial-advisory)"]
       stages:
         - name: "Raising of the standard need"
-          roles: ["bss:role/analytics-methods-steward", "bss:role/product-economics-analyst", "pt:role/business-analyst"]
+          roles: ["bss:role/analytics-methods-steward", "bss:role/product-economics-analyst", "pt:role/business-analyst", "bss:role/service-request-coordinator"]
         - name: "Drafting of the standard and metric definitions"
           roles: ["bss:role/analytics-methods-steward"]
         - name: "Consultation with Product economics and the teams"
           roles: ["bss:role/analytics-methods-steward", "bss:role/product-economics-analyst", "pt:role/business-analyst", "pt:role/team-finance-steward"]
-        - name: "Approval of the standard where required"
+        - name: "Approval by Standards of a standard needed for company-wide reporting"
           roles: ["mgmt:role/standards-steward"]
-          gap: "Only for a standard needed for company-wide reporting, which goes to Standards for approval and then binds; other standards are shared definitions teams adopt by choice."
         - name: "Publication of the standard"
           roles: ["bss:role/analytics-methods-steward"]
         - name: "Reporting by teams to the standard"
-          roles: ["pt:role/business-analyst", "bss:role/product-economics-analyst"]
+          roles: ["pt:role/business-analyst", "bss:role/product-economics-analyst", "pt:role/roadmap-steward"]
   - id: bss:journey/reporting-inconsistency-resolution
     type: Journey
     label: "Resolving a reporting inconsistency between teams"
     description: "Clears up a case where teams' reports cannot be compared because they read a standard or metric differently."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Product economics, the Management Team or a team finds that two teams report the same measure differently"
@@ -4203,7 +4248,7 @@ nodes:
       hands_to: ["Reporting standard lifecycle (this domain) when the standard must change", "Data quality work (bss-data-management-security) when the cause is the data"]
       stages:
         - name: "Report of the inconsistency"
-          roles: ["bss:role/product-economics-analyst", "bss:role/analytics-methods-steward"]
+          roles: ["bss:role/product-economics-analyst", "bss:role/analytics-methods-steward", "bss:role/service-request-coordinator"]
         - name: "Diagnosis of the cause"
           roles: ["bss:role/analytics-methods-steward", "pt:role/business-analyst"]
           gap: "Distinguishing an unclear standard from a team's data problem may need Data governance & stewardship; no agreed hand-off exists."
@@ -4216,7 +4261,8 @@ nodes:
     label: "Marketing training from request to delivery"
     description: "Designs and delivers marketing training so that team members can run their own team's marketing with the shared methods."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team or the Management Team asks for marketing training, or a new or changed method calls for it"
@@ -4239,7 +4285,8 @@ nodes:
     label: "Analytics training from request to delivery"
     description: "Designs and delivers analytics training so that team members can produce and interpret their own analysis to the shared methods and reporting standards."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team or the Management Team asks for analytics training, or a new method or reporting standard calls for it"
@@ -4261,7 +4308,8 @@ nodes:
     label: "Introducing a new team member to the marketing and analytics methods"
     description: "Gives a newly joined member of any team, whose responsibilities include marketing or analysis, an introduction to the shared methods, templates and reporting standards."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team onboards a new member whose responsibilities include marketing or analysis"
@@ -4270,10 +4318,10 @@ nodes:
       hands_to: ["Marketing and analytics training cycles (this domain)"]
       stages:
         - name: "Onboarding of the new member by the team"
-          roles: ["pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/onboarding-guide"]
+          roles: ["pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/onboarding-guide", "mgmt:role/management-membership-steward"]
           gap: "How a team's onboarding asks for this introduction is not set out."
         - name: "Introduction to the method library and reporting standards"
-          roles: ["bss:role/marketing-analytics-trainer"]
+          roles: ["bss:role/marketing-analytics-trainer", "bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward"]
         - name: "Follow-on training where needed"
           roles: ["bss:role/marketing-analytics-trainer"]
   - id: bss:journey/method-application-help
@@ -4281,7 +4329,8 @@ nodes:
     label: "Help for a team applying a method"
     description: "Answers a team's question on applying a marketing or analytics method (for example choosing its own goals and measures) without doing the team's marketing or analysis for it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team or the Management Team asks how to apply a shared method to its own situation"
@@ -4293,16 +4342,17 @@ nodes:
         - name: "Advice on applying the method"
           roles: ["bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward"]
           gap: "Where method help stops and doing the team's marketing or analysis begins is not defined beyond the scope decision."
-        - name: "Application by the team"
-          roles: ["pt:role/product-marketer", "pt:role/business-analyst"]
         - name: "Referral of legal or privacy questions"
-          roles: ["bss:role/regulatory-advisor", "bss:role/privacy-officer"]
+          roles: ["bss:role/regulatory-advisor", "bss:role/privacy-officer", "bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward"]
+        - name: "Application by the team"
+          roles: ["pt:role/product-marketer", "pt:role/business-analyst", "pt:role/account-executive"]
   - id: bss:journey/marketing-rule-change-update
     type: Journey
     label: "Updating methods and templates after an outside change in marketing rules"
     description: "Carries a change in advertising, marketing-consent or privacy law (US federal or state first, then Canada) into the shared marketing methods and templates so teams start from a compliant pattern."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A change in advertising, consent or privacy law or regulator guidance affecting marketing is identified"
@@ -4311,7 +4361,7 @@ nodes:
       hands_to: ["Product Team review of its own live campaigns (pt-go-to-market)"]
       stages:
         - name: "Identification of the change and its obligations"
-          roles: ["bss:role/regulatory-advisor", "mgmt:role/compliance-officer", "bss:role/privacy-officer"]
+          roles: ["bss:role/regulatory-advisor", "mgmt:role/compliance-officer", "bss:role/privacy-officer", "mgmt:role/standards-steward"]
         - name: "Assessment of affected methods and templates"
           roles: ["bss:role/marketing-methods-steward"]
           gap: "No register links methods and templates to the obligations they carry."
@@ -4324,7 +4374,8 @@ nodes:
     label: "Updating analytics guidance after a data-governance or privacy policy change"
     description: "Carries a change in Business Support's data-governance, classification or privacy policies into the analytics methods and data-use guidance teams follow."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Data Management & Security publishes a new or changed data-governance, classification or privacy requirement"
@@ -4344,7 +4395,8 @@ nodes:
     label: "Adopting an outside marketing or analytics training programme"
     description: "Brings a marketing or analytics programme from an outside training provider into use, adapted to Durion's methods."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A training need is better met by an outside provider's programme than by in-house training"
@@ -4354,18 +4406,19 @@ nodes:
         - name: "Search for a provider and programme"
           roles: ["bss:role/marketing-analytics-trainer", "bss:role/people-practice-trainer", "bss:role/sourcing-advisor"]
         - name: "Contract with the provider"
-          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "bss:role/vendor-security-liaison", "bss:role/people-practice-trainer"]
+          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "bss:role/vendor-security-liaison", "bss:role/people-practice-trainer", "bss:role/security-risk-architect"]
         - name: "Adaptation of the programme to Durion's methods"
           roles: ["bss:role/marketing-analytics-trainer", "bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward"]
         - name: "Review of the provider's results"
-          roles: ["bss:role/marketing-analytics-trainer", "bss:role/vendor-relationship-advisor"]
-          gap: "Renewal or ending of the provider arrangement has no capability on the Business Support side for its own vendors."
+          roles: ["bss:role/marketing-analytics-trainer", "bss:role/vendor-relationship-advisor", "bss:role/service-demand-analyst"]
+          gap: "No capability reviews outside marketing or analytics training providers. Options: a new capability in Marketing methods & training, or widening the scope of People-practice training & materials (Business Support domain map). Either is a scope change for The Board."
   - id: bss:journey/team-practice-harvest
     type: Journey
     label: "Taking a team-developed practice into the shared library"
     description: "Turns a marketing or analytics practice a team developed for itself into a shared method other teams can use."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team shares a marketing or analytics practice that worked for it, for example at a kaizen or gemba walk"
@@ -4373,7 +4426,7 @@ nodes:
       hands_from: ["Kaizen and gemba walks (bss-coaching-advice)"]
       stages:
         - name: "Sharing of the practice by the team"
-          roles: ["bss:role/improvement-walk-host", "pt:role/product-marketer", "pt:role/business-analyst"]
+          roles: ["bss:role/improvement-walk-host", "pt:role/product-marketer", "pt:role/business-analyst", "bss:role/bss-work-coordinator"]
         - name: "Generalization of the practice into a method"
           roles: ["bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward"]
           gap: "Whether a team's practice that is product-specific or competitively sensitive may be shared is not decided."
@@ -4386,7 +4439,8 @@ nodes:
     label: "Periodic review of the method library and training offer"
     description: "Reviews whether the shared marketing and analytics methods, templates, standards and training still meet teams' needs, using usage and satisfaction evidence."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The domain's scheduled review point is reached"
@@ -4394,7 +4448,7 @@ nodes:
       hands_to: ["Marketing and analytics method lifecycles (this domain)", "Service catalog maintenance (bss-service-management)"]
       stages:
         - name: "Gathering of usage and satisfaction evidence"
-          roles: ["bss:role/service-demand-analyst"]
+          roles: ["bss:role/service-demand-analyst", "bss:role/service-request-coordinator"]
         - name: "Review of methods, templates, standards and training"
           roles: ["bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward", "bss:role/marketing-analytics-trainer"]
         - name: "Planning of capacity for the coming period"
@@ -4406,7 +4460,8 @@ nodes:
     label: "Method support for the Management Team's own marketing and analysis"
     description: "Equips the Management Team to produce corporate communications, market intelligence and corporate performance measures with the shared methods, while it keeps the corporate brand and its own analysis."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "The Management Team asks for methods, templates or training for corporate communications, market intelligence or performance measurement"
@@ -4420,13 +4475,14 @@ nodes:
         - name: "Training for Management Team members"
           roles: ["bss:role/marketing-analytics-trainer"]
         - name: "Use by the Management Team"
-          roles: ["mgmt:role/brand-communications-steward", "mgmt:role/portfolio-steward"]
+          roles: ["mgmt:role/brand-communications-steward", "mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer"]
   - id: bss:journey/hiring-practice-training
     type: Journey
     label: "Equipping a team to hire and interview"
     description: "A team that asks for it is trained in Durion's hiring and interviewing practice and given the materials, so it can run its own hiring."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks Business Support for hiring or interviewing training, typically ahead of filling a vacancy"
@@ -4453,7 +4509,8 @@ nodes:
     label: "Equipping a team to onboard new members and give feedback"
     description: "A team that asks is trained in onboarding new members and in peer feedback, with materials it can reuse."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks for onboarding or feedback training, for example ahead of a new member joining or after a TMLU review shows a need"
@@ -4477,7 +4534,8 @@ nodes:
     label: Keeping people-practice materials current
     description: Hiring, interviewing, onboarding, feedback and screening materials are reviewed and republished so every team works from current versions.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: A scheduled review of the people-practice materials falls due
@@ -4511,7 +4569,8 @@ nodes:
     label: Realigning people-practice materials after an outside change
     description: When the Management Team changes its hiring procedures or role and pay frameworks, or employment law changes, training, materials and screening guides are brought back into line.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: The Management Team publishes a change to hiring procedures or role and pay frameworks, or Compliance reports a changed employment obligation
@@ -4527,7 +4586,6 @@ nodes:
             - mgmt:role/people-and-pay-framework-steward
             - mgmt:role/compliance-officer
             - bss:role/people-practice-trainer
-          gap: No agreed message tells People Enablement when a framework or hiring procedure changes.
         - name: Assessment of the materials and screening steps affected
           roles:
             - bss:role/people-practice-trainer
@@ -4550,7 +4608,8 @@ nodes:
     label: Bringing in an outside people-practice training programme
     description: An outside training provider's programme or materials are found, engaged and adapted to Durion's practices for teams to use.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Demand for people-practice training exceeds what in-house material covers, or a gap is found
@@ -4569,6 +4628,7 @@ nodes:
         - name: Vendor security and privacy check of the provider
           roles:
             - bss:role/vendor-security-liaison
+            - bss:role/security-risk-architect
         - name: Contracting and purchase of the programme
           roles:
             - bss:role/contract-counsel
@@ -4578,7 +4638,6 @@ nodes:
         - name: Adaptation to Durion's practices and frameworks
           roles:
             - bss:role/people-practice-trainer
-            - bss:role/marketing-analytics-trainer
         - name: Review of the provider's results and renewal or exit
           roles:
             - bss:role/people-practice-trainer
@@ -4588,7 +4647,8 @@ nodes:
     label: Preliminary screening of candidates for a team
     description: At a team's request, candidates for its open role are filtered against criteria the team agrees and handed back as a shortlist for the team to decide.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: A team with an open role asks Business Support to screen candidates
@@ -4610,7 +4670,7 @@ nodes:
             - bss:role/candidate-screener
             - bss:role/people-practice-trainer
             - pt:role/membership-coordinator
-          gap: Whether criteria need any check against equal-employment rules before screening starts is not decided.
+            - mgmt:role/people-and-pay-framework-steward
         - name: Intake of applications and partner shortlists
           roles:
             - bss:role/candidate-screener
@@ -4620,11 +4680,11 @@ nodes:
           roles:
             - bss:role/candidate-screener
             - bss:role/recruiting-partner-liaison
-          gap: 'Whether any reference check is part of preliminary screening is not decided. A background check is not: it sits in the Management Team''s Human Resources domain, after selection.'
         - name: Handover of the screened shortlist with reasons
           roles:
             - bss:role/candidate-screener
             - pt:role/membership-coordinator
+            - bss:role/service-request-coordinator
         - name: Hiring decision by the team
           roles:
             - pt:role/membership-coordinator
@@ -4633,7 +4693,8 @@ nodes:
     label: "Keeping and disposing of applicant records"
     description: "The record of each screened role's applications, screening steps and outcomes is kept, passed on for the person hired, and disposed of for those not hired."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Applications for a screened role are received"
@@ -4659,7 +4720,8 @@ nodes:
     label: "Preserving applicant records under a legal hold"
     description: "Applicant and screening records are preserved when a legal hold reaches them, and released for normal disposal when it is lifted."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Records management & retention issues a legal hold that covers applicant or screening records"
@@ -4679,7 +4741,8 @@ nodes:
     label: "Review of a challenged screening"
     description: "When a team or a candidate questions how candidates were screened, the screening steps are evidenced and any fault in criteria or practice is corrected."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A requesting team, a candidate or a recruiting partner questions a screening outcome"
@@ -4701,7 +4764,8 @@ nodes:
     label: "Finding and engaging a recruiting partner for a team"
     description: "A team that wants outside recruiting help is shown suitable partners and helped to engage the one it chooses."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks for help finding an outside recruiting partner for a hiring need"
@@ -4713,7 +4777,7 @@ nodes:
         - name: "Search for suitable recruiting partners"
           roles: ["bss:role/recruiting-partner-liaison", "bss:role/sourcing-advisor"]
         - name: "Vendor security and privacy check of candidate-data handling"
-          roles: ["bss:role/vendor-security-liaison", "bss:role/privacy-officer"]
+          roles: ["bss:role/vendor-security-liaison", "bss:role/privacy-officer", "bss:role/security-risk-architect"]
         - name: "Choice of partner by the team"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/membership-coordinator", "bss:role/vendor-relationship-advisor"]
         - name: "Negotiation and signature of the partner contract"
@@ -4727,7 +4791,8 @@ nodes:
     label: "Reviewing recruiting partners' results"
     description: "How engaged recruiting partners performed is gathered so that later recommendations to teams rest on results."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A partner engagement ends, or a periodic review of recruiting partners falls due"
@@ -4748,7 +4813,8 @@ nodes:
     label: "Ending a recruiting partner engagement"
     description: "When a team ends a recruiting partner engagement, candidate data the partner holds is returned or deleted and the partner's results are recorded."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team decides to end or not renew a recruiting partner engagement"
@@ -4760,7 +4826,7 @@ nodes:
         - name: "Contract ending"
           roles: ["bss:role/contract-counsel"]
         - name: "Return or deletion of candidate data held by the partner"
-          roles: ["bss:role/recruiting-partner-liaison", "bss:role/records-manager", "bss:role/privacy-officer"]
+          roles: ["bss:role/recruiting-partner-liaison", "bss:role/records-manager", "bss:role/privacy-officer", "bss:role/candidate-screener"]
           gap: "No capability covers confirming that an outside party has returned or deleted Durion's candidate data."
         - name: "Recording of the partner's results"
           roles: ["bss:role/recruiting-partner-liaison"]
@@ -4769,7 +4835,8 @@ nodes:
     label: Equipping a new or rebuilding team to hire
     description: A team being established or rebuilt is equipped with hiring practice, screening support and recruiting partners so it can assemble its own members.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: A new or rebuilding team asks People Enablement for help to hire
@@ -4793,13 +4860,14 @@ nodes:
         - name: Hiring decisions by the team
           roles:
             - pt:role/membership-coordinator
-          gap: Who makes hiring decisions before a new team has enough members to reach consensus is not decided.
+            - mgmt:role/portfolio-steward
   - id: bss:journey/purchase-advice
     type: Journey
     label: Advising a team on a purchase
     description: Takes a Product Team's buying need to a purchase decision the team can make and place itself, within its budget and the outside-buying limits.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: A Product Team asks Business Support for help buying a good or outside service for its product
@@ -4825,7 +4893,6 @@ nodes:
           roles:
             - tech:role/sourcing-analyst
             - bss:role/sourcing-advisor
-          gap: The team reaches the Technical Team's build-or-buy evaluation and vendor and licence assessment by service request.
         - name: Review of sourcing options, including vendors every product already depends on
           roles:
             - bss:role/sourcing-advisor
@@ -4839,6 +4906,7 @@ nodes:
           roles:
             - bss:role/sourcing-advisor
             - bss:role/pricing-and-budget-advisor
+            - bss:role/service-catalog-owner
           gap: The outside-buying limits are not yet defined (CLAUDE.md Known gaps).
         - name: Team decision and placing of the order
           roles:
@@ -4849,7 +4917,8 @@ nodes:
     label: "Advising a team on choosing a vendor"
     description: "Guides a Product Team from a shortlist of vendors to a chosen vendor that meets security, privacy and screening requirements."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team has more than one candidate vendor, or a single new vendor, for a need it has decided to buy"
@@ -4859,16 +4928,14 @@ nodes:
       stages:
         - name: "Hand-over of the vendors under consideration"
           roles: ["bss:role/sourcing-advisor", "bss:role/vendor-relationship-advisor"]
-        - name: "Agreement of selection criteria"
-          roles: ["bss:role/vendor-relationship-advisor", "pt:role/team-purchasing-coordinator"]
         - name: "Check of vendors against security requirements"
           roles: ["bss:role/vendor-security-liaison", "bss:role/security-risk-architect"]
         - name: "Privacy impact check of the vendor"
           roles: ["bss:role/privacy-officer", "bss:role/vendor-security-liaison"]
-          gap: "Only when the vendor will handle personal data; the trigger for a check is not set in the domain map."
         - name: "Sanctions and export screening of the vendor"
           roles: ["mgmt:role/trade-compliance-officer", "bss:role/regulatory-advisor"]
-          gap: "How a team's vendor reaches Management's screening (request, list, or self-check) is not defined."
+        - name: "Agreement of selection criteria"
+          roles: ["bss:role/vendor-relationship-advisor", "pt:role/team-purchasing-coordinator"]
         - name: "Team choice of vendor"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/consensus-facilitator"]
   - id: bss:journey/vendor-security-check
@@ -4876,7 +4943,8 @@ nodes:
     label: "Checking a vendor against the security requirements"
     description: "Helps a team check a new or existing vendor against Business Support's published vendor security requirements."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks whether a vendor meets the security requirements, at selection, renewal or after a change at the vendor"
@@ -4885,7 +4953,7 @@ nodes:
       hands_to: ["Security risk acceptance and non-conformance (bss-data-management-security)"]
       stages:
         - name: "Explanation of the requirements that apply"
-          roles: ["bss:role/vendor-security-liaison"]
+          roles: ["bss:role/vendor-security-liaison", "bss:role/security-risk-architect"]
         - name: "Gathering of the vendor's evidence"
           roles: ["bss:role/vendor-security-liaison", "pt:role/team-purchasing-coordinator"]
           gap: "Which evidence is acceptable (for example an independent assurance report) is not recorded in the catalog."
@@ -4900,7 +4968,8 @@ nodes:
     label: "Supporting a team's review of its vendors' performance"
     description: "Gives a Product Team the method and help to review how its own vendors are performing."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A team reviews its vendors, or a team member raises a concern about one"
@@ -4920,7 +4989,8 @@ nodes:
     label: "Advising a team on renewing or ending a vendor relationship"
     description: "Supports a team's decision to renew, renegotiate or end a vendor relationship when its term or need comes up."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A vendor term approaches its end, or the team's need for the vendor changes"
@@ -4943,7 +5013,8 @@ nodes:
     label: Preparing a team for the loss of a critical vendor
     description: Helps a Product Team spot the vendors its product cannot run without and prepare a fallback, data return and way out.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A team takes on a vendor its product depends on, or reviews its dependencies
@@ -4963,6 +5034,7 @@ nodes:
         - name: Identification of a fallback source
           roles:
             - bss:role/sourcing-advisor
+            - bss:role/vendor-relationship-advisor
         - name: Securing of exit and data-return terms
           roles:
             - bss:role/contract-counsel
@@ -4978,7 +5050,8 @@ nodes:
     label: "Advising on a purchase that does not fit the team's budget or limits"
     description: "Finds a viable path for a team whose intended purchase exceeds its budget or the outside-buying limits."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A purchase under consideration is above the team's budget or its outside-buying limit"
@@ -4993,7 +5066,6 @@ nodes:
           roles: ["bss:role/pricing-and-budget-advisor", "bss:role/sourcing-advisor"]
         - name: "Route for a decision above the team's limits"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
-          gap: "The Management Team's above-limit purchase decision: the CEO decides (accountable) and the Corporate secretary records it and returns it to the team (contributing) (D-07, R-31; fourth open register, bss4-020). The Financial controller leaves this stage (R-05, bss5-072; fifth open register, 11 December 2026). The decision is above-limit-purchase-decision, with above-limit-contract-signature beside it as the step that follows (bss5-049)."
         - name: "Team choice among the options"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-finance-steward"]
   - id: bss:journey/recruiting-partner-sourcing-advice
@@ -5001,7 +5073,8 @@ nodes:
     label: "Sourcing advice for a recruiting partner"
     description: "Applies standard sourcing and vendor advice when People Enablement and a team look for an outside recruiting partner."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "People Enablement passes the partner requirements for a team's hiring need"
@@ -5014,7 +5087,7 @@ nodes:
         - name: "Comparison of partner offers"
           roles: ["bss:role/sourcing-advisor", "bss:role/recruiting-partner-liaison"]
         - name: "Vendor checks on the partner, including candidate-data security"
-          roles: ["bss:role/vendor-relationship-advisor", "bss:role/vendor-security-liaison", "bss:role/privacy-officer"]
+          roles: ["bss:role/vendor-relationship-advisor", "bss:role/vendor-security-liaison", "bss:role/privacy-officer", "bss:role/security-risk-architect"]
         - name: "Hand-back for engagement"
           roles: ["bss:role/recruiting-partner-liaison"]
   - id: bss:journey/vendor-failure-advice
@@ -5022,7 +5095,8 @@ nodes:
     label: "Advising a team when a vendor fails to deliver"
     description: "Supports a team whose vendor has missed what it owes, from first report to remedy or replacement."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team reports that a vendor has failed to deliver, breached terms or suffered an incident affecting the product"
@@ -5040,7 +5114,7 @@ nodes:
         - name: "Advice on remedy, replacement or exit"
           roles: ["bss:role/vendor-relationship-advisor", "bss:role/sourcing-advisor"]
         - name: "Pursuit of a claim against the vendor"
-          roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/disputes-and-claims-coordinator", "bss:role/contract-counsel", "bss:role/regulatory-advisor"]
           gap: "Whether a claim on a team's own vendor is pursued by the team or by the Management Team is not stated in the domain maps."
         - name: "Team decision on the course"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/consensus-facilitator"]
@@ -5049,7 +5123,8 @@ nodes:
     label: "Keeping the buying and vendor guidance current"
     description: "Keeps the self-service buying guides, quote-comparison templates and vendor checklists accurate and usable for Product Teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Guidance is due for review, or experience from advice given shows it is out of date"
@@ -5068,7 +5143,8 @@ nodes:
     label: "Carrying a change in buying limits or vendor requirements into advice"
     description: "Turns a change imposed from outside the domain (limits, security or privacy requirements, sanctions, law) into updated guidance teams can act on."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team changes the outside-buying limits, Security or Privacy changes vendor requirements, or a legal or sanctions change affects vendors"
@@ -5076,7 +5152,7 @@ nodes:
       hands_from: ["Delegated limit setting (Management Team)", "Security policy change (bss-data-management-security)"]
       stages:
         - name: "Receipt of the change"
-          roles: ["mgmt:role/financial-controller", "bss:role/security-risk-architect", "bss:role/privacy-officer", "bss:role/regulatory-advisor"]
+          roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer", "bss:role/regulatory-advisor", "mgmt:role/governance-rules-steward"]
         - name: "Translation into buying and vendor guidance"
           roles: ["bss:role/procurement-guidance-curator", "bss:role/vendor-security-liaison", "bss:role/sourcing-advisor"]
         - name: "Publication of the updated limits and guidance"
@@ -5089,7 +5165,8 @@ nodes:
     label: "Fulfilling a team's service request"
     description: "Takes a Product Team's (or another team's) request for a Business Support service from asking to delivered and recorded, with no charge to the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team finds a service in the catalog and asks for it"
@@ -5121,7 +5198,8 @@ nodes:
     label: "Handling a request for a service not in the catalog"
     description: "Makes sure a team asking for something the catalog does not list is pointed to whoever can help, or that the request becomes evidence for a new service."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks Business Support for something the catalog does not list, or that belongs to another team"
@@ -5131,20 +5209,21 @@ nodes:
         - name: "Intake of the unlisted request"
           roles: ["bss:role/service-request-coordinator"]
         - name: "Check against the catalog and other teams' offerings"
-          roles: ["bss:role/service-catalog-owner"]
+          roles: ["bss:role/service-catalog-owner", "tech:role/innovation-disseminator"]
           gap: "Whether the catalog lists only Business Support services or also points to Technical Team and Management Team services is not decided."
         - name: "Redirection to the right team, or a pointer to outside buying within limits"
-          roles: ["bss:role/service-request-coordinator"]
+          roles: ["bss:role/service-request-coordinator", "bss:role/service-catalog-owner"]
           gap: "No capability covers redirecting a request to another Durion team."
         - name: "Logging of the unmet need as demand"
-          roles: ["bss:role/service-demand-analyst"]
+          roles: ["bss:role/service-demand-analyst", "bss:role/service-request-coordinator"]
           gap: "Whether unmet requests are recorded as usage or kept separately is not decided."
   - id: bss:journey/new-service-introduction
     type: Journey
     label: Introducing a new Business Support service
     description: Takes a new service from an identified need to a published catalog entry with its service level and request route, for every team to use.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Demand reporting, an unlisted request, a new decision or a new obligation shows a need for a service Business Support does not yet offer
@@ -5171,7 +5250,7 @@ nodes:
             - bss:role/service-catalog-owner
             - bss:role/service-demand-analyst
         - name: Check of the service against the service standards
-          roles: []
+          roles: ["mgmt:role/shared-services-agreement-owner"]
         - name: Agreement of the service in the service agreements
           roles:
             - mgmt:role/shared-services-agreement-owner
@@ -5179,6 +5258,7 @@ nodes:
         - name: Capacity for the new service
           roles:
             - bss:role/bss-work-coordinator
+            - bss:role/bss-tmlu-record-keeper
         - name: Publication and announcement to teams
           roles:
             - bss:role/service-catalog-owner
@@ -5188,7 +5268,8 @@ nodes:
     label: Changing or retiring a Business Support service
     description: Changes the scope, request route or service level of a catalog service, or withdraws it, without leaving any team's request stranded.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Demand, performance, a decision from review or a change in obligations shows a service should change or end
@@ -5202,11 +5283,12 @@ nodes:
         - name: Business Support's decision on the change
           roles:
             - bss:role/bss-consensus-steward
-          gap: A change that would move a responsibility a decision from review assigned goes to the steward first; nothing is withdrawn before the steward decides. When the agreement owner does not accept the change, the current agreement stays in force and the disagreement goes to escalation (Governance), which returns it to the two sides; stage 3 follows only after the matter is settled (open register bss-100)
         - name: Update of the service agreements
           roles:
             - mgmt:role/shared-services-agreement-owner
             - bss:role/service-catalog-owner
+            - mgmt:role/chief-executive-officer
+            - bss:role/consensus-facilitator
         - name: Handling of open requests
           roles:
             - bss:role/service-request-coordinator
@@ -5219,7 +5301,8 @@ nodes:
     label: "Publishing changed delegated limits"
     description: "Carries a change the Management Team makes to the limits for outside buying, delegated signature or team pricing into the service catalog, so every team works to the current limits."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team sets or changes a limit for outside buying, delegated contract signature or team pricing (including service credits and refunds)"
@@ -5234,7 +5317,7 @@ nodes:
         - name: "Publication in the service catalog"
           roles: ["bss:role/service-catalog-owner"]
         - name: "Briefing of the advisors who apply the limits"
-          roles: ["bss:role/pricing-and-budget-advisor", "bss:role/sourcing-advisor", "bss:role/contract-counsel"]
+          roles: ["bss:role/pricing-and-budget-advisor", "bss:role/sourcing-advisor", "bss:role/contract-counsel", "bss:role/delegated-contract-signatory"]
           gap: "No capability covers notifying advisors and teams of a limit change; publication is assumed to include it."
         - name: "Notice to teams of the changed limits"
           roles: ["bss:role/service-catalog-owner", "pt:role/team-governance-liaison"]
@@ -5243,7 +5326,8 @@ nodes:
     label: "Clarifying when a team may buy a service from outside"
     description: "Gives a team that is considering an outside provider instead of a Business Support service a clear answer on the published limits and the help available, so it can decide for itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team considers buying from outside a service the catalog offers"
@@ -5258,14 +5342,15 @@ nodes:
         - name: "Referral to sourcing and contract advice"
           roles: ["bss:role/sourcing-advisor"]
         - name: "Recording of the outside choice as demand signal"
-          roles: ["bss:role/service-demand-analyst"]
+          roles: ["bss:role/service-demand-analyst", "bss:role/service-request-coordinator"]
           gap: "No capability records services teams buy from outside instead; whether Business Support should learn of it at all is not decided."
   - id: bss:journey/team-usage-reporting
     type: Journey
     label: "Reporting service usage to teams"
     description: "Gives each team a transparent view of what it used from Business Support, as information and never as a charge."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A reporting period ends"
@@ -5278,15 +5363,16 @@ nodes:
           roles: ["bss:role/service-demand-analyst"]
           gap: "No capability covers making sure usage reports show no coaching or TMLU content; the repository forbids that content leaving its domain."
         - name: "Preparation of each team's report"
-          roles: ["bss:role/service-demand-analyst"]
+          roles: ["bss:role/service-demand-analyst", "bss:role/analytics-methods-steward"]
         - name: "Delivery of the report to the team"
-          roles: ["bss:role/service-demand-analyst", "pt:role/team-finance-steward"]
+          roles: ["bss:role/service-demand-analyst", "pt:role/team-finance-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward", "bss:role/bss-budget-steward"]
   - id: bss:journey/demand-and-capacity-planning
     type: Journey
     label: "Planning Business Support's capacity from demand"
     description: "Turns recorded usage and unmet requests into a demand view and a capacity plan, so Business Support can serve teams without charging them."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A planning period begins, or the demand view shifts"
@@ -5294,7 +5380,7 @@ nodes:
       hands_to: ["capacity-shortfall-response (this domain)", "bss-team-management: hiring and responsibility allocation"]
       stages:
         - name: "Analysis of usage and unmet requests"
-          roles: ["bss:role/service-demand-analyst"]
+          roles: ["bss:role/service-demand-analyst", "bss:role/service-request-coordinator"]
         - name: "Forecast of demand by service"
           roles: ["bss:role/service-demand-analyst"]
           gap: "Inputs about future demand from outside usage (new ventures, retiring products, new obligations) have no defined route into the forecast."
@@ -5310,7 +5396,8 @@ nodes:
     label: Responding to a capacity shortfall
     description: Restores the ability to meet service levels when demand for a service outruns Business Support's capacity.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: Demand for a service exceeds capacity or service levels start to slip
@@ -5324,6 +5411,7 @@ nodes:
         - name: Notice to affected teams
           roles:
             - bss:role/service-request-coordinator
+            - bss:role/service-catalog-owner
           gap: No capability covers telling requesting teams about a temporary service level shortfall.
         - name: Choice of remedy
           roles:
@@ -5335,13 +5423,12 @@ nodes:
             - bss:role/sourcing-advisor
             - bss:role/contract-counsel
             - bss:role/delegated-contract-signatory
-          gap: Spend is confirmed in bss:capability/operating-budget-management, which does not place orders; the order is placed by the capability that owns the affected service (open register bss-040).
         - name: Reallocation or outside help
           roles:
             - bss:role/bss-work-coordinator
             - bss:role/self-management-coach
             - bss:role/regulatory-advisor
-          gap: A provider that does not deliver returns the matter to stage 3, Choice of remedy (open register bss-100).
+            - bss:role/bss-tmlu-record-keeper
         - name: Hiring where the shortfall is lasting
           roles:
             - bss:role/bss-membership-coordinator
@@ -5350,7 +5437,8 @@ nodes:
     label: "Gathering teams' satisfaction with services"
     description: "Asks the teams that used Business Support how well they were served and turns the answers into improvements."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Requests are completed over a period"
@@ -5371,7 +5459,8 @@ nodes:
     label: "Resolving a team's complaint about a service"
     description: "Takes a team's complaint about how a Business Support service was delivered (late, missed service level, unhelpful) to a remedy agreed with the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A team complains about a service it received or a missed service level"
@@ -5387,8 +5476,7 @@ nodes:
         - name: "Remedy agreed with the team"
           roles: ["bss:role/bss-work-coordinator", "bss:role/service-catalog-owner"]
         - name: "Escalation when no remedy is agreed"
-          roles: ["bss:role/bss-consensus-steward"]
-          gap: "An unresolved service complaint between teams uses the same route as any escalation: direct discussion and consensus facilitation, then escalation to Governance (Management Strategy & Governance 7; open-register-2 pt2-039)."
+          roles: ["bss:role/bss-consensus-steward", "mgmt:role/chief-executive-officer", "bss:role/consensus-facilitator"]
         - name: "Recording for performance review"
           roles: ["bss:role/service-demand-analyst"]
   - id: bss:journey/new-team-service-onboarding
@@ -5396,7 +5484,8 @@ nodes:
     label: "Introducing a new team to Business Support services"
     description: "Makes sure a newly established Product Team knows the catalog, the service levels, the published limits and how to request help from its first days."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team establishes a new venture with its own Product Team, or a team is rebuilt"
@@ -5420,7 +5509,8 @@ nodes:
     label: "Closing a team's service relationship"
     description: "Closes Business Support's open requests and records for a Product Team whose product is retired, sold or spun off."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team decides to retire, sell or spin off a product"
@@ -5443,7 +5533,8 @@ nodes:
     label: "Listing Technical Team offerings alongside the catalog"
     description: "Lets teams find the research, tools and methods the Technical Team offers through the same catalog route as Business Support services."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "The Technical Team describes a new or changed offering for the service catalog"
@@ -5462,7 +5553,8 @@ nodes:
     label: "Hiring a Business Support Team member"
     description: "Takes the Business Support Team from a staffing need to a selected person employed and placed in the team, within corporate personnel and budget procedures."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The team identifies skills or capacity it lacks to deliver its services"
@@ -5495,7 +5587,6 @@ nodes:
         - name: "Consensus on opening a vacancy, and definition of the vacancy"
           of: open
           roles: ["bss:role/bss-consensus-steward", "bss:role/bss-membership-coordinator", "mgmt:role/people-and-pay-framework-steward"]
-          gap: "Whether opening a vacancy needs any Management Team step beyond following the corporate procedures is not recorded in the domain map."
         - name: "Sourcing of candidates and application intake"
           of: sourcing
           roles: ["bss:role/recruiting-partner-liaison", "bss:role/candidate-screener"]
@@ -5516,7 +5607,8 @@ nodes:
     label: "Onboarding a new Business Support Team member"
     description: "Brings a newly hired member into the team's ways of working, first responsibilities and first TMLU."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A newly hired member joins the Business Support Team"
@@ -5531,7 +5623,7 @@ nodes:
         - name: "Identification of the needs the member's TMLU must cover"
           roles: ["bss:role/tmlu-facilitator"]
         - name: "Allocation of first responsibilities"
-          roles: ["bss:role/bss-tmlu-record-keeper", "bss:role/bss-work-coordinator"]
+          roles: ["bss:role/bss-tmlu-record-keeper", "bss:role/bss-work-coordinator", "bss:role/bss-consensus-steward"]
         - name: "Negotiation and recording of the first TMLU"
           roles: ["bss:role/bss-tmlu-record-keeper", "bss:role/tmlu-facilitator"]
         - name: "Inclusion of the member in the team's work plan"
@@ -5541,7 +5633,8 @@ nodes:
     label: "Reviewing members' TMLUs"
     description: "Periodically reviews each member's TMLU commitments with the team and renegotiates those that no longer fit."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A TMLU review falls due under the TMLU procedures, or a member or the team asks for one"
@@ -5563,11 +5656,12 @@ nodes:
     label: Resolving an unfulfilled TMLU commitment
     description: Takes a member's unmet TMLU commitment through direct discussion, renegotiation, conflict coaching and, if needed, escalation, so the team's commitments are reliable again.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: A member's TMLU commitment is not being met
-      outcome: The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation
+      outcome: "The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation; a change to the member's TMLU stands only once the member agrees"
       hands_to:
         - Termination decision and execution (Management Team, Human Resources)
         - Member departure (this domain)
@@ -5587,6 +5681,7 @@ nodes:
             - bss:role/bss-consensus-steward
             - bss:role/consensus-facilitator
             - mgmt:role/chief-executive-officer
+            - bss:role/mediator
         - name: Recording of the outcome in the TMLU record
           roles:
             - bss:role/bss-tmlu-record-keeper
@@ -5595,7 +5690,8 @@ nodes:
     label: "Making a team decision by consensus"
     description: "Takes a matter the Business Support Team must decide collectively from proposal to a recorded consensus decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A member or the team raises a matter that needs a collective decision"
@@ -5616,18 +5712,19 @@ nodes:
     label: "Escalating an unresolved team issue"
     description: "Takes an issue the Business Support Team cannot resolve by consensus to the Management Team and carries the resolution back into the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus"
-      outcome: "The Management Team's decision has been recorded by the team's Consensus facilitator and applied. It binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself); nobody is handed over on the Management Team's decision alone (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md, which replaces the earlier route through The Board)"
+      outcome: "The Management Team's decision has been recorded by the team's consensus steward and applied. It binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself); nobody is handed over on the Management Team's decision alone (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md, which replaces the earlier route through The Board)"
       hands_from: ["Making a team decision by consensus (this domain)", "Resolving an unfulfilled TMLU commitment (this domain)"]
       hands_to: ["Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait"]
       stages:
-        - name: "Recognition that consensus has failed"
+        - name: "Recognition that consensus and facilitation have failed"
           roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
         - name: "Hand-over of the issue with the steps already taken"
-          roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator"]
+          roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator", "bss:role/mediator"]
         - name: "Resolution by the Management Team"
           roles: ["mgmt:role/chief-executive-officer"]
         - name: "Recording and application of the resolution"
@@ -5637,7 +5734,8 @@ nodes:
     label: "Handling a member's resignation"
     description: "Receives a Business Support member's resignation, passes it on for the employment side and hands the member's work over to the rest of the team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Business Support Team member resigns"
@@ -5661,7 +5759,8 @@ nodes:
     label: "Handing over after a member leaves for another reason"
     description: "Reallocates a member's responsibilities and work when they leave the team other than by resignation (termination, transfer, or another separation)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team notifies the team that a member is leaving, or a member transfers out"
@@ -5682,7 +5781,8 @@ nodes:
     label: "Covering a member's long absence"
     description: "Keeps the Business Support Team's services running while a member is on long absence and brings the member back into their responsibilities."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member starts a long absence"
@@ -5704,7 +5804,8 @@ nodes:
     label: "Planning cover for key-person dependencies"
     description: "Identifies responsibilities only one Business Support member can carry and arranges a second member able to cover each."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The team reviews its key-person dependencies, or a change in members or services creates one"
@@ -5724,7 +5825,8 @@ nodes:
     label: "Reallocating responsibilities after a change in services"
     description: "Reshapes who carries which responsibility when the team's services or responsibilities change."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A service is added, changed or withdrawn, or a decision moves a responsibility into or out of the team"
@@ -5744,7 +5846,8 @@ nodes:
     label: "Planning and tracking the team's own work"
     description: "Plans the Business Support Team's work, matches it to members' commitments and tracks progress against the plan."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A planning period starts, or new work arrives that changes the plan"
@@ -5758,7 +5861,7 @@ nodes:
         - name: "Matching of work to members' commitments"
           roles: ["bss:role/bss-work-coordinator", "bss:role/bss-tmlu-record-keeper"]
         - name: "Tracking of progress"
-          roles: ["bss:role/bss-work-coordinator"]
+          roles: ["bss:role/bss-work-coordinator", "bss:role/service-demand-analyst"]
         - name: "Replanning where work and commitments diverge"
           roles: ["bss:role/bss-work-coordinator", "bss:role/bss-tmlu-record-keeper"]
   - id: bss:journey/capacity-and-staffing-review
@@ -5766,7 +5869,8 @@ nodes:
     label: "Reviewing team capacity against demand"
     description: "Balances the Business Support Team's capacity against expected demand for its services and decides how to close any gap."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Demand reporting or the work plan shows capacity and demand diverging"
@@ -5785,7 +5889,8 @@ nodes:
     label: Setting and managing the team's operating budget
     description: Sets the Business Support Team's operating budget and keeps spending in line with it through the period.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: A budget period begins, or the team's funding changes
@@ -5820,7 +5925,8 @@ nodes:
     label: "Allocating the team's profit share"
     description: "Allocates among Business Support members the team's agreed percentage of total company profits and passes the allocation for payout."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The team's profit participation for a period is calculated"
@@ -5830,8 +5936,7 @@ nodes:
         - name: "Receipt of the team's calculated profit participation"
           roles: ["bss:role/profit-participation-calculator", "mgmt:role/financial-controller"]
         - name: "Explanation of the figures to the team"
-          roles: ["bss:role/product-economics-analyst"]
-          gap: "Product-results explanation is framed for Product Teams; whether it applies to Business Support's own share is not stated."
+          roles: ["bss:role/profit-participation-calculator"]
         - name: "Consensus on the allocation among members"
           roles: ["bss:role/bss-budget-steward", "bss:role/bss-consensus-steward"]
         - name: "Recording of the allocation decision"
@@ -5843,14 +5948,15 @@ nodes:
     label: "Reporting the team's own risks"
     description: "Identifies risks to the Business Support Team's delivery and budget and reports them to the Management Team's enterprise risk register."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A risk review falls due, or a new risk to the team's delivery or budget appears"
       outcome: "The team's risks are recorded in the enterprise risk register with the team's own treatment noted"
       stages:
         - name: "Identification of delivery and budget risks"
-          roles: ["bss:role/bss-work-coordinator", "bss:role/bss-budget-steward"]
+          roles: ["bss:role/bss-work-coordinator", "bss:role/bss-budget-steward", "bss:role/bss-tmlu-record-keeper"]
         - name: "Agreement of the team's treatment"
           roles: ["bss:role/bss-consensus-steward"]
         - name: "Reporting to the enterprise risk register"
@@ -5860,7 +5966,8 @@ nodes:
     label: "Improving the team's own processes"
     description: "Measures and improves the Business Support Team's working processes and shares improvements with the other teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Usage, demand, satisfaction or delivery figures show a process that needs improving, or a kaizen or gemba walk is held"
@@ -5880,7 +5987,8 @@ nodes:
     label: "Applying retention and legal holds to the team's own records"
     description: "Carries out the retention schedule and any legal hold on the records the Business Support Team keeps itself (TMLU records and decision log)."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A retention period ends, or a legal hold is requested on records the team holds"
@@ -15271,42 +15379,42 @@ edges:
     to: bss:capability/tmlu-procedure-guidance
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: bss:journey/new-team-self-management-start
     to: mgmt:capability/tmlu-procedure-stewardship
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: bss:journey/new-team-self-management-start
     to: bss:capability/tmlu-needs-identification
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:journey/new-team-self-management-start
     to: bss:capability/tmlu-commitment-negotiation-support
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/new-team-self-management-start
     to: pt:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/new-team-self-management-start
     to: pt:capability/tmlu-record-keeping
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/new-team-self-management-start
     to: bss:capability/consensus-facilitation
     type: uses
     props:
-      stage: 5
+      stage: 2
   - from: bss:journey/new-team-self-management-start
     to: pt:capability/consensus-decision-making
     type: uses
     props:
-      stage: 5
+      stage: 2
   - from: bss:journey/new-team-self-management-start
     to: bss:capability/team-coaching
     type: uses
@@ -15317,6 +15425,21 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/new-team-self-management-start
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/new-team-self-management-start
+    to: pt:capability/facilitation-and-mediation-requests
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/new-team-self-management-start
+    to: bss:capability/service-request-intake
+    type: uses
+    props:
+      stage: 1
   - from: bss:journey/external-coach-engagement
     to: bss:capability/external-coach-engagement
     type: uses
@@ -15332,11 +15455,6 @@ edges:
     type: uses
     props:
       stage: 2
-  - from: bss:journey/external-coach-engagement
-    to: mgmt:capability/corporate-purchasing
-    type: uses
-    props:
-      stage: 3
   - from: bss:journey/external-coach-engagement
     to: pt:capability/outside-service-contracting
     type: uses
@@ -15359,26 +15477,6 @@ edges:
       home: true
   - from: bss:journey/kaizen-gemba-walk
     to: bss:capability/kaizen-and-gemba-walk-organization
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/kaizen-gemba-walk
-    to: pt:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/kaizen-gemba-walk
-    to: tech:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/kaizen-gemba-walk
-    to: mgmt:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 1
-  - from: bss:journey/kaizen-gemba-walk
-    to: bss:capability/team-process-improvement
     type: uses
     props:
       stage: 1
@@ -15447,6 +15545,26 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/kaizen-gemba-walk
+    to: pt:capability/cross-team-improvement-sharing
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/kaizen-gemba-walk
+    to: tech:capability/cross-team-improvement-sharing
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/kaizen-gemba-walk
+    to: mgmt:capability/cross-team-improvement-sharing
+    type: uses
+    props:
+      stage: 1
+  - from: bss:journey/kaizen-gemba-walk
+    to: bss:capability/cross-team-improvement-sharing
+    type: uses
+    props:
+      stage: 1
   - from: bss:journey/tmlu-establishment-for-new-member
     to: bss:capability/tmlu-needs-identification
     type: uses
@@ -15507,6 +15625,26 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/tmlu-establishment-for-new-member
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/tmlu-establishment-for-new-member
+    to: tech:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/tmlu-establishment-for-new-member
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/tmlu-establishment-for-new-member
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 4
   - from: bss:journey/quarterly-tmlu-review
     to: bss:capability/quarterly-tmlu-review-facilitation
     type: uses
@@ -15567,6 +15705,41 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/quarterly-tmlu-review
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/quarterly-tmlu-review
+    to: tech:capability/tmlu-negotiation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/quarterly-tmlu-review
+    to: bss:capability/tmlu-negotiation
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/quarterly-tmlu-review
+    to: tech:capability/tmlu-record-keeping
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/quarterly-tmlu-review
+    to: bss:capability/tmlu-record-keeping
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/quarterly-tmlu-review
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/quarterly-tmlu-review
+    to: tech:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 5
   - from: bss:journey/tmlu-procedure-change-rollout
     to: mgmt:capability/tmlu-procedure-stewardship
     type: uses
@@ -15717,6 +15890,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/security-incident-response
+    to: tech:capability/agent-confirmation-and-halt-controls
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/security-incident-response
+    to: bss:capability/identity-lifecycle-management
+    type: uses
+    props:
+      stage: 3
   - from: bss:journey/personal-data-breach-notification
     to: bss:capability/personal-data-inventory
     type: uses
@@ -15778,11 +15961,6 @@ edges:
     props:
       stage: 5
   - from: bss:journey/personal-data-breach-notification
-    to: bss:capability/privacy-request-handling
-    type: uses
-    props:
-      stage: 6
-  - from: bss:journey/personal-data-breach-notification
     to: mgmt:capability/government-inquiry-response
     type: uses
     props:
@@ -15797,6 +15975,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/personal-data-breach-notification
+    to: bss:capability/breach-notification
+    type: uses
+    props:
+      stage: 6
   - from: bss:journey/non-breach-customer-data-loss
     to: pt:capability/customer-data-loss-handling
     type: uses
@@ -16946,17 +17129,22 @@ edges:
     to: mgmt:capability/member-departure-handover
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: bss:journey/person-access-lifecycle
     to: bss:capability/member-departure-handover
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: bss:journey/person-access-lifecycle
     to: bss:domain/data-management-security
     type: relates_to
     props:
       home: true
+  - from: bss:journey/person-access-lifecycle
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: uses
+    props:
+      stage: 3
   - from: bss:journey/agent-and-service-identity-lifecycle
     to: bss:capability/identity-lifecycle-management
     type: uses
@@ -17059,11 +17247,6 @@ edges:
       stage: 3
   - from: bss:journey/access-review-cycle
     to: bss:capability/privileged-access-register
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/access-review-cycle
-    to: mgmt:capability/enterprise-risk-register
     type: uses
     props:
       stage: 4
@@ -17317,6 +17500,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/cost-allocation-method-upkeep
+    to: mgmt:capability/accounting-policy-maintenance
+    type: uses
+    props:
+      stage: 4
   - from: bss:journey/pricing-advice
     to: bss:capability/service-request-intake
     type: uses
@@ -17482,6 +17670,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/plan-does-not-fit
+    to: pt:capability/budget-tracking-and-variance
+    type: uses
+    props:
+      stage: 6
   - from: bss:journey/spend-variance-advice
     to: mgmt:capability/team-spend-reporting
     type: uses
@@ -19068,37 +19261,37 @@ edges:
     to: pt:capability/marketing-goal-setting
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:journey/method-application-help
     to: pt:capability/sales-target-setting
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:journey/method-application-help
     to: pt:capability/market-and-competitor-analysis
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:journey/method-application-help
     to: pt:capability/analytics-data-preparation
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: bss:journey/method-application-help
     to: bss:capability/legal-constraint-explanation
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: bss:journey/method-application-help
     to: bss:capability/compliant-path-design
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: bss:journey/method-application-help
     to: bss:capability/data-protection-impact-checks
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: bss:journey/method-application-help
     to: bss:domain/marketing-analytics-enablement
     type: relates_to
@@ -19454,6 +19647,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/hiring-practice-training
+    to: bss:capability/people-practice-materials-feedback
+    type: uses
+    props:
+      stage: 6
   - from: bss:journey/onboarding-feedback-training
     to: bss:capability/service-request-intake
     type: uses
@@ -19589,6 +19787,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/framework-or-law-change-realignment
+    to: bss:capability/hiring-and-interviewing-training
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/framework-or-law-change-realignment
+    to: bss:capability/onboarding-and-feedback-materials
+    type: uses
+    props:
+      stage: 5
   - from: bss:journey/external-training-programme-adoption
     to: bss:capability/demand-and-capacity-planning
     type: uses
@@ -20049,6 +20257,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/new-team-hiring-readiness
+    to: mgmt:capability/venture-establishment
+    type: uses
+    props:
+      stage: 5
   - from: bss:journey/purchase-advice
     to: bss:capability/service-request-intake
     type: uses
@@ -20123,37 +20336,32 @@ edges:
     to: bss:capability/vendor-selection-guidance
     type: uses
     props:
-      stage: 1
-  - from: bss:journey/vendor-selection-advice
-    to: bss:capability/vendor-selection-guidance
-    type: uses
-    props:
-      stage: 2
+      stage: 5
   - from: bss:journey/vendor-selection-advice
     to: bss:capability/vendor-security-requirements-guidance
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: bss:journey/vendor-selection-advice
     to: bss:capability/vendor-security-requirements
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: bss:journey/vendor-selection-advice
     to: bss:capability/data-protection-impact-checks
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: bss:journey/vendor-selection-advice
     to: mgmt:capability/sanctions-and-export-screening
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: bss:journey/vendor-selection-advice
     to: bss:capability/trade-compliance-advice
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: bss:journey/vendor-selection-advice
     to: pt:capability/product-purchasing
     type: uses
@@ -21025,6 +21233,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/service-complaint-resolution
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 4
   - from: bss:journey/new-team-service-onboarding
     to: mgmt:capability/venture-establishment
     type: uses
@@ -21518,6 +21731,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/unresolved-issue-escalation
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 1
   - from: bss:journey/member-resignation
     to: bss:capability/resignation-receipt
     type: uses
@@ -21924,11 +22142,6 @@ edges:
     props:
       stage: 1
   - from: bss:journey/profit-share-allocation
-    to: bss:capability/product-results-explanation
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/profit-share-allocation
     to: bss:capability/profit-share-allocation
     type: uses
     props:
@@ -21958,6 +22171,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: bss:journey/profit-share-allocation
+    to: bss:capability/profit-participation-calculation
+    type: uses
+    props:
+      stage: 2
   - from: bss:journey/team-risk-reporting
     to: bss:capability/team-risk-reporting
     type: uses
@@ -22187,6 +22405,11 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 7
   - from: bss:journey/tmlu-commitment-dispute
     to: bss:capability/escalation-readiness-guidance
     type: uses
@@ -27675,6 +27898,26 @@ edges:
     type: uses
     props:
       stage: 5
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/service-request-intake
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/tmlu-commitment-dispute
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 6
+  - from: bss:journey/tmlu-commitment-dispute
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 6
+  - from: bss:journey/tmlu-commitment-dispute
+    to: tech:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 6
   - from: bss:journey/unfulfilled-commitment-resolution
     to: bss:capability/disagreement-mediation
     type: uses
@@ -27990,6 +28233,16 @@ edges:
     type: uses
     props:
       stage: 1
+  - from: bss:journey/people-practice-materials-upkeep
+    to: bss:capability/hiring-and-interviewing-training
+    type: uses
+    props:
+      stage: 5
+  - from: bss:journey/people-practice-materials-upkeep
+    to: bss:capability/onboarding-and-feedback-materials
+    type: uses
+    props:
+      stage: 5
   - from: bss:capability/people-practice-materials-feedback
     to: bss:capability/role-and-pay-framework-alignment
     type: precedes
@@ -28178,6 +28431,11 @@ edges:
       note: A provider that does not deliver returns the matter to the choice of remedy, stage 3.
   - from: bss:journey/service-change-or-retirement
     to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/service-change-or-retirement
+    to: bss:capability/consensus-facilitation
     type: uses
     props:
       stage: 3
