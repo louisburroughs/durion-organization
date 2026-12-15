@@ -212,3 +212,9 @@ A few words used throughout. A **part** is a separately owned piece of a product
 **Product Teams.** Keep the product's decision records current with the system, and when a check or a review finds a drift, fix either the record or the system in the same piece of work.
 
 **Applies to.** `tech:subdomain/architecture-decision-practice-adrs`, `tech:capability/adr-and-ddr-practice`, `tech:capability/adr-method-and-templates`, `pt:subdomain/product-engineering`.
+
+## Points left open
+
+1. **Billing scope.** Does the standard billing decision (Technical domain map) cover only Durion billing its own customers, or also payments a product takes from its own customers, the case EP-ARC-10 describes? A question for The Board.
+2. **Shared or dedicated hosting by default.** EP-ARC-15 leaves it to each product to decide whether customers share one system. Whether shared hosting should be the default reference pattern is not settled.
+3. **Who decides an exception to a security policy other than the runtime access policy.** EP-ARC-04 names Security policy & risk for security controls. Business Support has not settled whether other security policies have any exception route (its security policy, open question 1).
