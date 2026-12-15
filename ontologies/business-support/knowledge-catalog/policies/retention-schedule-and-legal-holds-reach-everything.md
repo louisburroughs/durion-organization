@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-status: draft
-steward: TBD
-version: 0.2.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/records-management-retention, bss:capability/retention-schedule-management]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/ma
 ---
 
 # The retention schedule and legal holds reach everything Durion holds
-
-Draft. Not agreed until a steward approves it.
 
 The retention schedule and legal holds reach everything Durion holds: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. Records management & retention sets the rules, and whoever holds the record carries them out.
 
@@ -36,8 +35,8 @@ It is a recorded decision about how far Durion's own rules reach and where a res
 ## Related rules
 
 - [Employment and payroll records an employer must keep](../../../management/knowledge-catalog/policies/employment-and-payroll-records-kept.md) (Management Team, draft, external constraint; US federal and Canada federal only): minimum periods the schedule has to respect for those records.
-- Who may request a legal hold (Business Support domain map, Decisions from review): Business Support's Legal domain, Disputes & claims and Compliance, each directly; Tax & statutory filings through Compliance. Not yet a catalog entry.
-- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team, draft): the periods for AI agent logs (The Board, 14 December 2026): decision logs 13 months, allowed request text 30 days, security-incident logs their own period of at least 2 years; in a Product Team, SRE keeps and disposes of them.
+- [Who may request a legal hold](who-may-request-a-legal-hold.md) (Business Support Team): Business Support's Legal domain, Disputes & claims and Compliance, each directly; Tax & statutory filings through Compliance.
+- [AI agent log retention](ai-agent-log-retention.md) (Business Support Team): the periods for AI agent logs (The Board, 14 December 2026): decision logs 13 months, allowed request text 30 days, security-incident logs their own period of at least 2 years; in a Product Team, SRE keeps and disposes of them.
 
 ## Open questions
 

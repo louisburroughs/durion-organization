@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/product-succession-and-retirement, mgmt:subdomain/product-portfolio-management, pt:subdomain/product-succession-continuity]
 rule_kind: application-policy
@@ -14,8 +15,6 @@ sources:
 ---
 
 # The succession, transfer and retirement of a product are reserved to the Management Team
-
-Draft. Not agreed until the steward approves it.
 
 1. **The Management Team decides.** Whether a product's team is split, successors are recruited, the product is transferred to another team, or the product continues to be supported is decided by the Management Team, not by the product's own team.[^1] The decision sits in Product portfolio management.[^2]
 2. **The Product Team carries it out.** A product retirement (customer notice, data return or deletion, ending contracts, switching off) is carried out by the Product Team, in Product succession & continuity. Product portfolio management still decides the retirement.[^3]

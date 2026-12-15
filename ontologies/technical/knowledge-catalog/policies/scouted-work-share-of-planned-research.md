@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/policy/scouted-work-share-of-planned-research
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [tech:subdomain/technology-research-experiments, tech:capability/research-agenda-setting, tech:capability/team-work-planning]
 rule_kind: application-policy
@@ -16,8 +17,6 @@ sources:
 ---
 
 # Scouted work may use up to 20% of the research the agreed agenda plans
-
-Draft. Not agreed until the steward approves it.
 
 The Technical Team's research agenda is agreed by consensus. A share of it is kept free for scouted work: topics the Technology researcher finds between planning cycles and may take up alone. This entry says how big that share is and how it is counted.
 
@@ -37,11 +36,10 @@ The Technical Team's research agenda is agreed by consensus. A share of it is ke
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about how the team plans its research, which a later decision could change. The 20% is The Board's figure and is not checked against any cost or capacity data. It states no law.
+A policy, not an invariant: a choice about how the team plans its research, which a later decision could change. The 20% is The Board's figure and is not checked against any cost or capacity data. It states no law.
 
 ## Not settled by this rule
 
-- No context-map row is drawn yet from Project management to Technology research & experiments for the counts; the row is agreed (tech5-048) and is the cartographer's to draw.
 - How a scouted topic's person-days are recorded against the share in the work plan (which record, by whom) is not stated.
 
 ## Governs

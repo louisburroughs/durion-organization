@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-decides-service-credits-and-refunds
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/service-credit-and-refund-decisions, pt:subdomain/customer-success-accounts]
 rule_kind: application-policy
@@ -22,8 +23,6 @@ sources:
 ---
 
 # The team decides its customers' service credits and refunds, within the team pricing limit; central billing issues them
-
-Draft. Not agreed until a steward approves it.
 
 ## Statement
 
@@ -47,7 +46,7 @@ Draft. Not agreed until a steward approves it.
 - Same table: "Is there a separate delegated limit for service credits and refunds? **No.** Credits and refunds fall under the **team pricing limit** that Governance already sets and Business Support publishes in the service catalog."
 - Same table: "Where does Business Support's advice on service credits and refunds sit? **In two places, by question.** **Contract support** advises on what the contract obliges; **Pricing, budgeting & expense advisory** advises on the financial effect."
 - Product Team context map, section 4: "Customer success & accounts | Service credits and refunds the team has decided, to be issued through central billing | Out to the Management Team"; "Customer success & accounts | Advice on what a contract obliges when a service credit or refund is considered | Into the Product Team"; "Customer success & accounts | Advice on the financial effect of a service credit or refund | Into the Product Team".
-- Product Team context map, section 2: "Business Support → Finance | Open host service | Advice on pricing, expenses and budgets; the team decides." and [Financial advice is advisory](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md) (Business Support Team, draft).
+- Product Team context map, section 2: "Business Support → Finance | Open host service | Advice on pricing, expenses and budgets; the team decides." and [Financial advice is advisory](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md) (Business Support Team).
 - [The team sets its own prices and plans, within the team pricing limit](prices-and-plans-within-the-team-pricing-limit.md), point 4 ("One limit").
 - Points 5 to 8: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, section 4 (P-20, P-31, P-64: The Board accepted the recommended option; the figures are agents' Proposals The Board accepted) and section 6 (R-31); pt3-025 (section 3).
 - Points 9 and 10: `ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md` (P-17 and P-03, The Board accepted the recommended option A on 11 December 2026; the figures are agents' Proposals, not checked against a Durion number). Point 7's above-limit branch: open register 4, pt4-057 (`FINAL-SET.md`, section 1).
@@ -55,14 +54,14 @@ Draft. Not agreed until a steward approves it.
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: Durion's choice of where a decision sits and which limit it falls under, recorded in domain maps that are themselves `status: draft`.
+A policy, not an invariant: Durion's choice of where a decision sits and which limit it falls under, recorded in domain maps that are themselves `status: draft`.
 
 ## What this entry does not say
 
 - The dollar amount of the cap (point 10): it follows from budgets not yet approved. Until the Management Team sets it (K-18; P-31), `pt.undecided.credit-or-refund-against-pricing-limit` stays, narrowed (open register 4, pt4-056).
 - Whether points 5, 6, 9 and 10 are published in the service catalog: until they are, no credit or refund can be checked against them.
 - Whether the decision is one role's or the team's collective decision by consensus. The graph gives a candidate accountable role and a candidate mode; no domain-map line says which credit or refund matters, if any, are collective.
-- Who decides the final credits or refunds when a product is retired, sold or spun off.
+- Who decides the final credits or refunds when a product is retired, sold or spun off. On retirement, a refund within 30 days is a minimum that a contract or a law may raise (K-19), but no decision says where the refund is decided.
 - What a "service credit" or a "refund" consists of; neither term is in a glossary.
 - Any law on refunds, consumer protection or payment (US federal and the customers' states, which are not listed; Canada, federal and provincial): none is in the RAG, and none is stated.
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/data-governance-stewardship, bss:capability/data-catalog-maintenance]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 ---
 
 # The data catalog leaves product ontologies with their teams
-
-Draft. Not agreed until a steward approves it.
 
 The company-wide data catalog is kept in Data governance & stewardship. It describes business data assets, their meaning and where they live; it does not take over a product's ontology, which stays with the Product Team that owns the product.
 
@@ -27,7 +26,7 @@ It is a recorded statement of where a responsibility sits, which a later decisio
 
 ## Related rules
 
-- [Privacy requirements are published once, for every team](privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the catalog's marking of personal data serves the personal data inventory kept in Privacy & data protection; it sets no privacy requirement.
+- [Privacy requirements are published once, for every team](privacy-requirements-published-once-for-every-team.md) (Business Support Team): the catalog's marking of personal data serves the personal data inventory kept in Privacy & data protection; it sets no privacy requirement.
 
 ## Open questions
 

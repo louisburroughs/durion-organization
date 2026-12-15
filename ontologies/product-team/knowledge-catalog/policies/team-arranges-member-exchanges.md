@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-arranges-member-exchanges
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/member-exchange, pt:subdomain/membership-hiring]
 rule_kind: application-policy
@@ -32,7 +33,7 @@ Point 2 is not stated in one sentence by any source. It follows, as in [the team
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice of the operating model that a recorded decision could change. The domain map cited is itself `status: draft`, and the operating model is evidence, not policy.
+A policy, not an invariant: a choice of the operating model that a recorded decision could change. The domain map cited is itself `status: draft`, and the operating model is evidence, not policy.
 
 ## What this entry does not say
 

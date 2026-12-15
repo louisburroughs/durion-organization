@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/team-failure-determination, mgmt:subdomain/product-portfolio-management]
 rule_kind: application-policy
@@ -16,8 +17,6 @@ sources:
 
 # Determining that a Product Team is failing is reserved to the Management Team
 
-Draft. Not agreed until the steward approves it.
-
 1. **The Management Team determines.** Whether a Product Team is failing, and whether to continue supporting its product, is determined by the Management Team.[^1] The determination sits in Product portfolio management.[^2]
 2. **A team does not declare a team failing.** Declaring a team failing is reserved outside the Product Team.[^3]
 3. **The determination ends nobody's employment.** Each ending of employment is a termination decision of the Management Team, in Employment & separation.[^4]
@@ -30,7 +29,7 @@ Draft. Not agreed until the steward approves it.
 ## Open questions
 
 - What "failing" means. A failing team is judged on signs of poor decision-making, not on its product's results, and a failing product is a separate question with its own named signals (The Board, P-30 and P-31, fifth open register, 11 December 2026; draft). Which signs of poor decision-making count is not stated (gap in `mgmt:journey/failing-team-response`, stage 3).
-- How the Management Team reaches the determination: consensus is its rule, and this decision is not on a recorded list of decisions that belong to the CEO or the CTO (Management domain map, open question 6); whether the board takes part is not recorded.
+- *Settled* (S&G 11): the response is chosen by Management Team consensus in Team failure determination. Whether the board takes part is not recorded.
 - Whether the team is heard before the determination (the journey's stage 2 is a proposal), and whether it may contest it.
 - Whether a determination of failing can refer members to a termination case (`mgmt:journey/termination`, stage 1), beside the recorded responses of support, cover, rebuilding, transfer or retirement.
 

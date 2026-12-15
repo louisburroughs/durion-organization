@@ -6039,17 +6039,19 @@ nodes:
     type: Rule
     label: "The team selects its own members"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-selects-its-own-members"]
   - id: pt:invariant/consensus-not-voting
     type: Rule
     label: "Consensus, never voting"
     props:
-      status: draft
+      status: accepted
       kind: invariant
       rule_kind: invariant
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/invariant/consensus-not-voting"]
   - id: pt:specification/consensus-decision-making
     type: Document
@@ -6199,9 +6201,10 @@ nodes:
     type: Rule
     label: "The team keeps its own TMLU records"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-keeps-its-own-tmlu-records"]
   - id: pt:specification/new-member-onboarding
     type: Document
@@ -6282,9 +6285,10 @@ nodes:
     type: Rule
     label: "The team sets its own bonus structure, within corporate rules"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/bonus-structure-within-corporate-rules"]
   - id: pt:specification/bonus-structure-design
     type: Document
@@ -6394,9 +6398,10 @@ nodes:
     type: Rule
     label: "The team selects members from the Technical Team"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-selects-members-from-the-technical-team"]
   - id: pt:specification/new-venture-proposal
     type: Document
@@ -6628,9 +6633,10 @@ nodes:
     type: Rule
     label: "The team arranges exchanges of members"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-arranges-member-exchanges"]
   - id: pt:specification/market-and-competitor-analysis
     type: Document
@@ -6658,9 +6664,10 @@ nodes:
     type: Rule
     label: "The team manages its own key-person dependency"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-manages-its-own-key-person-dependency"]
   - id: pt:specification/customer-discovery-research
     type: Document
@@ -7434,9 +7441,10 @@ nodes:
     type: Rule
     label: "The team keeps its own customer contract register, with the service levels promised to each customer"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-keeps-its-customer-contract-register"]
   - id: pt:specification/budget-tracking-and-variance
     type: Document
@@ -7495,9 +7503,10 @@ nodes:
     type: Rule
     label: "The team allocates its own profit participation, to marketing, bonuses and R&D"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-allocates-its-own-profit-participation"]
   - id: pt:specification/profit-share-allocation
     type: Document
@@ -7805,9 +7814,10 @@ nodes:
     type: Rule
     label: "Subscription fees are paid by card on file or prepayment; non-payment stops service, and central billing does the stopping"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment"]
   - id: pt:specification/approved-knowledge-publishing
     type: Document
@@ -8162,9 +8172,10 @@ nodes:
     type: Rule
     label: "The team sets its own prices and plans, within the team pricing limit"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit"]
   - id: pt:specification/price-setting
     type: Document
@@ -8771,9 +8782,10 @@ nodes:
     type: Rule
     label: "The team carries out customer off-boarding, by the process Business Support develops and with the tools the Technical Team builds"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-carries-out-customer-off-boarding"]
   - id: pt:specification/customer-off-boarding
     type: Document
@@ -8955,9 +8967,10 @@ nodes:
     type: Rule
     label: "The team decides its customers' service credits and refunds, within the team pricing limit; central billing issues them"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-decides-service-credits-and-refunds"]
   - id: pt:specification/commercial-results-reporting
     type: Document
@@ -9787,9 +9800,10 @@ nodes:
     type: Rule
     label: "The team owns and oversees its own AI agent, within approved AI standards, and reports its agents' risk"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent"]
   - id: pt:specification/production-ai-agent-oversight
     type: Document
@@ -9841,9 +9855,10 @@ nodes:
     type: Rule
     label: "The team records the third-party and open-source components its product ships, with the Technical Team's tooling"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-records-the-components-its-product-ships"]
   - id: pt:specification/shipped-component-inventory
     type: Document
@@ -10073,9 +10088,10 @@ nodes:
     type: Rule
     label: "The team handles customer data lost or corrupted without a security breach, with Business Support, and reports its actions to Enterprise risk"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-handles-customer-data-loss-without-a-breach"]
   - id: pt:specification/customer-data-loss-handling
     type: Document
@@ -10441,17 +10457,19 @@ nodes:
     type: Rule
     label: "The team designs its own product, using the Technical Team's design methods where they help"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-designs-its-own-product"]
   - id: pt:policy/team-keeps-its-own-product-development-sandboxes
     type: Rule
     label: "The team keeps its own product-development sandboxes, provided in SRE, as non-production environments"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/team-keeps-its-own-product-development-sandboxes"]
   - id: pt:specification/innovation-capture
     type: Document
@@ -10614,17 +10632,19 @@ nodes:
     type: Rule
     label: "Evidence becomes approved knowledge only through the catalog"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog"]
   - id: pt:policy/reference-material-rights-not-assumed
     type: Rule
     label: "Rights to third-party reference material are not assumed; each source's licence is recorded"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/reference-material-rights-not-assumed"]
   - id: pt:specification/rag-source-curation
     type: Document
@@ -10653,9 +10673,10 @@ nodes:
     type: Rule
     label: "The catalog is updated before the product's behaviour changes"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/catalog-updated-before-behavior-changes"]
   - id: pt:specification/delivery-pipeline-operation
     type: Document
@@ -10975,9 +10996,10 @@ nodes:
     type: Rule
     label: "Every rule of the product is classified by its kind, and technical choices are kept apart from business meaning"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/rules-classified-by-kind"]
   - id: pt:specification/bounded-context-mapping
     type: Document
@@ -11162,9 +11184,10 @@ nodes:
     type: Rule
     label: "Domain agents propose; human stewards decide meaning"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/domain-agents-propose-stewards-decide"]
   - id: pt:specification/agent-tool-exposure
     type: Document
@@ -12127,9 +12150,10 @@ nodes:
     type: Rule
     label: "Customer-specific setup is led in Customer onboarding & education, with the integrations in Product engineering and the data migration and environment in DevOps"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education"]
   - id: pt:specification/customer-onboarding
     type: Document
@@ -12588,9 +12612,10 @@ nodes:
     type: Rule
     label: "A launch is ready when each area's minimum list is met"
     props:
-      status: draft
+      status: accepted
       kind: policy
       rule_kind: application-policy
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
     sources: ["pt:catalog/policy/launch-ready-means-minimum-lists-met"]
   - id: pt:specification/marketing-material-compliance-check
     type: Document

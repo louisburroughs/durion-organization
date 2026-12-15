@@ -6,4 +6,4 @@ Rules that must always hold. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
-| [Only the Management Team ends employment](only-management-ends-employment.md) | The decision to terminate employment is reserved to the Management Team. | draft |
+| [Only the Management Team ends employment](only-management-ends-employment.md) | The decision to terminate employment is reserved to the Management Team. | accepted |

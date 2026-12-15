@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-selects-its-own-members
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/member-selection-and-hiring, pt:subdomain/membership-hiring]
 rule_kind: application-policy
@@ -24,7 +25,7 @@ Selecting and hiring a Product Team's members is delegated to that team, within 
 2. Preliminary screening by Business Support is done at the team's request and the team makes the hiring decision.
 3. The selection is a collective decision of the team, so it is made by consensus ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)).
 4. The Management Team approves each hire at intake against specific published conditions of employment only, and does not otherwise substitute its judgment for the team's (Product Team domain map, Decisions from review).
-5. The delegation covers selection and hiring. Employment itself (the employment agreement, pay and benefits, and ending employment) is not delegated to the team.
+5. The delegation covers selection and hiring. The team hands its selection over and the Management Team's Talent acquisition makes the offer. Employment itself (the offer, the employment agreement, pay and benefits, and ending employment) is not delegated to the team.
 
 ## Where it comes from
 
@@ -38,7 +39,7 @@ Point 3 is not stated in one sentence by any source. It follows from the domain 
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: it is a choice of the operating model that a recorded decision could change. The domain maps it cites are themselves `status: draft`.
+A policy, not an invariant: it is a choice of the operating model that a recorded decision could change. The domain maps it cites are themselves `status: draft`.
 
 ## Depends on rules held elsewhere
 

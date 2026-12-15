@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/payment-terms-and-service-suspension, pt:subdomain/pricing-subscriptions]
 rule_kind: application-policy
@@ -14,8 +15,6 @@ sources:
 ---
 
 # Subscription fees are paid by card on file or prepayment; non-payment stops service, and central billing does the stopping
-
-Draft. Not agreed until a steward approves it.
 
 ## Statement
 
@@ -33,7 +32,7 @@ Draft. Not agreed until a steward approves it.
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: Durion's choice of how customers pay and where the stopping of service sits, recorded in a domain map that is itself `status: draft`. A later decision could change it. It states no law.
+A policy, not an invariant: Durion's choice of how customers pay and where the stopping of service sits, recorded in a domain map that is itself `status: draft`. A later decision could change it. It states no law.
 
 ## What this entry does not say
 

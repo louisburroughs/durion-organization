@@ -1,10 +1,11 @@
 ---
 id: mgmt:catalog/invariant/only-management-ends-employment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [mgmt:subdomain/employment-separation, mgmt:capability/employment-agreements]
+graph_nodes: [mgmt:subdomain/employment-separation, mgmt:capability/employment-agreements, mgmt:capability/termination-decision, mgmt:capability/termination-execution]
 rule_kind: invariant
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -13,8 +14,6 @@ sources:
 ---
 
 # Only the Management Team ends employment
-
-Draft. Not agreed until the steward approves it.
 
 The decision to terminate employment is reserved to the Management Team. It sits in Employment & separation, which also carries it out.[^1] A team may remove a member from the team, but not from the company: **team removal does not terminate employment**.[^2]
 

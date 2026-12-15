@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:subdomain/sre, pt:capability/sandbox-environment-provisioning]
 rule_kind: application-policy
@@ -14,8 +15,6 @@ sources:
 ---
 
 # The team keeps its own product-development sandboxes, provided in SRE, as non-production environments
-
-Draft. Not agreed until the steward approves it.
 
 A Product Team develops and tests its product in sandboxes of its own. They are provided in the team's SRE subdomain and are non-production environments.
 
@@ -33,13 +32,13 @@ A Product Team develops and tests its product in sandboxes of its own. They are 
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about where a responsibility sits, which a recorded decision could change. The domain maps cited are themselves `status: draft`. It states no law.
+A policy, not an invariant: a choice about where a responsibility sits, which a recorded decision could change. The domain maps cited are themselves `status: draft`. It states no law.
 
 ## What this entry does not say
 
-- Which data may enter a sandbox, in particular production or customer data. The journey map records the gap (*Providing a development sandbox*, stage 2: "Rules for using production or customer data in sandboxes are not linked"); those rules would come from Business Support's security and privacy policies, and none is stated.
+- How data is masked or made synthetic. That only synthetic or masked data enters a sandbox, and that anything else needs an exception from Business Support's Security policy & risk, is settled (Product Team decisions, Product Development 15).
 - How a sandbox is kept apart from production. The Technical Team's *Non-production isolation* covers only its own sandboxes.
-- Who may use a team's sandbox from outside the team, for example a Technical Team validation (open in the Technical Team's policy).
+- A Technical Team validation may use the team's sandbox at the team's choice (pt3-034); any other use from outside the team is not covered.
 - What a sandbox may cost, and how sandboxes are retired (journey map, *Providing a development sandbox*, stage 4, gap).
 
 ## Governs

@@ -1,10 +1,11 @@
 ---
 id: pt:catalog/policy/team-designs-its-own-product
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [pt:subdomain/product-design-ux, pt:capability/user-experience-design, pt:capability/accessibility-design, pt:capability/usability-testing]
+graph_nodes: [pt:subdomain/product-design-ux, pt:capability/user-experience-design, pt:capability/accessibility-design, pt:capability/usability-testing, pt:capability/product-design-system-upkeep]
 rule_kind: application-policy
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -14,15 +15,13 @@ sources:
 
 # The team designs its own product, using the Technical Team's design methods where they help
 
-Draft. Not agreed until the steward approves it.
-
 The user experience and interface of a product are designed by the product's own team. The Technical Team supplies design methods, reusable design systems and accessibility practice; the team adopts them where they help.
 
 ## Statement
 
 1. **The team designs its own product.** Designing a product's user experience and interface, and keeping the product's own design system, sits in the team's **Product design & UX** subdomain.
 2. **The Technical Team supplies methods, not designs.** The Technical Team supplies design methods, reusable design systems and accessibility practice, in its Design systems & UX practices subdomain. It does not design a Product Team's product.
-3. **Adopted where they help.** The team uses the Technical Team's design methods and systems where they help; they reach the team as an open host service, adopted by demonstrated value, not as an approval the team must obtain.
+3. **Adopted where they help.** The team uses the Technical Team's design methods and systems where they help; they are offered to the team as a published service, which the team adopts for its demonstrated value; the team needs no approval to use them or not.
 
 ## Where it comes from
 
@@ -33,7 +32,7 @@ The user experience and interface of a product are designed by the product's own
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about where a responsibility sits, which a recorded decision could change. The domain maps cited are themselves `status: draft`. It states no law.
+A policy, not an invariant: a choice about where a responsibility sits, which a recorded decision could change. The domain maps cited are themselves `status: draft`. It states no law.
 
 ## What this entry does not say
 
@@ -46,3 +45,4 @@ Draft. A policy, not an invariant: a choice about where a responsibility sits, w
 - [`../capabilities/user-experience-design.md`](../capabilities/user-experience-design.md)
 - [`../capabilities/accessibility-design.md`](../capabilities/accessibility-design.md)
 - [`../capabilities/usability-testing.md`](../capabilities/usability-testing.md)
+- [`../capabilities/product-design-system-upkeep.md`](../capabilities/product-design-system-upkeep.md)

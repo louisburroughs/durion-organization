@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-handles-customer-data-loss-without-a-breach
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/customer-data-loss-handling, pt:subdomain/sre, mgmt:subdomain/enterprise-risk, bss:subdomain/data-governance-stewardship, bss:subdomain/privacy-data-protection]
 rule_kind: application-policy
@@ -16,7 +17,7 @@ sources:
 
 # The team handles customer data lost or corrupted without a security breach, with Business Support, and reports its actions to Enterprise risk
 
-Draft. Not agreed until the steward approves it. Point 2 states Business Support's part and point 3 the Management Team's from the Product Team's side: needs agreement from `bss-data-management-security` and `mgmt-risk-compliance`.
+Point 2 states Business Support's part and point 3 the Management Team's from the Product Team's side: needs agreement from `bss-data-management-security` and `mgmt-risk-compliance`.
 
 ## Statement
 

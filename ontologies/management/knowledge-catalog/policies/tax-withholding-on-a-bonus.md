@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/tax-withholding-on-a-bonus
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/bonus-payout]
 rule_kind: external-constraint
@@ -14,8 +15,6 @@ sources:
 ---
 
 # Tax withholding on a bonus (US federal; Canada federal)
-
-Draft. Not agreed until the steward approves it.
 
 A bonus paid through payroll is wages from which the employer withholds tax, by rules of its own. This entry states only what the research note `mgmt:rag/research-note-bonus-pay-overtime-and-withholding` records (findings 8 to 13). The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State, provincial and local law is not covered.** No rate or amount is given here: they change by year, and the note holds the figures it found.
 

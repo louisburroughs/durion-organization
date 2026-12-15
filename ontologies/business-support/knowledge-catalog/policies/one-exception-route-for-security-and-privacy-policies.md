@@ -1,10 +1,11 @@
 ---
 id: bss:catalog/policy/one-exception-route-for-security-and-privacy-policies
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:subdomain/security-policy-risk, bss:subdomain/privacy-data-protection]
+graph_nodes: [bss:subdomain/security-policy-risk, bss:subdomain/privacy-data-protection, bss:capability/policy-non-conformance-handling]
 rule_kind: application-policy
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Decisions from review, "How are data classified, and do security policies other than runtime access have an exception route? (15 December 2026)")
@@ -12,8 +13,6 @@ sources:
 ---
 
 # Every security and privacy policy has one exception route
-
-Draft. Not agreed until a steward approves it.
 
 The Board decided on 15 December 2026, on questions from the engineering principles, that every security and privacy policy has one exception route.
 
@@ -34,6 +33,6 @@ The Board decided on 15 December 2026, on questions from the engineering princip
 
 ## Related rules
 
-- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team, draft), rule 9: the exception route first set for runtime access.
-- [Security policies are published once, for every team, with help to meet them](security-policies-published-once-for-every-team.md) (Business Support Team, draft), open question 1.
-- [Data is classified in four classes](data-classified-in-four-classes.md) (Business Support Team, draft).
+- [Access to a published ontology at run time](runtime-access-to-a-published-ontology.md) (Business Support Team), rule 9: the exception route first set for runtime access.
+- [Security policies are published once, for every team, with help to meet them](security-policies-published-once-for-every-team.md) (Business Support Team), open question 1.
+- [Data is classified in four classes](data-classified-in-four-classes.md) (Business Support Team).

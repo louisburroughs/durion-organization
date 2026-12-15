@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/above-limit-contract-signature, mgmt:capability/delegated-limit-setting, mgmt:capability/signing-authority-register, mgmt:subdomain/governance]
 rule_kind: application-policy
@@ -15,8 +16,6 @@ sources:
 ---
 
 # Contracts above a delegated signature limit are signed in Governance
-
-Draft. Not agreed until the steward approves it.
 
 1. **Within the limit, a Contract support role signs.** Within a delegated signature limit, the signer is a Contract support role on Governance's list of delegated signatories; the one limit check is made in Signature routing, and Sales receives the signed result.[^6] A team may not sign an external contract above its limit.[^1]
 2. **Above the limit, Governance.** Signing contracts above delegated limits sits in Governance (Strategy & Governance, Management Team). It is a reserved decision of the Management Team.[^2]
@@ -32,7 +31,7 @@ Draft. Not agreed until the steward approves it.
 
 - The values of the delegated signature limits are not defined (operating model, "To define"; `CLAUDE.md`, Known gaps). Until they are, no contract can be tested against one.
 - Who on the list signs which kind of contract, and what the review tests, are not recorded.
-- Which contracts need the board's approval before signature depends on Delaware (US) law and the corporate documents, neither of which is in the RAG; no rule is stated here. Canada is not covered.
+- *Partly settled* (S&G 1, S&G 9): a company-level transaction or a product sale is signed only on the board's resolution and any required vote. What Delaware law (US) requires beyond that is not in the RAG. Canada is not covered.
 - The other limits Governance sets (outside buying, team pricing) are not stated here; this entry covers signature only.
 
 [^1]: `mgmt:rag/organizational-operating-model`, Product Teams and decision rights (evidence, a working draft): a team may not "sign external contracts above delegated limits".

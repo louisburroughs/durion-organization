@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/employment-and-payroll-records-kept
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/employee-record-keeping, mgmt:capability/payroll-processing]
 rule_kind: external-constraint
@@ -30,8 +31,6 @@ sources:
 ---
 
 # Employment and payroll records an employer must keep (US federal; Canada federal)
-
-Draft. Not agreed until the steward approves it.
 
 Federal law fixes what an employer records about each employee and each payment, for at least how long, and that the records can be produced for inspection. This entry states only what the research notes `mgmt:rag/research-note-employee-records-and-benefits` ("records note") and `mgmt:rag/research-note-payroll-setup-and-withholding` ("payroll note") record. The notes paraphrase their sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State and provincial law is not covered.** No retention period is given here as a figure: the notes hold the periods, per rule.
 
@@ -64,4 +63,4 @@ Federal law fixes what an employer records about each employee and each payment,
 - The rules on separate medical files and several periods depend on headcount, which is not recorded.
 - How the "records in Canada" rule applies to an employer with no place of business in Canada was not found. Needs agreement from `bss-data-management-security` on where records are hosted.
 - No US federal source fetched sets general rules on who may see a personnel file.
-- The record sits in Employment & separation while the HR/payroll system's data sits in Payroll & benefits (employee record keeping entry, open question 3): which capability keeps which of these records is not decided.
+- The employee record is in the HR/payroll system: Payroll & benefits owns its data and Employment & separation records employment facts (Human Resources 9). Which of the records in points 1 to 7 each keeps is not listed.

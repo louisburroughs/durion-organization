@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/bonus-payout]
 rule_kind: external-constraint
@@ -16,8 +17,6 @@ sources:
 ---
 
 # A bonus and the regular rate of pay for overtime (US federal)
-
-Draft. Not agreed until the steward approves it.
 
 Under the US Fair Labor Standards Act a bonus can change what is owed for overtime hours already worked, because overtime is a multiple of the "regular rate" and the regular rate includes most bonuses. This entry states only what the research note `mgmt:rag/research-note-bonus-pay-overtime-and-withholding` records (findings 1 to 7). The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State law is not covered.** No multiple, number of hours or percentage is given here: the note holds them.
 

@@ -1,14 +1,17 @@
 ---
 id: bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes:
   - bss:domain/marketing-analytics-enablement
   - bss:capability/analytics-method-library
   - bss:capability/goal-and-measure-setting-methods
   - bss:capability/market-and-competitor-research-methods
+  - bss:capability/marketing-method-library
+  - bss:capability/reporting-standards-definition
 rule_kind: application-policy
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -20,9 +23,9 @@ sources:
 
 # Marketing and analytics: methods and training only
 
-Marketing & Analytics Enablement supplies methods and training. Product Teams, and the Management Team, produce their own marketing and their own analytics. Supplying a method produces no team's marketing, research or analysis, sets no goal, measure or target for a team, and is never a routine approval of what a team does with the method.
+Methods and training for marketing and analytics sit in Marketing & Analytics Enablement. Product Teams, and the Management Team, produce their own marketing and their own analytics. Supplying a method produces no team's marketing, research or analysis, sets no goal, measure or target for a team, and is never a routine approval of what a team does with the method.
 
-This is a draft. It restates recorded text and is not agreed until the steward approves it.
+It restates recorded text.
 
 ## Where it is recorded
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/obligations-published-once-for-every-domain
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:subdomain/compliance, mgmt:capability/obligations-register-publication]
 rule_kind: application-policy
@@ -15,8 +16,6 @@ sources:
 ---
 
 # Obligations are published once, for every domain
-
-Draft. Not agreed until the steward approves it.
 
 The legal and regulatory obligations that bind the corporation, and the controls that meet them, are published in one place, once, in a stable versioned form that every domain uses as it is.
 

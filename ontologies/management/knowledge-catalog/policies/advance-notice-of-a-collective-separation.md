@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/advance-notice-of-a-collective-separation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/collective-separation-measures]
 rule_kind: external-constraint
@@ -17,8 +18,6 @@ sources:
 ---
 
 # Advance notice of a collective separation (US federal; Canada federal)
-
-Draft. Not agreed until the steward approves it.
 
 US federal law (the WARN Act) requires a covered employer to give written notice, a set time ahead, before a plant closing or a mass layoff. This entry states only what the research note `mgmt:rag/research-note-workforce-reduction-notice` records. The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State and provincial law is not covered.** No headcount, share, number of days or amount is given here: the note holds them (findings 1 to 12).
 
@@ -51,7 +50,7 @@ US federal law (the WARN Act) requires a covered employer to give written notice
 - How "single site" reads for a fully remote workforce is not settled by the text fetched (note, Gaps). Until it is, whether a measure reaches the numbers in point 2 at any one site cannot be said. The work-location record sits in Employment & separation; whether it holds a home base or a site that assigns work is not recorded.
 - State "mini-WARN" laws and Canadian provincial group-termination rules were not researched; the US states where people work are not listed.
 - Individual termination notice and severance under the Canada Labour Code were not researched.
-- The collective separation measures contract takes the notice and reporting obligations from Compliance as published for each place people work and states no law itself (its "Rules enforced" says no external constraint is enforced). It has not been brought into line with this entry; whether the specification's outcome changes is for the steward.
+- The collective separation measures contract takes the notice and reporting obligations from Compliance as published for each place people work and states no law itself (its "Rules enforced" says no external constraint is enforced). Advance notice is a precondition of a collective measure (Human Resources 3), so the contract's outcome changes; it has not been brought into line.
 - Who gives a notice that goes outside the company (Employment & separation or Compliance) is not decided (collective separation measures entry, open question 8). Needs agreement from `mgmt-risk-compliance`.
 - No employee representation is recorded for Durion, so to whom the notice in point 4 would go beyond each affected employee is open.
 - Beyond the US and Canada the note researched nothing: collective-redundancy consultation is national law there.

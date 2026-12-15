@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/management-member-complaint-intake, mgmt:subdomain/governance, mgmt:subdomain/employment-separation]
 rule_kind: application-policy
@@ -12,8 +13,6 @@ sources:
 ---
 
 # Complaints about Management Team members are received in Governance
-
-Draft. Not agreed until the steward approves it.
 
 1. **Governance receives them.** A complaint about a Management Team member is received in Governance.[^1]
 2. **Reports about Governance go to Human Resources.** A report about Governance itself is not received in Governance; Human Resources takes it.[^1]
@@ -28,8 +27,8 @@ Draft. Not agreed until the steward approves it.
 
 ## Open questions
 
-- Who receives a complaint in Governance (a role question, parked: Management domain map, open question 7).
-- A complaint about several members, some at C-level and some below, is not modelled.
+- *Settled* (S&G 14): a complaint is received in Governance through the Corporate secretary role.
+- *Settled* (S&G 14): a complaint about several members, some at C-level and some below, goes wholly to the board.
 - How a C-level executive steps out of a decision about a peer is not modelled.
 - Whether "by default" in item 3 allows any route other than the board's external investigator, and when, is not recorded.
 

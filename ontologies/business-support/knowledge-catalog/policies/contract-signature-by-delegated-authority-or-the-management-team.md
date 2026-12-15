@@ -1,21 +1,20 @@
 ---
 id: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/delegated-contract-signatory
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:subdomain/contract-support, bss:capability/contract-drafting, bss:capability/contract-negotiation-support, bss:capability/contract-ending-and-transfer-support, bss:capability/signature-routing]
+graph_nodes: [bss:subdomain/contract-support, bss:capability/contract-drafting, bss:capability/contract-negotiation-support, bss:capability/contract-ending-and-transfer-support, bss:capability/signature-routing, bss:capability/delegated-contract-signing]
 rule_kind: application-policy
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md, ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md, ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md]
 ---
 
 # Contract support prepares; a contract is signed under delegated authority within the limits, and by the Management Team above them
 
-Draft. Not agreed until a steward approves it.
-
 1. **Contract support prepares.** Drafting and negotiating customer, partner and vendor contracts sits in Contract support. Drafting, negotiating or preparing a document binds nobody.
-2. **Within the delegated limits,** a contract is signed under the delegated authority.
-3. **Above the delegated limits,** a contract goes to the Management Team for signature.
+2. **Within the delegated authority,** a contract is signed under it: a purchase within the delegated signature limit, or a customer contract with the team's approval on the standard terms (point 5).
+3. **Outside the delegated authority,** a contract goes to the Management Team for signature: a purchase above the limit, a contract on non-standard terms, and every contract with no purchase (point 5).
 4. **The limits are the Management Team's.** The Management Team sets the limit for delegated signature; Business Support publishes it in the service catalog.
 5. **Form of the delegated signature limit, and one check with a rule per contract type** (The Board, third open register, P-31, 10 December 2026; K-17; fourth open register, bss4-050, confirmed by The Board as C-01 A and C-02 A, 11 December 2026; draft). Signature routing stays the one check every contract passes (Legal 1), with a different rule for each type:
    1. **Purchase contracts** (vendor contracts, and partner contracts where Durion pays). The delegated signature limit applies: a contract may be signed under the delegated authority when it is within the outside-buying limit (one purchase up to 10% of the team's approved yearly budget), runs 12 months or less, and is on standard terms (P-31). Its value is measured as P-62 measures a customer contract: the total payable over the committed term, one-off and recurring fees together, after discounts; a contract with no fixed term counts 12 months of fees. Terms outside the published standard terms go to the Management Team whatever the value (P-31: a purchase not on standard terms is outside the delegated limit). The Management Team sets an upper dollar cap at the first operating budget; until then no dollar figure applies.
@@ -23,7 +22,7 @@ Draft. Not agreed until a steward approves it.
    3. **Partner contracts with no purchase, and other contracts** (NDAs, research agreements, settlements). No delegated limit applies; they go to the Management Team for signature. Until a rule says otherwise, the delegated signatory signs none of them, a standard NDA included; no recorded limit covers contracts with no value (C-02 A).
 
    The percentages are `mgmt-strategy-governance`'s proposal, accepted by The Board; no source is stated for them.
-6. **How a customer contract is measured against the limit** (The Board, third open register, P-62 and P-63, pt3-067; draft). Its value is the total over the committed term, after discounts. A contract with terms outside the published standard terms (liability, indemnity, extra credits, termination rights) goes higher whatever its value. A negotiated discount counts as price against the team pricing limit; a non-price term counts against the signature limit.
+6. **Standard terms and negotiated discounts on a customer contract** (The Board, third open register, P-62 and P-63, pt3-067; as narrowed by K-17 and C-01 A; draft). A customer contract's value is not checked against the delegated signature limit. A contract with terms outside the published standard terms (liability, indemnity, extra credits, termination rights) goes to the Management Team whatever its value. A negotiated discount counts as price against the team pricing limit.
 7. **Results on record before a team signs its own vendor contract within its limits** (The Board, third open register, P-11, bss3-058; draft). Four results: Compliance's screening of the vendor, always; the vendor security check, where the vendor will receive personal or restricted data; the privacy check, where the contract involves personal data; and any legal obligation the obligations register lists for that kind of contract. Trade advice is needed only where Contract support raised a trade question. Each result is checked only for being on record, never judged. No supplier-risk result is needed on this route (open point 2, 9 December 2026).
 8. **Results on record before signature, for the other contract types** (The Board, fourth open register, P-13, bss4-067, 11 December 2026; draft). Each type has its own short list, and each result is only checked for being on record, never judged.
    - *Customer contract:* Compliance's sanctions screening of the customer; the privacy check, where Durion will process personal data for the customer; any obligation the obligations register lists for customer contracts.

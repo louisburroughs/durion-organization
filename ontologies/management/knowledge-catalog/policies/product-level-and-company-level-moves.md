@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/product-level-and-company-level-moves
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/product-sale-and-spin-off, mgmt:capability/corporate-restructuring-and-transactions, mgmt:subdomain/product-portfolio-management, mgmt:subdomain/strategy]
 rule_kind: application-policy
@@ -12,8 +13,6 @@ sources:
 ---
 
 # Product-level moves sit in Product portfolio management, company-level ones in Strategy
-
-Draft. Not agreed until the steward approves it.
 
 1. **Product-level moves.** Selling or spinning off a product sits in Product portfolio management.[^1]
 2. **Company-level moves.** Company-level restructuring, mergers, acquisitions and exit sit in Strategy.[^2]
@@ -28,7 +27,7 @@ Draft. Not agreed until the steward approves it.
 ## Open questions
 
 - Where the line falls for a move that concerns several products, or most of the company's products, at once.
-- Which of these moves need the board's approval or a shareholder vote. That depends on Delaware (US) law and the corporate documents, neither of which is in the RAG; no rule is stated here.
+- *Settled* (S&G 1, S&G 9): the board approves both kinds of move, which are signed only on its resolution and any required vote. What Delaware law (US) requires is not in the RAG.
 - Strategy & Governance is one domain (shared kernel), so a move that turns out to be of the other kind passes between the two subdomains without an agreed message; whether one is wanted is not recorded.
 
 [^1]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who owns restructuring, mergers, acquisitions and exit?"; Product portfolio management row ("selling or spinning off a product").

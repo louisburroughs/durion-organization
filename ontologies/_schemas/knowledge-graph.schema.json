@@ -1058,6 +1058,10 @@
           ],
           "title": "Rule Kind",
           "type": "string"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
         }
       },
       "title": "RuleProps",

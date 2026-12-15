@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-15
+
+- Approval round 5a: this catalog's 10 policies accepted (`status: accepted`, `version: 1.0.0`, a steward role and a `decision` field naming the Management domain map row of 15 December 2026); open questions stay open. Ledger: `ontologies/management/domain-models/reviews/approval/round-5a-rules/ROUND-5A.md`.
+
 ## 2026-12-10
 
 - The Board's confirmations of 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md`) carried through for this team (step 3, `ontologies/management/domain-models/reviews/open-register-2/confirm-apply/stage3-technical.md`): 71 error codes retired in `contracts/errors.md` (70 `tech.undecided.*` codes whose question a recorded decision answers, confirmed by their owning agents, and `tech.declined.too-few-members-to-select`; rows kept and marked retired), two draft codes added (`tech.declined.tool-or-method-demonstrated-in-adoption-support`, `tech.declined.generator-check-sits-in-mcp-tool-generation`), the meanings or "Raised by" of five codes widened and one narrowed, 75 competency-question lines flagged for retest, the glossary term "Coverage measurement" reworded; the contracts and tool designs of the owning agents' step 2 were changed in the same piece of work.

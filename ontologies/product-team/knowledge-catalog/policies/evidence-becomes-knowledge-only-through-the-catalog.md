@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:subdomain/knowledge-acquisition-practitioner-research, pt:subdomain/catalog-stewardship-change-control, pt:capability/rag-source-curation]
 rule_kind: application-policy
@@ -15,8 +16,6 @@ sources:
 ---
 
 # Evidence becomes approved knowledge only through the catalog
-
-Draft. Not agreed until the steward approves it.
 
 What the team gathers into its RAG, and what practitioner research finds, is evidence. It becomes the product's approved knowledge only when it is approved into the knowledge catalog; nothing else turns it into a rule.
 
@@ -31,15 +30,11 @@ What the team gathers into its RAG, and what practitioner research finds, is evi
 - Product Team context map, section 1: "Knowledge acquisition & practitioner research | Catalog stewardship & change control | evidence | Evidence becomes approved knowledge only through the catalog" (`ontologies/product-team/domain-models/context-map.md`).
 - Product ontology guidelines, rule 2 (*Established*): "The catalog is authoritative; RAG is evidence. Research findings never become policy on their own." Guide 3, "Evidence is not policy" (*Established*): an agent cannot act on RAG as a rule.
 - Operating model (a working draft, evidence and not policy): "The RAG corpus is reference evidence; the catalog is the accepted product interpretation"; "Research findings are evidence, not automatically policy."
+- FINAL-SET pt-006: a withdrawn source never changes evidence already handed over; the withdrawal is noted in Catalog version history and entries citing it go to rule correctness review.
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about how the team's knowledge gains authority, which a recorded decision could change. The guidelines are themselves a draft approved by no Management Team decision recorded here. It states no law.
-
-## What this entry does not say
-
-- Who approves meaning into the catalog: the Catalog steward alone or the team by consensus (Product Team glossary, "Approved catalog"; gap in `pt:journey/meaning-approval`, stage 4).
-- What happens to an approved entry whose evidence is later withdrawn (gap in the journey *Bringing a reference source into the RAG and keeping it current*, stage 6).
+A policy, not an invariant: a choice about how the team's knowledge gains authority, which a recorded decision could change. The guidelines are themselves a draft approved by no Management Team decision recorded here. It states no law.
 
 ## Governs
 

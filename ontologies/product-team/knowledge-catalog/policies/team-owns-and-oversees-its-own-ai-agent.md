@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/production-ai-agent-oversight, pt:subdomain/sre]
 rule_kind: application-policy
@@ -16,8 +17,6 @@ sources:
 ---
 
 # The team owns and oversees its own AI agent, within approved AI standards, and reports its agents' risk
-
-Draft. Not agreed until the steward approves it.
 
 The product's AI agent in production is the Product Team's own: the team oversees it and answers for its risk. The standards it is overseen within come from outside the team.
 
@@ -36,13 +35,13 @@ The product's AI agent in production is the Product Team's own: the team oversee
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about where a responsibility sits, which a recorded decision could change. The domain maps cited are themselves `status: draft`. The approved AI standards are a constraint the team accepts as it is (context-map design principle 3), but none is written. The backup and recovery part of the first decision is a separate matter and is not restated here.
+A policy, not an invariant: a choice about where a responsibility sits, which a recorded decision could change. The domain maps cited are themselves `status: draft`. The approved AI standards are a constraint the team accepts as it is (context-map design principle 3), but none is written. The backup and recovery part of the first decision is a separate matter and is not restated here.
 
 ## What this entry does not say
 
 - What the AI standards require: none is proposed or approved in the repository.
-- When the agent is halted automatically, and who agrees that it may return to service after a halt (gap, `pt:journey/ai-agent-misbehaviour`, stage 5).
-- What an agent risk report contains, how often it is made, and which role makes it.
+- When the agent is halted automatically (gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Its return after a halt is settled elsewhere (Product Team decisions, Product Development 5 and R-35).
+- What an agent risk report contains and how often it is made (the role that sends it is settled by R-26).
 - How long the agent's logs and action trail are kept: the retention schedule and legal holds reach "AI agent logs" ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)), and no period is written.
 - Any law on AI systems (US federal or state, Canada): none is in the RAG.
 

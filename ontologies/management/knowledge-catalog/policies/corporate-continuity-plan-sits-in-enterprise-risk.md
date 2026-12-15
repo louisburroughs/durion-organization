@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/continuity-and-emergency-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/corporate-continuity-planning, mgmt:subdomain/enterprise-risk, mgmt:subdomain/standards]
 rule_kind: application-policy
@@ -11,8 +12,6 @@ sources:
 ---
 
 # The corporate continuity plan sits in Enterprise risk
-
-Draft. Not agreed until the steward approves it.
 
 Business continuity is split in two: the corporation's own continuity plan, and each product's backup and recovery.
 

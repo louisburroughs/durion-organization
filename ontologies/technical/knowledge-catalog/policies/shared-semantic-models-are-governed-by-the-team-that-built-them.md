@@ -1,10 +1,11 @@
 ---
 id: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [tech:subdomain/shared-semantic-model-registry, tech:capability/shared-model-adoption-support]
+graph_nodes: [tech:subdomain/shared-semantic-model-registry, tech:capability/shared-model-adoption-support, tech:capability/semantic-model-registration, tech:capability/model-adoption-record, tech:capability/shared-model-fault-notification]
 rule_kind: application-policy
 sources:
   - ontologies/technical/domain-models/domain-map.md
@@ -14,8 +15,6 @@ sources:
 ---
 
 # Shared semantic models are governed by the team that built them; the Technical Team keeps the registry
-
-Draft. Not agreed until a steward approves it.
 
 A semantic model shared through the registry stays governed by the team that built it. The Technical Team keeps the registry and helps other teams find and adopt models in it; it does not govern the models.
 
@@ -35,7 +34,7 @@ A semantic model shared through the registry stays governed by the team that bui
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a recorded choice about where a responsibility sits, which a later decision could change. The domain maps it cites are themselves `status: draft`. It states no law.
+A policy, not an invariant: a recorded choice about where a responsibility sits, which a later decision could change. The domain maps it cites are themselves `status: draft`. It states no law.
 
 ## Not settled by this rule
 
@@ -48,3 +47,6 @@ Draft. A policy, not an invariant: a recorded choice about where a responsibilit
 ## Governs
 
 - [`../capabilities/shared-model-adoption-support.md`](../capabilities/shared-model-adoption-support.md)
+- [`../capabilities/semantic-model-registration.md`](../capabilities/semantic-model-registration.md)
+- [`../capabilities/model-adoption-record.md`](../capabilities/model-adoption-record.md)
+- [`../capabilities/shared-model-fault-notification.md`](../capabilities/shared-model-fault-notification.md)

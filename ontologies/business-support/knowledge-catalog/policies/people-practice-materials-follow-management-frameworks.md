@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/people-practice-materials-follow-management-frameworks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/people-practice-training-materials, bss:capability/role-and-pay-framework-alignment]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 ---
 
 # People-practice training and materials follow the Management Team's role and pay frameworks
-
-Draft. Not agreed until a steward approves it.
 
 Training and materials on hiring, interviewing, onboarding and feedback are aligned with the Management Team's role and pay frameworks. The frameworks are the Management Team's; Business Support applies them and does not set or reword them.
 
@@ -30,5 +29,4 @@ It is a choice recorded in a draft domain map and could be changed by decision. 
 
 ## Open questions
 
-1. No agreed message tells People Enablement when a framework changes (recorded as a gap in `bss:journey/framework-or-law-change-realignment`).
-2. Whether the screening guides, which "follow the same practices teams are trained in" (context map, section 1), are covered by this policy in the same words is not stated.
+1. Whether the screening guides, which "follow the same practices teams are trained in" (context map, section 1), are covered by this policy in the same words is not stated.

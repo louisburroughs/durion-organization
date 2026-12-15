@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/product-cover-arrangement, mgmt:subdomain/product-portfolio-management]
 rule_kind: application-policy
@@ -15,13 +16,11 @@ sources:
 
 # Cover for a product whose team cannot run it is arranged case by case in Product portfolio management
 
-Draft. Not agreed until the steward approves it.
-
 When a Product Team cannot run its product, the Management Team arranges cover, case by case, from whoever is available. Arranging it sits in Product portfolio management.
 
 1. **The Management Team arranges cover** for a product whose Product Team cannot run it.[^1] The Product Team domain map lists it among what is reserved to the Management Team in an emergency.[^2]
 2. **Case by case, from whoever is available.** There is no standing operator.[^1]
-3. **The Technical Team still runs nothing in production.** Cover does not make the Technical Team the product's operator.[^1] Whether a Technical Team member may step in as an individual is not decided (see Open questions).
+3. **The Technical Team still runs nothing in production.** Cover does not make the Technical Team the product's operator.[^1] A Technical Team member covers only by joining the team (S&G 11).
 4. **It sits in Product portfolio management.**[^3]
 5. **The cover goes out to the team.** The context maps carry "Cover for a product whose team cannot run it" from Product portfolio management to the Product Team's Product succession & continuity.[^4]
 
@@ -36,7 +35,6 @@ When a Product Team cannot run its product, the Management Team arranges cover, 
 ## Open questions
 
 - What "cannot run its product" means, and who reports it when no member of the team is available (gap at stage 1 of `mgmt:journey/product-cover-arrangement`).
-- Whether Technical Team members may provide cover as individuals (gap at stage 3 of the same journey).
 - Whether arranging cover is reserved only in an emergency (Product Team domain map) or also outside one (Management domain map, which names no emergency); and whether it waits for Enterprise risk's decision on whether the situation is a declared emergency (stage 2 of the same journey).
 - Where the people who step in may come from (inside Durion only, or outside), and on what terms.
 

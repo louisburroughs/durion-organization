@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/financial-fraud-controls, mgmt:subdomain/accounting-financial-reporting, mgmt:subdomain/compliance]
 rule_kind: application-policy
@@ -12,8 +13,6 @@ sources:
 ---
 
 # Finance operates the fraud controls under Compliance's strategy
-
-Draft. Not agreed until the steward approves it.
 
 The strategy against financial fraud and the controls that carry it out sit in two different domains. The strategy says what is to be prevented and detected; the controls are operated where the money moves.
 

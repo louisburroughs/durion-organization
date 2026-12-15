@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/who-may-request-a-legal-hold
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:subdomain/records-management-retention, bss:capability/legal-hold-handling]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/ma
 ---
 
 # Who may request a legal hold
-
-Draft. Not agreed until a steward approves it.
 
 A legal hold is requested directly from Records management & retention by Business Support's Legal domain, by the Management Team's Disputes & claims, or by the Management Team's Compliance. Tax & statutory filings requests a hold through Compliance.
 
@@ -36,7 +35,7 @@ It is a recorded decision about which subdomains may make a request. A later dec
 
 ## Related rules
 
-- [The retention schedule and legal holds reach everything Durion holds](retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): how far a hold reaches and where it is carried out.
+- [The retention schedule and legal holds reach everything Durion holds](retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team): how far a hold reaches and where it is carried out.
 
 ## Open questions
 

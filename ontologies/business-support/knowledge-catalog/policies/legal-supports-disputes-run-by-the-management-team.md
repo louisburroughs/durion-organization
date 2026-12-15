@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/policy/legal-supports-disputes-run-by-the-management-team
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [bss:capability/dispute-case-support, bss:subdomain/regulatory-compliance-advisory]
 rule_kind: application-policy
@@ -10,8 +11,6 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 ---
 
 # The Legal domain supports a dispute; the Management Team runs it
-
-Draft. Not agreed until a steward approves it.
 
 Business Support's Legal domain does not run disputes and litigation. The Management Team owns them as an activity for the corporation, in Disputes & claims. Legal keeps advising Product Teams and supports the case.
 

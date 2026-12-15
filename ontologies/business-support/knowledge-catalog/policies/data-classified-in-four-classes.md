@@ -1,10 +1,11 @@
 ---
 id: bss:catalog/policy/data-classified-in-four-classes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [bss:subdomain/data-governance-stewardship, bss:subdomain/privacy-data-protection]
+graph_nodes: [bss:subdomain/data-governance-stewardship, bss:subdomain/privacy-data-protection, bss:capability/data-classification]
 rule_kind: application-policy
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Decisions from review, "How are data classified, and do security policies other than runtime access have an exception route? (15 December 2026)")
@@ -12,8 +13,6 @@ sources:
 ---
 
 # Data is classified in four classes: Public, Internal, Confidential and Restricted
-
-Draft. Not agreed until a steward approves it.
 
 The Board decided on 15 December 2026, on questions from the engineering principles, that Business Support adopts a four-class data classification.
 
@@ -34,5 +33,5 @@ The Board decided on 15 December 2026, on questions from the engineering princip
 
 ## Related rules
 
-- [Security policies are published once, for every team, with help to meet them](security-policies-published-once-for-every-team.md) (Business Support Team, draft), point 6: no payment card data.
-- [One exception route for every security and privacy policy](one-exception-route-for-security-and-privacy-policies.md) (Business Support Team, draft).
+- [Security policies are published once, for every team, with help to meet them](security-policies-published-once-for-every-team.md) (Business Support Team), point 6: no payment card data.
+- [One exception route for every security and privacy policy](one-exception-route-for-security-and-privacy-policies.md) (Business Support Team).

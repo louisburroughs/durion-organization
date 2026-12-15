@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/policy/team-keeps-its-customer-contract-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [pt:capability/customer-contract-register, pt:subdomain/sales-customer-contracts]
 rule_kind: application-policy
@@ -33,7 +34,7 @@ What a Product Team owes a customer after a contract is signed is the team's own
 
 ## Standing of this entry
 
-Draft. A policy, not an invariant: a choice about where a responsibility and a record sit, which a recorded decision could change. The domain maps cited are themselves `status: draft`. Point 3's second half ("they keep no record of their own") is a reading of "read from it", marked *Proposed*.
+A policy, not an invariant: a choice about where a responsibility and a record sit, which a recorded decision could change. The domain maps cited are themselves `status: draft`. Point 3's second half ("they keep no record of their own") is a reading of "read from it", marked *Proposed*.
 
 ## What this entry does not say
 

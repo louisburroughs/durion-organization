@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/payroll-tax-withholding, mgmt:capability/payroll-processing]
 rule_kind: external-constraint
@@ -27,8 +28,6 @@ sources:
 ---
 
 # Payroll tax withholding for a new employee (US federal; Canada federal)
-
-Draft. Not agreed until the steward approves it.
 
 An employer must withhold payroll taxes from a new employee's pay from the first wage payment, on the certificate the employee gives or, without one, on the default the law sets. This entry states only what the research note `mgmt:rag/research-note-payroll-setup-and-withholding` records. The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State, provincial and local law is not covered.** No rate, wage limit or threshold is given here: they change by year.
 
@@ -58,7 +57,7 @@ An employer must withhold payroll taxes from a new employee's pay from the first
 
 - State and local income tax withholding, state unemployment tax and state registration are not covered; the US states where people work are not listed.
 - Whether Durion already holds an Employer Identification Number is not in the repository.
-- Points 7 and 8 (US) concern deposits, returns and registration: whether they sit in Payroll & benefits or in Tax & statutory filings is not decided (payroll tax withholding entry, open questions 2 and 6). Needs agreement from `mgmt-finance-investor-relations`.
-- The payroll tax withholding contract still treats a missing withholding fact as undecided (`mgmt.undecided.withholding-facts-not-given`); points 3 (US) and 3 (Canada) give a federal default. Whether the specification's outcome changes is for the steward.
+- Registration for payroll taxes and the payroll returns sit in Payroll & benefits; every other tax registration sits in Statutory financial filing (Human Resources 7; Finance & Investor Relations 12). Payroll taxes are remitted on time even when a payment fails (Human Resources 14). Whether the Employer Identification Number counts as a payroll-tax registration is not recorded.
+- The federal default withholding when no certificate is given sits in Payroll & benefits (Human Resources 7); the contract still treats it as undecided (`mgmt.undecided.withholding-facts-not-given`) and needs bringing into line.
 - What applies to a US employer with no establishment in Canada that employs a Canadian resident was not verified (note, finding 27 and Gaps).
 - The detailed rules for an electronic Form W-4 system were named by the source but not read.

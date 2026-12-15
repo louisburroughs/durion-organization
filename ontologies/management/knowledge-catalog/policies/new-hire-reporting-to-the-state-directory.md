@@ -1,10 +1,11 @@
 ---
 id: mgmt:catalog/policy/new-hire-reporting-to-the-state-directory
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
-graph_nodes: [mgmt:capability/payroll-processing, mgmt:capability/employee-record-keeping]
+graph_nodes: [mgmt:capability/payroll-processing]
 rule_kind: external-constraint
 sources:
   - mgmt:rag/research-note-payroll-setup-and-withholding
@@ -13,8 +14,6 @@ sources:
 ---
 
 # Every new hire is reported to the State Directory of New Hires (US federal)
-
-Draft. Not agreed until the steward approves it.
 
 US federal law requires an employer to report each newly hired employee to the directory of new hires of the state where the employee works. This entry states only what the research note `mgmt:rag/research-note-payroll-setup-and-withholding` records (findings 14 and 15). The note paraphrases its sources as read through a fetch summary: check the wording against the source before anything is built on a point. **State law is not covered**, and each state's own deadline and format are set by the state. No figure is given here.
 
@@ -37,7 +36,7 @@ Neither research note records a Canadian federal counterpart of this report.
 
 ## Open questions
 
-- No capability names new-hire reporting, and no context-map row connects Payroll & benefits or Employment & separation to a state agency. Where the report sits is not decided; this entry lists the two capabilities the note says it bears on (payroll processing and employee record keeping) and decides nothing.
+- State new-hire reporting sits in Payroll & benefits, and Compliance publishes the obligations (Human Resources 7). No capability names it yet, and no context-map row connects Payroll & benefits to a state agency.
 - Whether Durion uses the multistate designation is not decided.
 - Each state's deadline, format and penalty are not covered; the US states where people work are not listed.
 - The federal Office of Child Support Services guidance is on a host that is not allow-listed; only the statute was read.

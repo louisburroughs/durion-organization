@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5a (policies and invariants)"
 supersedes:
 graph_nodes: [mgmt:capability/tmlu-procedure-stewardship, mgmt:subdomain/governance, mgmt:subdomain/employment-separation]
 rule_kind: application-policy
@@ -17,14 +18,14 @@ sources:
 
 # The TMLU procedures, and the original TMLUs for termination cases, sit in Governance
 
-Draft. Not agreed until the steward approves it. It states the Management Team's side of [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team), point 3, which asked for this agreement.
+It states the Management Team's side of [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team), point 3, which asked for this agreement.
 
 1. **The procedures.** The TMLU procedures sit in Governance (Strategy & Governance, Management Team).[^1]
 2. **One framework.** The same TMLU framework applies to every team.[^2]
 3. **Out to Business Support.** The TMLU procedures go from Governance to Business Support's TMLU facilitation, which facilitates TMLUs under them.[^3]
 4. **Originals for termination cases only.** Governance holds the original TMLUs for cases that lead to termination. Teams keep their own TMLU records otherwise.[^4]
 5. **To the termination case.** A termination case draws on the original TMLU: the original goes from Governance to Employment & separation.[^5]
-6. **From the member's own team, only when the case starts.** Each team keeps its own originals, Product Teams and Business Support included; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it.[^6]
+6. **From the member's own team, only when the case starts.** Each team keeps its own originals, Product Teams and Business Support included; Governance receives an original only when a termination case starts, from the member's team, and it is stored in Governance.[^6]
 
 ## Classification
 
