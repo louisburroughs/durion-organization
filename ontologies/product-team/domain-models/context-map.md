@@ -30,7 +30,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **Go-to-Market**
 
-<a href="diagrams/subdomain-links-go-to-market.svg"><img src="diagrams/subdomain-links-go-to-market.svg" alt="Product Team subdomain links of Go-to-Market: 4 links among its 4 subdomains and 17 links with 10 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-go-to-market.svg"><img src="diagrams/subdomain-links-go-to-market.svg" alt="Product Team subdomain links of Go-to-Market: 4 links among its 4 subdomains and 18 links with 10 subdomains of other domains" width="100%"></a>
 
 **Customer Experience**
 
@@ -42,15 +42,15 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 
 **Management**
 
-<a href="diagrams/subdomain-links-management.svg"><img src="diagrams/subdomain-links-management.svg" alt="Product Team subdomain links of Management: 4 links among its 4 subdomains and 19 links with 13 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-management.svg"><img src="diagrams/subdomain-links-management.svg" alt="Product Team subdomain links of Management: 5 links among its 4 subdomains and 21 links with 14 subdomains of other domains" width="100%"></a>
 
 **Finance**
 
-<a href="diagrams/subdomain-links-finance.svg"><img src="diagrams/subdomain-links-finance.svg" alt="Product Team subdomain links of Finance: 1 link among its 3 subdomains and 18 links with 11 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-finance.svg"><img src="diagrams/subdomain-links-finance.svg" alt="Product Team subdomain links of Finance: 1 link among its 3 subdomains and 20 links with 12 subdomains of other domains" width="100%"></a>
 
 **Product Evolution**
 
-<a href="diagrams/subdomain-links-product-evolution.svg"><img src="diagrams/subdomain-links-product-evolution.svg" alt="Product Team subdomain links of Product Evolution: 2 links among its 4 subdomains and 25 links with 13 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-product-evolution.svg"><img src="diagrams/subdomain-links-product-evolution.svg" alt="Product Team subdomain links of Product Evolution: 2 links among its 4 subdomains and 26 links with 14 subdomains of other domains" width="100%"></a>
 <!-- /generated-diagrams:subdomain-links -->
 
 | From | To | What flows | Why |
@@ -150,6 +150,10 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Profit participation allocation | Local innovation | Trial funding: the R&D share committed to a trial once a profit share exists | Open register decision pt-093 |
 | Team budget & P&L | Local innovation | Trial funding: the operating budget committed to a trial until a profit share exists | Open register decision pt-093 |
 | Sales & customer contracts | Customer success & accounts | Customers' notice contacts, read from the customer contract register, for delivering an approved breach notice | Open register 2, pt2-019 |
+| Consensus decisions & escalation | Responsibilities & TMLUs | The team's consensus on a member's TMLU, for the record | Coaching & Advice 13 |
+| Consensus decisions & escalation | Sales & customer contracts | The team's recorded consensus on a discount beyond the discount range the team set but within the team pricing limit, or a plan exception (team decision record) | P-41 (pt4-083) |
+| Consensus decisions & escalation | Purchasing & outside services | The team's consensus on a vendor exit plan, renegotiation or exit (team decision record) | R-37 (pt3-077); K-14 |
+| Product succession & continuity | Purchasing & outside services | The product's end (retired, sold, spun off or transferred) and its date, so the team's vendor exits are planned; shared vendors are left untouched | Steward survey decision Finance & Investor Relations 8 (retirement execution ends the product's vendors); Finance 13 |
 
 ## 2. Domain coupling
 
@@ -187,6 +191,7 @@ Click the diagram to open it full size.
 | Technical Team → Product Development and Product Ontology | **Open host service** | Methods, tooling and reusable assets, adopted by demonstrated value. The team stays accountable for its ontology and its product. |
 | Management Team → Product Evolution | Reserved decisions | Ventures, succession and failure are decided by the Management Team. |
 | Management Team → Product Development | **Conformist** | Approved standards and security and legal constraints only. |
+| Product Evolution → Finance | Customer–supplier | A product's end drives the plan to exit the team's own vendors; Finance settles nothing itself, because final invoices go to Payables from Product succession & continuity. |
 
 ## 3. External parties
 
@@ -223,11 +228,11 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 63 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Product Team interfaces with the Business Support Team: 67 interfaces with 23 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
-<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Product Team interfaces with the Technical Team: 36 interfaces with 13 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Product Team interfaces with the Technical Team: 38 interfaces with 13 subdomains" width="100%"></a>
 
 **Management Team**
 
@@ -334,7 +339,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Customer success & accounts | Advice on what a contract obliges when a service credit or refund is considered, and on customer renewals | Into the Product Team |
 | Customer success & accounts | Advice on the financial effect of a service credit or refund | Into the Product Team |
 | Team budget & P&L | team P&L explained and the issued profit participation (Profit participation allocation reads them there) (open register 2, bss2-021; Q-089) | Into the Product Team |
-| Consensus decisions & escalation | Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back | Two-way |
+| Consensus decisions & escalation | Facilitation and a check of remaining steps, after the request through service request intake; notice that help has ended, back | Two-way |
 | SRE | Agreed security events, forwarded through the team's observability | Out to the Business Support Team |
 | SRE | Agent activity, for security monitoring | Out to the Business Support Team |
 | SRE | Exception for data other than synthetic or masked data in a sandbox | Into the Product Team |
@@ -373,6 +378,10 @@ The team is Business Support's customer. Everything here is a service the team r
 | Purchasing & outside services | Request for a vendor check and the vendor's evidence, to Security policy & risk; the signed-off result back, as advice before the team's choice and not an approval of the purchase (Q-100; Board answer C-27) | Two-way |
 | New product & ontology proposals | Pricing advice for a proposed product, on request; the advice back (Q-089) | Two-way |
 | Pricing & subscriptions | Pricing advice: the request from Price setting (and Revenue expectation forecasting); the advice back (Q-089) | Two-way |
+| SRE | The AI agent's identity suspended by Identity & access management once triage confirms an incident, after the team's halt control has stopped the agent; the team's request to reinstate it, once the Security incident responder agrees, and the reinstatement back (DMS 3) | Two-way |
+| Consensus decisions & escalation | Requests for a catalog service, to Service catalog & service levels (service request intake), raised by a person; acknowledgement and routing back (Coaching & Advice 4) | Two-way |
+| Product roadmap & improvement | Request for compliant-path design, to Service catalog & service levels; acknowledgement and routing back | Two-way |
+| Consensus decisions & escalation | Business Support's offer of consensus facilitation when a new team starts; the team accepts by a request through service request intake (Coaching & Advice 4) | Into the Product Team |
 
 ### Technical Team
 
@@ -381,7 +390,7 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Local innovation | innovations discovered locally ⇄ adoption report; from Generalization & validation through Product Team innovation intake, the outcome and credit of a shared innovation, the experiment's findings and the meaning query, with the team's answer back as advice (it does not bind the team to adopt the result) (open register 2, tech2-044 and pt2-054) | Two-way |
-| Product engineering | packaged reusable assets | Into the Product Team |
+| Product engineering | packaged reusable assets; for a packaged innovation outside the maintained reusable set, a fault warning, then the corrected package or notice of withdrawal, from Packaging & dissemination; advice, the team decides (steward survey EI 3; open register, tech-046; The Board, R-47) | Into the Product Team |
 | Product engineering | technology transfer support; the method for a mandatory change, as help to meet it (fourth open register, tech4-060) | Two-way |
 | Domain modeling & context mapping | ontology methods, coaching | Into the Product Team |
 | Knowledge acquisition & practitioner research | practitioner research methods ⇄ method pilots run in the team's research, de-identified findings | Two-way |
@@ -416,6 +425,8 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Membership & hiring | Views on advancement and transfer criteria | Out to the Technical Team |
 | Membership & hiring | Requests for a mentor for a directly hired member; the mentoring service back | Two-way |
 | Customer onboarding & education | Accessibility practice guidance for help content and training | Into the Product Team |
+| SRE | Agent confirmation and halt controls from Automation & agent tooling, applied and operated by the team | Into the Product Team |
+| Domain modeling & context mapping | Notice of every new version, fault or withdrawal of an adopted shared model, from Shared semantic model registry; the team decides when to act and records the risk, and the version it chooses goes back for the registry's record (Product Ontology 16; fourth open register, tech4-063) | Two-way |
 
 ## Candidate roles by domain
 

@@ -294,7 +294,7 @@ The Management Team publishes stable services and messages for the other teams. 
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Management Team interfaces with the Business Support Team: 89 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Management Team interfaces with the Business Support Team: 91 interfaces with 26 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
@@ -452,6 +452,8 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Employment & separation | Notice, to the team's Responsibilities & TMLUs, that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Out to the team |
 | Business Support Team | The subdomain that asked (named in the message) | Compliant alternatives to a legal question raised in method help, from Regulatory & compliance advisory; one team-level row, the receiving subdomain named in the message (open register decision bss-064; open register 2, bss2-035) | Into the Management Team |
 | Business Support Team | Compliance | A reserved matter the team refers itself, from the subdomain that refers (named in the message), after Business Support's compliant-path design named it reserved (Q-046; referred, not escalated) (fifth open register, mgmt5-015) | Into the Management Team |
+| Business Support Team | Payroll & benefits | An internal system's requirements, to Privacy & data protection, before sourcing; the data protection impact check result back, for Payroll & benefits to accept (Shared Operations 12) | Two-way |
+| Business Support Team | Accounting & financial reporting | An internal system's requirements, to Privacy & data protection, before sourcing; the data protection impact check result back, for Accounting & financial reporting to accept (Shared Operations 12) | Two-way |
 | Technical Team | Shared services management | Service agreements for research, tools and methods, through Packaging & dissemination (Technical service offering) as the single contact point; the agreement names the subdomain that provides each service (the Technical Team runs nothing in production) | Two-way |
 | Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way |
 | Technical Team | Standards | Technical standards; a proposal returned, with the reason; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way |

@@ -2553,7 +2553,8 @@ nodes:
     label: "Releasing a domain agent method"
     description: "Takes a need for a better way for domain agents to research, find ambiguities or propose rules through to a demonstrated method that Product Teams can apply to their own ontologies, with human stewards still deciding meaning."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team, the Knowledge Engineering domain or the Technical Team's own experiments show that domain agents need a new or revised method"
@@ -2573,17 +2574,17 @@ nodes:
           roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
         - name: "Check that stewards, not agents, decide meaning"
           roles: ["tech:role/agent-methods-engineer", "pt:role/catalog-steward"]
-          gap: "The trial in the sandbox (stage 4) tries each of the four domain agent method capabilities; the missed-ambiguity test applies to ambiguity detection only; no test is invented for research or rule proposal."
         - name: "Documentation and publication of the method to Product Teams"
           roles: ["tech:role/innovation-disseminator", "tech:role/agent-methods-engineer"]
         - name: "Application of the method by the Product Team to its own ontology"
-          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward"]
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "pt:role/practitioner-researcher"]
   - id: tech:journey/agent-interview-method-adaptation
     type: Journey
     label: "Adapting practitioner interviews for agents"
     description: "Turns the AI-assisted interview and observation methods and their safeguards into a form an agent can use to run structured sessions with domain practitioners, for Product Teams' knowledge acquisition."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team or Practitioner research methods asks for agents to conduct structured practitioner sessions"
@@ -2607,7 +2608,8 @@ nodes:
     label: Turning agent methods into reusable tooling
     description: Packages a published domain agent method as agent tooling that a Product Team can run itself, without the Technical Team running it in production.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A published domain agent method is used beyond its origin and teams ask for tooling to run it
@@ -2637,16 +2639,20 @@ nodes:
         roles:
         - tech:role/innovation-disseminator
         - tech:role/component-maintainer
+        - tech:role/innovation-generalizer
+        - tech:role/sourcing-analyst
       - name: Adoption by a Product Team
         roles:
         - tech:role/innovation-disseminator
         - pt:role/domain-modeler
+        - tech:role/component-maintainer
   - id: tech:journey/mcp-generator-release
     type: Journey
     label: Releasing an MCP tool catalog generator
     description: Takes a new or revised portable generator from design to a release Product Teams use to turn their OpenAPI and permissions.yaml into their MCP tool catalog.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A need for a new generator, a new generator feature or a revision of the input formats
@@ -2686,7 +2692,8 @@ nodes:
     label: "Putting the MCP catalog refresh into a product's pipeline"
     description: "Packages the generators as a pipeline step so a Product Team's MCP tool catalog is regenerated on every delivery of its product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team asks for its MCP tool catalog to be refreshed automatically on delivery"
@@ -2706,7 +2713,8 @@ nodes:
     label: "Validating a generator written in another language"
     description: "Checks that a generator written for another programming language produces an MCP tool catalog equivalent to the reference generators, so a team can use it."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team or the Technical Team offers a generator in another language"
@@ -2718,16 +2726,17 @@ nodes:
         - name: "Comparison of catalogs from the same inputs"
           roles: ["tech:role/mcp-generator-maintainer"]
           gap: "No agreed reference set of OpenAPI and permissions.yaml inputs to compare generators on is recorded."
+        - name: "Licence check of the contributed generator"
+          roles: ["tech:role/sourcing-analyst", "bss:role/ip-recorder"]
         - name: "Report of differences or recommendation"
           roles: ["tech:role/mcp-generator-maintainer", "tech:role/component-maintainer"]
-        - name: "Licence check of the contributed generator"
-          roles: ["tech:role/sourcing-analyst"]
   - id: tech:journey/mcp-specification-change-uptake
     type: Journey
     label: "Taking up a change to the MCP specification"
     description: "Carries a change published by the MCP specification body through the anti-corruption layer into updated generators that Product Teams can regenerate their catalogs with."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The MCP specification body publishes a new or changed version of the specification"
@@ -2735,7 +2744,7 @@ nodes:
       hands_to: ["If the change must be made by every team by a fixed date: mandatory cross-team change (mgmt-shared-operations, tech-experimentation-innovation)"]
       stages:
         - name: "Detection of the specification change"
-          roles: ["tech:role/mcp-generator-maintainer", "tech:role/agent-tooling-engineer"]
+          roles: ["tech:role/mcp-generator-maintainer", "tech:role/agent-tooling-engineer", "tech:role/technology-researcher"]
         - name: "Assessment of the effect on generators and catalogs"
           roles: ["tech:role/mcp-generator-maintainer"]
         - name: "Update and validation of the generators"
@@ -2749,7 +2758,8 @@ nodes:
     label: Correcting a faulty MCP generator
     description: Handles a generator found to produce a wrong tool catalog or permission mapping, from report to corrected release and regenerated catalogs in the adopting teams.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping
@@ -2784,7 +2794,8 @@ nodes:
     label: "Recommending an agent framework or automation tool"
     description: "Takes a candidate agent framework or automation tool from scouting through sandbox trials to a recommendation, or a decision not to recommend, that Product Teams can rely on."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Scouting, a vendor or a Product Team brings forward a candidate agent framework or automation tool"
@@ -2794,9 +2805,9 @@ nodes:
         - name: "Scouting and intake of the candidate"
           roles: ["tech:role/technology-researcher", "tech:role/agent-tooling-engineer"]
         - name: "Vendor and licence assessment"
-          roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison"]
+          roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison", "bss:role/ip-recorder", "bss:role/security-risk-architect"]
         - name: "Sandbox trial and evaluation"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer", "tech:role/sandbox-steward"]
+          roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer", "tech:role/sandbox-steward", "tech:role/technology-researcher"]
         - name: "Build-or-buy judgement"
           roles: ["tech:role/sourcing-analyst", "tech:role/agent-tooling-engineer"]
         - name: "Recommendation, licence record and register entry"
@@ -2808,7 +2819,8 @@ nodes:
     label: "Providing a model integration"
     description: "Builds an integration between agent frameworks and an AI model provider's models through an anti-corruption layer, so Product Teams can embed it rather than couple to the provider's own model."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A recommended framework or a Product Team needs to use a model from an AI model provider"
@@ -2818,24 +2830,24 @@ nodes:
         - name: "Selection of provider and model"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/sourcing-analyst", "tech:role/model-provider-watcher"]
         - name: "Security and privacy requirements for sending data to the provider"
-          roles: ["bss:role/vendor-security-liaison", "bss:role/privacy-officer"]
+          roles: ["bss:role/vendor-security-liaison", "bss:role/privacy-officer", "bss:role/security-risk-architect"]
           gap: "Which data classes may be sent to an AI model provider is not recorded; Business Support's policies decide."
         - name: "Request of sandbox access to the provider"
           roles: ["bss:role/access-administrator", "tech:role/agent-tooling-engineer"]
-          gap: "Who holds the provider account and its contract (Management Team Procurement for a shared vendor, or each team) is not decided for AI model providers."
         - name: "Building of the anti-corruption layer and integration"
           roles: ["tech:role/agent-tooling-engineer"]
         - name: "Release and registration of the integration"
           roles: ["tech:role/component-maintainer", "tech:role/agent-tooling-engineer"]
         - name: "Recording of dependent teams for the provider watch"
           roles: ["tech:role/model-provider-watcher"]
-          gap: "No capability keeps a record of which products depend on which model; the recommendation register shows adopters of the integration but not models used outside it."
+          gap: "The recommendation and adoption register records the integrations the Technical Team releases and the teams that adopt them; each Product Team records any other model it depends on with the components it ships (The Board, 15 December 2026, approval round 4b, reading Coaching & Advice 19 with Finance other 18). No capability yet holds the Product Team's own record."
   - id: tech:journey/model-change-notice
     type: Journey
     label: "Notice of a model change or end of support"
     description: "Carries an AI model provider's change or end-of-support notice to every Product Team that depends on the model, with migration guidance in time for it to act."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An AI model provider announces a change to a model, its deprecation or its end of support"
@@ -2846,7 +2858,7 @@ nodes:
           roles: ["tech:role/model-provider-watcher"]
         - name: "Identification of dependent teams"
           roles: ["tech:role/model-provider-watcher", "tech:role/component-maintainer"]
-          gap: "No record of which products use which model exists beyond the register of adopted integrations."
+          gap: "Products using a model through an adopted integration are found in the recommendation and adoption register; a model used outside it is found in the Product Team's own record of the models it depends on (The Board, 15 December 2026, approval round 4b, reading Coaching & Advice 19 with Finance other 18)."
         - name: "Assessment of the effect and of replacement models"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/model-provider-watcher"]
         - name: "Notice to dependent teams with migration guidance"
@@ -2854,7 +2866,7 @@ nodes:
         - name: "Update of the integration or recommendation"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/component-maintainer"]
         - name: "Action on the notice in the product"
-          roles: ["pt:role/product-engineer"]
+          roles: ["pt:role/product-engineer", "pt:role/site-reliability-engineer"]
         - name: "Report of the product's agent risk"
           roles: ["mgmt:role/enterprise-risk-officer"]
   - id: tech:journey/agent-tooling-fault-correction
@@ -2862,7 +2874,8 @@ nodes:
     label: "Correcting faulty agent tooling"
     description: "Handles an agent framework, automation tool or model integration found faulty after adoption, from confirmation to a corrected version taken up by the adopting teams."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team, a test or a provider notice shows that recommended agent tooling is faulty"
@@ -2886,7 +2899,8 @@ nodes:
     label: "Drafting the requirements for product AI agents"
     description: "Drafts, and later revises, the requirements for product AI agents' behaviour, autonomy and checks and hands them to Technical standards for the standards path."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "No approved requirements exist yet, or experience, an agent incident, a model change or a policy change shows the requirements need revising"
@@ -2912,13 +2926,14 @@ nodes:
     label: Providing agent evaluation tooling
     description: Builds tooling a Product Team runs to check that its agent's actions are correct, before release and in use, and helps the team put it into its pipeline and operations.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Approved AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions
       outcome: A Product Team runs the evaluation tooling on its own agent in its pipeline and in production
       stages:
-      - name: "Intake of the criteria the Product Team supplies"
+      - name: Intake of the criteria the Product Team supplies
         roles:
         - tech:role/agent-tooling-engineer
         - tech:role/standards-proposer
@@ -2931,6 +2946,7 @@ nodes:
         roles:
         - tech:role/agent-tooling-engineer
         - tech:role/sandbox-steward
+        - tech:role/technology-researcher
       - name: Packaging as a pipeline step
         roles:
         - tech:role/agent-tooling-engineer
@@ -2944,7 +2960,8 @@ nodes:
     label: "Providing agent confirmation and halt controls"
     description: "Builds reusable controls that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent, and helps the team apply them to its tools."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "AI agent requirements or a Product Team's need call for controls on an agent's autonomy"
@@ -2955,7 +2972,7 @@ nodes:
         - name: "Building of the controls"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/mcp-generator-maintainer"]
         - name: "Linking of the controls to the MCP tool catalog"
-          roles: ["tech:role/mcp-generator-maintainer"]
+          roles: ["tech:role/mcp-generator-maintainer", "tech:role/agent-tooling-engineer"]
           gap: "How a tool's confirmation requirement is declared (in permissions.yaml or elsewhere) is not decided."
         - name: "Sandbox demonstration and release"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/sandbox-steward", "tech:role/component-maintainer"]
@@ -2966,7 +2983,8 @@ nodes:
     label: "Providing agent action trail tooling"
     description: "Builds tooling that records what a product's agent did, with which tool and on which ontology rule, fitted to the monitoring tooling and to the retention and legal-hold rules, for the Product Team to keep and review."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "AI agent requirements or a Product Team's need call for a trail of an agent's actions"
@@ -2977,10 +2995,10 @@ nodes:
           roles: ["bss:role/records-manager", "tech:role/agent-tooling-engineer"]
         - name: "Building of the trail tooling"
           roles: ["tech:role/agent-tooling-engineer"]
+        - name: "Sandbox demonstration and release"
+          roles: ["tech:role/sandbox-steward", "tech:role/component-maintainer", "tech:role/agent-tooling-engineer"]
         - name: "Fitting to the monitoring tooling"
           roles: ["tech:role/observability-tooling-engineer", "tech:role/agent-tooling-engineer"]
-        - name: "Sandbox demonstration and release"
-          roles: ["tech:role/sandbox-steward", "tech:role/component-maintainer"]
         - name: "Keeping and review of the trail by the Product Team"
           roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer"]
   - id: tech:journey/off-boarding-automation-release
@@ -2988,7 +3006,8 @@ nodes:
     label: "Building customer off-boarding automation"
     description: "Builds the tools that automate the end of a customer subscription, to the process Business Support develops, for each Product Team to run on its own product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Business Support's Contract support publishes the customer off-boarding process"
@@ -3010,8 +3029,8 @@ nodes:
           roles: ["tech:role/innovation-generalizer", "tech:role/off-boarding-automation-engineer"]
         - name: "Reuse readiness, licence check and component intake"
           roles: ["tech:role/innovation-generalizer", "tech:role/sourcing-analyst", "tech:role/component-maintainer", "tech:role/off-boarding-automation-engineer"]
-        - name: "Release and documentation for Product Teams"
-          roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
+        - name: "Release and registration of the tools"
+          roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator", "tech:role/off-boarding-automation-engineer"]
         - name: "Documentation and adoption support"
           roles: ["tech:role/innovation-disseminator", "tech:role/component-maintainer", "tech:role/off-boarding-automation-engineer"]
         - name: "Fitting into the product's off-boarding steps"
@@ -3021,20 +3040,21 @@ nodes:
     label: "Revising off-boarding automation after a process change"
     description: "Updates the off-boarding tools when Business Support changes the process or the data rules, or a Product Team reports the tools misbehaving."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Business Support revises the off-boarding process or data rules, or a Product Team reports a fault in the tools"
       outcome: "A revised version of the off-boarding tools is released and the Product Teams using them have taken it up"
       stages:
         - name: "Intake of the change or fault"
-          roles: ["bss:role/contract-counsel", "tech:role/off-boarding-automation-engineer", "pt:role/customer-success-partner"]
+          roles: ["bss:role/contract-counsel", "tech:role/off-boarding-automation-engineer", "pt:role/customer-success-partner", "tech:role/agent-tooling-engineer"]
         - name: "Update and testing of the tools"
           roles: ["tech:role/off-boarding-automation-engineer"]
         - name: "Identification of teams using the tools"
           roles: ["tech:role/component-maintainer"]
         - name: "Notice and release to those teams"
-          roles: ["tech:role/off-boarding-automation-engineer", "tech:role/component-maintainer"]
+          roles: ["tech:role/off-boarding-automation-engineer", "tech:role/component-maintainer", "tech:role/agent-tooling-engineer"]
         - name: "Take-up in the product"
           roles: ["pt:role/customer-success-partner"]
   - id: tech:journey/pipeline-automation-request
@@ -3042,7 +3062,8 @@ nodes:
     label: "Providing automation for a Product Team's pipeline"
     description: "Answers a Product Team's request for automation or an agent step in the delivery pipeline it operates, with tooling the team then runs itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team asks for automation in its delivery pipeline"
@@ -3062,7 +3083,8 @@ nodes:
     label: "Learning from a product agent incident"
     description: "Takes what a Product Team's review of an incident involving its AI agent shows into improved agent tooling, methods or proposed requirements."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team's post-incident review finds that its AI agent, its tools or its model contributed to an incident"
@@ -3073,7 +3095,7 @@ nodes:
         - name: "Handling and review of the incident by the Product Team"
           roles: ["pt:role/incident-coordinator", "pt:role/site-reliability-engineer"]
         - name: "Sharing of the findings with the Technical Team"
-          roles: ["pt:role/innovation-liaison", "tech:role/technology-researcher"]
+          roles: ["pt:role/innovation-liaison", "tech:role/technology-researcher", "tech:role/reliability-practice-engineer"]
           gap: "Findings about an AI agent, its tools or its model go into Incident practice guidance (Delivery Practices & Tooling 3). No context-map row carries them from Reliability & observability practices to Automation & agent tooling for the analysis at stage 3."
         - name: "Analysis against tooling, methods and integrations"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer"]
@@ -3086,7 +3108,8 @@ nodes:
     label: "Retiring agent tooling or a generator"
     description: "Withdraws an agent framework recommendation, a model integration, a generator or other agent tooling that is no longer worth keeping, with adopters warned and helped to move."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Agent tooling is superseded, its provider ends support or the Technical Team decides it is no longer worth maintaining"
@@ -3094,7 +3117,7 @@ nodes:
       hands_to: ["If an approved standard names the tooling: standard retirement through Technical standards (tech-architecture-standards, mgmt-shared-operations)"]
       stages:
         - name: "Proposal to retire the tooling"
-          roles: ["tech:role/component-maintainer", "tech:role/agent-tooling-engineer", "tech:role/mcp-generator-maintainer"]
+          roles: ["tech:role/component-maintainer", "tech:role/agent-tooling-engineer", "tech:role/mcp-generator-maintainer", "tech:role/sourcing-analyst"]
           gap: "How the Technical Team decides to retire a recommendation (by its own consensus or otherwise) is not recorded."
         - name: "Agreement within the Technical Team"
           roles: ["tech:role/consensus-facilitator"]
@@ -3109,7 +3132,8 @@ nodes:
     label: Proposing a new technical standard
     description: Takes a need for an architectural or coding standard from a request or a proven pattern to a proposal decided in Standards and, once approved, published with help to meet it and checks teams can run.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A team asks for a standard, or a pattern or recurring architecture decision shows one is needed
@@ -3138,7 +3162,6 @@ nodes:
         roles:
         - tech:role/standards-proposer
         - pt:role/product-engineer
-        gap: No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided.
       - name: Submission and decision in Standards
         roles:
         - mgmt:role/standards-steward
@@ -3163,7 +3186,8 @@ nodes:
     label: "Revising an approved technical standard"
     description: "Keeps an approved standard current when practice, technology, security policy or experience with it changes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A review of approved standards falls due, a team asks for a change, or security policy, a pattern or repeated exceptions show the standard no longer fits"
@@ -3186,7 +3210,8 @@ nodes:
     label: "Advising on a request for an exception to a standard"
     description: "Gives the Standards subdomain the technical effect of a team's requested exception so it can decide."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks Standards for an exception to an approved standard for its product"
@@ -3201,14 +3226,14 @@ nodes:
         - name: "Decision on the exception in Standards"
           roles: ["mgmt:role/standards-steward"]
         - name: "Feedback of exception patterns into standards review"
-          roles: ["tech:role/standards-proposer"]
-          gap: "No capability records exceptions granted so their pattern can inform a revision."
+          roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward", "tech:role/reference-architect"]
   - id: tech:journey/ai-agent-requirements-proposal
     type: Journey
     label: Proposing requirements for product AI agents
     description: Takes the requirements for product AI agents' behaviour, autonomy and checks through the standards path so each Product Team can own and oversee its agent against them.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Product AI agents need requirements, or agent tooling, model changes or experience show the current ones need revising
@@ -3230,6 +3255,7 @@ nodes:
         roles:
         - mgmt:role/standards-steward
         - mgmt:role/chief-technology-officer
+        - tech:role/standards-proposer
       - name: Definition of testable agent checks
         roles:
         - tech:role/standards-proposer
@@ -3243,7 +3269,8 @@ nodes:
     label: Reference architecture from proven pattern to retirement
     description: Turns a pattern proven in use into a demonstrated, observable reference architecture that Product Teams can choose to adopt, and retires it when superseded.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A pattern is proven in a product, an experiment or a technology transfer
@@ -3284,7 +3311,8 @@ nodes:
     label: Recording an architecture decision
     description: Lets a team record an architecture decision with the ADR method, linked to the business decision it implements, and passes on what matters for standards.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: A team makes an architecture decision for its product or tooling
@@ -3300,6 +3328,7 @@ nodes:
       - name: Recording of the decision by the team
         roles:
         - pt:role/product-engineer
+        - pt:role/domain-modeler
         gap: pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs.
       - name: Linking to the business decision implemented
         roles:
@@ -3314,7 +3343,8 @@ nodes:
     label: "Reporting technical risk found in architecture decisions"
     description: "Surfaces technical risk visible in recorded architecture decisions to the Management Team's enterprise risk register."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A recorded architecture decision, or a pattern across several, shows a technical risk"
@@ -3335,7 +3365,8 @@ nodes:
     label: "Deciding to build or buy a technical component"
     description: "Takes a need for a shared technical component to a sourced or built component taken into the reusable set."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team or the Technical Team needs a technical component that several products could embed"
@@ -3345,7 +3376,7 @@ nodes:
         - name: "Statement of the component need"
           roles: ["tech:role/sourcing-analyst", "pt:role/product-engineer", "bss:role/sourcing-advisor"]
         - name: "Assessment of vendors, open-source options and licences"
-          roles: ["tech:role/sourcing-analyst", "bss:role/sourcing-advisor", "bss:role/ip-recorder", "bss:role/vendor-security-liaison"]
+          roles: ["tech:role/sourcing-analyst", "bss:role/sourcing-advisor", "bss:role/ip-recorder", "bss:role/vendor-security-liaison", "bss:role/security-risk-architect"]
         - name: "Build-or-buy recommendation"
           roles: ["tech:role/sourcing-analyst", "tech:role/component-maintainer", "tech:role/reference-architect"]
           gap: "Whether the recommendation is a decision or needs agreement elsewhere when money is spent is not stated; the outside-buying limits are not yet defined."
@@ -3354,7 +3385,6 @@ nodes:
           gap: "Whether a component bought for shared use is bought by Management Procurement or by a team within its limits is not decided."
         - name: "Recording of the licence basis"
           roles: ["tech:role/sourcing-analyst", "bss:role/ip-recorder"]
-          gap: "Both teams have a licence-clearance record capability; whether they are one record or two is not stated."
         - name: "Intake into the reusable set"
           roles: ["tech:role/component-maintainer", "tech:role/sourcing-analyst"]
   - id: tech:journey/billing-service-sourcing-and-integration
@@ -3362,7 +3392,8 @@ nodes:
     label: "Sourcing and integrating the standard billing service"
     description: "Takes the one standard billing service from Management's billing requirements to a contracted third-party service and an integration every product embeds."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Products need a billing service, or the current one must be replaced"
@@ -3372,7 +3403,7 @@ nodes:
         - name: "Setting of the billing requirements"
           roles: ["mgmt:role/billing-operations-specialist", "mgmt:role/financial-controller"]
         - name: "Assessment of billing providers"
-          roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison"]
+          roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison", "bss:role/security-risk-architect"]
           gap: "Which US states' (and later Canadian provinces') sales-tax handling the provider must support depends on where customers are, which is not yet listed."
         - name: "Selection of the provider"
           roles: ["tech:role/sourcing-analyst", "tech:role/component-maintainer"]
@@ -3390,7 +3421,8 @@ nodes:
     label: "Reselecting the vendor for a shared component"
     description: "Replaces the vendor of a component every product depends on when it fails, ends or no longer fits, without the Technical Team holding the contract or running the change."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A shared component's vendor fails, ends the service, changes terms, or no longer meets requirements"
@@ -3406,17 +3438,18 @@ nodes:
         - name: "Contracting with the replacement vendor"
           roles: ["mgmt:role/corporate-buyer", "bss:role/contract-counsel"]
         - name: "Integration to the new vendor's service"
-          roles: ["tech:role/component-maintainer"]
+          roles: ["tech:role/component-maintainer", "tech:role/portability-method-steward"]
         - name: "Declaration and tracking of the mandatory change"
           roles: ["mgmt:role/shared-services-agreement-owner", "tech:role/portability-method-steward", "tech:role/pipeline-tooling-engineer"]
         - name: "Switch-over in each product"
-          roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
+          roles: ["pt:role/product-engineer", "pt:role/delivery-engineer", "pt:role/work-coordinator"]
   - id: tech:journey/shared-component-lifecycle
     type: Journey
     label: "Shared component from intake to retirement"
     description: "Carries a shared framework or component from intake through releases, adoption and upgrades to its retirement."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A packaged innovation or a sourced or built component is ready for the reusable set"
@@ -3430,9 +3463,9 @@ nodes:
         - name: "Documentation and adoption help"
           roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
         - name: "Embedding in a product and recording of the adoption"
-          roles: ["pt:role/product-engineer", "tech:role/component-maintainer"]
+          roles: ["pt:role/product-engineer", "tech:role/component-maintainer", "pt:role/domain-modeler"]
         - name: "Upgrades across adopting products"
-          roles: ["tech:role/component-maintainer", "pt:role/product-engineer"]
+          roles: ["tech:role/component-maintainer", "pt:role/product-engineer", "tech:role/pipeline-tooling-engineer"]
         - name: "Retirement of the component"
           roles: ["tech:role/component-maintainer", "tech:role/sourcing-analyst"]
           gap: "Withdrawal is defined for faulty components; planned retirement of a healthy but superseded component, and its notice to adopters, has no capability."
@@ -3441,7 +3474,8 @@ nodes:
     label: "Advisory for a faulty shared component"
     description: "Warns every team that adopted a shared component found faulty or vulnerable and gives them a corrected release or a withdrawal."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A shared component is found faulty or a vulnerability in it is reported"
@@ -3451,7 +3485,7 @@ nodes:
         - name: "Confirmation of the fault or vulnerability"
           roles: ["tech:role/component-maintainer", "bss:role/security-incident-responder"]
         - name: "Identification of adopting teams"
-          roles: ["tech:role/component-maintainer"]
+          roles: ["tech:role/component-maintainer", "tech:role/pipeline-tooling-engineer"]
         - name: "Issue of the advisory"
           roles: ["tech:role/component-maintainer", "tech:role/sourcing-analyst"]
         - name: "Corrected release or withdrawal"
@@ -3465,7 +3499,8 @@ nodes:
     label: "Reviewing a recommendation after an outside change"
     description: "Reviews a recommended component when an outside change (licence terms, end of support, vulnerability advisory) affects it, and tells adopters what to do."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A vendor or open-source project changes a licence, ends support, or an advisory affects a recommended component"
@@ -3487,7 +3522,8 @@ nodes:
     label: "Keeping the recommendation and adoption register true"
     description: "Keeps the one register of what the Technical Team recommended and who adopted it in step with what products actually ship and with the retention rules."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A recommendation or adoption is reported, or a reconciliation of the register falls due"
@@ -3497,7 +3533,7 @@ nodes:
         - name: "Receipt of recommendations and adoption reports"
           roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
         - name: "Reconciliation with products' shipped-component records"
-          roles: ["tech:role/component-maintainer", "pt:role/product-engineer"]
+          roles: ["tech:role/component-maintainer", "pt:role/product-engineer", "tech:role/pipeline-tooling-engineer"]
           gap: "When reconciliation happens is not decided."
         - name: "Application of retention and legal-hold rules"
           roles: ["bss:role/records-manager", "tech:role/component-maintainer"]
@@ -3506,7 +3542,8 @@ nodes:
     label: "Design system release and adoption"
     description: "Maintains and releases a reusable design system that Product Teams can adopt while each designs its own product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Design patterns proven in products, or a need shared by several products, call for a new or revised design system release"
@@ -3524,7 +3561,8 @@ nodes:
     label: "Updating design and accessibility practice"
     description: "Keeps the design methods and accessibility practice teams can adopt current with new methods and with changes to accessibility law and standards."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "An accessibility rule or standard changes, or a better design method is proven"
@@ -3545,7 +3583,8 @@ nodes:
     label: Developing and releasing pipeline tooling
     description: Takes a need for new or improved pipeline tooling from Product Teams to a released, documented version that teams can adopt in their own pipelines.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice
@@ -3559,6 +3598,7 @@ nodes:
         roles:
         - tech:role/pipeline-tooling-engineer
         - pt:role/delivery-engineer
+        - tech:role/innovation-disseminator
       - name: Experimentation in the tools-development sandbox
         roles:
         - tech:role/pipeline-tooling-engineer
@@ -3578,13 +3618,13 @@ nodes:
       - name: Recording of the recommendation
         roles:
         - tech:role/component-maintainer
-        gap: Whether pipeline tooling belongs in the one recommendation register is not stated in the domain map.
   - id: tech:journey/pipeline-tooling-adoption
     type: Journey
     label: "Adopting pipeline tooling in a Product Team"
     description: "Helps a Product Team take up the Technical Team's pipeline tooling and practices in the pipelines it operates itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team asks for help adopting pipeline tooling, or chooses to adopt a released version"
@@ -3592,20 +3632,20 @@ nodes:
       hands_from: ["pipeline-tooling-development"]
       stages:
         - name: "Request for adoption help"
-          roles: ["pt:role/delivery-engineer", "tech:role/pipeline-tooling-engineer"]
+          roles: ["pt:role/delivery-engineer", "tech:role/pipeline-tooling-engineer", "tech:role/innovation-disseminator"]
         - name: "Demonstration of the tooling on the team's case"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/innovation-disseminator"]
         - name: "Installation and running in the team's pipeline"
           roles: ["pt:role/delivery-engineer"]
         - name: "Recording of the adoption"
           roles: ["tech:role/component-maintainer", "pt:role/delivery-engineer"]
-          gap: "Two adoption registers exist as candidates (innovation-adoption-register and recommendation-and-adoption-register); the domain map decided there is one register, in Reusable frameworks & components."
   - id: tech:journey/documentation-and-permissions-check-rollout
     type: Journey
     label: "Turning an approved standard into a documentation and permissions check"
     description: "Converts an approved documentation or permissions standard into a pipeline check that rejects missing or stale documentation and permissions, for teams to run."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The Management Team's Standards subdomain approves or revises a standard that a pipeline can test"
@@ -3618,9 +3658,9 @@ nodes:
         - name: "Implementation of the check"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/api-contract-steward"]
         - name: "Trial on real product repositories in a sandbox"
-          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/sandbox-steward"]
+          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/sandbox-steward", "tech:role/technology-researcher"]
         - name: "Publication of the check with help to meet it"
-          roles: ["tech:role/standards-proposer", "tech:role/pipeline-tooling-engineer"]
+          roles: ["tech:role/standards-proposer", "tech:role/pipeline-tooling-engineer", "tech:role/innovation-disseminator"]
           gap: "Whether a check for an approved standard may be made mandatory in Product Team pipelines, or is offered only, is not decided."
         - name: "Running of the check in team pipelines"
           roles: ["pt:role/delivery-engineer"]
@@ -3629,7 +3669,8 @@ nodes:
     label: "Setting up the MCP catalog refresh in a team's pipeline"
     description: "Puts the pipeline step that regenerates a product's MCP tool catalog on every delivery into a Product Team's pipeline."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team exposes its product's API to agents, or a new generator version is released"
@@ -3648,9 +3689,10 @@ nodes:
   - id: tech:journey/mandatory-change-tooling-supply
     type: Journey
     label: Supplying tooling for a mandatory cross-team change
-    description: Gives every Product Team the pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done.
+    description: "Offers every Product Team optional pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: The Management Team's Shared services management declares a change mandatory for every team by a fixed date
@@ -3680,16 +3722,17 @@ nodes:
         roles:
         - tech:role/pipeline-tooling-engineer
         - tech:role/portability-method-steward
-        gap: The domain map says the Management Team arranges cover when a team cannot do the work; the Technical Team still runs nothing in production.
+        - tech:role/innovation-disseminator
       - name: Tracking to the fixed date
         roles:
         - mgmt:role/shared-services-agreement-owner
   - id: tech:journey/api-documentation-standard-revision
     type: Journey
-    label: "Revising the API documentation standards"
-    description: "Keeps the Swagger/OpenAPI documentation standards current by proposing revisions through the standards path and updating the tooling to match."
+    label: "Revising the API documentation standard"
+    description: "Keeps the approved API documentation standard (EP-OPS-06) current by proposing revisions through the standards path and updating the tooling to match."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Teams report gaps in the documentation standards, the OpenAPI specification changes, or generators need more from the documents"
@@ -3697,7 +3740,7 @@ nodes:
       hands_to: ["documentation-and-permissions-check-rollout"]
       stages:
         - name: "Collection of the gaps"
-          roles: ["tech:role/api-contract-steward", "tech:role/mcp-generator-maintainer"]
+          roles: ["tech:role/api-contract-steward", "tech:role/mcp-generator-maintainer", "tech:role/innovation-disseminator"]
         - name: "Drafting of the revised standard"
           roles: ["tech:role/api-contract-steward", "tech:role/standards-proposer"]
         - name: "Approval in Standards"
@@ -3705,13 +3748,14 @@ nodes:
         - name: "Update of generation and checks"
           roles: ["tech:role/api-contract-steward", "tech:role/pipeline-tooling-engineer"]
         - name: "Help for teams to document to the revision"
-          roles: ["tech:role/api-contract-steward", "pt:role/contract-and-tool-curator"]
+          roles: ["tech:role/api-contract-steward", "pt:role/contract-and-tool-curator", "tech:role/standards-proposer"]
   - id: tech:journey/openapi-generation-onboarding
     type: Journey
-    label: "Setting up OpenAPI generation for a product"
-    description: "Helps a Product Team generate OpenAPI.yaml and keep permissions.yaml from its API source, so the contract and MCP generation have reliable inputs."
+    label: "Setting up API description generation for a product"
+    description: "Helps a Product Team generate its API description and keep its permissions file from its code, so the contract and MCP tool catalog generation have reliable inputs."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A new product or service starts exposing an API, or a team moves to the shared generation tooling"
@@ -3720,7 +3764,7 @@ nodes:
       hands_to: ["mcp-catalog-refresh-setup"]
       stages:
         - name: "Review of the team's API source and documentation"
-          roles: ["tech:role/api-contract-steward", "pt:role/product-engineer"]
+          roles: ["tech:role/api-contract-steward", "pt:role/product-engineer", "pt:role/contract-and-tool-curator"]
         - name: "Configuration of generation tooling"
           roles: ["tech:role/api-contract-steward"]
         - name: "Running of generation in the team's pipeline"
@@ -3730,7 +3774,8 @@ nodes:
     label: "Providing and evolving contract compatibility checks"
     description: "Builds and keeps current the checks that detect incompatible changes between versions of an API contract, run in each team's pipeline."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A team or the contract method asks for detection of breaking API changes, or a missed break is found"
@@ -3746,13 +3791,14 @@ nodes:
         - name: "Running of the check by the team"
           roles: ["pt:role/delivery-engineer", "pt:role/contract-and-tool-curator"]
         - name: "Learning from missed or false findings"
-          roles: ["tech:role/api-contract-steward"]
+          roles: ["tech:role/api-contract-steward", "tech:role/innovation-disseminator"]
   - id: tech:journey/release-and-rollback-practice-adoption
     type: Journey
     label: "Adopting release and roll-back practice"
     description: "Defines and demonstrates practice and tooling for planning a release, judging its deployment risk and rolling it back, for teams to use on their own releases."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A failed or risky release in a Product Team, or a Technical Team experiment, shows a need"
@@ -3762,7 +3808,7 @@ nodes:
         - name: "Definition of the practice"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/reliability-practice-engineer"]
         - name: "Demonstration in a sandbox"
-          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/sandbox-steward"]
+          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/sandbox-steward", "tech:role/reference-architect"]
         - name: "Linking of release health to monitoring"
           roles: ["tech:role/observability-tooling-engineer"]
         - name: "Use on the team's own releases"
@@ -3772,7 +3818,8 @@ nodes:
     label: "Adopting reliability practice"
     description: "Gives a Product Team reliability practice, including service-level targets and runbooks, that it applies to the product it operates."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team prepares a product for production or asks for help with its reliability"
@@ -3780,7 +3827,7 @@ nodes:
       hands_to: ["monitoring-tooling-lifecycle"]
       stages:
         - name: "Request for reliability help"
-          roles: ["pt:role/site-reliability-engineer", "tech:role/reliability-practice-engineer"]
+          roles: ["pt:role/site-reliability-engineer", "tech:role/reliability-practice-engineer", "tech:role/innovation-disseminator"]
         - name: "Guidance on targets and runbooks"
           roles: ["tech:role/reliability-practice-engineer"]
           gap: "Who sets a product's service-level targets in relation to customer commitments is not stated; each Product Team owns its product."
@@ -3791,7 +3838,8 @@ nodes:
     label: "Providing monitoring and observability tooling"
     description: "Turns observability patterns into monitoring tooling that Product Teams install and operate themselves, and keeps it current."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A reference architecture gains an observability pattern, or teams report a monitoring need"
@@ -3812,7 +3860,8 @@ nodes:
     label: Improving practice from reliability incidents
     description: Feeds what Product Teams learn from their own reliability incidents back into the shared incident, reliability and pipeline practices.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: A Product Team completes a post-incident review that points to a gap in shared practice or tooling
@@ -3842,7 +3891,8 @@ nodes:
     label: "Adopting capacity planning practice"
     description: "Offers practice and tooling for forecasting a product's load, planning its capacity and cost and comparing actual use with the forecast."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team plans growth, a launch or a cost review"
@@ -3860,7 +3910,8 @@ nodes:
     label: Providing observability for product AI agents
     description: Gives Product Teams practice and tooling to keep a trail of their AI agent's actions and observe them in production within the approved agent requirements.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Standards approves AI agent requirements, or a Product Team puts an agent into production
@@ -3879,7 +3930,7 @@ nodes:
       - name: Allowance for retention and legal holds
         roles:
         - bss:role/data-steward
-        gap: No Business Support records-retention capability id was confirmed for this stage; Records management & retention sets the rules.
+        - bss:role/records-manager
       - name: Operation and oversight by the team
         roles:
         - pt:role/site-reliability-engineer
@@ -3888,7 +3939,8 @@ nodes:
     label: "Tracking shipped components and their risks"
     description: "Gives each Product Team pipeline tooling to record the components each release ships and to be told of vulnerabilities, licence changes and end of support."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team adopts the tooling, or a new release is built"
@@ -3898,9 +3950,9 @@ nodes:
         - name: "Provision of inventory tooling"
           roles: ["tech:role/pipeline-tooling-engineer"]
         - name: "Recording of components per release"
-          roles: ["pt:role/delivery-engineer"]
+          roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
         - name: "Watching for vulnerabilities, licence changes and end of support"
-          roles: ["tech:role/pipeline-tooling-engineer", "bss:role/security-incident-responder"]
+          roles: ["tech:role/pipeline-tooling-engineer", "bss:role/security-incident-responder", "bss:role/ip-recorder"]
         - name: "Upgrade or patching by the team"
           roles: ["pt:role/product-engineer"]
   - id: tech:journey/pipeline-ontology-check-integration
@@ -3908,7 +3960,8 @@ nodes:
     label: "Integrating ontology checks into pipelines"
     description: "Packages ontology quality checks and agent automation as pipeline steps that Product Teams run on every delivery."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "Ontology quality tooling or agent automation releases a check meant to run on delivery"
@@ -3926,7 +3979,8 @@ nodes:
     label: "Responding to a fault in delivery tooling"
     description: "Warns the teams that adopted a pipeline, monitoring or contract tool when it is found faulty and supplies a corrected version."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A fault is found in pipeline, monitoring or contract tooling the Technical Team provides"
@@ -3936,7 +3990,6 @@ nodes:
       stages:
         - name: "Confirmation of the fault"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/observability-tooling-engineer", "tech:role/api-contract-steward"]
-          gap: "A fault in delivery tooling is warned about by the subdomain that supplied it, through the one register, not through Adopter fault notification (Experimentation & Innovation 4)"
         - name: "Identification of adopters"
           roles: ["tech:role/component-maintainer"]
         - name: "Warning of adopters"
@@ -3950,7 +4003,8 @@ nodes:
     label: "Investigating an innovation a Product Team discovered"
     description: "Takes an innovation a Product Team found locally and investigates it in a Technical Team experiment, so that its promise is known beyond the origin team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team shares an innovation it discovered and trialled locally"
@@ -3977,7 +4031,8 @@ nodes:
     label: "Scouting a new technology into an experiment"
     description: "Finds a new technology, tool or method outside Durion and investigates it through a practical experiment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A new technology, tool or method is spotted by scouting, a vendor, an open-source community or a model provider change"
@@ -3989,7 +4044,7 @@ nodes:
         - name: "Selection for the research agenda"
           roles: ["tech:role/technology-researcher", "tech:role/innovation-generalizer", "tech:role/innovation-disseminator"]
         - name: "Licence and vendor check for the trial"
-          roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison"]
+          roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison", "bss:role/security-risk-architect"]
         - name: "Preparation of the experiment sandbox"
           roles: ["tech:role/sandbox-steward"]
         - name: "Running of the experiment"
@@ -4001,7 +4056,8 @@ nodes:
     label: "Setting the research agenda"
     description: "Decides, by the Technical Team's consensus, what it investigates next from scouting, Product Team innovations, stated needs and strategic themes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The Technical Team's planning cycle comes round, or a new strategic theme or urgent need appears"
@@ -4015,7 +4071,7 @@ nodes:
         - name: "Drafting of the agenda"
           roles: ["tech:role/technology-researcher", "tech:role/innovation-generalizer", "tech:role/innovation-disseminator"]
         - name: "Agreement of the agenda by consensus"
-          roles: ["tech:role/consensus-facilitator"]
+          roles: ["tech:role/consensus-facilitator", "bss:role/consensus-facilitator", "mgmt:role/chief-executive-officer"]
         - name: "Budgeting and planning of the agenda's work"
           roles: ["tech:role/team-budget-steward", "tech:role/work-coordinator"]
   - id: tech:journey/innovation-generalization-and-validation
@@ -4023,7 +4079,8 @@ nodes:
     label: "Generalizing and validating an innovation"
     description: "Turns a promising team-specific result into a general form and proves it works beyond its origin team and product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "An experiment yields a promising result"
@@ -4040,13 +4097,14 @@ nodes:
           roles: ["tech:role/innovation-generalizer", "tech:role/innovation-disseminator"]
           gap: "The evidence that counts as 'ready' is not defined."
         - name: "Report to the origin team"
-          roles: ["tech:role/innovation-generalizer", "pt:role/innovation-liaison"]
+          roles: ["tech:role/innovation-generalizer", "pt:role/innovation-liaison", "tech:role/technology-researcher"]
   - id: tech:journey/innovation-packaging-and-release
     type: Journey
     label: "Packaging and releasing a validated innovation"
     description: "Packages a validated innovation as a documented reusable asset and puts it in the one register and the maintained component set."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "An innovation is judged ready for reuse"
@@ -4066,15 +4124,15 @@ nodes:
         - name: "Announcement to the teams"
           roles: ["tech:role/innovation-disseminator"]
           gap: "No capability names how a release is announced to the teams."
-        - name: "Offering as a candidate pattern or standard"
-          roles: ["tech:role/reference-architect", "tech:role/standards-proposer"]
-          gap: "When a packaged innovation should go forward as a standard proposal is not decided; only Standards-approved standards bind."
+        - name: "Offering as a candidate pattern"
+          roles: ["tech:role/reference-architect"]
   - id: tech:journey/innovation-adoption-by-a-team
     type: Journey
     label: "Adopting a packaged innovation"
     description: "Helps a team that chooses to adopt a packaged innovation do so, driven by demonstrated value and never as an approval gate."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A team asks to adopt a packaged innovation, or sees it demonstrated and wants it"
@@ -4082,21 +4140,22 @@ nodes:
       hands_from: ["innovation-packaging-and-release (this domain)"]
       stages:
         - name: "Demonstration of the innovation"
-          roles: ["tech:role/innovation-disseminator", "tech:role/technology-researcher"]
+          roles: ["tech:role/innovation-disseminator", "tech:role/technology-researcher", "tech:role/reference-architect"]
         - name: "Team's decision to adopt"
           roles: ["pt:role/roadmap-steward", "pt:role/consensus-facilitator"]
         - name: "Adoption support during implementation"
-          roles: ["tech:role/innovation-disseminator", "tech:role/mentor", "pt:role/product-engineer"]
+          roles: ["tech:role/innovation-disseminator", "tech:role/mentor", "pt:role/product-engineer", "tech:role/component-maintainer"]
         - name: "Implementation in the product"
           roles: ["pt:role/product-engineer"]
         - name: "Confirmation and recording of the adoption"
-          roles: ["tech:role/innovation-disseminator", "tech:role/component-maintainer", "pt:role/product-engineer"]
+          roles: ["tech:role/innovation-disseminator", "tech:role/component-maintainer", "pt:role/product-engineer", "pt:role/domain-modeler"]
   - id: tech:journey/adopter-fault-notification
     type: Journey
     label: "Warning adopters of a faulty packaged innovation"
     description: "When a packaged innovation is found faulty after adoption, confirms the fault and tells every adopting team what to do."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A fault in a packaged innovation is reported by an adopter or found by the Technical Team"
@@ -4104,17 +4163,16 @@ nodes:
       hands_to: ["pt-product-development: incident handling in the product if customers are affected"]
       stages:
         - name: "Report of the fault"
-          roles: ["pt:role/product-engineer", "pt:role/incident-coordinator"]
+          roles: ["pt:role/product-engineer", "pt:role/incident-coordinator", "pt:role/support-specialist"]
           gap: "No intake point for faults in Technical Team assets is named."
         - name: "Re-testing and confirmation of the fault"
           roles: ["tech:role/innovation-generalizer", "tech:role/sandbox-steward"]
         - name: "Identification of adopting teams"
           roles: ["tech:role/component-maintainer"]
         - name: "Warning to adopters"
-          roles: ["tech:role/innovation-disseminator", "tech:role/innovation-generalizer"]
-          gap: "Whether a security-relevant fault also goes to Business Support's Data Management & Security, and by what path, is not stated."
+          roles: ["tech:role/innovation-disseminator", "tech:role/innovation-generalizer", "bss:role/security-incident-responder", "tech:role/component-maintainer"]
         - name: "Correction or withdrawal of the component"
-          roles: ["tech:role/component-maintainer"]
+          roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
         - name: "Action in each product"
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
   - id: tech:journey/research-partnership
@@ -4122,7 +4180,8 @@ nodes:
     label: "Running a research partnership"
     description: "Works with a university or the research community on a shared research question, from first contact to shared results."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A research question would benefit from an outside research partner, or a partner approaches Durion"
@@ -4132,7 +4191,7 @@ nodes:
         - name: "Identification of the partner and question"
           roles: ["tech:role/technology-researcher"]
         - name: "Alignment with strategic partnerships"
-          roles: ["mgmt:role/chief-technology-officer"]
+          roles: ["mgmt:role/chief-technology-officer", "mgmt:role/chief-executive-officer"]
         - name: "Research agreement"
           roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "tech:role/technology-researcher"]
         - name: "Joint experiments"
@@ -4145,15 +4204,16 @@ nodes:
     label: "Developing a technology migration method"
     description: "Develops and proves a way to move an application between technologies without losing its ontology, and captures it as a portability pattern."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A technology a product depends on is likely to change, end or be outgrown, or a gap in portability methods is found"
-      outcome: "A tried migration method is documented and offered as a portability pattern"
+      outcome: "A tried migration method is documented and captured as a portability pattern, ready for the pattern catalog once used in a product"
       hands_to: ["tech-architecture-standards: reference architectures and pattern catalog"]
       stages:
         - name: "Identification of the portability need"
-          roles: ["tech:role/model-provider-watcher", "tech:role/portability-method-steward"]
+          roles: ["tech:role/model-provider-watcher", "tech:role/portability-method-steward", "tech:role/sourcing-analyst", "tech:role/innovation-disseminator"]
         - name: "Drafting of the method"
           roles: ["tech:role/portability-method-steward", "tech:role/technology-researcher", "tech:role/ontology-quality-toolsmith"]
         - name: "Transfer experiments in a sandbox"
@@ -4161,7 +4221,7 @@ nodes:
         - name: "Check that the ontology survived the transfer"
           roles: ["tech:role/ontology-quality-toolsmith"]
         - name: "Capture as a portability pattern"
-          roles: ["tech:role/portability-method-steward", "tech:role/innovation-disseminator", "tech:role/reference-architect"]
+          roles: ["tech:role/portability-method-steward", "tech:role/innovation-disseminator"]
         - name: "Documentation for adopters"
           roles: ["tech:role/innovation-disseminator"]
   - id: tech:journey/product-technology-transfer-support
@@ -4169,7 +4229,8 @@ nodes:
     label: "Supporting a Product Team's technology transfer"
     description: "Supports a Product Team that chooses to move its own application to another technology, with the team carrying out the work."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team decides to move its application to another technology and asks for help"
@@ -4191,9 +4252,10 @@ nodes:
   - id: tech:journey/mandatory-change-method-supply
     type: Journey
     label: "Supplying the method for a mandatory cross-team change"
-    description: "Supplies the method every team uses for a change it must make by a fixed date, while the Management Team declares and tracks the change and teams carry it out."
+    description: "Offers a tried method for a change every team must make by a fixed date, while the Management Team declares and tracks the change and teams carry it out."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team declares a change every team must make by a fixed date, such as leaving a shared technology or provider"
@@ -4204,7 +4266,7 @@ nodes:
         - name: "Declaration of the mandatory change"
           roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/chief-technology-officer"]
         - name: "Selection of the replacement vendor or component"
-          roles: ["tech:role/sourcing-analyst"]
+          roles: ["tech:role/sourcing-analyst", "mgmt:role/corporate-buyer"]
         - name: "Development and trial of the method"
           roles: ["tech:role/portability-method-steward", "tech:role/model-provider-watcher", "tech:role/sandbox-steward"]
         - name: "Provision of tooling for the change"
@@ -4225,7 +4287,8 @@ nodes:
     label: "Providing a tools-development sandbox"
     description: "Sets up, keeps and retires a non-production sandbox in which the Technical Team develops and tests its tools."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "An experiment, validation or tool development needs a sandbox"
@@ -4233,10 +4296,10 @@ nodes:
       hands_to: ["bss Records management & retention: retention rules for sandbox records"]
       stages:
         - name: "Request for a sandbox"
-          roles: ["tech:role/technology-researcher", "tech:role/agent-tooling-engineer"]
+          roles: ["tech:role/technology-researcher", "tech:role/agent-tooling-engineer", "tech:role/work-coordinator"]
           gap: "No capability covers requesting a sandbox."
         - name: "Sourcing of the sandbox infrastructure"
-          roles: ["mgmt:role/workplace-technology-planner", "tech:role/team-budget-steward"]
+          roles: ["mgmt:role/workplace-technology-planner", "tech:role/team-budget-steward", "mgmt:role/corporate-buyer"]
           gap: "Whether sandbox infrastructure is bought through the Technical Team's own budget or through the Management Team's workplace technology and procurement is not decided."
         - name: "Provisioning of the sandbox"
           roles: ["tech:role/sandbox-steward", "tech:role/agent-tooling-engineer", "tech:role/ontology-quality-toolsmith"]
@@ -4252,7 +4315,8 @@ nodes:
     label: "Restoring a breached sandbox isolation"
     description: "Responds when a tools-development sandbox is found connected to production or holding data it must not hold."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A sandbox is found to reach a production system, a Product Team's sandbox, or data it may not hold"
@@ -4264,7 +4328,7 @@ nodes:
         - name: "Containment and restoration of isolation"
           roles: ["tech:role/sandbox-steward"]
         - name: "Report to security and risk"
-          roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer"]
+          roles: ["bss:role/security-risk-architect", "bss:role/privacy-officer", "tech:role/work-coordinator"]
           gap: "The reporting path and any privacy-incident duty depend on Business Support's policies and on which US states (and possibly Canadian provinces) the data concerns; both are open."
         - name: "Review of the cause and improvement"
           roles: ["tech:role/sandbox-steward", "tech:role/work-coordinator"]
@@ -4273,7 +4337,8 @@ nodes:
     label: "Keeping the Technical Team's service offering current"
     description: "Describes the research, tools and methods the Technical Team offers, for Business Support's service catalog and the Management Team's service agreements."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The service catalog or service agreements come up for review, or the Technical Team's offering changes"
@@ -4295,7 +4360,8 @@ nodes:
     label: Developing an ontology engineering method
     description: Takes a need or a promising practice from discovery to a tested, documented ontology engineering method that Product Teams can adopt by choice.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A gap in the ontology methods is found (from practice assessment, a Product Team's stated need or a Product Team's local innovation)
@@ -4311,6 +4377,7 @@ nodes:
         - tech:role/ontology-methodologist
         - tech:role/innovation-disseminator
         - pt:role/innovation-liaison
+        - tech:role/technology-researcher
       - name: Experimentation with candidate practices
         roles:
         - tech:role/ontology-methodologist
@@ -4347,7 +4414,8 @@ nodes:
     label: "Revising the product-ontology guidelines"
     description: "Takes a proposed change to the rules every product ontology follows from draft to an approved standard that Product Teams are helped to meet."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A method change, a recorded decision, practice assessment findings or a team's request calls for a new or changed product-ontology rule"
@@ -4362,8 +4430,7 @@ nodes:
         - name: "Incorporation of security and privacy policies"
           roles: ["tech:role/standards-proposer", "bss:role/privacy-officer"]
         - name: "Submission for approval as a standard"
-          roles: ["mgmt:role/standards-steward", "tech:role/ontology-methodologist"]
-          gap: "How a KE draft reaches Standards (directly or through Technical standards) is not stated in the domain map."
+          roles: ["mgmt:role/standards-steward", "tech:role/ontology-methodologist", "tech:role/standards-proposer"]
         - name: "Publication and versioning of the approved guideline"
           roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer"]
         - name: "Help for Product Teams to meet the guideline"
@@ -4373,7 +4440,8 @@ nodes:
     label: "Equipping a new product ontology"
     description: "Gives a newly authorized venture or Product Team the methods, templates, registry access and baseline checks it needs to start its own ontology."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A new venture is authorized, or a Product Team asks for help starting its product ontology"
@@ -4400,7 +4468,8 @@ nodes:
     label: "Coaching a Product Team on its ontology"
     description: "Answers a Product Team's request for help with an existing ontology, as a service, without taking over accountability."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team asks for help with modeling, catalog, research, specification or quality questions on its ontology"
@@ -4423,7 +4492,8 @@ nodes:
     label: "Registering a shared semantic model"
     description: "Takes a model a Product Team has built into the shared registry, with the building team recorded as its governor."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A Product Team offers a model it built for reuse, or the Technical Team spots a model other teams could reuse"
@@ -4447,7 +4517,8 @@ nodes:
     label: "Reusing a shared semantic model"
     description: "Helps a Product Team find a registered model, judge whether its meanings fit, and adopt it, with the adoption recorded."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team looks for an existing model for part of its domain"
@@ -4468,7 +4539,8 @@ nodes:
     label: "Handling a faulty or withdrawn shared model"
     description: "Carries a fault or withdrawal raised by a model's governing team to every adopting team so they can correct their own catalogs."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The governing team finds a registered model faulty or withdraws it"
@@ -4482,7 +4554,7 @@ nodes:
         - name: "Warning of adopting teams"
           roles: ["tech:role/semantic-registry-curator"]
         - name: "Correction in each adopting product"
-          roles: ["pt:role/catalog-steward", "tech:role/ontology-methodologist"]
+          roles: ["pt:role/catalog-steward", "tech:role/ontology-methodologist", "pt:role/domain-modeler"]
         - name: "Update of the registry entry"
           roles: ["tech:role/semantic-registry-curator"]
           gap: "Registry statuses for faulty, superseded or withdrawn models are not defined."
@@ -4491,7 +4563,8 @@ nodes:
     label: "Releasing a new version of a shared model"
     description: "Lets adopting teams learn of and move to a new version that the governing team has released, at their own choice."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The governing team releases a new version of a registered model"
@@ -4504,7 +4577,6 @@ nodes:
           gap: "Versioning convention for registered models is not defined."
         - name: "Notice to adopting teams"
           roles: ["tech:role/semantic-registry-curator"]
-          gap: "Only fault notification is a capability; no capability covers notice of an ordinary new version."
         - name: "Compatibility re-assessment by each adopter"
           roles: ["pt:role/domain-modeler", "tech:role/semantic-registry-curator"]
         - name: "Recording of each adopter's version"
@@ -4514,7 +4586,8 @@ nodes:
     label: "Re-homing a shared model whose governing team changes"
     description: "Keeps every registered model with a governing team when the team that built it hands over, retires or sells its product."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The governing team's product is handed over, retired, sold or spun off, or the team is rebuilt"
@@ -4536,7 +4609,8 @@ nodes:
     label: Aligning the registry with the data catalog
     description: Keeps the shared semantic model registry and Business Support's data catalog consistent in entries and knowledge formats.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: A review point is reached, or either the registry or the data catalog changes
@@ -4549,17 +4623,19 @@ nodes:
       - name: Check of data classification and ownership
         roles:
         - bss:role/data-steward
-      - name: Resolution of differences
+      - name: Listing of differences and notice to the model's governing team
         roles:
         - tech:role/semantic-registry-curator
         - bss:role/data-steward
         - tech:role/ontology-methodologist
+        - pt:role/domain-modeler
   - id: tech:journey/practitioner-research-method-release
     type: Journey
     label: Releasing a practitioner research method
     description: Takes an AI-assisted interview or observation method from design through privacy safeguards and piloting to an offered method.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A need for a new or improved interview or observation method is found
@@ -4584,10 +4660,12 @@ nodes:
         - tech:role/practitioner-research-methodologist
         - tech:role/agent-methods-engineer
         - pt:role/practitioner-researcher
+        - pt:role/consensus-facilitator
       - name: Documentation and offer to Product Teams
         roles:
         - tech:role/practitioner-research-methodologist
         - tech:role/innovation-disseminator
+        - tech:role/ontology-methodologist
       - name: Use by Product Teams
         roles:
         - pt:role/practitioner-researcher
@@ -4596,7 +4674,8 @@ nodes:
     label: "Updating practitioner research safeguards after an outside change"
     description: "Brings the research safeguards into line when privacy policy, retention rules or applicable law change."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "Business Support changes a privacy or retention rule, or a change in applicable law is reported"
@@ -4617,7 +4696,8 @@ nodes:
     label: "Releasing specification and contract methods"
     description: "Produces or revises the templates for stories into capabilities, Gherkin criteria, contracts and DDRs, aligned with the ADR practice and contract tooling."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "A need to add or change a specification, contract or decision-record template is found"
@@ -4625,22 +4705,22 @@ nodes:
       hands_to: ["API documentation and contract tooling updates (tech-delivery-practices-tooling)"]
       stages:
         - name: "Identification of the template need"
-          roles: ["tech:role/specification-practice-coach"]
+          roles: ["tech:role/specification-practice-coach", "tech:role/ontology-methodologist", "tech:role/innovation-disseminator"]
         - name: "Drafting of templates and guidance"
           roles: ["tech:role/specification-practice-coach", "tech:role/ontology-methodologist"]
         - name: "Alignment of DDR practice with ADR practice"
           roles: ["tech:role/specification-practice-coach", "tech:role/reference-architect"]
-          gap: "The capability map flags an overlap to settle between ADR and DDR practice here and in Architecture decision practice (ADRs); needs agreement from tech-architecture-standards."
         - name: "Alignment with contract tooling"
           roles: ["tech:role/api-contract-steward", "tech:role/specification-practice-coach"]
         - name: "Offer and coaching to Product Teams"
-          roles: ["tech:role/specification-practice-coach", "pt:role/contract-and-tool-curator"]
+          roles: ["tech:role/specification-practice-coach", "pt:role/contract-and-tool-curator", "tech:role/ontology-methodologist"]
   - id: tech:journey/ontology-quality-tool-release
     type: Journey
     label: Releasing ontology quality and validation tooling
     description: Takes a coverage, freshness or consistency measurement from quality criteria to tooling that Product Teams run in their own pipelines.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A new quality criterion is set by the methods, or teams ask for a measurement they lack
@@ -4668,6 +4748,7 @@ nodes:
         roles:
         - pt:role/catalog-steward
         - pt:role/delivery-engineer
+        - pt:role/domain-modeler
       - name: Recording of the recommendation and adopters
         roles:
         - tech:role/component-maintainer
@@ -4677,7 +4758,8 @@ nodes:
     label: "Correcting faulty ontology validation tooling"
     description: "Warns teams that run a validation tool found to give wrong results and gives them a corrected version."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A validation tool is found to miss problems or report false ones"
@@ -4688,16 +4770,16 @@ nodes:
         - name: "Correction in the tools sandbox"
           roles: ["tech:role/ontology-quality-toolsmith"]
         - name: "Warning of teams running the tool"
-          roles: ["tech:role/innovation-disseminator", "tech:role/ontology-quality-toolsmith"]
-          gap: "No validation-tooling fault notification capability exists; adopter-fault-notification covers packaged innovations and may not fit."
+          roles: ["tech:role/innovation-disseminator", "tech:role/ontology-quality-toolsmith", "tech:role/component-maintainer"]
         - name: "Re-check of affected ontologies by each team"
-          roles: ["pt:role/catalog-steward"]
+          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
   - id: tech:journey/ontology-practice-assessment
     type: Journey
     label: Assessing the ontology practice across products
     description: Reviews how well the methods and tooling are working across product ontologies and turns findings into method changes.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: A review point in the Technical Team's work plan is reached
@@ -4706,10 +4788,10 @@ nodes:
       - Ontology method development (this domain)
       - Product-ontology guideline revision (this domain)
       stages:
-      - name: Gathering of quality measurements
+      - name: Gathering of the quality measurements teams choose to share
         roles:
         - tech:role/ontology-quality-toolsmith
-      - name: Gathering of teams' experience with the methods
+      - name: Gathering of the method experience teams choose to share
         roles:
         - tech:role/innovation-disseminator
         - pt:role/domain-modeler
@@ -4726,7 +4808,8 @@ nodes:
     label: "Learning from a rule found wrong"
     description: "Turns a Product Team's discovery that an accepted rule was wrong into improvements to the correctness-review and correction methods."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team's catalog steward finds an accepted rule wrong, and the method did not catch it"
@@ -4734,7 +4817,7 @@ nodes:
       hands_from: ["Catalog error correction (pt-product-ontology)"]
       stages:
         - name: "Review and correction in the product"
-          roles: ["pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
+          roles: ["pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith", "tech:role/ontology-methodologist"]
         - name: "Analysis of why the methods missed it"
           roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith", "tech:role/agent-methods-engineer"]
           gap: "No capability names this root-cause step; whether the team shares the case is the Product Team's choice."
@@ -4746,18 +4829,19 @@ nodes:
   - id: tech:journey/knowledge-engineering-service-description
     type: Journey
     label: "Describing Knowledge Engineering services"
-    description: "Keeps the methods, registry, coaching and tooling KE offers described in the service catalog and matched to what teams need."
+    description: "Keeps the methods, registry, coaching and tooling that Knowledge Engineering offers described in the service catalog and matched to what teams need."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Service agreements or the service catalog come up for review, or teams' needs change"
-      outcome: "KE's offer is described in the service catalog and reflected in the agreed Technical Team services"
+      outcome: "Knowledge Engineering's offer is described in the service catalog and reflected in the agreed Technical Team services"
       hands_to: ["Shared services management (mgmt-shared-operations)"]
       stages:
         - name: "Gathering of teams' needs"
           roles: ["tech:role/innovation-disseminator", "tech:role/ontology-methodologist"]
-        - name: "Description of the KE offer"
+        - name: "Description of the Knowledge Engineering offer"
           roles: ["tech:role/innovation-disseminator", "tech:role/ontology-methodologist", "tech:role/semantic-registry-curator"]
         - name: "Publication in the service catalog"
           roles: ["bss:role/service-catalog-owner"]
@@ -4769,7 +4853,8 @@ nodes:
     label: Onboarding and assessing a new hire placed in the Technical Team
     description: Takes a new hire placed in the Technical Team from arrival to a working member with an assessed starting point, a development plan and a mentor.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: The Management Team places a new hire in the Technical Team
@@ -4783,6 +4868,8 @@ nodes:
       - name: Placement of the new hire with the team
         roles:
         - mgmt:role/people-and-pay-framework-steward
+        - tech:role/membership-coordinator
+        - tech:role/consensus-facilitator
       - name: Set-up of workplace equipment and access
         roles:
         - mgmt:role/workplace-technology-administrator
@@ -4808,12 +4895,14 @@ nodes:
         roles:
         - tech:role/tmlu-steward
         - bss:role/tmlu-facilitator
+        - tech:role/mentor
   - id: tech:journey/graduate-intake
     type: Journey
     label: "Bringing graduate hires into the Technical Team"
     description: "Takes graduates hired from universities and the research community into the Technical Team's onboarding path."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "Graduates from universities or the research community are hired for the Technical Team"
@@ -4823,20 +4912,21 @@ nodes:
       stages:
         - name: "Hiring of the graduates within corporate procedures"
           roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator", "bss:role/candidate-screener"]
-          gap: "Whether graduate hiring is driven by the Technical Team's own selection or by Management placement is not stated."
         - name: "Placement of the graduates in the Technical Team"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator", "tech:role/consensus-facilitator"]
         - name: "Graduate intake into onboarding"
           roles: ["tech:role/onboarding-guide", "tech:role/capability-assessor"]
         - name: "Feedback to the university or research partner"
           roles: ["tech:role/technology-researcher"]
           note: "Research partnership coordination is used here only where a recorded research partnership exists; feedback to that partner needs Management agreement and a research agreement (steward survey, Talent Development 11; conflict 17)."
+          note: "Only where a recorded research partnership exists; feedback needs Management agreement and a research agreement."
   - id: tech:journey/developing-employee-placement
     type: Journey
     label: "Taking in a developing employee from elsewhere in Durion"
     description: "Assesses and plans the development of an existing employee whom the Management Team places in the Technical Team to develop, for example after a team ends their membership without ending their employment."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "The Management Team places an existing, developing employee in the Technical Team"
@@ -4845,7 +4935,7 @@ nodes:
       hands_to: ["Mentoring cycle (this domain)", "Transfer journeys (this domain)"]
       stages:
         - name: "Placement of the developing employee"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
+          roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator", "tech:role/consensus-facilitator"]
           gap: "The domain map does not say whether a member removed from a Product Team (pt:capability/member-removal-from-team), or a returning transferred member, comes to the Technical Team. Open question for the Management Team."
         - name: "Handover of what the previous team knows"
           roles: ["tech:role/talent-pathway-steward"]
@@ -4861,7 +4951,8 @@ nodes:
     label: "Growing a member's skills through mentoring and experiments"
     description: "Carries a member's development plan through mentoring and real experiments until the planned growth is shown."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A member has an agreed development plan and a matched mentor"
@@ -4884,7 +4975,8 @@ nodes:
     label: Arranging external training or certification for a member
     description: Fills a skill gap that mentoring and experiments do not cover with a course or certification from a training provider.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: A member or mentor finds a skill in the development plan that mentoring and experiments do not cover
@@ -4903,6 +4995,7 @@ nodes:
         roles:
         - tech:role/mentor
         - bss:role/sourcing-advisor
+        - bss:role/vendor-relationship-advisor
       - name: Budget check
         roles:
         - tech:role/team-budget-steward
@@ -4918,7 +5011,8 @@ nodes:
     label: "Keeping enough experienced mentors"
     description: "Watches whether the Technical Team has enough experienced mentors for the people it develops, and gets shortfalls acted on."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A review of mentor load, or new placements that raise the number of people in development"
@@ -4934,13 +5028,14 @@ nodes:
         - name: "Hiring of experienced mentors"
           roles: ["tech:role/membership-coordinator", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Report of a persistent shortfall to the Management Team"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/consensus-facilitator"]
+          roles: ["tech:role/talent-pathway-steward"]
   - id: tech:journey/mentor-development
     type: Journey
     label: "Preparing an experienced member to mentor"
     description: "Takes an experienced member from willingness to mentor to being matched with developing members."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "An experienced member, or a member who has advanced, offers or is asked to mentor"
@@ -4959,7 +5054,8 @@ nodes:
     label: Keeping the technical skills framework current
     description: Maintains the technical skills and levels that assessments, development plans and advancement criteria are measured against.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: A change in the Management Team's role frameworks or competencies, or new technical practices from the lab
@@ -4990,7 +5086,8 @@ nodes:
     label: Setting and revising the advancement and transfer criteria
     description: Defines, agrees and publishes clear criteria and paths by which a member advances or becomes available for transfer.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Criteria are needed for the first time, or the skills framework, role frameworks or reporting show they need to change
@@ -5006,7 +5103,7 @@ nodes:
         roles:
         - pt:role/membership-coordinator
         - bss:role/bss-membership-coordinator
-        gap: No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal.
+        - tech:role/talent-pathway-steward
       - name: Check against pay and reward frameworks
         roles:
         - mgmt:role/people-and-pay-framework-steward
@@ -5023,7 +5120,8 @@ nodes:
     label: Advancing a member within the Technical Team
     description: Recognises a member who meets the published criteria for a higher level and passes the outcome to the Management Team for pay and reward.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: Mentoring evidence suggests a member meets the criteria for the next level
@@ -5059,7 +5157,8 @@ nodes:
     label: Transferring a member to a Product Team
     description: Takes a member who is ready from the Technical Team into a Product Team that selects them.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A readiness review finds a member ready to transfer
@@ -5096,7 +5195,8 @@ nodes:
     label: Transferring a member to the Business Support Team
     description: Takes a member who is ready from the Technical Team into the Business Support Team when it selects them.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A readiness review finds a member ready to transfer, with skills suited to Business Support
@@ -5133,7 +5233,8 @@ nodes:
     label: "Answering a team's request for Technical Team candidates"
     description: "Responds when a Product Team or the Business Support Team looks for members by showing which ready members fit, leaving the selection to that team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A Product Team or the Business Support Team asks which Technical Team members are available for a need it has"
@@ -5156,7 +5257,8 @@ nodes:
     label: Responding to a ready member who stays unselected
     description: Keeps a member who is ready but not selected by any team from becoming stuck, so the Technical Team does not turn into a holding area.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: A member found ready has remained unselected for a long time
@@ -5174,6 +5276,7 @@ nodes:
       - name: Advancement within the Technical Team as an alternative
         roles:
         - tech:role/talent-pathway-steward
+        - tech:role/capability-assessor
         gap: Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided.
       - name: Coaching support for the member
         roles:
@@ -5187,7 +5290,8 @@ nodes:
     label: "Reporting advancement and transfer outcomes"
     description: "Shows the Management Team that the Technical Team is neither second-class nor a holding area, through its advancement and transfer outcomes."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A reporting point agreed with the Management Team"
@@ -5201,14 +5305,13 @@ nodes:
           roles: ["tech:role/talent-pathway-steward"]
         - name: "Intake by the Management Team"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/well-being-and-safety-coordinator"]
-        - name: "Feedback into the team's talent practices"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/capability-assessor"]
   - id: tech:journey/talent-practice-review
     type: Journey
     label: "Reviewing and improving the talent development approach"
     description: "Checks whether onboarding, assessment, mentoring and training produce the growth they aim for, and improves the approach."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Evidence from development plans, reporting or member feedback that the approach needs review"
@@ -5218,7 +5321,7 @@ nodes:
         - name: "Review of learning effectiveness"
           roles: ["tech:role/capability-assessor", "tech:role/mentor", "tech:role/talent-pathway-steward"]
         - name: "Collection of member feedback"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/capability-assessor", "mgmt:role/reward-and-retention-specialist"]
+          roles: ["tech:role/talent-pathway-steward", "tech:role/capability-assessor", "mgmt:role/reward-and-retention-specialist", "mgmt:role/well-being-and-safety-coordinator"]
         - name: "Agreement on changes to the approach"
           roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
         - name: "Sharing of improvements with other teams"
@@ -5228,7 +5331,8 @@ nodes:
     label: "Closing a member's development path when they leave"
     description: "Closes the development side when a member in development resigns or leaves Durion, so mentors are freed and lessons are kept."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member in development resigns or their employment ends"
@@ -5239,16 +5343,17 @@ nodes:
         - name: "Notice of the departure"
           roles: ["tech:role/membership-coordinator", "mgmt:role/employment-and-separation-officer"]
         - name: "Closure of the development plan and mentor release"
-          roles: ["tech:role/mentor", "tech:role/talent-pathway-steward"]
+          roles: ["tech:role/mentor", "tech:role/talent-pathway-steward", "tech:role/capability-assessor"]
           gap: "How long development records are kept follows Business Support's retention rules; the team's handling is not defined."
         - name: "Learning from the departure"
-          roles: ["mgmt:role/reward-and-retention-specialist", "tech:role/talent-pathway-steward"]
+          roles: ["mgmt:role/reward-and-retention-specialist", "tech:role/talent-pathway-steward", "tech:role/capability-assessor"]
   - id: tech:journey/member-hiring
     type: Journey
     label: "Hiring a Technical Team member"
     description: "Takes the Technical Team from a recognised staffing need to a selected person employed by Durion, within corporate personnel and budget procedures. Placement in the team and workplace set-up follow in their own journeys."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: "The team identifies a need for a new member, for example a skill gap, a mentor shortfall or a cover gap"
@@ -5274,7 +5379,7 @@ nodes:
       stages:
         - name: "Identification of the staffing need"
           of: need
-          roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward", "tech:role/work-coordinator"]
+          roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward", "tech:role/work-coordinator", "tech:role/tmlu-steward"]
         - name: "Check of the hire against the team budget"
           of: budget
           roles: ["tech:role/team-budget-steward", "tech:role/membership-coordinator", "bss:role/pricing-and-budget-advisor"]
@@ -5303,7 +5408,8 @@ nodes:
     label: Taking in a placed graduate or developing employee
     description: "Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team. Stage 3 (Admission to the team): if the team declines, nothing starts; the matter returns to Talent acquisition, and any further ask must state what has changed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: The Management Team's Talent acquisition places a new hire or developing employee with the Technical Team
@@ -5335,7 +5441,8 @@ nodes:
     label: Agreeing a new member's first TMLU
     description: Gives a new Technical Team member an agreed and recorded Team Member Letter of Understanding.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: lifecycle
       trigger: A person joins the Technical Team as a member
@@ -5362,6 +5469,7 @@ nodes:
       - name: Recording of the TMLU
         roles:
         - tech:role/tmlu-steward
+        - mgmt:role/governance-rules-steward
       - name: Matching of the member's commitments to planned work
         roles:
         - tech:role/work-coordinator
@@ -5371,7 +5479,8 @@ nodes:
     label: "Reviewing and revising TMLUs"
     description: "Keeps every Technical Team member's TMLU matched to what was agreed and to the responsibilities the member now holds."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A scheduled TMLU review falls due, or a member's responsibilities change"
@@ -5395,7 +5504,8 @@ nodes:
     label: "Resolving a TMLU commitment shortfall"
     description: "Settles a disagreement or shortfall over a member's TMLU commitments within the team, with conflict coaching if needed and escalation as a last step."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member or the team finds that TMLU commitments are not being met or are disputed"
@@ -5419,7 +5529,8 @@ nodes:
     label: "Making a team decision by consensus"
     description: "Takes a question the Technical Team must decide collectively from being raised to a recorded decision."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "A member or a domain of the team raises a matter that needs a collective team decision"
@@ -5429,7 +5540,7 @@ nodes:
         - name: "Framing of the question"
           roles: ["tech:role/consensus-facilitator"]
         - name: "Declaration of interests"
-          roles: ["tech:role/consensus-facilitator"]
+          roles: ["tech:role/consensus-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Deliberation and consent"
           roles: ["tech:role/consensus-facilitator", "bss:role/consensus-facilitator"]
           gap: "The consensus method itself (for example consent-based) is not decided for the Technical Team."
@@ -5442,7 +5553,8 @@ nodes:
     label: Escalation of an unresolved team issue
     description: Takes an issue the Technical Team cannot resolve by consensus to the Management Team and carries out the resolution.
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: The team cannot reach consensus on an issue after the steps available to it
@@ -5458,12 +5570,12 @@ nodes:
       - name: Preparation of the escalation
         roles:
         - tech:role/consensus-facilitator
+        - bss:role/consensus-facilitator
       - name: Decision by the Management Team
         roles:
         - mgmt:role/chief-executive-officer
         - mgmt:role/governance-rules-steward
         - mgmt:role/management-consensus-facilitator
-        gap: The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20). The Management consensus facilitator receives and records the escalated matter and the Governance rules steward contributes the reserved-matter check (R-12, fourth open register, 11 December 2026). Management consults Coaching & Advice on steps already taken before it decides.
       - name: Recording and carrying out of the Management Team's decision
         roles:
         - tech:role/consensus-facilitator
@@ -5473,7 +5585,8 @@ nodes:
     label: "Handling a declared conflict of interest or conduct concern in a team decision"
     description: "Applies the code of conduct and the conflict-of-interest rule to a Technical Team decision so the decision stands on a clean basis."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member declares an interest, or a conduct concern arises, in a matter the team is deciding"
@@ -5481,11 +5594,11 @@ nodes:
       hands_to: ["Complaint investigation (mgmt-human-resources, Employment & separation)"]
       stages:
         - name: "Declaration or identification of the interest"
-          roles: ["tech:role/consensus-facilitator"]
+          roles: ["tech:role/consensus-facilitator", "mgmt:role/governance-rules-steward"]
         - name: "Standing aside and recording"
           roles: ["tech:role/consensus-facilitator"]
         - name: "Referral of a conduct complaint"
-          roles: ["mgmt:role/employee-relations-investigator"]
+          roles: ["mgmt:role/employee-relations-investigator", "mgmt:role/governance-rules-steward"]
         - name: "Completion of the decision without the conflicted member"
           roles: ["tech:role/consensus-facilitator"]
   - id: tech:journey/emergency-referral-and-response
@@ -5493,7 +5606,8 @@ nodes:
     label: "Referral and response in an emergency"
     description: "Refers to the Management Team a matter that cannot wait for consensus or crosses teams, and carries out Management's binding decisions in a declared emergency."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A matter arises in the Technical Team that crosses teams or cannot wait for consensus, or the Management Team declares an emergency"
@@ -5502,7 +5616,7 @@ nodes:
         - name: "Referral of the matter to the Management Team"
           roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
         - name: "Declaration and coordination of the emergency"
-          roles: ["mgmt:role/continuity-and-emergency-coordinator"]
+          roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/brand-communications-steward"]
         - name: "Carrying out of binding decisions in the team"
           roles: ["tech:role/work-coordinator", "tech:role/consensus-facilitator"]
         - name: "Recording and team review after the emergency"
@@ -5512,7 +5626,8 @@ nodes:
     label: "Handling a member's resignation"
     description: "Takes a Technical Team member's resignation from receipt in the team to an adjusted team with the employment side passed to Management."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Technical Team member resigns"
@@ -5522,14 +5637,14 @@ nodes:
         - name: "Receipt of the resignation in the team"
           roles: ["tech:role/membership-coordinator"]
         - name: "Passing of the resignation to Employment & separation"
-          roles: ["tech:role/membership-coordinator", "mgmt:role/employment-and-separation-officer"]
+          roles: ["tech:role/membership-coordinator", "mgmt:role/employment-and-separation-officer", "mgmt:role/reward-and-retention-specialist"]
         - name: "Reallocation of the departing member's responsibilities"
           roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator"]
         - name: "Handover of knowledge and tool or sandbox access"
           roles: ["tech:role/tmlu-steward", "mgmt:role/workplace-technology-administrator"]
           gap: "No Technical Team capability names the knowledge handover itself; Management has 'Member departure handover' for its own team only."
         - name: "Closure of the member's TMLU record"
-          roles: ["tech:role/tmlu-steward"]
+          roles: ["tech:role/tmlu-steward", "bss:role/records-manager"]
         - name: "Replanning of work and staffing"
           roles: ["tech:role/work-coordinator", "tech:role/membership-coordinator"]
   - id: tech:journey/membership-adjustment-after-transfer
@@ -5537,7 +5652,8 @@ nodes:
     label: "Adjusting membership after a member is selected by another team"
     description: "Adjusts the Technical Team's membership, responsibilities and plans once a Product Team or the Business Support Team selects one of its members."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A Product Team or the Business Support Team selects a Technical Team member who was made available for transfer"
@@ -5554,7 +5670,6 @@ nodes:
           roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator"]
         - name: "Closure of the member's Technical Team TMLU record"
           roles: ["tech:role/tmlu-steward"]
-          gap: "Whether the TMLU record moves with the member or stays closed in the Technical Team is not decided."
         - name: "Replanning of work, mentor capacity and staffing"
           roles: ["tech:role/work-coordinator", "tech:role/membership-coordinator", "tech:role/talent-pathway-steward"]
   - id: tech:journey/long-absence-cover
@@ -5562,7 +5677,8 @@ nodes:
     label: "Covering a member's long absence"
     description: "Keeps the Technical Team's work going while a member is on long absence and reintegrates the member on return."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A member starts, or is expected to start, a long absence"
@@ -5588,7 +5704,8 @@ nodes:
     label: "Reviewing single-holder dependencies"
     description: "Finds responsibilities, knowledge and tool or sandbox access held by only one Technical Team member and arranges a second member able to cover each."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A scheduled cover review, or a change in responsibilities or membership"
@@ -5608,7 +5725,8 @@ nodes:
     label: "Reviewing the team's staffing plan"
     description: "Works out which skills and how many members the Technical Team needs, including enough experienced mentors, and decides what to hire for."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Team planning, a mentor shortfall, a cover gap or a change in the team's work"
@@ -5628,7 +5746,8 @@ nodes:
     label: "Planning and tracking the team's work"
     description: "Plans the Technical Team's own work across experiments, methods and tooling, matches it to members' commitments and tracks it to completion."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A planning period starts, or priorities change"
@@ -5652,7 +5771,8 @@ nodes:
     label: "Planning the team's work for a mandatory cross-team change"
     description: "Plans the method and tooling work the Technical Team supplies for a change every team must make by a fixed date, so it is ready in time."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: request
       trigger: "The Management Team's Shared services management declares a mandatory cross-team change with a fixed date"
@@ -5672,7 +5792,8 @@ nodes:
     label: "Reporting the team's own risks"
     description: "Identifies risks to the Technical Team's own work, commitments and budget and reports them to the Management Team."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A risk reporting point falls due, or a new risk to the team's work or budget appears"
@@ -5692,7 +5813,8 @@ nodes:
     label: "Setting the team's operating budget"
     description: "Prepares and agrees the Technical Team's operating budget for a budget period."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A budget period approaches"
@@ -5702,7 +5824,7 @@ nodes:
         - name: "Gathering of cost needs from work and staffing plans"
           roles: ["tech:role/team-budget-steward", "tech:role/work-coordinator", "tech:role/membership-coordinator"]
         - name: "Budget advice"
-          roles: ["bss:role/pricing-and-budget-advisor"]
+          roles: ["bss:role/pricing-and-budget-advisor", "bss:role/sourcing-advisor"]
         - name: "Drafting of the budget"
           roles: ["tech:role/team-budget-steward"]
           gap: "How the Technical Team's budget is funded and whether Management approves it is not stated in the domain maps; the Technical Team earns no product revenue of its own."
@@ -5713,7 +5835,8 @@ nodes:
     label: "Tracking spend against the budget"
     description: "Follows the Technical Team's spending against its operating budget and adjusts plans when needed."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "Spend reports arrive from Payables, or a spending need arises"
@@ -5733,7 +5856,8 @@ nodes:
     label: "Allocating the team's profit share"
     description: "Allocates the Technical Team's agreed percentage of total company profits among its members and passes it for payout."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "The company's profit participation for a period is calculated"
@@ -5742,7 +5866,7 @@ nodes:
       hands_to: ["Bonus payout (mgmt-human-resources, Payroll & benefits)"]
       stages:
         - name: "Receipt of the team's calculated share"
-          roles: ["bss:role/profit-participation-calculator", "tech:role/team-budget-steward"]
+          roles: ["bss:role/profit-participation-calculator", "tech:role/team-budget-steward", "mgmt:role/financial-controller"]
         - name: "Preparation of the allocation proposal"
           roles: ["tech:role/team-budget-steward"]
           gap: "The basis for allocating among members is not decided."
@@ -5755,7 +5879,8 @@ nodes:
     label: "Improving the team's own processes"
     description: "Measures and improves how the Technical Team works and shares improvements with other teams through kaizen and gemba walks."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: cycle
       trigger: "A review point, a recurring problem, or a lesson from another team's walk"
@@ -5776,7 +5901,8 @@ nodes:
     label: "Retaining and holding the team's own records"
     description: "Carries out the retention schedule and any legal hold on the decision and TMLU records the Technical Team keeps itself."
     props:
-      status: candidate
+      status: accepted
+      decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 4b (journeys)"
       basis: proposal
       kind: event
       trigger: "A record reaches the end of its retention period, or a legal hold is issued"
@@ -15537,22 +15663,22 @@ edges:
     to: tech:capability/generator-validation-for-other-languages
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/generator-language-validation
     to: tech:capability/recommendation-and-adoption-register
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/generator-language-validation
     to: tech:capability/vendor-and-licence-assessment
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: tech:journey/generator-language-validation
     to: bss:capability/open-source-licence-advice
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: tech:journey/generator-language-validation
     to: tech:domain/ai-agent-engineering
     type: relates_to
@@ -16058,17 +16184,17 @@ edges:
     to: tech:capability/agent-action-observability
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/agent-action-trail-tooling-release
     to: tech:capability/monitoring-tooling-provision
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/agent-action-trail-tooling-release
     to: tech:capability/sandbox-provisioning
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: tech:journey/agent-action-trail-tooling-release
     to: pt:capability/production-ai-agent-oversight
     type: uses
@@ -16084,6 +16210,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/agent-action-trail-tooling-release
+    to: tech:capability/agent-action-trail-tooling
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/agent-action-trail-tooling-release
+    to: tech:capability/recommendation-and-adoption-register
+    type: uses
+    props:
+      stage: 3
   - from: tech:journey/off-boarding-automation-release
     to: bss:capability/off-boarding-process-development
     type: uses
@@ -16119,11 +16255,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: tech:journey/off-boarding-automation-release
-    to: tech:capability/adoption-documentation
-    type: uses
-    props:
-      stage: 7
   - from: tech:journey/off-boarding-automation-release
     to: pt:capability/customer-off-boarding
     type: uses
@@ -16439,6 +16570,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/standards-exception-advice
+    to: mgmt:capability/standards-exception-and-non-conformance-handling
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/ai-agent-requirements-proposal
     to: tech:capability/agent-requirements-drafting
     type: uses
@@ -17114,6 +17250,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/pipeline-tooling-development
+    to: tech:capability/cross-context-validation
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/pipeline-tooling-adoption
     to: tech:capability/technical-service-offering
     type: uses
@@ -17136,11 +17277,6 @@ edges:
       stage: 3
   - from: tech:journey/pipeline-tooling-adoption
     to: tech:capability/recommendation-and-adoption-register
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/pipeline-tooling-adoption
-    to: tech:capability/innovation-adoption-register
     type: uses
     props:
       stage: 4
@@ -17604,6 +17740,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/agent-action-observability-provision
+    to: bss:capability/retention-schedule-management
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/agent-action-observability-provision
+    to: bss:capability/legal-hold-handling
+    type: uses
+    props:
+      stage: 3
   - from: tech:journey/component-inventory-and-dependency-watch
     to: tech:capability/component-inventory-tooling
     type: uses
@@ -17966,11 +18112,6 @@ edges:
     props:
       stage: 7
   - from: tech:journey/innovation-packaging-and-release
-    to: tech:capability/standards-proposal-drafting
-    type: uses
-    props:
-      stage: 7
-  - from: tech:journey/innovation-packaging-and-release
     to: tech:domain/experimentation-innovation
     type: relates_to
     props:
@@ -18080,6 +18221,21 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/adopter-fault-notification
+    to: bss:capability/vulnerability-tracking
+    type: uses
+    props:
+      stage: 4
+  - from: tech:journey/adopter-fault-notification
+    to: tech:capability/component-advisory-and-withdrawal
+    type: uses
+    props:
+      stage: 4
+  - from: tech:journey/adopter-fault-notification
+    to: tech:capability/innovation-packaging
+    type: uses
+    props:
+      stage: 5
   - from: tech:journey/research-partnership
     to: tech:capability/research-partnership-coordination
     type: uses
@@ -18172,11 +18328,6 @@ edges:
       stage: 4
   - from: tech:journey/migration-method-development
     to: tech:capability/portability-pattern-capture
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/migration-method-development
-    to: tech:capability/pattern-catalog-curation
     type: uses
     props:
       stage: 5
@@ -18590,6 +18741,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/product-ontology-guideline-revision
+    to: tech:capability/standards-proposal-drafting
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/new-product-ontology-start
     to: pt:capability/proposed-ontology-drafting
     type: uses
@@ -18895,6 +19051,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/shared-model-version-update
+    to: tech:capability/shared-model-fault-notification
+    type: uses
+    props:
+      stage: 3
   - from: tech:journey/shared-model-governance-handover
     to: mgmt:capability/product-succession-and-retirement
     type: uses
@@ -19030,6 +19191,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/practitioner-research-method-release
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 4
+  - from: tech:journey/practitioner-research-method-release
+    to: pt:capability/research-privacy-safeguards
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/practitioner-safeguard-update
     to: bss:capability/privacy-requirements-publication
     type: uses
@@ -19235,6 +19406,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/ontology-quality-tool-fault
+    to: tech:capability/component-advisory-and-withdrawal
+    type: uses
+    props:
+      stage: 3
   - from: tech:journey/ontology-practice-assessment
     to: tech:capability/ontology-coverage-measurement
     type: uses
@@ -19435,6 +19611,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/new-hire-onboarding-and-assessment
+    to: tech:capability/placed-person-admission
+    type: uses
+    props:
+      stage: 1
   - from: tech:journey/graduate-intake
     to: mgmt:capability/hiring-procedures
     type: uses
@@ -19480,6 +19661,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/graduate-intake
+    to: tech:capability/placed-person-admission
+    type: uses
+    props:
+      stage: 2
   - from: tech:journey/developing-employee-placement
     to: mgmt:capability/technical-team-placement
     type: uses
@@ -19515,6 +19701,11 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/developing-employee-placement
+    to: tech:capability/placed-person-admission
+    type: uses
+    props:
+      stage: 1
   - from: tech:journey/mentoring-and-skill-growth
     to: tech:capability/experiment-based-learning
     type: uses
@@ -19666,15 +19857,15 @@ edges:
     props:
       stage: 5
   - from: tech:journey/mentor-capacity
-    to: tech:capability/escalation-to-management
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/mentor-capacity
     to: tech:domain/talent-development
     type: relates_to
     props:
       home: true
+  - from: tech:journey/mentor-capacity
+    to: tech:capability/mentor-capacity-monitoring
+    type: uses
+    props:
+      stage: 5
   - from: tech:journey/mentor-development
     to: tech:capability/responsibility-allocation
     type: uses
@@ -19795,6 +19986,16 @@ edges:
     type: relates_to
     props:
       home: true
+  - from: tech:journey/advancement-criteria-setting
+    to: tech:capability/advancement-criteria-definition
+    type: uses
+    props:
+      stage: 2
+  - from: tech:journey/advancement-criteria-setting
+    to: tech:capability/advancement-and-transfer-reporting
+    type: uses
+    props:
+      stage: 5
   - from: tech:journey/member-advancement
     to: tech:capability/readiness-review
     type: uses
@@ -20060,16 +20261,6 @@ edges:
     type: uses
     props:
       stage: 3
-  - from: tech:journey/advancement-and-transfer-reporting
-    to: tech:capability/learning-effectiveness-review
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/advancement-and-transfer-reporting
-    to: tech:capability/team-process-improvement
-    type: uses
-    props:
-      stage: 4
   - from: tech:journey/advancement-and-transfer-reporting
     to: tech:domain/talent-development
     type: relates_to
@@ -26480,8 +26671,18 @@ edges:
     type: uses
     props:
       stage: 5
+  - from: tech:journey/transfer-to-business-support
+    to: tech:capability/tmlu-record-keeping
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/ai-agent-requirements-proposal
     to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/ai-agent-requirements-proposal
+    to: tech:capability/ai-agent-standards-proposal
     type: uses
     props:
       stage: 3
@@ -26584,6 +26785,16 @@ edges:
     props:
       stage: 8
       basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/customer-off-boarding-automation-tooling
+    type: uses
+    props:
+      stage: 7
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/recommendation-and-adoption-register
+    type: uses
+    props:
+      stage: 7
   - from: tech:journey/delivery-tooling-fault-response
     to: tech:capability/pipeline-tooling-provision
     type: uses
@@ -26596,6 +26807,11 @@ edges:
       stage: 3
   - from: tech:journey/reference-architecture-lifecycle
     to: tech:capability/pattern-catalog-curation
+    type: uses
+    props:
+      stage: 6
+  - from: tech:journey/reference-architecture-lifecycle
+    to: tech:capability/reference-architecture-publication
     type: uses
     props:
       stage: 6
@@ -26736,6 +26952,11 @@ edges:
     type: uses
     props:
       stage: 1
+  - from: tech:journey/technical-standard-proposal
+    to: tech:capability/standards-proposal-drafting
+    type: uses
+    props:
+      stage: 4
   - from: tech:journey/ontology-method-development
     to: tech:capability/domain-modeling-and-context-mapping-method
     type: uses
@@ -26751,6 +26972,11 @@ edges:
     type: uses
     props:
       stage: 4
+  - from: tech:journey/unresolved-issue-escalation
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 1
   - from: tech:role/innovation-generalizer
     to: tech:capability/adoption-support
     type: relates_to

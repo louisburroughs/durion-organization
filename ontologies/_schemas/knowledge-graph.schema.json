@@ -704,6 +704,10 @@
           "title": "Basis",
           "type": "string"
         },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
         "kind": {
           "enum": [
             "lifecycle",

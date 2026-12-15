@@ -1,0 +1,22 @@
+# bss-team-management: round 4b findings
+
+All proposals below are Proposals for the team consent round. None is a decision.
+
+| Journey id | Stage | Kind (1-6) | Source | Proposal |
+| --- | --- | --- | --- | --- |
+| bss:journey/member-hiring | 3 | 6 | `ontologies/business-support/domain-models/decisions-steward-survey.md`, P-19 (bss3-067): the team checks a hire against its own agreed operating budget, with "no corporate approval"; if it does not fit, the vacancy is not opened | Remove the gap "Whether opening a vacancy needs any Management Team step beyond following the corporate procedures is not recorded in the domain map." |
+| bss:journey/unresolved-issue-escalation | - | 4 | `ontologies/business-support/domain-models/decisions-steward-survey.md`, K-02; `domain-map.md`, Decisions from review, row of 10 December 2026: in this team the consensus steward sends the matter and records the decision, not the Coaching & Advice facilitator | Outcome. Old: "The Management Team's decision has been recorded by the team's Consensus facilitator and applied." New: "The Management Team's decision has been recorded by the team's consensus steward and applied." (rest of the outcome unchanged) |
+| bss:journey/unresolved-issue-escalation | 1 | 2 | `domain-map.md`, Decisions from review, row of 10 December 2026 (E-0 to E-3, K-01, K-03): the step before the Management Team is consensus facilitation in every team, and the decision binds only after the team and facilitation have both failed | On stage 1 add `bss:capability/consensus-facilitation` (the role `bss:role/consensus-facilitator` is already named). Optional wording of the stage name. Old: "Recognition that consensus has failed." New: "Recognition that consensus and facilitation have failed." |
+| bss:journey/unfulfilled-commitment-resolution | - | 4 | `decisions-steward-survey.md`, K-05: a Management decision cannot stand in for a member's own agreement to a TMLU; the TMLU is not agreed until the member agrees | Outcome. Old: "The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation." New: "The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation; a change to the member's TMLU stands only once the member agrees." |
+| bss:journey/profit-share-allocation | 2 | 2 | `decisions-steward-survey.md`, bss3-035: Product results explanation covers Product Teams only; another team's question about its own share of company profits is a profit participation query (confirmed by K-29: Product economics & profit participation receives it) | On stage 2 replace `bss:capability/product-results-explanation` with `bss:capability/profit-participation-calculation`. |
+| bss:journey/profit-share-allocation | 2 | 3 | Same as above; `bss:role/profit-participation-calculator` holds "explaining the result to the team" | On stage 2 replace role Product economics analyst with `bss:role/profit-participation-calculator`. |
+| bss:journey/profit-share-allocation | 2 | 6 | `decisions-steward-survey.md`, bss3-035 (the `bss.undecided.results-explanation-for-other-teams` point retires) | Remove the gap "Product-results explanation is framed for Product Teams; whether it applies to Business Support's own share is not stated." |
+
+Checked and not flagged:
+
+- Stage 3 of `bss:journey/unresolved-issue-escalation` and stage 4 of `bss:journey/unfulfilled-commitment-resolution` name the CEO: that is the accountable role of `mgmt:capability/escalated-deadlock-resolution` (owned_by in the Management graph), so it stays.
+- The escalation trigger "an issue crosses teams or cannot wait for consensus" matches the accepted description of `bss:capability/escalation-to-management-team` (round 3).
+- `bss:journey/member-resignation`: access revocation after the hand-over matches Conflict 2 (access ends when the departure takes effect; the hand-over is planned to finish first).
+- Gaps left open because no decision settles them fully: the consensus-decision conflict-of-interest stage (K-24 settles only part), how the team learns of a departure it did not start (C-01 covers termination only), long-absence notice and return, knowledge transfer for cover, buying outside help for the team's own capacity, how funding becomes the operating budget, and producing TMLU records for a case.
+
+No other findings: I consent to the rest.
