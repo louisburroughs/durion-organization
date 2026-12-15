@@ -30,7 +30,7 @@ Each principle says what it asks of the Technical Team and of Product Teams, and
    - AI & Agent Engineering and Marketing & Analytics Enablement checked the principles that touch their domains.
 4. **Apply.** Each drafter applied the agreed changes ([APPLY.md](APPLY.md)). Duplicates now point to one principle. The four contradictions were settled. One exception record is defined in EP-ARC-04. Product Development's objection to EP-UX-03 was accepted ([reply](check/tech-architecture-standards-reply.md)).
 
-**Citations** to the ADRs are only in [side-notes/](side-notes/). They are disposable and will be deleted when Standards approves the principles.
+**Citations** to the ADRs were kept only in disposable side notes, deleted on 15 December 2026 once the principles were approved. **The approved principles now live in the Technical knowledge catalog** as six policies (`ontologies/technical/knowledge-catalog/policies/engineering-principles-*.md`) and in the graphs as 92 `Rule` nodes (`tech:policy/ep-<code>-<nn>`); the files in this folder are the working record.
 
 ## Still open
 

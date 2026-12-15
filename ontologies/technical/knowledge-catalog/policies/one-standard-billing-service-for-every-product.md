@@ -2,7 +2,7 @@
 id: tech:catalog/policy/one-standard-billing-service-for-every-product
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.1.1
 supersedes:
 graph_nodes: [tech:subdomain/component-sourcing-build-or-buy, tech:subdomain/reusable-frameworks-components, tech:capability/billing-service-sourcing, tech:capability/standard-billing-integration]
 rule_kind: application-policy
@@ -26,6 +26,7 @@ Billing is standardized across products. The Technical Team sources the one serv
 2. **Sourced in the Technical Team.** The service is sourced in Component sourcing (build or buy).
 3. **Most likely a third party.** The service is most likely a third-party service, so that card data (PCI compliance) and sales-tax handling stay with the provider. "Most likely" is the recorded wording: it is an expectation, not a decided outcome.
 4. **Integration provided, not run.** The Technical Team provides the integration each product embeds (Reusable frameworks & components). It runs nothing in production: each product runs its own billing, and the Management Team collects revenue centrally.
+5. **Also card payments a product takes from its own customers.** The standard billing decision also covers them: they go through a bought, processor-neutral payment service, and card data stays with the provider (The Board, 15 December 2026).
 
 ## Where it comes from
 
@@ -35,6 +36,8 @@ Billing is standardized across products. The Technical Team sources the one serv
 - Business Support domain map, Decisions from review, "Who provides the billing automation?": "The **Technical Team** sources one standard billing service, most likely a third party so card payments (PCI) and sales tax stay with the provider. Each product embeds it. The Technical Team runs nothing: each product runs its own billing, and the Management Team collects revenue centrally."
 - Operating model (evidence, a working draft), "Billing and revenue collection".
 - Technical Team context map: Management Team, "Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way"; Product Teams, "Reusable frameworks & components | frameworks, standard billing integration | Out to the team".
+
+- The Board, 15 December 2026, Technical domain map, Decisions from review, "What do the engineering principles leave for The Board? (15 December 2026)", point (2): "the standard billing decision also covers card payments a product takes from its own customers: they go through a bought, processor-neutral payment service and card data stays with the provider."
 
 ## Standing of this entry
 

@@ -1,11 +1,12 @@
 ---
 id: tech:review/engineering-principles/ai
-status: draft
+status: accepted
+approved: 2026-12-15
 owner: tech:domain/ai-agent-engineering
 ---
-# AI and agent tools: proposed engineering principles
+# AI and agent tools: engineering principles
 
-These principles say how a product should use AI models and agent tools so that the model helps without taking control: what it may decide, what it may see, and how a change to it is proven safe. They are proposals of the AI & Agent Engineering domain, guidance until Management's Standards subdomain approves them, and they follow rule 26 of the product-ontology guidelines (a runtime reads a published, generated revision; a model's choice is only a proposal).
+These principles say how a product should use AI models and agent tools so that the model helps without taking control: what it may decide, what it may see, and how a change to it is proven safe. They are approved standards, drafted by the AI & Agent Engineering domain (The Board, 15 December 2026; Management domain map, Decisions from review), bind under the conditions recorded with that decision, and follow rule 26 of the product-ontology guidelines (a runtime reads a published, generated revision; a model's choice is only a proposal).
 
 A few terms used below. A *turn* is one request from a user to an AI assistant and its answer. A *classifier* is a step that labels the request (for example "is this about orders?") before the main model runs. *Confidence* is how sure a classifier says it is, from 0 to 1. *Shadow mode* means a new step runs and is recorded, but nothing acts on its result. A *customer* is one organization a product serves, whose data is kept apart.
 
@@ -101,7 +102,7 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 **Technical Team.** Generate the tool and permission part of the map from interface descriptions and permission files, from the files EP-SEC-06 and EP-OPS-06 require, as the MCP tool generation subdomain does, and provide the build-time checks. The concept vocabulary method (how a concept, its owning domain, its terms per language and its related concepts are recorded in the glossary and turned into graph concepts) sits with Knowledge Engineering, and the build-time concept checks sit with Ontology quality & validation tooling.
 
-**Product Teams.** Keep each concept once, in the product's glossary in its knowledge catalog, with its owning domain, its definition, its terms per language and its related concepts. Generate the map's concepts and the agents' lexicon from that glossary, and never keep a second concept list.
+**Product Teams.** Keep each concept once, in the product's glossary in its knowledge catalog, with its owning domain, its definition, its terms per language and its related concepts. Generate the map's concepts and the agents' lexicon from that glossary, and never keep a second concept list. This line binds only once `pt-product-ontology` agrees; until then it is guidance.
 
 **Applies to.** `tech:subdomain/mcp-tool-generation`, `tech:capability/mcp-tool-catalog-generation`, `tech:capability/mcp-catalog-refresh`, `tech:capability/tool-catalog-refresh-in-pipelines`, `pt:capability/mcp-catalog-generation`, `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/ontology-consistency-checking`, `pt:capability/glossary-drafting`.
 
@@ -179,4 +180,4 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 ## Points left open
 
-1. **EP-AI-08, Product Teams line.** Knowledge Engineering's wording (keep each concept once, in the product's glossary) was applied. Knowledge Engineering asked for agreement from `pt-product-ontology` on this line. Product Development's check accepts EP-AI-08, but `pt-product-ontology` has not been asked yet.
+1. **EP-AI-08, Product Teams line.** Settled (15 December 2026): the Product Ontology agent agreed the line, so it binds (Technical domain map, "How do the approved principles enter the catalog and graph?").

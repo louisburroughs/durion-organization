@@ -1,11 +1,12 @@
 ---
 id: tech:review/engineering-principles/architecture
-status: draft
+status: accepted
 owner: tech:domain/architecture-standards
+approved: 2026-12-15
 ---
-# Architecture, boundaries and integration: proposed engineering principles
+# Architecture, boundaries and integration: engineering principles
 
-These principles say how a product is divided into parts, how the parts and outside parties talk to each other, and how they stay correct when messages are late, repeated or lost. They are proposed standards: guidance until the Management Team's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+These principles say how a product is divided into parts, how the parts and outside parties talk to each other, and how they stay correct when messages are late, repeated or lost. They are **approved standards** (The Board, 15 December 2026; Management domain map, Decisions from review) and bind under the conditions recorded with that decision.
 
 A few words used throughout. A **part** is a separately owned piece of a product (a module or service). A **domain part** owns business data; a **shared service** offers a capability many parts need and owns little or no business data. A **customer** here means one organization a product serves, whose data is kept apart from every other customer's (EP-ARC-15).
 
@@ -47,13 +48,13 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## EP-ARC-04 Boundary rules are checked by the build, and every exception is an exception record
 
-**Principle.** Express each boundary rule as an automated check that fails the build, not only as a review point. Keep every exception in one list, as an **exception record** with four fields: its reason, the recorded decision that allows it, its owner, and a date by which it is reviewed or expires; a record missing any field fails the check, and widening the list needs a recorded decision of the product's team.
+**Principle.** Express each boundary rule as an automated check that fails the build, not only as a review point. Keep every exception in one list, as an **exception record** with four fields: its reason, the recorded decision that allows it, its owner, and a date by which it is reviewed or expires; a record missing any field fails the check, and widening the list needs a recorded decision of whoever decides that exception (see Product Teams).
 
 **Why.** Rules enforced only by review erode one change at a time. Scattered, unexplained or undated exceptions look like mistakes and quietly grow.
 
 **Technical Team.** Offer reusable checks for the common rules (layering, no reach into another part's internals, published types free of internal ones) and the exception record as one shared format. Advise on exceptions when asked.
 
-**Product Teams.** Run the checks in every build. Add an exception only as a full exception record, and remove it when its reason ends or its date passes without renewal. The decision is the product's team's, unless a security policy or an approved standard names who decides: an exception to a security control is granted only by Business Support's Security policy & risk (EP-SEC-15), which binds now. This is the one exception record that EP-OPS-14 and EP-SEC-15 use.
+**Product Teams.** Run the checks in every build. Add an exception only as a full exception record, and remove it when its reason ends or its date passes without renewal. An exception record under this principle is a way of meeting it: the product's team decides an exception to its own boundary rules. An exception to a requirement an approved standard states is asked of Management's Standards subdomain, which decides after the Technical Team's advice and keeps it in its exceptions register. An exception to a Business Support security or privacy control is granted only by Business Support's Security policy & risk (EP-SEC-15; The Board, 15 December 2026, answer 6). An exception to an approved standard or to a security or privacy policy stays within the risk appetite the board of directors has approved, and each one that leaves a risk is reported to Enterprise risk as a risk entry. Every one of them is kept as the same exception record, which EP-OPS-14 and EP-SEC-15 use.
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:capability/standards-check-definition`, `tech:capability/standards-exception-advice`, `pt:subdomain/devops`.
 
@@ -119,7 +120,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## EP-ARC-10 Keep regulated data with the provider that is regulated for it
 
-**Principle.** Design so that data carrying heavy legal or compliance duties, such as payment card numbers and identity or bank details collected at onboarding, never enters the product: the provider collects and holds it on its own pages or devices, and the product keeps only references and, for card data, only a provider's reference token, the last four digits and the card type, and only where a report needs them (Business Support's security policy point 6 and privacy requirements point 13, which bind now). Hold each provider's secret credentials in one platform account, in a secret store; where a customer takes payments, make the customer the merchant of record on its own account under that platform account.
+**Principle.** Design so that data carrying heavy legal or compliance duties, such as payment card numbers and identity or bank details collected at onboarding, never enters the product: the provider collects and holds it on its own pages or devices, and the product keeps only references and, for card data, only a provider's reference token, the last four digits and the card type, and only where a report needs them (Business Support's security policy point 6 and privacy requirements point 13, which bind now). Hold each provider's secret credentials in one platform account, in a secret store; where a customer takes payments, make the customer the merchant of record on its own account under that platform account. Money a customer collects as merchant of record is the customer's, and never passes through Durion's own accounts. The configuration and data of the billing service that collects Durion's own revenue sit in Management's Revenue collection & billing operations.
 
 **Why.** Once such data passes through a product, the product inherits the whole compliance regime. Holding and forwarding other businesses' money brings obligations of its own.
 
@@ -159,7 +160,7 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Why.** Counting identifiers reveal how many records exist and invite guessing. Locally unique ones collide when data is merged, and an identifier typed as free text lets invalid values travel deep into the product.
 
-**Technical Team.** Include the identifier rule in the proposed standards and supply a shared generator. Explain when a record legitimately takes its key from another record, and how to declare that with a reason.
+**Technical Team.** Include the identifier rule in the standards and supply a shared generator. Explain when a record legitimately takes its key from another record, and how to declare that with a reason.
 
 **Product Teams.** Generate identifiers only in the owning part, never in clients.
 
@@ -195,9 +196,9 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 **Why.** A hidden default currency works until the first customer in another country, and then amounts are booked at face value in the wrong currency. Fixed two-decimal rounding is wrong for currencies with other subdivisions.
 
-**Technical Team.** Supply a shared money type and a single list of currencies with their decimal places, and include the rule in the proposed standards.
+**Technical Team.** Supply a shared money type and a single list of currencies with their decimal places, and include the rule in the standards.
 
-**Product Teams.** Give each customer one base currency from the start, and refuse amounts in an unsupported currency instead of booking them as if they were in the base one. Check the rules of each new country (tax, payments, cash rounding) before going live there.
+**Product Teams.** Give each customer one base currency from the start, and refuse amounts in an unsupported currency instead of booking them as if they were in the base one. Check the rules of each new country (tax, payments, cash rounding) and the legal and trade-compliance obligations Compliance publishes for it (sanctions screening and export control) before going live there.
 
 **Applies to.** `tech:subdomain/technical-standards`, `tech:subdomain/reusable-frameworks-components`, `pt:subdomain/product-engineering`, `pt:subdomain/pricing-subscriptions`.
 
@@ -215,6 +216,6 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## Points left open
 
-1. **Billing scope.** Does the standard billing decision (Technical domain map) cover only Durion billing its own customers, or also payments a product takes from its own customers, the case EP-ARC-10 describes? A question for The Board.
-2. **Shared or dedicated hosting by default.** EP-ARC-15 leaves it to each product to decide whether customers share one system. Whether shared hosting should be the default reference pattern is not settled.
-3. **Who decides an exception to a security policy other than the runtime access policy.** EP-ARC-04 names Security policy & risk for security controls. Business Support has not settled whether other security policies have any exception route (its security policy, open question 1).
+1. **Billing scope.** Settled (The Board, 15 December 2026): the standard billing decision also covers card payments a product takes from its own customers, the case EP-ARC-10 describes; they go through a bought, processor-neutral payment service and card data stays with the provider.
+2. **Shared or dedicated hosting by default.** Settled (The Board, 15 December 2026): whether a product serves its customer organisations from one shared system or dedicated ones is decided per product and recorded; both are reference patterns, and neither is the default.
+3. **Who decides an exception to a security policy other than the runtime access policy.** Settled (The Board, 15 December 2026): every security and privacy policy has one exception route; Security policy & risk decides, using one exception record (reason, recorded decision, owner, review or expiry date), and Standards is told where an exception touches an approved standard.

@@ -1,11 +1,12 @@
 ---
 id: tech:review/engineering-principles/domain-modelling
-status: draft
+status: accepted
+approved: 2026-12-15
 owner: tech:domain/knowledge-engineering
 ---
-# Domain modelling: proposed engineering principles
+# Domain modelling: engineering principles
 
-These principles say how to model a product's business domain so that each fact has one meaning, one owner and an honest history. They are proposed standards from the Technical Team's Knowledge Engineering domain, guidance until the Management Team's Standards subdomain approves them, and where one fits a product-ontology guide, "Applies to" names that guide as a Proposal without changing it.
+These principles say how to model a product's business domain so that each fact has one meaning, one owner and an honest history. They are approved standards, drafted by the Technical Team's Knowledge Engineering domain (The Board, 15 December 2026; Management domain map, Decisions from review), and where one fits a product-ontology guide, "Applies to" names that guide as a Proposal without changing it.
 
 ## EP-DOM-01 One owner per fact, placed by meaning
 
@@ -195,7 +196,7 @@ These principles say how to model a product's business domain so that each fact 
 
 **Why.** Unrecorded non-goals are argued again in every review; half-built safeguards give false assurance; a false reason left in place invites someone to reach the opposite conclusion later.
 
-**Technical Team.** Add "non-goal with revisit trigger" and "withdrawn premise" sections to the decision-record (DDR) template.
+**Technical Team.** Add "non-goal with revisit trigger" and "withdrawn premise" sections to the domain decision-record (DDR) template, and, with Architecture & Standards, a non-goals section to the architecture decision-record (ADR) template (The Board, 15 December 2026, answer 7).
 
 **Product Teams.** Record non-goals and withdrawn premises as decision records in the product's catalog.
 
@@ -204,6 +205,8 @@ These principles say how to model a product's business domain so that each fact 
 ## Points left open
 
 - EP-DOM-05: which US states and Canadian provinces apply is not recorded, so which deletion rights bind is open (Business Support's parked E-02 and E-03). Whether the California rules apply depends on thresholds not yet assessed.
-- EP-DOM-09 and EP-DOM-11 rely on matching wording in EP-ARC-17 and EP-UX-11. If those files do not take it, contradictions C1 and C2 stay open and go to the team-consensus step.
+- EP-DOM-09 and EP-DOM-11: settled. EP-ARC-17 and EP-UX-11 carry the matching wording (contradictions C1 and C2).
+- EP-DOM-08: settled. Durion's own books are covered by the general clause in the theme policy, which names Durion's accounting policies.
+- EP-DOM-06: Finance's suggested wording ("deleted only when the retention schedule ends it") waits on agreement from the records owner (Records management & retention) and is not in the approved text.
 - EP-DOM-12: who drafts the shared measure-definition template first (the Technical Team's specification method or Business Support's analytics methods) is not recorded. Park it in the Business Support domain map's open questions.
-- EP-DOM-16: whether its sections also go into the ADR template is for Architecture & Standards.
+- EP-DOM-16: settled (The Board, 15 December 2026): the ADR template gains a non-goals section, as domain decision records do. Whether the "withdrawn premise" section also goes into the ADR template is not recorded.

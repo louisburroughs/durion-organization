@@ -1,11 +1,12 @@
 ---
 id: tech:review/engineering-principles/security
-status: draft
+status: accepted
 owner: tech:domain/architecture-standards
+approved: 2026-12-15
 ---
-# Security, identity, access and data protection: proposed engineering principles
+# Security, identity, access and data protection: engineering principles
 
-These principles say how a product proves who is calling, decides what the caller may do, and keeps sensitive data where it belongs. They are proposed standards of the Technical Team, guidance until the Management Team's Standards subdomain approves them. They **apply** Business Support's security and privacy policies, which bind as they are; where a principle and one of those policies differ, the policy wins and the difference is listed under "Points left open" at the end. A **customer** is one organization a product serves, whose data is kept apart from every other customer's (some systems call it a tenant).
+These principles say how a product proves who is calling, decides what the caller may do, and keeps sensitive data where it belongs. They are approved standards, drafted by the Technical Team (The Board, 15 December 2026; Management domain map, Decisions from review), and bind under the conditions recorded with that decision. They **apply** Business Support's security and privacy policies, which bind as they are; where a principle and one of those policies differ, the policy wins and the difference is listed under "Points left open" at the end. A **customer** is one organization a product serves, whose data is kept apart from every other customer's (some systems call it a tenant).
 
 Three words are used in a narrow sense here. A **permission** is the right to call one operation. An **access bundle** is a named set of permissions that together let a person do one whole task (the tool designs in this repository call it an access capability). An **access role** is a named set of access bundles that is granted to people; it is not a role in this repository's role maps.
 
@@ -80,7 +81,7 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Applies to.** `tech:capability/standards-proposal-drafting`, `tech:capability/observability-pattern-design`, `pt:capability/secure-coding`; it applies `bss:capability/identity-lifecycle-management` and rule 8 of the policy *Access to a published ontology at run time*.
 
 ## EP-SEC-11 Classify every field by what it can hold
-**Principle.** The part of a product that owns a piece of data classifies each field when it adds it, using Business Support's data classification; a field takes the highest class of anything it *can* hold, whatever its label says, and when in doubt the higher class applies. Until the classes are published, treat any field that can hold personal data as personal data, and any field that can hold a secret or a government, bank or health identifier as the most sensitive class.
+**Principle.** The part of a product that owns a piece of data classifies each field when it adds it, using Business Support's data classification; a field takes the highest class of anything it *can* hold, whatever its label says, and when in doubt the higher class applies. The classes are Public, Internal, Confidential and Restricted; card data stays outside the scale and is held only by the payment provider (The Board, 15 December 2026)). Until Data Management & Security writes them into its data classification policy, treat any field that can hold personal data as personal data, and any field that can hold a secret or a government, bank or health identifier as the most sensitive class.
 **Why.** A personal identifier entered under a business label cannot be detected, so protection that branches on a label fails open.
 **Technical Team.** Build the published classification into the reference patterns and add a backstop check that fails on field names that suggest sensitive values in messages between services.
 **Product Teams.** Record each new field's class in the change that adds it, and narrow a field's accepted shape where a lower class depends on it.
@@ -110,13 +111,13 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 ## EP-SEC-15 Write down what a control does not cover, and weaken one only by a recorded decision
 **Principle.** Each security control states what it protects and what it does not (for example, what a signed proof does not bind), and any choice weaker than the security recommendation is an exception record (EP-ARC-04) that also states its trade-off and its compensating controls.
 **Why.** Unstated gaps are mistaken for protection, and quiet relaxations of a control (a shorter code, a wider origin list) remove the reason the other controls were sized as they are.
-**Technical Team.** Require a "not covered" section and a "risk accepted" section in architecture decision records on security, and advise on exceptions to proposed standards.
-**Product Teams.** Record accepted gaps in the product's decision records, and ask Security policy & risk before relaxing a control a security policy sets; an exception it grants is time-limited and rests on a recorded security risk assessment (runtime access policy, rule 9). For other security policies, whether any exception route exists is still open.
+**Technical Team.** Require a "not covered" section and a "risk accepted" section in architecture decision records on security, and advise on exceptions to approved standards.
+**Product Teams.** Record accepted gaps in the product's decision records, and ask Security policy & risk before relaxing a control a security policy sets; an exception it grants is time-limited and rests on a recorded security risk assessment (runtime access policy, rule 9). The same route covers every Business Support security and privacy policy: Security policy & risk decides the exception (The Board, 15 December 2026). An exception to an approved standard that is not a security or privacy policy is decided by Management's Standards subdomain after the Technical Team's advice (EP-ARC-04). An exception stays within the risk appetite the board of directors has approved; nobody accepts a risk above it.
 **Applies to.** `tech:subdomain/architecture-decision-practice-adrs`, `tech:capability/standards-exception-advice`; it applies `bss:capability/security-risk-assessment` and rule 9 (exceptions) of the policy *Access to a published ontology at run time*.
 
 ## Points left open
 
 Agreed by `bss-data-management-security` in its check and no longer open: EP-SEC-10 follows rule 8 of the runtime access policy, and EP-SEC-13 applies rule 7 more strictly without conflicting with it.
 
-1. **Classification scale.** EP-SEC-11 and EP-SEC-12 rely on Business Support's data classification, whose classes are not yet written. Data Management & Security proposed a four-class scale (public, internal, confidential, restricted); the Business Support Team must agree it and The Board record it.
-2. **Exception route.** Whether security policies other than the runtime access policy have any exception route (Business Support security policy, open question 1). This affects EP-SEC-15.
+1. **Classification scale.** Settled (The Board, 15 December 2026): four classes, Public, Internal, Confidential and Restricted; card data stays outside the scale and is held only by the payment provider. Data Management & Security writes it into its data classification policy.
+2. **Exception route.** Settled (The Board, 15 December 2026): one exception route for every security and privacy policy, decided by Security policy & risk, with Standards told where an approved standard is touched. This applies to EP-SEC-15.

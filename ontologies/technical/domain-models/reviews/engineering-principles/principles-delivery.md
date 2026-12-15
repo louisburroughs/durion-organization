@@ -1,11 +1,12 @@
 ---
 id: tech:review/engineering-principles/delivery
-status: draft
+status: accepted
 owner: tech:domain/delivery-practices-tooling
+approved: 2026-12-15
 ---
-# Delivery, quality and operations: proposed engineering principles
+# Delivery, quality and operations: engineering principles
 
-These principles say how a product answers its callers when something fails, how its contracts and tests are kept honest, and how it is run, logged and patched once it is live. They are **Proposals** of the Delivery Practices & Tooling domain: guidance until Management's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+These principles say how a product answers its callers when something fails, how its contracts and tests are kept honest, and how it is run, logged and patched once it is live. They are **approved standards** (The Board, 15 December 2026; Management domain map, Decisions from review), drafted by the Delivery Practices & Tooling domain, and bind under the conditions recorded with that decision.
 
 Three terms used throughout. A **caller** is any person, screen, service or AI agent that sends a request to a product. A **contract** is the published description of what a product accepts and answers. A **pipeline** is the automated set of checks a change must pass before it is merged or released.
 
@@ -127,13 +128,13 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Technical Team.** Include temporary elevation, its record and its review in the incident practice guidance. Provide a way to fix chosen components at a level no setting can raise.
 
-**Product Teams.** Use elevation only for an incident or investigation, record and revert it, review it in the post-incident review, and list the components whose logging is held down.
+**Product Teams.** Use elevation only for an incident or investigation, record and revert it, review it in the post-incident review, and list the components whose logging is held down. Until the sign-off role is agreed, the sign-off for a standing change is a recorded decision of the product's team.
 
 **Applies to.** `tech:capability/incident-practice-guidance`, `tech:capability/monitoring-tooling-provision`, `pt:capability/incident-response`, `pt:capability/post-incident-review`.
 
 ## EP-OPS-11 Automated operations act inside a safety contract
 
-**Principle.** Automated operational changes (clean-up, resizing, restarts, pre-loading caches) may run without human approval only if each one is checked first, held to a health test, watched for a settling period, reverted automatically to the last known-good setting if the test fails, then barred from repeating on that target for a while; a failed revert freezes the environment. Every action leaves a machine-readable after-action record, people are told only of anomalies, and changes that are hard to undo stay recommendations for a person to carry out. Recovery data is deleted only after a restore from what remains has been shown to work.
+**Principle.** Automated operational changes (clean-up, resizing, restarts, pre-loading caches) may run without human approval only if each one is checked first, held to a health test, watched for a settling period, reverted automatically to the last known-good setting if the test fails, then barred from repeating on that target for a while; a failed revert freezes the environment. Every action leaves a machine-readable after-action record, people are told only of anomalies, and changes that are hard to undo stay recommendations for a person to carry out. Recovery data is deleted only after a restore from what remains has been shown to work. If an automated action loses or corrupts customer data without a security breach, the Product Team reports it to Enterprise risk.
 
 **Why.** Running each environment by hand does not grow with the number of customers, and approval queues bring that toil back. Safety comes from automatic checks and reverts, and evidence comes from the records.
 
@@ -173,7 +174,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 
 **Why.** Breaking upgrades done inside a quick fix get poor review. Exceptions with no date are forgotten. Landing on an already outdated line means paying for the move twice.
 
-**Technical Team.** Provide the shared format for vulnerability exceptions and a pipeline check that fails on an expired exception or one with a missing field. The severity limits and the expiry period for each severity are set by Business Support's Security policy & risk. Accepting a remaining risk beyond the planned upgrade is an exception that only Security policy & risk grants, time-limited and resting on a recorded security risk assessment. Each exception is reported through `bss:capability/vulnerability-tracking`. Until the figures are published, this principle carries no numbers.
+**Technical Team.** Provide the shared format for vulnerability exceptions and a pipeline check that fails on an expired exception or one with a missing field. The severity limits and the expiry period for each severity are set by Business Support's Security policy & risk. Accepting a remaining risk beyond the planned upgrade is an exception that only Security policy & risk grants, time-limited and resting on a recorded security risk assessment and within the risk appetite the board of directors has approved. Each exception is reported through `bss:capability/vulnerability-tracking`. Until the figures are published, this principle carries no numbers.
 
 **Product Teams.** Follow the order above, keep exceptions in the product's own exceptions file, in the shared format, and plan the upgrade work in their own backlog. The severity limits, expiry periods and who accepts the risk bind only once Business Support's security policy sets them.
 
@@ -194,7 +195,8 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 ## Points left open
 
 1. **EP-OPS-14 figures and risk owner.** Business Support's Security policy & risk has not yet published the severity limits, the expiry periods per severity or the risk-assessment route. Until it does, the principle carries no numbers.
-2. **A general exception route.** Whether security policies other than the runtime access policy have an exception route is still open (Business Support security policy, open question 1). It affects EP-OPS-14 and EP-SEC-15.
+2. **A general exception route.** Settled (The Board, 15 December 2026): every security and privacy policy has one exception route, decided by Security policy & risk with one exception record; Standards is told where an approved standard is touched. This applies to EP-OPS-14 and EP-SEC-15.
 3. **Delegated risk acceptance.** Whether accepting a risk may ever be delegated to an agent (EP-OPS-15) is a security-policy question for `bss-data-management-security`.
 4. **Testing practice has no Technical capability.** EP-OPS-07 and EP-OPS-08 rest on `pt:capability/automated-testing` only.
-5. **Sign-off roles.** Who signs off a standing log change (EP-OPS-10) is a role question, parked for the Management domain map's open questions.
+5. **Sign-off roles.** Who signs off a standing log change (EP-OPS-10) is still a role question, parked in the Management domain map's open questions. Settled for now: until the role is agreed, the product's team signs off by recorded team decision (The Board, 15 December 2026).
+6. **Records rules.** Whether Records management & retention's rules should repeat the recovery-data and data-loss wording of EP-OPS-11 needs agreement from `bss-data-management-security`.

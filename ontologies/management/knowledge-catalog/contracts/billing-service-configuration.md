@@ -2,7 +2,7 @@
 id: mgmt:catalog/contract/billing-service-configuration
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/billing-service-configuration
@@ -78,6 +78,11 @@ The data in the billing service (customers' identities and payment records) is n
 9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
 10. The cap on an unattended first fee is held in this configuration: it is the highest first-period price in the approved offering, with no fixed dollar figure, and a person decides any first fee above it; it is an exception threshold, not a second pricing limit (point 3; The Board, P-30, third open register item mgmt3-074, 10 December 2026, draft, replacing the optional cap).
 11. When a product is wound down, customers are given notice 60 days before billing ends ("Customers are given 60 days' notice before billing ends at a wind-down"; The Board, P-35, third open register item mgmt3-078, draft, "needs evidence"). The notice is given from Revenue collection & billing operations, as the customer is told there (non-payment policy, point 3); `issue-wind-down-notice` in the tool design sends it (fourth open register, mgmt4-004). The 60 days are a minimum: a customer contract or a law that asks for more wins (K-19). The Product Team's retirement files cite P-35 and P-36 by reference (pt4-048, option C). The notice says one fixed list of facts: the product, the date billing ends (at least 60 days after the notice, P-35), that unused prepayments are refunded (P-36), and whom to contact; sent in-app and by email (The Board, P-08, fifth open register, 11 December 2026, draft; mgmt5-048). Before it is sent, the Billing operations specialist (`mgmt:role/billing-operations-specialist`) approves a notice an AI agent prepared: the end date matches Product portfolio management's decision and is at least 60 days after sending (The Board, R-03, fifth open register; mgmt5-060). Whether any state's or province's law asks for more content or notice is not checked (state law parked, E-03; research item mgmt5-062).
+12. The one platform account of the standard payment service, used when a product takes card payments from its own customers, is configured here, beside Durion's own billing. The provider's secret credentials for it are held here, and the account changes only under guarantees 1 to 3.
+    - Nothing here onboards a customer's own account or runs a product's integration. Both are the Product Team's (`pt:capability/billing-integration-operation`).
+    - Nothing configured here routes a customer's money through Durion's accounts. A customer is the merchant of record on its own account.
+
+    Source: Management domain map, Decisions from review, "Where does the payment platform account for a product's own customer payments sit?" (The Board, 15 December 2026). EP-ARC-10 is a proposed standard.
 
 ## Error behaviour
 
@@ -103,6 +108,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 
 - Management domain map, Decisions from review, "Is the standard billing service part of the finance system?" (no catalog entry): guarantees 4 and 5.
 - Management domain map, Decisions from review, the shared vendor decision (no catalog entry): guarantee 7.
+- Management domain map, Decisions from review, "Where does the payment platform account for a product's own customer payments sit?" (The Board, 15 December 2026; no catalog entry): guarantee 12.
 - Product Team domain map, Pricing & subscriptions ("Setting prices and plans within the Management Team's pricing limits"), and the context-map design rule that an interface to a Product Team is never a routine approval gate: guarantee 6.
 - The capability's candidate mode (graph: "a role holder approves each because errors charge every customer wrongly"): precondition 3, guarantees 1 to 3. A candidate, not a rule.
 
@@ -135,3 +141,4 @@ No edge is reported to delegated limit setting or delegated limits publication (
 4. A wrong change and its effect on customers; notice to and migration of existing subscribers (entry, open question 5).
 5. The care of the billing data has no guarantee here beyond where it is held (entry, open question 6): the capability's description covers it and no source says what it requires.
 6. *Settled for a team's agreed prices and plans* (second open register, pt2-030): the acceptance (configured, or returned with reasons) goes back to Pricing & subscriptions on the row widened to two-way. For a need stated elsewhere the output is still *Proposed* shape with no row behind it, and the cross-domain contract for the widened row is not yet written.
+7. Guarantee 12 has no input or output of its own yet. No row, cross-domain contract, event or typed edge carries anything between this capability and `pt:capability/billing-integration-operation` for the platform account, such as a customer account the team has onboarded or a need to change the account. The existing `parallel_with` edge stays. The request is in `ontologies/technical/domain-models/reviews/engineering-principles/standards-review/payment-account-knock-on.md`.

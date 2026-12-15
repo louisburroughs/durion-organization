@@ -1,19 +1,20 @@
 ---
 id: tech:review/engineering-principles/user-experience
-status: draft
+status: accepted
 owner: tech:domain/architecture-standards
+approved: 2026-12-15
 ---
-# User experience and front ends: proposed engineering principles
+# User experience and front ends: engineering principles
 
-These principles say how a product's screens, apps and messages should behave for the people who use them, whatever technology builds them. They are proposed standards from the Design systems & UX practices subdomain: guidance until Management's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+These principles say how a product's screens, apps and messages should behave for the people who use them, whatever technology builds them. They are approved standards, drafted by the Design systems & UX practices subdomain (The Board, 15 December 2026; Management domain map, Decisions from review), and bind under the conditions recorded with that decision.
 
 A few terms used below. A **screen** is any view a person uses, on a computer or a phone. A **read** is a request that fetches data to show; a **command** is a request that changes data. **Assistive technology** means tools such as screen readers and switch controls. A **design token** is a named value (a colour, a size, a spacing) kept once in a design system and used everywhere instead of a raw value. A **customer** is one organization a product serves, whose data is kept apart from every other customer's.
 
 ## EP-UX-01 Meet one published accessibility level, everywhere
 
-**Principle.** Every screen a person can use meets one named, published accessibility standard at a stated level, and a change never makes an existing screen less accessible than it was.
+**Principle.** Every screen a person can use meets the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and a change never makes an existing screen less accessible than it was.
 **Why.** Without one target, each team reads "accessible" differently, screens behave inconsistently for disabled users, and the gaps surface late, when they are expensive to fix and may be legal exposure.
-**Technical Team.** Propose the standard and level for Standards to approve (the evidence used the current Web Content Accessibility Guidelines at level AA), and keep it current as the standard changes. Publish reusable patterns that already meet it.
+**Technical Team.** Keep the approved level current: when WCAG is revised, propose the new version to Standards, which approves it before it binds. Publish reusable patterns that already meet it. Which US and Canadian accessibility laws apply stays a legal question.
 **Product Teams.** Build every new and changed screen to the level, including shared parts such as navigation and menus, and fix shared components rather than patching one page.
 **Applies to.** `tech:subdomain/design-systems-ux-practices`, `tech:capability/accessibility-practice-guidance`, `pt:subdomain/product-design-ux`, `pt:capability/accessibility-design`.
 
@@ -43,7 +44,7 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 ## EP-UX-05 Words live outside the code and are written for every language
 
-**Principle.** All text a person sees comes from translation resources under stable, named keys; sentences are built from whole messages with placeholders and plural rules, never by joining fragments; language is chosen in a fixed order (the person's choice, then the device's, then the product default); and layouts work in both left-to-right and right-to-left scripts.
+**Principle.** All text a person sees comes from translation resources under stable, named keys; sentences are built from whole messages with placeholders and plural rules, never by joining fragments; language is chosen in a fixed order (the person's choice, then the device's, then the product default); and layouts are made to work in right-to-left scripts before a product ships its first right-to-left language.
 **Why.** Text written into code cannot be translated, joined fragments are ungrammatical in most languages, and a missing translation shows people raw keys.
 **Technical Team.** Publish the key-naming convention, message format and fallback order, and tooling that finds missing keys and runs pseudo-translation to expose overflow and truncation.
 **Product Teams.** Keep the source language complete before merging, treat a key as part of the product's contract (renaming one needs coordination), and ship only languages with no missing text.
@@ -126,10 +127,10 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 **Principle.** A notification sent to a device carries only its kind and the references needed to open the right screen; its visible words come from the app in the person's language and say nothing personal; it goes only to the person signed in on that device, stays quiet outside their working time unless it is essential, and is best effort, because the app refreshes when opened.
 **Why.** Notification text shows on locked screens and passes through outside delivery services, so personal details in it leak; and a design that depends on every notification arriving fails when one does not.
 **Technical Team.** Publish a notification pattern: what a notification may contain, how a device address is registered and removed at sign-out, and how a missed notification is recovered.
-**Product Teams.** Treat a device's notification address as personal data, in the class Business Support's data classification gives it (until then, as personal data), remove it on sign-out or when the delivery service says it is no longer valid, and never let one device address reach two people.
+**Product Teams.** Treat a device's notification address as personal data, in the class Business Support's data classification gives it (until the classification policy is written, as personal data), remove it on sign-out or when the delivery service says it is no longer valid, and never let one device address reach two people.
 **Applies to.** `tech:capability/design-method-guidance`, `pt:capability/user-experience-design`, `bss:subdomain/privacy-data-protection`.
 
 ## Points left open
 
-1. **Data classification.** EP-UX-12 and EP-UX-15 refer to Business Support's data classification, whose classes are not yet published. Until then, the fallback each principle states applies.
+1. **Data classification.** Settled (The Board, 15 December 2026): the classes are Public, Internal, Confidential and Restricted, with card data outside the scale. Until Data Management & Security publishes them in its data classification policy, the fallback each principle states applies (EP-UX-12 and EP-UX-15).
 2. **Shared design tokens as a standard.** EP-UX-03 now asks each product for checked token pairs from its own design system. If Standards later approves shared tokens as a standard, the Product Teams line can require taking colours from the shared source (Product Development's condition in its check). Park this in the Technical domain map's open questions.

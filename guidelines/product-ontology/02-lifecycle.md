@@ -27,6 +27,10 @@ The team ontologies in this repository are worked examples of step 2. See the [M
 - Edit the Graphviz source, regenerate the image, and look at a rendering before accepting it: overlapping labels and tangled layouts are common.
 - When a decision is recorded, add the links it implies in the same change ([guide 3](03-knowledge-authority.md#decisions-while-modelling-proposed)).
 
+*Proposed:* **One owner per fact, placed by meaning.** Give every business fact, relationship and measure one owning domain, which alone creates and changes it; other domains hold only a reference or a read-only copy. Place it with the domain whose rules change it and whose questions it answers, not the one whose screen or story first mentions it. *Source: EP-DOM-01, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **A partner's words stay at the edge.** Translate a partner's terms and codes into the product's own in one place, the anti-corruption layer. Outside codes map onto the product's identifiers, never the reverse ([guide 1](01-structure.md#identifiers-proposed)). *Source: EP-DOM-04, same policy.*
+
 ## Reuse across products (Established)
 
 Reuse knowledge across products where the underlying domain and its meaning are compatible. The team that built a shared semantic model governs it, and the Technical Team keeps a registry of shared models.

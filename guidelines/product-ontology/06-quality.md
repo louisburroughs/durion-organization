@@ -28,6 +28,10 @@ Track, per product ontology:
 
 The Technical Team provides tooling for these measures (ontology quality and validation tooling); the Product Team runs it.
 
+*Proposed:* **A business measure says exactly what it counts.** Each measure a product defines names its basis, what it includes and excludes, its period rule and its sources, and both sides of a ratio use one basis. A ranked, capped list also returns the total of the whole population, and a measure that needs two sources does not ship with only one. *Source: EP-DOM-12, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **Corrections count in the period they are made.** Never restate a closed period: date a correction on the day it is made, and report movement so the periods add up to the whole. Each period measure's specification states this basis and has a scenario for a correction that crosses a period boundary. *Source: EP-DOM-08, same policy.*
+
 ## Competency questions
 
 Write the questions the ontology must be able to answer, and test against them. For example:
@@ -37,6 +41,8 @@ Write the questions the ontology must be able to answer, and test against them. 
 - Which capabilities are affected if this rule changes?
 
 A competency question the ontology can't answer is a gap to fill. Where useful, express constraints in machine-interpretable form so agents can check them.
+
+*Proposed:* **Write look-alike questions as two questions.** When two questions look alike but answer different needs (what moved in a period versus what stands today), write each as its own competency question and capability, with its own permission. A permission that no operation requires grants nothing, and the quality report should flag it. *Source: EP-DOM-03, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
 
 **Test by query where the kind allows.** *(Proposed)* A question of kind *dependency*, *impact* or *placement* asks only what the graph holds, so it carries an executable query (for example SPARQL over the graph's RDF export) and an expected answer: what the result must contain and, where the answer says so, what it must not contain. A question of any other kind (an exception, a hand-over) turns on contract text and is tested by reading. A query's result never changes the question's recorded result: a difference goes to the domain agent that owns the question, who decides what is wrong. *Source: The Board, the Technical domain map's Decisions from review, 11 December 2026; the format in this repository is [`ontologies/_schemas/competency-queries/README.md`](../../ontologies/_schemas/competency-queries/README.md).*
 

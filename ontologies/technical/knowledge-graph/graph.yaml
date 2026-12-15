@@ -11089,6 +11089,468 @@ nodes:
       kind: specification
     sources: ["tech:catalog/specification/placed-person-admission"]
 
+  # Engineering principles (approved standards, The Board, 15 December 2026)
+  - id: tech:policy/ep-arc-01
+    type: Rule
+    label: EP-ARC-01 One owner for every fact
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-02
+    type: Rule
+    label: EP-ARC-02 One authority for each business answer
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-03
+    type: Rule
+    label: EP-ARC-03 Boundaries are written down and crossed only through a published contract
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-04
+    type: Rule
+    label: EP-ARC-04 Boundary rules are checked by the build, and every exception is an exception record
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-05
+    type: Rule
+    label: EP-ARC-05 Between domains, send messages, not calls
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-06
+    type: Rule
+    label: EP-ARC-06 A change and its message are recorded together, and no message is lost in silence
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-07
+    type: Rule
+    label: EP-ARC-07 Message and interface contracts change by addition
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-08
+    type: Rule
+    label: EP-ARC-08 Shared capabilities are built once, as general services with no memory of callers
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-09
+    type: Rule
+    label: EP-ARC-09 Each outside party sits behind one adapter, and providers are interchangeable
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-10
+    type: Rule
+    label: EP-ARC-10 Keep regulated data with the provider that is regulated for it
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-11
+    type: Rule
+    label: EP-ARC-11 A retried request never repeats its effect
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-12
+    type: Rule
+    label: 'EP-ARC-12 Say only what you know: degrade or refuse, never invent an answer'
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-13
+    type: Rule
+    label: EP-ARC-13 Identifiers are unique, unguessable, owned and typed
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-14
+    type: Rule
+    label: EP-ARC-14 The owning system sets system values, from one clock
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-15
+    type: Rule
+    label: EP-ARC-15 Customers sharing one system are kept apart at the lowest layer, and the check fails closed
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-16
+    type: Rule
+    label: EP-ARC-16 Every amount carries its currency
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-arc-17
+    type: Rule
+    label: EP-ARC-17 Decision records say what is true now
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-architecture']
+  - id: tech:policy/ep-sec-01
+    type: Rule
+    label: EP-SEC-01 One authority for identities and grants
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-02
+    type: Rule
+    label: EP-SEC-02 Nothing is reachable unless it is listed
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-03
+    type: Rule
+    label: EP-SEC-03 Identity crosses every hop as short-lived, signed proof
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-04
+    type: Rule
+    label: EP-SEC-04 Who, which customer and on whose behalf come from authentication, never from the request
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-05
+    type: Rule
+    label: EP-SEC-05 Authorize on permissions, granted in whole-task bundles, never on names
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-06
+    type: Rule
+    label: EP-SEC-06 Declare permissions once, beside the code, and check for drift
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-07
+    type: Rule
+    label: EP-SEC-07 A grant has a scope and dates, and no credential outlives it
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-08
+    type: Rule
+    label: EP-SEC-08 The screen follows the server; the server decides
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-09
+    type: Rule
+    label: EP-SEC-09 Every caller that is not a person has its own narrow credential
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-10
+    type: Rule
+    label: EP-SEC-10 Audit records name a stable actor and subject
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-11
+    type: Rule
+    label: EP-SEC-11 Classify every field by what it can hold
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-12
+    type: Rule
+    label: EP-SEC-12 Sensitive values stay with their owner
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-13
+    type: Rule
+    label: EP-SEC-13 Seeing a full sensitive value is a deliberate, audited act that no AI agent performs
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-14
+    type: Rule
+    label: EP-SEC-14 Copies, logs, queues and test data carry no sensitive values; suspected real data is an incident
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-sec-15
+    type: Rule
+    label: EP-SEC-15 Write down what a control does not cover, and weaken one only by a recorded decision
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-security']
+  - id: tech:policy/ep-ops-01
+    type: Rule
+    label: EP-OPS-01 Classify a failure by what the caller must do next
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-02
+    type: Rule
+    label: EP-OPS-02 Every failure answer has one shared shape
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-03
+    type: Rule
+    label: EP-OPS-03 "Not here yet" is not "not there"
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-04
+    type: Rule
+    label: EP-OPS-04 No failure leaves a product unhandled
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-05
+    type: Rule
+    label: EP-OPS-05 One correlation id follows a request everywhere
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-06
+    type: Rule
+    label: EP-OPS-06 An API description is a complete contract, generated from the code
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-07
+    type: Rule
+    label: EP-OPS-07 Tests are bound to the real contract
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-08
+    type: Rule
+    label: EP-OPS-08 A test counts only if it is shown to fail
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-09
+    type: Rule
+    label: EP-OPS-09 Log meaningful events; control cost downstream, not at the source
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-10
+    type: Rule
+    label: EP-OPS-10 In an incident, act first and review after
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-11
+    type: Rule
+    label: EP-OPS-11 Automated operations act inside a safety contract
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-12
+    type: Rule
+    label: EP-OPS-12 Save money only inside a stated readiness target
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-13
+    type: Rule
+    label: EP-OPS-13 Fix a vulnerable component once, where its version is managed
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-14
+    type: Rule
+    label: EP-OPS-14 A breaking upgrade is planned work, and exceptions expire
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ops-15
+    type: Rule
+    label: EP-OPS-15 Agents act unasked only on routine, rule-given steps
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-delivery']
+  - id: tech:policy/ep-ai-01
+    type: Rule
+    label: EP-AI-01 Make each pre-model decision once, in one place, as a typed record
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-02
+    type: Rule
+    label: EP-AI-02 Read only typed values from a model's decisions, never its text
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-03
+    type: Rule
+    label: EP-AI-03 A model's choice never widens access
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-04
+    type: Rule
+    label: EP-AI-04 When the model is unsure, choose the cautious path
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-05
+    type: Rule
+    label: EP-AI-05 Keep a deterministic fallback, and never let the model fail the request
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-06
+    type: Rule
+    label: EP-AI-06 Send a model provider only what the decision needs
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-07
+    type: Rule
+    label: EP-AI-07 Depend on an interface, not a vendor, and watch the models you depend on
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-08
+    type: Rule
+    label: EP-AI-08 Build the model's map of the product from reviewed sources, never by a model at build time
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-09
+    type: Rule
+    label: EP-AI-09 The map holds definitions, never records
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-10
+    type: Rule
+    label: EP-AI-10 Serve the map as a read-only, versioned snapshot
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-11
+    type: Rule
+    label: EP-AI-11 Narrow by adding, and fall back when the narrowing is unsure
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-12
+    type: Rule
+    label: EP-AI-12 Show the model only what the caller may see, and never let that grant anything
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-13
+    type: Rule
+    label: 'EP-AI-13 Roll out each model-driven step by measurement: off, shadow, then on'
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ai-14
+    type: Rule
+    label: EP-AI-14 Trace every pre-model decision and alert on real failures
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-ai']
+  - id: tech:policy/ep-ux-01
+    type: Rule
+    label: EP-UX-01 Meet one published accessibility level, everywhere
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-02
+    type: Rule
+    label: EP-UX-02 Everyone can operate every screen
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-03
+    type: Rule
+    label: EP-UX-03 Meaningful text is readable in every theme and state, through checked design tokens
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-04
+    type: Rule
+    label: EP-UX-04 Accessibility is proven before a change is done
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-05
+    type: Rule
+    label: EP-UX-05 Words live outside the code and are written for every language
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-06
+    type: Rule
+    label: EP-UX-06 Dates, times and numbers follow the person's locale and calendar
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-07
+    type: Rule
+    label: EP-UX-07 A failure is always shown, announced and recoverable
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-08
+    type: Rule
+    label: EP-UX-08 A screen applies only the answer to the question it still asks
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-09
+    type: Rule
+    label: EP-UX-09 A screen says only what it knows
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-10
+    type: Rule
+    label: EP-UX-10 Navigation is predictable and keeps people's work
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-11
+    type: Rule
+    label: EP-UX-11 When the product suspects a mistake, it explains and lets the person decide
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-12
+    type: Rule
+    label: EP-UX-12 Treat what a product shows, and what it keeps on a device, as untrusted
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-13
+    type: Rule
+    label: EP-UX-13 Design for where and how people work, from one design system
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-14
+    type: Rule
+    label: EP-UX-14 Core work carries on without a connection and is never silently lost
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-ux-15
+    type: Rule
+    label: EP-UX-15 Notifications reveal nothing to a bystander and lose nothing if missed
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-user-experience']
+  - id: tech:policy/ep-dom-01
+    type: Rule
+    label: EP-DOM-01 One owner per fact, placed by meaning
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-02
+    type: Rule
+    label: EP-DOM-02 One name, one concept
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-03
+    type: Rule
+    label: EP-DOM-03 Look-alike questions get separate answers and separate permissions
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-04
+    type: Rule
+    label: EP-DOM-04 Our identifiers; outside codes are aliases
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-05
+    type: Rule
+    label: EP-DOM-05 One master record per party; connections hang off it
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-06
+    type: Rule
+    label: EP-DOM-06 Ledgers are never altered
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-07
+    type: Rule
+    label: EP-DOM-07 Values that change over time are dated and sourced
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-08
+    type: Rule
+    label: EP-DOM-08 Corrections are dated when they happen
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-09
+    type: Rule
+    label: EP-DOM-09 Approval freezes; a change makes a new version
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-10
+    type: Rule
+    label: EP-DOM-10 Unconfirmed is not yet a fact; one way in
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-11
+    type: Rule
+    label: EP-DOM-11 Match by confidence tiers; park ambiguity; a person's decision sticks
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-12
+    type: Rule
+    label: EP-DOM-12 A measure says exactly what it counts
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-13
+    type: Rule
+    label: EP-DOM-13 Rules about an item are declared data, with a safe default
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-14
+    type: Rule
+    label: EP-DOM-14 Ownership is fixed; methods may vary; say who may set what
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-15
+    type: Rule
+    label: EP-DOM-15 No silent lost update
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+  - id: tech:policy/ep-dom-16
+    type: Rule
+    label: EP-DOM-16 Write down what you chose not to build, and premises you withdrew
+    props: {status: accepted, kind: policy, rule_kind: application-policy}
+    sources: ['tech:catalog/policy/engineering-principles-domain-modelling']
+
 edges:
   - from: tech:domain/experimentation-innovation
     to: tech:team
@@ -26195,3 +26657,1220 @@ edges:
     props:
       basis: "Team Management 13 (Technical steward survey); cross-team-improvement-sharing contract, precondition 2"
       note: "Decided by The Board, 13 December 2026, contract-table review (G1-111)"
+  # Engineering principles: governed_by and keeper edges
+  - from: tech:policy/ep-arc-01
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-01
+    type: governed_by
+    props: {basis: 'EP-ARC-01, Applies to'}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-arc-01
+    type: governed_by
+    props: {basis: 'EP-ARC-01, Applies to'}
+  - from: tech:policy/ep-arc-02
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-02
+    type: governed_by
+    props: {basis: 'EP-ARC-02, Applies to'}
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/ep-arc-02
+    type: governed_by
+    props: {basis: 'EP-ARC-02, Applies to'}
+  - from: tech:policy/ep-arc-03
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-03
+    type: governed_by
+    props: {basis: 'EP-ARC-03, Applies to'}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-03
+    type: governed_by
+    props: {basis: 'EP-ARC-03, Applies to'}
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:policy/ep-arc-03
+    type: governed_by
+    props: {basis: 'EP-ARC-03, Applies to'}
+  - from: tech:capability/openapi-specification-generation
+    to: tech:policy/ep-arc-03
+    type: governed_by
+    props: {basis: 'EP-ARC-03, Applies to'}
+  - from: tech:policy/ep-arc-04
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-04
+    type: governed_by
+    props: {basis: 'EP-ARC-04, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-arc-04
+    type: governed_by
+    props: {basis: 'EP-ARC-04, Applies to'}
+  - from: tech:capability/standards-exception-advice
+    to: tech:policy/ep-arc-04
+    type: governed_by
+    props: {basis: 'EP-ARC-04, Applies to'}
+  - from: tech:policy/ep-arc-05
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-05
+    type: governed_by
+    props: {basis: 'EP-ARC-05, Applies to'}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-arc-05
+    type: governed_by
+    props: {basis: 'EP-ARC-05, Applies to'}
+  - from: tech:capability/architecture-demonstration
+    to: tech:policy/ep-arc-05
+    type: governed_by
+    props: {basis: 'EP-ARC-05, Applies to'}
+  - from: tech:policy/ep-arc-06
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-06
+    type: governed_by
+    props: {basis: 'EP-ARC-06, Applies to'}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-arc-06
+    type: governed_by
+    props: {basis: 'EP-ARC-06, Applies to'}
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:policy/ep-arc-06
+    type: governed_by
+    props: {basis: 'EP-ARC-06, Applies to'}
+  - from: tech:policy/ep-arc-07
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-07
+    type: governed_by
+    props: {basis: 'EP-ARC-07, Applies to'}
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:policy/ep-arc-07
+    type: governed_by
+    props: {basis: 'EP-ARC-07, Applies to'}
+  - from: tech:capability/api-documentation-standards
+    to: tech:policy/ep-arc-07
+    type: governed_by
+    props: {basis: 'EP-ARC-07, Applies to'}
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:policy/ep-arc-07
+    type: governed_by
+    props: {basis: 'EP-ARC-07, Applies to'}
+  - from: tech:policy/ep-arc-08
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-arc-08
+    type: governed_by
+    props: {basis: 'EP-ARC-08, Applies to'}
+  - from: tech:capability/component-intake
+    to: tech:policy/ep-arc-08
+    type: governed_by
+    props: {basis: 'EP-ARC-08, Applies to'}
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/ep-arc-08
+    type: governed_by
+    props: {basis: 'EP-ARC-08, Applies to'}
+  - from: tech:capability/component-adoption-support
+    to: tech:policy/ep-arc-08
+    type: governed_by
+    props: {basis: 'EP-ARC-08, Applies to'}
+  - from: tech:policy/ep-arc-09
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-09
+    type: governed_by
+    props: {basis: 'EP-ARC-09, Applies to'}
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:policy/ep-arc-09
+    type: governed_by
+    props: {basis: 'EP-ARC-09, Applies to'}
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/ep-arc-09
+    type: governed_by
+    props: {basis: 'EP-ARC-09, Applies to'}
+  - from: tech:capability/shared-vendor-selection
+    to: tech:policy/ep-arc-09
+    type: governed_by
+    props: {basis: 'EP-ARC-09, Applies to'}
+  - from: tech:policy/ep-arc-10
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:policy/ep-arc-10
+    type: governed_by
+    props: {basis: 'EP-ARC-10, Applies to'}
+  - from: tech:capability/billing-service-sourcing
+    to: tech:policy/ep-arc-10
+    type: governed_by
+    props: {basis: 'EP-ARC-10, Applies to'}
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/ep-arc-10
+    type: governed_by
+    props: {basis: 'EP-ARC-10, Applies to'}
+  - from: tech:policy/ep-arc-11
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-11
+    type: governed_by
+    props: {basis: 'EP-ARC-11, Applies to'}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-arc-11
+    type: governed_by
+    props: {basis: 'EP-ARC-11, Applies to'}
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/ep-arc-11
+    type: governed_by
+    props: {basis: 'EP-ARC-11, Applies to'}
+  - from: tech:policy/ep-arc-12
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-12
+    type: governed_by
+    props: {basis: 'EP-ARC-12, Applies to'}
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:policy/ep-arc-12
+    type: governed_by
+    props: {basis: 'EP-ARC-12, Applies to'}
+  - from: tech:policy/ep-arc-13
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-13
+    type: governed_by
+    props: {basis: 'EP-ARC-13, Applies to'}
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:policy/ep-arc-13
+    type: governed_by
+    props: {basis: 'EP-ARC-13, Applies to'}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-arc-13
+    type: governed_by
+    props: {basis: 'EP-ARC-13, Applies to'}
+  - from: tech:policy/ep-arc-14
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-14
+    type: governed_by
+    props: {basis: 'EP-ARC-14, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-arc-14
+    type: governed_by
+    props: {basis: 'EP-ARC-14, Applies to'}
+  - from: tech:policy/ep-arc-15
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-arc-15
+    type: governed_by
+    props: {basis: 'EP-ARC-15, Applies to'}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-arc-15
+    type: governed_by
+    props: {basis: 'EP-ARC-15, Applies to'}
+  - from: tech:policy/ep-arc-16
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-arc-16
+    type: governed_by
+    props: {basis: 'EP-ARC-16, Applies to'}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-arc-16
+    type: governed_by
+    props: {basis: 'EP-ARC-16, Applies to'}
+  - from: tech:policy/ep-arc-17
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/architecture-decision-practice-adrs
+    to: tech:policy/ep-arc-17
+    type: governed_by
+    props: {basis: 'EP-ARC-17, Applies to'}
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:policy/ep-arc-17
+    type: governed_by
+    props: {basis: 'EP-ARC-17, Applies to'}
+  - from: tech:capability/adr-method-and-templates
+    to: tech:policy/ep-arc-17
+    type: governed_by
+    props: {basis: 'EP-ARC-17, Applies to'}
+  - from: tech:policy/ep-sec-01
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:policy/ep-sec-01
+    type: governed_by
+    props: {basis: 'EP-SEC-01, Applies to'}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-sec-01
+    type: governed_by
+    props: {basis: 'EP-SEC-01, Applies to'}
+  - from: tech:policy/ep-sec-02
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-sec-02
+    type: governed_by
+    props: {basis: 'EP-SEC-02, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-sec-02
+    type: governed_by
+    props: {basis: 'EP-SEC-02, Applies to'}
+  - from: tech:policy/ep-sec-03
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-sec-03
+    type: governed_by
+    props: {basis: 'EP-SEC-03, Applies to'}
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/ep-sec-03
+    type: governed_by
+    props: {basis: 'EP-SEC-03, Applies to'}
+  - from: tech:policy/ep-sec-04
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:policy/ep-sec-04
+    type: governed_by
+    props: {basis: 'EP-SEC-04, Applies to'}
+  - from: tech:policy/ep-sec-05
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/technical-standards
+    to: tech:policy/ep-sec-05
+    type: governed_by
+    props: {basis: 'EP-SEC-05, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-sec-05
+    type: governed_by
+    props: {basis: 'EP-SEC-05, Applies to'}
+  - from: tech:policy/ep-sec-06
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/permissions-file-tooling
+    to: tech:policy/ep-sec-06
+    type: governed_by
+    props: {basis: 'EP-SEC-06, Applies to'}
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:policy/ep-sec-06
+    type: governed_by
+    props: {basis: 'EP-SEC-06, Applies to'}
+  - from: tech:policy/ep-sec-07
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-sec-07
+    type: governed_by
+    props: {basis: 'EP-SEC-07, Applies to'}
+  - from: tech:policy/ep-sec-08
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/design-systems-ux-practices
+    to: tech:policy/ep-sec-08
+    type: governed_by
+    props: {basis: 'EP-SEC-08, Applies to'}
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:policy/ep-sec-08
+    type: governed_by
+    props: {basis: 'EP-SEC-08, Applies to'}
+  - from: tech:policy/ep-sec-09
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-sec-09
+    type: governed_by
+    props: {basis: 'EP-SEC-09, Applies to'}
+  - from: tech:policy/ep-sec-10
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:policy/ep-sec-10
+    type: governed_by
+    props: {basis: 'EP-SEC-10, Applies to'}
+  - from: tech:capability/observability-pattern-design
+    to: tech:policy/ep-sec-10
+    type: governed_by
+    props: {basis: 'EP-SEC-10, Applies to'}
+  - from: tech:policy/ep-sec-11
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/security-policy-incorporation
+    to: tech:policy/ep-sec-11
+    type: governed_by
+    props: {basis: 'EP-SEC-11, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-sec-11
+    type: governed_by
+    props: {basis: 'EP-SEC-11, Applies to'}
+  - from: tech:policy/ep-sec-12
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/ep-sec-12
+    type: governed_by
+    props: {basis: 'EP-SEC-12, Applies to'}
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/ep-sec-12
+    type: governed_by
+    props: {basis: 'EP-SEC-12, Applies to'}
+  - from: tech:policy/ep-sec-13
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:policy/ep-sec-13
+    type: governed_by
+    props: {basis: 'EP-SEC-13, Applies to'}
+  - from: tech:policy/ep-sec-14
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/observability-pattern-design
+    to: tech:policy/ep-sec-14
+    type: governed_by
+    props: {basis: 'EP-SEC-14, Applies to'}
+  - from: tech:capability/incident-practice-guidance
+    to: tech:policy/ep-sec-14
+    type: governed_by
+    props: {basis: 'EP-SEC-14, Applies to'}
+  - from: tech:policy/ep-sec-15
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/architecture-decision-practice-adrs
+    to: tech:policy/ep-sec-15
+    type: governed_by
+    props: {basis: 'EP-SEC-15, Applies to'}
+  - from: tech:capability/standards-exception-advice
+    to: tech:policy/ep-sec-15
+    type: governed_by
+    props: {basis: 'EP-SEC-15, Applies to'}
+  - from: tech:policy/ep-ops-01
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:policy/ep-ops-01
+    type: governed_by
+    props: {basis: 'EP-OPS-01, Applies to'}
+  - from: tech:capability/api-documentation-standards
+    to: tech:policy/ep-ops-01
+    type: governed_by
+    props: {basis: 'EP-OPS-01, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-ops-01
+    type: governed_by
+    props: {basis: 'EP-OPS-01, Applies to'}
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:policy/ep-ops-01
+    type: governed_by
+    props: {basis: 'EP-OPS-01, Applies to'}
+  - from: tech:policy/ep-ops-02
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/api-documentation-standards
+    to: tech:policy/ep-ops-02
+    type: governed_by
+    props: {basis: 'EP-OPS-02, Applies to'}
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:policy/ep-ops-02
+    type: governed_by
+    props: {basis: 'EP-OPS-02, Applies to'}
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:policy/ep-ops-02
+    type: governed_by
+    props: {basis: 'EP-OPS-02, Applies to'}
+  - from: tech:policy/ep-ops-03
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/api-documentation-standards
+    to: tech:policy/ep-ops-03
+    type: governed_by
+    props: {basis: 'EP-OPS-03, Applies to'}
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:policy/ep-ops-03
+    type: governed_by
+    props: {basis: 'EP-OPS-03, Applies to'}
+  - from: tech:policy/ep-ops-04
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:policy/ep-ops-04
+    type: governed_by
+    props: {basis: 'EP-OPS-04, Applies to'}
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:policy/ep-ops-04
+    type: governed_by
+    props: {basis: 'EP-OPS-04, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-ops-04
+    type: governed_by
+    props: {basis: 'EP-OPS-04, Applies to'}
+  - from: tech:policy/ep-ops-05
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:policy/ep-ops-05
+    type: governed_by
+    props: {basis: 'EP-OPS-05, Applies to'}
+  - from: tech:capability/observability-pattern-design
+    to: tech:policy/ep-ops-05
+    type: governed_by
+    props: {basis: 'EP-OPS-05, Applies to'}
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:policy/ep-ops-05
+    type: governed_by
+    props: {basis: 'EP-OPS-05, Applies to'}
+  - from: tech:policy/ep-ops-06
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:policy/ep-ops-06
+    type: governed_by
+    props: {basis: 'EP-OPS-06, Applies to'}
+  - from: tech:capability/api-documentation-standards
+    to: tech:policy/ep-ops-06
+    type: governed_by
+    props: {basis: 'EP-OPS-06, Applies to'}
+  - from: tech:capability/openapi-specification-generation
+    to: tech:policy/ep-ops-06
+    type: governed_by
+    props: {basis: 'EP-OPS-06, Applies to'}
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:policy/ep-ops-06
+    type: governed_by
+    props: {basis: 'EP-OPS-06, Applies to'}
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:policy/ep-ops-06
+    type: governed_by
+    props: {basis: 'EP-OPS-06, Applies to'}
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:policy/ep-ops-06
+    type: governed_by
+    props: {basis: 'EP-OPS-06, Applies to'}
+  - from: tech:policy/ep-ops-07
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:policy/ep-ops-07
+    type: governed_by
+    props: {basis: 'EP-OPS-07, Applies to'}
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:policy/ep-ops-07
+    type: governed_by
+    props: {basis: 'EP-OPS-07, Applies to'}
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:policy/ep-ops-07
+    type: governed_by
+    props: {basis: 'EP-OPS-07, Applies to'}
+  - from: tech:policy/ep-ops-08
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:policy/ep-ops-08
+    type: governed_by
+    props: {basis: 'EP-OPS-08, Applies to'}
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:policy/ep-ops-08
+    type: governed_by
+    props: {basis: 'EP-OPS-08, Applies to'}
+  - from: tech:policy/ep-ops-09
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:policy/ep-ops-09
+    type: governed_by
+    props: {basis: 'EP-OPS-09, Applies to'}
+  - from: tech:capability/observability-pattern-design
+    to: tech:policy/ep-ops-09
+    type: governed_by
+    props: {basis: 'EP-OPS-09, Applies to'}
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:policy/ep-ops-09
+    type: governed_by
+    props: {basis: 'EP-OPS-09, Applies to'}
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:policy/ep-ops-09
+    type: governed_by
+    props: {basis: 'EP-OPS-09, Applies to'}
+  - from: tech:policy/ep-ops-10
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/incident-practice-guidance
+    to: tech:policy/ep-ops-10
+    type: governed_by
+    props: {basis: 'EP-OPS-10, Applies to'}
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:policy/ep-ops-10
+    type: governed_by
+    props: {basis: 'EP-OPS-10, Applies to'}
+  - from: tech:policy/ep-ops-11
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:policy/ep-ops-11
+    type: governed_by
+    props: {basis: 'EP-OPS-11, Applies to'}
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:policy/ep-ops-11
+    type: governed_by
+    props: {basis: 'EP-OPS-11, Applies to'}
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:policy/ep-ops-11
+    type: governed_by
+    props: {basis: 'EP-OPS-11, Applies to'}
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/ep-ops-11
+    type: governed_by
+    props: {basis: 'EP-OPS-11, Applies to'}
+  - from: tech:capability/agent-action-observability
+    to: tech:policy/ep-ops-11
+    type: governed_by
+    props: {basis: 'EP-OPS-11, Applies to'}
+  - from: tech:policy/ep-ops-12
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/capacity-planning-practice
+    to: tech:policy/ep-ops-12
+    type: governed_by
+    props: {basis: 'EP-OPS-12, Applies to'}
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:policy/ep-ops-12
+    type: governed_by
+    props: {basis: 'EP-OPS-12, Applies to'}
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:policy/ep-ops-12
+    type: governed_by
+    props: {basis: 'EP-OPS-12, Applies to'}
+  - from: tech:policy/ep-ops-13
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:policy/ep-ops-13
+    type: governed_by
+    props: {basis: 'EP-OPS-13, Applies to'}
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:policy/ep-ops-13
+    type: governed_by
+    props: {basis: 'EP-OPS-13, Applies to'}
+  - from: tech:policy/ep-ops-14
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:policy/ep-ops-14
+    type: governed_by
+    props: {basis: 'EP-OPS-14, Applies to'}
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:policy/ep-ops-14
+    type: governed_by
+    props: {basis: 'EP-OPS-14, Applies to'}
+  - from: tech:policy/ep-ops-15
+    to: tech:domain/delivery-practices-tooling
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:policy/ep-ops-15
+    type: governed_by
+    props: {basis: 'EP-OPS-15, Applies to'}
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:policy/ep-ops-15
+    type: governed_by
+    props: {basis: 'EP-OPS-15, Applies to'}
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/ep-ops-15
+    type: governed_by
+    props: {basis: 'EP-OPS-15, Applies to'}
+  - from: tech:policy/ep-ai-01
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:policy/ep-ai-01
+    type: governed_by
+    props: {basis: 'EP-AI-01, Applies to'}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-01
+    type: governed_by
+    props: {basis: 'EP-AI-01, Applies to'}
+  - from: tech:policy/ep-ai-02
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-02
+    type: governed_by
+    props: {basis: 'EP-AI-02, Applies to'}
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:policy/ep-ai-02
+    type: governed_by
+    props: {basis: 'EP-AI-02, Applies to'}
+  - from: tech:policy/ep-ai-03
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:policy/ep-ai-03
+    type: governed_by
+    props: {basis: 'EP-AI-03, Applies to'}
+  - from: tech:policy/ep-ai-04
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-04
+    type: governed_by
+    props: {basis: 'EP-AI-04, Applies to'}
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:policy/ep-ai-04
+    type: governed_by
+    props: {basis: 'EP-AI-04, Applies to'}
+  - from: tech:policy/ep-ai-05
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-05
+    type: governed_by
+    props: {basis: 'EP-AI-05, Applies to'}
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:policy/ep-ai-05
+    type: governed_by
+    props: {basis: 'EP-AI-05, Applies to'}
+  - from: tech:policy/ep-ai-06
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-06
+    type: governed_by
+    props: {basis: 'EP-AI-06, Applies to'}
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/ep-ai-06
+    type: governed_by
+    props: {basis: 'EP-AI-06, Applies to'}
+  - from: tech:capability/agent-action-observability
+    to: tech:policy/ep-ai-06
+    type: governed_by
+    props: {basis: 'EP-AI-06, Applies to'}
+  - from: tech:policy/ep-ai-07
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-provider-watch
+    to: tech:policy/ep-ai-07
+    type: governed_by
+    props: {basis: 'EP-AI-07, Applies to'}
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:policy/ep-ai-07
+    type: governed_by
+    props: {basis: 'EP-AI-07, Applies to'}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-07
+    type: governed_by
+    props: {basis: 'EP-AI-07, Applies to'}
+  - from: tech:policy/ep-ai-08
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:policy/ep-ai-08
+    type: governed_by
+    props: {basis: 'EP-AI-08, Applies to'}
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:policy/ep-ai-08
+    type: governed_by
+    props: {basis: 'EP-AI-08, Applies to'}
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:policy/ep-ai-08
+    type: governed_by
+    props: {basis: 'EP-AI-08, Applies to'}
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:policy/ep-ai-08
+    type: governed_by
+    props: {basis: 'EP-AI-08, Applies to'}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-ai-08
+    type: governed_by
+    props: {basis: 'EP-AI-08, Applies to'}
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:policy/ep-ai-08
+    type: governed_by
+    props: {basis: 'EP-AI-08, Applies to'}
+  - from: tech:policy/ep-ai-09
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:policy/ep-ai-09
+    type: governed_by
+    props: {basis: 'EP-AI-09, Applies to'}
+  - from: tech:policy/ep-ai-10
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-10
+    type: governed_by
+    props: {basis: 'EP-AI-10, Applies to'}
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/ep-ai-10
+    type: governed_by
+    props: {basis: 'EP-AI-10, Applies to'}
+  - from: tech:capability/business-decision-traceability
+    to: tech:policy/ep-ai-10
+    type: governed_by
+    props: {basis: 'EP-AI-10, Applies to'}
+  - from: tech:policy/ep-ai-11
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-11
+    type: governed_by
+    props: {basis: 'EP-AI-11, Applies to'}
+  - from: tech:policy/ep-ai-12
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:policy/ep-ai-12
+    type: governed_by
+    props: {basis: 'EP-AI-12, Applies to'}
+  - from: tech:policy/ep-ai-13
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:policy/ep-ai-13
+    type: governed_by
+    props: {basis: 'EP-AI-13, Applies to'}
+  - from: tech:capability/model-integration
+    to: tech:policy/ep-ai-13
+    type: governed_by
+    props: {basis: 'EP-AI-13, Applies to'}
+  - from: tech:policy/ep-ai-14
+    to: tech:domain/ai-agent-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/agent-action-observability
+    to: tech:policy/ep-ai-14
+    type: governed_by
+    props: {basis: 'EP-AI-14, Applies to'}
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/ep-ai-14
+    type: governed_by
+    props: {basis: 'EP-AI-14, Applies to'}
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:policy/ep-ai-14
+    type: governed_by
+    props: {basis: 'EP-AI-14, Applies to'}
+  - from: tech:policy/ep-ux-01
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/design-systems-ux-practices
+    to: tech:policy/ep-ux-01
+    type: governed_by
+    props: {basis: 'EP-UX-01, Applies to'}
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:policy/ep-ux-01
+    type: governed_by
+    props: {basis: 'EP-UX-01, Applies to'}
+  - from: tech:policy/ep-ux-02
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:policy/ep-ux-02
+    type: governed_by
+    props: {basis: 'EP-UX-02, Applies to'}
+  - from: tech:capability/design-system-maintenance
+    to: tech:policy/ep-ux-02
+    type: governed_by
+    props: {basis: 'EP-UX-02, Applies to'}
+  - from: tech:policy/ep-ux-03
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/design-system-maintenance
+    to: tech:policy/ep-ux-03
+    type: governed_by
+    props: {basis: 'EP-UX-03, Applies to'}
+  - from: tech:policy/ep-ux-04
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:policy/ep-ux-04
+    type: governed_by
+    props: {basis: 'EP-UX-04, Applies to'}
+  - from: tech:capability/standards-check-definition
+    to: tech:policy/ep-ux-04
+    type: governed_by
+    props: {basis: 'EP-UX-04, Applies to'}
+  - from: tech:policy/ep-ux-05
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/design-systems-ux-practices
+    to: tech:policy/ep-ux-05
+    type: governed_by
+    props: {basis: 'EP-UX-05, Applies to'}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-05
+    type: governed_by
+    props: {basis: 'EP-UX-05, Applies to'}
+  - from: tech:policy/ep-ux-06
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-06
+    type: governed_by
+    props: {basis: 'EP-UX-06, Applies to'}
+  - from: tech:policy/ep-ux-07
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/ep-ux-07
+    type: governed_by
+    props: {basis: 'EP-UX-07, Applies to'}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-07
+    type: governed_by
+    props: {basis: 'EP-UX-07, Applies to'}
+  - from: tech:policy/ep-ux-08
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/ep-ux-08
+    type: governed_by
+    props: {basis: 'EP-UX-08, Applies to'}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-ux-08
+    type: governed_by
+    props: {basis: 'EP-UX-08, Applies to'}
+  - from: tech:policy/ep-ux-09
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/ep-ux-09
+    type: governed_by
+    props: {basis: 'EP-UX-09, Applies to'}
+  - from: tech:policy/ep-ux-10
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/design-system-maintenance
+    to: tech:policy/ep-ux-10
+    type: governed_by
+    props: {basis: 'EP-UX-10, Applies to'}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-10
+    type: governed_by
+    props: {basis: 'EP-UX-10, Applies to'}
+  - from: tech:policy/ep-ux-11
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-11
+    type: governed_by
+    props: {basis: 'EP-UX-11, Applies to'}
+  - from: tech:policy/ep-ux-12
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/security-policy-incorporation
+    to: tech:policy/ep-ux-12
+    type: governed_by
+    props: {basis: 'EP-UX-12, Applies to'}
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/ep-ux-12
+    type: governed_by
+    props: {basis: 'EP-UX-12, Applies to'}
+  - from: tech:policy/ep-ux-13
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/design-system-maintenance
+    to: tech:policy/ep-ux-13
+    type: governed_by
+    props: {basis: 'EP-UX-13, Applies to'}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-13
+    type: governed_by
+    props: {basis: 'EP-UX-13, Applies to'}
+  - from: tech:policy/ep-ux-14
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/ep-ux-14
+    type: governed_by
+    props: {basis: 'EP-UX-14, Applies to'}
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/ep-ux-14
+    type: governed_by
+    props: {basis: 'EP-UX-14, Applies to'}
+  - from: tech:policy/ep-ux-15
+    to: tech:domain/architecture-standards
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/ep-ux-15
+    type: governed_by
+    props: {basis: 'EP-UX-15, Applies to'}
+  - from: tech:policy/ep-dom-01
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/ontology-engineering-methods
+    to: tech:policy/ep-dom-01
+    type: governed_by
+    props: {basis: 'EP-DOM-01, Applies to'}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-dom-01
+    type: governed_by
+    props: {basis: 'EP-DOM-01, Applies to'}
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:policy/ep-dom-01
+    type: governed_by
+    props: {basis: 'EP-DOM-01, Applies to'}
+  - from: tech:policy/ep-dom-02
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/ontology-engineering-methods
+    to: tech:policy/ep-dom-02
+    type: governed_by
+    props: {basis: 'EP-DOM-02, Applies to'}
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:policy/ep-dom-02
+    type: governed_by
+    props: {basis: 'EP-DOM-02, Applies to'}
+  - from: tech:policy/ep-dom-03
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-03
+    type: governed_by
+    props: {basis: 'EP-DOM-03, Applies to'}
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:policy/ep-dom-03
+    type: governed_by
+    props: {basis: 'EP-DOM-03, Applies to'}
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:policy/ep-dom-03
+    type: governed_by
+    props: {basis: 'EP-DOM-03, Applies to'}
+  - from: tech:policy/ep-dom-04
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-dom-04
+    type: governed_by
+    props: {basis: 'EP-DOM-04, Applies to'}
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:policy/ep-dom-04
+    type: governed_by
+    props: {basis: 'EP-DOM-04, Applies to'}
+  - from: tech:capability/cross-context-validation
+    to: tech:policy/ep-dom-04
+    type: governed_by
+    props: {basis: 'EP-DOM-04, Applies to'}
+  - from: tech:policy/ep-dom-05
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:policy/ep-dom-05
+    type: governed_by
+    props: {basis: 'EP-DOM-05, Applies to'}
+  - from: tech:capability/semantic-model-registration
+    to: tech:policy/ep-dom-05
+    type: governed_by
+    props: {basis: 'EP-DOM-05, Applies to'}
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:policy/ep-dom-05
+    type: governed_by
+    props: {basis: 'EP-DOM-05, Applies to'}
+  - from: tech:policy/ep-dom-06
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-dom-06
+    type: governed_by
+    props: {basis: 'EP-DOM-06, Applies to'}
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:policy/ep-dom-06
+    type: governed_by
+    props: {basis: 'EP-DOM-06, Applies to'}
+  - from: tech:policy/ep-dom-07
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:policy/ep-dom-07
+    type: governed_by
+    props: {basis: 'EP-DOM-07, Applies to'}
+  - from: tech:capability/semantic-model-registration
+    to: tech:policy/ep-dom-07
+    type: governed_by
+    props: {basis: 'EP-DOM-07, Applies to'}
+  - from: tech:policy/ep-dom-08
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-08
+    type: governed_by
+    props: {basis: 'EP-DOM-08, Applies to'}
+  - from: tech:policy/ep-dom-09
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-09
+    type: governed_by
+    props: {basis: 'EP-DOM-09, Applies to'}
+  - from: tech:policy/ep-dom-10
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-dom-10
+    type: governed_by
+    props: {basis: 'EP-DOM-10, Applies to'}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-10
+    type: governed_by
+    props: {basis: 'EP-DOM-10, Applies to'}
+  - from: tech:policy/ep-dom-11
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:policy/ep-dom-11
+    type: governed_by
+    props: {basis: 'EP-DOM-11, Applies to'}
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:policy/ep-dom-11
+    type: governed_by
+    props: {basis: 'EP-DOM-11, Applies to'}
+  - from: tech:capability/cross-context-validation
+    to: tech:policy/ep-dom-11
+    type: governed_by
+    props: {basis: 'EP-DOM-11, Applies to'}
+  - from: tech:policy/ep-dom-12
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-12
+    type: governed_by
+    props: {basis: 'EP-DOM-12, Applies to'}
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:policy/ep-dom-12
+    type: governed_by
+    props: {basis: 'EP-DOM-12, Applies to'}
+  - from: tech:policy/ep-dom-13
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-dom-13
+    type: governed_by
+    props: {basis: 'EP-DOM-13, Applies to'}
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:policy/ep-dom-13
+    type: governed_by
+    props: {basis: 'EP-DOM-13, Applies to'}
+  - from: tech:policy/ep-dom-14
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/ep-dom-14
+    type: governed_by
+    props: {basis: 'EP-DOM-14, Applies to'}
+  - from: tech:policy/ep-dom-15
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-15
+    type: governed_by
+    props: {basis: 'EP-DOM-15, Applies to'}
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:policy/ep-dom-15
+    type: governed_by
+    props: {basis: 'EP-DOM-15, Applies to'}
+  - from: tech:policy/ep-dom-16
+    to: tech:domain/knowledge-engineering
+    type: relates_to
+    props: {role: keeps this standard}
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:policy/ep-dom-16
+    type: governed_by
+    props: {basis: 'EP-DOM-16, Applies to'}

@@ -12,6 +12,8 @@ Preserve business meaning independently of software implementation.
 
 Research findings, interview notes and AI proposals are **evidence**. They become policy only when a steward approves them into the catalog.
 
+*Proposed:* **Every dated value names its source.** A value that changes over time (a price, a cost) records its source and the source's revision with each dated entry, so any past figure can be explained. Before taking in an outside source, check whether its licence lets you store it or only look it up. *Source: EP-DOM-07, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
 ## Four kinds of rule (Established)
 
 The domain agent is a knowledge engineer: it researches what is possible and proposes how the application will behave. Every proposed rule should be classified as one of these:
@@ -25,6 +27,12 @@ The domain agent is a knowledge engineer: it researches what is possible and pro
 
 Don't treat plausible AI-generated rules as established industry facts. An external constraint or invariant needs a cited source, and an external constraint also records the jurisdiction it applies in. The US is Durion's primary jurisdiction and Canada the second, but Durion aims to act globally, so one country's rule is never assumed to apply everywhere. AI proposals stay labelled as proposals until a steward approves them ([guide 7](07-domain-agents.md)).
 
+*Proposed:* **Name each kind before writing its rules.** If a word covers several kinds of thing, split it into named kinds first, so one kind's rules never pass to another through a shared field. Say in the catalog which kinds are never combined. *Source: EP-DOM-02, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **Records of what happened are never altered.** Treat "append-only" as a domain invariant for every ledger concept (a movement, a payment, a received document): once recorded, it is never edited or deleted. A correction is a new record linked both ways to the one it corrects, and balances are worked out from the records. *Source: EP-DOM-06, same policy.*
+
+*Proposed:* **A rule that differs between items is a configurable policy, declared on the item.** Record it once as data on the item, owned by the domain that owns the item, with a safe default for any item that declares nothing. Every side that uses the rule applies the same declared value. *Source: EP-DOM-13, same policy.*
+
 ## Human semantic stewardship (Established)
 
 - The **Product Team is accountable** for its ontology.
@@ -32,10 +40,16 @@ Don't treat plausible AI-generated rules as established industry facts. An exter
 - **Substantive changes** need approval under the team's agreed decision rights, which are reached by consensus, never by voting.
 - **AI-generated work** stays subject to human accountability. AI must not make consequential decisions on its own.
 
+*Proposed:* **Unconfirmed is not yet a fact.** Keep an imported line, a machine-extracted value or a draft in a staging record of its own, apart from the business record, so it never counts in totals until a named person confirms it. Every channel that creates a given business record goes through one creation path with one rule for spotting duplicates. *Source: EP-DOM-10, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **A person's matching decision sticks.** When records from different sources are matched by score, attach automatically only above a high threshold and when one candidate alone claims the record; send the middle tier to a person and keep unmatched items for a later try. Never overwrite a person's decision automatically, and merging or discarding records always needs a person. *Source: EP-DOM-11, same policy.*
+
 ## Decision records
 
 - **ADRs** (Established): keep technical architecture decisions in ADRs, with links to the business decisions they implement.
 - **DDRs** (Proposed: favored, not yet mandated): record material behavioral choices as Domain Decision Records in `knowledge-catalog/decisions/`. Record the context, the options, the choice, the reasons and the steward who approved it.
+
+*Proposed:* **Write down what you chose not to build, and reasons you withdrew.** Record a deliberate non-goal as a decision, with its reason and what would make you revisit it; never half-build it. When a decision's reason turns out false but the choice stands, record the correction with the decision. *Source: EP-DOM-16, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
 
 ## Decisions while modelling (Proposed)
 
@@ -71,6 +85,10 @@ When behavior is inconsistent, or business meaning needs to change, work knowled
 5. Update the specifications, backend contracts, tests, code and affected tool metadata.
 
 Knowledge-first change control applies to changes in **business meaning**. Ordinary implementation fixes don't need a new domain rule.
+
+*Proposed:* **Approval freezes a business document; a change makes a new version.** After a quote, contract or specification is approved, a change creates a new version linked to the old one, which is marked replaced. Records that depended on the old version move to the new one only by a recorded step, and the evidence of the approval is kept unchanged. *Source: EP-DOM-09, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **Who owns a fact is a decision, never a setting.** How a fact is worked out may be configurable, but changing the method goes through change control, not a quiet switch. For each value, say whether a person may set it (and which role) or whether it is always derived and never edited. *Source: EP-DOM-14, same policy.*
 
 ## Intellectual capital (Established)
 
