@@ -2,7 +2,7 @@
 id: tech:catalog/capability/adr-method-and-templates
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.1.1
 graph_nodes: [tech:capability/adr-method-and-templates]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, roles and relations to tech:subdomain/architecture-decision-practice-adrs, tech:subdomain/specification-contract-methods and pt:subdomain/product-engineering; none agreed)
@@ -62,6 +62,7 @@ Settled by the guidelines, a domain map, a context map or a catalog rule:
 - **ADR practice sits here.** DDR practice sits in Specification & contract methods, with an agreed link (Knowledge Engineering 10).
 - **A draft is not the method.** A drafted method is offered only once the Reference architect has adopted it; AI helps draft and decides nothing (graph mode and mode reason; candidate).
 - **Practices, not execution.** The method records, approves or rejects no team's architecture decision: "Practices and tooling only. Product Teams carry out the work for their own products" (Technical domain map, scope decision "Architecture & platform services"); a team stays accountable for its own work ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2, written for Knowledge Engineering and applied here by analogy; see open question 5).
+- **The ADR template has a non-goals section,** as domain decision records do (The Board, 15 December 2026; Technical domain map, Decisions from review, "What do the engineering principles leave for The Board? (15 December 2026)", point 7).
 - **Demonstrate, don't police.** What the method adds binds a team only where a standard approved in the Management Team's **Standards** subdomain says so (Technical context map, design principle 2; Decisions from review, "Who approves technical standards?").
 
 Not settled; each is an open question:

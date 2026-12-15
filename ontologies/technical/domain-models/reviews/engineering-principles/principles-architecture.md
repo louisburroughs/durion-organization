@@ -215,6 +215,6 @@ A few words used throughout. A **part** is a separately owned piece of a product
 
 ## Points left open
 
-1. **Billing scope.** Does the standard billing decision (Technical domain map) cover only Durion billing its own customers, or also payments a product takes from its own customers, the case EP-ARC-10 describes? A question for The Board.
-2. **Shared or dedicated hosting by default.** EP-ARC-15 leaves it to each product to decide whether customers share one system. Whether shared hosting should be the default reference pattern is not settled.
-3. **Who decides an exception to a security policy other than the runtime access policy.** EP-ARC-04 names Security policy & risk for security controls. Business Support has not settled whether other security policies have any exception route (its security policy, open question 1).
+1. **Billing scope.** Settled (The Board, 15 December 2026): the standard billing decision also covers card payments a product takes from its own customers, the case EP-ARC-10 describes; they go through a bought, processor-neutral payment service and card data stays with the provider.
+2. **Shared or dedicated hosting by default.** Settled (The Board, 15 December 2026): whether a product serves its customer organisations from one shared system or dedicated ones is decided per product and recorded; both are reference patterns, and neither is the default.
+3. **Who decides an exception to a security policy other than the runtime access policy.** Settled (The Board, 15 December 2026): every security and privacy policy has one exception route; Security policy & risk decides, using one exception record (reason, recorded decision, owner, review or expiry date), and Standards is told where an exception touches an approved standard.

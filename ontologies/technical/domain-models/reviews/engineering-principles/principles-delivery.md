@@ -194,7 +194,7 @@ Three terms used throughout. A **caller** is any person, screen, service or AI a
 ## Points left open
 
 1. **EP-OPS-14 figures and risk owner.** Business Support's Security policy & risk has not yet published the severity limits, the expiry periods per severity or the risk-assessment route. Until it does, the principle carries no numbers.
-2. **A general exception route.** Whether security policies other than the runtime access policy have an exception route is still open (Business Support security policy, open question 1). It affects EP-OPS-14 and EP-SEC-15.
+2. **A general exception route.** Settled (The Board, 15 December 2026): every security and privacy policy has one exception route, decided by Security policy & risk with one exception record; Standards is told where an approved standard is touched. This applies to EP-OPS-14 and EP-SEC-15.
 3. **Delegated risk acceptance.** Whether accepting a risk may ever be delegated to an agent (EP-OPS-15) is a security-policy question for `bss-data-management-security`.
 4. **Testing practice has no Technical capability.** EP-OPS-07 and EP-OPS-08 rest on `pt:capability/automated-testing` only.
 5. **Sign-off roles.** Who signs off a standing log change (EP-OPS-10) is a role question, parked for the Management domain map's open questions.

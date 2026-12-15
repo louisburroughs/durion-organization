@@ -206,4 +206,4 @@ These principles say how to model a product's business domain so that each fact 
 - EP-DOM-05: which US states and Canadian provinces apply is not recorded, so which deletion rights bind is open (Business Support's parked E-02 and E-03). Whether the California rules apply depends on thresholds not yet assessed.
 - EP-DOM-09 and EP-DOM-11 rely on matching wording in EP-ARC-17 and EP-UX-11. If those files do not take it, contradictions C1 and C2 stay open and go to the team-consensus step.
 - EP-DOM-12: who drafts the shared measure-definition template first (the Technical Team's specification method or Business Support's analytics methods) is not recorded. Park it in the Business Support domain map's open questions.
-- EP-DOM-16: whether its sections also go into the ADR template is for Architecture & Standards.
+- EP-DOM-16: settled (The Board, 15 December 2026): the ADR template gains a non-goals section, as domain decision records do. Whether the "withdrawn premise" section also goes into the ADR template is not recorded.
