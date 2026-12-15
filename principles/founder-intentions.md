@@ -124,3 +124,21 @@ An intention is not a decision. A decision is made only when it is recorded in a
 - **Intent (paraphrase of option A):** the CEO or the CTO, by the emergency's domain, takes the binding decisions for the emergency's duration only; if one is unavailable the other acts; the decisions are reviewed afterwards.
 - **Refines:** principle 6 (bias towards action), I-4 and I-11 (a founder's tie-breaker in their own area).
 - **Settles:** steward survey Risk & Compliance 1 and its objection; the Management domain map row on emergencies ("cannot wait for consensus"). Not settled: who decides when an emergency touches both domains (The Board did not name one).
+
+### I-14. A duty waiting on a role is carried by the team
+
+- **Recorded:** 15 December 2026, from The Board's answer to the durion-cto agent's question on EP-OPS-10's interim wording (standards review of the engineering principles), relayed by the calling session.
+- **Question:** When a principle's duty waits on a role nobody holds yet, what happens meanwhile? (A: the product's team carries the duty itself, by recorded team decision, until the role is agreed; B: the duty does not bind until the role is agreed; C: it depends on the duty, a safety control takes A and anything else B.)
+- **The Board's answer:** A (relayed as the option chosen; The Board's own words were not relayed).
+- **Intent (paraphrase of option A):** the product's team carries the duty itself, by recorded team decision, until the role is agreed. No role is decided by this, and Management open question 16 stays parked.
+- **Refines:** principles 6 (bias towards action), 9 (teams own their product end to end) and 11 (enable, don't gate); I-3 (a role is not a person).
+- **Settles:** EP-OPS-10's interim wording (Management domain map, Decisions from review, "What happens to a duty that waits on a role nobody holds yet?"). It bears on the other parked sign-offs in the engineering principles: a suppressed finding, and the interim on whether an AI agent may ever accept a risk (EP-OPS-15), where principle 13 and I-8 still limit what may be allowed.
+
+### I-15. A product's customer-payment account is corporate
+
+- **Recorded:** 15 December 2026, from The Board's answer to the durion-cto agent's question on where the payment platform account sits (standards review of the engineering principles), relayed by the calling session.
+- **Question:** Is the payment relationship behind a product's customer payments a corporate responsibility held once for Durion, or part of the product each team owns end to end? (A: corporate, the one platform account in Revenue collection & billing operations, each Product Team onboarding its customers and running the integration; B: each Product Team holds its own platform account; C: corporate account, with its configuration for a product delegated to that product's team.)
+- **The Board's answer:** A (relayed as the option chosen; The Board's own words were not relayed).
+- **Intent (paraphrase of option A):** the one platform account of the standard payment service sits in Revenue collection & billing operations, beside Durion's own billing. Each Product Team onboards its customers' own accounts and runs the integration (`pt:capability/billing-integration-operation`). Customers' money never passes through Durion's accounts (EP-ARC-10).
+- **Refines:** principle 9 (decisions are decentralized; corporate responsibility is not); The Board's billing-scope answer of 15 December 2026 (Technical domain map).
+- **Settles:** where the payment platform account sits (Management domain map, Decisions from review, "Where does the payment platform account for a product's own customer payments sit?"), and Finance & Investor Relations' cross-team conflict on it. Not settled: whether Durion takes a fee on customers' payments.

@@ -1,6 +1,7 @@
 ---
 id: tech:review/engineering-principles/ai
-status: draft
+status: accepted
+approved: 2026-12-15
 owner: tech:domain/ai-agent-engineering
 ---
 # AI and agent tools: proposed engineering principles
@@ -101,7 +102,7 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 **Technical Team.** Generate the tool and permission part of the map from interface descriptions and permission files, from the files EP-SEC-06 and EP-OPS-06 require, as the MCP tool generation subdomain does, and provide the build-time checks. The concept vocabulary method (how a concept, its owning domain, its terms per language and its related concepts are recorded in the glossary and turned into graph concepts) sits with Knowledge Engineering, and the build-time concept checks sit with Ontology quality & validation tooling.
 
-**Product Teams.** Keep each concept once, in the product's glossary in its knowledge catalog, with its owning domain, its definition, its terms per language and its related concepts. Generate the map's concepts and the agents' lexicon from that glossary, and never keep a second concept list.
+**Product Teams.** Keep each concept once, in the product's glossary in its knowledge catalog, with its owning domain, its definition, its terms per language and its related concepts. Generate the map's concepts and the agents' lexicon from that glossary, and never keep a second concept list. This line binds only once `pt-product-ontology` agrees; until then it is guidance.
 
 **Applies to.** `tech:subdomain/mcp-tool-generation`, `tech:capability/mcp-tool-catalog-generation`, `tech:capability/mcp-catalog-refresh`, `tech:capability/tool-catalog-refresh-in-pipelines`, `pt:capability/mcp-catalog-generation`, `tech:capability/knowledge-graph-and-catalog-method`, `tech:capability/ontology-consistency-checking`, `pt:capability/glossary-drafting`.
 
@@ -179,4 +180,4 @@ A few terms used below. A *turn* is one request from a user to an AI assistant a
 
 ## Points left open
 
-1. **EP-AI-08, Product Teams line.** Knowledge Engineering's wording (keep each concept once, in the product's glossary) was applied. Knowledge Engineering asked for agreement from `pt-product-ontology` on this line. Product Development's check accepts EP-AI-08, but `pt-product-ontology` has not been asked yet.
+1. **EP-AI-08, Product Teams line.** Knowledge Engineering's wording (keep each concept once, in the product's glossary) was applied. Knowledge Engineering asked for agreement from `pt-product-ontology` on this line. Product Development's check accepts EP-AI-08, but `pt-product-ontology` has not been asked yet. Still open: the approval of 15 December 2026 (Management domain map, "Are the engineering principles approved as standards?") makes the line bind only once that agreement is recorded.

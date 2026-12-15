@@ -2,10 +2,10 @@
 id: mgmt:catalog/capability/billing-service-configuration
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 graph_nodes: [mgmt:capability/billing-service-configuration]
 sources:
-  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Is the standard billing service part of the finance system?" and "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?")
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Is the standard billing service part of the finance system?", "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?" and "Where does the payment platform account for a product's own customer payments sit?")
   - ontologies/management/domain-models/context-map.md (section 1, Workplace technology & support to Revenue collection & billing operations; section 3, Billing service provider, Product Teams and Technical Team with Revenue collection & billing operations)
   - ontologies/management/domain-models/journey-map.md (journeys that use the capability; the gap "Who may change a plan's configuration is not stated")
   - ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; DevOps)
@@ -62,6 +62,7 @@ Settled by a map, a decision or a catalog entry:
 - The contract and the relationship with the billing provider are not held here; they sit in Procurement (Decisions from review, shared vendor).
 - Prices and plans are the Product Team's to set within the pricing limit: configuration does not weigh, approve or refuse a team's agreed prices (Product Team domain map, Pricing & subscriptions; an interface to a Product Team is never a routine approval gate).
 - Sales tax is handled by the billing provider (domain map, Tax & statutory filings).
+- The one platform account of the standard payment service, used when a product takes card payments from its own customers, sits here beside Durion's own billing. Its configuration and the provider's secret credentials for it are held and changed here, under the same approval as any other change. Two things are not done here, because they are the Product Team's (`pt:capability/billing-integration-operation`): onboarding a customer's own account under the platform account, and running the integration. Customers' money never passes through Durion's accounts: a customer is the merchant of record on its own account (Decisions from review, "Where does the payment platform account for a product's own customer payments sit?", The Board, 15 December 2026; EP-ARC-10, a proposed standard).
 - Configuration changes stay approved by a role holder (mode above). Collecting a customer-started first fee within the approved offering runs unattended in billing operations once configured; Shared Operations 15 is named here: a person confirms any irreversible or outward effect beyond that (conflict 15). The approved offering bounds the first fee, and a start outside it goes to a person (point 3, confirmed 9 December 2026). The cap on an unattended first fee is held in this capability's configuration: it is the highest first-period price in the approved offering, with no fixed dollar figure, and a person decides any first fee above it (The Board, P-30, third open register item mgmt3-074, draft; it replaces the optional cap of point 3). It is an exception threshold, not a second pricing limit.
 
 Not settled; each is an open question:

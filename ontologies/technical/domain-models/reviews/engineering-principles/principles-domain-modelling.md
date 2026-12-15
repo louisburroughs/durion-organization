@@ -1,6 +1,7 @@
 ---
 id: tech:review/engineering-principles/domain-modelling
-status: draft
+status: accepted
+approved: 2026-12-15
 owner: tech:domain/knowledge-engineering
 ---
 # Domain modelling: proposed engineering principles
