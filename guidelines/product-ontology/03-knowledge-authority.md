@@ -12,6 +12,8 @@ Preserve business meaning independently of software implementation.
 
 Research findings, interview notes and AI proposals are **evidence**. They become policy only when a steward approves them into the catalog.
 
+*Proposed:* **Every dated value names its source.** A value that changes over time (a price, a cost) records its source and the source's revision with each dated entry, so any past figure can be explained. Before taking in an outside source, check whether its licence lets you store it or only look it up. *Source: EP-DOM-07, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
 ## Four kinds of rule (Established)
 
 The domain agent is a knowledge engineer: it researches what is possible and proposes how the application will behave. Every proposed rule should be classified as one of these:
@@ -24,6 +26,12 @@ The domain agent is a knowledge engineer: it researches what is possible and pro
 | **Configurable policy** | An explicitly permitted choice, with its default and consequences | Whether a shop requires deposits |
 
 Don't treat plausible AI-generated rules as established industry facts. An external constraint or invariant needs a cited source, and an external constraint also records the jurisdiction it applies in. The US is Durion's primary jurisdiction and Canada the second, but Durion aims to act globally, so one country's rule is never assumed to apply everywhere. AI proposals stay labelled as proposals until a steward approves them ([guide 7](07-domain-agents.md)).
+
+*Proposed:* **Name each kind before writing its rules.** If a word covers several kinds of thing, split it into named kinds first, so one kind's rules never pass to another through a shared field. Say in the catalog which kinds are never combined. *Source: EP-DOM-02, Technical catalog policy [engineering-principles-domain-modelling](../../ontologies/technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), approved as a standard by The Board on 15 December 2026.*
+
+*Proposed:* **Records of what happened are never altered.** Treat "append-only" as a domain invariant for every ledger concept (a movement, a payment, a received document): once recorded, it is never edited or deleted. A correction is a new record linked both ways to the one it corrects, and balances are worked out from the records. *Source: EP-DOM-06, same policy.*
+
+*Proposed:* **A rule that differs between items is a configurable policy, declared on the item.** Record it once as data on the item, owned by the domain that owns the item, with a safe default for any item that declares nothing. Every side that uses the rule applies the same declared value. *Source: EP-DOM-13, same policy.*
 
 ## Human semantic stewardship (Established)
 
