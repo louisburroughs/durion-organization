@@ -49,6 +49,14 @@ class Props(BaseModel):
 
 class TeamProps(Props):
     subtitle: StrictStr = None
+    status: Status = None
+    decision: StrictStr = None  # the Decisions from review row that approved it
+
+
+class StructureProps(Props):
+    """A domain's or subdomain's approval state (The Board, 15 December 2026)."""
+    status: Status = None
+    decision: StrictStr = None  # the Decisions from review row that approved it
 
 
 class CapabilityProps(Props):
@@ -148,8 +156,8 @@ def node(type_name: str, props_model: type[Props]) -> type[NodeBase]:
 
 
 TeamNode = node("Team", TeamProps)
-DomainNode = node("Domain", Props)
-SubdomainNode = node("Subdomain", Props)
+DomainNode = node("Domain", StructureProps)
+SubdomainNode = node("Subdomain", StructureProps)
 CapabilityNode = node("Capability", CapabilityProps)
 JourneyNode = node("Journey", JourneyProps)
 ConceptNode = node("Concept", ConceptProps)

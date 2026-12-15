@@ -12,120 +12,189 @@ nodes:
     label: Management Team
     props:
       subtitle: "Reserved authority, not line management"
+      status: draft
 
   # Human Resources
   - id: mgmt:domain/human-resources
     type: Domain
     label: "Human Resources"
+    props:
+      status: draft
   - id: mgmt:subdomain/talent-acquisition
     type: Subdomain
     label: "Talent acquisition"
+    props:
+      status: draft
   - id: mgmt:subdomain/talent-retention
     type: Subdomain
     label: "Talent retention"
+    props:
+      status: draft
   - id: mgmt:subdomain/organizational-well-being
     type: Subdomain
     label: "Organizational well-being"
+    props:
+      status: draft
   - id: mgmt:subdomain/payroll-benefits
     type: Subdomain
     label: "Payroll & benefits"
+    props:
+      status: draft
   - id: mgmt:subdomain/employment-separation
     type: Subdomain
     label: "Employment & separation"
+    props:
+      status: draft
 
   # Strategy & Governance
   - id: mgmt:domain/strategy-governance
     type: Domain
     label: "Strategy & Governance"
+    props:
+      status: draft
   - id: mgmt:subdomain/strategy
     type: Subdomain
     label: "Strategy"
+    props:
+      status: draft
   - id: mgmt:subdomain/governance
     type: Subdomain
     label: "Governance"
+    props:
+      status: draft
   - id: mgmt:subdomain/product-portfolio-management
     type: Subdomain
     label: "Product portfolio management"
+    props:
+      status: draft
   - id: mgmt:subdomain/brand-corporate-communications
     type: Subdomain
     label: "Brand & corporate communications"
+    props:
+      status: draft
 
   # Risk & Compliance
   - id: mgmt:domain/risk-compliance
     type: Domain
     label: "Risk & Compliance"
+    props:
+      status: draft
   - id: mgmt:subdomain/enterprise-risk
     type: Subdomain
     label: "Enterprise risk"
+    props:
+      status: draft
   - id: mgmt:subdomain/compliance
     type: Subdomain
     label: "Compliance"
+    props:
+      status: draft
   - id: mgmt:subdomain/disputes-claims
     type: Subdomain
     label: "Disputes & claims"
+    props:
+      status: draft
 
   # Finance & Investor Relations
   - id: mgmt:domain/finance-investor-relations
     type: Domain
     label: "Finance & Investor Relations"
+    props:
+      status: draft
   - id: mgmt:subdomain/capital-planning
     type: Subdomain
     label: "Capital planning"
+    props:
+      status: draft
   - id: mgmt:subdomain/new-investor-relations
     type: Subdomain
     label: "New investor relations"
+    props:
+      status: draft
   - id: mgmt:subdomain/existing-investor-relations
     type: Subdomain
     label: "Existing investor relations"
+    props:
+      status: draft
   - id: mgmt:subdomain/revenue-collection-billing-operations
     type: Subdomain
     label: "Revenue collection & billing operations"
+    props:
+      status: draft
   - id: mgmt:subdomain/accounting-financial-reporting
     type: Subdomain
     label: "Accounting & financial reporting"
+    props:
+      status: draft
   - id: mgmt:subdomain/payables
     type: Subdomain
     label: "Payables"
+    props:
+      status: draft
   - id: mgmt:subdomain/tax-statutory-filings
     type: Subdomain
     label: "Tax & statutory filings"
+    props:
+      status: draft
 
   # Shared Operations
   - id: mgmt:domain/shared-operations
     type: Domain
     label: "Shared Operations"
+    props:
+      status: draft
   - id: mgmt:subdomain/standards
     type: Subdomain
     label: "Standards"
+    props:
+      status: draft
   - id: mgmt:subdomain/shared-services-management
     type: Subdomain
     label: "Shared services management"
+    props:
+      status: draft
   - id: mgmt:subdomain/workplace-technology-support
     type: Subdomain
     label: "Workplace technology & support"
+    props:
+      status: draft
   - id: mgmt:subdomain/procurement
     type: Subdomain
     label: "Procurement"
+    props:
+      status: draft
 
   # Team Management
   - id: mgmt:domain/team-management
     type: Domain
     label: "Team Management"
+    props:
+      status: draft
   - id: mgmt:subdomain/consensus-decisions-escalation
     type: Subdomain
     label: "Consensus decisions & escalation"
+    props:
+      status: draft
   - id: mgmt:subdomain/membership-hiring
     type: Subdomain
     label: "Membership & hiring"
+    props:
+      status: draft
   - id: mgmt:subdomain/responsibilities-tmlus
     type: Subdomain
     label: "Responsibilities & TMLUs"
+    props:
+      status: draft
   - id: mgmt:subdomain/project-management
     type: Subdomain
     label: "Project management"
+    props:
+      status: draft
   - id: mgmt:subdomain/team-budget
     type: Subdomain
     label: "Team budget & profit-share allocation"
+    props:
+      status: draft
 
   # Capabilities of Talent acquisition
   - id: mgmt:capability/hiring-procedures
