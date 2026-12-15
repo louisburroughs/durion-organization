@@ -1,7 +1,8 @@
 ---
 id: tech:review/engineering-principles/user-experience
-status: draft
+status: accepted
 owner: tech:domain/architecture-standards
+approved: 2026-12-15
 ---
 # User experience and front ends: proposed engineering principles
 
@@ -11,9 +12,9 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 ## EP-UX-01 Meet one published accessibility level, everywhere
 
-**Principle.** Every screen a person can use meets one named, published accessibility standard at a stated level, and a change never makes an existing screen less accessible than it was.
+**Principle.** Every screen a person can use meets the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and a change never makes an existing screen less accessible than it was.
 **Why.** Without one target, each team reads "accessible" differently, screens behave inconsistently for disabled users, and the gaps surface late, when they are expensive to fix and may be legal exposure.
-**Technical Team.** Propose the standard and level for Standards to approve (The Board decided on 15 December 2026: WCAG 2.2 at level AA; which US and Canadian laws apply stays a legal question), and keep it current as the standard changes. Publish reusable patterns that already meet it.
+**Technical Team.** Keep the approved level current: when WCAG is revised, propose the new version to Standards, which approves it before it binds. Publish reusable patterns that already meet it. Which US and Canadian accessibility laws apply stays a legal question.
 **Product Teams.** Build every new and changed screen to the level, including shared parts such as navigation and menus, and fix shared components rather than patching one page.
 **Applies to.** `tech:subdomain/design-systems-ux-practices`, `tech:capability/accessibility-practice-guidance`, `pt:subdomain/product-design-ux`, `pt:capability/accessibility-design`.
 
@@ -43,7 +44,7 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 ## EP-UX-05 Words live outside the code and are written for every language
 
-**Principle.** All text a person sees comes from translation resources under stable, named keys; sentences are built from whole messages with placeholders and plural rules, never by joining fragments; language is chosen in a fixed order (the person's choice, then the device's, then the product default); and layouts work in both left-to-right and right-to-left scripts.
+**Principle.** All text a person sees comes from translation resources under stable, named keys; sentences are built from whole messages with placeholders and plural rules, never by joining fragments; language is chosen in a fixed order (the person's choice, then the device's, then the product default); and layouts are made to work in right-to-left scripts before a product ships its first right-to-left language.
 **Why.** Text written into code cannot be translated, joined fragments are ungrammatical in most languages, and a missing translation shows people raw keys.
 **Technical Team.** Publish the key-naming convention, message format and fallback order, and tooling that finds missing keys and runs pseudo-translation to expose overflow and truncation.
 **Product Teams.** Keep the source language complete before merging, treat a key as part of the product's contract (renaming one needs coordination), and ship only languages with no missing text.
