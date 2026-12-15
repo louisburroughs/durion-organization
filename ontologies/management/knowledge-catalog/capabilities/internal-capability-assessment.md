@@ -1,19 +1,18 @@
 ---
 id: mgmt:catalog/capability/internal-capability-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/internal-capability-assessment]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review, how a capability's degree of automation is recorded)
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Strategy; section 2, Strategy & Governance to Human Resources, All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis proposal; candidate roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis proposal; roles)
 ---
 
 # Internal capability assessment
-
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed; no domain map names it.
 
 Assesses the corporation's own operations, finances, risks and competencies as an input to strategy.
 
@@ -23,13 +22,13 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Chief technology officer (assessment of the corporation's technical competencies); Portfolio steward (state of the products and Product Teams).
 - In the candidate journey `mgmt:journey/corporate-strategy-cycle`, stage 3, the Enterprise risk officer and the Financial controller also take part.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can compile the assessment from operational, financial and risk data; a role holder approves it before strategy relies on it.
 
@@ -85,5 +84,5 @@ No catalog policy or invariant exists for this capability. It rests on statement
 4. Whether an assessment may be approved with a source missing.
 5. Whether one standing assessment serves both journeys, or an assessment is made afresh for each strategy cycle and each transaction.
 6. Who may read an assessment made for a transaction in negotiation (the graph says such negotiation is in confidence; the disclosure policy in Governance is not recorded).
-7. Whether the approval is the CEO's alone or the Management Team's consensus decision: the graph names the CEO as accountable; the list of decisions that belong to the CEO or the CTO holds one entry, which is not this (Management domain map, open question 6).
+7. *Settled* (open register mgmt-088): the approval is the Management Team's consensus decision; it is not on the executive decision list. The CEO is the accountable role (candidate) for preparing it.
 8. Whether the assessment covers the Business Support and Technical Teams' capability: nothing records how it would reach Strategy.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/improvement-outcome-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/improvement-outcome-review]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -21,8 +22,6 @@ Checking, after an improvement or a new release reaches customers, whether it ac
 
 The review compares against the measurable intended result every roadmap item states when it is handed on, and it covers product improvements only; a kaizen walk's review sits in Business Support's Team & individual coaching (decisions from the steward survey, Product Evolution 18).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product roadmap & improvement** (`pt:subdomain/product-roadmap-improvement`), in the Product Team's **Product Evolution** domain: "Improving the product within its existing scope, informed by strategy, feedback and analysis" (domain map). The subdomain says where the responsibility sits; it does not act.
@@ -35,13 +34,13 @@ The graph relates the capability to three other subdomains:
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Roadmap steward (`pt:role/roadmap-steward`), whose description includes "reviewing whether improvements achieved what was intended, without authority over members or the final decision".
 - **Contributing:** Business analyst (`pt:role/business-analyst`): "Post-release usage and results analysis". Customer insight steward (`pt:role/customer-insight-steward`): "Customer feedback on the released change".
 - **In `pt:journey/roadmap-cycle`, stage 4:** Roadmap steward and Business analyst.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can compare results with what the roadmap intended; a role holder accepts the conclusion before it changes the roadmap."
 
@@ -65,7 +64,7 @@ Settled by the sources:
 - **A draft is not the judgement.** Nothing is fed back into the roadmap until the Roadmap steward has accepted the conclusion (graph mode reason, a candidate).
 - **The judgement does not change the roadmap by itself.** The roadmap is "a collective decision" (context map, row "team decisions"); an order is the roadmap only by the team's consensus ([Consensus, never voting](../invariants/consensus-not-voting.md)). The judgement is evidence for the next prioritization.
 - **An improvement not yet released is not reviewed.** The journey starts when the improvement "has been released to customers".
-- **A kaizen walk.** It is not reviewed here; its review sits in Business Support's Team & individual coaching (Product Evolution 18).
+- **A kaizen walk.** It is not reviewed here; its review sits in Business Support's Team & individual coaching (Product Evolution 18), and `bss:journey/kaizen-gemba-walk` no longer uses this capability at stage 5 (The Board, round 5b, 15 December 2026, G4).
 - **The form of the intended result.** One named measure and its source, the baseline at hand-off, the target, when it is checked, and no personal data, only aggregates (third open register P-55, pt3-060, 10 December 2026; draft). An intended result missing a part counts as not stated.
 - **Feedback on the change.** It reaches the review only as stated needs, with no person named; the Business analyst does not read the body of feedback (open register 2, Q-140; third open register pt3-024).
 
@@ -106,7 +105,7 @@ This draft was written for the first row; the others were read for triggers and 
 
 ## Open questions
 
-1. **How the intended result of a roadmap item is expressed.** *Settled (Product Evolution 18; third open register P-55, pt3-060):* five parts, as in Exceptions. The gap on stage 1 of `pt:journey/improvement-outcome-review` still states the old position and can be removed (graph change for the steward).
+1. **How the intended result of a roadmap item is expressed.** *Settled (Product Evolution 18; third open register P-55, pt3-060):* five parts, as in Exceptions.
 2. **Which evidence must be present before a conclusion is drafted**, and how long after release the review is made. No period or condition is recorded.
 3. **No context-map row carries the release from DevOps** to Product roadmap & improvement, though the graph relates the capability to DevOps for "notice of when the release was deployed".
 4. **Whether the row "feedback & needs" carries customer feedback on a released change**, or only stated needs (glossary, "Stated need"). Needs agreement from `pt-customer-experience`.

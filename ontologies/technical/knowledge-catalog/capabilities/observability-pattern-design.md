@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/observability-pattern-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/observability-pattern-design]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reference architectures & patterns, "including how to observe them"; Reliability & observability practices; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Reference architectures & patterns | Reliability & observability practices | observability patterns | Architectures include how to observe them"; section 2, domain coupling "Knowledge Engineering, AI & Agent Engineering, Architecture & Standards → Delivery Practices & Tooling", customer–supplier)
   - ontologies/technical/domain-models/journey-map.md (Reference architecture from proven pattern to retirement, stage 3; Providing monitoring and observability tooling, trigger and stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, description, mode, mode reason, owner and relates_to; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, description, mode, mode reason, owner and relates_to; basis "map")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/observability-pattern-adoption
   - tech:catalog/contract/observability-pattern-adoption
@@ -22,23 +23,20 @@ sources:
 
 Describes, for each reference architecture, how a team can observe it once it is running (graph description). It describes; it installs, operates and monitors nothing, and an observability pattern binds no team.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Reference architectures & patterns** (`tech:subdomain/reference-architectures-patterns`), in the Technical Team's **Architecture & Standards** domain: "Proven architectures and patterns teams can adopt, including how to observe them" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to **Reliability & observability practices** (Delivery Practices & Tooling), "destination of observability patterns for its practices and tooling". The Technical context map carries it: "Reference architectures & patterns | Reliability & observability practices | observability patterns | Architectures include how to observe them". The two subdomains are in different domains, so only agreed messages cross (context map, design principle 4); the cross-domain contract for this row is written with this entry ([contract](../contracts/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns.md)). On the receiving side, Observability pattern adoption turns a pattern into a practice ([its contract](../contracts/observability-pattern-adoption.md), precondition 1, which names this capability).
+The graph relates the capability to **Reliability & observability practices** (Delivery Practices & Tooling), "destination of observability patterns for its practices and tooling". The Technical context map carries it: "Reference architectures & patterns | Reliability & observability practices (both ways) | observability patterns; notice that an architecture is withdrawn and its pattern revised or withdrawn; consultation on a pattern by the Observability tooling engineer role, before it is approved, back" (tech-077). The two subdomains are in different domains, so only agreed messages cross (context map, design principle 4); the cross-domain contract for this row is written with this entry ([contract](../contracts/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns.md)). On the receiving side, Observability pattern adoption turns a pattern into a practice ([its contract](../contracts/observability-pattern-adoption.md), precondition 1, which names this capability).
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Reference architect (`tech:role/reference-architect`), who "checks they are workable for a team that runs it" (graph mode reason).
-- **Contributing:** none in the graph yet. Decided (steward survey, Architecture & Standards 11): the Observability tooling engineer (`tech:role/observability-tooling-engineer`) is consulted before the pattern is approved, and the Reference architect approves it (needs agreement from `tech-delivery-practices-tooling`, recorded in the decision). The graph is to follow with a contributing `relates_to` edge.
-- **Revising or withdrawing a pattern** (The Board, R-50, third open register, 10 December 2026): the Reference architect decides; the Observability tooling engineer and the Component maintainer (`tech:role/component-maintainer`) contribute.
+- **Contributing:** Observability tooling engineer (`tech:role/observability-tooling-engineer`): "Consulted on the pattern before the Reference architect approves it; contributes to the decision between revising and withdrawing a reference pattern (R-50)"; Component maintainer (`tech:role/component-maintainer`): "Contributes to the decision between revising and withdrawing a reference pattern (R-50)".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can derive signals and dashboards from a reference architecture; a role checks they are workable for a team that runs it." A drafted pattern is not made available until a person holding the Reference architect role has approved it.
 
@@ -74,7 +72,8 @@ Not settled; each is an open question:
 - [The tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1.
 - "Only standards approved by the Management Team's Standards subdomain are binding" and "Demonstrate, don't police" (Technical domain map, purpose and Decisions from review). Recorded; no catalog rule entry.
 - "Between domains, only agreed messages cross" (Technical context map, design principle 4): the pattern reaches Reliability & observability practices only on its cross-domain contract.
-- Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule; Technical context map, "Technical standards | security policies | Into the Technical Team"). Which of them bear on observability is not recorded (Open questions 5).
+- Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule; Technical context map, Business Support, "Technical standards | security policies; ... | Two-way"). Which of them bear on observability is not recorded (Open questions 5).
+- Engineering principles (accepted): EP-SEC-10 and EP-SEC-14 ([security](../policies/engineering-principles-security.md)); EP-OPS-05 and EP-OPS-09 ([delivery](../policies/engineering-principles-delivery.md)).
 - No law is stated here.
 
 ## Used by
@@ -102,7 +101,7 @@ None is held here. A pattern describes how to observe an architecture; it names 
 
 1. **What a pattern contains.** The mode reason speaks of "signals and dashboards"; the glossary entry "Observability pattern" says what a pattern contains is not defined. No scenario states its content.
 2. **Workable.** What the Reference architect checks "workable for a team that runs it" against is not recorded.
-3. **The Observability tooling engineer's part.** Decided (steward survey, Architecture & Standards 11): the role is consulted, and the Reference architect approves. The graph has no edge from the role to this capability yet (see the notes).
+3. **The Observability tooling engineer's part.** Decided (steward survey, Architecture & Standards 11): the role is consulted, and the Reference architect approves. The graph's contributing edge and the two-way row carry it. Closed.
 4. **Demonstration first.** Whether a pattern is designed only once the architecture's demonstration is confirmed (Architecture demonstration), or may be drafted alongside it, is not recorded; the journey only orders stage 2 before stage 3.
 5. **Personal data in telemetry.** Which facts a pattern may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG.
 6. **Revision and retirement.** Decided for retirement (steward survey, Architecture & Standards 12): the pattern is revised or withdrawn and Reliability & observability practices is told. Who decides between revising and withdrawing: decided by The Board (R-50, third open register, 10 December 2026), the Reference architect, with the Observability tooling engineer (`tech:role/observability-tooling-engineer`) and the Component maintainer (`tech:role/component-maintainer`) contributing. Not recorded: what else starts a revision.

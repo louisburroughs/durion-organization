@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/above-limit-price-decision
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/above-limit-price-decision]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Is there a separate delegated limit for service credits and refunds?")
@@ -35,11 +36,13 @@ Accountable role confirmed by The Board on 9 December 2026 (point 24).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason (*Proposal*): AI checks the request against the limit; an accountable person decides.
 
 ## Starts when
 
-A team sends a request for a price, credit or refund above the team pricing limit (Product Team: Go-to-Market 7). The request is sent by `pt:capability/price-setting` in Pricing & subscriptions, on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map, Pricing & subscriptions to the Management Team; Management context map, Product Teams to Governance); no other row carries it (open register 2, pt2-028). Price setting `precedes` this capability, only for a price, credit or refund outside the team pricing limit: most prices never leave the team (mgmt2-010). A service credit or refund above the limit may also come from Customer success & accounts, sent by `pt:capability/service-credit-and-refund-decisions` (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle), on its own row, to be drawn; Revenue collection & billing operations applies it once the recorded exception exists. That request is sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund`, and Governance answers with one event, `mgmt:event/above-limit-price-decision/price-exception-decided`, for approved or declined, consumed by `approve-credit-or-refund-decision`; the recorded exception goes to Revenue collection with the credit or refund on the existing contract, and nothing goes from here straight to refund and credit issuance (open register 3, pt3-025 and mgmt3-047). A credit or refund is measured against the limit as the 12-month total of discretionary credits and refunds to the same customer; credits promised in the signed contract do not count (The Board, P-64). A negotiated discount counts as price (P-63).
+A team sends a request for a price, credit or refund above the team pricing limit (Product Team: Go-to-Market 7). The request is sent by `pt:capability/price-setting` in Pricing & subscriptions, on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map, Pricing & subscriptions to the Management Team; Management context map, Product Teams to Governance); no other row carries it (open register 2, pt2-028). Price setting `precedes` this capability, only for a price, credit or refund outside the team pricing limit: most prices never leave the team (mgmt2-010). A service credit or refund above the limit may also come from Customer success & accounts, sent by `pt:capability/service-credit-and-refund-decisions` (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle), on its own row, to be drawn; Revenue collection & billing operations applies it once the recorded exception exists. That request is sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund`, and the answer comes from Governance as one event, `mgmt:event/above-limit-price-decision/price-exception-decided`, for approved or declined, consumed by `approve-credit-or-refund-decision`; the recorded exception goes to Revenue collection with the credit or refund on the existing contract, and nothing goes from here straight to refund and credit issuance (open register 3, pt3-025 and mgmt3-047). A credit or refund is measured against the limit as the 12-month total of discretionary credits and refunds to the same customer; credits promised in the signed contract do not count (The Board, P-64). A negotiated discount counts as price (P-63).
 
 ## Ends when
 

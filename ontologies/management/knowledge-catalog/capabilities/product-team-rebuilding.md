@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/product-team-rebuilding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/product-team-rebuilding]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4, Strategy & Governance 12)
@@ -13,7 +14,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/context-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
   - mgmt:rag/organizational-operating-model
 ---
@@ -28,13 +29,13 @@ Product portfolio management subdomain, Strategy & Governance domain, Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
 - Contributing: Chief technology officer (choice of members with the technical skills the product needs).
 - In the candidate journeys, from other teams: the Product Team's Membership coordinator and Team governance liaison (the team's cooperation, `pt:capability/team-rebuild-cooperation`) and Continuity steward (what remains and the product knowledge); the Technical Team's Talent pathway steward (members available for transfer); the People and pay framework steward (intake of the people chosen).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: choosing members for a broken team rests on trust and judgement about people; AI only helps with candidate search.
 
@@ -91,5 +92,5 @@ Not settled; each is an open question:
 6. Members available for transfer: the graph names the Technical Team's Advancement & transfer pathways as their source, but the Technical context map sends "members available for selection" to Product Teams and Business Support only, and the Technical capability says the receiving team decides the transfer.
 7. Whether the hire approval against published conditions, the offer and the checks apply to a person chosen here, and whether they apply to a transfer (Management domain map, open question 8, fifth item).
 8. Settled (Strategy & Governance 4): in a rebuild, the formed members hold the team's side and TMLUs are agreed before hiring returns to the team.
-9. Who chooses when the holder of the accountable role is unavailable or has a personal stake in a person considered: a role question (Management domain map, open question 7) and a question for Governance's conflict-of-interest rule, which is not recorded.
+9. Who chooses when the holder of the accountable role is unavailable or stands aside: a role question (Management domain map, open question 7). A personal stake in a person considered is handled under Governance's conflict-of-interest rule ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8: the member with the stake declares it and stands aside; P-40 on what standing aside covers); its text is not yet published.
 10. Outside evidence: no source in the RAG covers what US federal or state law, or Canadian law, requires when the Management Team chooses people for a team (selection and record-keeping rules for people considered). The Business Support research note on selection and applicant records covers a team's own hiring at federal level only.

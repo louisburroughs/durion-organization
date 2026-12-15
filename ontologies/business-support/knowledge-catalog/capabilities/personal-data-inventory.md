@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/personal-data-inventory
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/personal-data-inventory]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Privacy & data protection)
@@ -31,13 +32,13 @@ The graph relates the capability to Data governance & stewardship, "source of th
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Privacy officer (`bss:role/privacy-officer`).
 - Contributing: Data steward (`bss:role/data-steward`), "Business data catalog as the base of the inventory".
 - At this journey's stage 1, the Security incident responder (`bss:role/security-incident-responder`) is also named; the graph edge to Security operations & incident response is "use of the inventory to scope an incident".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-autonomous, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason: "AI can keep the inventory current from catalog and product metadata; a role reviews it periodically and confirms jurisdiction entries." How often the review happens is not recorded (open question 5).
 

@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/capacity-planning-practice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reliability-practice-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/capacity-planning-practice]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; Reliability & observability practices; purpose, "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations")
   - ontologies/technical/domain-models/context-map.md (domain coupling "Delivery Practices & Tooling → Product Teams", open host service; Product Teams, "Reliability & observability practices | observability practices & tooling | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"; Technical Team, "SRE | observability practices & tooling | Into the Product Team" and "DevOps | pipeline tooling, CI checks | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Adopting capacity planning practice)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason, roles and relations; candidate journey; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason, roles and relations; candidate journey)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/capability/capacity-and-cost-planning
@@ -25,8 +26,6 @@ sources:
 
 Offers practices and tooling for forecasting a product's production load, planning its infrastructure capacity and cost, and comparing actual use with the forecast (graph description, meaning unchanged). It offers a practice and its tooling; it forecasts no product's load, plans no product's capacity, sets no budget, and what it offers binds no team.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Reliability & observability practices** (`tech:subdomain/reliability-observability-practices`), in the Technical Team's **Delivery Practices & Tooling** domain. The domain map gives the subdomain "Reliability practices and monitoring tooling that teams operate themselves". The subdomain says where the responsibility sits; it does not act.
@@ -36,20 +35,20 @@ The graph relates the capability to three Product Team subdomains:
 - **SRE** (Product Development), "forecasting and monitoring of the product's load".
 - **DevOps** (Product Development), "planning and running of the product's production capacity". The Product Team's Capacity and cost planning sits there (`pt:catalog/capability/capacity-and-cost-planning`).
 
-The row from this subdomain becomes "reliability and observability practices & tooling" and carries capacity-planning practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). Its Product Team end is SRE only, and it is two-way; DevOps has no end of this row and reaches the practice through SRE and through the "pipeline tooling, CI checks" row (open register, tech-074, Option B, 9 December 2026). The two context maps may still word the row "observability practices & tooling" until the cartographer updates them.
-- **Team budget & P&L** (Finance), "destination of infrastructure cost forecasts". No row joins this subdomain to Team budget & P&L, and none is needed for what is offered here: the team's own cost forecast reaches its budget inside the Product Team (`pt:catalog/capability/capacity-and-cost-planning`, open question 5).
+The row from this subdomain becomes "reliability and observability practices & tooling" and carries capacity-planning practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). Its Product Team end is SRE only, and it is two-way; DevOps has no end of this row and reaches the practice through SRE and through the "pipeline tooling, CI checks" row (open register, tech-074, Option B, 9 December 2026).
+- **Team budget & P&L** (Finance), "destination of infrastructure cost forecasts". No row joins this subdomain to Team budget & P&L, and none is needed for what is offered here: the team's own cost forecast reaches its budget inside the Product Team, on the row "DevOps | Team budget & P&L | Capacity cost" (Product Team context map; decision, Finance 6).
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Reliability practice engineer (`tech:role/reliability-practice-engineer`).
 - **Contributing:** Observability tooling engineer (`tech:role/observability-tooling-engineer`), "Load and usage metrics for comparison with the forecast".
 - **Named on the journey's stage 1** ("Guidance on forecasting"): both roles above. The Product Team roles at stages 2 and 3 (Site reliability engineer, Delivery engineer, Team finance steward) act in the Product Team's capabilities, not in this one.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary **deterministic**; provider **in-house**. Reason given there: "AI builds forecasting practices and tooling for a role to approve; comparing actual use with the forecast is computed." *Proposed:* so an AI agent may draft a practice and its tooling; it is offered to no team until a person holding the Reliability practice engineer role approves it; the comparison of actual use with the forecast is computed by the tooling, once offered, in each Product Team's own environment, never in the Technical Team's.
 
@@ -78,13 +77,14 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - What prompts a new practice, and what is checked before approval (open questions 4 and 5).
-- What a practice may say about what a capacity plan's approval commits, the periods a plan covers, or where tracked cost comes from: the Product Team has not decided these (open question 6).
+- What a practice may say about the periods a plan covers: the Product Team has not decided this (open question 6).
 
 ## Rules it depends on
 
 - [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), points 1 and 2.
 - [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, invariant, draft): the budget is agreed only by the team's consensus.
 - "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose). Recorded; no Technical catalog entry.
+- [Engineering principles: delivery](../policies/engineering-principles-delivery.md) (Technical Team, accepted), EP-OPS-12: readiness targets, versioned measures and platform-neutral policies belong in the capacity guidance.
 - No law is stated. No legal point arises from offering a forecasting practice on any recorded source.
 
 ## Used by

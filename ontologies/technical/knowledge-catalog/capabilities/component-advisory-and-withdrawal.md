@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/component-advisory-and-withdrawal
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/component-advisory-and-withdrawal]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reusable frameworks & components; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "Security, identity & compliance" and "Production operations"; Decisions from review, "Who records the third-party and open-source components products ship?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
   - ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing integration"; Business Support Team, "security policies")
   - ontologies/technical/domain-models/journey-map.md (Advisory for a faulty shared component)
   - ontologies/business-support/domain-models/journey-map.md (Remediating a known vulnerability)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles, basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability and roles, basis "proposal")
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - bss:catalog/policy/security-policies-published-once-for-every-team
@@ -34,19 +35,19 @@ Subdomain **Reusable frameworks & components**, in the Technical Team's **Archit
 The graph relates the capability to:
 
 - The Product Team's **Product engineering** ("destination of the advisory; fixing of its own product"). The Technical context map carries one row out to that subdomain from here: "Reusable frameworks & components | frameworks, standard billing integration | Out to the team". Whether that row carries an advisory or a withdrawal is not recorded (Open questions 4).
-- Business Support's **Security operations & incident response** ("tracking of vulnerabilities; security incident response"). No context-map row runs between it and Reusable frameworks & components (Open questions 4).
+- Business Support's **Security operations & incident response** ("tracking of vulnerabilities; security incident response"). The row "A single vulnerability notice, through component advisory and withdrawal" carries the notice into Reusable frameworks & components.
 
 Inside the same subdomain, the **one register** of what the Technical Team recommended and which teams adopted it gives the teams to warn ([policy](../policies/one-register-of-recommendations-and-adoptions.md); [register contract](../contracts/recommendation-and-adoption-register.md), guarantee 3), and **Component maintenance and release** makes a corrected release ([contract](../contracts/component-maintenance-and-release.md), Inputs, "That a corrected release is needed").
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`), who "decides to warn, correct or withdraw" (graph mode reason).
 - **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Review of the sourcing recommendation behind a faulty component" (graph).
 - **In the same stage of `bss:journey/vulnerability-remediation`:** Security incident responder (`bss:role/security-incident-responder`) and Security risk architect (`bss:role/security-risk-architect`), for Vulnerability tracking and Security risk assessment.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with a deterministic secondary mode; provider **in-house**. Reason given there: "AI can draft the warning and the fix and the register gives the recipients; a role decides to warn, correct or withdraw."
 
@@ -99,7 +100,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/component-advisory-and-withdrawal.md`](../contracts/component-advisory-and-withdrawal.md) (draft). No cross-domain contract: no context-map row is shown to carry an advisory (Open questions 4).
+[`../contracts/component-advisory-and-withdrawal.md`](../contracts/component-advisory-and-withdrawal.md) (draft). No cross-domain contract: no row is shown to carry an advisory out of the team (Open questions 4).
 
 ## Personal data
 
@@ -109,8 +110,8 @@ None is held here. The register names teams, never a person; a component is soft
 
 1. **Order within stage 3.** Settled in part: the owning team gets one notice for a vulnerability, sent from Vulnerability tracking at once within severity rules, with the rating following (Data Management & Security 6). How this capability's correction or withdrawal of a shared component is joined to that notice is not stated.
 2. **What an adopting team must do.** Whether a team must take a corrected release or stop embedding a withdrawn one, and by when, is not recorded. It depends on Business Support's security policies, whose content is not in the repository, or on an approved standard.
-3. **Teams not in the register.** Settled: adoption counts from each team's shipped-component records (Architecture & Standards 9), and for a vulnerability the adopters are found from each team's shipped-component inventory (Data Management & Security 6). The row on which those records are read still needs a context-map link (pass 1 notes).
-4. **Hand-overs without a row.** No context-map row carries a confirmed vulnerability from Security operations & incident response to Reusable frameworks & components, or the advisory and the teams warned back to it. Whether "frameworks, standard billing integration" carries an advisory or a withdrawal to Product engineering is not recorded.
+3. **Teams not in the register.** Settled: adoption counts from each team's shipped-component records (Architecture & Standards 9), and for a vulnerability the adopters are found from each team's shipped-component inventory (Data Management & Security 6). The records are read on the row "Shipped-component records, read for adoption" (pt4-061).
+4. **Hand-overs without a row.** Whether "frameworks, standard billing integration" carries an advisory or a withdrawal to Product engineering is not recorded.
 5. **The standard billing integration.** Every product embeds it ([one standard billing service](../policies/one-standard-billing-service-for-every-product.md)); withdrawing it would leave products without the standard integration. How an advisory and a withdrawal apply to it is not written (Standard billing integration entry, open question 6).
 6. **Who confirms the fault, and an advisory found wrong.** Whether a fault is confirmed by Vulnerability tracking (Business Support), by the Component maintainer, or both (`tech:journey/component-fault-advisory`, stage 1, names both), and what follows an advisory later found wrong, are not recorded.
 7. **Period.** No time within which an advisory is issued is recorded.

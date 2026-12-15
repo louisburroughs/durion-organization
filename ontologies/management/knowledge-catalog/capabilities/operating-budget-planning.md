@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/operating-budget-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/operating-budget-planning]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -22,7 +23,7 @@ sources:
 
 Setting the Management Team's own operating budget. In hiring, it is the capability through which the Management Team checks the cost of a planned hire of its own against that budget before a vacancy is opened.
 
-This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Management Team's own. Nothing here is agreed until its steward approves it.
+This is a **binding entry**. The capability fills a slot of the common shape *Hiring a team member* (`mgmt:journey/common-member-hiring`); the slot's files govern, and this entry adds only what is the Management Team's own.
 
 ## Where it sits
 
@@ -32,13 +33,13 @@ The graph relates the capability to Project management ("source of the planned w
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team budget steward (`mgmt:role/management-budget-steward`).
 - **Contributing:** Management Team work coordinator (`mgmt:role/management-work-coordinator`), "Planned work to be costed".
 - **In the hiring journey, stage 2:** Management Team budget steward and Management Team membership steward (`mgmt:role/management-membership-steward`) are the stage's roles. The graph has no contributing edge from the membership steward to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI can build the budget from the plan and past spending; the team approves it because it is accountable."
 

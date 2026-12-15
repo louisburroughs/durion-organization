@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/health-and-safety-obligation-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/health-and-safety-obligation-tracking]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance row; Human Resources, Organizational well-being row; Decisions from review, who owns workplace health and safety)
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Organizational well-being; section 2, All domains to Risk & Compliance and Risk & Compliance to all domains; section 3, Regulators & government agencies and Compliance)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/regulatory-filing, stage 2; mgmt:journey/health-and-safety-reporting, stages 2 and 3; mgmt:journey/health-and-safety-report, stage 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/contract/workplace-health-and-safety
   - mgmt:catalog/contract/regulatory-filings-and-inspections
@@ -26,13 +27,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: none in the graph.
 - The journeys also name, beside it, the Employment and separation officer (stage 2 of `mgmt:journey/regulatory-filing` and of `mgmt:journey/health-and-safety-reporting`, for employee records) and the Well-being and safety coordinator (day-to-day recording).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led, human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: tracking is rule-based and AI can prepare reports from recorded data; a role holder approves each report made to an authority.
 
@@ -56,8 +57,6 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - Which US states' rules apply depends on where people work, and those places are not listed (gap, `mgmt:journey/health-and-safety-reporting`, stage 2).
-- Whether the incident facts Organizational well-being passes may identify a person. The row says "reporting back"; section 2 of the same context map says Human Resources sends Risk & Compliance aggregates only.
-- Whether a report to an authority is submitted from here or through Regulatory filings and inspections (`mgmt:journey/health-and-safety-reporting`, stage 3, names both).
 - Who signs a report or filing for the corporation (gap, `mgmt:journey/regulatory-filing`, stage 4).
 - Where a workers' compensation claim sits (gap, `mgmt:journey/health-and-safety-report`, stage 2).
 

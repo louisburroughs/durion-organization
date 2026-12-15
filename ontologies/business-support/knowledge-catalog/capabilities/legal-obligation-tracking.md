@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/legal-obligation-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/legal-obligation-tracking]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, mgmt:catalog/capability/obligations-register-publication, bss:catalog/contract/privacy-requirements-publication, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)"]
 ---
@@ -11,7 +12,7 @@ sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/bu
 
 Watches the law for changes that bind Durion and passes them to the Management Team's Compliance, whose obligations register is the single source.
 
-The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it. The steward survey decided on 7 December 2026 (Legal 14) that Compliance's obligations register is the single source: Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Privacy & data protection reads the register. This capability keeps no view or register of its own. (The graph's description, "Keeps a current view ... and exchanges it", now states an old position.)
+The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it. The steward survey decided on 7 December 2026 (Legal 14) that Compliance's obligations register is the single source: Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Privacy & data protection reads the register. This capability keeps no view or register of its own.
 
 ## Where it sits
 
@@ -19,13 +20,13 @@ Regulatory & compliance advisory, in the Legal domain of the Business Support Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`).
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Obligations arising from signed contracts".
 - Other teams and domains, from the graph: the Management Team's Compliance, "ownership of compliance; two-way exchange of obligations"; Privacy & data protection (Business Support), "destination of legal requirements to turn into privacy rules".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Deciding which obligations bind Durion is legal judgement from the outside service; a role holder approves changes to the view." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
@@ -45,10 +46,10 @@ The Regulatory advisor has approved the assessment of a change in the law and it
 
 Settled by a recorded source:
 
-- **Which obligations bind Durion is the outside service's judgement**, and a change to the view stands only when a Business Support role has approved it ([policy](../policies/legal-advice-from-third-party-expert-service.md); graph mode reason).
+- **Which obligations bind Durion is the outside service's judgement**, and an assessment is passed to Compliance only when a Business Support role has approved it ([policy](../policies/legal-advice-from-third-party-expert-service.md); graph mode reason).
 - **The obligations register is not published or changed here.** Obligations and the controls that meet them sit in Compliance and are published once ([Management policy](../../../management/knowledge-catalog/policies/obligations-published-once-for-every-domain.md), points 1 and 2). Regulatory & compliance advisory passes back what it learns of new or changed obligations ([cross-domain contract](../../../management/knowledge-catalog/contracts/compliance-to-regulatory-compliance-advisory-legal-obligations.md), Required).
 - **Privacy requirements are not set here.** Legal requirements go to Privacy & data protection, where privacy requirements are set and published (context map, section 1, "legal requirements"; [policy](../policies/privacy-requirements-published-once-for-every-team.md)).
-- **Tracking changes nothing but the view.** Templates are revised in contract template maintenance, standards in the Management Team's Standards, the retention schedule in Records management & retention (`bss:journey/legal-obligation-tracking`, stages 3 and 4; `bss:journey/retention-and-disposal-cycle`, stage 1).
+- **Tracking changes nothing itself.** Templates are revised in contract template maintenance, standards in the Management Team's Standards, the retention schedule in Records management & retention (`bss:journey/legal-obligation-tracking`, stages 3 and 4; `bss:journey/retention-and-disposal-cycle`, stage 1).
 - **A tracked obligation is not a gate on a team.** The Regulatory advisor's responsibility is held "without holding a veto" (graph, role description); legal obligations reach teams as published constraints with an explanation and help to meet them (context map, design principle 2).
 
 - **The register is the single source** (Legal 14). There is no separate view to differ from it; Compliance declares a mandatory change that comes from a legal obligation, and Shared services management publishes it (conflict 13).

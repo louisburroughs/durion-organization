@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/local-innovation-trials
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/innovation-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/local-innovation-trials]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -29,11 +30,9 @@ Tries a promising local idea on a small scale to show whether it has value befor
 
 Local innovation subdomain, Product Evolution domain, Product Team (`pt:subdomain/local-innovation`). (A subdomain says where the responsibility lives; it does not act.)
 
-The graph relates no other subdomain to this capability. Two contributing roles from other domains reach it (below); the context map has no row between their subdomains and Local innovation (open questions 3 and 4).
+The graph relates no other subdomain to this capability. Two contributing roles from other domains reach it (below); the context map has no row from SRE to Local innovation (open question 3); the R&D fund arrives on the row from Profit participation allocation (pt-093).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Innovation liaison (`pt:role/innovation-liaison`), whose role description includes "running small local trials of them".
 - Contributing: Site reliability engineer (`pt:role/site-reliability-engineer`): "Provision of the non-production sandbox for a trial". Profit participation steward (`pt:role/profit-participation-steward`): "Handover of the committed R&D fund for trials".
@@ -41,7 +40,9 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Choosing what to try, running it on the live product and judging its value needs a person, with AI doing much of the build." The graph's mode reason says "on the live product"; the Site reliability engineer's contribution says "non-production sandbox". The sandbox holds (Experimentation & Innovation 14; open question 1).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Choosing what to try, running it on the live product and judging its value needs a person, with AI doing much of the build." The graph's mode reason says "on the live product"; the Site reliability engineer's contribution says "non-production sandbox". A trial runs in the team's own sandbox, or in production only behind a switch for customers who have consented (third open register P-66; K-16).
 
 ## Starts when
 
@@ -96,10 +97,10 @@ The Technical Team's rule [Tools-development sandboxes are non-production](../..
 
 ## Open questions
 
-1. **Live product or sandbox.** *Settled (Experimentation & Innovation 14):* the team's own sandbox, with customer data only as Business Support's privacy rules allow; the graph's mode reason ("on the live product") now states an old position. Earlier text: the graph's mode reason says a trial runs "on the live product"; the Site reliability engineer's contribution says "non-production sandbox", and stage 3 of `pt:journey/local-innovation-sharing` uses Sandbox environment provisioning. Where a trial runs, and whether it may touch customers or customer data, changes what a trial may do. Needs agreement from `pt-product-development` (SRE) and, for customer data, `bss-data-management-security`.
-2. **Funding.** *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split by consensus; until then from the operating budget. *Settled (open register, pt-093):* two source rows are drawn into Local innovation (trial funding): from Profit participation allocation (`r-d-fund-allocation`), the R&D share committed to a trial once a profit share exists; and from Team budget & P&L, the operating budget committed to a trial until a profit share exists. The journey's stage 2 gap still states the old question (a graph change for the steward).
+1. **Live product or sandbox.** *Settled (third open register P-66, pt3-070; The Board, K-16):* the team's own sandbox, or production only behind a switch for consenting customers, with only the data the sandbox policy allows; Experimentation & Innovation 14 covers only the Technical Team's experiments. Earlier text: the graph's mode reason says a trial runs "on the live product"; the Site reliability engineer's contribution says "non-production sandbox", and stage 3 of `pt:journey/local-innovation-sharing` uses Sandbox environment provisioning. Where a trial runs, and whether it may touch customers or customer data, changes what a trial may do. Needs agreement from `pt-product-development` (SRE) and, for customer data, `bss-data-management-security`.
+2. **Funding.** *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split by consensus; until then from the operating budget. *Settled (open register, pt-093):* two source rows are drawn into Local innovation (trial funding): from Profit participation allocation (`r-d-fund-allocation`), the R&D share committed to a trial once a profit share exists; and from Team budget & P&L, the operating budget committed to a trial until a profit share exists.
 3. **No row for the sandbox.** The context map carries "SRE | Product engineering | fixes, sandbox environments", not SRE to Local innovation. Product Development to Product Evolution is a partnership at domain level; whether a sandbox for a trial crosses by that row or needs its own is not recorded.
-4. *Settled (open register, pt-093):* the rows for the fund are drawn by the cartographer: from Profit participation allocation (the R&D share, once a profit share exists) and from Team budget & P&L (the operating budget, until a profit share exists) into Local innovation. Until they are drawn, no row carries it (also `pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund`, open question 2).
+4. *Settled (open register, pt-093):* the rows for the fund are drawn by the cartographer: from Profit participation allocation (the R&D share, once a profit share exists) and from Team budget & P&L (the operating budget, until a profit share exists) into Local innovation.
 5. **Who decides what is tried.** *Settled (third open register pt3-042 and P-66, 10 December 2026):* the Innovation liaison chooses; "small scale" is bounded by P-66's five conditions (Exceptions above). `pt.undecided.local-innovation-trial-decision-undefined` retires.
 6. **Whether a trial must come before sharing or referral.** *Settled (Experimentation & Innovation 14):* a trial is optional. Earlier text: the graph description says "before sharing or proposing it" and the Technical journey's trigger says "trialled locally"; no rule makes it a condition (also `pt:catalog/capability/innovation-sharing`, open question 2).
 7. **A trial that shows no value.** Whether the innovation stays, is closed, or may still be shared is not recorded.

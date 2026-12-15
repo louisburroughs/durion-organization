@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/responsibility-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/responsibility-allocation]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -25,7 +26,7 @@ sources:
 
 Allocating the Management Team's responsibilities among its members. In *Handing over a departing Management Team member's responsibilities* it is where the departing member's responsibilities are reallocated, with the team's consensus, after the handover has listed them.
 
-The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row reads "Allocating responsibilities among Management Team members ... Also reallocating responsibilities and planning cover in a member's long absence". Nothing in this entry is agreed until its steward approves it.
+The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row reads "Allocating responsibilities among Management Team members ... Also reallocating responsibilities and planning cover in a member's long absence".
 
 ## Where it sits
 
@@ -35,14 +36,14 @@ The graph relates the capability to no other subdomain. The context map records 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`).
 - **Contributing:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`): "Facilitation of the team's consensus on the allocation".
 - **In `mgmt:journey/mgmt-member-departure-handover`, stage 4:** the responsibilities steward and the consensus facilitator.
 - The members who take a responsibility on, and the rest of the team, take part as members. The graph has no role for a member as such, so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can propose a balanced allocation, but each member must personally accept the responsibilities and the team must agree."
 
@@ -115,7 +116,7 @@ Which member holds which responsibility, that a member accepted it, and the team
 
 ## Open questions
 
-1. *Settled (steward survey decision, Team Management 5):* this capability decides, by the team's consensus, who takes each of a departing member's responsibilities; the handover lists and carries out. The handover's graph description, which still includes "reallocating a departing or long-absent member's responsibilities", is to be reworded in the graph.
+1. *Settled (steward survey decision, Team Management 5):* this capability decides, by the team's consensus, who takes each of a departing member's responsibilities; the handover lists and carries out.
 2. **What a responsibility is.** The glossary's *Allocation of responsibilities* ties members to "the team's subdomains"; the coverage review leaves open whether coverage is per subdomain, per role or per responsibility. The same open point holds here.
 3. **Named authority.** Where an allocation touches the CEO's or CTO's named authority, the executive decision list applies; only one entry is named (journey `mgmt:journey/mgmt-responsibility-coverage-cycle`, stage 2, gap; Management domain map, open question 6).
 4. *Settled (steward survey decisions, Team Management 5 and 6):* a responsibility no member accepts, once reallocation has not closed it, goes to Membership & hiring. Whether it passes from here directly or through the handover's and the coverage review's gap is a matter of the graph's typed edges, not of the outcome.

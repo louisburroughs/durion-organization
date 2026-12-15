@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/feedback-collection-and-consolidation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/feedback-collection-and-consolidation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer feedback & discovery)
@@ -26,14 +27,14 @@ Customer feedback & discovery subdomain, Customer Experience domain, Product Tea
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer insight steward (`pt:role/customer-insight-steward`).
 - Contributing: Support specialist (`pt:role/support-specialist`): "Questions and complaints from support cases".
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Renewal and expansion signals from accounts".
 - In *Reviewing whether an improvement achieved its aim* (stage 3) the Business analyst and the Support specialist work beside it; in *Agreeing the product roadmap* (stage 2) the Roadmap steward does.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: gathering, deduplicating and merging feedback from several sources is collection and classification that AI can run unattended.
 

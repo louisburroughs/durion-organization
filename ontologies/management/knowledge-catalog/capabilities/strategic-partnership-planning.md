@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/strategic-partnership-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/strategic-partnership-planning]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, Strategy & Governance 2)
@@ -11,7 +12,7 @@ sources:
   - "ontologies/management/domain-models/context-map.md (section 3, External parties: strategic partners; \"Anything leaving the company passes the disclosure gate in Governance and Compliance\")"
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/strategic-partnership-planning)
   - ontologies/technical/domain-models/journey-map.md (tech:journey/research-partnership, stage 2)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
@@ -30,13 +31,13 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; assessment of technology partners and alliances); Portfolio steward (`mgmt:role/portfolio-steward`; fit of a partnership with the product portfolio).
 - In `tech:journey/research-partnership`, stage 2, the Chief technology officer takes part, puts the request to the Management Team and records its answer (The Board, R-11, 11 December 2026); the CEO stays accountable for the capability as a whole; the Technology researcher (`tech:role/technology-researcher`) brings the research partnership in stage 1.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: AI can screen and profile partners, but approaching them and shaping an alliance depends on trust between people. (Here "screen" means profiling a partner's fit; it is not the sanctions and export screening that sits in Compliance.)
 
@@ -60,7 +61,6 @@ Settled by the sources:
 
 Not settled; each is an open question:
 
-- Who decides to pursue or decline a partnership: the Management Team by consensus, or the CEO (open question 1).
 - The partner is blocked in screening: what follows for the plan (open question 4).
 - The partner withdraws, or negotiation fails, before signature.
 - A partner brought by a Product Team, the Business Support or Technical Team, or an investor: no context-map row carries it to Strategy (open question 3).
@@ -71,7 +71,7 @@ Not settled; each is an open question:
 - [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft).
 - [The trade-compliance programme and the screening sit in Compliance](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md) (Management Team, draft).
 - [Contracts above a delegated signature limit are signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft): the partnership is signed for the corporation at stage 4.
-- [Code of conduct and conflict-of-interest rule set in Governance](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md) (Management Team, draft), where the decision to pursue is a consensus decision. What the rule requires is not recorded.
+- [Code of conduct and conflict-of-interest rule set in Governance](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md) (Management Team, draft), where the decision to pursue is a consensus decision: points 4 to 8, the member with the stake declares it and stands aside (P-40 on what standing aside covers); its text is not yet published.
 - No external constraint is stated: the RAG holds no source on what binds a Delaware (US) corporation entering an alliance (antitrust or competition rules on cooperation between companies, US federal or state; Canada's rules). See Open questions.
 
 ## Used by
@@ -93,7 +93,7 @@ Not settled; each is an open question:
 2. Settled (Talent Development 11; Q-084; mgmt4-052 and R-11, fourth open register, 11 December 2026): a research partnership needs the Management Team's agreement and a research agreement before anything is shared. It comes here as the Technical Team's "Request for the Management Team's agreement to a research partnership" from Research partnership coordination, naming the partner organisation only; the Chief technology officer (`mgmt:role/chief-technology-officer`) puts it to the Management Team and records the answer, which goes back on the same two-way row.
 3. Settled in part (Strategy & Governance 2): a partner reaches Strategy only through the domain that owns the relationship (an investor through Existing investor relations, a key account through its Product Team); the context-map rows are not yet written. No context-map row carries a potential partner from a Product Team, the Business Support or Technical Team, or Existing investor relations into Strategy, or a partner from Strategy to Compliance (screening), Enterprise risk or Business Support's Contract support. Reported as hand-overs with no row.
 4. What "blocked" in screening means for the plan, and whether negotiation may start while a match awaits Compliance's decision (also open in the screening entry).
-5. Whether a partnership agreement is a contract "above a team's delegated limit" (no team limit applies to a corporate contract; open in the above-limit signature entry, question 5), and whether the board approves a partnership.
+5. *Settled* (Strategy & Governance 5): a partnership agreement, a corporate contract with no team limit, is signed through Above-limit contract signature. Whether the board approves a partnership: open only if the partnership is a company-level transaction in the board's reserved set (Strategy & Governance 1); otherwise it is the Management Team's consensus (open question 1).
 6. What a partnership plan holds, and whether "alliances and joint plans" with partners feed Strategic theme setting as an input (the theme-setting contract takes them from the external party, "when there is any").
 7. Personal data: a partner's profile may name contact persons, owners or representatives. Where that is held, for how long, and under which privacy rules is not recorded. Needs agreement from `bss-data-management-security`.
 8. Outside evidence is missing: whether US federal or state antitrust or competition rules, and Canada's, bear on alliances between competitors, and on what may be shared with a partner. No law is stated here.

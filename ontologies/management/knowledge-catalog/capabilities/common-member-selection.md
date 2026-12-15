@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/common-member-selection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/common-member-selection]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -34,8 +35,8 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 | --- | --- |
 | Product Team | Member selection and hiring (`pt:capability/member-selection-and-hiring`), which also fills Hiring within corporate procedures (common) |
 | Business Support Team | Member selection (`bss:capability/member-selection`) |
-| Technical Team | Member selection (`tech:capability/member-selection`); no catalog entry yet |
-| Management Team | Member selection (`mgmt:capability/member-selection`); no catalog entry yet |
+| Technical Team | Member selection (`tech:capability/member-selection`); binding entry |
+| Management Team | Member selection (`mgmt:capability/member-selection`); binding entry |
 
 ## Roles
 
@@ -49,6 +50,8 @@ No role id is used here; roles are bound per team.
 The accountable role is accountable for the selection being carried through; the choice is the team's.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 A slot has no mode and no provider. Each filler carries its own candidate mode in its team's graph (the two fillers with an entry differ: see Differences).
 
@@ -113,7 +116,7 @@ Where the versions differ the Product Team's wording is kept. Nothing here is de
 ## Open questions
 
 1. Who interviews, what record of interviews the team keeps and for how long.
-2. Settled; no longer open: where a failed consensus on a candidate goes (Exceptions; Differences, 9; decision of 5 December 2026). The number is kept so that references to the questions still hold. Still open here: whether the team may keep looking or give up the vacancy instead, and whether it selects again after a decline or a withdrawal.
+2. Settled; no longer open: where a failed consensus on a candidate goes (Exceptions; Differences, 9; decision of 5 December 2026). The number is kept so that references to the questions still hold. Still open: whether the team may keep looking, and whether it selects again after a decline or a withdrawal. Withdrawing the need is allowed (K-04).
 3. What AI may do in comparing candidates, and which selection criteria are lawful: no rule is in a catalog. US federal law first, then the states involved, which are not listed; Canada differs by province.
 4. Whether a member with a personal stake in a candidate takes part.
 5. Who tells the candidates not selected.
@@ -122,4 +125,4 @@ Where the versions differ the Product Team's wording is kept. Nothing here is de
 8. **Role question, parked:** who holds each team's membership role is a role question for the Management domain map's open questions.
 9. **Parked, not decided (decision of 5 December 2026):** for the Business Support Team's own hires the decided route has Business Support facilitating its own disagreement on a candidate.
 10. Settled; no longer open: the outcome of an escalation to the Management Team, or what the CEO or the CTO decides on a Management Team deadlock, does not stand as the team's selection. It only returns the matter to the team, as direction; the team must then reach consensus on a candidate itself, and nobody is handed over for employment on the outcome of an escalation alone (decision of 5 December 2026, Management domain map, Decisions from review, "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?"; Exceptions; [Consensus decision-making (common)](common-consensus-decision-making.md), open question 12). The number is kept so that references to the questions still hold.
-11. What happens if the team still cannot reach consensus on a candidate after the matter has returned to it with direction is not recorded ([Consensus decision-making (common)](common-consensus-decision-making.md), open question 13).
+11. Settled (K-04; mgmt5-021 for the Management Team): nobody is selected or handed over until the team agrees, and the team may withdraw the need ([Consensus decision-making (common)](common-consensus-decision-making.md), open question 13).

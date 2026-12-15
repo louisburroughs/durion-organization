@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/vendor-performance-review-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/vendor-performance-review-guidance]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -25,11 +26,11 @@ sources:
 
 Guidance on how a team tracks and reviews how well its vendors are performing. The guidance is handed to the team; the team applies it, or not, and tracks and reviews its vendors itself.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Bringing in an outside people-practice training programme* (`bss:journey/external-training-programme-adoption`, stage 6). `bss:journey/vendor-performance-review` was read for where the capability starts and what it hands over. What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for the journey *Bringing in an outside people-practice training programme* (`bss:journey/external-training-programme-adoption`, stage 6). `bss:journey/vendor-performance-review` was read for where the capability starts and what it hands over. What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
-Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet". (A subdomain says where the responsibility sits; it does not act.)
+Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance, renewals and exit (including exit and data-return terms), and on the security requirements vendors must meet. On request, supplier-risk guidance and a checklist for a team's own vendor contract; the team makes and keeps its own result". (A subdomain says where the responsibility sits; it does not act.)
 
 The graph relates the capability to one other place:
 
@@ -39,14 +40,14 @@ In the journey this entry is written for, the vendor is an outside training prov
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`).
 - **Contributing:** Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Vendor review template for the team's own use".
 - **On the asking side, at stage 6 of the journey:** the People-practice trainer (`bss:role/people-practice-trainer`). In `bss:journey/vendor-performance-review` the asking side is the Team purchasing coordinator (`pt:role/team-purchasing-coordinator`), with Team vendor management.
 - **Beside it at stage 6:** Renewal and exit advice, also owned by the Vendor relationship advisor.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Guidance on measures and review cadence is repeatable; AI tailors it and tracking against agreed measures can be programmed." Under this mode the guidance reaches the team without a prior review by a Business Support role, and the accountable role reviews it afterwards. That is a proposal in the graph, not a decision (Open questions, 6). The graph's description is of guidance on how a *team* tracks; whether any tracking is done in Business Support is not recorded (Open questions, 5).
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/corrective-outcome-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corrective-outcome-decisions]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Governance; Decisions from review, "Who owns employee relations ...?", "Who decides the outcome of a complaint about a Management Team member?", "How do the executives fit a Management Team that decides by consensus?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?", "Who sets the code of conduct ...?")
@@ -32,13 +33,14 @@ From the graph's `relates_to` edges: the correction of pay where a wage complain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
-- Accountable in the graph: Employee relations investigator (`mgmt:role/employee-relations-investigator`). Since steward survey Human Resources 5, someone other than the investigator decides the outcome, so the investigator cannot be the deciding role. The Employment and separation officer (`mgmt:role/employment-and-separation-officer`) decides, never on a case it investigated or is named in; for Management Team members the CEO and CTO or the board (third open register, R-21, mgmt3-098, The Board, 10 December 2026). The graph's accountable role is to change to it (steward).
+- Accountable: Employment and separation officer (`mgmt:role/employment-and-separation-officer`); never on a case it investigated or is named in; for Management Team members the CEO and the CTO or the board (third open register, R-21, mgmt3-098).
+- Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`): investigation findings; does not decide the outcome (steward survey Human Resources 5).
 - Contributing: Payroll and benefits administrator ("Correction of pay where a wage complaint is upheld"); Well-being and safety coordinator ("Continued protection and support after the outcome").
 - For a complaint about a Management Team member, the Chief executive officer, the Chief technology officer and the Board member are the roles at the decision on the outcome (`mgmt:journey/management-member-complaint`, stage 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only. Provider: in-house. Reason given in the graph: deciding a consequence for a person's conduct is an accountable judgement that a person must make and own.
 
@@ -63,7 +65,6 @@ Settled by recorded decisions:
 
 Not settled; each is an open question:
 
-- Which role decides the outcome of a complaint that is not about a Management Team member, other than the investigator.
 - Which outcomes may be decided, and on what grounds.
 - What the person who complained, the person complained about and that person's team are told.
 - What a correction of pay holds and by when it is paid.
@@ -103,5 +104,5 @@ This entry was written for the first journey; the others are listed from the gra
 8. **Closed** (fourth open register, R-02; fifth open register, mgmt5-020): when the person who would decide the outcome is named in the complaint, a holder of the role who is not named decides; when every holder is named, the CEO and the CTO decide jointly, or the board where either is named. A holder who made or approved the pay decision a wage complaint is about decides as if named in it, whether or not the complaint names that holder (contract guarantee 9).
 9. Whether an outcome can be challenged, and where.
 10. In `mgmt:journey/suspected-financial-fraud`, stage 5, the Employment and separation officer is the role beside this capability, not the investigator. **Closed for the outside-investigation branch** (open register-2 mgmt2-033): the findings come from Compliance, and the outcome is decided here without re-investigating (Exceptions). **Closed for the main branch** (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026): findings of the investigation in Accounting & financial reporting (nobody there implicated) reach this capability on the row Accounting & financial reporting to Employment & separation and are taken as given in the same way; that row's cross-domain contract is not yet written (exposed side: Finance & Investor Relations).
-11. Complaint intake, complaint investigation and complainant protection and support have no catalog entry yet, so the inputs from them rest on the graph and the journey map only.
+11. **Closed**: [Complaint intake](complaint-intake.md), [Complaint investigation](complaint-investigation.md) and [Complainant protection and support](complainant-protection-and-support.md) have catalog entries.
 12. No state model is written: the states of a complaint and its outcome are not defined.

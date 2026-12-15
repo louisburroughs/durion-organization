@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/trade-off-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/trade-off-reporting]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -30,12 +31,12 @@ The graph relates the capability to Consensus decisions & escalation, in the sam
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`).
 - **Contributing:** Consensus facilitator (`pt:role/consensus-facilitator`; "Placement of the trade-offs on the team's decision agenda"); Team finance steward (`pt:role/team-finance-steward`; "Budget effect of the trade-offs").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can set out options and consequences; a member checks each report is fair and complete before the team decides on it."
 
@@ -64,7 +65,6 @@ Not settled; each is an open question:
 - What a report must contain, and what "fair and complete" is checked against.
 - What a member's capacity is and where it is read from.
 - How the budget effect reaches the report: no context-map row links Project management and Team budget & P&L.
-- A trade-off the team cannot agree on.
 
 ## Rules it depends on
 
@@ -74,7 +74,6 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `pt:journey/budget-revision`, "Revising the budget for an unplanned need", stage 3, Decision on reprioritization within the budget: an old position. The capability leaves that journey; Budget tracking makes a shortfall known and a revised draft budget goes to the team's consensus (steward survey, Finance 9, 7 December 2026; the graph change is listed for the steward).
 - Not taken through phase 5 yet: `pt:journey/work-planning-cycle` (stage 5), `pt:journey/long-absence-cover` (3), `pt:journey/emergency-referral` (3), `pt:journey/mandatory-change-delivery` (3), `pt:journey/mandatory-change-implementation` (2), `pt:journey/reliability-review` (5).
 
 ## Specification
@@ -95,6 +94,6 @@ A report speaks of work, scope, time and capacity. Where it names a member's cap
 2. **Capacity.** No source says what a member's capacity is, how it is measured or where it is read from (the same point as Commitment and capacity matching, open question 2).
 3. **The budget effect.** The Team finance steward contributes it (graph); the report has left `pt:journey/budget-revision` (Finance 9), and no context-map row links Project management with Team budget & P&L, so how the need, its cost and the variance reach the report is not recorded.
 4. **Who approves.** The mode reason says "a member checks"; the approver written here is the capability's candidate owner, the Work coordinator. Whether any member may check is open.
-5. **A trade-off the team cannot agree on.** The route decided on 5 December 2026 covers hiring decisions only.
+5. **A trade-off the team cannot agree on.** Settled: facilitation first, then the Management Team decides, and the decision binds the team (K-03).
 6. **Progress back to the Management Team** for mandatory cross-team changes (context map: "progress back") is Progress tracking's or this capability's; not recorded which.
 7. **Role question, parked:** who holds the Work coordinator role.

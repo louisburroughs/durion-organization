@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/payment-run-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/payment-run-planning]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it")
   - ontologies/management/domain-models/context-map.md (section 1, Capital planning to Payables; Governance to Capital planning; section 3, Banks & lenders to Payables and to Payroll & benefits)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/cash-flow-and-treasury-management
   - mgmt:catalog/contract/cash-flow-and-treasury-management
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
@@ -17,7 +18,7 @@ sources:
 
 # Payment run planning
 
-Schedules and releases payment runs so that payments are made within the cash plan. This entry covers what the journey *Running a payroll* needs (stage 4, "Funding and payment") and what holds for every payment run: a run is scheduled against the cash plan, stands only once a role holder has approved it, and is then passed on as a payment run to execute. Executing a payment at the bank is not covered: it sits in Payables and, for payroll payments, in Payroll & benefits, and who may release money under the bank mandate is not recorded.
+Schedules payment runs and passes each for release under the bank mandate, so that payments are made within the cash plan (The Board, round 5b, 15 December 2026). This entry covers what the journey *Running a payroll* needs (stage 4, "Funding and payment") and what holds for every payment run: a run is scheduled against the cash plan, stands only once a role holder has approved it, and is then passed on as a payment run to execute. Executing a payment at the bank is not covered: it sits in Payables and, for payroll payments, in Payroll & benefits, and release under the bank mandate sits in Treasury controls administration, by the Financial controller (R-13, which K-10 makes replace Finance & Investor Relations 4 on the release).
 
 ## Where it sits
 
@@ -25,13 +26,13 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Treasurer (`mgmt:role/treasurer`).
 - Contributing: Payables specialist (`mgmt:role/payables-specialist`): payment proposals due for each run and execution of released runs.
 - The journey map names the Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`) beside the Treasurer in the payroll stage; that role is not a contributor to this capability in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic part. Provider: in-house. Reason given in the graph: scheduling against the cash plan follows rules; releasing money needs an authorised role holder's approval each run.
 
@@ -41,7 +42,7 @@ In this journey: a pay period has closed and the pay, deductions and withholding
 
 ## Ends when
 
-A payment run that fits within the cash plan has been approved by a role holder and passed on as a payment run to execute (Management context map, Capital planning to Payables, "Payment runs"). For a payroll, to whom the approved run is passed is not settled (see Exceptions).
+A payment run that fits within the cash plan has been approved by a role holder and passed on as a payment run to execute (Management context map, Capital planning to Payables, "Payment runs"). For a payroll, the approved funding is released in Treasury controls administration and Payables pays (Human Resources 14).
 
 ## Exceptions
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/well-being-programmes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/well-being-programmes]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Organizational well-being; "Personal data stays inside this domain")
@@ -31,19 +32,19 @@ Benefits & wellness providers connect to Organizational well-being for "Benefits
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: none in the graph.
-- In `mgmt:journey/collective-separation`, stage 7, the Employment and separation officer (outplacement) and the Corporate buyer (purchasing) are roles of the same stage. In `mgmt:journey/well-being-programme-cycle`, stage 4, the Brand and communications steward is a role at the announcement.
+- In `mgmt:journey/well-being-programme-cycle`, stage 4, the Brand and communications steward is a role at the announcement.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party (open register mgmt-070). Reason: "Outside providers deliver well-being support; Organizational well-being chooses them and Procurement holds the contract; AI helps with scheduling, content and follow-up."
 
 ## Starts when
 
-- In `mgmt:journey/collective-separation`: well-being event support starts at the announcement (stage 4, communication to the people affected and the company), not at stage 7 (steward survey Human Resources 4). The journey still places it at stage 7.
+- In `mgmt:journey/collective-separation`: well-being event support starts at the announcement (stage 4, communication to the people affected and the company), not at stage 7 (steward survey Human Resources 4).
 - In `mgmt:journey/well-being-programme-cycle`: the people strategy, engagement signals or people-risk trends call for a programme.
 - In the other journeys: a long absence (`mgmt:journey/long-absence`), an employee's death (`mgmt:journey/death-in-service`), or a decision on retention actions (`mgmt:journey/engagement-and-retention-review`).
 
@@ -80,7 +81,7 @@ No policy or invariant was written for this capability: no domain map, "Decision
 
 ## Used by
 
-- `mgmt:journey/collective-separation`, stage 7, "Outplacement and well-being support".
+- `mgmt:journey/collective-separation`, stage 4.
 - `mgmt:journey/well-being-programme-cycle`, stages 2 ("Design of the programme") and 4 ("Announcement and delivery").
 - `mgmt:journey/long-absence`, stage 5, "Well-being support during the absence".
 - `mgmt:journey/death-in-service`, stage 2, "Support for the family and the team".
@@ -101,9 +102,9 @@ This entry was written for the first journey; the others are listed from the gra
 1. What a well-being programme is and holds: no source says. No programme is recorded.
 2. Whether well-being support in an event is part of a programme, or can be given when no programme is running.
 3. Partly closed (steward survey Human Resources 4): support covers leavers and those who stay. For how long it lasts after employment ends is not recorded, nor whether it covers the family in `mgmt:journey/death-in-service`.
-4. **Closed** (steward survey Human Resources 4): support starts at the announcement. The journey's stage order is listed for the graph in the knock-on notes.
+4. **Closed** (steward survey Human Resources 4): support starts at the announcement.
 5. Which facts about the people affected pass from Employment & separation to Organizational well-being. Both sit in Human Resources and may share a model; nothing says which facts are needed.
-6. Procurement contracts both the well-being and the outplacement providers that Organizational well-being chooses, in advance (steward survey Human Resources 18). No context-map row yet links Organizational well-being and Procurement (listed in the knock-on notes), and none names the budget that carries the cost of a programme.
+6. Procurement contracts both the well-being and the outplacement providers that Organizational well-being chooses, in advance (steward survey Human Resources 18). No context-map row names the budget that carries the cost of a programme.
 7. What may be given to a benefits or wellness provider about the people it supports. Runs into "Personal data stays inside this domain" and the Management domain map's parked point on its reach.
 8. The level of aggregation that keeps a person unidentifiable in a small company is not decided (the same gap as in `mgmt:journey/people-risk-reporting`, stage 1).
 9. Whether a programme needs any agreement beyond the accountable role's, for example the Management Team's consensus decision or an approval of its cost.

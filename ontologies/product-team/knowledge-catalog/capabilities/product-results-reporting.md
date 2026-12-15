@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-results-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-results-reporting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,8 +24,6 @@ sources:
 
 Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. It was first drafted for the journey "Revising the budget for an unplanned need", stage 4, "Request for additional funding from the Management Team"; it is decided that extra funding is asked for by a separate funding request to Product portfolio management, which decides with Capital planning, so this capability leaves that stage (decisions from the steward survey, Finance 9).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product roadmap & improvement**, in the Product Team's **Product Evolution** domain (`pt:subdomain/product-roadmap-improvement`).
@@ -33,7 +32,7 @@ The graph relates the capability to one other subdomain:
 
 - **Product portfolio management** (Management Team, Strategy & Governance; `mgmt:subdomain/product-portfolio-management`): "destination of results; source of portfolio decisions". Product Team context map, Management Team: "Product roadmap & improvement | product results ⇄ portfolio decisions, funding, capacity | Two-way". Management context map, Product Teams: "Product Teams (Positivity, Product B, Product C) | Product portfolio management | Portfolio decisions, funding, capacity; product results back | Two-way".
 
-The graph does not relate the capability to **Team budget & P&L**, and no context-map row runs between Product roadmap & improvement and Team budget & P&L, although both journeys that bring funding in use this capability beside a Team budget & P&L capability (open question 3). It is decided that the team's P&L reaches Product roadmap & improvement as an agreed message from Team budget & P&L, its one landing point (decisions from the steward survey, Product Evolution 19); the row is still to be added. It does not relate it to **Capital planning** either: the Management context map carries funding to Product Teams only through Product portfolio management (`mgmt:catalog/capability/capital-allocation`, open question 3).
+The graph does not relate the capability to **Team budget & P&L**, and rows run between them for the agreed roadmap and the team's P&L (Finance 6; Product Evolution 19). It is decided that the team's P&L reaches Product roadmap & improvement as an agreed message from Team budget & P&L, its one landing point (decisions from the steward survey, Product Evolution 19). It does not relate it to **Capital planning** either: the Management context map carries funding to Product Teams only through Product portfolio management (`mgmt:catalog/capability/capital-allocation`, open question 3).
 
 ## Roles
 
@@ -47,6 +46,8 @@ All roles are candidates from the graph. None is agreed.
   - Portfolio steward (`mgmt:role/portfolio-steward`, Management Team): the other side of the link at stage 4.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -62,7 +63,7 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 
 - A reporting period ends or the Management Team reviews the portfolio (`pt:journey/product-results-and-portfolio-exchange`).
 - Not when the team seeks extra funding for an unplanned need (`pt:journey/budget-revision`, stage 4): that is a separate funding request to Product portfolio management, not product results (Finance 9).
-- A reserved change, a risk or the completion of a retirement is to be reported to the Management Team (the other journeys under "Used by"; not examined for this draft).
+- A reserved change or a risk is to be reported to the Management Team (the other journeys under "Used by"; not examined for this draft).
 - Portfolio decisions, funding or capacity arrive from Product portfolio management.
 
 ## Ends when
@@ -78,7 +79,6 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 
 Not settled; each is an open question:
 
-- The product is not yet profitable (Product Team domain map, open question 4).
 - The team disagrees with a portfolio decision, or with the investment case written from its results (`mgmt.undecided.investment-case-contested-by-team` in the Management Team's catalog).
 - No results exist yet for a new product.
 
@@ -100,11 +100,9 @@ Product Team journeys (from the graph):
 
 | Journey | Stage |
 | --- | --- |
-| `pt:journey/budget-revision`, Revising the budget for an unplanned need | 4, Request for additional funding from the Management Team (to be removed from this stage in the graph: Finance 9) |
 | `pt:journey/product-results-and-portfolio-exchange`, Reporting product results and receiving portfolio decisions | 2, Assembly of product results; 3, Submission to the Management Team; 6, Receipt of portfolio decisions, funding and capacity |
 | `pt:journey/product-scope-change`, Changing the product's scope | 4, Referral of a reserved change to the Management Team |
 | `pt:journey/product-health-and-continuity-review` | 1, Collection of results and health signals; 6, Report of risk to the Management Team |
-| `pt:journey/product-retirement` | 9, Report of completion to the Management Team |
 
 Other teams' journeys (from their graphs; not examined for this draft): `mgmt:journey/portfolio-review-cycle` (stage 1), `mgmt:journey/failing-team-response` (stage 1), `mgmt:journey/business-model-revision` (stage 1) and `bss:journey/reporting-standard-lifecycle` (stage 6).
 
@@ -122,10 +120,10 @@ This draft was written for the first row. The others were read for triggers and 
 
 1. **How a team asks for funding beyond its budget, and which Management capability decides it.** *Settled (Finance 9):* extra funding is a separate funding request to Product portfolio management, which decides with Capital planning; it does not travel as product results, and this capability leaves stage 4 of the budget revision journey. Which Product Team capability sends the request is not named (Finance's notes). Earlier text: the journey map records the gap on stage 4: "the context map shows only 'funding' flowing into Product roadmap & improvement. Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed." The Management Team's capital allocation entry records that funding asked for by any route other than the investment case is not allocated, and leaves open how an envelope changes between planning rounds. Whether the team's statement of the need and its cost travels with the product results, as its own message, or not over this link at all is not recorded. Needs agreement from `mgmt-strategy-governance`, `mgmt-finance-investor-relations` and `pt-finance`. For the steward.
 2. **Which results are reported, how often and for which period.** The Management glossary says of "Product results": "Which results, and how often, is not recorded."
-3. **How funding and capacity received reach Team budget & P&L and the roadmap.** The product P&L coming in is settled (Product Evolution 19: an agreed message from Team budget & P&L). No context-map row runs from Product roadmap & improvement to Team budget & P&L; whether a portfolio decision binds the roadmap's order is open in the roadmap prioritization contract (its open question 5).
+3. **How funding and capacity received reach Team budget & P&L and the roadmap.** The product P&L coming in is settled (Product Evolution 19: an agreed message from Team budget & P&L). Whether a portfolio decision binds the roadmap's order is open in the roadmap prioritization contract (its open question 5).
 4. **Whether the team must agree a report by consensus before it is sent.** The graph has one role holder answer for what goes to the Management Team; the Team governance liaison, who submits it, carries out "what the team has decided". Not recorded.
 5. **"Product results": one meaning or two.** The Business Support glossary defines it as a product's actual figures (the product-level P&L view); the Management glossary as what a Product Team sends back to Product portfolio management. The Product Team glossary does not define it. Already raised in Business Support's cross-domain contract for advice (its open question 5).
-6. **Funding of a product that is not yet profitable** (Product Team domain map, open question 4), and what is reported when a new product has no results.
+6. **What is reported when a new product has no results.** The funding of a product not yet profitable is settled: it comes from its own envelope (third open register P-01; fourth open register P-37).
 7. **What "capacity" means on this link** (people, roles, timing) and whether it can name a person. The Management context map says an investment case asks for capacity by roles, skills and timing, "never for named people"; nothing says the same of the capacity that comes back. This entry assumes it names no person (*Proposed*), which Data Management & Security has not reviewed.
-8. **Whether the capability also carries referrals, risk reports and completion reports** that other journeys send through it, or whether those are their own messages on other rows.
+8. **Whether the capability also carries referrals and risk reports (the report of a retirement's completion travels as `retirement-steps-done` from Product retirement execution, pt3-038)** that other journeys send through it, or whether those are their own messages on other rows.
 9. **The Team governance liaison and the Team finance steward have no graph edge to the capability**, although journey stages name them. Role questions are parked in the Management domain map's open questions.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/financial-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/financial-risk-reporting]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,9 +26,7 @@ sources:
 
 # Financial risk reporting
 
-Identifying the financial risks in the product's budget, forecast and P&L, including any risk from the team's own vendors, and giving them as an input to the team's one risk report per cycle (Team risk reporting, `pt:capability/team-risk-reporting`), which goes to the Management Team's Enterprise risk. In the journey "Reviewing the product portfolio" it is one of the four things collected at stage 1, "Collection of product results and health".
-
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+Identifying the financial risks in the product's budget, forecast and P&L and giving them, once approved, as an input to the team's one risk report per cycle (Team risk reporting, `pt:capability/team-risk-reporting`), which goes to the Management Team's Enterprise risk. In the journey "Reviewing the product portfolio" it is one of the four things collected at stage 1, "Collection of product results and health".
 
 ## Where it sits
 
@@ -48,6 +47,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Reviewing the product portfolio", stage 1:** Team finance steward, beside the Continuity steward (Product Team) and the Product economics analyst (Business Support Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -109,4 +110,4 @@ No legal point is stated here. Whether any financial risk a team reports must be
 4. **What counts as a financial risk, and when a reporting point comes round.** No threshold, list or period is recorded.
 5. **What the report contains**: the risk alone, or also the team's response (the Product Team journey's outcome is "The risk and the team's response are recorded").
 6. **Personal data.** A risk read from people costs could show a member's own pay; whether a report may do so is not recorded.
-7. **The P&L as an input.** Business Support reports and explains the product P&L; it arrives as the one message "team P&L explained", which lands in Team budget & P&L (Financial Advisory 3). The context-map row still ends in Profit participation allocation until it is moved.
+7. **The P&L as an input.** Business Support reports and explains the product P&L; it arrives as the one message "team P&L explained", which lands in Team budget & P&L (Financial Advisory 3). The context-map row now ends in Team budget & P&L (bss2-021; Q-089).

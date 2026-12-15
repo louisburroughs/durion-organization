@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/shared-asset-dependency-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/shared-asset-dependency-tracking]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -20,9 +21,7 @@ sources:
 
 # Shared asset dependency tracking
 
-Recording which shared semantic models, generators and validation tooling versions the product ontology depends on, and acting when one of them is changed, withdrawn or found faulty.
-
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+Recording which shared semantic models, generators and validation tooling versions the product ontology depends on, and, when one of them is changed, withdrawn or found faulty, deciding when to act and recording the risk.
 
 ## Where it sits
 
@@ -38,13 +37,13 @@ Validation tooling reaches the team on the row "ontology validation tooling" int
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Domain modeler (`pt:role/domain-modeler`).
 - **Contributing:** Contract and tool curator (`pt:role/contract-and-tool-curator`; "Record of generator and validation tooling versions, and MCP catalog regeneration after a change"); Product engineer (`pt:role/product-engineer`; "Code-side effects of a changed or withdrawn shared asset").
 - **In the journeys, from other roles:** Catalog steward (`pt:role/catalog-steward`), at the assessment of a dependency in `pt:journey/shared-asset-change-response`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with a secondary mode **AI-led, human-approved**; provider **in-house**. Reason given there: "Recording versions and detecting changes is programmable; deciding how to respond to a withdrawn or faulty asset needs a role holder's approval."
 

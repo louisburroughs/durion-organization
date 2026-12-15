@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/strategic-theme-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/strategic-theme-setting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; Team Management, Consensus decisions & escalation; Decisions from review, "How do the executives fit a Management Team that decides by consensus?"; open questions 3 and 6)
   - ontologies/management/domain-models/context-map.md (section 1, rows from Governance, Strategy and Existing investor relations; section 3, external parties and Product Teams)
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
@@ -25,12 +26,12 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Chief technology officer (technology input to the corporate themes and goals); Portfolio steward (translation of the themes into portfolio priorities); Board member (board oversight of the corporate themes and goals).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: choosing the corporate themes and goals is accountable judgement by people; AI supplies analysis, options and drafts.
 
@@ -53,11 +54,11 @@ Decided (steward survey decisions, Strategy & Governance 2): each input reaches 
 Settled by the maps:
 
 - Themes and goals are set within the authority Governance grants (context map, Governance to Strategy, "Decision rights, approvals").
-- Consensus is the rule for the Management Team's collective decisions, and Governance keeps the list of decisions that belong to the CEO or the CTO; the only entry named so far is the outcome of a complaint about a member below C-level (domain map, Decisions from review). Setting the themes and goals is not on that list, and it is not in the board's reserved set: it is a consensus decision of the Management Team, which the board oversees (Strategy & Governance 1).
+- Consensus is the rule for the Management Team's collective decisions, and Governance keeps the list of decisions that belong to the CEO or the CTO; the entries are those recorded in [Executive decision list](executive-decision-list.md) (open register mgmt-088). Setting the themes and goals is not on that list, and it is not in the board's reserved set: it is a consensus decision of the Management Team, which the board oversees (Strategy & Governance 1).
 
 Not settled; each is an open question:
 
-- The Management Team does not reach consensus on the themes and goals. Its deadlock route is recorded (Business Support coaches the team through it; if that does not resolve it, the matter may go to the CEO or the CTO). There is no weight test: every Management Team matter that coaching did not resolve may go to the CEO or the CTO; weight decides only who answers, as Governance's executive decision list sets it, and a reserved matter needs both (The Board, P-10, fourth open register, 11 December 2026; mgmt5-079). Which of them answers on strategy is the list's to say.
+- The Management Team does not reach consensus on the themes and goals. Its deadlock route is recorded (Business Support coaches the team through it; if that does not resolve it, the matter may go to the CEO or the CTO). There is no weight test: every Management Team matter that coaching did not resolve may go to the CEO or the CTO; weight decides only who answers, as the executive decision list kept in Governance sets it, and a reserved matter needs both (The Board, P-10, fourth open register, 11 December 2026; mgmt5-079). On strategy the CEO answers (mgmt-085).
 - A theme or goal is changed or withdrawn while an investment case, a capital allocation or a people strategy rests on it.
 
 ## Rules it depends on

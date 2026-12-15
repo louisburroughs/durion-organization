@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/delegated-limits-publication
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/delegated-limits-publication]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -35,14 +36,14 @@ The graph relates the capability to Governance in the Management Team ("setting 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service catalog owner (`bss:role/service-catalog-owner`).
 - **Contributing:** none in the graph.
-- **In this journey, stage 6:** the journey map names the Delegated contract signatory (`bss:role/delegated-contract-signatory`) and the Contract counsel (`bss:role/contract-counsel`) for the stage's four capabilities together. The graph has no edge from either role to this capability; they read the published limit. The Service catalog owner is not named in the stage.
+- **In this journey, stage 6:** the journey map names the Delegated contract signatory (`bss:role/delegated-contract-signatory`), the Contract counsel (`bss:role/contract-counsel`), the Corporate secretary (Management Team), the Service catalog owner and the Account executive (Product Team) for the stage's four capabilities together. The graph has no edge from the Delegated contract signatory or the Contract counsel to this capability; they read the published limit.
 - **On the setting side** (not this capability): Governance rules steward (`mgmt:role/governance-rules-steward`), who owns Delegated limit setting (`mgmt:capability/delegated-limit-setting`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic** (also AI-led and human-approved); provider **in-house**. Reason given there: "Limits are set by the Management Team and published unchanged; a person checks explanatory wording because errors would misstate delegated authority."
 
@@ -50,7 +51,7 @@ Candidate, from the graph: mode **deterministic** (also AI-led and human-approve
 
 ## Starts when
 
-In `bss:journey/contract-request-to-signature`, stage 6, "Check against the delegated signature limits": a negotiated contract is to be checked against the delegated signature limit, and the limit is read from the service catalog. The journey map gives no separate trigger for this capability inside the stage. Publishing itself starts when the Management Team sets or changes a limit (`mgmt:journey/delegated-limit-setting`, stage 5; `bss:journey/delegated-limits-publication`), which is outside this journey.
+In `bss:journey/contract-request-to-signature`, stage 6, "Check for signature": a negotiated contract is to be checked against the delegated signature limit, and the limit is read from the service catalog. The journey map gives no separate trigger for this capability inside the stage. Publishing itself starts when the Management Team sets or changes a limit (`mgmt:journey/delegated-limit-setting`, stage 5; `bss:journey/delegated-limits-publication`), which is outside this journey.
 
 ## Ends when
 
@@ -81,7 +82,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/contract-request-to-signature`, "Contract from request to signature", stage 6, Check against the delegated signature limits.
+- `bss:journey/contract-request-to-signature`, "Contract from request to signature", stage 6, Check for signature.
 - Also, per the graphs (not taken through phase 5): `bss:journey/delegated-limits-publication` stages 2, 3 and 5; `bss:journey/pricing-advice` stage 2; `bss:journey/expense-advice` stage 2; `bss:journey/credit-refund-financial-effect` stage 2; `bss:journey/profit-rule-or-limit-change-impact` stage 1; `bss:journey/purchase-advice` stage 5; `bss:journey/buying-rule-change-propagation` stage 3; `bss:journey/unlisted-request-handling` stage 3; `bss:journey/outside-buying-clarification` stage 2; `bss:journey/new-team-service-onboarding` stage 3; `mgmt:journey/service-credit-or-refund-issuance` stage 2; `mgmt:journey/delegated-limit-setting` stage 5; `pt:journey/product-purchase-to-payment` stage 1; `pt:journey/above-limit-contract-signature` stage 1; `pt:journey/price-and-plan-change` stage 4; `pt:journey/pricing-limit-change` stage 1. Their uses (the outside-buying and team pricing limits, and publishing a changed limit) are outside this entry.
 
 ## Specification

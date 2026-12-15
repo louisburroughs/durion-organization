@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/corporate-communications
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-communications]
 sources:
   - ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review, "Who owns the corporate brand and corporate communications?" and "Who coordinates and approves what Durion says outside during a declared emergency?")
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, External parties and Other Durion teams)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/product-sale-or-spin-off, stage 7; mgmt:journey/corporate-communication-release)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9, Strategy & Governance 10)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
@@ -24,12 +25,12 @@ Brand & corporate communications subdomain, Strategy & Governance domain, Manage
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Brand and communications steward (`mgmt:role/brand-communications-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; approval and delivery of statements in the corporation's name); Governance rules steward (`mgmt:role/governance-rules-steward`; check against the disclosure policy).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft outside communications; each speaks in the company's name, so a role holder approves it against the disclosure policy.
 

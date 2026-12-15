@@ -31459,6 +31459,11 @@ edges:
     type: uses
     props:
       stage: 8
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: uses
+    props:
+      stage: 8
   - from: pt:capability/bounded-context-mapping
     to: tech:capability/domain-modeling-and-context-mapping-method
     type: parallel_with

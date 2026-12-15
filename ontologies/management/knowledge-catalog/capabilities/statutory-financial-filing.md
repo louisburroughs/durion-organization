@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/statutory-financial-filing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/statutory-financial-filing]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Tax & statutory filings, New investor relations, Existing investor relations; Risk & Compliance, Compliance; Decisions from review, "Who leads when a government agency opens an inquiry or audit?", "Who may request a legal hold?", "How is a capability's degree of automation recorded?", "Who keeps the corporation's own records and the list of who may bind it?"; Responsibilities confirmed in review)
@@ -15,7 +16,7 @@ sources:
   - mgmt:catalog/capability/financial-statement-preparation
   - mgmt:catalog/capability/regulatory-filings-and-inspections
   - mgmt:catalog/capability/tax-assessment-handling
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations other 19)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
@@ -31,14 +32,14 @@ Tax & statutory filings subdomain, Finance & Investor Relations domain, Manageme
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: none recorded in the graph for this capability.
 - In `mgmt:journey/annual-financial-statements-and-audit`, stage 5 ("Release to investors and filings") also names the Investor relations officer. In `mgmt:journey/year-end-payroll-reporting`, stage 3 names the Payroll and benefits administrator and the Compliance officer.
 - The outside firm that prepares the filings is a third-party expert service, not a Durion role; no role for it is in a graph. *Proposed:* it is called "the outside filing service" here (shape only).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: an outside firm that knows each jurisdiction's requirements prepares the filings; a role holder reviews and approves each. For a third-party capability the mode describes Durion's part in it (domain map, Decisions from review): instructing the outside filing service, recording what it hands back, approving or declining it, and submitting.
 
@@ -66,7 +67,7 @@ Not settled; each is an open question:
 - The outside filing service does not hand back a prepared filing, or a date is at risk.
 - A filing is late, or the authority rejects it or asks for more.
 - Nobody is named to sign the filing for the corporation (gap in `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4).
-- Whether a filing that draws on the annual statements waits for the audit and the board stage (gap in `mgmt:journey/annual-financial-statements-and-audit`, stage 4).
+- Which filings need final figures (those that do wait for board-approved statements: Finance & Investor Relations 12).
 
 ## Rules it depends on
 
@@ -103,7 +104,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. Which statutory financial filings the corporation must make, with which authorities and by when (US federal, Delaware, the states involved; then Canada). No source in the RAG, and the states are not listed (CLAUDE.md, known gaps).
-2. How the outside filing service is engaged and instructed, and whether it is the same firm as the outside tax firm of [Tax return preparation](tax-return-preparation.md). No context-map row links such a service to Tax & statutory filings, and `mgmt:journey/tax-and-statutory-filing-cycle` records that the use of an outside preparer is not decided, while the graph records `provider: third-party`.
+2. How the outside filing service is engaged and instructed, and whether it is the same firm as the outside tax firm of [Tax return preparation](tax-return-preparation.md). No context-map row links such a service to Tax & statutory filings, One outside tax firm prepares the tax returns (Finance & Investor Relations 11); whether it also prepares statutory financial filings is not stated.
 3. The context map connects only Tax authorities to Tax & statutory filings. A statutory financial filing due to another authority (for example the place of incorporation) has no external-party row.
 4. Who signs a filing for the corporation, and whether anyone beyond the Financial controller approves it (the CEO is named at the sign-off stage of the filing cycle).
 5. **Settled (Finance & Investor Relations 12, 7 December 2026):** year-end payroll returns stay in Payroll & benefits. Payroll tax registration (withholding and state unemployment accounts) is done there too; every other tax registration stays here (Human Resources 7).

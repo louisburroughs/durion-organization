@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/tmlu-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/tmlu-review]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -43,8 +44,6 @@ The graph gives the capability no relation to another subdomain. The Technical T
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`tech:role/tmlu-steward`).
 - **Contributing:** Work coordinator (`tech:role/work-coordinator`): "Evidence of delivered work against members' commitments".
 - **In `tech:journey/member-advancement`, stage 5:** the stage's only role is the TMLU steward.
@@ -53,6 +52,8 @@ All candidates from the graph; none is agreed.
 The member whose TMLU is reviewed, and the colleagues who take part in the review, are Technical Team members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Reviewing a member against their commitments is a confidential conversation between people; AI can only gather evidence of what was agreed."
 
@@ -129,7 +130,7 @@ A member's TMLU, the evidence of delivered work set against the member's commitm
 ## Open questions
 
 1. **Where is the revised TMLU negotiated, agreed and recorded after an advancement?** Stage 5 of `tech:journey/member-advancement` uses Responsibility allocation and TMLU review only. `tech:journey/tmlu-review-cycle` follows a review with TMLU negotiation, the team's agreement and TMLU record keeping; the advancement journey has none of them and does not lead to the cycle. Until it is decided, the journey's outcome ("reflected in their responsibilities") can be met for the allocation and not for the TMLU.
-2. *Closed (Talent Development 1; open register 2, confirmation 16):* the Technical Team decides each member's advancement by consensus; the Management Team is informed by report. The journey's stage 2 gap text is for the graph to update.
+2. *Closed (Talent Development 1; open register 2, confirmation 16):* the Technical Team decides each member's advancement by consensus; the Management Team is informed by report.
 3. **Does the review itself revise a TMLU?** The graph description says "revising it when responsibilities change". The cycle journey puts the revision in TMLU negotiation; `tech:journey/long-absence-cover` stage 4 ("Temporary revision of affected TMLUs") uses TMLU review and TMLU record keeping with no negotiation and no team agreement. The TMLU record keeping contract records only an agreed TMLU.
 4. **Does the review wait for the pay and reward decision?** Stage 4 comes before stage 5; no source says the review depends on it.
 5. **Who takes part in the review conversation, and how is its result reached?** The graph says "between people"; the operating model says "outcomes and peer feedback" and "peer evaluation should be evidence-based and allow a fair response" (evidence only). It is for the TMLU procedures (Governance), which are not in a catalog.

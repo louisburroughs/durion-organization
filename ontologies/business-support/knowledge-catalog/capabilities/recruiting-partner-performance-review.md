@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/recruiting-partner-performance-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/recruiting-partner-performance-review]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 8), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)]
 ---
@@ -19,13 +20,13 @@ Recruiting partner sourcing, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/recruiting-partner-liaison`.
 - Contributing: `bss:role/candidate-screener` ("Screening outcomes of partner-sourced candidates as performance evidence").
-- The journeys that use it also list, at the stages concerned: `pt:role/team-purchasing-coordinator` and `bss:role/vendor-relationship-advisor` (`bss:journey/recruiting-partner-performance-cycle`, stages 1 and 2); `mgmt:role/people-and-pay-framework-steward` and `mgmt:role/compliance-officer` (`mgmt:journey/hiring-procedure-maintenance`, stage 1).
+- The journeys that use it also list, at the stages concerned: `pt:role/team-purchasing-coordinator` and `bss:role/vendor-relationship-advisor` (`bss:journey/recruiting-partner-performance-cycle`, stages 1 and 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-autonomous** (also deterministic), **in-house**. "Results per partner are collected by rule and summarised by AI within set measures; a role reviews the summaries periodically, not each case." Neither the rule nor the measures is written anywhere (see Open questions).
 
@@ -59,7 +60,6 @@ No rule entry of People Enablement's own. It leans on:
 - `bss:journey/recruiting-partner-performance-cycle`, stage 1, "Collection of results from teams and screening", and stage 2, "Assessment of partner performance"
 - `bss:journey/recruiting-partner-engagement`, stage 2, "Search for suitable recruiting partners"
 - `bss:journey/recruiting-partner-exit`, stage 4, "Recording of the partner's results"
-- `mgmt:journey/hiring-procedure-maintenance`, stage 1, "Intake of rule changes and team feedback": **replaced** by [People-practice materials feedback](people-practice-materials-feedback.md) (open register bss-038; graph change listed)
 
 ## Specification
 
@@ -71,7 +71,7 @@ No rule entry of People Enablement's own. It leans on:
 
 ## Open questions
 
-1. *Decided 7 December 2026 (People Enablement 6):* this capability leaves stage 1 of `bss:journey/people-practice-materials-upkeep`; feedback on the materials sits in a new People-practice training & materials capability. The graph change is listed in the survey knock-on notes. *Decided 9 December 2026 (open register bss-038):* in stage 1 of `mgmt:journey/hiring-procedure-maintenance` the `uses` edge to this capability is replaced by one to `bss:capability/people-practice-materials-feedback`.
+1. *Decided 7 December 2026 (People Enablement 6):* this capability leaves stage 1 of `bss:journey/people-practice-materials-upkeep`; feedback on the materials sits in a new People-practice training & materials capability. The graph change is applied. *Decided 9 December 2026 (open register bss-038):* in stage 1 of `mgmt:journey/hiring-procedure-maintenance` the `uses` edge to this capability is replaced by one to `bss:capability/people-practice-materials-feedback`.
 2. The "set measures" and the "rule" by which results are collected are not defined in any source: what counts as a partner's result, over what period, and from which facts.
 3. How often the accountable role reviews the summaries is not decided. A summary the review finds wrong is corrected and recommendations made from it are revisited (People Enablement 8).
 4. No context-map row carries a team's results with its partner from Purchasing & outside services (Product Team) into Recruiting partner sourcing, nor partner results from Recruiting partner sourcing to Vendor management advice, nor to Talent acquisition (Management Team) for the hiring procedures. The graph's `relates_to` edge to Vendor management advice is a candidate, not a link.

@@ -2556,8 +2556,8 @@ nodes:
         - name: "Each team's decision on what to adopt"
           roles: ["pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "bss:role/bss-consensus-steward"]
         - name: "Review of how the walk worked"
-          roles: ["bss:role/improvement-walk-host", "pt:role/roadmap-steward"]
-          gap: "How a walk's usefulness is judged is not defined; pt:capability/improvement-outcome-review covers product improvements, not walks."
+          roles: ["bss:role/improvement-walk-host"]
+          gap: "How a walk's usefulness is judged is not defined; the review of a walk sits in Team & individual coaching (Product Evolution 18), and no capability there covers it yet."
   - id: bss:journey/disagreement-mediation
     type: Journey
     label: "Coaching the people in a disagreement"
@@ -15554,11 +15554,6 @@ edges:
       stage: 4
   - from: bss:journey/kaizen-gemba-walk
     to: bss:capability/kaizen-and-gemba-walk-organization
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/kaizen-gemba-walk
-    to: pt:capability/improvement-outcome-review
     type: uses
     props:
       stage: 5

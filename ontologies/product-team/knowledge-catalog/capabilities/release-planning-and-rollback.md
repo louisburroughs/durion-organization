@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/release-planning-and-rollback
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/release-planning-and-rollback]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,29 +28,27 @@ sources:
 
 Planning each release, weighing its deployment risk, preparing the way back and telling those affected what is changing. In the journey *Handling a product incident* (`pt:journey/product-incident`) it is where a release can be taken back to the prepared way back while the incident is handled and resolved (stage 4, "Handling and resolution").
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`): "Deploying and running the product in production, including its pipelines and embedded billing integration" (domain map).
 
 The graph relates the capability to:
 
-- **Project management** (Product Team, Management domain): "source of the planned work a release carries". No context-map row links Project management with DevOps; the row "Project management | Product engineering | planned work" lands in Product engineering.
+- **Project management** (Product Team, Management domain): "source of the planned work a release carries". No context-map row carries planned work from Project management to DevOps; the row "Project management | Product engineering | planned work" lands in Product engineering. (Periodic delivery risk goes the other way, on the row "DevOps | Project management".)
 - **Customer support** (Product Team, Customer Experience domain): "destination of notice of what a release changes". No context-map row links DevOps with Customer support.
-- **CI/CD practices & pipeline tooling** (Technical Team): "source of release and roll-back practices". The row "DevOps | pipeline tooling, CI checks | Into the Product Team" (`tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`) carries tooling and checks; whether practices travel on it is not stated.
+- **CI/CD practices & pipeline tooling** (Technical Team): "source of release and roll-back practices". The row "DevOps | pipeline tooling, CI checks | Into the Product Team" (`tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`) carries tooling, checks and release practice (Q-126).
 
 Within the domain (shared kernel "Release, environment, incident"): releases come from Product engineering (row "Product engineering | DevOps | releases"); deployment is Release deployment's, in the same subdomain; operational signals go to SRE (row "DevOps | SRE | operational signals"), where Incident response handles incidents.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Delivery engineer (`pt:role/delivery-engineer`).
-- **Contributing:** Product engineer (`pt:role/product-engineer`): "Content and risk assessment of each release". Site reliability engineer (`pt:role/site-reliability-engineer`): "Roll-back readiness and post-release health checks". Support specialist (`pt:role/support-specialist`): "Receipt of notice of release changes for customer support".
+- **Contributing:** Product engineer (`pt:role/product-engineer`): "Content and risk assessment of each release". Site reliability engineer (`pt:role/site-reliability-engineer`): "Roll-back readiness and post-release health checks". Support specialist (`pt:role/support-specialist`): "Receipt of notice of release changes for customer support". Incident coordinator (`pt:role/incident-coordinator`): decides a roll-back during a product incident (Product Development 1). Work coordinator (`pt:role/work-coordinator`): sends the periodic risk input to the team's risk report (R-26).
 - **Named on stage 4 of the journey:** Incident coordinator, Site reliability engineer, Product engineer, Delivery engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-led and human-approved; **provider** in-house. Reason given: "AI can draft the plan, risk assessment, rollback steps and notices; a role accepts the deployment risk for each release." *Proposed:* the Delivery engineer, the accountable role, is the role that accepts the deployment risk.
 
@@ -111,9 +110,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `tech:jo
 
 ## Open questions
 
-1. **Who decides a roll-back during a product incident.** The Incident coordinator commands a serious incident and decides its trade-offs (`pt:catalog/contract/incident-response`, guarantee 5); the Delivery engineer owns this capability and accepts the deployment risk. Settled on 7 December 2026 (Product Development 1): the Incident coordinator decides the roll-back and the Delivery engineer carries it out.
-2. **Who approves a release and how a higher-risk release is agreed** (gap, `pt:journey/production-release`, stage 1; `pt:catalog/contract/release-deployment`, open question 1). Whether accepting the deployment risk here is the approval for deployment Release deployment needs is not recorded.
-3. **Notice to customers themselves** of what a release changes: no capability covers it (gap, `pt:journey/production-release`, stage 3).
-4. **No context-map row** carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps; the graph shows both.
-5. **Release and roll-back practices:** whether they reach DevOps on the row "pipeline tooling, CI checks" or by another route.
-6. **When a roll-back is chosen over a fix** during an incident, and what is done about data written by the release being rolled back: no source.
+1. **Who approves a release and how a higher-risk release is agreed** (gap, `pt:journey/production-release`, stage 1; `pt:catalog/contract/release-deployment`, open question 1). Whether accepting the deployment risk here is the approval for deployment Release deployment needs is not recorded.
+2. **Notice to customers themselves** of what a release changes: no capability covers it (gap, `pt:journey/production-release`, stage 3).
+3. **No context-map row** carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps; the graph shows both.
+4. **When a roll-back is chosen over a fix** during an incident, and what is done about data written by the release being rolled back: no source.

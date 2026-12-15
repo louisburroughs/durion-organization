@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/industry-and-analyst-relations
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/industry-and-analyst-relations]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - "ontologies/management/domain-models/domain-map.md (Strategy & Governance: Strategy and Brand & corporate communications rows; Decisions from review, \"Who owns the corporate brand and corporate communications?\")"
   - ontologies/management/domain-models/context-map.md (section 1, Strategy & Governance shared kernel; section 3, External parties, "Industry analysts & associations | Strategy | Market intelligence | Into the team", and the design rules on the anti-corruption layer and the disclosure gate)
   - ontologies/management/domain-models/journey-map.md (Releasing a corporate communication, stage 1)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journey; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journey)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/capability/market-intelligence-gathering
@@ -29,16 +30,16 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 Graph relations (candidates): Brand & corporate communications ("preparation of what is said in the corporation's name"); Governance ("the disclosure policy that briefings must pass").
 
-The context-map row for industry analysts and associations runs "Into the team" only; no row carries a briefing from Durion out to them (open question 3).
+The context-map row for industry analysts and associations runs "Into the team" only; no row carries a briefing from Durion out to them (open question 2).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Brand and communications steward (`mgmt:role/brand-communications-steward`; "Preparation of briefings and statements in the corporation's name"); Chief technology officer (`mgmt:role/chief-technology-officer`; "Technical briefings to analysts and industry groups").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with a secondary mode of AI-assisted. Provider: in-house. Reason given in the graph: "Relationships with analysts and industry groups are held between people; AI only helps prepare briefings and follow-ups."
 
@@ -61,7 +62,7 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- Who decides to join or leave a trade or industry group, and what membership may commit the corporation to (open question 4).
+- Who decides to join or leave a trade or industry group, and what membership may commit the corporation to (open question 3).
 - A briefing already given turns out to be wrong, or the facts change.
 - Whether a briefing names both the corporation and a product, and which brand's rules then govern it (policy, open question 3).
 
@@ -91,11 +92,10 @@ An analyst's or an association representative's identity and contact details are
 ## Open questions
 
 1. Settled (Strategy & Governance 10): a briefing a person gives needs nothing beyond the disclosure gate. Financial analysts sit in Existing investor relations; this capability holds industry analysts and industry groups.
-2. **Which analysts.** The graph says "industry analysts". Whether financial or securities analysts who follow companies for investors are in scope here or in Existing investor relations (Finance & Investor Relations) is not recorded. For the steward: it could change where part of the capability sits.
-3. **No outward row.** The context-map row for industry analysts and associations carries market intelligence into Strategy only. No row carries a briefing out; external parties connect through an anti-corruption layer, so the outward link would need a row (`mgmt.undecided.analyst-briefing-link-not-agreed`).
-4. **Participation in groups.** Who decides to join or leave a trade or industry group, whether its cost falls under the limit for outside buying (Governance; the limits are not yet defined), and who represents the corporation in it, are not recorded (`mgmt.undecided.industry-group-participation-decision`).
-5. **Who briefs on what.** The graph gives the Chief technology officer technical briefings and the Chief executive officer accountability (candidates); who briefs on other topics is a role question; parked.
-6. **Boundary with Market intelligence gathering.** That capability's open question 6 asks where it ends and this one begins. Proposed: this capability holds the relationship and records what analysts and associations give; Market intelligence gathering collects and interprets it. Not decided.
-7. **Licence terms** of analyst and association material (Market intelligence gathering, open question 8; `mgmt.undecided.market-material-licence-terms`).
-8. Correcting or withdrawing a briefing already given; what a relationship or briefing record holds and how long it is kept.
-9. Outside evidence: no source in the RAG on statements to analysts or on what may be exchanged among competitors in a trade or industry group, US or Canada. See the notes of this run (`evidence_needed`).
+2. **No outward row.** The context-map row for industry analysts and associations carries market intelligence into Strategy only. No row carries a briefing out; external parties connect through an anti-corruption layer, so the outward link would need a row (`mgmt.undecided.analyst-briefing-link-not-agreed`).
+3. **Participation in groups.** Who decides to join or leave a trade or industry group, whether its cost falls under the limit for outside buying (Governance; draft values set by The Board, P-31; a purchase for the corporation is not bound by the team limits and goes to the board under P-39, mgmt4-037), and who represents the corporation in it, are not recorded (`mgmt.undecided.industry-group-participation-decision`).
+4. **Who briefs on what.** The graph gives the Chief technology officer technical briefings and the Chief executive officer accountability (candidates); who briefs on other topics is a role question; parked.
+5. **Boundary with Market intelligence gathering.** That capability's open question 6 asks where it ends and this one begins. Proposed: this capability holds the relationship and records what analysts and associations give; Market intelligence gathering collects and interprets it. Not decided.
+6. **Licence terms** of analyst and association material (Market intelligence gathering, open question 8; `mgmt.undecided.market-material-licence-terms`).
+7. Correcting or withdrawing a briefing already given; what a relationship or briefing record holds and how long it is kept.
+8. Outside evidence: no source in the RAG on statements to analysts or on what may be exchanged among competitors in a trade or industry group, US or Canada. See the notes of this run (`evidence_needed`).

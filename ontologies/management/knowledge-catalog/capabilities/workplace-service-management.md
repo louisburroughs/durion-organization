@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/workplace-service-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-support-agent
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/workplace-service-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Workplace technology & support; Decisions from review, who runs workplace technology and buys for the corporation; who plans the company's internal (non-product) systems and disposes of old equipment; where granting a new employee's access sits, 4 December 2026)
@@ -41,13 +42,13 @@ What it does not hold:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace support agent (`mgmt:role/workplace-support-agent`).
 - Contributing: Workplace technology planner (`mgmt:role/workplace-technology-planner`; fit of the support offering with the workplace technology plan).
-- In this journey's stage, per the journey map: Workplace technology planner and Workplace technology administrator (`mgmt:role/workplace-technology-administrator`). The Workplace support agent is not listed in the stage; see Open questions.
+- In this journey's stage 2: Workplace technology planner, Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) and Workplace support agent.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can design the support offer and performance and cost are measured by rule; a role holder approves how support is offered. In this draft the thing a role holder approves is the support offering; the measure is taken by rule and is approved by nobody.
 
@@ -101,7 +102,6 @@ Not settled; each is an open question:
 2. **Which measures of performance are used, over what period, and what they are compared with.** The graph says performance is "measured by rule"; no rule is recorded. No target, service level or time limit is in the repository, and none is stated here.
 3. **Where the cost of support comes from.** The graph has the capability measure cost; no source says where the cost is held (the books, the Management Team's budget, vendor invoices in Payables) and no context-map row carries it to Workplace technology & support.
 4. **Who approves the support offering.** This draft follows the graph: the accountable role, the Workplace support agent. Whether the role that gives support should also approve how it is offered, and whether the Workplace technology planner must accept its fit with the plan, are role questions and not decided.
-5. **Who takes part in stage 2.** The journey map lists the Workplace technology planner and the Workplace technology administrator for the stage; the capability's accountable role, the Workplace support agent, is not listed.
 6. **What "reviewing services against what was agreed" shares with Shared services management.** The graph relation is a candidate; whether the support offering is a service agreement of the kind Shared services management keeps with the Business Support and Technical Teams is not recorded.
 7. **Whether a measure may be taken by person.** The planning contract takes recurring problems and needs "by kind and never by person"; this draft holds the whole summary to that. Whether performance may be measured for the person who resolved a request is not recorded, and what the law says about it is not in the RAG (see the notes' evidence needed).
 8. **What follows when support performs badly or does not fit the plan.** This draft has a change to the support offering proposed; whether anything else follows (a vendor matter, a change to the plan) is not recorded.

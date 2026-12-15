@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/ip-assignment-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/ip-assignment-preparation]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/contract/product-sale-and-spin-off, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)]
 ---
@@ -17,13 +18,13 @@ Intellectual property support, in the Legal domain of the Business Support Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: IP recorder (`bss:role/ip-recorder`), "recording Durion's intellectual property and its origin, and ... preparing IP assignments and registrations for Management Team approval".
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "IP clauses that decide ownership".
 - In `mgmt:journey/product-sale-or-spin-off`, stage 2, the Portfolio steward (`mgmt:role/portfolio-steward`) appears beside the IP recorder: the approval of the assignment and the decision on the sale sit in Product portfolio management.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Drafting an assignment is legal judgement by the outside service; a role holder checks it before Management Team approval." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

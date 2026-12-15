@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-launch-coordination
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-launch-coordination]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
@@ -29,8 +30,6 @@ sources:
 
 Prepares and runs the market launch of a product or major release, checks that the team is ready for it and reviews the launch afterwards (graph description). In the journey *Launching a product or major release to market* (`pt:journey/product-launch`) it takes in what is released and when (stage 1) and checks readiness across sales, support and education (stage 4).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Marketing** (`pt:subdomain/marketing`), Go-to-Market domain, Product Team: "The team's own positioning, materials and campaigns, grounded in the product ontology" (domain map). A subdomain says where the responsibility lives; it does not act.
@@ -46,14 +45,14 @@ Post-launch results arrive from Business analytics on the row "Business analytic
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product marketer (`pt:role/product-marketer`).
 - **Contributing:** Roadmap steward (`pt:role/roadmap-steward`): "Content and timing of the release from the roadmap". Business analyst (`pt:role/business-analyst`): "Post-launch results for the launch review".
 - **The Account executive** (`pt:role/account-executive`) no longer contributes to this capability: its part in a launch is as the accountable role of `pt:capability/sales-readiness-confirmation`, which this capability `requires` (open register 2 pt2-003).
 - **Named on stage 4 of the journey, with no graph edge to this capability:** Support specialist (`pt:role/support-specialist`) and Education content author (`pt:role/education-content-author`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given: "Launch readiness is a cross-domain go or no-go judgement needing coordination between people; AI tracks checklists and drafts the review."
 
@@ -127,8 +126,8 @@ This draft was written for the first row; the second was read for triggers only.
 1. Settled (Go-to-Market 10): the team decides go or no-go by consensus.
 2. Settled (Go-to-Market 10; open register pt-109): each area confirms explicitly, and the team decides to wait or go without an area. The billing setup is a condition of sales readiness for a launch that sells, confirmed by the new candidate `pt:capability/sales-readiness-confirmation`. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): "ready" has a minimum list per area, which each area confirms for itself. Sales: billing hand-over accepted, standard terms available, sales roles briefed, trade-screening route in place for new markets abroad. Support: help content published, support briefed, known issues listed, escalation route named. The team may add items for a launch. Launch coordination tracks the lists and confirms none of them for another area.
 3. Settled (Go-to-Market 10): this capability runs the review on stage 6. The graph's journey `pt:journey/product-launch` does not yet use it on stage 6.
-4. **No context-map rows** carry what is released and when from Product roadmap & improvement to Marketing; the readiness request and confirmation between Marketing and Customer support or Customer onboarding & education; or the launch review to Product roadmap & improvement. No cross-domain contract is written. Needs agreement from `pt-product-evolution` and `pt-customer-experience`.
+4. **Rows settled:** what is released and when, and the launch review back, cross on the two-way row between Product roadmap & improvement and Marketing (open register 3, pt3-048); the readiness request and confirmation cross on the rows from Marketing to Customer support and to Customer onboarding & education (Go-to-Market 10). Still open: no cross-domain contract is written for these rows.
 5. **Order of market launch and deployment.** Whether the market launch may happen before the release is deployed is not recorded. Needs agreement from `pt-product-development`.
 6. **Notice of the release to customers** is a gap on `pt:journey/production-release` stage 3 (`pt.undecided.release-notice-to-customers`); whether the market launch carries it is not recorded.
-7. **Disclosure gate** for launch messages that leave the company (`pt.undecided.product-marketing-disclosure-gate`). Needs agreement from `mgmt-strategy-governance`.
+7. **Disclosure gate.** Settled (Marketing & Analytics Enablement 9): product marketing, launch messages included, passes no disclosure gate. The decision records that it needs agreement from `mgmt-strategy-governance`, whose disclosure-gate policy still lists a Product Team's own messages as open.
 8. **Advertising rules** for claims made at a launch (US federal, then the states involved, then Canada): the RAG holds no source.

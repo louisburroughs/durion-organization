@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/advancement-criteria-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/advancement-criteria-definition]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml (tech:capability/advancement-criteria-definition; tech:journey/advancement-criteria-setting)
@@ -38,14 +39,14 @@ The capability's basis in the graph is `map`: the domain map names "clear criter
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`; "keeping the advancement and transfer criteria clear and published").
 - **Contributing:** Capability assessor (`tech:role/capability-assessor`; alignment of the criteria with the technical skills framework).
 - In the journey: the Membership coordinators of the Product Teams (`pt:role/membership-coordinator`) and of Business Support (`bss:role/bss-membership-coordinator`) at stage 2, consultation; the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) and the Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`) at stage 3; the Consensus facilitator (`tech:role/consensus-facilitator`) at stage 4. None of them is related to this capability in the graph.
 - Decided 7 December 2026 (Technical steward survey, Talent Development 1): the views of Product Teams and Business Support are invited inside this capability (no capability of its own carries the consultation), and the Technical Team agrees the criteria by consensus.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Criteria shape people's careers and must be agreed by people who answer for them; AI helps draft and check consistency." A draft prepared by AI is not the criteria.
 

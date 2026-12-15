@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/individual-management-coaching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/individual-management-coaching]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/team-coaching, pt:catalog/contract/tmlu-review, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)]
 ---
@@ -17,12 +18,12 @@ Team & individual coaching, in the Coaching & Advice domain of the Business Supp
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/self-management-coach`.
 - Contributing: none recorded on the capability. No graph role stands for the colleague who is coached.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Coaching rests on trust and confidentiality with a person; AI helps only with preparation and practice material, not the conversation."
 

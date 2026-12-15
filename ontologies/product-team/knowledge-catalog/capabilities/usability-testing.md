@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/usability-testing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/usability-testing]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -21,8 +22,6 @@ sources:
 
 Trying designs and prototypes with users to find usability problems before and after release (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product design & UX**, in the Product Team's **Product Development** domain (`pt:subdomain/product-design-ux`). (A subdomain says where the responsibility lives; it does not act.)
@@ -31,12 +30,12 @@ The graph relates the capability to **Customer feedback & discovery** (Customer 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product designer (`pt:role/product-designer`).
 - **Contributing:** Product engineer (`pt:role/product-engineer`): "Prototypes and test builds for usability sessions".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-assisted; **provider** in-house. Reason given: "Sessions with real users need a person to observe and build trust; AI helps plan, transcribe and summarise findings."
 
@@ -93,8 +92,7 @@ The specification and contract are written for `pt:journey/feature-delivery`.
 
 ## Open questions
 
-1. **When testing is required before build.** Settled on 7 December 2026 (Product Development 14): for any change to a user workflow; otherwise at the team's choice.
-2. **Customer needs and signals.** The graph has Customer feedback & discovery as a source; no context-map row carries anything between it and Product design & UX, in either direction. Whether usability findings that reveal a customer need go to Customer feedback & discovery is not stated.
-3. **Users as an external party.** No external-party row connects the product's users or customers to Product design & UX; every external interface goes through an anti-corruption layer (context map, section 3).
-4. **Privacy safeguards and recording.** Where material is kept is settled (Product Development 15: the product research repository, restricted access, consent, its own retention). How long material is kept is now cited from the schedule entry "Research records" (pt5-064; contract guarantee 6), and disposal is `dispose-research-material` (pt5-061). What may be recorded in a session is not. Needs agreement from `bss-data-management-security`; the law depends on the states (and provinces) of the participants, which are not listed.
-5. **Participants.** Who may take part and how they are recruited; whether `pt.not-permitted.discovery-research-outside-safeguards` (customer discovery research; it replaces the retired `pt.undecided.research-with-non-customers`, fifth open register, pt5-057) applies here too.
+1. **Customer needs and signals.** The graph has Customer feedback & discovery as a source; no context-map row carries anything between it and Product design & UX, in either direction. Whether usability findings that reveal a customer need go to Customer feedback & discovery is not stated.
+2. **Users as an external party.** No external-party row connects the product's users or customers to Product design & UX; every external interface goes through an anti-corruption layer (context map, section 3).
+3. **Privacy safeguards and recording.** Where material is kept is settled (Product Development 15: the product research repository, restricted access, consent, its own retention). How long material is kept is now cited from the schedule entry "Research records" (pt5-064; contract guarantee 6), and disposal is `dispose-research-material` (pt5-061). What may be recorded in a session is not. Needs agreement from `bss-data-management-security`; the law depends on the states (and provinces) of the participants, which are not listed.
+4. **Participants.** Who may take part and how they are recruited; whether `pt.not-permitted.discovery-research-outside-safeguards` (customer discovery research; it replaces the retired `pt.undecided.research-with-non-customers`, fifth open register, pt5-057) applies here too.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/kaizen-and-gemba-walk-organization
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/improvement-walk-host
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/kaizen-and-gemba-walk-organization]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Coaching & Advice, "Team & individual coaching"; Decisions from review, "Who measures and improves the company's own processes, and is there a company-wide quality system?", "Who organizes the kaizen and gemba walks through which teams share process improvements?", "Which Coaching & Advice subdomain organizes the kaizen and gemba walks?")
@@ -39,13 +40,13 @@ The context maps carry the walks to the other three teams: "Team & individual co
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Improvement walk host (`bss:role/improvement-walk-host`).
 - **Contributing:** Self-management coach (`bss:role/self-management-coach`): "Follow-up coaching for teams wishing to adopt an improvement seen on a walk".
 - **Taking part, in `bss:journey/team-process-improvement` stage 4:** Business Support work coordinator (`bss:role/bss-work-coordinator`) and Management Team work coordinator (`mgmt:role/management-work-coordinator`), through each team's own Cross-team improvement sharing.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, secondary **AI-autonomous**; provider **in-house**. Reason given there: "Scheduling, invitations and logistics can run by AI within limits; hosting the walk between teams needs a person." Decided (steward survey, Coaching & Advice 9; FINAL-SET.md, bss-047): the primary mode stays AI-assisted, and `mode_secondary: ai-autonomous` stays, limited to sending invitations and settling logistics for a walk a person set up. A person still hosts and sets up the walk; no AI agent decides what is shown or adopted. The tool design drops "person present" for invitations and keeps review after effect (open question 6, closed).
 
@@ -100,7 +101,7 @@ None by design: a walk deals in teams and their process improvements, and person
 
 ## Open questions
 
-1. Closed (FINAL-SET.md, bss-066): the row is drawn, Business Support Project management to Team & individual coaching, request for a walk, open host service, the same as the Two-way walk rows for the other teams. Still not covered by a source: Coaching & Advice hosts a walk at which its own team is a peer. The like point for a hiring disagreement is parked, not decided (domain map, Decisions from review, 5 December 2026).
+1. Closed (FINAL-SET.md, bss-066): the row is drawn, Business Support Project management to Team & individual coaching, request for a walk, open host service, the same as the Two-way walk rows for the other teams. Still not covered by a source: Coaching & Advice hosts a walk at which its own team is a peer. The like point for the Business Support Team's own disagreement, coaching and TMLU facilitation is settled (domain map, Decisions from review, 7 December 2026; steward survey, Coaching & Advice 6); hosting a walk is not named in it.
 2. Closed (steward survey, Coaching & Advice 9): a team's offer or request starts a walk; no cadence is needed. The four domain maps still say "Who organizes the walks is an open question" in one row and answer it in a later row.
 3. Closed (steward survey, Coaching & Advice 9): a walk is optional.
 4. **The form of a walk for a remote US workforce** (gap, `bss:journey/kaizen-gemba-walk` stage 2).

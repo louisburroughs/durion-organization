@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/tmlu-needs-identification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/tmlu-needs-identification]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/business-support/domain-models/decisions-steward-survey.md (bss-065), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008)]
 ---
@@ -17,12 +18,12 @@ TMLU facilitation, in the Coaching & Advice domain of the Business Support Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/tmlu-facilitator`.
 - Contributing: none recorded on the capability. In `bss:journey/new-member-onboarding` it has a stage of its own (stage 3), whose only role is `bss:role/tmlu-facilitator` (open register 2, bss2-001). `tech:journey/first-tmlu-agreement` lists, in the same stage, the team's own roles for its TMLUs: `tech:role/tmlu-steward` and `tech:role/work-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "A person helps the team surface its real needs; AI helps with structure, prompts and drafting the list the team keeps."
 

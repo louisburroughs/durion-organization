@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/service-level-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/service-level-definition]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -34,14 +35,14 @@ The graph relates the capability to Shared services management in the Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service catalog owner (`bss:role/service-catalog-owner`).
 - **Contributing:** Service demand analyst (`bss:role/service-demand-analyst`): "Service level performance and demand evidence for the review of service levels".
 - **In this journey, stage 4:** the journey map names the Service catalog owner only.
 - **Marking a provisional level agreed:** the Service catalog owner (R-09, bss3-077, The Board, 10 December 2026). This records that a level is in force under its agreement; it is not an approval (Q-111).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Service levels are commitments agreed with providing domains and teams; a person judges and negotiates them, with AI analysing past performance."
 

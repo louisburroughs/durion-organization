@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/graduate-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/onboarding-guide
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/graduate-intake]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; Onboarding & capability assessment; Decisions from review, 5 December 2026, "Is placement in the team part of hiring a Technical Team member?")
@@ -12,7 +13,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition)
   - ontologies/management/domain-models/context-map.md (Technical Team and Talent acquisition)
   - ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/contract/technical-team-placement
   - mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
   - tech:catalog/capability/new-hire-onboarding
@@ -48,14 +49,14 @@ How the two rows meet is not recorded: a graduate is hired and placed in Talent 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Onboarding guide (`tech:role/onboarding-guide`).
 - **Contributing:** Capability assessor (`tech:role/capability-assessor`): "Entry assessment of graduate hires".
-- **In `mgmt:journey/technical-team-placement`, stage 1,** "Identification of the person to place": the stage's roles are the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) and the Talent pathway steward (`tech:role/talent-pathway-steward`). Decided that intake takes no part in that stage (Talent Development 7).
+- **In `mgmt:journey/technical-team-placement`, stage 4,** "Onboarding and capability assessment in the Technical Team": the Onboarding guide, the Capability assessor, the Mentor (`tech:role/mentor`) and the Talent pathway steward. Intake takes no part in stage 1 (Talent Development 7).
 - **In `tech:journey/graduate-intake`, stage 3,** "Graduate intake into onboarding": the Onboarding guide and the Capability assessor.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, secondary mode deterministic; provider **in-house**. Reason given there: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
 
@@ -64,8 +65,6 @@ What an intake record holds, and which steps follow fixed rules, is not recorded
 ## Starts when
 
 - Graduates from universities or the research community are hired for the Technical Team, their placement is decided by the role holder (no further selection), and the Technical Team admits them by consensus, with no comparison (conflict 7; `tech:journey/graduate-intake`, trigger and stage 2, "Placement of the graduates in the Technical Team"; Talent Development 7).
-- The Management graph still uses the capability in stage 1 of `mgmt:journey/technical-team-placement`, "Identification of the person to place"; decided that it takes no part there (Talent Development 7), so the graph is to change.
-
 ## Ends when
 
 Each graduate has entered onboarding with an assessment scheduled and an onboarding guide assigned (`tech:journey/graduate-intake`, outcome; a candidate journey). The welcome and the work in the lab environment are [New-hire onboarding](new-hire-onboarding.md); the assessment itself is [Capability assessment](capability-assessment.md).
@@ -106,7 +105,7 @@ No policy or invariant was written for this capability. The operating model does
 
 ## Used by
 
-- `mgmt:journey/technical-team-placement`, "Placing a person in the Technical Team", stage 1, Identification of the person to place. Decided that intake takes no part in this stage (Talent Development 7); the Management graph is still to change.
+- `mgmt:journey/technical-team-placement`, "Placing a person in the Technical Team", stage 4, Onboarding and capability assessment in the Technical Team, after admission at stage 2 (Talent Development 7).
 - `tech:journey/graduate-intake`, "Bringing graduate hires into the Technical Team", stage 3, Graduate intake into onboarding (not taken through phase 5 yet).
 
 ## Specification

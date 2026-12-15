@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/evidence-handoff
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/evidence-handoff]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -34,13 +35,13 @@ Knowledge acquisition & practitioner research subdomain, Product Ontology domain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
 - Contributing: Catalog steward (`pt:role/catalog-steward`), "intake of evidence and its provenance for the team's approval".
 - In `pt:journey/existing-product-ontology-build`, stage 14, the Domain modeler is also named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: "Packaging evidence with its provenance is routine preparation within set rules; the catalog's approval step is the human check on it." The Catalog steward reviews each handoff after it is made; the review is of the package and its provenance, not of the meaning, which only the catalog's approval decides.
 

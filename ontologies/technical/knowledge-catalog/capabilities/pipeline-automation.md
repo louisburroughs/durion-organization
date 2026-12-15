@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/pipeline-automation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/pipeline-automation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Automation & agent tooling; Delivery Practices & Tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations")
   - ontologies/technical/domain-models/context-map.md (section 1, "Automation & agent tooling | CI/CD practices & pipeline tooling | automation"; section 2, domain coupling)
   - ontologies/technical/domain-models/journey-map.md (Providing agent evaluation tooling; Providing automation for a Product Team's pipeline)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and relations; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and relations; basis "map")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/agent-evaluation-tooling
@@ -18,7 +19,7 @@ sources:
 
 # Pipeline automation
 
-Provides automation that runs in the delivery pipelines Product Teams operate (graph description). It builds the automation and has each release approved; CI/CD practices & pipeline tooling hosts it in pipeline tooling, and each Product Team runs it in its own pipeline.
+Provides agent and automation tools packaged to run as steps in the delivery pipelines Product Teams operate (graph description); the pipeline tooling itself sits in CI/CD practices & pipeline tooling. It builds the automation and has each release approved; CI/CD practices & pipeline tooling hosts it in pipeline tooling, and each Product Team runs it in its own pipeline.
 
 ## Where it sits
 
@@ -31,15 +32,15 @@ The graph relates it to two other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Agent tooling engineer (`tech:role/agent-tooling-engineer`).
 - **Contributing:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`): "Tool-catalog refresh as one of the pipeline automations".
 - **Named in the journey beside it:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`), stage 4 of `tech:journey/agent-evaluation-tooling-release`.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI builds the automation and a role holder approves each release; once adopted it runs as code in teams' pipelines." The graph does not name the role holder; this entry takes the accountable role, the Agent tooling engineer (Open questions 3).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI builds the automation and a role holder approves each release; once adopted it runs as code in teams' pipelines." The graph does not name the role holder; this entry takes the accountable role, the Agent tooling engineer.
 
 ## Starts when
 
@@ -86,13 +87,11 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the automation. When a Product Team runs it in its own pipeline, what passes through stays in the team's product, never here. Which data may be used to test it in a sandbox is not stated (sandbox policy, Not settled).
+None is needed to build the automation. When a Product Team runs it in its own pipeline, what passes through stays in the team's product, never here. Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts are used to test it in a sandbox; no customer or personal data (K-21; AI & Agent Engineering 12).
 
 ## Open questions
 
 1. **Onward route.** The automation reaches a Product Team only through CI/CD practices & pipeline tooling; whether its row "pipeline tooling, CI checks" (to DevOps) carries it is CI/CD practices & pipeline tooling's to say. Needs agreement from `tech-delivery-practices-tooling`.
 2. **A team's request.** `tech:journey/pipeline-automation-request` starts with a Product Team's request, taken in by the Innovation disseminator and the team's Delivery engineer; no context-map row carries it into Automation & agent tooling.
-3. **Approver.** The mode reason says "a role holder approves each release"; this entry takes the accountable role.
-4. **Effect of a failing step.** Settled: a failed automation step is a result reported to the Product Team; the team sets whether a failure stops its own pipeline or release. The step is built so the adopting team can set stop or continue; the Technical Team sets no default that binds (fifth open register, tech5-061, confirmed by The Board, 11 December 2026). This matches ontology checks (Knowledge Engineering 2).
-5. **Tool-catalog refresh.** The graph names the tool-catalog refresh as one of the pipeline automations, but the context map carries it on its own row from MCP tool generation to CI/CD practices & pipeline tooling ("tool-catalog refresh"). Which row and capability hold it is not recorded.
-6. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.
+3. **Tool-catalog refresh.** The graph names the tool-catalog refresh as one of the pipeline automations, but the context map carries it on its own row from MCP tool generation to CI/CD practices & pipeline tooling ("tool-catalog refresh"). Which row and capability hold it is not recorded.
+4. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

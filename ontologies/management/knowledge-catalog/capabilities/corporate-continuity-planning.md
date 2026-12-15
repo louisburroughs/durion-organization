@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/corporate-continuity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/continuity-and-emergency-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-continuity-planning]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
@@ -12,7 +13,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Capital planning to Enterprise risk; section 2, All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 2; Keeping the corporate continuity plan ready, stages 1 and 3; Declaring and coordinating an emergency, stage 3)
   - ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stages 1 and 8)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "map"; roles and journeys)
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
   - mgmt:catalog/capability/supplier-risk-and-exit-planning
   - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
@@ -38,13 +39,13 @@ What sits elsewhere, by the capability's graph edges and recorded decisions:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`; the risk scenarios and supplier exposure the plan addresses).
 - In the journeys that use it, inputs come from the Corporate buyer, the Workplace technology administrator and the Treasurer (*Keeping the corporate continuity plan ready*, stage 1), and from the Site reliability engineer (Product Team; *Assuring backup and recovery*, stage 8).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft and refresh the plan from known dependencies; an accountable role must approve what the corporation commits to.
 
@@ -77,7 +78,6 @@ Not settled; each is an open question:
 
 - Who approves the plan (gap, *Keeping the corporate continuity plan ready*, stage 3).
 - A vendor fails suddenly before the plan addresses it (the supplier-exit journey leads to an emergency declaration).
-- An input reaches the plan over a link no context map records. Supplier risk, backup and recovery requirements, emergency access and a Product Team's recovery results now each have a row (Shared Operations 5 and 8; fourth open register, mgmt4-056).
 
 ## Rules it depends on
 

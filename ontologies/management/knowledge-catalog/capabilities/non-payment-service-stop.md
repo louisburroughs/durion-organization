@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/non-payment-service-stop
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/non-payment-service-stop]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Who decides customer credit and what happens on non-payment?", "Who stops and resumes service on non-payment, and who tells the customer?", "Which subdomains hold customer off-boarding in each team?")
@@ -19,7 +20,7 @@ sources:
   - pt:catalog/contract/account-health-monitoring
   - pt:catalog/contract/customer-off-boarding
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
 ---
@@ -34,12 +35,12 @@ Revenue collection & billing operations subdomain, Finance & Investor Relations 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: none named in the graph. The journey names the Product Team's Customer success partner and Support specialist at stages 4 and 5, to see the stop and, at stage 5, beside the hand-over to off-boarding.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: stopping, resuming and notifying follow payment status by rule; the domain map already describes it as mostly automated. "Mostly" is not defined: which part is not automated is not stated (Open questions 6).
 

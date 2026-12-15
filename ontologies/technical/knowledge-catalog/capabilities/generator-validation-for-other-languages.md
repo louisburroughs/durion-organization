@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/generator-validation-for-other-languages
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/generator-validation-for-other-languages]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, MCP tool generation, "validation of generators for other languages"; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations")
   - ontologies/technical/domain-models/context-map.md (section 2, AI & Agent Engineering shared kernel "Agent, tool, generator, permission mapping"; section 3, Specification bodies; section 4, "MCP tool generation | MCP generators | Out to the team")
   - ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification, stage 3; Validating a generator written in another language)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason, owner and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason, owner and journeys)
   - 'mgmt:rag/organizational-operating-model (section on language independence: "The Technical Team can validate portable generators and mappings")'
   - guidelines/product-ontology/05-contracts-and-tools.md (Language independence, Proposed)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
@@ -31,20 +32,20 @@ Subdomain **MCP tool generation**, in the Technical Team's **AI & Agent Engineer
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`).
 - **Contributing:** none recorded in the graph.
 - **Named in this journey's stage 3** (`tech:journey/mcp-specification-change-uptake`, "Update and validation of the generators"): the MCP generator maintainer.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **deterministic**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Equivalence of two catalogs is a programmable comparison; AI-written test suites and unexplained differences need a role holder's approval." This entry takes the accountable role, the MCP generator maintainer, as that role holder.
 
 ## Starts when
 
 - In `tech:journey/mcp-specification-change-uptake`, stage 3, "Update and validation of the generators", after MCP specification tracking has assessed the change's effect on the generators (stage 2), alongside MCP tool catalog generation, which updates the reference generators. After a change to the MCP specification, every MCP generator in another language is marked not yet validated (decisions-steward-survey, AI & Agent Engineering 4) until it is validated again.
-- In `tech:journey/generator-language-validation`, stages 2 and 3: "A Product Team or the Technical Team offers a generator in another language" (trigger), after intake of the generator and its origin (stage 1).
+- In `tech:journey/generator-language-validation`, stages 2 and 4: "A Product Team or the Technical Team offers a generator in another language" (trigger), after intake of the generator and its origin (stage 1).
 
 ## Ends when
 
@@ -61,7 +62,7 @@ Settled by a domain or context map, the graph (candidate), the operating model, 
 - **Only MCP generators.** It validates only MCP generators written in other languages, not OpenAPI or permissions generation for another technology, which sits with API documentation & contract tooling (decisions-steward-survey, AI & Agent Engineering 4).
 - **A specification change resets the finding.** After a change to the MCP specification, a generator in another language is marked not yet validated (decisions-steward-survey, AI & Agent Engineering 4).
 - **It binds no team.** A finding is advice; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, "Demonstrate, don't police"). The team runs its own generator and owns its catalog (`pt:capability/mcp-catalog-generation`).
-- **Not here:** writing and releasing the reference generators (*MCP tool catalog generation*); tracking the MCP specification (*MCP specification tracking*); recording a recommendation and who adopted it (*Recommendation and adoption register*); telling adopting teams (*Component adoption support*); the licence check of a contributed generator (*Vendor and licence assessment*, with Business Support's open-source licence advice, `tech:journey/generator-language-validation`, stage 4); generating `OpenAPI.yaml` and keeping `permissions.yaml` (API documentation & contract tooling).
+- **Not here:** writing and releasing the reference generators (*MCP tool catalog generation*); tracking the MCP specification (*MCP specification tracking*); recording a recommendation and who adopted it (*Recommendation and adoption register*); telling adopting teams (*Component adoption support*); the licence check of a contributed generator (*Vendor and licence assessment*, with Business Support's open-source licence advice, `tech:journey/generator-language-validation`, stage 3); generating `OpenAPI.yaml` and keeping `permissions.yaml` (API documentation & contract tooling).
 
 Not settled; each is an open question:
 
@@ -78,7 +79,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/mcp-specification-change-uptake`, "Taking up a change to the MCP specification", stage 3, Update and validation of the generators. The specification and contract are written for this journey.
-- Also, in the graph, not taken through phase 5 here: `tech:journey/generator-language-validation` (stages 2 and 3), its home journey.
+- Also, in the graph, not taken through phase 5 here: `tech:journey/generator-language-validation` (stages 2 and 4), its home journey.
 
 ## Specification
 

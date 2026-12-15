@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/profit-share-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/profit-share-allocation]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -37,14 +38,14 @@ It allocates the Management Team's own share only. Each other team allocates its
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team budget steward (`mgmt:role/management-budget-steward`), whose description is "preparing the team's profit-share allocation decision for board approval".
 - Contributing: Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`), "Facilitation of the team's allocation decision before board approval"; Board member (`mgmt:role/board-member`), "Approval by the board as a group of the Management Team's profit-share allocation".
 - In `mgmt:journey/mgmt-profit-share-allocation`, stage 3, the Corporate secretary (`mgmt:role/corporate-secretary`) is a role of the stage in which the allocation goes to the board.
 - The members of the Management Team decide; the graph has no role for a team member as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: "Members decide how their own profit share is used and seek board approval; AI can only model options."
 

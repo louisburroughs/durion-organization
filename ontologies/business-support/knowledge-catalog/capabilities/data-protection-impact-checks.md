@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/data-protection-impact-checks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/data-protection-impact-checks]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/capability/privacy-requirements-publication, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-014)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)"]
 ---
@@ -21,14 +22,14 @@ Inside the domain it draws on the data inventory from Data governance & stewards
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Privacy officer (`bss:role/privacy-officer`). This is the role the journey names at stage 3.
 - Contributing: Data steward (`bss:role/data-steward`), "data inventory and catalog facts behind each check".
 - Contributing: Security risk architect (`bss:role/security-risk-architect`), "security risk view of the planned feature, process or vendor".
 - Beside it at stage 3: the Vendor security liaison (`bss:role/vendor-security-liaison`), accountable for the vendor security side of the same stage. The Recruiting partner liaison (`bss:role/recruiting-partner-liaison`) carries the search and the engagement in the stages around it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, with an AI-assisted secondary mode; **in-house**. "AI can run the check and draft a compliant path; a role approves each result and joins the design for hard cases."
 
@@ -61,13 +62,13 @@ Not settled; each is an open question:
 
 - When a check of a plan (not a vendor) is required rather than optional (open question 2).
 - What follows when a plan or a partner cannot be brought onto a compliant path (open question 3).
-- Which jurisdictions' privacy requirements a check applies; none is published yet (open question 4).
+- Which jurisdictions' privacy requirements a check applies (open question 4).
 
 ## Rules it depends on
 
 - [Privacy requirements are published once, for every team, with help to meet them](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): what a check measures against, and the help that goes with it.
 - [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (Business Support Team, draft): the result of a check on a vendor chooses nobody.
-- Context-map coupling "Data Management & Security → Product Teams: Conformist. Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them" (Business Support context map, section 2). A context-map statement, not yet a catalog rule.
+- Context-map coupling "Data Management & Security → Product Teams: Conformist. Security and privacy policies are non-negotiable. Business Support explains them and helps teams meet them" (Business Support context map, section 2), stated as points 4 and 5 of the privacy requirements policy.
 - No rule in any catalog says when a check must be made. None was written: no domain map, decision or operating-model text states one.
 
 ## Used by
@@ -99,10 +100,10 @@ The Management and Business Support RAG hold research notes on selection and app
 
 ## Open questions
 
-1. **No context-map row carries a request for a check, the description of the plan or the approved result** between Privacy & data protection and a Product Team, Recruiting partner sourcing or Vendor management advice. In the recruiting-partner journey the request and the result move by no agreed message.
+1. For a recruiting partner, decided (open register bss-041): Privacy & data protection sends the privacy check on the row "People Enablement 10", to Procurement before signature; its result is `bss:event/data-protection-impact-checks/privacy-check-result-approved` (bss4-054). Still no context-map row carries a request for a check or its result between Privacy & data protection and a Product Team or Vendor management advice.
 2. **When a check is required rather than optional** (gap in `bss:journey/data-protection-impact-check`, stage 1). Decided for a vendor (Data Management & Security 12): the check comes before the choice. Decided for research and assessment data (Data Management & Security 18): a referral runs alongside and stops nothing. Still open for a planned feature or process. The journey lists the check at stage 3 for every recruiting partner without a condition. The repository's rule is that Business Support enables rather than gates, and that privacy policies are accepted as they are; nothing records which holds for a check.
-3. **What follows when no compliant path is found**, or a partner will not meet a requirement: an exception, not engaging the partner, or something else. Not decided (the same gap as for vendor security, `bss:journey/vendor-security-check`, stage 4).
-4. **No privacy requirement is published yet**, and the jurisdictions in scope are not decided (Privacy requirements publication, open questions), so a check has nothing to measure against today.
+3. **What follows when no compliant path is found** for a planned feature or process. For a recruiting partner it is decided (People Enablement 10; see Exceptions).
+4. **Which jurisdictions' requirements a check applies** is not decided (Privacy requirements publication, open questions); the accepted privacy requirements hold no jurisdiction-specific rule.
 5. **Who describes a recruiting partner's handling of candidate data**: the partner, the Recruiting partner liaison or the team. The external party "Recruiting partners & agencies" is linked to Recruiting partner sourcing and Candidate screening support, not to Privacy & data protection.
 6. **How the check and the vendor security guidance at the same stage relate**: whether one request covers both, and which role gives the team the combined answer. Needs agreement from `bss-procurement-advisory`.
 7. **Whether the personal data inventory is updated after a check of a vendor** (`bss:journey/data-protection-impact-check`, stage 5, does so for a plan; the recruiting-partner journey has no such stage).

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-spend-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-spend-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Decisions from review, "Who owns employee expenses, company cards and financial fraud?")
@@ -32,13 +33,13 @@ Payables subdomain, Finance & Investor Relations domain, Management Team. (A sub
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payables specialist (`mgmt:role/payables-specialist`).
 - Contributing: Financial controller (`mgmt:role/financial-controller`: the per-team books the spend reports agree with); Management Team budget steward (`mgmt:role/management-budget-steward`: receipt of the Management Team's spend against its own budget).
 - On the receiving side, per the journey maps: Team finance steward (Product Team), Team budget steward (Technical Team), Business Support budget steward.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: reports of spend against budget are generated from the books and card data on a schedule.
 

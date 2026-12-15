@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/code-of-conduct-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/code-of-conduct-stewardship]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, code of conduct and conflict-of-interest rule)
@@ -26,12 +27,12 @@ The graph relates the capability to Employment & separation ("use of the code in
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; "Agreement of the code within the Management Team").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "The code states values people must stand behind and be held to; AI helps draft and compare with good practice."
 
@@ -48,13 +49,12 @@ The code, or the change, is decided and in force and has been made known to ever
 Settled by a recorded decision or a map:
 
 - A team applies the code and does not set it; a change a team wants comes to Governance as a change need ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 1 and 2; journey trigger).
-- Investigations measure conduct against the code Governance sets, not against another text (context-map row "Code of conduct").
+- Investigations measure conduct against the code set in Governance, not against another text (context-map row "Code of conduct").
 
 Not settled; each is an open question:
 
 - No code is in force yet. What a team or an investigation does meanwhile is not recorded.
 - The code changes while an investigation is under way.
-- Who decides the code, and whether the board approves it.
 
 ## Rules it depends on
 
@@ -79,7 +79,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. The content of the code is not recorded.
-2. *Settled* (Strategy & Governance 3, with Strategy & Governance 1; Confirmation 16 of the second open register, 10 December 2026): Governance drafts, the Management Team agrees a change by consensus, and it comes into force when Operating procedure documentation publishes it; the code is not in the board's reserved set. The graph gives the CEO "Agreement of the code within the Management Team"; it is not on Governance's CEO/CTO list. `mgmt.undecided.code-of-conduct-decision-authority` is retired.
+2. *Settled* (Strategy & Governance 3, with Strategy & Governance 1; Confirmation 16 of the second open register, 10 December 2026): the change is drafted in Governance, the Management Team agrees a change by consensus, and it comes into force when Operating procedure documentation publishes it; the code is not in the board's reserved set. The graph gives the CEO "Agreement of the code within the Management Team"; it is not on Governance's CEO/CTO list. `mgmt.undecided.code-of-conduct-decision-authority` is retired.
 3. What a team or an investigation does while no code is in force, and which text applies when the code changes during an investigation.
 4. How Compliance's legal obligations reach the code: the graph has the edge, no context-map row from Compliance to Governance carries it.
 5. How the code reaches Business Support's People-practice training & materials: the Business Support row for the code names Consensus decisions & escalation only.

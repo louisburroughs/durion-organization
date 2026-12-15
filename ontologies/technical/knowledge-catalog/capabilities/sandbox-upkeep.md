@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/sandbox-upkeep
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/sandbox-upkeep]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Tools-development sandboxes; scope decision "Production operations"; Decisions from review, "Lab environments" and "How far do legal holds and the retention schedule reach?")
@@ -33,13 +34,13 @@ Tools-development sandboxes subdomain, Experimentation & Innovation domain, Tech
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Sandbox steward (`tech:role/sandbox-steward`).
 - Contributing: Technology researcher (`tech:role/technology-researcher`; notice of sandboxes no longer needed after experiments end).
 - In the journey *Retiring agent tooling or a generator* (`tech:journey/agent-tooling-retirement`, stage 5), the Sandbox steward is named with the Records manager (`bss:role/records-manager`, Business Support Team), who acts in Retention schedule management, not here.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards. Where the limits come from is decided: the Technical Team agrees them by consensus, on a proposal from Tools-development sandboxes, inside Business Support's security policies and the risk appetite approved by the board of directors, and a person reviews the unattended work afterwards (steward survey decision, Experimentation & Innovation 1). The Board set the limits on 10 December 2026 (P-76, tech3-059): with no person present, AI may apply security patches and minor updates, rebuild a sandbox from its recorded definition and retire a sandbox idle for 30 days with nothing linked, all within a monthly spending cap, and a person reviews afterwards. No figure for the cap is decided (Open questions, 2).
 
@@ -95,7 +96,7 @@ Not settled by any recorded decision; each is an open question:
 ## Open questions
 
 1. **Settled** (steward survey decision, Experimentation & Innovation 1; open register, tech-047): records still to be kept move to a record store in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention and, where personal data is in it, as a restricted store; the withdraw operation of this capability outputs the records to that subdomain, and the sandbox is retired. How the move is recorded is the record of upkeep.
-2. **Settled in part** (same decision; The Board, P-76, tech3-059, 10 December 2026): the limits are patches and minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap, reviewed afterwards. *Settled* (fourth open register, 11 December 2026): the cap is 10% of the sandbox line (The Board, P-23), and the line is set in the Technical Team's operating budget by consensus with it (tech4-067). *Settled* (The Board, P-19, fifth open register): the team sets the line's amount by consensus at its first operating budget; no figure is set now. Open: the amount itself, set at the first operating budget, and how it reaches Tools-development sandboxes from Team budget & profit-share allocation (no context-map row). The deterministic secondary mode is not tied to any part of the work.
+2. **Settled in part** (same decision; The Board, P-76, tech3-059, 10 December 2026): the limits are patches and minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap, reviewed afterwards. *Settled* (fourth open register, 11 December 2026): the cap is 10% of the sandbox line (The Board, P-23), and the line is set in the Technical Team's operating budget by consensus with it (tech4-067). *Settled* (The Board, P-19, fifth open register): the team sets the line's amount by consensus at its first operating budget; no figure is set now. Open: the amount itself, set at the first operating budget; it reaches Tools-development sandboxes on the row from Team budget & profit-share allocation (tech5-048). The deterministic secondary mode is not tied to any part of the work.
 3. How the notice that a sandbox is no longer needed reaches this capability. In this journey the retirement of the tooling is agreed in Consensus decisions & escalation and withdrawn in Reusable frameworks & components (Architecture & Standards); the tooling is kept in Automation & agent tooling or MCP tool generation (AI & Agent Engineering). No context-map row carries any of these to Tools-development sandboxes.
 4. How the retention schedule and legal holds reach Tools-development sandboxes: no context-map row carries them from Records management & retention (Business Support) to the Technical Team (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). The journey map names the hand-over ("Leads to: bss Records management & retention: retention rules for sandbox records").
 5. Which contents of a sandbox count as records, and which may be discarded with the sandbox as working material. *Settled* (The Board, P-71 and P-24): write-ups and agent logs are records, with set periods; the recorded definition and change history, upkeep and isolation records, access and read logs and spending records are records too, with no period set yet; synthetic test data and build outputs are deleted at retirement. *Settled* (The Board, P-20, fifth open register): nothing of the kinds P-24 adds is disposed of until the research on spending records (tech5-077) returns. Open: one period for each kind, which The Board sets once that research returns (needs evidence, tech4-091, tech5-077).

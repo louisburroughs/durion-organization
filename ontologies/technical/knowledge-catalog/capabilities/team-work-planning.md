@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/team-work-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/team-work-planning]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -45,13 +46,13 @@ The Technical Team context map says the five Team Management subdomains have no 
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`tech:role/work-coordinator`).
 - **Contributing:** none is recorded on the capability.
 - **In `tech:journey/membership-adjustment-after-transfer`, stage 5:** the stage's roles are the Work coordinator, the Membership coordinator (`tech:role/membership-coordinator`) and the Talent pathway steward (`tech:role/talent-pathway-steward`); the stage also uses Staffing needs planning, to which the Work coordinator contributes the "Workload view from the team's planned work" (graph).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates."
 
@@ -100,7 +101,7 @@ One rule in the Technical Team's catalog governs this capability: [`scouted-work
 ## Used by
 
 - `tech:journey/membership-adjustment-after-transfer`, "Adjusting membership after a member is selected by another team", stage 5, Replanning of work, mentor capacity and staffing.
-- Other journeys in the graph, not taken through phase 5 for this capability: `tech:journey/team-work-planning-cycle` (stages 1, 2 and 6), `tech:journey/mandatory-change-work-planning` (1, 3), `tech:journey/first-tmlu-agreement` (5), `tech:journey/long-absence-cover` (5), `tech:journey/member-resignation` (6), `tech:journey/staffing-plan-review` (2), `tech:journey/research-agenda-cycle` (5), `tech:journey/innovation-intake-and-experiment` (3), `tech:journey/sandbox-lifecycle` (1), `tech:journey/ontology-practice-assessment` (4), `tech:journey/team-consensus-decision` (5), `tech:journey/unresolved-issue-escalation` (4), `tech:journey/team-risk-reporting` (4), `tech:journey/operating-budget-cycle` (1), `tech:journey/budget-tracking-and-adjustment` (3), `tech:journey/team-process-improvement` (3). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+- Other journeys in the graph, not taken through phase 5 for this capability: `tech:journey/team-work-planning-cycle` (stages 1, 2 and 6), `tech:journey/mandatory-change-work-planning` (1, 3), `tech:journey/first-tmlu-agreement` (5), `tech:journey/long-absence-cover` (5), `tech:journey/member-resignation` (6), `tech:journey/staffing-plan-review` (2), `tech:journey/research-agenda-cycle` (5), `tech:journey/innovation-intake-and-experiment` (3), `tech:journey/sandbox-lifecycle` (1), `tech:journey/ontology-practice-assessment` (4), `tech:journey/team-consensus-decision` (5), `tech:journey/unresolved-issue-escalation` (4), `tech:journey/team-risk-reporting` (4), `tech:journey/operating-budget-cycle` (1), `tech:journey/budget-tracking-and-adjustment` (3), `tech:journey/team-process-improvement` (3); in the Management graph, `mgmt:journey/service-performance-review` (4). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification
 

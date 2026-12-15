@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/rule-classification-and-state-modeling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/rule-classification-and-state-modeling]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -24,8 +25,6 @@ sources:
 
 Classifying each rule found by its kind, separating business meaning from technical choice, and drafting the product's policies, invariants and state models for approval.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`). The subdomain says where the responsibility sits; it does not act.
@@ -39,12 +38,12 @@ The graph relates the capability to four other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Catalog steward (`pt:role/catalog-steward`).
 - **Contributing:** Domain modeler (`pt:role/domain-modeler`; "Lifecycles and states in the domain model"); Practitioner researcher (`pt:role/practitioner-researcher`; "Evidence behind external constraints and invariants"); Product engineer (`pt:role/product-engineer`; "Separation of technical choices from business rules").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can classify rules and draft policies, invariants and state models; separating business meaning from technical choice needs a person's review of each draft."
 
@@ -85,6 +84,7 @@ Not settled; each is an open question:
 - [Every rule of the product is classified by its kind, and technical choices are kept apart from business meaning](../policies/rules-classified-by-kind.md) (Product Team, draft, application policy): written with this entry, from the operating model and guide 3.
 - [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft): drafts and evidence are not rules until approved.
 - [The catalog is updated before the product's behaviour changes](../policies/catalog-updated-before-behavior-changes.md) (Product Team, draft): point 3, "Meaning, not every fix", is the line between a business rule and an implementation matter.
+- Approved engineering principles EP-DOM-06, EP-DOM-08, EP-DOM-09, EP-DOM-10, EP-DOM-13 and EP-DOM-14 ([engineering-principles-domain-modelling.md](../../../technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), Technical Team).
 
 It also rests on guide 8, step 16 (how-to guidance): a state model gives "states, allowed transitions, guards, and who or what triggers each transition", and describes "meaning, not the enum that implements it".
 

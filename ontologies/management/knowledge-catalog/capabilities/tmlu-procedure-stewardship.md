@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/tmlu-procedure-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/tmlu-procedure-stewardship]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Employment & separation; Team Management; Decisions from review, "Who owns the TMLU procedures?"; open question 2)
@@ -10,7 +11,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md (Management Team, TMLU facilitation)
   - ontologies/technical/domain-models/journey-map.md (tech:journey/first-tmlu-agreement, stage 4)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/termination-tmlu-custody)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
   - mgmt:rag/organizational-operating-model
@@ -30,13 +31,13 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Corporate secretary (`mgmt:role/corporate-secretary`; safekeeping of the original TMLUs for termination cases); Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`; use of the procedures in the Management Team's own TMLUs and hand-over of originals for termination cases, added to stage 2 of `mgmt:journey/termination-tmlu-custody` by open register 2, mgmt2-065).
 - On the other side: the TMLU facilitator (Business Support Team) receives the procedures; each team's TMLU steward keeps the team's own records.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can draft procedure updates for approval; holding confidential originals is rule-based custody with restricted access.
 
@@ -60,7 +61,7 @@ Settled by the sources:
 - A newly agreed TMLU that is in no termination case is kept by the team; Governance holds no original and no copy of it ([policy](../policies/tmlu-procedures-and-originals-sit-in-governance.md), point 4).
 - A drafted change to the procedures is not in force until the Management Team has agreed it and it is published through Operating procedure documentation (Strategy & Governance 3).
 - The content of an original is supplied to Employment & separation for the termination case and to nobody else (context-map row; the only row that carries originals).
-- Until the full procedures are published, Governance issues interim TMLU procedures now; TMLUs may be negotiated and facilitated meanwhile, and facilitation is not blocked (Strategy & Governance 4).
+- Until the full procedures are published, interim TMLU procedures are issued in Governance now; TMLUs may be negotiated and facilitated meanwhile, and facilitation is not blocked (Strategy & Governance 4).
 - Under the interim procedures, a negotiated TMLU becomes agreed when the member and the colleagues affected agree it and the team confirms it by consensus. A facilitation that ends without agreement ends as one, with conflict coaching as the next step. In a team being rebuilt, the formed members hold the team's side, and TMLUs are agreed before hiring returns to the team (Strategy & Governance 4).
 
 Settled by open register 2 (10 December 2026, mgmt2-065, Board answer 10):
@@ -68,8 +69,8 @@ Settled by open register 2 (10 December 2026, mgmt2-065, Board answer 10):
 - **A Management Team member's original** passes to Governance by the same route as the other teams: only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, in one hand-over from `mgmt:capability/member-tmlu-record-keeping` (Responsibilities & TMLUs) on the row "Responsibilities & TMLUs -> Governance: the original Management TMLU record when a termination case opens (the team keeps a copy)". The team keeps a copy and records only the fact of the hand-over. Governance is a subdomain of the Management Team, not a team: the Management Team keeps both the copy and the original.
 - **The record is never kept by the person it concerns.** Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original. Who covers the role is a role question and stays open.
 - A Technical Team member's original passes the same way (Technical Team Management 10; Management context map, row Technical Team -> Governance).
-- **Every team keeps its own originals** (Confirmation 2 of the second open register, The Board, 10 December 2026): Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it; Product Teams and Business Support follow the same rule. `mgmt.undecided.original-tmlu-custody-transfer` is no longer raised.
-- **No routine request for an original** (The Board, second confirmation cycle, C-01; Q-036): the member is told when a termination case starts; Employment & separation then tells the team, in its own message and without the grounds, that the original is to be handed to Governance. Governance follows up only if the original does not arrive, after the member has been told, naming no grounds.
+- **Every team keeps its own originals** (Confirmation 2 of the second open register, The Board, 10 December 2026): an original comes to Governance only when a termination case starts, from the member's team, and the person covering the governance role stores it; Product Teams and Business Support follow the same rule. `mgmt.undecided.original-tmlu-custody-transfer` is no longer raised.
+- **No routine request for an original** (The Board, second confirmation cycle, C-01; Q-036): the member is told when a termination case starts; Employment & separation then tells the team, in its own message and without the grounds, that the original is to be handed to Governance. a follow-up is made from Governance only if the original does not arrive, after the member has been told, naming no grounds.
 - **The team keeps a marked copy** (Q-033): marked as a copy, with the fact and date of the hand-over; Governance holds the original only, and a copy is never taken in its place.
 - **The procedures are published once and sent to each consumer** (Q-050, Q-051 option B): TMLU facilitation, Business Support's Responsibilities & TMLUs and the Management Team's Responsibilities & TMLUs receive the one event.
 
@@ -85,7 +86,7 @@ Not settled; each is an open question:
 - [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team, draft; the Technical domain map states the same for its team).
 - [TMLU facilitation supports the process and holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md) (Business Support Team, draft).
 - [Only the Management Team ends employment](../invariants/only-management-ends-employment.md) (Management Team, draft): the case an original is held for.
-- The retention schedule and legal holds reach "the records each team keeps itself" and everything Durion holds (Management domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"); Records management & retention (Business Support Team) sets the rules. No catalog entry states them yet.
+- The retention schedule and legal holds reach "the records each team keeps itself" and everything Durion holds (Management domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"); The rules are set in Records management & retention (Business Support Team): [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team).
 
 ## Used by
 

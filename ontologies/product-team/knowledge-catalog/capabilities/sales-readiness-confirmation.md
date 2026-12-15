@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/sales-readiness-confirmation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/sales-readiness-confirmation]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
@@ -19,7 +20,7 @@ sources:
 
 # Sales readiness confirmation
 
-Confirms, explicitly and for the launch of a release, that sales is ready to sell it. The billing setup is a condition: for a launch that sells, the hand-over of the agreed prices and plans must have been accepted by Revenue collection & billing operations before sales readiness is confirmed (open register pt-109, 9 December 2026). **Candidate capability** (`props.status: candidate`), new with that decision. Nothing in this entry is agreed until its steward approves it.
+Confirms, explicitly and for the launch of a release, that sales is ready to sell it. The billing setup is a condition: for a launch that sells, the hand-over of the agreed prices and plans must have been accepted by Revenue collection & billing operations before sales readiness is confirmed (open register pt-109, 9 December 2026). **Candidate capability** (`props.status: candidate`), new with that decision.
 
 ## Where it sits
 
@@ -32,6 +33,8 @@ Accountable role confirmed by The Board on 9 December 2026 (point 18).
 - Accountable: Account executive (`pt:role/account-executive`). This is now the role's only part in a launch: its older `relates_to` edge to Product launch coordination ("Sales readiness for the release") is removed (open register 2 pt2-003).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Mode: AI-assisted. Provider: in-house. Confirmed by The Board on 9 December 2026 (point 18); realization left to Component sourcing. Mode reason: "Sales readiness is a person's explicit confirmation that the team can sell the release; AI tracks the checklist of conditions (agreed plans and prices, accepted billing hand-over, approved material) and drafts nothing that stands as the confirmation." Component sourcing has not yet reviewed a realization.
 

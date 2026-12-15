@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-experience-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-experience-design]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -20,8 +21,6 @@ sources:
 
 Designing the intended experience of a customer across onboarding, support, account reviews and renewal, and keeping a plan for improving it (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Customer success & accounts**, in the Product Team's **Customer Experience** domain (`pt:subdomain/customer-success-accounts`): "Keeping customers successful, renewals and expansion" (domain map). (A subdomain says where the responsibility lives; it does not act.)
@@ -35,13 +34,13 @@ The Customer Experience domain is a shared kernel (context map, section 2: "Cust
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Customer success partner (`pt:role/customer-success-partner`).
 - **Contributing:** Customer insight steward (`pt:role/customer-insight-steward`), "Customer needs and signals the design responds to"; Product designer (`pt:role/product-designer`), "Consistency of the in-product experience with the customer experience"; Onboarding specialist (`pt:role/onboarding-specialist`), "Onboarding part of the designed experience".
 - Named on journey stages: Consensus facilitator (`pt:role/consensus-facilitator`), on the team's agreement of the design and plan (`pt:journey/customer-experience-design`, stage 4, through Consensus decision-making).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-assisted; **provider** in-house. Reason given: "Designing the intended experience and its improvement plan is a judgement the team agrees by consensus, with AI drafting and analysing."
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/new-venture-authorization
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/new-venture-authorization]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture)
   - ontologies/product-team/domain-models/domain-map.md (New product & ontology proposals)
   - ontologies/product-team/domain-models/context-map.md (design rule 4; section 4, Management Team)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:rag/organizational-operating-model
   - mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
   - mgmt:catalog/capability/consensus-decision-making
@@ -29,13 +30,13 @@ Product portfolio management subdomain, Strategy & Governance domain, Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`), "Strategic fit of the proposed venture"; Chief technology officer (`mgmt:role/chief-technology-officer`), "Technical feasibility of the proposed product or ontology".
 - On the other side: Venture proposer (`pt:role/venture-proposer`, Product Team), which submits the proposal and receives the decision.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Committing capital and people to a new venture is an accountable decision; AI evaluates the proposal and its assumptions."
 
@@ -58,12 +59,12 @@ Settled by the maps or by recorded decisions:
 - While the Management Team has not reached consensus, the proposal is neither authorized nor declined ([Consensus decision-making (common)](common-consensus-decision-making.md), guarantee 3: a matter without consensus stays undecided). The Management Team's own deadlocks go first to Business Support's coaching and then to the CEO or the CTO (Management domain map, Decisions from review).
 - **Two envelopes, in two steps** (The Board, C-08, 11 December 2026, replacing "authorizing a venture sets no funding envelope"): Capital planning sets the funding envelope for the whole portfolio, the capital available for ventures and any conditions on its use ([Capital allocation](capital-allocation.md)). Product portfolio management sets each venture's envelope (amount, time box and milestones) within it at the investment decision (P-56). A venture envelope that would go beyond the portfolio envelope or its conditions goes back to Capital planning first. The venture envelope then travels from Product portfolio management as the precondition of first-member choice and the first budget.
 - **No company-wide figures** (The Board, P-36, 11 December 2026): the envelope, time box and milestones are set per venture when it is authorized. Unless the authorization says otherwise, a review (never automatic closure) opens when losses exceed the envelope for two consecutive quarters, or a milestone is missed by more than one quarter. The figures are Proposals, not checked against any Durion number.
+- A member of the Management Team with a personal stake in the proposal declares it and stands aside under Governance's conflict-of-interest rule ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8; P-40 on what standing aside covers).
 
 Not settled; each is an open question:
 
 - What a proposal is judged on.
 - A proposal that does not follow the corporate themes and goals.
-- A member of the Management Team with a personal stake in the proposal.
 - A proposal authorized in part, with conditions, or sent back for more work.
 - A decision that is later revisited, or an authorized venture that is never funded.
 
@@ -72,7 +73,7 @@ Not settled; each is an open question:
 - [Authorizing a new venture is reserved to the Management Team](../policies/venture-authorization-reserved-to-the-management-team.md) (draft).
 - [Consensus, not voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team catalog), as the common consensus slot applies it to every team.
 - The corporate themes and goals the strategic fit is judged against: [Strategic theme setting](strategic-theme-setting.md) (draft).
-- Governance's conflict-of-interest rule, which every team applies: not recorded in any catalog.
+- Governance's conflict-of-interest rule, which every team applies ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8: the member with the stake declares it and stands aside; P-40 on what standing aside covers); its text is not yet published.
 
 ## Used by
 
@@ -95,7 +96,6 @@ Not settled; each is an open question:
 4. Settled (Strategy & Governance 12): a proposal from any team carries all three parts, a proposed ontology included. No context-map row carries a proposal from the Technical or Management Team.
 5. **Team capacity needs.** The graph relates this capability to Talent acquisition as "destination of team capacity needs", and the context map has a row "Team capacity needs" from Product portfolio management to Talent acquisition. The journey first uses Human Resources capabilities at stage 5, with Venture establishment. Whether the authorization itself sends capacity needs, or only the establishment does, is not recorded; no such output is written here.
 6. **Conditions, partial authorization and return for rework.** Only "authorized" and "declined with reasons" are recorded.
-7. **A personal stake.** How a Management Team member's stake in a proposal (for example a member who proposed it) changes the decision depends on Governance's conflict-of-interest rule, which is not recorded.
-8. **What happens after a decline.** A declined proposal ends "declined" (Strategy & Governance 12). Whether it may be submitted again, and whether the proposing team can contest the decision, is not recorded. The decision must not become a routine gate on a team's own product: it concerns a new venture only.
-9. **What "venture" and "venture proposal" mean** and what a proposal must contain. Neither term is in a glossary.
-10. Role question, parked: who holds the Portfolio steward role (Management domain map, open question 7).
+7. **What happens after a decline.** A declined proposal ends "declined" (Strategy & Governance 12). Whether it may be submitted again, and whether the proposing team can contest the decision, is not recorded. The decision must not become a routine gate on a team's own product: it concerns a new venture only.
+8. **What "venture" and "venture proposal" mean** and what a proposal must contain. Neither term is in a glossary.
+9. Role question, parked: who holds the Portfolio steward role (Management domain map, open question 7).

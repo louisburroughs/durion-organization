@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/post-incident-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/post-incident-review]
 sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
@@ -31,13 +32,13 @@ The graph relates it to Security policy & risk, "destination of lessons for poli
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security incident responder (`bss:role/security-incident-responder`).
 - Contributing: Security risk architect (`bss:role/security-risk-architect`), "Feeding of lessons into policy and risk assessment".
 - For a product incident, the Product Team's Incident coordinator (`pt:role/incident-coordinator`) in a joint review (`pt:journey/security-incident-product-side`, stage 7, "Joint post-incident review").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-led and human-approved. Provider: in-house. Reason: "AI can build the timeline and draft lessons; a role approves findings with the affected team before they change policy."
 
@@ -63,7 +64,7 @@ Settled by a recorded source:
 ## Rules it depends on
 
 - [Security incidents are coordinated in Business Support below the level of a declared emergency](../policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft).
-- Security policies set in Security policy & risk ("Operations enforce the policies", context-map row). None is written as a catalog policy.
+- Security policies set in Security policy & risk ("Operations enforce the policies", context-map row; [Security policies are published once, for every team](../policies/security-policies-published-once-for-every-team.md)).
 - No rule on what a review must cover, how soon it must be held, or how long its record is kept is recorded.
 
 ## Used by

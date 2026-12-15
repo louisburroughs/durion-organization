@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/calculated-allocation-confirmation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/calculated-allocation-confirmation]
 sources:
   - "ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting: profit participation rules Business Support applies)"
   - ontologies/management/domain-models/context-map.md (Business Support Team and Accounting & financial reporting, profit participation rules and calculated allocations)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/profit-participation-determination, stage 3)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability)
   - mgmt:catalog/capability/profit-participation-rule-setting
   - mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
@@ -34,12 +35,12 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`) (The Board, 9 December 2026: open register confirmations, point 3). The role itself is a candidate and not agreed.
 - Business Support's Profit participation calculator reviews and returns the calculated allocation; it does not confirm.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with secondary mode deterministic. Provider: in-house (open register item bss-027, confirmed 9 December 2026). A person in Accounting & financial reporting confirms before the figures issue; the comparison of the calculated figures with the books can run by rule.
 

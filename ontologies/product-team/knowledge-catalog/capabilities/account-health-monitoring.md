@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/account-health-monitoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/account-health-monitoring]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer success & accounts; Decisions from review, non-payment)
@@ -31,13 +32,13 @@ Customer success & accounts subdomain, Customer Experience domain, Product Team:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer success partner (`pt:role/customer-success-partner`).
 - Contributing: Support specialist (`pt:role/support-specialist`): "Support history of the account as a health signal".
 - In *Reviewing product health and continuity*, stage 1, the Continuity steward collects health signals beside it; in *Recovering an at-risk account*, stage 1, the Business analyst works beside it. The graph gives neither role an edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous (secondary: deterministic). Provider: in-house. Reason given in the graph: scoring accounts from usage and support signals and flagging those at risk needs no person per case; a role reviews the flags.
 
@@ -57,7 +58,7 @@ For each reading: the account's health is recorded from the signals available, a
 
 Settled by the sources:
 
-- An account's service has been stopped for non-payment. The account's health shows it, and the team takes no step on billing: Revenue collection & billing operations stops and resumes service and tells the customer; "the Product Team does not act but can see what has happened to its customers" (domain map, Decisions from review; [subscription fees rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md)).
+- An account's service has been stopped for non-payment. The account's health shows it, and the team takes no step on billing: service is stopped and resumed, and the customer told, in Revenue collection & billing operations; "the Product Team does not act but can see what has happened to its customers" (domain map, Decisions from review; [subscription fees rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md)).
 - A flag is treated as a decision on the account. It is not: renewal, expansion, a credit or refund, recovery actions and off-boarding each sit in their own capability with their own approvals (graph; *Recovering an at-risk account*, stages 2 to 4).
 - Account health is asked for as the product's health. It is not: the health judgement of the product is the Continuity steward's, in Product health assessment (`pt:catalog/contract/product-health-assessment`; glossary, *Health judgement*).
 

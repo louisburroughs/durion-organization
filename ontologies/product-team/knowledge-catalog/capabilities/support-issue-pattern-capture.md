@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/support-issue-pattern-capture
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/support-issue-pattern-capture]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support and Customer feedback & discovery)
@@ -34,13 +35,13 @@ In *Checking the ontology before a release* the recurring questions are also wan
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Customer insight steward (`pt:role/customer-insight-steward`): "Agreement on the form of recorded patterns for feedback analysis".
 - In the journeys, beside it: the Education content author (help-content gaps, *Resolving a customer support request*, stage 6; training need, *Designing and delivering customer training*, stage 1), the Catalog steward (*Correcting a wrong catalog entry*, stage 1) and the Domain modeler and Catalog steward (*Checking the ontology before a release*, stage 5). None of them has an edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: "Tagging and clustering recurring questions and complaints is classification AI can do unattended, with outcomes reviewed in feedback and discovery." Which role reviews, and how, is not recorded (open question 3).
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/ontology-bundle-setup
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/ontology-bundle-setup]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -38,13 +39,12 @@ The graph relates the capability to four other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Catalog steward (`pt:role/catalog-steward`).
-- Contributing: Domain modeler (`pt:role/domain-modeler`; "Domain list the stewardship follows"); Contract and tool curator (`pt:role/contract-and-tool-curator`; "Use of the prefix in contracts, tools and graph ids").
-- In `pt:journey/existing-product-ontology-build`, stage 4, the Consensus facilitator (`pt:role/consensus-facilitator`) and the TMLU steward (`pt:role/tmlu-steward`) are also named.
+- Contributing: Domain modeler (`pt:role/domain-modeler`; "Domain list the stewardship follows"); Contract and tool curator (`pt:role/contract-and-tool-curator`; "Use of the prefix in contracts, tools and graph ids"); Consensus facilitator (`pt:role/consensus-facilitator`; "runs the consensus on the bundle setup (R-15)"); TMLU steward (`pt:role/tmlu-steward`; "allocates each domain's stewardship (R-15)").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Name, permanent prefix, licence, stewards and decision rights are one-time team decisions; AI and templates produce the bundle files around them."
 

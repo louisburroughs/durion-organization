@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/stopped-service-customer-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/stopped-service-customer-handling]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml (description, mode, mode reason, relates_to and role edges)
@@ -29,13 +30,13 @@ Customer support subdomain, Customer Experience domain, Product Team: "Answering
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Follow-up with the account whose service has stopped".
 - In `mgmt:journey/non-payment-stop-and-resume`, stage 4, both roles are named; the Billing operations specialist (`mgmt:role/billing-operations-specialist`, Management Team) is named beside them at stage 1 of `pt:journey/stopped-service-enquiry`, on the billing side.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: "Answers come from the billing status the team can see and a fixed path to restoration; disputes escalate to a person." So answers are given without a person approving each one; the Support specialist reviews afterwards (*Proposed*: the graph names no reviewer; the accountable role is taken).
 
@@ -51,8 +52,8 @@ The customer knows why service stopped and how to restore it, and customer succe
 
 Settled by the sources:
 
-- The customer asks the team to resume service without payment, to waive the stop, or to pay later on credit. Not done here: Revenue collection & billing operations stops and resumes service and tells the customer, and there is no customer credit ([subscription fees rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md), points 1, 3 and 4).
-- The customer disputes the stop or the charge. A person, the Support specialist, takes the case (graph mode reason, "disputes escalate to a person"), and a dispute of the stop is sent to Revenue collection & billing operations, which decides it (steward survey, Finance & Investor Relations 6).
+- The customer asks the team to resume service without payment, to waive the stop, or to pay later on credit. Not done here: service is stopped and resumed, and the customer told, in Revenue collection & billing operations, and there is no customer credit ([subscription fees rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md), points 1, 3 and 4).
+- The customer disputes the stop or the charge. A person, the Support specialist, takes the case (graph mode reason, "disputes escalate to a person"), and a dispute of the stop is sent to Revenue collection & billing operations, where it is decided (steward survey, Finance & Investor Relations 6).
 - Service has been resumed. The customer who asks is told so from the status; the team resumed nothing.
 - The customer has paid and service is not yet resumed. The status shows "paid, resumption pending" and the customer is told so; a resumption still pending after a set time is an incident for Revenue collection & billing operations (Finance & Investor Relations 6).
 - A subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded (Finance & Investor Relations 6). The period is set as draft: 90 days after the stop, with reminders at 30 and 60 days (open register 3, P-34, The Board, 10 December 2026; needs evidence), and the customer is told that rule (open register 4, pt4-022); no exact end date is told that billing has not shown the team.

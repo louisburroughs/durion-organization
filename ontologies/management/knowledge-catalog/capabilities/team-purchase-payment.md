@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-purchase-payment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-purchase-payment]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Governance, the limits; Decisions from review, "Who runs workplace technology and buys for the corporation?"; Responsibilities confirmed in review)
@@ -13,7 +14,7 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Payment run, Delegated limits, Supplier, Purchase for payment)
   - mgmt:catalog/contract/payment-run-planning
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
@@ -33,13 +34,13 @@ Payables subdomain, Finance & Investor Relations domain, Management Team. (A sub
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payables specialist (`mgmt:role/payables-specialist`).
-- Contributing: Treasurer (scheduling and release of the payment runs).
+- Contributing: none named in the graph.
 - In `bss:journey/operating-budget-cycle`, stage 3 names the Business Support budget steward and the Payables specialist.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the team has already decided within its limit; checking the limit and paying in the approved run is a rule.
 
@@ -47,7 +48,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: t
 
 A team passes on a purchase it has made within its limits, for payment (context map: "Purchases the team has made within its limits, for payment", into the Management Team).
 
-In `bss:journey/operating-budget-cycle`, stage 3 ("Spending within the budget"), it is used when the Business Support Team has made a purchase from its operating budget. The Business Support Team places its own orders and confirms them against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). The graph and the context-map row still name Product Teams only; the Technical Team's and the Management Team's own purchases stay open (Open questions 1).
+In `bss:journey/operating-budget-cycle`, stage 3 ("Spending within the budget"), it is used when the Business Support Team has made a purchase from its operating budget. The Business Support Team places its own orders and confirms them against its operating budget, as a Product Team does, and Payables pays (Business Support decision Team Management 12). The context-map row still names Product Teams only; the Management Team's own purchases are settled (mgmt5-005) and the Technical Team's stay open (Open questions 1).
 
 ## Ends when
 
@@ -103,7 +104,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 2. **Above the limit: settled** (Product Team Finance 11; second confirmation cycle, Q-024 and C-15, 10 December 2026). Above a limit the team may plan the item but the Management Team decides it, in Governance (`mgmt:capability/above-limit-purchase-decision`, a recorded exception that never changes the limit). The purchase is paid here only when that recorded decision comes with it; Payables never weighs the purchase. Without it the contract stops on `mgmt.not-ready.above-limit-purchase-not-decided`, which replaces the retired `mgmt.undecided.team-purchase-above-limit`. Still open: what the check uses while the limits have no values.
 3. What a team hands over with a purchase (the supplier, the amount, the budget it is charged to), and how the supplier's invoice reaches Payables and is matched to it.
 4. Whether receipt of what was bought is confirmed before payment, and by whom.
-5. **Release: settled.** Treasury controls administration releases the run, by a role separate from scheduling and paying (Finance & Investor Relations 4). The graph's contributor "Treasurer (scheduling and release of the payment runs)" spans two capabilities that now need separate roles. Settled too: a purchase is paid only once it has cleared its security, privacy and sanctions checks (Finance & Investor Relations other 18); how that clearance reaches Payables for a team's own purchase is open.
+5. **Release: settled.** Treasury controls administration releases the run, by a role separate from scheduling and paying (Finance & Investor Relations 4). Settled too: a purchase is paid only once it has cleared its security, privacy and sanctions checks (Finance & Investor Relations other 18); how that clearance reaches Payables for a team's own purchase is open.
 6. What the team is told about a payment, and when. **Settled:** supplier spend is in the spend report (Finance & Investor Relations 1).
 - **At a product's end (settled):** product retirement execution in the Product Team ends the team's vendors and hands their final invoices to Payables, which pays them here (Finance & Investor Relations 8).
 7. Outside rules on paying suppliers (for example information returns for payments to individuals; US federal, then Canada) have no source in the RAG.

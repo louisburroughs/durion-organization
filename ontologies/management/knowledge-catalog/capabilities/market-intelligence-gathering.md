@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/market-intelligence-gathering
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/market-intelligence-gathering]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; open question 3)
   - "ontologies/management/domain-models/context-map.md (section 3, External parties: Large clients & key accounts, Industry analysts & associations; Business Support Team and Strategy; design rules on external parties and the disclosure gate)"
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
 ---
@@ -25,13 +26,13 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Chief technology officer (interpretation of technology market trends); Portfolio steward (market signals relevant to the products and new ventures).
 - In the journey, the Analytics methods steward (Business Support Team) supplies the methods.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: AI can collect and summarize public market sources continuously with later review; key-account conversations still need a person.
 
@@ -50,11 +51,11 @@ Settled by the maps:
 - Industry analysts and associations and large clients and key accounts are external parties; each connects through an anti-corruption layer, and their input comes "into the team" only (context map, External parties).
 - Anything leaving the company passes the disclosure gate, and internal plans and the portfolio model are never exposed directly; gathering gives no exception.
 - Market intelligence informs strategy and does not set it: the choice of themes and goals remains the Management Team's ([Strategic theme setting](strategic-theme-setting.md), guarantee 4 of its contract).
+- Strategic account input reaches Strategy through the Product Team that holds the customer relationship (Strategy & Governance 2); no context-map row carries it yet.
 
 Not settled; each is an open question:
 
 - Which sources are gathered, how often, and what counts as a material change in the market.
-- How strategic account input is gathered from a key account whose relationship a Product Team holds.
 - An outside source is unavailable, or its material may not be kept or passed on under its licence.
 
 ## Rules it depends on

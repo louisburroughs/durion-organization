@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/new-account-handover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/new-account-handover]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Customer Experience)
@@ -26,13 +27,13 @@ Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subd
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: Customer success partner (`pt:role/customer-success-partner`): "Receipt of the new account and its agreed terms".
 - In *Winning a customer*, stage 8, the Onboarding specialist (`pt:role/onboarding-specialist`) is also named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can assemble the won customer's terms into a handover on a fixed trigger; customer success reviews outcomes afterwards. The fixed trigger is not named (open question 1).
 

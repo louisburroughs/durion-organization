@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-breach-notice-delivery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-breach-notice-delivery]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
@@ -37,6 +38,8 @@ Accountable role confirmed by The Board on 9 December 2026 (point 16); no role i
 - Contributing: Support specialist (`pt:role/support-specialist`), who delivers through Customer support and handles customers' replies.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Mode: AI-led and human-approved. Provider: in-house. Mode, provider and accountable role confirmed by The Board on 9 December 2026 (point 16); realization left to Component sourcing. Reason: AI can prepare the delivery to each affected customer; a person approves that the approved notice goes out as approved, because a wrong or altered notice has legal and customer consequences.
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-spending-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-spending-decisions]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -26,29 +27,27 @@ sources:
 
 Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning.
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 ## Where it sits
 
 Team budget & profit-share allocation subdomain (`mgmt:subdomain/team-budget`), Team Management domain, Management Team: the team's own self-management, not its reserved authority over other teams' money. (A subdomain says where the responsibility lives; it does not act.)
 
-The graph relates the capability to Team purchase payment (Payables): payment of the team's own purchases made within its limits (fifth open register mgmt5-005 and X13, option A; the graph relation is still to be changed, it reads "Procurement: buying, for the corporation, of what the team decides to purchase"). The Management Team's own team purchase is recorded here and paid through [Team purchase payment](team-purchase-payment.md), as every team's own purchase; [Corporate purchasing](corporate-purchasing.md) does not record it. Above the P-31 limit it goes to [Above-limit purchase decision](above-limit-purchase-decision.md) (P-05).
+The graph relates the capability to Team purchase payment (Payables): payment of the team's own purchases made within its limits (fifth open register mgmt5-005 and X13, option A). The Management Team's own team purchase is recorded here and paid through [Team purchase payment](team-purchase-payment.md), as every team's own purchase; [Corporate purchasing](corporate-purchasing.md) does not record it. Above the P-31 limit it goes to [Above-limit purchase decision](above-limit-purchase-decision.md) (P-05).
 
 What it is not, from the domain map:
 
 - **Not other teams' budgets or funding.** Capital allocation and funding envelopes for the portfolio sit in Capital planning.
 - **Not corporate retained funds.** They belong to Capital planning.
-- **Not the corporation's own capital spending.** That is planned in the same subdomain, in corporate capital spending planning (`mgmt:capability/corporate-capital-spending-planning`, no catalog entry yet), where routine spending is decided inside the team and larger items go to the board. That split by size is recorded for capital spending only; it is not recorded for the operating budget.
+- **Not the corporation's own capital spending.** That is planned in the same subdomain, in [Corporate capital spending planning](corporate-capital-spending-planning.md) (`mgmt:capability/corporate-capital-spending-planning`), where routine spending is decided inside the team and larger items go to the board. That split by size is recorded for capital spending only; it is not recorded for the operating budget.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Management Team budget steward (`mgmt:role/management-budget-steward`).
 - Contributing: Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`), "Facilitation of the team's consensus on spending".
 - The members of the Management Team decide; the graph has no role for a team member as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Routine items within set limits can follow rules, but choosing what to spend on is the team's accountable judgement." The short list of P-07 now says which items need no collective decision (open question 1).
 
@@ -84,10 +83,8 @@ Settled: which items need no collective decision (fourth open register P-07; ope
 
 ## Used by
 
-- `pt:journey/budget-revision`, "Revising the budget for an unplanned need", stage 4, Request for additional funding from the Management Team. The journey records the gap: "Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed." Decided that it does not: the stage uses only capital allocation (steward survey decision, Team Management 17); the graph is still to be changed.
 - `mgmt:journey/mgmt-team-spending`, "Spending the Management Team's operating budget", stage 1, Decision on the spending.
 - `mgmt:journey/corporate-purchase`, stage 1; `mgmt:journey/vendor-renewal`, stage 3; `mgmt:journey/mgmt-profit-share-allocation`, stage 4.
-- `bss:journey/over-limit-purchase-advice`, stage 3.
 
 Only the first has been taken through this run. All are candidates.
 
@@ -106,7 +103,7 @@ None expected: a spending decision is about an item and its cost. A reimbursemen
 ## Open questions
 
 1. *Settled (The Board, fourth open register P-07, mgmt4-067, 11 December 2026; draft):* an item needs no collective decision if it is in a line of the board-approved operating budget the team already agreed, and is (1) a renewal of an agreed commitment on unchanged or cheaper terms, (2) an expense under the corporation's published rules, or (3) a single item at or below a dollar figure set when the first operating budget is approved (The Board, fifth open register P-07, mgmt5-047, 11 December 2026: the 0.5% is dropped; until that budget is approved there is no figure, so no item is on the short list under (3)); and no member declared a personal stake, and it commits no money for over 12 months. The budget steward records it. Every other item is the team's consensus (contract guarantee 8). An item wrongly treated as on the short list raises `mgmt.not-permitted.item-not-on-short-list` (fifth open register mgmt5-037). *Settled (fourth open register mgmt4-037):* P-31's team limits do not bind purchases for the corporation, which P-39 governs; a purchase the Management Team makes as a team from its own team budget is bound by P-31, as for every team (P-05) (contract guarantee 9).
-2. *Settled (steward survey decision, Team Management 17):* `pt:journey/budget-revision` stage 4 stops using this capability and uses only [capital allocation](capital-allocation.md) in Capital planning. Still open there: how a team asks for a change between planning rounds. The graph change needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
+2. *Settled (steward survey decision, Team Management 17):* `pt:journey/budget-revision` stage 4 stops using this capability and uses only [capital allocation](capital-allocation.md) in Capital planning. Still open there: how a team asks for a change between planning rounds. The graph is changed.
 3. **An item beyond the budget.** For a hire, a recorded decision says the vacancy cannot be opened until the hire fits the existing budget. No decision says the same for other spending.
 4. **One confirmation or two.** [Corporate purchasing](corporate-purchasing.md) lists "that the need and budget are confirmed" as an open input from this subdomain, and asks whether it and the Corporate buyer's approval are one approval or two. Needs agreement from `mgmt-shared-operations`.
 5. *Settled (fifth open register mgmt5-005, X13):* the team's own purchases go to Team purchase payment (Payables), not to Procurement; the row to Procurement stays for corporate capital spending only (Corporate capital spending planning). Still open: no context-map row links Team budget & profit-share allocation with Payables for the team's own purchases (listed for the cartographer).

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/common-vacancy-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/common-vacancy-definition]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -20,7 +21,7 @@ sources:
 
 The team describes the vacancy it opens: the role and what it needs, within the corporate hiring procedures. It is the team's step between agreeing that it will open a vacancy and looking for candidates.
 
-This is a **slot**: an abstract capability of the common journey shape (`props.abstract: true`, `props.status: candidate`), which each team fills with its own capability through `is_a`. This entry, its specification and its contract are written once, for "the team" (any of the four); a team adds only its bindings and its recorded differences (decision of 5 December 2026, Management domain map). Every team has a filler (decision of 5 December 2026 that every team fills every slot); only the Business Support Team's has catalog files, and the Product, Technical and Management Teams' fillers, added that day, mirror it until each team's domain agent reviews them. Nothing here is invented for the slot: the Business Support filler's wording is generalized to "the team", and what is specific to Business Support is listed under "Differences between the teams' versions". Nothing in this entry is agreed until its steward approves it.
+This is a **slot**: an abstract capability of the common journey shape (`props.abstract: true`, `props.status: accepted`), which each team fills with its own capability through `is_a`. This entry, its specification and its contract are written once, for "the team" (any of the four); a team adds only its bindings and its recorded differences (decision of 5 December 2026, Management domain map). Every team has a filler (decision of 5 December 2026 that every team fills every slot); each has a binding entry, and the Product, Technical and Management Teams' fillers, added that day, mirror the Business Support Team's until each team's domain agent reviews them. Nothing here is invented for the slot: the Business Support filler's wording is generalized to "the team", and what is specific to Business Support is listed under "Differences between the teams' versions".
 
 ## Where it sits
 
@@ -31,9 +32,9 @@ In each team's **Team Management** domain (in the Product Team, the **Management
 | Team | Filler | Subdomain | Catalog entry |
 | --- | --- | --- | --- |
 | Business Support Team | `bss:capability/vacancy-definition` | Membership & hiring, Team Management | [entry](../../../business-support/knowledge-catalog/capabilities/vacancy-definition.md) |
-| Product Team | `pt:capability/vacancy-definition` (added 5 December 2026) | Membership & hiring, Management | none yet |
-| Technical Team | `tech:capability/vacancy-definition` (added 5 December 2026) | Membership & hiring, Team Management | none yet |
-| Management Team | `mgmt:capability/vacancy-definition` (added 5 December 2026) | Membership & hiring, Team Management | none yet |
+| Product Team | `pt:capability/vacancy-definition` (added 5 December 2026) | Membership & hiring, Management | [binding entry](../../../product-team/knowledge-catalog/capabilities/vacancy-definition.md) |
+| Technical Team | `tech:capability/vacancy-definition` (added 5 December 2026) | Membership & hiring, Team Management | [binding entry](../../../technical/knowledge-catalog/capabilities/vacancy-definition.md) |
+| Management Team | `mgmt:capability/vacancy-definition` (added 5 December 2026) | Membership & hiring, Team Management | [binding entry](vacancy-definition.md) |
 
 ## Roles
 
@@ -44,6 +45,8 @@ A slot names no team's role. The roles are bound per team (candidates, none agre
 - **From the Management Team:** the role that keeps the hiring procedures and the role and pay frameworks the vacancy follows (Talent acquisition).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 A slot has no mode and no provider. The Business Support filler's candidates are in its entry (see Differences, 3); the three fillers added on 5 December 2026 mirror its mode in their teams' graphs.
 
@@ -62,7 +65,7 @@ Finding, screening and selecting candidates, and carrying the hire through, are 
 Settled by the sources:
 
 - **The role is not in the published role and pay frameworks.** No vacancy is opened for it ([Published roles and base pay](../policies/published-roles-and-base-pay.md); Hiring procedures contract, guarantee 1). The Management graph holds a candidate journey, `mgmt:journey/new-role-request`; whether a team may request a new role at all is not decided.
-- **No consensus to open a vacancy.** No vacancy is defined or put forward. Where the failed consensus goes is not this capability's: see [Consensus decision-making (common)](common-consensus-decision-making.md), Exceptions (Business Support's consensus facilitation first, then escalation to the Management Team; for the Management Team's own hires, coaching by Business Support and then the CEO or the CTO; decision of 5 December 2026, Management domain map, Decisions from review). The outcome of that route only returns the matter to the team, as direction: no vacancy is opened on the outcome of an escalation alone, only on the team's own consensus (decision of the same day, same table).
+- **No consensus to open a vacancy.** No vacancy is defined or put forward. Where the failed consensus goes is not this capability's: see [Consensus decision-making (common)](common-consensus-decision-making.md), Exceptions (Business Support's consensus facilitation first, then escalation to the Management Team; for the Management Team's own hires, coaching by Business Support and then the CEO or the CTO; for the Management Team that answer binds on opening a vacancy (The Board, L-29a, 11 December 2026); decision of 5 December 2026, Management domain map, Decisions from review). For the other teams the outcome of that route only returns the matter to the team, as input: the Management Team's decision is input, and no vacancy is opened on the outcome of an escalation alone, only on the team's own consensus (decision of 5 December 2026, same table; The Board, round 5b, 15 December 2026).
 - **The planned hire does not fit the team's budget.** The vacancy cannot be opened until the hire fits the existing budget: a result of "does not fit" from the team's own check stops the vacancy (decision of 5 December 2026, Management domain map, Decisions from review). This depends on the result of the check, not on a confirmation: nobody approves or confirms it. What the team does next is not recorded ([Operating budget planning (common)](common-operating-budget-planning.md), open questions 9 to 11).
 - **The role description is not approved.** It is not put forward (rests on the filler's candidate mode only; see Differences, 3).
 
@@ -103,8 +106,8 @@ None. A vacancy describes a role, not a person. Nothing about a candidate or a m
 
 There is one written version, the Business Support Team's. These points are specific to it, or cannot be assumed for the three teams whose fillers have no catalog files. Listed, not decided, except items 1 and 2.
 
-1. **Three teams had no capability for this.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review, "The hiring shape has unfilled slots ... What should happen?"): each team gets the missing capability, so every team fills every slot. *Vacancy definition* was added as a candidate capability in the Product, Technical and Management Teams (`pt:capability/vacancy-definition`, `tech:capability/vacancy-definition`, `mgmt:capability/vacancy-definition`), each mirroring Business Support's filler (mode, owner role of the team's membership role) until the team's domain agent reviews it. None has catalog files of its own. Business Support's capability serving all teams, and leaving the slots unfilled, were not chosen.
-2. **The budget confirmation as a condition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; the team weighs its result in the consensus to open the vacancy, nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of opening the vacancy. The common files have no budget confirmation as a condition. By a further decision of the same day (same table, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?") the result of that check binds: the vacancy cannot be opened until the hire fits the existing budget, and a result of "does not fit" stops it. So the common files do have a condition on the *result* of the team's own check ("fits"), which nobody confirms or approves. The Business Support version (the one filler with catalog files) was brought into line on 5 December 2026: it no longer requires its budget role's confirmation and takes the result "fits" of the team's own check as its precondition 5. So were the Technical and Management versions of the hand-over capability, which carried a budget confirmation, and the Product Team's budget version (`operating-budget-planning`); the Product Team's filler here has no catalog files. What still differs is in the graphs only: the Business Support graph still words this capability's relation to the budget subdomain, and its budget steward's contribution, as a "confirmation of the budget for the vacancy", which that entry lists as to be corrected.
+1. **Three teams had no capability for this.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review, "The hiring shape has unfilled slots ... What should happen?"): each team gets the missing capability, so every team fills every slot. *Vacancy definition* was added as a candidate capability in the Product, Technical and Management Teams (`pt:capability/vacancy-definition`, `tech:capability/vacancy-definition`, `mgmt:capability/vacancy-definition`), each mirroring Business Support's filler (mode, owner role of the team's membership role) until the team's domain agent reviews it. Each has a binding entry only. Business Support's capability serving all teams, and leaving the slots unfilled, were not chosen.
+2. **The budget confirmation as a condition.** Settled by the decision of 5 December 2026 (Management domain map, Decisions from review): the budget check is the hiring team's own check at stage 2, not an approval; the team weighs its result in the consensus to open the vacancy, nobody confirms or approves the budget for a hire, and no budget confirmation is a condition of opening the vacancy. The common files have no budget confirmation as a condition. By a further decision of the same day (same table, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?") the result of that check binds: the vacancy cannot be opened until the hire fits the existing budget, and a result of "does not fit" stops it. So the common files do have a condition on the *result* of the team's own check ("fits"), which nobody confirms or approves. The Business Support version (the one filler with catalog files) was brought into line on 5 December 2026: it no longer requires its budget role's confirmation and takes the result "fits" of the team's own check as its precondition 5. So were the Technical and Management versions of the hand-over capability, which carried a budget confirmation, and the Product Team's budget version (`operating-budget-planning`); the Product Team's filler here has a binding entry only.
 3. **The approval of the role description.** It rests on the Business Support filler's candidate mode (AI-led and human-approved: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened"). A slot has no mode; whether the approval is one role's or the team's is open.
 4. **"Staffing need".** The Business Support and Technical glossaries say "staffing need"; the Product Team says "membership need". The common files say "a need for a new member", as the shape does.
 5. **Cross-team links.** For a Product Team, a cross-domain contract carries the hiring procedures and hires (`talent-acquisition-to-membership-hiring-procedures-and-hires`) and a context-map row carries screened candidates. For the Business Support Team's own vacancy neither exists, so its version leaves both hand-overs open. The Technical and Management Teams were not examined.
@@ -113,10 +116,10 @@ There is one written version, the Business Support Team's. These points are spec
 
 ## Open questions
 
-1. Does opening a vacancy need a Management Team step? The filler's graph description says the team is "asking for the vacancy to be opened"; the Hiring procedures contract says the procedures are "used, not started: the team reads what is published".
+1. Settled for a Product Team (PT steward survey, Management 1 and 3): the role description is agreed inside the team's consensus to open the vacancy, and nothing crosses to Talent acquisition. Still open for the other teams: does opening a vacancy need a Management Team step? The filler's graph description says the team is "asking for the vacancy to be opened"; the Hiring procedures contract says the procedures are "used, not started: the team reads what is published".
 2. Settled; no longer open (Differences, 2). The number is kept so that references to the questions below still hold.
 3. Corporate personnel and budget procedures are not defined, so what a vacancy must contain to follow them is not known.
-4. What a role description holds beyond the published role, and who approves it.
+4. Settled for a Product Team (PT steward survey, Management 1 and 3): the role description is agreed inside the team's consensus to open the vacancy, and nothing crosses to Talent acquisition. Still open for the other teams: what a role description holds beyond the published role, and who approves it.
 5. Where and to whom a vacancy is made known; the shape records at stage 4 that no capability for posting the vacancy is in any team's graph. What a vacancy notice may lawfully say, including any duty to state pay, is not covered by the RAG: US federal law first, then the states involved, which are not listed; Canada differs by province.
 6. Withdrawing or changing a vacancy, and a framework that changes while a vacancy is open, have no rule.
 7. Who holds the team's membership role in each team is a role question, parked in the Management domain map's open questions.

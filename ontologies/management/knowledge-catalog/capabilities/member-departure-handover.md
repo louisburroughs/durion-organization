@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/member-departure-handover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/member-departure-handover]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -19,11 +20,11 @@ sources:
 
 # Member departure handover
 
-Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them.
+Lists a departing or long-absent Management Team member's responsibilities and carries out their handover: planning cover for a long absence, and handing over the knowledge and open commitments that go with them.
 
-Since the steward survey decision (Team Management 5), the handover **lists** the member's responsibilities and **carries out** the reallocation; who takes each responsibility is decided in [Responsibility allocation](responsibility-allocation.md), by the team's consensus. The graph description above still says "reallocating" and is to be reworded there.
+Since the steward survey decision (Team Management 5), the handover **lists** the member's responsibilities and **carries out** the reallocation; who takes each responsibility is decided in [Responsibility allocation](responsibility-allocation.md), by the team's consensus.
 
-The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row reads "Also reallocating responsibilities and planning cover in a member's long absence". Nothing in this entry is agreed until its steward approves it.
+The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row reads "Also reallocating responsibilities and planning cover in a member's long absence".
 
 ## Where it sits
 
@@ -40,13 +41,13 @@ The first two are in the Team Management domain, where subdomains may share a mo
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`).
 - Contributing: Management Team membership steward (`mgmt:role/management-membership-steward`), "Intake of the resulting gap that needs a new member"; Management Team work coordinator (`mgmt:role/management-work-coordinator`), "Replanning of the departing member's open commitments".
 - The departing or absent member, and the members who take on what is handed over, take part as members of the team. The graph has no role for the team's members as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "AI can inventory open commitments and documented knowledge, but tacit knowledge and relationships pass between people."
 
@@ -95,7 +96,7 @@ No rule about the handover itself is stated beyond the domain map's row and the 
 
 ## Used by
 
-- `bss:journey/person-access-lifecycle`, "Granting, changing and removing a person's access", stage 6, Retirement of the identity and handover of shared secrets.
+- `bss:journey/person-access-lifecycle`, "Granting, changing and removing a person's access", stage 5, Retirement of the identity and handover of shared secrets.
 - `mgmt:journey/voluntary-separation`, "Closing out a resignation or retirement", stage 3, Handover of the member's responsibilities in the team.
 - `mgmt:journey/death-in-service`, "Closing out employment after an employee's death", stage 4, Reallocation of responsibilities.
 - `mgmt:journey/mgmt-member-departure-handover`, "Handing over a departing Management Team member's responsibilities", stage 3, Handover of knowledge, access and open commitments.
@@ -116,7 +117,7 @@ That a member is leaving or is absent for a long period, which responsibilities 
 
 ## Open questions
 
-1. *Settled (steward survey decision, Team Management 5):* Responsibility allocation decides, by the team's consensus; the handover lists and carries out. The graph description of this capability still says "reallocating" and is to be reworded.
+1. *Settled (steward survey decision, Team Management 5):* Responsibility allocation decides, by the team's consensus; the handover lists and carries out.
 2. **Hand-overs with no context-map row.** No row carries: the notice from Employment & separation that a member's employment is ending for a reason other than resignation; the notice from Payroll & benefits that a member will be absent for a long period; the report from this subdomain to Workplace technology & support of access nobody else holds, which the decision of Team Management 5 now requires (needs agreement from `mgmt-shared-operations`); anything to Business Support's Identity & access management about shared secrets. Reported, not invented.
 3. *Partly settled (steward survey decision, Team Management 5):* access nobody else holds is reported to Workplace technology & support. What the handover does about a shared secret the member holds but can still hand over, and whether it relates to Identity & access management, is not recorded.
 4. **Order against the removal of access.** In `bss:journey/person-access-lifecycle` the leaver signal and revocation (stage 5) come before this capability (stage 6); in `mgmt:journey/voluntary-separation` (stages 3 and 5) and `mgmt:journey/mgmt-member-departure-handover` (stages 3 and 6) the handover comes before devices are recovered and accounts closed. Which order holds, and whether it differs for a termination, is not recorded.

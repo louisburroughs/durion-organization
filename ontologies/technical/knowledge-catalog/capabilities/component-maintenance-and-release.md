@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/component-maintenance-and-release
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/component-maintenance-and-release]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reusable frameworks & components; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations")
   - ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing integration"; subdomain links into Reusable frameworks & components from Packaging & dissemination and from Component sourcing)
   - ontologies/technical/domain-models/journey-map.md (Sourcing and integrating the standard billing service; Shared component from intake to retirement; Advisory for a faulty shared component)
   - ontologies/product-team/domain-models/context-map.md (Technical Team, Product engineering, "frameworks, standard billing integration")
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, role and journeys)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/contract/standard-billing-integration
@@ -30,11 +31,9 @@ Subdomain **Reusable frameworks & components**, in the Technical Team's **Archit
 
 The graph relates the capability to the Product Team's **Product engineering** ("embedding of the frameworks and components in its product"). The context maps carry it: Technical context map, Product Teams, "Reusable frameworks & components | frameworks, standard billing integration | Out to the team"; Product Team context map, "Product engineering | frameworks, standard billing integration | Into the Product Team".
 
-What is maintained arrives on two rows of the Technical context map: "Packaging & dissemination | Reusable frameworks & components | reusable components" and "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components". Taking a component into the maintained reusable set is another capability's (Component intake, same subdomain, no entry yet).
+What is maintained arrives on two rows of the Technical context map: "Packaging & dissemination | Reusable frameworks & components | reusable components" and "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components". Taking a component into the maintained reusable set is another capability's ([Component intake](component-intake.md), same subdomain).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`), who approves each release (graph mode reason).
 - **Contributing:** none is recorded in the graph for this capability. The journey names the Sourcing analyst (`tech:role/sourcing-analyst`) in the same stage, for Standard billing integration.
@@ -42,12 +41,14 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **AI-led and human-approved**, with a deterministic secondary mode; provider **in-house**. Reason given there: "Agents can make changes and pipelines can version and build; a role approves each release because products embed it."
 
 ## Starts when
 
 - A component in the maintained reusable set is to be released for the first time, or a change to it is to be released (`tech:journey/shared-component-lifecycle`, stage 2, "Versioned release").
-- The standard billing integration is built and released for a selected provider, or for a replacement provider (`tech:journey/billing-service-sourcing-and-integration`, stage 5; `tech:journey/shared-vendor-reselection`, stage 4). It was decided that the integration is released here, with one approval (steward survey, Architecture & Standards 10); Standard billing integration builds it.
+- The standard billing integration is built and released for a selected provider, or for a replacement provider (`tech:journey/billing-service-sourcing-and-integration`, stage 5; `tech:journey/shared-vendor-reselection`, stage 5). It was decided that the integration is released here, with one approval (steward survey, Architecture & Standards 10); Standard billing integration builds it.
 - AI & Agent Engineering has an item the team agrees is a shared component products embed, for example an agent framework or a model integration taken into the maintained set (Architecture & Standards 10, amended in review).
 - A corrected release of a faulty component is needed (`tech:journey/component-fault-advisory`, stage 4).
 
@@ -78,13 +79,14 @@ Not settled; each is an open question:
 
 - [The tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1: the Technical Team runs nothing in production.
 - [There is one standard billing service for every product; the Technical Team sources it and provides the integration](../policies/one-standard-billing-service-for-every-product.md) (Technical Team, draft): the one component a product does not choose freely.
-- Approved standards and Business Support's security and privacy policies are constraints the Technical Team accepts as they are (repository context-map rule; Technical context map, "Technical standards | security policies | Into the Technical Team"). Which of them a release must meet is not recorded (Open questions 2).
+- Approved standards and Business Support's security and privacy policies are constraints the Technical Team accepts as they are (repository context-map rule; Technical context map, Business Support, "Technical standards | security policies; ... | Two-way"). Which of them a release must meet is not recorded (Open questions 2).
+- Engineering principles (accepted): EP-ARC-08 ([architecture](../policies/engineering-principles-architecture.md)); EP-SEC-03 and EP-SEC-12 ([security](../policies/engineering-principles-security.md)).
 - No law is stated here. The RAG holds no source on licence terms or other legal duties that attach to releasing a component for others to embed (see the notes' evidence needed).
 
 ## Used by
 
 - `tech:journey/billing-service-sourcing-and-integration`, "Sourcing and integrating the standard billing service", stage 5, Build and release of the standard billing integration. The specification and contract are written for this journey.
-- Also, in the graphs: `tech:journey/shared-component-lifecycle` (stage 2), `tech:journey/shared-vendor-reselection` (stage 4), `tech:journey/component-fault-advisory` (stage 4), `tech:journey/design-system-release-and-adoption` (stage 2), `tech:journey/innovation-packaging-and-release` (stage 4), `tech:journey/adopter-fault-notification` (stage 5), `tech:journey/mcp-generator-release` (stage 5), `tech:journey/model-integration-provision` (stage 5), `tech:journey/agent-control-tooling-release` (stage 4), `tech:journey/agent-action-trail-tooling-release` (stage 4), `tech:journey/off-boarding-automation-release` (stage 5), `tech:journey/off-boarding-automation-revision` (stage 4), `bss:journey/vulnerability-remediation` (stage 4) and `pt:journey/vulnerability-remediation` (stage 3).
+- Also, in the graphs: `tech:journey/shared-component-lifecycle` (stage 2), `tech:journey/shared-vendor-reselection` (stage 5), `tech:journey/component-fault-advisory` (stage 4), `tech:journey/design-system-release-and-adoption` (stage 2), `tech:journey/innovation-packaging-and-release` (stage 4), `tech:journey/adopter-fault-notification` (stage 5), `tech:journey/mcp-generator-release` (stage 5), `tech:journey/model-integration-provision` (stage 5), `tech:journey/agent-control-tooling-release` (stage 4), `tech:journey/agent-action-trail-tooling-release` (stage 4), `tech:journey/off-boarding-automation-release` (stage 5), `tech:journey/off-boarding-automation-revision` (stage 4), `bss:journey/vulnerability-remediation` (stage 4) and `pt:journey/vulnerability-remediation` (stage 3).
 
 ## Specification
 

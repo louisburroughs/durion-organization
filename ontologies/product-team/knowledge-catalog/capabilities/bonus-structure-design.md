@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/bonus-structure-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/bonus-structure-design]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -27,11 +28,9 @@ sources:
 
 Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid.
 
-This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
-Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map gives the subdomain "allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules".
+Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map gives the subdomain "allocating the team's share of distributable profit, as Business Support Financial Advisory defines it (C-04), to marketing, bonuses or R&D, and setting its bonus structure within corporate rules".
 
 The graph relates the capability to three other subdomains:
 
@@ -52,6 +51,8 @@ All roles are candidates from the graph. None is agreed.
   - Stage 4 (submission of bonus allocations for payout): Profit participation steward, with the Payroll and benefits administrator (Management Team, `mgmt:role/payroll-and-benefits-administrator`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -103,9 +104,8 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/bonus-structure-and-payout`, Setting the bonus structure and sending bonuses for payout | 2, Design or update of the bonus structure |
+| `pt:journey/bonus-structure-and-payout`, Setting the bonus structure and sending bonuses for payout | 4, Submission of bonus allocations for payout |
 | `mgmt:journey/profit-share-bonus-payout`, Paying the bonuses a team allocates (Management graph) | 2, Allocation of bonuses by the team |
-
-The capability also sends the allocations at stage 4 ("Submission of bonus allocations for payout") of the Product Team journey (Finance 4); the graph's `uses` edge is still at stage 2 only, and a stage 4 edge is listed for the graph.
 
 ## Specification
 
@@ -120,7 +120,7 @@ The capability also sends the allocations at stage 4 ("Submission of bonus alloc
 1. **The content of the corporate rules a bonus structure must stay within is not recorded.** Governance sets them (Finance 3) through the candidate capability `mgmt:capability/corporate-bonus-rule-setting` (decided 9 December 2026, pt-050), which stage 1 of the journey uses; Role and pay frameworks is no longer used there (pt2-025). No catalog entry holds their content yet (policy content, not put to teams). Until the content is recorded, "within corporate rules" cannot be checked and no scenario states what a rule requires.
 2. Settled (Finance 2; Management other 18): a stake every member shares is declared but does not stop the decision; a member with a stake particular to them declares it and stands aside.
 3. Settled (Finance 1): allocations follow by rule from the standing structure; only the structure and the period's split are agreed by consensus.
-4. **What the allocations must add up to.** A nil allocation is reported as "nothing allocated" and the share is held (Finance 4); Payroll checks that the total is within the bonus portion (Finance 3). What happens to a remainder that is held, and what happens when the profit participation for a period is a loss, wait on the profit definitions (domain map open question 4).
+4. **What the allocations must add up to.** A nil allocation is reported as "nothing allocated" and the share is held (Finance 4); Payroll checks that the total is within the bonus portion (Finance 3). Settled (fifth open register, P-28 option A; fourth open register, C-04 and P-37; draft): a held portion stays in the team's share and is carried into its next allocation, split by consensus; losses are carried forward. The time limit after which a held share lapses to the company is not set (P-28).
 5. **What a bonus structure may be based on** (role, responsibility, TMLU commitments, equal shares, anything else) is not recorded. The context map sends the structure to Responsibilities & TMLUs and the journey names the TMLU steward at stage 2, but no source says how responsibilities or TMLUs enter the structure, or whether the structure is written into TMLUs.
 6. **Who the structure covers** when membership changes within a period (a member who joins, leaves the team, is removed from the team, resigns or is on a long absence). Payroll returns an allocation for a person who is not a current employee or not a member of the team as a failing item (Finance 3); what the structure says for part of a period is not recorded.
 7. **Timing.** How often a structure is set, for which period allocations are made, and by when they must reach Payroll, are not recorded (operating model: "payout timing" is listed as still to define).

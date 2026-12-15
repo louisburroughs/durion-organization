@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/access-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/access-review]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/emergency-access-not-held-in-identity-access-management, bss:catalog/capability/access-provisioning, bss:catalog/capability/access-revocation]
 ---
@@ -21,14 +22,14 @@ By decision (domain map, Decisions from review, 4 December 2026), Identity & acc
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Access administrator (`bss:role/access-administrator`). This is the role the journey names at stage 5.
 - Contributing: Data steward (`bss:role/data-steward`), "data owners' confirmation of continued need for access to their data".
 - Beside it at stage 5: the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`, Management Team), who runs the system and administers its accounts (Company software administration).
 - Who confirms need for a system (rather than for data), and who confirms it inside a team without managers, is a role question that is not decided (gap in `bss:journey/access-review-cycle`, stage 2; open question 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, with a deterministic secondary mode; **in-house**. "Rules and AI compare access held with roles and usage and propose removals; a role confirms each review."
 
@@ -51,7 +52,7 @@ Settled by a recorded source:
 - **A review removes nothing itself.** Access is removed in Access revocation (`bss:journey/access-review-cycle`, stage 3, lists Access revocation alone).
 - **A review covers people and agents** (graph description: "each person and agent").
 - **Emergency (break-glass) access is not reviewed here**: it is not held in Identity & access management but in the Management Team's Workplace technology & support ([policy](../policies/emergency-access-not-held-in-identity-access-management.md)).
-- **Need is measured against the access policy**, which is set in Security policy & risk ([policy](../policies/access-follows-access-policy.md)). No access policy is written yet.
+- **Need is measured against the access policy**, which is set in Security policy & risk ([policy](../policies/access-follows-access-policy.md)). Apart from access at run time ([Access to a published ontology at run time](../policies/runtime-access-to-a-published-ontology.md)), no access policy content is written.
 
 Not settled; each is an open question:
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/corporate-brand-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-brand-stewardship]
 sources:
   - ontologies/management/domain-models/domain-map.md (Brand & corporate communications row; Decisions from review, "Who owns the corporate brand and corporate communications?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (Method support for the Management Team's own marketing and analysis, stage 4; IP registration from proposal to maintained registration, stage 1)
   - ontologies/management/domain-models/journey-map.md (Changing the corporate brand)
   - ontologies/product-team/domain-models/journey-map.md (Positioning the product, stage 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
@@ -22,7 +23,7 @@ sources:
 
 Maintains the Durion Software Solutions logos, design system and style guide.
 
-It keeps the corporate brand. It does not keep a product brand, which stays with its Product Team, and it does not set the rules for using the corporate brand, which are a separate candidate capability in the same subdomain (`mgmt:capability/brand-usage-rules`, no entry yet).
+It keeps the corporate brand. It does not keep a product brand, which stays with its Product Team, and it does not set the rules for using the corporate brand, which are a separate candidate capability in the same subdomain ([Brand usage rules](brand-usage-rules.md)).
 
 **Scope of this draft.** Written for `bss:journey/management-team-method-support`, stage 4, "Use by the Management Team": the Management Team keeps its corporate brand with the shared marketing methods and training Business Support supplies. The other journeys that use it are listed under Used by; their stages inform the scenarios only where the graph or a recorded decision supports them.
 
@@ -36,12 +37,12 @@ Graph relation (candidate): Business Support's Marketing methods & training ("so
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Brand and communications steward (`mgmt:role/brand-communications-steward`).
 - No contributing role is named in the graph. In `mgmt:journey/corporate-brand-change` the Chief executive officer takes part in the decision on a change (stage 4, through Consensus decision-making); in `pt:journey/product-positioning` the Product marketer (`pt:role/product-marketer`) shapes the product brand beside the corporate brand (stage 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can produce and maintain brand assets and the style guide; a role holder approves changes to the company's identity."
 

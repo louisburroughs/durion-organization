@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/new-member-onboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/new-member-onboarding]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -23,17 +24,17 @@ Bringing a new or successor member into the team and preparing them to build, op
 
 Subdomain **Membership & hiring**, in the Product Team's **Management** domain. The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to four other subdomains: Responsibilities & TMLUs (Product Team; negotiation of the new member's first commitments), Product succession & continuity (Product Team; reliance on successors being brought up to speed), People-practice training & materials (Business Support Team; source of onboarding materials and training) and Workplace technology support (Management Team; set-up of the joiner's devices and accounts).
+The graph relates the capability to four other subdomains: Responsibilities & TMLUs (Product Team; negotiation of the new member's first commitments), Product succession & continuity (Product Team; reliance on successors being brought up to speed), People-practice training & materials (Business Support Team; source of onboarding materials and training) and Workplace technology & support (Management Team; set-up of the joiner's devices and accounts).
 
 ## Roles
-
-All candidates from the graph; none is agreed.
 
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`).
 - **Contributing:** TMLU steward (scheduling of the new member's first TMLU negotiation); Continuity steward (bringing of successor members up to speed on single-holder responsibilities).
 - **In the employment journey, stage 9:** the People and pay framework steward (Management Team) hands the employee back; the Membership coordinator receives the employee for the team.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with secondary mode **AI-autonomous**; provider **in-house**. Reason given there: "AI can deliver product and process learning on demand, but joining a team and earning its trust takes members' time."
 
@@ -91,7 +92,7 @@ Who the new member is, what they have been introduced to and when they joined ar
 1. **What the team receives at the hand-back.** The intake contract names only "that the person is employed by Durion and is a member of the team". Whether the team is also told the start date, the published role, the work location or that devices and accounts are ready is not recorded.
 2. **When a person counts as a member of the team** (signature, start date, first day, hand-back): open in the intake entry (open question 7). This entry treats the hand-back as the start, as the employment journey orders it.
 3. **What "enough knowledge of the product" means and who judges that onboarding has ended.** No source says; no time limit is recorded.
-4. **Devices and accounts.** The graph relates onboarding to Workplace technology support, but no context-map row joins Membership & hiring to it; how the team learns that the member's working access is ready, and what onboarding does when it is not, is not recorded.
+4. **Devices and accounts.** The graph relates onboarding to Workplace technology & support, but no context-map row joins Membership & hiring to it; how the team learns that the member's working access is ready, and what onboarding does when it is not, is not recorded.
 5. **Onboarding training and materials.** The context-map row "people-practice training" carries them, and the Business Support cross-domain contract covers hiring and interviewing only for now. Whether onboarding training is on request, as hiring training is, is not yet written there.
 6. **Successor members.** The Continuity steward contributes, but no context-map row joins Membership & hiring to Product succession & continuity, and how a single-holder responsibility reaches onboarding is not recorded.
 7. Settled: **mentoring.** Technical Team mentor matching serves a member the Product Team hired directly only on the team's request, as a service, not as a stage of the integration journey (Technical steward survey, Talent Development 10, agreed by `pt-management` in the survey knock-on pass, 7 December 2026). The journey's stage 3 and the context-map row are for the graph steward and the cartographer.

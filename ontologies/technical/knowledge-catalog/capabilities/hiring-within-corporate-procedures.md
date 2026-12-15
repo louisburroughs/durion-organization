@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/hiring-within-corporate-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/hiring-within-corporate-procedures]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
@@ -32,13 +33,11 @@ It is the Technical Team's own-team counterpart of the Product Team's [Member se
 
 Subdomain **Membership & hiring**, in the Technical Team's **Team Management** domain. The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to: Talent acquisition in the Management Team ("the corporate hiring procedures"), Recruiting partner sourcing in the Business Support Team ("sourcing of recruiting partners"), and the Technical Team's own Team budget & profit-share allocation ("confirmation of budget for the hire"). That last relation predates the decision of 5 December 2026 that there is no budget confirmation; the graph is not edited here, and the relation is to be brought into line (Open questions 4).
+The graph relates the capability to: Talent acquisition in the Management Team ("the corporate hiring procedures"), Recruiting partner sourcing in the Business Support Team ("sourcing of recruiting partners").
 
 The Technical Team context map has **no row** that carries hiring procedures in, or a selected hire out, between Membership & hiring and Talent acquisition; its only Membership & hiring row is a member's resignation. See Open questions 1.
 
 ## Roles
-
-All candidates from the graph; none is agreed.
 
 - **Accountable:** Membership coordinator (`tech:role/membership-coordinator`).
 - **Contributing:** none. The Team budget steward (`tech:role/team-budget-steward`) does not contribute to the hand-over: there is no budget confirmation (decision of 5 December 2026).
@@ -47,6 +46,8 @@ All candidates from the graph; none is agreed.
 The coordinator is accountable for the hire being carried through within the procedures. The choice of person is the team's.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "Procedure and budget checks are largely rule-following paperwork AI can prepare; a role holder approves each hire before it proceeds." The "budget checks" in that reason are not a budget confirmation or approval (decision of 5 December 2026); the approval is of the hand-over only (Open questions 5).
 
@@ -109,11 +110,11 @@ The Product Team's [the team selects its own members](../../../product-team/know
 1. **No context-map row carries the hand-over.** Neither the Technical Team's nor the Management Team's context map has a row between the Technical Team's Membership & hiring and Talent acquisition for hiring procedures and conditions in, or the selected hire out and the employee back. The Management row "New hires and developing employees placed in the Technical Team" lands in Onboarding & capability assessment. The existing cross-domain contract (`mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires`) covers Product Teams only. The journey maps and the graph show the hand-over; the link itself is not on a map.
 2. **Corporate personnel and budget procedures are not defined** (operating model, "To define"; Management policy, open questions). No scenario covers a hire that does not fit them, or who says that it does not.
 3. Settled; no longer open: **the budget does not cover the hire.** The vacancy cannot be opened until the hire fits the existing budget; opening anyway, and changing the budget first so that the hire fits, were not chosen (Management domain map, Decisions from review, 5 December 2026). The check is the team's own, at stage 2, and is not part of this capability. What the team does after a result of "does not fit" is still open, with the budget check and not here.
-4. Settled; no longer open: **whether the budget confirmation is a condition of the hand-over.** There is no budget confirmation, and nothing of the kind is a condition of opening the vacancy or of the hand-over (Management domain map, Decisions from review, 5 December 2026). Still to be brought into line outside this entry: the graph's relation of this capability to Team budget & profit-share allocation ("confirmation of budget for the hire") and the name of stage 2 in `tech:journey/member-hiring`, "Confirmation of budget for the hire".
+4. Settled; no longer open: **whether the budget confirmation is a condition of the hand-over.** There is no budget confirmation, and nothing of the kind is a condition of opening the vacancy or of the hand-over (Management domain map, Decisions from review, 5 December 2026).
 5. **What the coordinator's approval covers.** The graph's mode reason says "a role holder approves each hire before it proceeds". No source says what is approved. *Proposed:* that the hand-over reflects the team's selection and the published role, and never the choice of person. It does not cover the budget: no role confirms or approves the budget for a hire (decision of 5 December 2026). Whether the approval stays at all is not decided: the common version leaves it out as a Technical Team difference (common entry, difference 3).
 6. **Whether the conditions of employment and the checks apply to the Technical Team's own hires** in the same way as to a Product Team's. The decision is worded for "a team"; the Management domain map parks the question (open question 8, fifth item).
 7. **What the team hands over** beyond the selected person's identity and the published role, what it is told about the offer and its answer, and what it does when a hire is declined at intake or the selected person withdraws: none is recorded (New-hire intake entry, open question 4; intake contract, error behaviour).
-8. **The Technical Team's own selection and consensus rules** have no catalog entry yet (see Rules it depends on). Settled; no longer open, as far as hiring goes: where a hiring decision the team cannot reach by consensus goes, and that the outcome only returns the matter to the team (decisions of 5 December 2026; see Exceptions). *Settled (The Board's escalation answers E-0, E-2 and K-04, 10 December 2026):* the Management Team's input on a hiring decision goes back to the team, and a team never sends a matter to the board of directors, so open register tech-066's answer (the matter goes to the board of directors with each member's position) no longer applies. Settled (The Board, K-04, 10 December 2026): with no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need.
+8. **The Technical Team's own selection and consensus rules** have no catalog entry yet (see Rules it depends on). Settled; no longer open, as far as hiring goes: where a hiring decision the team cannot reach by consensus goes, and that the outcome only returns the matter to the team (decisions of 5 December 2026; see Exceptions). *Settled (The Board's escalation answers E-0, E-2 and K-04, 10 December 2026):* the Management Team's input on a hiring decision goes back to the team, and a team never sends a matter to the board of directors, so open register tech-066's answer (the matter goes to the board of directors with each member's position) no longer applies. Settled (The Board, K-04, 10 December 2026): with no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need. The same holds for opening a vacancy: when the team cannot agree to open one and facilitation fails, the Management Team's decision is input, and the team must still agree before a vacancy is opened; L-29a (it binds) is the Management Team's own case only. In the Technical Team no role approves a drafted membership need (Team Management 15, narrowed to the Management, Business Support and Technical Teams; The Board, round 5b, 15 December 2026, G1 and G2).
 9. **Sourcing.** The graph relates this capability to Business Support's Recruiting partner sourcing, and the journey records as a gap whether the Technical Team posts and sources candidates itself (`tech:journey/member-hiring`, stage 4). No context-map row links Membership & hiring to Business Support's Recruiting partner sourcing or Candidate screening support. Not specified here.
 10. **Lawful hiring.** The employment rules the procedures must carry are supplied by Compliance to Talent acquisition (Management context map). No law is stated here: US federal law first, then the states involved, which are not listed; Canada differs by province. What AI may prepare in a hire under those rules has no source in the RAG.
 11. **Role question, parked:** who holds the Membership coordinator role is a role question for the Management domain map's open questions.

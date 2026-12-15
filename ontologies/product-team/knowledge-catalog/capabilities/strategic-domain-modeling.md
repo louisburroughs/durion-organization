@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/strategic-domain-modeling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/strategic-domain-modeling]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -22,8 +23,6 @@ sources:
 # Strategic domain modeling
 
 Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching.
-
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -45,6 +44,8 @@ Candidates from the graph. None is agreed.
 - **In the journey `pt:journey/new-product-proposal`:** stage 3 names the Venture proposer (`pt:role/venture-proposer`) and the Domain modeler. The graph gives the Venture proposer no edge to this capability (open question 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -95,7 +96,7 @@ Not settled; each is an open question:
 
 - [Consensus, never voting](../invariants/consensus-not-voting.md) (`pt:catalog/invariant/consensus-not-voting`, invariant, draft): the division of the domain is a judgement "the team makes by consensus" (graph, mode reason).
 
-No other catalog policy or invariant governs this capability, and this entry adds none. It rests on these recorded statements, which it does not turn into rules:
+It is also governed by the approved engineering principles EP-DOM-02 One name, one concept, and EP-DOM-05 One master record per party; connections hang off it ([engineering-principles-domain-modelling.md](../../../technical/knowledge-catalog/policies/engineering-principles-domain-modelling.md), Technical Team). No other catalog policy or invariant governs it, and this entry adds none. It rests on these recorded statements, which it does not turn into rules:
 
 - Product ontology guidelines, [one-page summary](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page): rule 2 (the catalog is authoritative; RAG is evidence), rule 4 (work domain-first; the lifecycle is iterative, not a waterfall) and rule 5 (domain agents propose; human stewards decide meaning). All three are tagged Established. The guidelines are `status: draft`, approved in the Management Team's Standards subdomain and proposed by the Technical Team.
 - [Guide 2, Building lifecycle](../../../../guidelines/product-ontology/02-lifecycle.md), step 1 (Established).

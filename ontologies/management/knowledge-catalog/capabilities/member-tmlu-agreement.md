@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/member-tmlu-agreement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/member-tmlu-agreement]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -27,7 +28,7 @@ sources:
 
 Agreeing and keeping current a TMLU for each Management Team member.
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. That Management Team members have TMLUs is decided: they have TMLUs agreed by consensus, with a record-keeping capability in Responsibilities & TMLUs as in the other teams (steward survey decision, Coaching & Advice 13; Management domain map, open question 2, resolved 7 December 2026). The earlier condition of ratification is met (second confirmation cycle, Q-001, 10 December 2026).
+That Management Team members have TMLUs is decided: they have TMLUs agreed by consensus, with a record-keeping capability in Responsibilities & TMLUs as in the other teams (steward survey decision, Coaching & Advice 13; Management domain map, open question 2, resolved 7 December 2026). The earlier condition of ratification is met (second confirmation cycle, Q-001, 10 December 2026).
 
 ## Where it sits
 
@@ -37,14 +38,14 @@ The graph relates the capability to Governance ("the TMLU procedures") and to Bu
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`).
 - Contributing: Governance rules steward (`mgmt:role/governance-rules-steward`), "Alignment of the team's TMLU practice with the TMLU procedures".
 - In `bss:journey/tmlu-establishment-for-new-member`, stage 3, Business Support's TMLU facilitator (`bss:role/tmlu-facilitator`) is a role of the stage beside the responsibilities steward.
 - The member whose TMLU it is, and the other members of the team, act in person; the graph has no role for a team member as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "AI can draft and flag stale terms, but a TMLU is a personal commitment each member negotiates with the team."
 

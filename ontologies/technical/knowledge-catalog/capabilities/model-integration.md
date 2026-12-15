@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/model-integration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/model-integration]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Automation & agent tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "Security, identity & compliance" and "Production operations"; Decisions from review, "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?" and "Who watches the risk from AI agents and from the AI model providers they depend on?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md (Technical Team, "Identity & access management | access requests | Two-way")
   - ontologies/technical/domain-models/journey-map.md (Providing a model integration; Notice of a model change or end of support)
   - ontologies/technical/domain-models/role-map.md
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys; basis "map")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
@@ -31,18 +32,18 @@ Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent E
 - **External party:** AI model providers (Technical context map, section 3: "AI model providers | Automation & agent tooling | models, APIs | Two-way"). Every external interface goes through an anti-corruption layer: "A vendor's product model or a specification's own vocabulary is translated into Durion's reusable assets and standards at the edge." For this capability the anti-corruption layer is the thing built.
 - **Business Support, Identity & access management:** both context maps carry "access requests", two-way, between Automation & agent tooling and Identity & access management. Sandbox access to the provider is requested there (journey stage 3, Access provisioning).
 - **Same subdomain:** Model provider watch, whose role contributes "provider change and end-of-support input to the integration layer" (graph).
-- In the journey, the integration goes on to Component maintenance and release and the Recommendation and adoption register (stage 5), both in Reusable frameworks & components (Architecture & Standards). Every released version is entered in the register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1); it is released through Component maintenance and release only if the Technical Team agrees it is a shared component products embed (AI & Agent Engineering 8). No context-map row runs from Automation & agent tooling to Reusable frameworks & components (Open questions 6).
-- **Management Team, Procurement:** holds a shared contract with the AI model provider; each team, the Technical Team included for its sandboxes, gets its own account under it (decisions-steward-survey, AI & Agent Engineering 7). No context-map row carries the request for an account to Procurement (Open questions 2). Until Procurement lists the vendor as shared, the first team holds the model vendor account itself; from that listing Procurement holds the shared contract (P-16, L4-25, The Board, 11 December 2026).
+- In the journey, the integration goes on to Component maintenance and release and the Recommendation and adoption register (stage 5), both in Reusable frameworks & components (Architecture & Standards). Every released version is entered in the register with its adopting teams (decisions-steward-survey, AI & Agent Engineering 1); it is released through Component maintenance and release only if the Technical Team agrees it is a shared component products embed (AI & Agent Engineering 8).
+- **Management Team, Procurement:** holds a shared contract with the AI model provider; each team, the Technical Team included for its sandboxes, gets its own account under it (decisions-steward-survey, AI & Agent Engineering 7). Until Procurement lists the vendor as shared, the first team holds the model vendor account itself; from that listing Procurement holds the shared contract (P-16, L4-25, The Board, 11 December 2026).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Agent tooling engineer (`tech:role/agent-tooling-engineer`), whose responsibility includes "model integration".
 - **Contributing:** Model provider watcher (`tech:role/model-provider-watcher`): "Provider change and end-of-support input to the integration layer".
 - **Named in the journey beside it:** Sourcing analyst (`tech:role/sourcing-analyst`) in stage 1 (selection of provider and model); Access administrator (`bss:role/access-administrator`, Business Support) in stage 3; Component maintainer (`tech:role/component-maintainer`) in stage 5.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI writes the integration and anti-corruption layer; a role holder approves each release that teams will depend on." This capability, through its accountable role, the Agent tooling engineer, approves the build and the release; a failed validation or packaging withdraws the approval. Only an integration the Technical Team agrees is a shared component products embed is released through Component maintenance and release, where the Component maintainer approves it (decisions-steward-survey, AI & Agent Engineering 8).
 
@@ -100,7 +101,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/model-integration.md`](../contracts/model-integration.md) (draft). No cross-domain contract is written here. The "access requests" row with Identity & access management exists in both context maps but has no cross-domain contract yet; what is exposed on it (access) is Business Support's, so it is reported in the notes rather than written from this side. No row carries the integration to Reusable frameworks & components or to Product Teams.
+[`../contracts/model-integration.md`](../contracts/model-integration.md) (draft). No cross-domain contract is written here. The "access requests" row with Identity & access management exists in both context maps but has no cross-domain contract yet; what is exposed on it (access) is Business Support's, so it is reported in the notes rather than written from this side. No row carries the integration to Product Teams.
 
 ## Personal data
 
@@ -109,11 +110,11 @@ None is needed to build the integration. Data a product later sends through it m
 ## Open questions
 
 1. **Which data classes may be sent to an AI model provider.** "Not recorded; Business Support's policies decide" (gap, `tech:journey/model-integration-provision`, stage 2). Until stated, the integration cannot say what it may carry. Needs agreement from `bss-data-management-security`.
-2. **Who holds the provider account and its contract.** Decided: the Management Team's Procurement holds a shared contract; each team, the Technical Team included for its sandboxes, gets its own account under it (decisions-steward-survey, AI & Agent Engineering 7). Still open: whether the Technical Team's sandbox account is requested from Procurement before Identity & access management grants access (stage 3), and no context-map row carries that request. Needs agreement from `mgmt-shared-operations`. Until Procurement lists the vendor as shared, the first team holds the model vendor account itself; from that listing Procurement holds the shared contract (P-16, L4-25, The Board, 11 December 2026).
+2. **Who holds the provider account and its contract.** Decided: the Management Team's Procurement holds a shared contract; each team, the Technical Team included for its sandboxes, gets its own account under it (decisions-steward-survey, AI & Agent Engineering 7). Still open: whether the Technical Team's sandbox account is requested from Procurement before Identity & access management grants access (stage 3). Needs agreement from `mgmt-shared-operations`. Until Procurement lists the vendor as shared, the first team holds the model vendor account itself; from that listing Procurement holds the shared contract (P-16, L4-25, The Board, 11 December 2026).
 3. **Selection of provider and model.** Decided: the Technical Team keeps selecting the provider (decisions-steward-survey, AI & Agent Engineering 7). Still open: the criteria, the deciding role, and whether the selection sits in Shared vendor selection (Component sourcing) or here.
 4. **Provider unavailable.** What happens when the provider's models or APIs cannot be reached while the integration is built is not recorded.
 5. **Two approvals.** Decided: this capability approves the build and the release; an integration the Technical Team agrees is a shared component products embed is released through Component maintenance and release (decisions-steward-survey, AI & Agent Engineering 8). Still open: which integrations the team agrees are such components; the graph's stage 5 uses Component maintenance and release for every integration.
-6. **Links the journey has and the context maps do not:** Automation & agent tooling to Reusable frameworks & components (the integration, for release and the register, stage 5) and to Component sourcing (build or buy) (selection, stage 1); both cross a domain boundary inside the Technical Team. Component maintenance and release expects a component already in the maintained reusable set through Component intake, which the journey does not use.
+6. **Component intake.** Component maintenance and release expects a component already in the maintained reusable set through Component intake, which the journey does not use.
 7. **A Product Team's need.** The trigger includes a Product Team's need; no context-map row carries it into Automation & agent tooling, and no row carries the integration out to Product Teams except through Reusable frameworks & components ("frameworks, standard billing integration").
-8. **Recording dependent teams.** "No capability keeps a record of which products depend on which model" (gap, stage 6). The integration's adopters are known only from the register.
+8. **Recording dependent teams.** The register records integrations and their adopters; each Product Team records any other model it depends on with the components it ships; no capability yet holds the Product Team's own record (stage 6 gap, round 4b).
 9. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

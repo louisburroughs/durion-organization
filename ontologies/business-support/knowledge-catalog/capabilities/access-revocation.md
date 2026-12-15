@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/access-revocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/access-revocation]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions from review, emergency access, and where granting a new employee's access sits, 4 December 2026)
@@ -39,13 +40,13 @@ The decision of 4 December 2026 (Business Support domain map, Decisions from rev
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Access administrator (`bss:role/access-administrator`).
 - Contributing, per the graph: Security incident responder (`bss:role/security-incident-responder`), for "revocation triggers from security findings". That is the risk case, outside this entry.
 - In this journey, stage 5 also names the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`, Management Team), who is accountable for Joiner and leaver setup at the same stage.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: revocation triggers on role change, departure or a risk flag and runs by rule; speed matters more than judgement.
 
@@ -110,9 +111,9 @@ No rule in a catalog states that access must be removed on a move, or within wha
 
 ## Open questions
 
-1. **What starts the removal on a move, and where it comes from.** Decided (Data Management & Security 8): Joiner and leaver setup triggers it, for a move as for a leaver and a hire that does not go ahead (needs agreement from `bss-team-management` and `mgmt-shared-operations`). **Closed** (open register bss-003, decided 9 December 2026, following Conflicts 1 and 2): Human Resources publishes to Joiner and leaver setup, which sends the one signal; the Business Support context-map row "Identity & access management" carries the joiner, leaver, move and hire-not-going-ahead signal. The graph's relation to Employment & separation as "source of leaver signals" states an old position and is listed for the graph steward. The team's own side: the team's handover (`pt:capability/member-departure-handling` and its counterparts) precedes revocation (open register pt-074); the team sends no leaver signal.
+1. **What starts the removal on a move, and where it comes from.** Decided (Data Management & Security 8): Joiner and leaver setup triggers it, for a move as for a leaver and a hire that does not go ahead (needs agreement from `bss-team-management` and `mgmt-shared-operations`). **Closed** (open register bss-003, decided 9 December 2026, following Conflicts 1 and 2): Human Resources publishes to Joiner and leaver setup, which sends the one signal; the Business Support context-map row "Identity & access management" carries the joiner, leaver, move and hire-not-going-ahead signal. The team's own side: the team's handover (`pt:capability/member-departure-handling` and its counterparts) precedes revocation (open register pt-074); the team sends no leaver signal.
 2. **Which fact confirms the move.** Partly decided: the signal comes from Joiner and leaver setup, after the team's handover. Which of the journey's facts (updated agreement, updated record, start in the new team) Joiner and leaver setup acts on is not recorded.
-3. **The access policy has no content in the repository**, so which access is to be removed is not defined, nor whether the rules go by published role, by the responsibilities the team allocates, or both. "Promptly" has no period.
+3. **The access policy has no content in the repository**, so which access is to be removed is not defined, nor whether the rules go by published role, by the responsibilities the team allocates, or both. "Promptly" is set by P-10 (The Board, 10 December 2026; see Exceptions); its evidence is still needed.
 4. **The split on a move.** Decided (Data Management & Security 8): Joiner and leaver setup triggers this capability on a move, as joiner setup triggers access provisioning for a new employee. What else Joiner and leaver setup does at stage 5 of this journey (accounts changed, devices or software changed, nothing) is not written.
 5. **Order with access provisioning.** Decided (Product Team steward survey, Product Evolution 15): during a transfer both teams hold access for an overlap, so the new access is granted first and the former team's is revoked after. The length of the overlap is not recorded.
 6. **Member exchange.** Whether an exchange is lasting, and what happens to access when a member returns, is not recorded (the graph says only "Arranging exchanges of members with other teams").

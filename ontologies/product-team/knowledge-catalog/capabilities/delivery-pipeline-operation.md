@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/delivery-pipeline-operation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/delivery-pipeline-operation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -26,8 +27,6 @@ sources:
 
 Building and running the product's build, test and deployment pipelines (graph description). In the journey *Supplying tooling for a mandatory cross-team change* (`tech:journey/mandatory-change-tooling-supply`) it is where a Product Team runs, in its own pipeline, the tooling supplied for a declared mandatory change, while it makes the change in its own product (stage 5, "Making of the change in each product").
 
-This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`): "Deploying and running the product in production, including its pipelines and embedded billing integration" (domain map). (A subdomain says where the responsibility lives; it does not act.)
@@ -38,14 +37,14 @@ Other rows that bear on it: "Product engineering | DevOps | releases" and "DevOp
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Delivery engineer (`pt:role/delivery-engineer`).
 - **Contributing:** Product engineer (`pt:role/product-engineer`): "Build and test steps the pipelines run".
 
 ## How it is done
 
-Candidate, from the graph: **mode** deterministic, with AI-led and human-approved as secondary mode; **provider** in-house. Reason given: "Pipelines run as code; changes to them are drafted by AI and approved by a role." The entry takes the accountable role, the Delivery engineer, as the role that approves a change to a pipeline (Open questions, 4).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph: **mode** deterministic, with AI-led and human-approved as secondary mode; **provider** in-house. Reason given: "Pipelines run as code; changes to them are drafted by AI and approved by a role." The entry takes the accountable role, the Delivery engineer, as the role that approves a change to a pipeline (Open questions, 2).
 
 ## Starts when
 
@@ -69,10 +68,10 @@ Settled by a recorded decision or a catalog rule:
 - **An adopted Technical Team check stops a failing change.** Once the team takes a check into its pipeline (row "pipeline tooling, CI checks"), it is one of this capability's checks and a failure returns the change; Catalog stewardship & change control reads ontology results (decided 7 December 2026, Product Development 8).
 - **The contract compatibility check arrives only on that row.** A release of `tech:capability/contract-compatibility-checking` reaches the Product Team only on the row "pipeline tooling, CI checks", and DevOps takes it into the team's pipeline; its results stay inside the team, and no row runs from API documentation & contract tooling to the team. Who runs the check is a role question, left open (open register 2, tech2-032, decided 10 December 2026).
 - **Tooling for a mandatory change is optional.** The team may adopt it; it must make the change by the date either way (Product Development 3). Evidence of completion: the check result is accepted as evidence, or the team declares the change with its own proof, either to Shared services management; use of the Technical Team's tooling is optional (steward survey Delivery Practices & Tooling 6 and Architecture & Standards 14; Product Development 3; open register 2 confirmation 16).
+- **The tooling for a mandatory change** reaches DevOps directly on the row "pipeline tooling, CI checks and release practice" (fifth open register, mgmt5-026).
 
 Not settled; each is an open question:
 
-- How the tooling for a mandatory change reaches DevOps: directly on the row "pipeline tooling, CI checks", or through Shared services management (`mgmt.undecided.mandatory-change-method-and-tooling-route`).
 - How progress from DevOps reaches Project management (`pt.undecided.mandatory-change-progress-handover`).
 
 ## Rules it depends on
@@ -103,9 +102,7 @@ Other Technical Team journeys (from its graph; not examined for this draft): `te
 
 ## Open questions
 
-1. **Whether the tooling binds the team.** Settled on 7 December 2026 (Product Development 3): it does not; it is an optional input. Needs agreement from `tech-delivery-practices-tooling`.
-2. **Completion evidence.** What the team's pipeline must show to prove the change done, and how it reaches Shared services management (journey-map gap, stage 3). Would change what this capability outputs at stage 5. Needs agreement from `tech-delivery-practices-tooling` and `mgmt-shared-operations`.
-3. **Route of the tooling.** Whether the tooling for a mandatory change travels on the row "pipeline tooling, CI checks" (whose contract now holds only the dependency watch tooling) or through Shared services management.
-4. **Who approves a pipeline change.** The graph says "a role"; this entry assumes the Delivery engineer.
-5. **Progress back.** No context-map row links DevOps with Project management, which reports progress to Shared services management.
-6. **A stuck team.** What help a team gets when its pipeline cannot make the change; the Management Team arranges cover when a team cannot run its product (Product Team domain map, Decisions from review), and the Technical Team runs nothing.
+1. **Completion evidence.** What the team's pipeline must show to prove the change done, and how it reaches Shared services management (journey-map gap, stage 3). Would change what this capability outputs at stage 5. Needs agreement from `tech-delivery-practices-tooling` and `mgmt-shared-operations`.
+2. **Who approves a pipeline change.** The graph says "a role"; this entry assumes the Delivery engineer.
+3. **Progress back.** No context-map row carries the progress of a mandatory change from DevOps to Project management, which reports progress to Shared services management (the only DevOps to Project management row carries periodic delivery risk).
+4. **A stuck team.** What help a team gets when its pipeline cannot make the change; the Management Team arranges cover when a team cannot run its product (Product Team domain map, Decisions from review), and the Technical Team runs nothing.

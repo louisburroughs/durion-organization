@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/help-content-currency
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/education-content-author
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/help-content-currency]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -34,13 +35,13 @@ The graph relates it to Catalog stewardship & change control ("signals of catalo
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Education content author (`pt:role/education-content-author`).
 - Contributing: Support specialist (`pt:role/support-specialist`): "Reports of outdated or missing help content".
 - At stage 8 of `pt:journey/catalog-first-behavior-change` the journey map also names the Product marketer, for positioning beside Approved knowledge publishing; the Product marketer has no graph edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason: "Detecting content that lags a catalog change can be programmed and AI can redraft it; a person approves the update."
 

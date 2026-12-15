@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/team-capacity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/team-capacity-planning]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -27,8 +28,6 @@ The graph relates the capability to Service usage & demand reporting, in the Ser
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`): "Staffing needs arising from capacity shortfalls".
 - **In the hiring journey, stage 1:** also the Service demand analyst (`bss:role/service-demand-analyst`), through Demand and capacity planning.
@@ -36,6 +35,8 @@ Candidates from the graph; none is agreed.
 The work coordinator is accountable for the balance being drawn up: the role drafts it and confirms that the record matches what the team agreed. The balance itself binds the team, so it is agreed by the team's consensus, not approved by the role (steward survey, Team Management 4, 7 December 2026). What the team does about a shortfall is the team's decision, by consensus.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI can forecast demand against capacity; the team approves the balance because it changes members' workload." "The team approves" means the team's consensus (steward survey, Team Management 4).
 
@@ -47,14 +48,14 @@ A view of expected demand for the team's services is to be set against the team'
 
 A capacity balance agreed by the team's consensus exists, showing either that capacity covers expected demand or where it falls short. A shortfall is made known to the Business Support membership coordinator as a possible staffing need and passes to Staffing needs identification (`bss:capability/staffing-needs-identification`).
 
-Deciding what to do about a shortfall (hire, reallocate, use outside help, change the service) is outside this capability: it is the team's consensus decision (`bss:journey/capacity-and-staffing-review`, stage 3; `bss:journey/member-hiring`, stage 2). When the team is short of capacity, the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits, and in both cases only after its own budget check in Operating budget management (steward survey, Team Management 9, 7 December 2026).
+Deciding what to do about a shortfall (hire, reallocate, use outside help, change the service) is outside this capability: it is the team's consensus decision (`bss:journey/capacity-and-staffing-review`, stage 3; `bss:journey/member-hiring`, stage 3). When the team is short of capacity, the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits, and in both cases only after its own budget check in Operating budget management (steward survey, Team Management 9, 7 December 2026).
 
 ## Exceptions
 
 Settled by the sources:
 
 - **A balance is not agreed by consensus.** It does not stand and changes nobody's workload (graph, mode reason; steward survey, Team Management 4).
-- **A shortfall does not itself open a vacancy.** Opening one is the team's decision by consensus (`bss:journey/member-hiring`, stage 2).
+- **A shortfall does not itself open a vacancy.** Opening one is the team's decision by consensus (`bss:journey/member-hiring`, stage 3).
 - **A shortfall does not itself engage outside help.** Neither a staffing need nor outside help follows without the team's consensus, after its own budget check (steward survey, Team Management 9).
 
 Not settled; each is an open question:
@@ -97,7 +98,7 @@ The team's available capacity rests on what its members have committed to. A mem
 1. **What "available capacity" is measured from.** The domain map speaks of "members' commitments"; the graph description says only "available capacity". Whether the balance uses the commitments in members' TMLUs, and at what level of detail, is not recorded.
 2. **When a difference is a shortfall**, and when a shortfall is lasting enough to become a staffing need. No source gives a measure or a period.
 3. Settled; no longer open: the balance is agreed by the team's consensus; the work coordinator drafts it and confirms the record's wording (steward survey, Team Management 4, 7 December 2026).
-4. **No context-map row carries the view of demand** from Service usage & demand reporting (Service Management) to Project management (Team Management). The only row for it runs to Service catalog & service levels ("demand for capacity planning"); the context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)", and Project management is one of the four.
+4. **No context-map row carries the view of demand** from Service usage & demand reporting (Service Management) to Project management (Team Management). The only row for it runs to Service catalog & service levels ("demand for capacity planning").
 5. **How this capability and Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) divide the work.** Both speak of planning capacity; the graph places one in Service Management (turning usage into a view of demand) and this one in Team Management.
 6. **Using outside services for the team's own capacity** is allowed within limits, and the choice between it and a staffing need is the team's consensus after its own budget check (steward survey, Team Management 9). Still open: no Team Management capability covers buying the help for the team itself (`bss:journey/capacity-and-staffing-review`, stage 3, gap); Service Management 1 places the purchase stage in the shortfall journey.
 7. **Role question, parked:** who holds the Business Support work coordinator role is a role question for the Management domain map's open questions.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/leave-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/leave-administration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Payroll & benefits; Decisions from review, "Who owns time worked, leave and the record of where people work?", "Where does a team member's long absence sit?", "Where is a team member's resignation handled?")
@@ -39,13 +40,13 @@ From the graph's `relates_to` edges: the leave benefits that are administered ar
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: Employment and separation officer ("Work-location record determining the applicable leave rules"); Well-being and safety coordinator ("Support for people on long absence").
 - In the journeys, the Compliance officer takes part in the check of entitlement under the applicable leave rules (`mgmt:journey/leave-request`, stage 2; `mgmt:journey/long-absence`, stage 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: leave balances and their effect on pay are rule-based; a long absence needs a person handling the individual case.
 
@@ -117,7 +118,7 @@ Still missing: any US state or Canadian provincial leave law, and anything on un
 ## Open questions
 
 1. What happens to a remaining leave balance when employment ends (paid, carried or lost) and by when. It depends on the leave benefits Durion designs, which are not recorded, and on the law where the person works, which is not in the RAG. This entry only states the balance for settlement. For the steward.
-2. **Closed** (steward survey Human Resources 2): Offboarding hands over final pay for every leaver, so the departure reaches leave administration from Offboarding. The journey still lists Termination execution at stage 4 (graph change needed).
+2. **Closed** (steward survey Human Resources 2): Offboarding hands over final pay for every leaver, so the departure reaches leave administration from Offboarding.
 3. Which leave Durion offers: the graph has Organizational well-being as the source of "the design of the leave benefits that are administered", and no leave benefit is recorded. Whether leave is part of [Benefits programme design](benefits-programme-design.md) is not stated.
 4. No leave rules are published for any place where a person works; the US states where people work are not listed. Whether the context-map row "Payroll tax and employment rules" (Compliance to Payroll & benefits) is the row that carries leave rules is not stated.
 5. Whether anyone agrees the timing of leave (journey gap), and what happens to a request outside the entitlement.

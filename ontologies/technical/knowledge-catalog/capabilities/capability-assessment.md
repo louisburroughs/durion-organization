@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/capability-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/capability-assessment]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; purpose)
@@ -31,13 +32,13 @@ Onboarding & capability assessment subdomain, Talent Development domain, Technic
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Capability assessor (`tech:role/capability-assessor`).
 - Contributing: Mentor (`tech:role/mentor`; "observations of the member's work for periodic assessments").
 - The person assessed takes part. No role for the person in development is in any graph: see Open questions, 8.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: judging what a person can do needs an experienced person's judgement and the member's trust; AI can prepare exercises and summarise evidence.
 
@@ -113,6 +114,6 @@ An assessment, the evidence behind it and a Mentor's observations are facts abou
 4. *Closed (Talent Development 5):* nothing from the assessment is reported to the Management Team; only named advancement and transfer outcomes go there, from Advancement and transfer reporting.
 5. What follows when an assessment finds that the person does not fit the Technical Team. Partly narrowed (Talent Development 7): the team has already admitted the person by consensus before onboarding; what follows a poor fit afterwards is not recorded.
 6. When a periodic assessment is due, and how a Mentor's observations enter it. The graph gives the Mentor that contribution; no interval or trigger is recorded.
-7. Whether the initial assessment must be complete before the first responsibilities and TMLU (journey stage 7), and whether Team Management reads it. No context-map row links the two domains.
+7. The initial assessment comes before the first responsibilities and TMLU (journey stage 7): that stage requires the development plan (Talent Development 9), which requires the assessment. Still open: whether Team Management reads it. No context-map row links the two domains.
 8. Role question, parked: no role exists in any graph for the person in development, so the person's part cannot be named as a role.
 9. No outside evidence has been gathered. Whether any law bears on assessing an employee's capabilities and keeping the result (US federal law and the states involved, which are not listed; then Canada, federal and provincial) is not in the RAG. See the run notes, `evidence_needed`.

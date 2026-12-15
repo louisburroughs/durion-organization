@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/innovation-generalization
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-generalizer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/innovation-generalization]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -10,8 +11,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md (design principle 3 "Generalize at the boundary"; subdomain links "promising results" and "validated innovations"; domain coupling "Product Teams to Experimentation & Innovation, ACL in Experimentation & Innovation")
   - ontologies/technical/domain-models/journey-map.md (Generalizing and validating an innovation, stage 1; Investigating an innovation a Product Team discovered, outcome)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; none agreed)
-  - ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, stages 5 and 6)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys)
+  - ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, stage 5)
   - ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/local-innovation-sharing; edge pt:capability/innovation-sharing relates_to tech:subdomain/generalization-validation)
   - tech:catalog/capability/product-team-innovation-intake
   - tech:catalog/contract/product-team-innovation-intake
@@ -37,23 +38,21 @@ What it works on comes from Technology research & experiments, in the same domai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Innovation generalizer (`tech:role/innovation-generalizer`), who checks that each generalized form keeps the original meaning (graph mode reason).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`), "Experiment results and lessons handed over for generalization" (graph).
 - Named with it in `tech:journey/innovation-generalization-and-validation`, stage 1: the Semantic registry curator (`tech:role/semantic-registry-curator`).
-- In `pt:journey/local-innovation-sharing`, stage 6, the Product Team journey map names the Innovation generalizer and the Innovation disseminator.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: **AI-led and human-approved**. Provider: **in-house**. Reason given in the graph: "AI can restate a team-specific innovation in general terms; a role holder checks each result keeps the original meaning."
 
 ## Starts when
 
-- In `pt:journey/local-innovation-sharing`, stage 6, "Generalization and packaging": a Product Team has handed an innovation over (stage 5, Innovation sharing) and the Technical Team has recorded it as received (stage 5, Product Team innovation intake, guarantee 1).
-- Generally: "An experiment yields a promising result" (`tech:journey/innovation-generalization-and-validation`, trigger), and the innovation has been "put forward for generalization" (`tech:journey/innovation-intake-and-experiment`, outcome).
+- "An experiment yields a promising result" (`tech:journey/innovation-generalization-and-validation`, trigger and stage 1), and the innovation has been "put forward for generalization" (`tech:journey/innovation-intake-and-experiment`, outcome).
 
-In `pt:journey/local-innovation-sharing` no Technical Team experiment stands between intake and generalization, and the row "promising results" says only results that hold up are generalized. Whether a received innovation may be generalized without a Technical Team experiment, on the origin team's own trial, is not recorded (Open questions 1).
+The Product Team's journey `pt:journey/local-innovation-sharing` ends at the hand-off to the Technical Team (stage 5). Whether a received innovation may be generalized without a Technical Team experiment is not recorded (Open questions 1).
 
 ## Ends when
 
@@ -93,9 +92,9 @@ No rule was written for this capability.
 
 ## Used by
 
-- `pt:journey/local-innovation-sharing`, "Sharing a local innovation with the Technical Team", stage 6, Generalization and packaging. The specification and contract are written for this journey.
+- `tech:journey/innovation-generalization-and-validation`, "Generalizing and validating an innovation", stage 1: its home journey. The specification and contract were written for stage 6 of `pt:journey/local-innovation-sharing`, which no longer exists (that journey ends at stage 5); whether they must be rewritten is open.
 - Generalizing a portability pattern for `tech:capability/portability-pattern-capture` (open register 2, tech2-042).
-- Also, in the graph, not taken through phase 5 here: `tech:journey/innovation-generalization-and-validation` (stage 1) and `tech:journey/shared-model-registration` (stage 2, with the gap "Whether generalization changes the model, given that the building team governs it, is not decided").
+- Also, in the graph: `tech:journey/shared-model-registration` (stage 2, with the gap "Whether generalization changes the model, given that the building team governs it, is not decided").
 
 ## Specification
 
@@ -113,10 +112,10 @@ No law is stated here. Which rules bear on carrying customer data or personal da
 
 ## Open questions
 
-1. **Generalizing without a Technical Team experiment.** In `pt:journey/local-innovation-sharing`, generalization (stage 6) follows intake (stage 5) directly; in `tech:journey/innovation-generalization-and-validation` it follows "a promising result" of an experiment, and the row "promising results" says only results that hold up are generalized. Whether the origin team's own trial (`pt:capability/local-innovation-trials`, stage 3) is enough, and what makes a result promising ("not recorded", Technical glossary), is not decided. Needs agreement from `pt-product-evolution`.
+1. **Generalizing without a Technical Team experiment.** Whether an innovation received through intake may be generalized without a Technical Team experiment. In `tech:journey/innovation-generalization-and-validation` generalization follows "a promising result" of an experiment, and the row "promising results" says only results that hold up are generalized; what makes a result promising is "not recorded" (Technical glossary). Needs agreement from `pt-product-evolution`.
 2. **Asking the origin team about meaning.** (The reply with the outcome and the credit back is settled, open register tech-079 and pt-075: `tech:capability/product-team-innovation-intake` sends it at stage 5 of `tech:journey/innovation-generalization-and-validation`; this capability sends nothing to the origin team.) **Closed** (open register 2, FINAL-SET tech2-044, Board choice C, with `pt-product-evolution`): before approving a draft, the Innovation generalizer asks the origin team about its meaning through `tech:capability/product-team-innovation-intake`; the answer is recorded as advice and the approval does not wait; the advice does not bind the origin team to adopt the result (FINAL-SET pt-076). `tech.undecided.meaning-check-with-origin-team-route` is retired. Who answers for the origin team is a role question (`pt:role/innovation-liaison` is a candidate only).
 3. **Intellectual property first.** "When a local innovation needs to be recorded as Durion IP is not decided" (gap, `pt:journey/local-innovation-sharing`, stage 4). Whether generalizing waits for it is not recorded. The recording sits in Business Support's Intellectual property support.
-4. **Data in the material.** Which data may enter a sandbox "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (sandbox policy, "Not settled"); the same is unstated for the material of an innovation. Needs agreement from `bss-data-management-security`.
+4. **Data in the material.** Settled (The Board, P-78 and K-21; C-05, tech4-090): no customer or personal data enters a tools-development sandbox, and personal data in product material is masked before it goes to one ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 4). Still open: the masking method (Data Management & Security). Needs agreement from `bss-data-management-security`.
 5. **Withdrawal.** Nothing says what happens to a draft or a generalized innovation when the origin team withdraws what it shared (`tech.withdrawn.innovation-withdrawn-by-origin-team`).
 6. **Shared semantic models.** "Whether generalization changes the model, given that the building team governs it, is not decided" (gap, `tech:journey/shared-model-registration`, stage 2). Not in this journey; needs agreement from `tech-knowledge-engineering`.
 7. **Where the innovation arrives.** Both context maps carry "innovations discovered locally" into Technology research & experiments; the Product Team graph has Innovation sharing `relates_to` Generalization & validation ("destination of innovations to generalize") (`pt:catalog/contract/innovation-sharing`, open question 7). Cross-team; not resolved here.

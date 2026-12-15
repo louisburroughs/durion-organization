@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/catalog-version-history
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/catalog-version-history]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -23,8 +24,6 @@ sources:
 
 Keeping the history of approved meaning so that the team can establish which version of a term or rule was in force at a given time and who approved it.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`). The subdomain says where the responsibility sits; it does not act.
@@ -36,13 +35,13 @@ The graph relates the capability to two other subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Catalog steward (`pt:role/catalog-steward`).
 - **Contributing:** Contract and tool curator (`pt:role/contract-and-tool-curator`; "Tie between contract and MCP catalog versions and the catalog version"); Continuity steward (`pt:role/continuity-steward`; "Completeness of the history for handover").
 - **In the journeys, from other roles:** Domain modeler (`pt:role/domain-modeler`) and Practitioner researcher (`pt:role/practitioner-researcher`); Records manager and Legal hold requester (Business Support Team) in `pt:journey/ontology-records-request`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Version control records what was in force, when and who approved it, without any judgement."
 

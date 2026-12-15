@@ -1,21 +1,22 @@
 ---
 id: mgmt:catalog/capability/cash-flow-and-treasury-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/cash-flow-and-treasury-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it")
   - ontologies/management/domain-models/context-map.md (section 1, links of Capital planning; section 2, All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/capital-allocation
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
 ---
 
 # Cash flow and treasury management
 
-Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. This entry covers what the journey *Allocating capital and funding envelopes across the product portfolio* needs: the cash forecast, its tracking against cash receipts and actuals, and the report of financial exposure to Enterprise risk. Moving cash is not covered, because who may release a movement of cash is not recorded.
+Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. This entry covers what the journey *Allocating capital and funding envelopes across the product portfolio* needs: the cash forecast, its tracking against cash receipts and actuals, and the report of financial exposure to Enterprise risk. Moving cash is not covered: release sits in Treasury controls administration (Finance & Investor Relations 4; R-13 and K-10 on who releases).
 
 ## Where it sits
 
@@ -23,13 +24,13 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Treasurer (`mgmt:role/treasurer`).
 - Contributing: Billing operations specialist (`mgmt:role/billing-operations-specialist`): cash receipts from central revenue collection. Financial controller (`mgmt:role/financial-controller`): actuals from the closed books.
 - The Enterprise risk officer (`mgmt:role/enterprise-risk-officer`) receives the financial exposure in other journeys (`mgmt:journey/cash-and-payment-run-cycle`, stage 6); that role is not a contributor to this capability in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic part. Provider: in-house. Reason given in the graph: AI builds the forecast from receipts and actuals by rule; a role holder approves the forecast and any movement of cash.
 
@@ -51,7 +52,7 @@ Settled by a recorded decision, a map or the candidate mode:
 
 Not settled; each is an open question:
 
-- A movement of cash is asked for. The graph says a role holder approves any movement of cash; Capital planning operates the bank controls under the authority Governance records (context map), but who may release a movement, and whether two authorizations are needed, is not recorded (gap in `mgmt:journey/cash-and-payment-run-cycle`, stage 4).
+- Whether the bank mandate needs two authorizations for a release (Governance's to record). The release itself sits in Treasury controls administration (Finance & Investor Relations 4; R-13 and K-10 on who releases).
 - The forecast shows a shortfall below the risk appetite: what follows is not stated. (A shortfall above it triggers the immediate report: Finance & Investor Relations 4, Open questions 4.)
 - The actuals are for a period that is not closed. The graph's role edge says "actuals from the closed books"; whether a forecast may use figures of an open period is not recorded.
 - The approver declines the forecast: what the planning round does meanwhile is not recorded.

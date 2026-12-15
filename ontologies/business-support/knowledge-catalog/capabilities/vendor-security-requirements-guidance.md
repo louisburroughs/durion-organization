@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/vendor-security-requirements-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-security-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/vendor-security-requirements-guidance]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -26,11 +27,11 @@ sources:
 
 Explains the security requirements vendors must meet and the vendor security checklist, helps a team work out which evidence to gather, and points it to the vendor check held in Security policy & risk, whose signed-off result it can explain. It produces, approves and declines no check result (second confirmation cycle, 10 December 2026: Q-100 option (a), C-27 A). The team decides what to do about the vendor.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 3). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for the journey *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 3). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
-Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet". (A subdomain says where the responsibility sits; it does not act.)
+Subdomain **Vendor management advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/vendor-management`). The domain map gives the subdomain "Guidance on choosing vendors, on their performance, renewals and exit (including exit and data-return terms), and on the security requirements vendors must meet. On request, supplier-risk guidance and a checklist for a team's own vendor contract; the team makes and keeps its own result". (A subdomain says where the responsibility sits; it does not act.)
 
 The graph relates the capability to two other places:
 
@@ -41,13 +42,13 @@ The vendor check is held by Vendor security requirements (`bss:capability/vendor
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Vendor security liaison (`bss:role/vendor-security-liaison`), "Responsibility for helping Product Teams understand and check the security requirements their vendors must meet, using Business Support's published security and privacy policies".
 - **Contributing:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Placement of the security check in vendor selection and renewal"; Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Vendor security checklist for self-service use".
-- **In this journey** (stage 3, "Vendor security and privacy check of candidate-data handling"): the Vendor security liaison and the Privacy officer (`bss:role/privacy-officer`), who is accountable for Data protection impact checks at the same stage. The stage names no Product Team role.
+- **In this journey** (stage 3, "Vendor security and privacy check of candidate-data handling"): the Vendor security liaison, the Privacy officer (`bss:role/privacy-officer`), who is accountable for Data protection impact checks at the same stage, and the Security risk architect (`bss:role/security-risk-architect`). The stage names no Product Team role.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Mode **AI-autonomous** (The Board, C-28 A, 10 December 2026; it was AI-led and human-approved, with AI-autonomous as a secondary mode, while the check was held here); provider **in-house** (candidate, from the graph). With the check gone, only explanation and reads are left, so an explanation reaches a team without a prior review; the approval of each assessment is in Security policy & risk, where the Security risk architect signs off and the Privacy officer contributes where personal data is involved (The Board, third open register R-11, bss3-079). The graph's mode reason ("Only explanation and reads are left; the vendor check and its sign-off are held in Security policy & risk ...") is agreed by Business Support as it stands (third open register bss3-023, 10 December 2026).
 
@@ -98,7 +99,7 @@ No new rule is written with this entry.
 - `bss:journey/recruiting-partner-sourcing-advice`, stage 3
 - `bss:journey/vendor-security-check`, stages 1 and 2
 - `bss:journey/vendor-security-assessment`, stage 1
-- `bss:journey/vendor-selection-advice`, stage 3
+- `bss:journey/vendor-selection-advice`, stage 2
 - `bss:journey/vendor-renewal-or-exit-advice`, stage 1
 - `bss:journey/buying-rule-change-propagation`, stages 2 and 4
 - `bss:journey/external-programme-adoption`, stage 2

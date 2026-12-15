@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/scope-change-modeling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/scope-change-modeling]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -27,8 +28,6 @@ sources:
 
 Reworking the product's domain model first, when the roadmap changes the scope of an existing product. (Reworded 9 December 2026, open register pt-078, to Product Evolution 2: Scope change modeling stays for changes to an existing product; a new product idea's ontology outline is drafted in Strategic domain modeling. The graph description was reworded to match by the Product Team steward, open register 2, pt2-009.)
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Domain modeling & context mapping**, in the Product Team's **Product Ontology** domain (`pt:subdomain/domain-modeling-context-mapping`). The domain map gives the subdomain "Strategic domain modeling, subdomains, bounded contexts and their relationships". (A subdomain says where the responsibility lives; it does not act.)
@@ -49,6 +48,8 @@ Candidates from the graph. None is agreed.
 - **In the journeys:** `pt:journey/product-scope-change`, stage 2, names the Domain modeler and the Catalog steward; `pt:journey/scope-change-remodeling`, stage 2, names the Domain modeler, the Contract and tool curator (`pt:role/contract-and-tool-curator`) and the Product engineer (`pt:role/product-engineer`). The last two have no graph edge to this capability; they contribute to Bounded context mapping, used at the same stage (open question 7).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

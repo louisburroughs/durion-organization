@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/user-guide-and-help-content-authoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/education-content-author
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/user-guide-and-help-content-authoring]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -37,13 +38,13 @@ It writes from the approved catalog over the row "Catalog stewardship & change c
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Education content author (`pt:role/education-content-author`).
 - Contributing: Support specialist (`pt:role/support-specialist`): "Gaps in help content revealed by support questions".
-- At stage 4 of `pt:journey/product-launch` the journey map also names the Product marketer and the Account executive (for the readiness check as a whole, in Product launch coordination) and the Support specialist. The Catalog steward is named beside this capability at stage 3 of `pt:journey/help-content-update` (Approved knowledge publishing), with no graph edge to it.
+- The Catalog steward is named beside this capability at stage 3 of `pt:journey/help-content-update` (Approved knowledge publishing), with no graph edge to it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-led and human-approved. Provider: in-house. Reason: "AI can write guides from the approved catalog; a person approves each before publication because customers rely on it."
 
@@ -89,7 +90,7 @@ Jurisdiction: help content reaches customers, and whether it must meet a digital
 
 ## Used by
 
-- `pt:journey/product-launch` (*Launching a product or major release to market*), stage 4, "Readiness check across sales, support and education", beside Product launch coordination and Release planning and rollback. This entry is written for it. By the steward survey (Customer Experience 10) the launch should reach this capability only through `pt:journey/release-education-readiness`; the graph's direct use at stage 4 is to be removed.
+- `pt:journey/product-launch` no longer uses this capability: the launch reaches it only through `pt:journey/release-education-readiness` (Customer Experience 10; journey accepted in round 4b).
 - Also, per the graphs and not covered in depth: `pt:journey/release-education-readiness` (stage 2), `pt:journey/help-content-update` (stages 3 and 5), `pt:journey/wrong-answer-correction` (stage 3), `pt:journey/customer-onboarding` (stage 7).
 
 ## Specification

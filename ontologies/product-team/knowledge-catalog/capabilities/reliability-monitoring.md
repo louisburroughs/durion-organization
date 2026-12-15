@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/reliability-monitoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/reliability-monitoring]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -24,8 +25,6 @@ sources:
 
 Observing the running product and tracking its reliability against the team's own targets and the service levels promised to customers. In the journey "Exiting or replacing a team vendor" it is one of the places where notice of a vendor's failure is first had (stage 1): the running product shows that it is failing or degraded.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`). The domain map gives the subdomain "Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved."
@@ -34,7 +33,7 @@ The graph relates the capability to three other subdomains:
 
 - **DevOps** (Product Team, same domain): source of operational signals. The context-map row is "DevOps | SRE | operational signals". The domain shares a model ("Release, environment, incident").
 - **Sales & customer contracts** (Product Team, Go-to-Market): the record of service levels promised to customers, read in SRE. The context-map row is "Sales & customer contracts | SRE | Service levels promised to each customer"; its cross-domain contract is `pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer`.
-- **Reliability & observability practices** (Technical Team): source of observability practices and tooling. The context-map row is "SRE | observability practices & tooling | Into the Product Team"; it is to become "reliability and observability practices & tooling", carrying recovery, incident and capacity-planning practice as well (Delivery Practices & Tooling 1). Decided (open register, tech-074; confirmed 9 December 2026): the Technical end is Reliability & observability practices and the Product Team end is SRE only, renamed and made two-way; DevOps has no end of this row and uses the "pipeline tooling, CI checks" row, and the route by which DevOps capacity planning reaches the practices (through the SRE row and that row) is to be stated in both context maps. The Technical Team runs nothing for the team (Product Team context map, section 4).
+- **Reliability & observability practices** (Technical Team): source of observability practices and tooling. The context-map row is "SRE | reliability and observability practices & tooling" (two-way), carrying recovery, incident and capacity-planning practice as well (Delivery Practices & Tooling 1). Decided (open register, tech-074; confirmed 9 December 2026): the Technical end is Reliability & observability practices and the Product Team end is SRE only, renamed and made two-way; DevOps has no end of this row and uses the "pipeline tooling, CI checks" row, and the route by which DevOps capacity planning reaches the practices (through the SRE row and that row) is to be stated in both context maps. The Technical Team runs nothing for the team (Product Team context map, section 4).
 - **Security operations & incident response** (Business Support Team): the product's observability forwards the security events agreed with it to Security monitoring (Data Management & Security 1).
 
 ## Roles
@@ -46,6 +45,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named on the vendor-exit stage, without a graph edge to the capability:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`) and Model provider watcher (`tech:role/model-provider-watcher`, Technical Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -77,7 +78,7 @@ Settled by a recorded decision or a catalog entry:
 - **Only a confirmed register entry counts.** A proposed entry is not what was promised (cross-domain contract, Permitted interactions and Error behaviour).
 - **Service credits and refunds are not decided here.** They are decided in Customer success & accounts (domain map, Customer success & accounts).
 - **The tooling is the team's to run.** The Technical Team supplies observability practices and tooling and runs nothing.
-- **Vendor dependencies and failures.** Reliability monitoring publishes the vendor services the product depends on and sends failure notice to Purchasing & outside services and Product succession & continuity (decided 7 December 2026, Product Development 11; needs agreement from `pt-finance` and `pt-product-evolution`).
+- **Vendor dependencies and failures.** Reliability monitoring publishes the vendor services the product depends on and sends failure notice to Purchasing & outside services and Product succession & continuity (decided 7 December 2026, Product Development 11; needs agreement from `pt-finance` and `pt-product-evolution`), on the rows "SRE | Purchasing & outside services | Vendor services the product depends on; vendor failure notice" and "SRE | Product succession & continuity | Vendor services ...; vendor failure notice".
 - **Working monitoring before first customers.** The go-live readiness check in SRE requires working monitoring (Product Development 6).
 
 Not settled; each is an open question:
@@ -95,7 +96,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 - "The Technical Team runs nothing for the team" (Product Team context map, section 4).
 - Business Support's security and privacy policies are constraints the team accepts as they are (context-map design principle 3). Whether a signal can identify a customer or a person is not recorded (`pt:catalog/contract/production-infrastructure-operation`, Outputs).
 
-No rule is recorded for what the team's own reliability targets are, who sets them or how often reliability is reviewed (open question 2).
+No rule is recorded for what the team's own reliability targets are, who sets them or how often reliability is reviewed (open question 1).
 
 ## Used by
 
@@ -124,10 +125,9 @@ Only the first was examined in full for this draft; the others were read for tri
 
 ## Open questions
 
-1. **A vendor's failure.** How a detected failure or degradation is recognised as a team vendor's, and how the notice passes from SRE to Purchasing & outside services (where Team vendor exit planning sits) and to Key dependency tracking. Settled on 7 December 2026 (Product Development 11): the vendor services are published and failure notice goes to Purchasing & outside services and Product succession & continuity. The context-map rows are still to be added.
-2. **The team's own targets.** What they are, where they are set and recorded, and how often the Site reliability engineer reviews reliability "afterwards". The graph's mode reason is the only source.
-3. **Whether anything flows back** from SRE to Sales & customer contracts or Customer success & accounts: measured reliability against a promised level, which a service credit would rest on (cross-domain contract, open question 1). Needs agreement from `pt-go-to-market` and `pt-customer-experience`.
-4. **What a promised service level consists of** is not defined (cross-domain contract, open question 2).
-5. **What operational signals contain**, and whether a signal can identify a customer or a person. The personal-data flag is not reviewed. Needs agreement from `bss-data-management-security`.
-6. **What happens when signals or tooling are not available**: whether that is itself an incident.
-7. **The line with Incident response and Incident intake and reporting**: where detection ends and handling starts is drawn here at "the detection is available in SRE", which is *Proposed*.
+1. **The team's own targets.** What they are, where they are set and recorded, and how often the Site reliability engineer reviews reliability "afterwards". The graph's mode reason is the only source.
+2. **Whether anything flows back** from SRE to Sales & customer contracts or Customer success & accounts: measured reliability against a promised level, which a service credit would rest on (cross-domain contract, open question 1). Needs agreement from `pt-go-to-market` and `pt-customer-experience`.
+3. **What a promised service level consists of** is not defined (cross-domain contract, open question 2).
+4. **What operational signals contain**, and whether a signal can identify a customer or a person. The personal-data flag is not reviewed. Needs agreement from `bss-data-management-security`.
+5. **What happens when signals or tooling are not available**: whether that is itself an incident.
+6. **The line with Incident response and Incident intake and reporting**: where detection ends and handling starts is drawn here at "the detection is available in SRE", which is *Proposed*.

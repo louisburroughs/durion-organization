@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/support-request-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/support-request-handling]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support; Decisions from review, "What is reserved to the Management Team in an emergency?")
@@ -35,7 +36,7 @@ sources:
 
 Receiving, triaging and answering customer support requests through to a recorded resolution. (Graph description; candidate capability, `props.basis: map`.)
 
-This entry is written for one journey: *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 3, "Notification of customers whose data it is"). The capability's other journeys were read for its general shape. By the steward survey (Data Management & Security 7) customers are told of a breach through Customer success & accounts, not Customer support, so Customer support gives no breach notice at that stage; the Business Support graph now uses `pt:capability/customer-breach-notice-delivery` there (open question 1).
+This entry is written for one journey: *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 3, "Notification of customers whose data it is"). The capability's other journeys were read for its general shape. By the steward survey (Data Management & Security 7) customers are told of a breach through Customer success & accounts, not Customer support, so no breach notice is given in Customer support at that stage; the Business Support graph now uses `pt:capability/customer-breach-notice-delivery` there (open question 1).
 
 ## Where it sits
 
@@ -45,22 +46,22 @@ Customers reach it over the row "Customers | Customer support | support requests
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Education content author (`pt:role/education-content-author`): "Reusable answers and help content for common requests".
 - At stage 3 of *Notifying a personal data breach* the journey map names the Customer success partner (`pt:role/customer-success-partner`) as the Product Team's role, beside the Privacy officer and Contract counsel (Business Support); it does not name the Support specialist (open question 1).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph. Mode: AI-autonomous, with AI-assisted as secondary. Provider: in-house. Reason: "AI can triage and answer most requests within set limits; a person takes escalated, disputed or sensitive cases." The set limits, and what makes a case escalated, disputed or sensitive, are set by the team's agreed support service design, which is an input to request handling; until the first design is agreed, a person handles every request (Decisions from review, steward survey, Customer Experience 6). The limits themselves are the team's to agree and are not recorded here.
 
 ## Starts when
 
 - In general: a customer raises a support request through a support channel (trigger of `pt:journey/support-request-resolution`, candidate).
-- Customer success & accounts opens a support case for the customer, with the customer's agreement, marked as raised by Customer success & accounts (Customer Experience 4; *Recovering an at-risk account*, stage 3).
+- A support case is opened in Customer success & accounts for the customer, with the customer's agreement, marked as raised by Customer success & accounts (Customer Experience 4; *Recovering an at-risk account*, stage 3).
 - In this journey: at stage 3 the customers whose data it is are told, through Customer success & accounts, on the decision Privacy & data protection carries there on a new row (Data Management & Security 7); nothing reaches Customer support for delivery.
-- Catalog stewardship & change control sends a correction notice on "grounded answers": the customers given a wrong answer from the corrected entry are to be told (Product Ontology 13; *Correcting a wrong answer*).
+- A correction notice is sent from Catalog stewardship & change control on "grounded answers": the customers given a wrong answer from the corrected entry are to be told (Product Ontology 13; *Correcting a wrong answer*).
 
 ## Ends when
 
@@ -71,20 +72,20 @@ Candidate, from the graph. Mode: AI-autonomous, with AI-assisted as secondary. P
 
 Settled by a recorded source:
 
-- **Answers come from the approved catalog.** Customer support answers from the published language and treats nothing unapproved as a rule of the product ([grounded answers contract](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md)).
+- **Answers come from the approved catalog.** Answers in Customer support come from the published language, and nothing unapproved is treated as a rule of the product ([grounded answers contract](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md)).
 - **A person takes escalated, disputed or sensitive cases** (graph mode reason). What makes a case so, and what AI may answer on its own, is set by the agreed support service design; until it is agreed, a person handles every request (Customer Experience 6).
-- **The design is made against the service levels promised to each customer**, kept in the contract register in Sales & customer contracts, which Customer support reads on the context-map row Sales & customer contracts to Customer support, kept with `pt-go-to-market`'s agreement (Customer Experience 6; open register pt-092; open register 2, pt2-023).
-- **A complaint is a support request marked as a complaint.** It is recorded through the same intake, not in a separate capability; Support performance measurement reports complaints separately, with the remedy chosen or the dispute referral, and Customer feedback & discovery turns them into needs (Customer Experience 5).
-- **Whether a breach is notified is not decided here, and no breach notice goes out from here.** The Privacy officer decides in Breach notification, Privacy & data protection (Business Support), on outside legal expertise ([`bss:catalog/contract/breach-notification`](../../../business-support/knowledge-catalog/contracts/breach-notification.md), guarantee 2). Notices are approved there, and the decision travels on a new row to Customer success & accounts, which tells its customers (steward survey, Data Management & Security 7).
+- **The design is made against the service levels promised to each customer**, kept in the contract register in Sales & customer contracts, read in Customer support on the context-map row Sales & customer contracts to Customer support, kept with `pt-go-to-market`'s agreement (Customer Experience 6; open register pt-092; open register 2, pt2-023).
+- **A complaint is a support request marked as a complaint.** It is recorded through the same intake, not in a separate capability; Support performance measurement reports complaints separately, with the remedy chosen or the dispute referral, and they are turned into needs in Customer feedback & discovery (Customer Experience 5).
+- **Whether a breach is notified is not decided here, and no breach notice goes out from here.** The Privacy officer decides in Breach notification, Privacy & data protection (Business Support), on outside legal expertise ([`bss:catalog/contract/breach-notification`](../../../business-support/knowledge-catalog/contracts/breach-notification.md), guarantee 2). Notices are approved there, and the decision travels on a new row to Customer success & accounts, where its customers are told (steward survey, Data Management & Security 7).
 - **A customer's security report.** In hours it goes to SRE as a reported incident; out of hours it goes straight to Security operations & incident response (Business Support), where triage decides whether incident response starts (Data Management & Security 5).
-- **Customers given a wrong answer are told.** When Catalog stewardship & change control sends a correction notice on "grounded answers", Support request handling tells the customers who were given an answer from the corrected entry (Product Ontology 13).
+- **Customers given a wrong answer are told.** When a correction notice is sent from Catalog stewardship & change control on "grounded answers", Support request handling tells the customers who were given an answer from the corrected entry (Product Ontology 13).
 - **The emergency message is not delivered here.** What Durion says outside in a declared emergency is approved in Brand & corporate communications and the team delivers it to its own customers ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"), through Incident intake and reporting alone, not through Support request handling (The Board's answer C-24, second confirmation cycle, 10 December 2026; open register 2, Q-141).
 - **A possible product incident goes to SRE** as a reported incident (context-map row; *Resolving a customer support request*, stage 3, through Incident intake and reporting).
 
 Not settled; each is an open question:
 
 - (Settled, open register pt-056: `pt:capability/customer-breach-notice-delivery` tells customers of a breach; stage 3 of the breach journey now uses it in the Business Support graph, and the older edge from Breach notification to this capability is retired, open register 2, pt2-001.)
-- A support request that concerns an individual's personal data: the journey map says no Product Team capability yet routes it to Business Support's privacy request handling.
+- A support request that concerns an individual's personal data: `bss:journey/privacy-request-handling` uses this capability at stage 1. Still open: which context-map row carries the request to Privacy & data protection.
 - (Settled, Management steward survey, Strategy & Governance 10, carried through by open register 2, confirmation 16: in an emergency the approved outside message governs; the team does not adapt or add to it as the emergency message. `mgmt.undecided.emergency-message-adaptation` is no longer raised here.)
 
 ## Rules it depends on
@@ -98,8 +99,7 @@ Jurisdiction: support requests and breach notices carry personal data of custome
 
 ## Used by
 
-- `bss:journey/personal-data-breach-notification` (*Notifying a personal data breach*), stage 3, "Notification of customers whose data it is", beside Breach notification and Contract obligation advice. This entry is written for it.
-- Also, per the graphs and not covered in depth: `pt:journey/support-request-resolution` (stages 1, 4, 5), `pt:journey/customer-complaint-resolution` (1, 5), `pt:journey/service-credit-or-refund` (1), `pt:journey/at-risk-account-recovery` (3), `pt:journey/wrong-answer-correction` (2, 4), `pt:journey/defect-resolution` (1, 6), `bss:journey/non-breach-customer-data-loss` (6), `bss:journey/privacy-request-handling` (1).
+- Per the graphs: `pt:journey/support-request-resolution` (stages 1, 4, 5), `pt:journey/customer-complaint-resolution` (1, 5), `pt:journey/service-credit-or-refund` (1), `pt:journey/at-risk-account-recovery` (3), `pt:journey/wrong-answer-correction` (2, 4), `pt:journey/defect-resolution` (1, 6), `bss:journey/non-breach-customer-data-loss` (6), `bss:journey/privacy-request-handling` (1).
 
 ## Specification
 
@@ -111,10 +111,10 @@ Jurisdiction: support requests and breach notices carry personal data of custome
 
 ## Open questions
 
-1. **Which capability tells customers of a breach.** Settled (steward survey, Data Management & Security 7; open register, pt-056): `pt:capability/customer-breach-notice-delivery` in Customer success & accounts delivers the approved notice only through the Customer success partner and Customer support, and `triggers` this capability for customers' replies. Customer support delivers the notice as asked but writes no wording of its own; the same text is posted to the customer's open support channel so that replies reach this capability (open register 2, pt2-019). The older edge `bss:capability/breach-notification` `precedes` this capability is retired (open register 2, pt2-001). Stage 3 of `bss:journey/personal-data-breach-notification` now uses the new capability in the Business Support graph.
+1. **Which capability tells customers of a breach.** Settled (steward survey, Data Management & Security 7; open register, pt-056): `pt:capability/customer-breach-notice-delivery` in Customer success & accounts delivers the approved notice only through the Customer success partner and Customer support, and `triggers` this capability for customers' replies. The notice is delivered through Customer support as asked, with no wording of its own; the same text is posted to the customer's open support channel so that replies reach this capability (open register 2, pt2-019). The older edge `bss:capability/breach-notification` `precedes` this capability is retired (open register 2, pt2-001). Stage 3 of `bss:journey/personal-data-breach-notification` now uses the new capability in the Business Support graph.
 2. **Route from Privacy & data protection.** Settled (Data Management & Security 7): a new row carries the decision to Customer success & accounts.
-3. **Who notifies the individuals** when Durion serves a business customer is still open; who approves a notice is settled (Privacy & data protection; in a declared emergency Brand & corporate communications approves only public messages). Neither is a question for Customer support any longer.
+3. **Who notifies the individuals** when Durion serves a business customer is still open; who approves a notice is settled (Privacy & data protection; in a declared emergency only public messages are approved in Brand & corporate communications). Neither is a question for Customer support any longer.
 4. **The set limits for AI.** Settled as to where they are set (steward survey, Customer Experience 6): in the agreed support service design, and until it is agreed a person handles every request. The limits a team agrees, and whether a breach-related request is a sensitive case, are not recorded.
-5. **Requests about an individual's personal data.** No Product Team capability routes them to Business Support's privacy request handling (Product Team journey map, *Resolving a customer support request*, "Leads to"); no context-map row carries them.
+5. **Requests about an individual's personal data.** `bss:journey/privacy-request-handling` uses this capability at stage 1. Still open: which context-map row carries the request to Privacy & data protection.
 6. **What is kept about a support request**, who may read it and for how long; whether a recorded resolution may name a person.
 7. **Whether the team may adapt an approved emergency message.** Settled (Management steward survey, Strategy & Governance 10; open register 2, confirmation 16): it may not. Since The Board's answer C-24 (10 December 2026) the message is no longer delivered through this capability at all: Incident intake and reporting delivers it. `pt:journey/emergency-referral` stage 4 now uses Incident intake and reporting in its place in the graph (The Board, D-01, 10 December 2026).

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/release-and-roll-back-practice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/release-and-roll-back-practice]
 sources:
   - "ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, CI/CD practices & pipeline tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\"; Decisions from review, \"Who approves technical standards?\")"
@@ -10,7 +11,7 @@ sources:
   - "ontologies/product-team/domain-models/context-map.md (Technical Team: DevOps | pipeline tooling, CI checks | Into the Product Team)"
   - ontologies/product-team/domain-models/journey-map.md (Releasing a product version to production, stage 1)
   - ontologies/technical/domain-models/journey-map.md (Adopting release and roll-back practice, stage 1)
-  - "ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis \"proposal\"; owner and contributing roles; relation to DevOps; none agreed)"
+  - "ontologies/technical/knowledge-graph/graph.yaml (capability, basis \"proposal\"; owner and contributing roles; relation to DevOps)"
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - tech:catalog/contract/pipeline-tooling-provision
@@ -38,13 +39,13 @@ Within the domain, the Reliability practice engineer and the Observability tooli
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - **Contributing:** Reliability practice engineer (`tech:role/reliability-practice-engineer`): "Deployment-risk judgement and roll-back criteria from reliability practice". Observability tooling engineer (`tech:role/observability-tooling-engineer`): "Release health signals for roll-back decisions".
 - **Users, in the Product Team** (`pt:journey/production-release`, stage 1): Delivery engineer (`pt:role/delivery-engineer`), who owns Release planning and rollback; Product engineer (`pt:role/product-engineer`); Site reliability engineer (`pt:role/site-reliability-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Defining how deployment risk is judged and demonstrating it to teams needs a person's judgement; the roll-back tooling itself is code." *Proposed:* an AI agent may help draft a practice in a session a person is driving, and a practice is offered to teams only once a person holding the accountable role, the Pipeline tooling engineer, has accepted it. The Reliability practice engineer's deployment-risk judgement and roll-back criteria are a required input before acceptance (The Board, R-09; Open questions 1).
 
@@ -77,6 +78,7 @@ Settled by the open register (9 December 2026): a lesson from a release or roll-
 
 - [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1: the roll-back tooling is built and tested only there; nothing runs in production.
 - Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; purpose, "Demonstrate, don't police"; Decisions from review, "Who approves technical standards?"; Technical context map, open host service: recorded, no team-wide catalog entry.
+- [Engineering principles: delivery](../policies/engineering-principles-delivery.md) (Technical Team, accepted), EP-OPS-11 and EP-OPS-14.
 - No law is stated. Whether any law (US federal, the states involved, or Canada) or a customer contract requires a recorded deployment-risk acceptance or a prepared roll-back for a production release has no source in the RAG.
 
 ## Used by

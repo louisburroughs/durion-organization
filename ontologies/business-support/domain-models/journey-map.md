@@ -874,7 +874,7 @@ Organizes a walk in which teams show each other their process improvements and t
 | 2 | Planning of the walk<br>*Gap:* For a remote US workforce the form of a 'walk' (visit to where the work happens) is not defined. | Kaizen and gemba walk organization | Improvement walk host |
 | 3 | Hosting of the walk | Kaizen and gemba walk organization, Cross-team improvement sharing (Product Team), Cross-team improvement sharing (Technical Team), Cross-team improvement sharing (Management Team), Cross-team improvement sharing | Improvement walk host, Work coordinator (Product Team), Work coordinator (Technical Team), Management Team work coordinator (Management Team), Business Support work coordinator |
 | 4 | Each team's decision on what to adopt | Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
-| 5 | Review of how the walk worked<br>*Gap:* How a walk's usefulness is judged is not defined; pt:capability/improvement-outcome-review covers product improvements, not walks. | Kaizen and gemba walk organization, Improvement outcome review (Product Team) | Improvement walk host, Roadmap steward (Product Team) |
+| 5 | Review of how the walk worked<br>*Gap:* How a walk's usefulness is judged is not defined; the review of a walk sits in Team & individual coaching (Product Evolution 18), and no capability there covers it yet. | Kaizen and gemba walk organization | Improvement walk host |
 
 ### Coaching the people in a disagreement
 

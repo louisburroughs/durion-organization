@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/channel-performance-analysis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/channel-performance-analysis]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -28,12 +29,12 @@ Business analytics subdomain, Go-to-Market domain, Product Team: "The team's own
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: Account executive (`pt:role/account-executive`), "sales channel data and use of the findings"; Product marketer (`pt:role/product-marketer`), "marketing channel data and use of the findings".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason (graph, reworded to Go-to-Market 8; open register pt-068): channel measurement against baselines recorded as starting values is recurring analysis; the team reviews the findings when it receives them.
 

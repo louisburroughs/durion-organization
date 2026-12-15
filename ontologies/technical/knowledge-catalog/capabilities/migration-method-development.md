@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/migration-method-development
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/migration-method-development]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode and roles)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review "Which Technical Team subdomain supplies the method and tooling ...?" and "Does the Technical Team run a mandatory cross-team change ...?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Technology research & experiments | Technology portability & migration methods | transfer experiments" and "Technology portability & migration methods | Reference architectures & patterns | portability patterns"; section 4, Management Team row "The method for a mandatory change every team must make by a fixed date" and Product Teams row "technology transfer support")
   - ontologies/management/domain-models/journey-map.md (Running a mandatory cross-team change, stage 3)
@@ -38,12 +39,12 @@ The same subdomain holds three neighbouring candidate capabilities: **Cross-team
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Experimental evidence on which transfer approaches preserve the ontology"; Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`): "Checks that an application's ontology survives the transfer". The Ontology quality toolsmith sits in Knowledge Engineering, another domain (open question 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Designing a method that preserves an ontology across technologies is novel design work; AI helps analyse and draft." A person leads; a draft prepared with AI help is not a method until the Portability method steward has decided it.
 
@@ -61,7 +62,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 Settled by a recorded decision, a domain or context map or a catalog rule:
 
 - **Developing a method does no work in a product and runs nothing in production.** "The Technical Team ... runs nothing in production" (Technical domain map, purpose and scope decision "Production operations"); each Product Team does the work of a mandatory change in its own product ([Management policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 2 and 3); in a Product Team's own transfer "the team carr[ies] out the work" (graph description of Technology transfer support). Anything tried is tried in a tools-development sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). The existing code `tech.declined.running-or-tracking-a-mandatory-change` applies to a mandatory change.
-- **A method developed here asks nothing of any team by itself.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Supplying a method as the method of a declared mandatory change sits in Cross-team migration method; whether even that method binds a team is that capability's open question 1.
+- **A method developed here asks nothing of any team by itself.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Supplying a method as the method of a declared mandatory change sits in Cross-team migration method; even that method is offered; only the change by the fixed date binds a team (Experimentation & Innovation 8).
 - **It sets no date, selects no vendor and supplies no tooling.** The date is declared in Shared services management (Management contract `mandatory-cross-team-change-coordination`); the replacement vendor is selected in Component sourcing; the tooling comes from CI/CD practices & pipeline tooling (Technical domain map, Decisions from review).
 - **A person decides.** A draft prepared with AI help is not a method (graph mode reason; candidate).
 - **A method tried only on a sample application is not shown as preserving the ontology.** "Without losing its ontology" is measured against the product's catalog and graph before the transfer (Technical `decisions-steward-survey.md`, Experimentation & Innovation 9); a trial on a sample application has no product catalog, so its result is marked "ontology check missing" (open register tech-053; `tech.not-ready.ontology-check-missing`). Where a catalog exists, the check is run in Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering), not here (open register 2, FINAL-SET tech2-041).
@@ -102,6 +103,6 @@ None. A migration method describes how an application is moved between technolog
 2. **What "without losing its ontology" means.** Closed: measured against the product's catalog and graph before the transfer (Experimentation & Innovation 9); a method tried only on a sample application is marked "ontology check missing" and raises `tech.not-ready.ontology-check-missing` (open register tech-053; open register 2, tech2-010); the check runs in Ontology consistency checking and Ontology coverage measurement (FINAL-SET tech2-041). The stage 4 gap of `tech:journey/migration-method-development` was removed (open register 2, tech2-010; confirmed by The Board on 10 December 2026, point 12). Which role runs the check is a role question (parked).
 3. **Tried before supplied. Closed** by Experimentation & Innovation 8: a method for a mandatory change is supplied only after a trial (through Technology transfer experiments); the supply sits in Cross-team migration method.
 4. **Ontology checks.** The Ontology quality toolsmith contributes checks; no context-map row links Ontology quality & validation tooling (Knowledge Engineering) to this subdomain. Needs agreement from `tech-knowledge-engineering`.
-5. **The portability need.** Stage 1 of `tech:journey/migration-method-development` uses Model provider watch (AI & Agent Engineering), Recommended component watch (Architecture & Standards) and Tooling needs gathering (same domain); no context-map row carries a portability need from the first two to this subdomain, and no row carries the declared mandatory change into the Technical Team (Cross-team migration method, open question 3). Needs agreement from `tech-ai-agent-engineering` and `tech-architecture-standards`.
+5. **The portability need.** Stage 1 of `tech:journey/migration-method-development` uses Model provider watch (AI & Agent Engineering), Recommended component watch (Architecture & Standards) and Tooling needs gathering (same domain); no context-map row carries a portability need from the first two to this subdomain. Needs agreement from `tech-ai-agent-engineering` and `tech-architecture-standards`.
 6. **Order against the Product Team's planning.** `pt:journey/mandatory-change-implementation` puts the team's planning (stages 1 and 2) before its use of the method (stage 3), and uses this capability there rather than Cross-team migration method (open question 1). Needs agreement from `pt-management`.
 7. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

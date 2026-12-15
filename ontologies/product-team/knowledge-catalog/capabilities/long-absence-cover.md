@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/long-absence-cover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/long-absence-cover]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -21,7 +22,7 @@ sources:
 
 # Long-absence cover
 
-Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. The leave itself is not administered here: that sits in Payroll & benefits (Management Team).
+Reallocating an absent member's responsibilities and planning cover when a member is away for a long period, handing them back on return, and covering a non-return. The leave itself is not administered here: that sits in Payroll & benefits (Management Team).
 
 ## Where it sits
 
@@ -31,14 +32,14 @@ The graph relates the capability to three other subdomains: Payroll & benefits, 
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`pt:role/tmlu-steward`), whose description includes "planning cover when a member is absent for a long time".
 - **Contributing:** Work coordinator ("Replanning of work affected by the changed commitments"); Continuity steward ("Continuity effect of the long absence").
 - **The member who would cover** agrees to take a responsibility on, or does not. No role in the graph stands for a team member as such.
 - In `mgmt:journey/long-absence`, stage 3, the TMLU steward is the Product Team's role for the stage. In `pt:journey/long-absence-cover`, stage 2, the Consensus facilitator also takes part, through Consensus decision-making.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can propose a cover plan from the absent member's responsibilities, but colleagues must agree to take them on and the absence is sensitive."
 
@@ -73,6 +74,7 @@ Each of the absent member's responsibilities is either covered by a member who h
 ## Used by
 
 - `mgmt:journey/long-absence`, "Supporting an employee through a long absence", stage 3, Reallocation of responsibilities and cover in the team. The other teams use their own capability at the same stage (Responsibility cover planning in the Business Support and Technical Teams, Responsibility deputy cover in the Management Team).
+- `mgmt:journey/long-absence`, stage 6, return to work (hand-back).
 - `pt:journey/long-absence-cover`, "Covering a member's long absence", stage 2 (Reallocation of responsibilities and planning of cover) and stage 5 (Hand-back of responsibilities on return). Not taken through phase 5 as a journey; its stages are used here as evidence.
 
 ## Specification
@@ -91,9 +93,9 @@ That a named member is on long absence, who covers what, and the content of any 
 
 1. **How the team learns of a long absence, and what it is told.** Settled (Management Human Resources 16; open register, mgmt-079 and pt-097): Payroll & benefits (leave administration) tells the team the fact only, at the start of a long absence and at the return, and sends the non-return notice; Employment & separation only records the non-return. The row from Payroll & benefits to Responsibilities & TMLUs is drawn by the cartographer. Whether the member tells the team directly is not recorded.
 2. **What counts as a long absence.** No length is defined in any team's files.
-3. **How a cover arrangement is agreed:** the covering colleague's own agreement alone, or also the team by consensus (the same question as Responsibility allocation, open question 1).
+3. Settled (conflict 9, 9 December 2026): a cover arrangement stands on the covering member's agreement; a disagreement goes to the team.
 4. **Whether cover changes the covering member's TMLU**, or the absent member's. `pt:journey/long-absence-cover` puts TMLU review at stage 5 only.
-5. **How the hand-back on return works.** Where it sits is settled: here, as the team's step at the return to work of `mgmt:journey/long-absence`, stage 6 (steward survey, Management 16; the graph does not yet use this capability there). Still open: whether responsibilities return as they were, whether the returning member and the covering members must agree, and what a phased return or adjusted duties (the Management journey's stage 6) changes. Only the outcome "handed back on their return" is recorded.
+5. **How the hand-back on return works.** Where it sits is settled: here, as the team's step at the return to work of `mgmt:journey/long-absence`, stage 6 (steward survey, Management 16). Still open: whether responsibilities return as they were, whether the returning member and the covering members must agree, and what a phased return or adjusted duties (the Management journey's stage 6) changes. Only the outcome "handed back on their return" is recorded.
 6. **What AI may read to propose a cover plan**; TMLUs are confidential to the team and the absence is sensitive (graph mode reason).
 7. **What passes to Product succession & continuity**, and over which link: no context-map row joins Responsibilities & TMLUs to it.
 8. **Leave and privacy law.** None is stated here. What an employer may tell a team about a member's absence, and the member's rights on return, depend on US federal law and on the state where the person works, which is not listed; Canada differs by province. The RAG holds no source for either.

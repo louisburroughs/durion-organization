@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/internal-corporate-announcements
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/internal-corporate-announcements]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Brand & corporate communications; Decisions from review, "Who owns the corporate brand and corporate communications?" and "How are roles and base pay set?")
   - ontologies/management/domain-models/context-map.md (section 1; section 2, Strategy & Governance to Human Resources; section 3, Other Durion teams)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/contract/role-and-pay-frameworks
   - mgmt:catalog/contract/team-decision-recording
 ---
@@ -25,13 +26,13 @@ Brand & corporate communications subdomain, Strategy & Governance domain, Manage
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Brand and communications steward (`mgmt:role/brand-communications-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; content of corporate decisions and news).
 - In `mgmt:journey/role-and-pay-framework-publication`, stage 6, the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) works beside the Brand and communications steward; the graph gives that role no relation to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft announcements from recorded decisions; a role holder approves each so teams receive an accountable message.
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/imposed-change-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/imposed-change-assessment]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -20,7 +21,7 @@ sources:
 
 Assessing what a change the team did not choose does to the product (a mandatory cross-team change, a retired standard, or an AI model that is changing or ending), with any binding date, and reporting the assessment to Roadmap prioritization. In `pt:journey/external-change-into-roadmap` it is stage 2, "Assessment of the effect on the product".
 
-This is a candidate capability added by the open register (pt-053). Nothing in this entry is agreed until its steward approves it.
+This is a capability added by the open register (pt-053).
 
 ## Where it sits
 
@@ -33,6 +34,8 @@ It `requires` [Change impact tracing](change-impact-tracing.md): where an impose
 All roles are candidates. None is agreed. The owner is `pt:role/product-engineer`, added by `pt-product-evolution` in the graph (open register, pt-053).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Decided (open register, pt-053; confirmed 9 December 2026):
 
@@ -59,7 +62,7 @@ Settled by a recorded decision:
 
 Not settled; an open question:
 
-- Whether the Site reliability engineer's view of the running product reaches the assessment: `pt-product-evolution` adds a use of `pt:capability/production-ai-agent-oversight` at stage 2, which is in SRE.
+- Stage 2 also uses Production AI agent oversight, in SRE (accepted journey). What passes from it to the assessment is not recorded.
 
 ## Rules it depends on
 
@@ -81,6 +84,5 @@ Not settled; an open question:
 
 ## Open questions
 
-1. **The row to Product roadmap & improvement** that carries the assessment. *Decided 10 December 2026 (open register 2, pt2-050):* the existing row (Product Evolution 3); see Exceptions.
-2. **What the assessment holds.**
-3. **Realization** is for Component sourcing to propose.
+1. **What the assessment holds.**
+2. **Realization** is for Component sourcing to propose.

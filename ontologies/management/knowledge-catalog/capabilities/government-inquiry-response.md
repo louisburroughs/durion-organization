@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/government-inquiry-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/government-inquiry-response]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
@@ -15,7 +16,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, who leads a government inquiry or audit; who may request a legal hold)
   - ontologies/management/domain-models/context-map.md (section 1, Tax & statutory filings and Payroll & benefits to Compliance; section 3, Regulators & government agencies and Compliance; External legal counsel and Compliance; Business Support Team and Compliance)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stages 1, 2, 3 and 5)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/compliance-leads-every-government-inquiry
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - bss:catalog/policy/who-may-request-a-legal-hold
@@ -31,13 +32,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`), "coordination where an inquiry overlaps a dispute or legal hold already in place".
 - The journey also names, at stage 3, the roles of the subject's owner: Financial controller, Employment and separation officer, Payroll and benefits administrator, and Business Support's Privacy officer and Records manager.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a human-only secondary mode. Provider: in-house. Reason given in the graph: the single point of contact must be an accountable person dealing with officials; AI helps gather records and draft responses.
 
@@ -64,9 +65,7 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - Where the line runs between a routine inspection or notice and an inquiry or audit.
-- Who instructs outside counsel for an inquiry (journey gap, stage 4).
-- Who agrees a penalty or settlement with an agency (journey gap, stage 6).
-- Who asks for the hold to be released, and when (journey gap, stage 7).
+- Which operation widens or releases a hold (open question 4).
 - When an inquiry has "turned into litigation" and passes to Disputes & claims (journey, "Leads to").
 - The subject's owner does not supply, or disputes, the facts.
 
@@ -98,7 +97,7 @@ Not settled; each is an open question:
 2. *Decided 7 December 2026 (steward survey Risk & Compliance 14):* Disputes & claims instructs outside counsel for an inquiry, engaged through Corporate purchasing, with Compliance leading the inquiry. Stage 4 of the journey is to use Outside counsel instruction.
 3. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* a penalty or settlement with an agency is decided in Disputes & claims within delegated limits; above a limit the CEO decides, once Governance adds it to its list of CEO decisions, and the settlement is signed in Governance; the board decides material matters. Stage 6 of the journey is to use Dispute settlement and resolution. The limits themselves are not set.
 4. *Decided 7 December 2026 (steward survey Risk & Compliance 10):* Compliance requests holds, may widen one while gathering, and requests release at closure. No operation yet widens or releases a hold.
-5. No context-map row carries a notice from Governance (official mail, registered agent) to Compliance, and none carries facts and records for an inquiry from Employment & separation, Governance or Business Support's Privacy & data protection, or the records Records production hands over. Rows exist only from Tax & statutory filings and Payroll & benefits.
+5. No context-map row carries a notice from Governance (official mail, registered agent) to Compliance, and none carries facts and records for an inquiry from Employment & separation, Governance or Business Support's Privacy & data protection, or the records Records production hands over. Rows exist from Tax & statutory filings, Payroll & benefits, Capital planning and New and Existing investor relations, and for Business Support's privacy review.
 6. What closes an inquiry, and what its record holds.
 7. When an inquiry becomes litigation and what passes to Disputes & claims; and how the two work together when an inquiry overlaps a dispute already in hand (the graph gives the Disputes and claims coordinator a contributing role).
 8. Whether facts and records about a named employee may reach Compliance for an inquiry, given that Human Resources sends Risk & Compliance aggregates only (context map, section 2) and "personal data stays inside this domain". *Decided in part (steward survey Risk & Compliance 11):* records go to Compliance for an inquiry with a privacy review only when personal data is found in them, and an AI agent may hold time-limited restricted-repository access recorded as a grant on its own identity, with a person accountable for its use. How this sits with Risk & Compliance 7 (nothing identifying a person by default) for an inquiry is not stated; needs agreement from `mgmt-human-resources` and `bss-data-management-security`.

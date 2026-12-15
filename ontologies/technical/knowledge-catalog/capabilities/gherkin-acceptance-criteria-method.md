@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/gherkin-acceptance-criteria-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/gherkin-acceptance-criteria-method]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason and accountable role; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason and accountable role)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Specification & contract methods; purpose)
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 1, row "specification practice"; section 2, "Knowledge Engineering → Product Teams, Open host service"; section 4, Product Teams row "Specification & contract methods | specification & contract templates | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Catalog stewardship & change control | specification & contract templates | Into the Product Team")
@@ -24,7 +25,7 @@ Provides the practice and templates for writing acceptance criteria in Gherkin (
 
 ## Where it sits
 
-Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, DDR practice (ADR practice sits in Architecture decision practice (ADRs))" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
 The practice reaches Product Teams on the row "Specification & contract methods | specification & contract templates | Out to the team" (Technical context map, section 4), which the Product Team map receives in **Catalog stewardship & change control** ("Into the Product Team"). The coupling is an **open host service** (section 2). A cross-domain contract for the row is written with this entry. Inside Knowledge Engineering, the row "Ontology engineering methods | Specification & contract methods | specification practice" says "Specifications follow from the domain model".
 
@@ -32,12 +33,12 @@ The graph gives this capability no relation to a Product Team subdomain. In the 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Specification practice coach (`tech:role/specification-practice-coach`). No contributing role is in the graph.
 - Named at stage 12 of `pt:journey/existing-product-ontology-build`, as users in their own team: the Contract and tool curator, the Domain modeler and the Product engineer (Product Team), with the Specification practice coach.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "Gherkin practice is well documented, so AI can draft the practice and templates; a role holder approves them." An AI agent drafts; a person holding the Specification practice coach role approves or declines before anything is offered.
 

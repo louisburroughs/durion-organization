@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/decision-conflict-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/decision-conflict-handling]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -37,8 +38,6 @@ Neither relation has a context-map row for the Management Team's own Consensus d
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`). The role map gives it "application of Governance's conflict-of-interest rule ... when framing a team decision", "without authority over members".
 - **Contributing:** the graph names none for this capability.
 - **In the hiring journey, stage 6:** Management Team membership steward (`mgmt:role/management-membership-steward`) and the consensus facilitator are the stage's roles.
@@ -47,6 +46,8 @@ Candidates from the graph; none is agreed.
 The accountable role is accountable for the stake being recognized and handled under the rule, not for the content of the team's decision, which stays the members'.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, with an AI-assisted secondary mode; provider **in-house**. Reason given there: "Judging a colleague's personal stake is confidential and accountable; AI can flag declared interests against agenda items."
 

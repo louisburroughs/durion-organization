@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/external-training-programme-sourcing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/external-training-programme-sourcing]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5; 7; 8; 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040)]
 ---
@@ -17,14 +18,14 @@ People-practice training & materials, in the People Enablement domain of the Bus
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/people-practice-trainer`.
 - Contributing: none recorded in the graph.
 - The people-practice trainer role decides on fit and buys an adopted programme (decided 7 December 2026, steward survey People Enablement 9).
 - Named beside it in journey stages, without a graph edge to this capability: `bss:role/sourcing-advisor` (stage 2) and `bss:role/marketing-analytics-trainer` (stage 5) in `bss:journey/external-training-programme-adoption`; `bss:role/marketing-analytics-trainer` and `bss:role/sourcing-advisor` in `bss:journey/external-programme-adoption`, stage 1.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**; **in-house**. "A person judges provider quality and fit and deals with providers; AI helps with search, comparison and adapting the material."
 
@@ -66,7 +67,7 @@ No rule is recorded for how providers are compared or what may be changed in a p
 
 ## Used by
 
-- `bss:journey/external-training-programme-adoption`, stages 2 and 5 (it leaves stage 1: People Enablement 7; the graph still shows stage 1 until the change listed in the survey knock-on notes is applied)
+- `bss:journey/external-training-programme-adoption`, stages 2 and 5 (it left stage 1: People Enablement 7)
 - `bss:journey/external-programme-adoption`, stage 1, "Search for a provider and programme"
 - `tech:journey/external-training-and-certification`, stage 2, "Check of programmes Business Support already offers"
 

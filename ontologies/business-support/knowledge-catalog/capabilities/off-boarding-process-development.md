@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/off-boarding-process-development
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/off-boarding-process-development]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/product-team/knowledge-graph/graph.yaml, ontologies/technical/knowledge-graph/graph.yaml, pt:catalog/policy/team-carries-out-customer-off-boarding, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/capability/subscription-end-data-handling, bss:catalog/capability/contract-obligation-advice, pt:catalog/contract/customer-off-boarding, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 13)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)"]
 ---
@@ -28,13 +29,13 @@ The graph relates it to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract counsel (`bss:role/contract-counsel`).
 - Contributing: Regulatory advisor (`bss:role/regulatory-advisor`), "Legal constraints on the ending of a subscription".
 - Named beside it by the journeys, not roles of this capability in the graph: Records manager and Privacy officer (`bss:journey/subscription-end-data-disposition`, stage 1); Account executive (`bss:journey/customer-off-boarding-process-development`, stage 1); Service catalog owner (same journey, stage 4); Customer success partner (stage 6); Off-boarding automation engineer (stage 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Not legal advice: process design agreed with Product Teams and Records management; a person leads, AI drafts, contract questions go to the provider." The provider meant is the third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

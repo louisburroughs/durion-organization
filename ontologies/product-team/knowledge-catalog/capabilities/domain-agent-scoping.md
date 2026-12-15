@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/domain-agent-scoping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/domain-agent-scoping]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -28,13 +29,13 @@ Domain modeling & context mapping subdomain, Product Ontology domain, Product Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Domain modeler (`pt:role/domain-modeler`).
 - Contributing: Catalog steward (`pt:role/catalog-steward`), "steward decision points and approval of agent drafts"; Practitioner researcher (`pt:role/practitioner-researcher`), "agent-led research and agent-conducted interviews".
 - In `pt:journey/existing-product-ontology-build`, stage 21, the Agent methods engineer (Technical Team) is also named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "Agent scopes follow from the domain map and can be drafted or generated; a role holder approves each agent's contract and escalation limits."
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/non-hire-record-disposal
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/non-hire-record-disposal]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)]
 ---
@@ -19,19 +20,19 @@ Candidate screening support, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/candidate-screener`.
 - Contributing: none recorded on the capability. In `bss:journey/applicant-record-lifecycle` the retention and disposal stages also list `bss:role/records-manager`.
-- On the team's side, in `pt:journey/member-hiring` stage 7: `pt:role/membership-coordinator`.
+- On the team's side, in `pt:journey/member-hiring` stage 8: `pt:role/membership-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, with **AI-led and human-approved** as a secondary mode; **in-house**. "The retention schedule drives retention, disposal and the evidence by rule; a role approves exceptions such as records held for a dispute."
 
 ## Starts when
 
-A hiring ends and there are candidates who were not hired (in `pt:journey/member-hiring`, stage 7, after the selected hire is handed over for employment). Retention starts when the team's event `pt:event/member-selection-and-hiring/hiring-ended` arrives, whatever its reason, "given up with nobody selected" included; the team sends it only once its consensus to end the hiring is in its decision record (decided 10 December 2026, third open register bss3-027).
+A hiring ends and there are candidates who were not hired (in `pt:journey/member-hiring`, stage 8, after the selected hire is handed over for employment). Retention starts when the team's event `pt:event/member-selection-and-hiring/hiring-ended` arrives, whatever its reason, "given up with nobody selected" included; the team sends it only once its consensus to end the hiring is in its decision record (decided 10 December 2026, third open register bss3-027).
 
 ## Ends when
 
@@ -57,11 +58,13 @@ And one policy answer from The Board (third open register, P-18, 10 December 202
 
 ## Used by
 
-- `pt:journey/member-hiring`, stage 7, "Disposal of unsuccessful candidates' records"
+- `pt:journey/member-hiring`, stage 8, "Closing of the applicant record and disposal of unsuccessful candidates' records"
 - `bss:journey/applicant-record-lifecycle`, stages 5 and 6
 - `bss:journey/applicant-record-legal-hold`, stages 2 and 4
 - `bss:journey/retention-and-disposal-cycle`, stage 5
 - `bss:journey/member-hiring`, stage 8
+- `tech:journey/member-hiring`, stage 8
+- `mgmt:journey/mgmt-member-hiring`, stage 8
 
 ## Specification
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/funding-envelope-accounting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/funding-envelope-accounting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting and Capital planning; Decisions from review, the corporation's own capital spending)
@@ -12,7 +13,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-catalog/glossary.md (Funding envelope; Capital allocation)
   - mgmt:catalog/capability/capital-allocation
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
@@ -20,7 +21,7 @@ sources:
 
 # Funding envelope accounting
 
-Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns.
+Tracks spending and results against the portfolio funding envelope and each Product Team venture's envelope in the books, giving capital planning and investor reporting the use of capital and returns.
 
 ## Where it sits
 
@@ -28,13 +29,13 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Treasurer (the funding envelopes set in capital planning); Portfolio steward (use of funded-product results in the investment cases).
-- In the journey *Authorizing and establishing a new venture*, stage 4 ("Funding envelope") names only the Treasurer (journey map). The decision of 7 December 2026 (Finance & Investor Relations 1) has the stage name its owner, the Financial controller; the journey map still needs the change.
+- In the journey *Authorizing and establishing a new venture*, stage 4 ("Funding envelope") names the Treasurer and the Financial controller (Finance & Investor Relations 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: tracking spend and results against each envelope is a calculation from the books with no judgement.
 
@@ -101,6 +102,6 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 6. How a changed, released or transferred envelope is recorded in the books (capital allocation entry, open question 6).
 7. Whether figures may be given for a period that is not closed, and how they are marked. The journeys start the comparison when a period is closed.
 8. What "results" and "returns" mean for a product that is not yet profitable (Product Team domain map, open question 4, profit definitions).
-9. The Financial controller is to be named on stage 4 of *Authorizing and establishing a new venture* (Finance & Investor Relations 1; graph change pending). That journey has no stage for opening the new team's accounts, which `mgmt:journey/venture-financial-setup` places at its stage 3; how the two journeys join is not recorded.
+9. *Authorizing and establishing a new venture* has no stage for opening the new team's accounts, which `mgmt:journey/venture-financial-setup` places at its stage 3; how the two journeys join is not recorded.
 10. Whether tracking by team needs a safeguard where a team is small enough for payroll costs to show one person's pay. For Business Support's Data management & security to say; nothing is recorded.
 11. Outside evidence is missing (US first, Delaware for the entity; then Canada): whether the accounting standards the books follow, investor agreements or credit facility covenants require the use of capital to be tracked or reported in a set way, and how long the records must be kept. None of these is in the RAG.

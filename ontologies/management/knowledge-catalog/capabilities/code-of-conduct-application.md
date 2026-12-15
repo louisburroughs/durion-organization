@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/code-of-conduct-application
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/code-of-conduct-application]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -38,8 +39,6 @@ No context-map row carries anything between Consensus decisions & escalation and
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`).
 - **Contributing:** Management Team membership steward (`mgmt:role/management-membership-steward`), "Application of the code to the team's own membership matters".
 - **In the journey:** both roles at stage 1, "Recognition of the concern against the code"; the Governance rules steward (`mgmt:role/governance-rules-steward`) at stage 2, in Governance's intake.
@@ -47,6 +46,8 @@ Candidates from the graph; none is agreed.
 The accountable role answers for the code being applied as Governance sets it, not for judging a colleague's conduct, which is an investigation's work in Human Resources.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, provider **in-house**. Reason given there: "Applying conduct rules to peers needs judgement, confidentiality and accountability that members must carry themselves."
 

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/advancement-and-transfer-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/advancement-and-transfer-reporting]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; Advancement & transfer pathways; Decisions from review, "Who decides a transfer?")
@@ -12,7 +13,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent retention)
   - ontologies/management/domain-models/context-map.md (Technical Team and Talent retention)
   - ontologies/management/domain-models/journey-map.md (Changing an employee's pay after advancement)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, role and journeys)
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/contract/advancement-outcome-intake
@@ -46,14 +47,14 @@ The graph relates the capability to the Management Team's **Human Resources** do
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`), who approves each report (graph mode reason).
 - **Contributing:** none in the graph.
 - **On the receiving side:** Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`); in `tech:journey/advancement-and-transfer-reporting`, stage 3, also the Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
-- **In `tech:journey/mentor-capacity`, stage 5,** "Report of a persistent shortfall to the Management Team": the Talent pathway steward and the Consensus facilitator (`tech:role/consensus-facilitator`). The stage also uses Escalation to management (`tech:capability/escalation-to-management`, Team Management); decided that escalation follows only a failed consensus, not a persistent shortfall as such (Talent Development 6).
+- **In `tech:journey/mentor-capacity`, stage 5,** "Report of a persistent shortfall to the Management Team": the Talent pathway steward. Escalation follows only a failed consensus, not a persistent shortfall as such (Talent Development 6).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary mode deterministic; provider **in-house**. Reason given there: "Outcome figures and long-unselected members can be compiled automatically; a role approves the report because it concerns individuals."
 
@@ -90,7 +91,6 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- The period that makes a wait "a long time" (Open questions 2).
 - A member objects to being reported as ready and unselected (Open questions 7).
 
 ## Rules it depends on
@@ -106,7 +106,7 @@ Not settled; each is an open question:
 - `tech:journey/mentor-capacity`, "Keeping enough experienced mentors", stage 5, Report of a persistent shortfall to the Management Team.
 - `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 7, Report of the transfer outcome.
 - The specification and contract are written for these two journeys.
-- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-business-support` (stage 7), `tech:journey/member-advancement` (stage 3), `tech:journey/unselected-ready-member` (stages 1 and 5), `tech:journey/advancement-and-transfer-reporting` (stages 1 and 2) and `mgmt:journey/pay-change-after-advancement` (stage 1).
+- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-business-support` (stage 7), `tech:journey/member-advancement` (stage 3), `tech:journey/unselected-ready-member` (stages 1 and 5), `tech:journey/advancement-and-transfer-reporting` (stages 1 and 2), `mgmt:journey/pay-change-after-advancement` (stage 1) and `mgmt:journey/employee-transfer-between-teams` (stage 1).
 
 ## Specification
 
@@ -125,7 +125,7 @@ No law is stated here. Which rules bear on passing an employee's development and
 ## Open questions
 
 1. *Closed (Talent Development 5):* named for an advancement or a transfer, where employment changes; counts otherwise.
-2. *Closed (tech-064; P-80, third open register):* what a long-unselected ready member is, is decided (see Exceptions), and the period is 12 months. The gap at stage 1 of `tech:journey/unselected-ready-member` can be removed (for the Technical steward). Settled (The Board, K-22, 10 December 2026): a finding renewed before it lapses counts as current, so the 12-month wait can pass.
+2. *Closed (tech-064; P-80, third open register):* what a long-unselected ready member is, is decided (see Exceptions), and the period is 12 months. Settled (The Board, K-22, 10 December 2026): a finding renewed before it lapses counts as current, so the 12-month wait can pass.
 3. *Closed (Talent Development 1):* the Technical Team decides an advancement by consensus; the outcome exists once that consensus is recorded.
 4. *Closed (Talent Development 6):* a persistent mentor shortfall is reported here, as Mentor capacity monitoring states it against the measure the team sets; escalation follows only a failed consensus. The context-map row "advancement & transfer outcomes" does not yet name the shortfall. Needs agreement from `tech-team-management`.
 5. **When reporting happens:** on each outcome, at a reporting point, or both (gap, `tech:journey/advancement-and-transfer-reporting`, stage 1).

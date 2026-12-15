@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/budget-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/team-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/budget-tracking]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -28,8 +29,6 @@ sources:
 
 Following the Technical Team's spending against its operating budget and adjusting plans when needed.
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 It tracks the Technical Team's **own** spending only. Every other team follows its own spend in its own capability (Product Teams: `pt:capability/budget-tracking-and-variance`; Business Support: `bss:capability/budget-to-actuals-tracking`; Management: `mgmt:capability/budget-spend-tracking`), and the report every team receives is made in Payables, Management Team ([spend reporting policy](../../../management/knowledge-catalog/policies/spend-reported-back-to-each-team.md)).
 
 ## Where it sits
@@ -40,14 +39,14 @@ The graph relates the capability to **Payables** (Management Team, Finance & Inv
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Team budget steward (`tech:role/team-budget-steward`): "keeping the Technical Team's operating budget".
 - **Contributing:** Work coordinator (`tech:role/work-coordinator`): "Adjustment of work plans to spending".
 - **Deciding a change:** the Technical Team's members, by consensus, for the budget and any change to it (Management domain map, Decisions from review, 5 December 2026: "The budget itself, and any change to it, is still agreed by the team's consensus"; [Operating budget planning](operating-budget-planning.md)).
 - **In the journeys' stages:** the Payables specialist (`mgmt:role/payables-specialist`), who delivers the spend report (`mgmt:journey/team-spend-and-results-reporting`, stage 3; `tech:journey/budget-tracking-and-adjustment`, stage 1), in Payables' own capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Comparing spending with budget is calculation; only adjusting plans when a variance appears needs members' approval."
 
@@ -91,7 +90,7 @@ No new rule is written.
 - `tech:journey/budget-tracking-and-adjustment`, "Tracking spend against the budget", stages 1 (Receipt of spend reports) and 2 (Comparison of spend with the budget). Its home journey; not taken through this run.
 - `tech:journey/team-risk-reporting`, stage 1, Identification of delivery and budget risks. Not examined; [Team risk reporting](team-risk-reporting.md) takes spend against the budget as an input.
 - `tech:journey/sandbox-lifecycle`, stage 2, Sourcing of the sandbox infrastructure. Not examined; the journey records a gap on whether the Technical Team's budget pays for it.
-- `tech:journey/external-training-and-certification`, stage 4, Confirmation of budget and payment. Not examined (open question 6).
+- `tech:journey/external-training-and-certification`, stage 4, Budget check. Not examined (open question 6).
 
 All are candidates.
 
@@ -114,7 +113,7 @@ Flagged until decided: whether the spend report shows which person claimed an ex
 3. **No cross-domain contract yet** for the context-map row that carries the spend report from Payables into Team budget & profit-share allocation. Payables is the side that exposes it, so it is the Management Team's to write (Team spend reporting contract, Links). Needs agreement from `mgmt-finance-investor-relations`.
 4. **Supplier spend.** The journey's stage 1 compiles "supplier, card and expense spend"; the decision of record and the context-map row name expense and company-card spend only (spend reporting policy, open questions). The tracking compares only what reaches it.
 5. **"Results" for the Technical Team.** The journey gives every team "its spend and results against its budget and envelope", and stage 3 includes Product P&L reporting. The Technical Team earns no product revenue of its own (`tech:journey/operating-budget-cycle`, gap); what results, if any, it is given beyond its spend is not recorded, nor how its funding becomes a budget ([Operating budget planning](operating-budget-planning.md), open question 2). *Settled in part (mgmt5-004, fifth open register, 11 December 2026):* the Technical Team has no funding envelope of its own; only Product Team ventures do, and the team works from its operating budget.
-6. *Closed (Team Management 2, 7 December 2026):* there is no budget confirmation. A spend within an agreed budget line, such as a member's external training (`tech:journey/external-training-and-certification`, stage 4), is checked against the budget, not confirmed or approved; the stage's name "Confirmation of budget and payment" now states the old position (see the survey knock-on notes). An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) (Team Management 3; The Board's escalation answers E-0 and E-2, 10 December 2026, `open-register-3/REVISIT.md`; [Escalation to Management](escalation-to-management.md)).
+6. *Closed (Team Management 2, 7 December 2026):* there is no budget confirmation. A spend within an agreed budget line, such as a member's external training (`tech:journey/external-training-and-certification`, stage 4), is checked against the budget, not confirmed or approved. An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) (Team Management 3; The Board's escalation answers E-0 and E-2, 10 December 2026, `open-register-3/REVISIT.md`; [Escalation to Management](escalation-to-management.md)).
 7. **Actuals from the books.** Unlike the other three teams' tracking capabilities, the graph relates this one to Payables only, not to Accounting & financial reporting. Whether anything beyond the spend report (for example payroll cost) is compared is not recorded.
 8. **What an AI agent may do** under the secondary mode: drafting an adjustment of plans is read as a proposal; no scenario covers what the agent drafts while a variance is undefined.
 9. **Role question, parked:** who holds the Team budget steward role is for the Management domain map's open questions.

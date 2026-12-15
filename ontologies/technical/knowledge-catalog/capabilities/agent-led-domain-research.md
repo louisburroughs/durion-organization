@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/agent-led-domain-research
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/agent-led-domain-research]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Domain agent methods; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police")
   - ontologies/technical/domain-models/context-map.md (section 1, "Ontology engineering methods | Domain agent methods | knowledge-engineering method" and "Domain agent methods | Automation & agent tooling | agent tooling"; section 2, AI & Agent Engineering shared kernel and Knowledge Engineering partnership; section 3, "AI model providers | Domain agent methods"; section 4, "Domain agent methods | domain agent methods | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Knowledge acquisition & practitioner research | domain agent methods | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method, stage 4; Releasing a domain agent method)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys; basis "map")
   - guidelines/product-ontology/README.md (rules 2, 5 and 6, Established; rules 16 and 18, Proposed)
   - guidelines/product-ontology/02-lifecycle.md (step 4, Knowledge acquisition)
   - guidelines/product-ontology/03-knowledge-authority.md (Evidence is not policy, Established)
@@ -38,15 +39,15 @@ Subdomain **Domain agent methods**, in the Technical Team's **AI & Agent Enginee
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Agent methods engineer (`tech:role/agent-methods-engineer`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Alignment of the research method with the knowledge-engineering lifecycle".
 - **Named in this journey's stage 4** (`tech:journey/ontology-method-development`): Agent methods engineer and Ontology methodologist.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and test the research method on real domains; a role holder approves each version before teams rely on it." The graph does not name the role holder; this entry takes the accountable role, the Agent methods engineer (Open questions 3). Whose "real domains" a version is tested on is not recorded (Open questions 4).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and test the research method on real domains; a role holder approves each version before teams rely on it." The graph does not name the role holder; this entry takes the accountable role, the Agent methods engineer. Whose "real domains" a version is tested on is not recorded (Open questions 2).
 
 ## Starts when
 
@@ -72,8 +73,8 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 Not settled; each is an open question:
 
 - How a change of an ontology engineering method reaches Domain agent methods (Open questions 1).
-- On whose domains a version of the research method is tried (Open questions 4); the sandbox trial before approval is decided (Open questions 2).
-- Whether research the method guides with practitioners falls under the practitioner research safeguards (Open questions 5).
+- On whose domains a version of the research method is tried (Open questions 2).
+- Whether research the method guides with practitioners falls under the practitioner research safeguards (Open questions 3).
 
 ## Trial and test
 
@@ -107,9 +108,7 @@ None is needed to define the method. A team applying it may gather evidence that
 ## Open questions
 
 1. **Hand-off from ontology methods.** Decided: a revised ontology engineering method reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11; this domain agrees). Still open: what a revision obliges the agent methods to change.
-2. **Testing the method.** Decided: the trial in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) is the check, and no separate test is invented for research (open-register tech-041); a version put for approval before its trial has run is not approved (`tech.not-ready.method-version-not-trialled`, second confirmation cycle, Q-120). Nothing beyond the trial is recorded.
-3. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
-4. **Trial domains.** The mode reason says AI tests the method "on real domains". Whether that means the Technical Team's own sandboxes (`tech:journey/domain-agent-method-release`, stage 4) or a Product Team's domain, and on what consent, is not recorded.
-5. **Practitioner evidence.** Interviews and observation by agents sit in *Agent-conducted practitioner interviews* (row "interview & observation agents"); whether the research method also covers evidence from practitioners, and so the practitioner research safeguards, is not recorded.
-6. **Revision.** Whether evidence gathered under an earlier version of the method is re-checked when the method is revised is not recorded.
-7. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.
+2. **Trial domains.** The mode reason says AI tests the method "on real domains". Whether that means the Technical Team's own sandboxes (`tech:journey/domain-agent-method-release`, stage 4) or a Product Team's domain, and on what consent, is not recorded.
+3. **Practitioner evidence.** Interviews and observation by agents sit in *Agent-conducted practitioner interviews* (row "interview & observation agents"); whether the research method also covers evidence from practitioners, and so the practitioner research safeguards, is not recorded.
+4. **Revision.** Whether evidence gathered under an earlier version of the method is re-checked when the method is revised is not recorded.
+5. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.

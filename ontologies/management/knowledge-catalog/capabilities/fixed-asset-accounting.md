@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/fixed-asset-accounting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/fixed-asset-accounting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Capital planning, "The corporation's own capital spending is planned in the Management Team's own budget, not here")
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
   - mgmt:catalog/contract/workplace-asset-register
   - mgmt:catalog/contract/team-and-consolidated-bookkeeping
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "proposal"; roles and journeys)
 ---
 
 # Fixed-asset accounting
@@ -26,12 +27,12 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Management Team budget steward (the corporate capital spending plan behind the asset register); Payables specialist (payment records for asset purchases).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-led and human-approved secondary mode. Provider: in-house. Reason given in the graph: the register and depreciation run by rule; capitalisation and disposal judgements are proposed by AI and approved.
 
@@ -65,7 +66,7 @@ Not settled; each is an open question:
 
 - [The Management Team keeps the books, per team and consolidated](../policies/books-kept-per-team-and-consolidated.md) (Management Team, draft).
 - [Portfolio capital is planned apart from the corporation's own capital spending](../policies/portfolio-capital-apart-from-corporate-own-spending.md) (Management Team, draft).
-- The accounting policies the books follow (`mgmt:capability/accounting-policy-maintenance`, no entry yet). None is recorded.
+- The accounting policies the books follow ([Accounting policy maintenance](accounting-policy-maintenance.md)). None is recorded; an entry requires a policy in force (Finance & Investor Relations 10).
 
 ## Used by
 

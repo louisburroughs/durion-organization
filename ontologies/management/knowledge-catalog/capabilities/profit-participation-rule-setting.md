@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/profit-participation-rule-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/profit-participation-rule-setting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Accounting & financial reporting row; Decisions from review, the profit participation and profit sharing rows; open question 5)
@@ -34,13 +35,13 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Management Team budget steward (`mgmt:role/management-budget-steward`), as liaison on profit participation figures for the Management Team's own share; Board member (`mgmt:role/board-member`), in the approval by the board as a group of the profit rules the Management Team is paid under.
 - In the journeys that use it: the Profit participation calculator (Business Support Team) receives the rules in force; in *Moving an employee between teams*, the Payroll and benefits administrator works beside the Financial controller in stage 3.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: the rules decide what members earn, so people must set and stand behind them; AI models their effects.
 
@@ -60,13 +61,13 @@ Settled by a recorded decision:
 
 - A rule that the Management Team is paid under has not been approved by the board: it is not in force ([policy](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), point 3).
 - A proposed rule would give Product Team members a share in corporate profits, or would change base pay: it is outside the recorded decisions ([policy](../policies/profit-sharing-follows-team-membership.md), points 1 and 2).
+- A team disagrees with a rule or with how it was applied. Settled (Financial Advisory 9): a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules.
 
 Not settled; each is an open question:
 
-- The year of a move: how profit share is apportioned when an employee moves between a team that shares in corporate profits and a Product Team (journey gap, stage 3).
+- The year of a move: the rule's wording, which is not yet published (split by time is settled: Human Resources 14).
 - A rule for the Product, Business Support or Technical Team shares awaits approval and nothing says who approves it.
 - No rules are in force yet (the rules are in no knowledge catalog).
-- A team disagrees with a rule or with how it was applied.
 
 ## Rules it depends on
 

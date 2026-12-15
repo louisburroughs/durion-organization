@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/unresolved-issue-handover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/unresolved-issue-handover]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
@@ -19,12 +20,12 @@ Conflict coaching & advice (`bss:subdomain/mediation-conflict-resolution`), in t
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/mediator` (label "Conflict coach").
 - Contributing: `bss:role/consensus-facilitator`: "Receipt of the unresolved collective issue, without what was said in conflict coaching".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **human-only**, with a secondary mode **deterministic**; **in-house**. "The coach judges that coaching has not settled it and what may be passed; the handover itself is a fixed content-free message."
 
@@ -36,7 +37,7 @@ The Conflict coach judges that a matter the people brought to conflict coaching 
 
 ## Ends when
 
-Consensus facilitation & escalation support has received that an unresolved collective issue exists, and nothing that was said (graph, contributing role). The hand-over starts no facilitated discussion: consensus facilitation is given when the team asks for it (`bss:catalog/contract/consensus-facilitation`). It escalates nothing: escalating is the team's own act.
+The Consensus facilitator (`bss:role/consensus-facilitator`, in Consensus facilitation & escalation support) has received that an unresolved collective issue exists, and nothing that was said (graph, contributing role). The hand-over starts no facilitated discussion: consensus facilitation is given when the team asks for it (`bss:catalog/contract/consensus-facilitation`). It escalates nothing: escalating is the team's own act.
 
 ## Exceptions
 

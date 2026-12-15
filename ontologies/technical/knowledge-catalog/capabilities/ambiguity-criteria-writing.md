@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/ambiguity-criteria-writing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ambiguity-criteria-writing]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)
@@ -38,11 +39,13 @@ Candidates; none is agreed (**Proposals**).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 **Proposed** mode **AI-led and human-approved**; provider **in-house**. Reason (**Proposal**): "AI can draft criteria from the ontology engineering methods and past open questions; a role holder approves them, since criteria that miss a kind of ambiguity make the detection method miss it too." A person holding the Ontology methodologist role approves or declines each version of the criteria before the detection method uses it.
 
 ## Starts when
 
-In `tech:journey/domain-agent-method-release`, stage 2 ("Alignment with the knowledge-engineering lifecycle"; the stage-2 use is a graph change in the notes of 9 December 2026): a new or revised domain agent method needs ambiguity criteria, before the design of the ambiguity-detection step (stage 3) and the trial and missed-ambiguity test (new stage after stage 4).
+In `tech:journey/domain-agent-method-release`, stage 2 ("Alignment with the knowledge-engineering lifecycle"): a new or revised domain agent method needs ambiguity criteria, before the design of the ambiguity-detection step (stage 3), the sandbox trial (stage 4) and the missed-ambiguity test (stage 5).
 
 ## Ends when
 
@@ -68,7 +71,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `tech:journey/domain-agent-method-release`, stage 2 (graph change in the notes of 9 December 2026).
+- `tech:journey/domain-agent-method-release`, stage 2.
 
 ## Specification
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/data-quality-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/data-quality-management]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Data governance & stewardship, "Business data ownership, data catalog and quality (product ontologies stay with their teams)"; Decisions from review, who owns customer data lost or corrupted inside a product without a security breach, and which Business Support subdomain helps)
@@ -38,13 +39,13 @@ The graph gives the capability no `relates_to` edge to another subdomain. No con
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Data steward (`bss:role/data-steward`), "advising teams on business data ownership, the data catalog and data quality" (graph role description).
 - Contributing: none in the graph.
 - In this journey: at stage 1 the Data steward and the Product Team's Business analyst (`pt:role/business-analyst`), who finds a problem while preparing data (Analytics data preparation); at stages 3 and 5 the Data steward. At stage 4, between them, the Product engineer (`pt:role/product-engineer`) and the Catalog steward (`pt:role/catalog-steward`) fix at source in the Product Team (journey map).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason: "Checks run as rules and AI drafts expectations and follow-ups, but a role approves expectations that bind the data's owners." So checks against approved expectations may run as rules; an agent drafts expectations, assessments and follow-ups; nothing drafted stands or is sent until the Data steward approves it (*Proposed* reading: the graph names "a role", and the Data steward is the accountable role).
 
@@ -105,7 +106,7 @@ Nothing in the RAG covers a duty to keep business or customer data accurate, or 
 
 ## Open questions
 
-1. **Whether expectations bind a Product Team.** The graph's mode reason says a role approves "expectations that bind the data's owners". Where the owner is a Product Team, a binding expectation set in Business Support would be a constraint the team must accept, and data quality expectations are not among the constraints `CLAUDE.md` lists (standards approved by the Management Team, security and privacy policies, legal and financial obligations). Decided (Data Management & Security 16): expectations are agreed with the owner and published as advice; they bind no team. The graph's mode reason ("expectations that bind the data's owners") now states the old position (listed for the graph).
+1. **Whether expectations bind a Product Team.** The graph's mode reason says a role approves "expectations that bind the data's owners". Where the owner is a Product Team, a binding expectation set in Business Support would be a constraint the team must accept, and data quality expectations are not among the constraints `CLAUDE.md` lists (standards approved by the Management Team, security and privacy policies, legal and financial obligations). Decided (Data Management & Security 16): expectations are agreed with the owner and published as advice; they bind no team.
 2. **When the owner does not fix.** Decided (Data Management & Security 16): the problem stays open and reported, with facilitation if the owner asks. To whom it is reported, and the context-map row to Consensus facilitation & escalation support, are not recorded.
 3. **How a problem is reported.** No context-map row carries a quality problem from a Product Team (Business analytics, among others), the Technical Team or the Management Team into Data governance & stewardship (`pt:catalog/capability/analytics-data-preparation`, open question 5).
 4. **Who the users of the data are and how they are told.** The journey outcome says users of the data know; no row carries the notice and the users are not identified (perhaps from the data catalog; not recorded).

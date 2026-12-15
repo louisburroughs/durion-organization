@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/responsibility-coverage-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/responsibility-coverage-review]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -19,7 +20,7 @@ sources:
 
 Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted.
 
-The capability is a proposal of the domain agent (graph `basis: proposal`): the domain map's Responsibilities & TMLUs row names allocating and reallocating responsibilities and planning cover, not a review of coverage. In the journey *Hiring a Management Team member* it is the Management Team's own addition to the need stage of the common shape, recorded as a deliberate difference (Management domain map, Decisions from review, 5 December 2026: "Nine differences from the hiring shape were left ... All nine are deliberate differences"). Nothing in this entry is agreed until its steward approves it.
+The capability is a proposal of the domain agent (graph `basis: proposal`): the domain map's Responsibilities & TMLUs row names allocating and reallocating responsibilities and planning cover, not a review of coverage. In the journey *Hiring a Management Team member* it is the Management Team's own addition to the need stage of the common shape, recorded as a deliberate difference (Management domain map, Decisions from review, 5 December 2026: "Nine differences from the hiring shape were left ... All nine are deliberate differences").
 
 ## Where it sits
 
@@ -29,13 +30,13 @@ The graph relates the capability to Membership & hiring ("destination of gaps th
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`).
 - Contributing: Management Team membership steward (`mgmt:role/management-membership-steward`), "Intake of gaps that need a new member"; Management Team work coordinator (`mgmt:role/management-work-coordinator`), "Evidence of member overcommitment from the work plan".
 - A finding is proposed in Responsibilities & TMLUs and confirmed by the member concerned (steward survey decision, Team Management 6). Which role proposes stays open (Management domain map, open question 7). The graph has no role for the team's members as such, so the tool design names the responsibilities steward as the role that records the member's confirmation.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: "Coverage gaps are checkable from the allocation record and overcommitment can be estimated; members confirm the findings."
 
@@ -106,7 +107,7 @@ The allocation of responsibilities ties a responsibility to a member, and a find
 4. *Settled (third open register mgmt3-061, option B, 10 December 2026):* the review reads the commitment facts (capacity and availability, never TMLU content) from [Member TMLU record keeping](member-tmlu-record-keeping.md), beside the work plan in Project management.
 5. **Subdomain or role.** The capability checks that each *subdomain* has a responsible member. The domain map records that a subdomain says where a responsibility lives and that who does the work is a role question, with candidate roles not agreed (Decisions from review; open question 7). Whether coverage is to be checked per subdomain, per role or per responsibility is not recorded.
 6. **Deputies.** The outcome of the coverage cycle is "a responsible member and a deputy" for every subdomain; the capability's description names the responsible member only. Whether a subdomain with no deputy is a finding of this review is not recorded.
-7. *Settled (steward survey decision, Team Management 6):* only a gap that reallocation has not closed goes to Membership & hiring. Whether stage 1 of the hiring journey therefore also uses Responsibility allocation is for the graph (a deliberate difference from the shape would have to be recorded).
+7. *Settled (steward survey decision, Team Management 6):* only a gap that reallocation has not closed goes to Membership & hiring. Settled (mgmt-069): stage 1 also uses Responsibility allocation, as a "consider" use only.
 8. **How this review and Membership needs assessment divide the work** in stage 1 of the hiring journey: the slot's contract takes "the team's views of its work, responsibilities and members' commitments" as its input; whether this review is the only source of the responsibilities view is not recorded.
 9. **Whether the capability is wanted** as a capability of its own: it rests on a proposal, not on the domain map.
 10. **Role question, parked:** who holds the Management Team responsibilities steward role (Management domain map, open question 7).

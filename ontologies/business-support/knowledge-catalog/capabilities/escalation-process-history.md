@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/escalation-process-history
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/escalation-process-history]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/escalation-readiness-guidance, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 17), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-042), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-043), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-062), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-057)]
 ---
@@ -17,13 +18,13 @@ Consensus facilitation & escalation support, in the Coaching & Advice domain of 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/consensus-facilitator`.
 - Contributing: `bss:role/mediator` (label "Conflict coach"): "Confirmation of whether conflict coaching took place, never its content".
-- On the receiving side the graph names Governance (`mgmt:subdomain/governance`: "destination of the list of steps already taken"). `mgmt:journey/escalated-deadlock-resolution`, stage 4, names `mgmt:role/management-consensus-facilitator`. Which Management role asks is not agreed (open question 6).
+- On the receiving side the graph names Governance (`mgmt:subdomain/governance`: "destination of the list of steps already taken"). `mgmt:journey/escalated-deadlock-resolution`, stage 4, names `mgmt:role/management-consensus-facilitator`. The accepted stage names `mgmt:role/management-consensus-facilitator` as the Management role (approval round 4b).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, **in-house**. "Which steps were taken is a factual log reportable by rule; a fixed format keeps coaching content out by construction."
 
@@ -41,7 +42,7 @@ An issue a team could not resolve by consensus has been escalated to the Managem
 
 ## Ends when
 
-The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it is the Management Team's decision (`mgmt:capability/escalated-deadlock-resolution`), which binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself) (The Board, E-0 to E-2, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`). The process history is not a judgement on the issue and does not weigh on that decision.
+The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it is the Management Team's decision (`mgmt:capability/escalated-deadlock-resolution`), which binds the team only on a decision that belongs to the team, and only after the team and facilitation have both failed to reach consensus (on a hiring decision it is input only, and the matter goes back to the team, which must still reach consensus itself; this includes opening a vacancy, which waits until the team agrees, The Board, round 5b, 15 December 2026) (The Board, E-0 to E-2, 10 December 2026, `ontologies/management/domain-models/reviews/open-register-3/REVISIT.md`). The process history is not a judgement on the issue and does not weigh on that decision.
 
 ## Exceptions
 
@@ -92,6 +93,6 @@ This entry, its specification and its contract were written for the first of the
 3. Closed (OUTCOME.md, conflict 3, answer A): the history shows the fact of a suitability check (team, date, result, including "not the applicable step"), never a person, content or reasons. This replaces Coaching & Advice 2 on this point.
 4. What the Management Team does with the history: consensus facilitation comes before every escalation and other steps are information only (steward survey, Coaching & Advice 1); whether an issue may be returned to the team because facilitation was not tried is the Management Team's side.
 5. Other uses: closed (fifth open register, bss5-057, for the unfulfilled TMLU commitment). The Management Team's own deadlock is covered (Exceptions; fourth open register, bss4-042), and `bss.undecided.process-history-outside-team-escalation` is no longer cited. **An unfulfilled TMLU commitment: closed (fifth open register, bss5-057, option A).** No separate route; four points differ. (1) Facilitation: the same as any matter (P-17: no test, any member may ask). It helps the team and the member reach consensus on what the team does about the unfulfilled commitment (for example renegotiation or moving the work); the member's commitment changes only by the member's own agreement in a revised TMLU (K-05), which TMLU facilitation may support. The facilitator holds no TMLU and carries no messages (K-01). (2) Steps already taken (`bss:capability/escalation-process-history`): the same output, no new step kind. Renegotiation and conflict coaching are already named information-only steps; consensus facilitation stays the only required one. Nothing of the TMLU itself or its record is given (teams keep their own TMLU records). (3) The Management Team's decision: it binds on the team's matter after the team and facilitation have both failed, but it cannot set or change the member's commitments (K-05); where a way through needs a changed commitment, it goes back to the team and the member as a TMLU revision. (4) Boundary, information only: a case that may lead to termination leaves this route; that is Employment & separation, with Governance's original TMLUs for termination cases (Management domain map, Governance), not Coaching & Advice. The Business Support Team's own escalated issue is handled as any team's (domain map, Decisions from review, 7 December 2026).
-6. Which Management role asks, and whether the team that escalated is told what was shared about it.
+6. Whether the team that escalated is told what was shared about it.
 7. Whether the history names the people who took part in a step or only the step. Either way it is personal data about a named team's members.
 8. What law bears on what may be disclosed or must be kept (US: federal law and the states where people work, which are not listed; Canada: federal and provincial). No source is in the RAG; none is stated here.

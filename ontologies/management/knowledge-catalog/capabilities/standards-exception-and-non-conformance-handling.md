@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/standards-exception-and-non-conformance-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/standards-exception-and-non-conformance-handling]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards; Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?"; open question 7)
@@ -30,13 +31,13 @@ The graph relates it to the Technical Team's Technical standards (advice before 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), technical judgement alongside the Technical Team's advice on an exception or shortfall.
 - Who in a team asks Standards for an exception is a parked role question (domain map, open question 7); the journey map names the Product engineer and the Team governance liaison (Product Team) as candidates.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: intake and tracking can be coded, but deciding an exception weighs risk against a team's needs and needs a person's judgement.
 
@@ -82,8 +83,8 @@ No catalog rule yet. Recorded, not yet as catalog entries:
 
 ## Used by
 
-- `mgmt:journey/certification-and-external-audit`, stage 5, "Correction of findings".
-- Management journey map: *Deciding a request for an exception to a standard* (stages 1 and 4); *Handling a shortfall against an approved standard* (stages 2 and 4); *Retiring an approved standard* (stage 7, closure of related exceptions); handling teams that will miss the date of a mandatory change (stage 6).
+- `mgmt:journey/certification-and-external-audit`, stage 6, "Correction of findings".
+- Management journey map: *Deciding a request for an exception to a standard* (stages 1 and 4); *Handling a shortfall against an approved standard* (stages 2 and 4); *Retiring an approved standard* (stage 7, closure of related exceptions); handling teams that will miss the date of a mandatory change (stage 7).
 
 ## Specification
 

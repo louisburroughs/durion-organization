@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/member-resignation-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/member-resignation-intake]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -21,7 +22,7 @@ sources:
 
 Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled.
 
-The capability rests on the domain map (graph `basis: map`): the Membership & hiring row reads "Also the team's side of a member's resignation, before it passes to Employment & separation." Nothing in this entry is agreed until its steward approves it.
+The capability rests on the domain map (graph `basis: map`): the Membership & hiring row reads "Also the team's side of a member's resignation, before it passes to Employment & separation."
 
 ## Where it sits
 
@@ -31,14 +32,14 @@ The graph relates the capability to Employment & separation in Human Resources (
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Management Team membership steward (`mgmt:role/management-membership-steward`).
 - Contributing: Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`), "Reallocation of the resigning member's responsibilities".
 - On the receiving side: Employment and separation officer (`mgmt:role/employment-and-separation-officer`), in Offboarding (`mgmt:journey/voluntary-separation`, stage 2).
 - "Who in a team takes a member's resignation" is a parked role question (Management domain map, open question 7; `mgmt:journey/voluntary-separation`, stage 1, gap).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: human-only, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: "A resignation is a confidential conversation between people; only the hand-off to Employment & separation is routine."
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/licence-clearance-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/licence-clearance-recording]
 sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/open-source-licence-advice, bss:catalog/contract/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)", "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)"]
 ---
@@ -17,13 +18,13 @@ Intellectual property support, in the Legal domain of the Business Support Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: IP recorder (`bss:role/ip-recorder`).
 - Contributing: none in the graph.
 - Roles that look for a clearance later: in `tech:journey/build-or-buy-decision`, stage 5, the Sourcing analyst (`tech:role/sourcing-analyst`, Technical Team) beside the IP recorder; in `bss:journey/open-source-licence-clearance`, the roles that asked (Product engineer `pt:role/product-engineer`, Component maintainer `tech:role/component-maintainer`, Sourcing analyst). What each may read is open (Open questions 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, **in-house**. "Not legal advice: each piece of licence advice is logged automatically as it is received, with no judgement involved." The record holds the third-party expert service's advice and adds no judgement of its own ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

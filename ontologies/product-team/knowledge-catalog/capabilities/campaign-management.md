@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/campaign-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/campaign-management]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
@@ -29,13 +30,13 @@ Marketing subdomain, Go-to-Market domain, Product Team. (A subdomain says where 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Product marketer (`pt:role/product-marketer`).
 - Contributing: Profit participation steward (`pt:role/profit-participation-steward`: "handover of the committed marketing fund"); Business analyst (`pt:role/business-analyst`: "insights on which campaigns work").
 - The journeys also name the Account executive (`pt:role/account-executive`) at campaign delivery and capture of leads (`pt:journey/marketing-campaign`, stage 5), and the Marketing methods steward (`bss:role/marketing-methods-steward`) at campaign planning (stage 2), with no graph edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with AI-autonomous as a secondary mode. Provider: in-house. Reason given in the graph: "AI plans and reviews campaigns and runs them within an agreed budget; a role approves each campaign plan and spend."
 
@@ -103,5 +104,5 @@ Settled by decision (steward survey, Marketing & Analytics Enablement 8):
 3. Which advertising and marketing-consent rules govern contacting prospects by each channel (US federal and state first, then Canada; the states are not listed). Who checks the material is settled (Marketing material compliance check; Marketing & Analytics Enablement 8); the RAG holds no source, and the marketing campaign journey records the missing check at stage 3.
 4. How the team asks Purchasing & outside services to engage an agency or channel: no context-map row runs from Marketing to Purchasing & outside services.
 5. Whether a campaign's results and spend are reported to Team budget & P&L, and by what route: no context-map row runs from Marketing to Finance.
-6. Whether Governance's disclosure gate applies to a campaign (as for Marketing materials production). Needs agreement from `mgmt-strategy-governance`. Settled (open-register pt-110, Go-to-Market 12): the corporate brand's usage rules do not bind a product brand; **Proposal** (stays a Proposal): for material naming both brands, the corporate brand's rules apply to its own name and marks.
+6. Settled (Marketing & Analytics Enablement 9): a campaign passes no disclosure gate; the decision records that it needs agreement from `mgmt-strategy-governance`. Settled (open-register pt-110, Go-to-Market 12): the corporate brand's usage rules do not bind a product brand; **Proposal** (stays a Proposal): for material naming both brands, the corporate brand's rules apply to its own name and marks.
 7. What prospect data a campaign may hold and use, and under which privacy requirements (Business Support's Privacy & data protection); the Product Team context map has no row carrying privacy requirements to Marketing.

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/mcp-tool-catalog-generation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/mcp-tool-catalog-generation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, MCP tool generation; Delivery Practices & Tooling, CI/CD practices & pipeline tooling and API documentation & contract tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Contracts & MCP tool catalog | MCP generators | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator; Taking up a change to the MCP specification)
   - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 19 and 20)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys; basis "map")
   - ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/mcp-catalog-generation and pt:capability/agent-tool-exposure, candidates)
   - guidelines/product-ontology/README.md (rule 8, Established)
   - guidelines/product-ontology/05-contracts-and-tools.md (Generate the human and machine interfaces; Keep the MCP catalog in sync; Established. Language independence; Proposed)
@@ -42,13 +43,13 @@ Subdomain **MCP tool generation**, in the Technical Team's **AI & Agent Engineer
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`): "the portable generators that turn OpenAPI and permissions.yaml into the MCP tool catalog".
 - **Contributing:** none recorded in the graph.
 - **Named in this journey's stage 20** (`pt:journey/existing-product-ontology-build`): Contract and tool curator and Product engineer (Product Team), and the MCP generator maintainer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI writes and maintains the generators and a role holder approves each release; the generators themselves run as code." This entry takes the accountable role, the MCP generator maintainer, as the role holder who approves a release.
 
@@ -79,8 +80,6 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 Not settled; each is an open question:
 
 - No standard setting the permission-mapping rules has been approved yet, so no version can pass the test; its proposed content is P-79's six rules (Open questions 2).
-- By which rows the register entry and the referral to Business Support travel (Open questions 3).
-
 ## Rules it depends on
 
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
@@ -92,7 +91,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `pt:journey/existing-product-ontology-build`, "Building the ontology of an existing product", stage 20. The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `tech:journey/mcp-generator-release` (stage 2; and stage 3, "Check of the permission mapping", once the steward applies Q-119), `tech:journey/mcp-specification-change-uptake` (stage 3), `tech:journey/generator-fault-correction` (stage 5), `tech:journey/agent-control-tooling-release` (stage 3), `pt:journey/agent-tool-exposure-request` (stage 5) and `pt:journey/initial-ontology-establishment` (stage 17).
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/mcp-generator-release` (stages 2 and 3), `tech:journey/mcp-specification-change-uptake` (stage 3), `tech:journey/generator-fault-correction` (stage 5), `tech:journey/agent-control-tooling-release` (stage 3), and `pt:journey/agent-tool-exposure-request` (stage 5).
 
 ## Specification
 
@@ -109,8 +108,8 @@ None is needed. A generator reads the descriptions and permission entries of a p
 ## Open questions
 
 1. **An operation with no permissions entry.** Decided: the generator leaves it out and reports it without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4). To whom the report goes beyond the team running the generator is not recorded.
-2. **Security check before release.** Decided: MCP tool generation tests each version against the permission-mapping rules of an approved standard, and release waits on it (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, 10 December 2026, Q-119 option B; The Board, C-30): the edge `mcp-tool-catalog-generation` `precedes` `security-policy-incorporation` is removed and not redrawn, and no `requires` edge goes to it; the dependency is stated where it binds, in contract precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` (only Standards approves the standard). Stage 3 of `tech:journey/mcp-generator-release` uses this capability (the test runs there); Security policy incorporation leaves the stage; Business Support's `bss:capability/security-policy-and-standards` stays, supplying only the published security policies, and checks no mapping, approves no generator version and signs off no release (`bss-data-management-security`, round 3). Decided (P-79, third open register, tech3-062; draft): the content the Technical Team proposes for the standard is six rules: a tool exists only for an operation with a permission entry; it carries exactly that permission; an approval the operation needs stays; no agent-callable tool where the entry says "no agent"; the personal-data flag is carried; and any widening is a failed test. Still open: Standards has not approved the standard (the proposal goes through Technical standards); Decided (mgmt3-035, A2; The Board, K-27, 10 December 2026): this capability `requires` `mgmt:capability/standards-publication-and-versioning` (option B; the edge is in the graph). Decided (tech3-025, confirmed by The Board, K-25): `tech:role/standards-proposer` leaves stage 3 of `tech:journey/mcp-generator-release`, whose roles become the MCP generator maintainer and `bss:role/security-risk-architect` (contributor); the stage name stays.
-3. **Who releases.** Decided: the owning capability approves the build and the release, and every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Still open: the graph's stage 5 of `tech:journey/mcp-generator-release` still uses Component maintenance and release, and no context-map row carries the register entry (the referral to Business Support's Security operations & incident response and the hand-over of `permissions.yaml` and the access capabilities to Identity & access management are decided as rows, open-register tech-052, still to be drawn in both maps). Needs agreement from `tech-architecture-standards`.
+2. **Security check before release.** Decided: each version is tested in MCP tool generation against the permission-mapping rules of an approved standard, and release waits on it (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, 10 December 2026, Q-119 option B; The Board, C-30): the edge `mcp-tool-catalog-generation` `precedes` `security-policy-incorporation` is removed and not redrawn, and no `requires` edge goes to it; the dependency is stated where it binds, in contract precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` (only Standards approves the standard). Stage 3 of `tech:journey/mcp-generator-release` uses this capability (the test runs there); Security policy incorporation leaves the stage; Business Support's `bss:capability/security-policy-and-standards` stays, supplying only the published security policies, and checks no mapping, approves no generator version and signs off no release (`bss-data-management-security`, round 3). Decided (P-79, third open register, tech3-062; draft): the content the Technical Team proposes for the standard is six rules: a tool exists only for an operation with a permission entry; it carries exactly that permission; an approval the operation needs stays; no agent-callable tool where the entry says "no agent"; the personal-data flag is carried; and any widening is a failed test. Still open: Standards has not approved the standard (the proposal goes through Technical standards); Decided (mgmt3-035, A2; The Board, K-27, 10 December 2026): this capability `requires` `mgmt:capability/standards-publication-and-versioning` (option B; the edge is in the graph). Decided (tech3-025, confirmed by The Board, K-25): `tech:role/standards-proposer` leaves stage 3 of `tech:journey/mcp-generator-release`, whose roles become the MCP generator maintainer and `bss:role/security-risk-architect` (contributor); the stage name stays.
+3. **Who releases.** Decided: the owning capability approves the build and the release, and every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Still open: the graph's stage 5 of `tech:journey/mcp-generator-release` still uses Component maintenance and release. Needs agreement from `tech-architecture-standards`.
 4. **How the team's exposure decision reaches the generator.** Agent tool exposure decides which capabilities become tools; whether that decision reaches the generator through `permissions.yaml`, another input or the generated catalog's later filtering is not recorded. Needs agreement from `pt-product-ontology`.
 5. **The MCP specification itself is not in the RAG.** What the published specification requires of a tool description is not held as evidence.
 6. **Role question, parked:** who holds the MCP generator maintainer role is a role question for the Management domain map's open questions.

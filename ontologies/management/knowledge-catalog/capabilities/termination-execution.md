@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/termination-execution
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/termination-execution]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Decisions from review, "Who owns employment termination?")
@@ -31,12 +32,12 @@ From the graph's `relates_to` edge: the settlement of final pay and benefits sit
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Employment and separation officer (`mgmt:role/employment-and-separation-officer`).
 - Contributing: Payroll and benefits administrator (settlement of final pay and benefits); Workplace technology administrator (device recovery and account closure).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: a person must tell the employee and answer for the process; AI prepares the documents and checklist.
 
@@ -46,7 +47,7 @@ A decision to terminate a person's employment is recorded ([Termination decision
 
 ## Ends when
 
-A person has told the employee and the person has been passed on to [Offboarding](offboarding.md), which hands over final pay (steward survey Human Resources 2; `mgmt:journey/termination`, stages 5 and 6; `mgmt:journey/collective-separation`, stages 5 and 8).
+A person has told the employee and the person has been passed on to [Offboarding](offboarding.md), which hands over final pay (steward survey Human Resources 2; `mgmt:journey/termination`, stages 5 and 6; `mgmt:journey/collective-separation`, stages 5 and 7).
 
 ## Exceptions
 
@@ -73,7 +74,6 @@ Not settled; each is an open question:
 
 - `mgmt:journey/collective-separation`, stage 5, "Termination decisions and execution".
 - `mgmt:journey/termination`, stage 5, "Execution of the termination".
-- `mgmt:journey/voluntary-separation`, stage 4, "Settlement of final pay, leave balance and benefits", and `mgmt:journey/death-in-service`, stage 3, "Settlement of final pay and benefits to beneficiaries". Neither is a termination that was decided; see Open questions, 1.
 - Business Support journey map: the leaver signal and revocation in the person access lifecycle (stage 5), and the notification of a departure to the team.
 
 This entry was written for the first journey; the others are listed from the graph and the journey maps and not covered in detail.
@@ -88,7 +88,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. **Closed** (steward survey Human Resources 2): settlement after any departure starts from offboarding. `mgmt:journey/voluntary-separation` (stage 4) and `mgmt:journey/death-in-service` (stage 3) still use this capability; the change is listed for the graph in the knock-on notes.
+1. **Closed** (steward survey Human Resources 2): settlement after any departure starts from offboarding.
 2. **Closed** (steward survey Human Resources 2): offboarding gives the leaver signal and hands over final pay. The graph's contributing Workplace technology administrator and the edge to Payroll & benefits still show the old overlap.
 3. Outside evidence is missing: what is owed to a person whose employment is ended, when final pay is due, which notices the person must receive and what happens to benefits, in the US (federal and each state where a person works; the states are not listed) and in Canada (federal and provincial). Listed as evidence needed in the run notes.
 4. The order of revoking access and telling the person (Business Support journey gap). Needs agreement from `bss-data-management-security` (Identity & access management) and `mgmt-shared-operations`.

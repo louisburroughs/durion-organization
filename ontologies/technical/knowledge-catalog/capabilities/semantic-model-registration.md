@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/semantic-model-registration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/semantic-model-registration]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Shared semantic model registry; Decisions from review "Who governs shared semantic models?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | shared model registry; originating team governs | Two-way")
   - ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance, stages 1 and 4)
   - ontologies/technical/domain-models/journey-map.md (Registering a shared semantic model, stage 3 and outcome; Handling a faulty or withdrawn shared model, stage 5; Releasing a new version of a shared model, stage 2; Re-homing a shared model whose governing team changes, stage 4)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, mode reason and roles)
   - pt:catalog/contract/shared-model-registration
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
@@ -36,13 +37,13 @@ The graph relates the capability to the Product Team's Product Ontology domain (
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Semantic registry curator (`tech:role/semantic-registry-curator`): "keeping the shared semantic model registry usable and ... helping teams adopt compatible models, without governing the models themselves".
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Modeling method behind registered models".
 - On the offering side, the journeys name the Domain modeler (`pt:role/domain-modeler`) of the building team (`bss:journey/business-data-asset-onboarding`, stage 1; `tech:journey/shared-model-registration`, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Recording a model with its governing team is rule-driven record keeping; a role checks an entry only where its description is unclear." What makes a description unclear is not recorded (Open questions 3), so no entry is handed to a person on an assumed rule.
 
@@ -67,7 +68,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **A retiring product's harvested ontology is an offer, not an obligation.** In `pt:journey/product-retirement`, at its harvest stage, the typed edge `pt:capability/innovation-sharing` `triggers` this capability is read as an offer to register: the team that built the model decides whether to offer it, and registration starts only when it does (decided 9 December 2026, `FINAL-SET.md` pt-076; no new stage).
 - **Faulty and withdrawn models stay findable.** A faulty or withdrawn model stays in the registry, findable, with a warning (decided 7 December 2026, Product Team survey decisions, Product Ontology 16). Registration never removes such an entry.
 - **Adopters hear of a new version through the registry, and nothing waits on them.** Before it publishes a new version of a model, the governing team posts the proposed change through the registry's notification to every team that recorded the model as adopted; adopters' comments are advice, and nothing waits for their approval (third open register, pt3-043.9, 10 December 2026, agreed by `pt-product-ontology` and `tech-knowledge-engineering`; the guarantee is written in `pt:catalog/contract/shared-model-registration`). The registry carries the notice; it decides nothing. The notice is sent by Shared model notification (`issue-proposed-version-notice`, fourth open register, tech4-063), not by registration.
-- **Product prefixes are listed here, and the registry approves none.** A product's graph-id prefix must be unique across Durion's products. Before a Product Team's ontology setup records a prefix, the team checks it itself against the prefixes listed in the registry and records the new one there; the registry approves nothing (third open register, pt3-045, `ontology-bundle-setup` open question 6, 10 December 2026). The crossing has a two-way context-map row, Catalog stewardship & change control (Product Team) and Shared semantic model registry: "The product's proposed prefix, checked against the registry by the team, and the new prefix entry the team records there; the registry approves nothing" (fourth open register, pt4-064, label A). No Technical operation receives and lists a prefix entry yet; registration records models only (Open questions 8).
+- **Product prefixes are listed here, and the registry approves none.** A product's graph-id prefix must be unique across Durion's products. Before a Product Team's ontology setup records a prefix, the team checks it itself against the prefixes listed in the registry and records the new one there; the registry approves nothing (third open register, pt3-045, `ontology-bundle-setup` open question 6, 10 December 2026). The crossing has a two-way context-map row, Catalog stewardship & change control (Product Team) and Shared semantic model registry: "The product's proposed prefix, checked against the registry by the team, and the new prefix entry the team records there; the registry approves nothing" (fourth open register, pt4-064, label A). The entry is listed by `tech:operation/semantic-model-registration/record-prefix-entry`, which approves nothing (tech5-059; cross-domain contract [draft](../contracts/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry.md)).
 
 Not settled; each is an open question:
 
@@ -110,4 +111,3 @@ None intended. An entry names the model, its governing team, its version and its
 5. **Teams other than Product Teams.** Only the Product Team row carries the registry; Business Support's row carries "data catalog, stewardship" ([policy](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), Not settled). Whether Business Support, or the Technical Team spotting a model (trigger of `tech:journey/shared-model-registration`), may put a model forward is open.
 6. **Rights to reuse.** Who authorizes reuse of one product's model in another (guidelines rule 15, Established) is not recorded.
 7. **Role question, parked:** who holds the Semantic registry curator role belongs in the Management domain map's open questions.
-8. **Where a prefix entry is received.** *Closed* 11 December 2026 (fifth open register, tech5-059 A, draft): a new deterministic operation of this capability, `tech:operation/semantic-model-registration/record-prefix-entry`, lists the entry and approves nothing (contract guarantee 9); Shared semantic model registry owns the row's cross-domain contract ([draft](../contracts/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry.md)), and the Product Team keeps the prefix's meaning.

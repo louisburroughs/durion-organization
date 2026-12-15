@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/regulatory-requirements-translation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/regulatory-requirements-translation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, "Does Standards belong with governance or shared services?")
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Standards, "Regulatory requirements"; section 2)
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/capability/obligations-register-publication
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/standards-publication-and-versioning
@@ -29,13 +30,13 @@ Standards subdomain, Shared Operations domain, Management Team (domain map, Stan
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on the resulting working standards".
 - Upstream, not in this capability: the Compliance officer (`mgmt:role/compliance-officer`) publishes the obligations and their required controls.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft a working standard from published requirements; a role holder must confirm each draft, because errors bind teams and carry compliance risk.
 
@@ -45,7 +46,7 @@ So the work has two parts: a draft is made from the regulatory requirement (a wo
 
 Compliance hands Standards a regulatory requirement: a new or changed obligation, with its required controls, that bears on how products or shared services are built or run (context map, Compliance to Standards; `mgmt:journey/regulatory-requirement-to-standard`, trigger).
 
-In `mgmt:journey/obligation-adoption` it is used at stage 4, after the required controls are defined (stage 3) and before the obligation is published in versioned form (stage 5). The other journeys start it only after publication. Decided (Risk & Compliance 12): translation starts only after the obligation is published, so `mgmt:journey/obligation-adoption` is to place publication before translation (a graph change for the steward).
+In `mgmt:journey/obligation-adoption` it is used at stage 5, after the obligation is published in versioned form (stage 4), as Risk & Compliance 12 decided.
 
 ## Ends when
 
@@ -79,7 +80,7 @@ Laws themselves: none is stated here. This capability turns published obligation
 
 ## Used by
 
-- `mgmt:journey/obligation-adoption`, stage 4, "Translation into working standards".
+- `mgmt:journey/obligation-adoption`, stage 5, "Translation into working standards".
 - `mgmt:journey/regulatory-requirement-to-standard`, stages 2 ("Assessment against existing standards") and 3 ("Drafting of the working standard with the Technical Team").
 - `mgmt:journey/mandatory-cross-team-change`, stage 1, "Recognition of the forcing change".
 - `bss:journey/legal-obligation-tracking`, stage 3, "Exchange with the Management Team's compliance owner".
@@ -96,10 +97,9 @@ Laws themselves: none is stated here. This capability turns published obligation
 
 ## Open questions
 
-1. **When translation starts.** Decided (Risk & Compliance 12): only after the obligation is published. `mgmt:journey/obligation-adoption` still places translation (stage 4) before publication in versioned form (stage 5); that is a graph change for the steward.
-2. **Who drafts the working standard.** Whether Standards drafts it itself or asks the Technical Team to propose it is not set (`mgmt:journey/regulatory-requirement-to-standard`, stage 3 gap). The domain map gives Standards the translation and the Technical Team the proposing of technical standards. If the Technical Team proposes, the approval may belong in Technical standards approval rather than here. The survey option confirmed as Shared Operations 1 says "Technical standards approval takes every decision" and that under it "working standards from law are proposed by the Technical Team"; the decision as recorded says only that every standard is decided in Standards. Whether the approval moves from this capability is left to the steward.
+1. **When translation starts.** Decided (Risk & Compliance 12): only after the obligation is published.2. **Who drafts the working standard.** Whether Standards drafts it itself or asks the Technical Team to propose it is not set (`mgmt:journey/regulatory-requirement-to-standard`, stage 3 gap). The domain map gives Standards the translation and the Technical Team the proposing of technical standards. If the Technical Team proposes, the approval may belong in Technical standards approval rather than here. The survey option confirmed as Shared Operations 1 says "Technical standards approval takes every decision" and that under it "working standards from law are proposed by the Technical Team"; the decision as recorded says only that every standard is decided in Standards. Whether the approval moves from this capability is left to the steward.
 3. **The CTO's part.** Decided (Shared Operations 1): a working standard is approved only by Management Team consensus with the CTO's agreement.
-4. **Requirements from Business Support.** Three Business Support journeys use this capability (privacy requirements, legal obligation tracking, marketing rules), but the Business Support context map has no row to Standards and the Management map has none from Business Support to Standards. Whether Business Support's requirements reach Standards only through Compliance is not decided.
+4. **Requirements from Business Support.** Three Business Support journeys use this capability (privacy requirements, legal obligation tracking, marketing rules), but no context-map row carries privacy, legal or marketing requirements from Business Support to Standards (the two Business Support rows into Standards carry reporting standards and published security policies). Whether Business Support's requirements reach Standards only through Compliance is not decided.
 5. **Boundary with Business Support's privacy requirements.** In `bss:journey/privacy-requirements-lifecycle`, stage 2, privacy requirements are published by Business Support (`bss:capability/privacy-requirements-publication`) and also translated here; which of the two a team applies, and whether a privacy requirement is a Management-approved standard, is not stated.
 6. **Places.** The US states and Canadian provinces where people and customers are located are not listed, so no working standard may assume a state or province.
 7. **When the obligation changes.** How an approved working standard is revised when the obligation under it changes, and whether that is a new version, is open (shared with `mgmt:catalog/capability/standards-publication-and-versioning`, open question 4).

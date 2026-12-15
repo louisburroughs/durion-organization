@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/staffing-needs-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/staffing-needs-planning]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -28,12 +29,12 @@ The graph relates the capability to the Technical Team's Talent Development doma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`tech:role/membership-coordinator`).
 - **Contributing:** Talent pathway steward (`tech:role/talent-pathway-steward`): "Statement of mentor capacity and capability needs". Work coordinator (`tech:role/work-coordinator`): "Workload view from the team's planned work". Team budget steward (`tech:role/team-budget-steward`): "Budget limits on the size of the team" (see Open questions 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can analyse workload and skill gaps, but judging needed skills and mentor capacity depends on members' knowledge of the team."
 

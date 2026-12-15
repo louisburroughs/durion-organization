@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/shared-model-fault-notification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/shared-model-fault-notification]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Shared semantic model registry; Decisions from review "Who governs shared semantic models?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | shared model registry; originating team governs | Two-way")
   - ontologies/product-team/domain-models/journey-map.md (Responding to a change in a shared model, generator or validation tool, stage 1)
   - ontologies/technical/domain-models/journey-map.md (Handling a faulty or withdrawn shared model, stages 1 to 5; Re-homing a shared model whose governing team changes, stage 4)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, provider, role and relations; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, provider, role and relations)
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
@@ -36,13 +37,13 @@ The coupling is an **open host service** (Technical context map, section 2). The
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Semantic registry curator (`tech:role/semantic-registry-curator`).
 - **Contributing:** none in the graph.
 - In the journeys: the governing team's Domain modeler (`pt:role/domain-modeler`) and Catalog steward (`pt:role/catalog-steward`) raise the fault (`tech:journey/shared-model-fault-or-withdrawal`, stage 1); the Semantic registry curator identifies and warns the adopting teams (stages 2 and 3); the adopting team's Domain modeler receives the notice (`pt:journey/shared-asset-change-response`, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, provider **in-house**. Reason given there: "Once the governing team raises a warning, sending it to every recorded adopter is a rule-driven fan-out from the adoption record." Nothing in it is a judgement: it does not judge whether the model is faulty, and it does not decide what an adopting team does.
 
@@ -63,7 +64,7 @@ Settled by a domain map, a context map or a catalog rule:
 - **The warning is not a gate.** Product Teams are customers; interfaces to them are never routine approval gates (context-map design rules). The warning asks no approval and gives none.
 - **Each adopting team stays accountable for its ontology.** The warning changes nothing in an adopting team's ontology; what the team does in response is its own ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2; `pt:journey/shared-asset-change-response`, stages 2 to 6).
 - **The registry does not change the model.** The warning changes neither the model nor, in this capability, its registry entry.
-- **Every new version, fault or withdrawal is notified; the team decides.** Every new version, fault or withdrawal of an adopted shared model is notified to the teams that adopted it; a faulty or withdrawn model stays findable in the registry with a warning; the adopting team decides when to act and records the risk (decided 7 December 2026, Product Team survey decisions, Product Ontology 16). This entry reads the notice of a new version as carried here with faults and withdrawals, since this is the only notice capability at stage 1 of `pt:journey/shared-asset-change-response`; the graph description still names only faults and withdrawals.
+- **Every new version, fault or withdrawal is notified; the team decides.** Every new version, fault or withdrawal of an adopted shared model is notified to the teams that adopted it; a faulty or withdrawn model stays findable in the registry with a warning; the adopting team decides when to act and records the risk (decided 7 December 2026, Product Team survey decisions, Product Ontology 16). This entry reads the notice of a new version as carried here with faults and withdrawals, since this is the only notice capability at stage 1 of `pt:journey/shared-asset-change-response`.
 - **Adopters hear of a proposed version before it is published, and nothing waits on them.** Before it publishes a new version, the governing team gives notice of the proposed version through the registry to every team recorded as having adopted the model; comments are advice, nothing waits for them and nothing is approved (third open register, pt3-043.9). The notice is carried by this capability, as the operation `issue-proposed-version-notice` and the event `tech:event/shared-model-fault-notification/proposed-version-notice` on the row "shared model registry; originating team governs" (fourth open register, tech4-063, 11 December 2026, agreed by `pt-product-ontology` and `tech-knowledge-engineering`). The duty to give notice stays the governing team's (`pt:catalog/contract/shared-model-registration`); the registry only carries it.
 
 Not settled; each is an open question:
@@ -85,6 +86,7 @@ Not settled; each is an open question:
 | `pt:journey/shared-asset-change-response`, Responding to a change in a shared model, generator or validation tool | 1, Receipt of the notice. The specification and contract are written for this journey. |
 | `tech:journey/shared-model-fault-or-withdrawal`, Handling a faulty or withdrawn shared model (home journey, not examined beyond its stages) | 3, Warning of adopting teams |
 | `tech:journey/shared-model-governance-handover`, Re-homing a shared model whose governing team changes (not examined) | 4, Update of the registry or withdrawal |
+| `tech:journey/shared-model-version-update`, Releasing a new version of a shared model | 3, Notice to adopting teams |
 
 ## Specification
 
@@ -102,7 +104,7 @@ None intended. The warning names the model, its governing team and the adopting 
 
 1. **What an adopting team must do.** Decided 7 December 2026 (Product Ontology 16): the team decides when to act and records the risk (Exceptions). The warning states no duty to act or deadline.
 2. **Registry statuses.** "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5). Decided (Product Ontology 16): faulty and withdrawn models stay findable with a warning. Still open: what the statuses are called, and whether a model the governing team calls *superseded* is warned about here.
-3. **Notices other than faults and withdrawals.** Decided 7 December 2026 (Product Ontology 16): every new version is notified too. This entry carries that notice (Exceptions); the graph description, which names only faults and withdrawals, is for the steward to widen (a label change, id unchanged). Changes that are neither a new version, a fault nor a withdrawal are not covered. Since the fourth open register (tech4-063) a proposed version is also notified before publication (Exceptions); the graph description, which does not name it, is for the steward to widen with the rest. The label is "Shared model notification" and the description is widened to all three notices (fifth open register, tech5-060 B, 11 December 2026, draft; the id stays); the graph's label and description are for the steward to change.
+3. **Notices other than faults and withdrawals.** Changes that are neither a new version, a fault nor a withdrawal are not covered.
 4. **Adopting teams that cannot be reached.** Who receives a warning for an adopting team whose product was handed over, retired or sold, or whose team was rebuilt, is not recorded.
 5. **The cross-domain contract.** Its Exposed and Required tables do not list the raising of a fault (from the governing team) or the warning (to each adopting team). Whether the row "shared model registry; originating team governs" carries them is taken here from the graph's relations; the contract should say so.
 6. **The adoption record.** The warning reaches only the teams Model adoption record shows. How a team's adoption reaches that record is open (cross-domain contract, open question 2); a team that uses a model without a recorded adoption is not warned.

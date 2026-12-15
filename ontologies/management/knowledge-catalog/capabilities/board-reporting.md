@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/board-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/board-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Governance; Team Management, Team budget & profit-share allocation; Decisions from review on the board, the outside auditor, the C-level roles, the Management Team's profit rules and the corporation's own capital spending)
   - "ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Governance; section 3, External parties: Board of directors & advisors, External auditors)"
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
@@ -33,13 +34,13 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
-- Contributing: Chief executive officer (presentation of strategy and corporate measures to the board); Chief technology officer (technology reporting to the board).
-- In the journeys that use it: the Board member (`mgmt:role/board-member`) takes part in the board's oversight and in the decisions reserved to the board as a group; the Outside auditor reports findings to the board. In `mgmt:journey/portfolio-capital-allocation`, stage 5, the roles named are the Management Team consensus facilitator and the Corporate secretary.
+- Contributing: Chief executive officer (presentation of strategy and corporate measures to the board); Chief technology officer (technology reporting to the board); Board member (`mgmt:role/board-member`; receipt of the board reporting, and oversight and approvals by the board as a group); Outside auditor (`mgmt:role/outside-auditor`; audit findings for the board).
+- In `mgmt:journey/portfolio-capital-allocation`, stage 5, the roles named are the Management Team consensus facilitator and the Corporate secretary.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a human-only secondary mode. Provider: in-house. Reason given in the graph: AI can assemble the board pack from measures and findings; a role holder approves it and deals with the board in person.
 
@@ -74,7 +75,7 @@ Settled by a recorded decision or a map (each is a matter the board decides or a
 
 Settled by the open registers (9 and 10 December 2026):
 
-- **A shared emergency decision the CEO and the CTO cannot agree in time** goes to the board, and Governance tells the board at once through this capability, outside the board-pack cycle (open register mgmt-087; the operation `issue-shared-emergency-notice`, open register 2, mgmt2-043).
+- **A shared emergency decision the CEO and the CTO cannot agree in time** goes to the board, and the board is told at once through this capability, outside the board-pack cycle (open register mgmt-087; the operation `issue-shared-emergency-notice`, open register 2, mgmt2-043).
 - **An outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting**: Governance is told whenever one is open (Confirmations 4 and 20 of the second open register, 10 December 2026) and, when it closes, its result (the established loss and the control failures found) goes to the board through the board pack. Governance reports it and acts on none of it (open register 2, mgmt2-031, mgmt2-032).
 - **The later review of an emergency's binding decisions** sits in Enterprise risk; its result comes to Governance over row 42 and reaches the board through the board pack (open register 2, mgmt2-042). Who reviews is a role question.
 

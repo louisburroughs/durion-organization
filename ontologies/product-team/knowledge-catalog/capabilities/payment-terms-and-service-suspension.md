@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/payment-terms-and-service-suspension
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/payment-terms-and-service-suspension]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review, customer credit, non-payment)
@@ -27,12 +28,12 @@ Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Pricing steward (`pt:role/pricing-steward`).
 - Contributing: Delivery engineer (`pt:role/delivery-engineer`): "Payment method setup in the embedded billing integration".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house, on a bought billing service (steward survey, Go-to-Market 4). Reason given in the graph: card on file or prepayment is a fixed setting applied to each subscription by the billing service. A self-service first fee by card or prepayment runs with no person from Durion present (Go-to-Market 4).
 
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (steward survey, Finance & Investor Relations 5): Revenue collection & billing operations sets the stop or resumption, the product's billing integration applies it automatically and reports back, and Pricing & subscriptions activates subscriptions. This capability is the setting-up of payment terms and the team's view of the status only; it does no service suspension. The graph id still names suspension; ids are stable.
+1. Settled (steward survey, Finance & Investor Relations 5): The stop or resumption is set in Revenue collection & billing operations, the product's billing integration applies it automatically and reports back, and subscriptions are activated in Pricing & subscriptions. This capability is the setting-up of payment terms and the team's view of the status only; it does no service suspension. The graph id still names suspension; ids are stable.
 2. Where the team sees the status: the context-map row lands in Customer support; the graph relates this capability to Customer support and to Customer success & accounts. No row lands in Pricing & subscriptions or Customer success & accounts.
 3. Settled (steward survey, Go-to-Market 3): no subscription is active without a usable payment method; the order stays taken and not active. A later change of payment method is still open.
 4. A customer's payment method is financial data and, for a person, personal data. Where it is held (the billing service provider, an external party) and what law and standards apply to taking and keeping it (US federal and the customers' states, which are not listed; then Canada) are not in the RAG. No rule is stated.

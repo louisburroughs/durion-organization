@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/readiness-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/readiness-review]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; Advancement & transfer pathways; Decisions from review, "Who decides a transfer?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/role-map.md
   - ontologies/management/domain-models/journey-map.md (Changing an employee's pay after advancement)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
   - tech:catalog/contract/transfer-candidate-availability
   - tech:catalog/capability/capability-assessment
@@ -36,8 +37,6 @@ The graph relates the capability to **Mentoring & skill growth** ("source of evi
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Capability assessor (`tech:role/capability-assessor`).
 - **Contributing:** Mentor (`tech:role/mentor`): "Evidence of the member's growth through mentoring".
 - **The member concerned.** No role in the graph stands for a member; what part the member takes in the review is not recorded (Open questions 4).
@@ -45,12 +44,14 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "A judgement about a person's readiness needs accountable people; AI can assemble the evidence against the published criteria." Assembled evidence is not a finding.
 
 ## Starts when
 
 - Mentoring evidence suggests a member meets the criteria for the next level (`tech:journey/member-advancement`, trigger and stage 1), or the member has shown the growth set out in the development plan, "with evidence that can feed a readiness review" (`tech:journey/mentoring-and-skill-growth`, outcome).
-- The transfer journeys start at the review's finding (Talent Development 3): the review comes before them, not as their stage 1. The graph still shows it as stage 1 of `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`.
+- The transfer journeys start at the review's finding (Talent Development 3): the review comes before them, not as their stage 1.
 - **Who may ask, and when** (fourth open register, tech4-072, 11 December 2026): the member; or the member's Mentor, with the member's agreement; or the Talent pathway steward, to renew a ready finding before it lapses (K-22), with the member's agreement. Nobody outside the Technical Team may ask; a selecting team uses Transfer candidate availability. A review may be asked at any time once the member has a development plan and the Mentor has given evidence of growth. After a finding of not ready, a new ask states what has changed, with no waiting period (as P-73).
 - A ready member has stayed unselected for a long time and the member's path is reviewed with the member and the mentor (`tech:journey/unselected-ready-member`, stages 2 and 3).
 - An earlier finding has lapsed: a lapsed finding needs a new review (Talent Development 3).
@@ -80,15 +81,15 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [A transfer needs selection by the receiving team](../policies/transfer-needs-selection-by-the-receiving-team.md) (Technical Team, draft), point 2.
-- The published criteria come from Advancement criteria definition (`tech:capability/advancement-criteria-definition`: "Defines and publishes clear criteria and paths by which a member advances"), which has no catalog entry. "Clear criteria and paths to advance" is the subdomain's responsibility in the Technical domain map; the operating model's "clear advancement and transfer criteria" is a *proposed* safeguard (evidence, not policy).
+- The published criteria come from Advancement criteria definition (`tech:capability/advancement-criteria-definition`: "Defines and publishes clear criteria and paths by which a member advances") ([entry](advancement-criteria-definition.md)). "Clear criteria and paths to advance" is the subdomain's responsibility in the Technical domain map; the operating model's "clear advancement and transfer criteria" is a *proposed* safeguard (evidence, not policy).
 - The criteria are measured against the [Technical skills framework](technical-skills-framework.md) (its graph description names "advancement criteria").
 
 Who makes a finding, that it lapses and that the transfer journeys start at it are recorded decisions (Technical steward survey, Talent Development 3); no policy was written. The period after which a finding lapses is 12 months (P-80, The Board, 10 December 2026, draft policy content); no source sets how often a member is reviewed.
 
 ## Used by
 
-- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 1 in the graph, Readiness review for transfer. Decided that the journey starts at the finding (Talent Development 3), so the review comes before the journey; the graph is still to change. The specification and contract are written for this use.
-- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-business-support` (stage 1 in the graph, the same change), `tech:journey/member-advancement` (stage 1), `tech:journey/unselected-ready-member` (stages 2 and 3) and `mgmt:journey/pay-change-after-advancement` (stage 1).
+- `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support` start at its finding (Talent Development 3); the review comes before them and is not one of their stages. The specification and contract are written for this use.
+- Also, in the graphs, not taken through phase 5: `tech:journey/member-advancement` (stage 1) and `tech:journey/unselected-ready-member` (stages 2 and 3).
 
 ## Specification
 
@@ -113,5 +114,4 @@ No law is stated here. Which rules bear on how an employer documents a judgement
 5. **A disputed finding.** No source says what follows when the member disagrees. The same is open for an assessment (`tech.undecided.assessment-disputed-by-person`).
 6. **How long a finding stands.** Decided that it lapses after a set period and then needs a new review (Talent Development 3); the period is 12 months (P-80, third open register, draft). Who reviews the period later is not recorded. Whether the reviews in `tech:journey/unselected-ready-member` (stages 2 and 3) are a new readiness review or a different conversation is still open.
 7. **What the Mentor's evidence holds** and how it relates to the check of progress against the development plan (`tech:journey/mentoring-and-skill-growth`, stage 4).
-8. **What `mgmt:journey/pay-change-after-advancement`, stage 1, asks of this capability.** Decided that findings stay in the Technical Team's own record and the Management Team receives named outcomes only when employment changes (Talent Development 5), so no finding crosses. *Closed (tech-063, Board choice):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; stage 1 keeps `mgmt:capability/advancement-outcome-intake` and Advancement and transfer reporting. The edge removal is for the Management graph.
-9. **Role question, parked:** who holds the Capability assessor role, and whether a member's own Mentor may also be the assessor, is a role question for the Management domain map's open questions.
+8. **What `mgmt:journey/pay-change-after-advancement`, stage 1, asks of this capability.** Decided that findings stay in the Technical Team's own record and the Management Team receives named outcomes only when employment changes (Talent Development 5), so no finding crosses. *Closed (tech-063, Board choice):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; stage 1 keeps `mgmt:capability/advancement-outcome-intake` and Advancement and transfer reporting.9. **Role question, parked:** who holds the Capability assessor role, and whether a member's own Mentor may also be the assessor, is a role question for the Management domain map's open questions.

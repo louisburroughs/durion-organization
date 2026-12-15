@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/contract-drafting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/contract-drafting]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-14, R-10, C-02)", "ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-043)"]
 ---
@@ -17,13 +18,13 @@ Contract support, in the Legal domain of the Business Support Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract counsel (`bss:role/contract-counsel`), "drafting and negotiating the customer, partner and vendor contracts Product Teams need, and ... advising on what a contract obliges".
 - Contributing: Regulatory advisor (`bss:role/regulatory-advisor`), "Regulatory terms the contract carries"; IP recorder (`bss:role/ip-recorder`), "IP ownership clauses and their record"; Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Hand-off of vendor contract questions for drafting".
 - In `mgmt:journey/product-sale-or-spin-off`, stage 3, the Chief executive officer (`mgmt:role/chief-executive-officer`) appears beside the Contract counsel; the Management entry for the sale gives the CEO "leadership of negotiations and signature for the corporation".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Drafting contract terms is legal judgement, so the outside legal service drafts; a role holder supplies deal facts and approves each contract." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
@@ -35,7 +36,7 @@ In `mgmt:journey/product-sale-or-spin-off`, stage 3, "Negotiation and transactio
 
 ## Ends when
 
-A draft contract, drafted by the third-party expert service and approved by the Contract counsel, has been handed to the team that asked. The draft is not signed. Drafting and negotiation alternate (decided 7 December 2026, Legal 5): a first draft comes before negotiation, and the final draft, on the agreed terms, after it; the check against the delegated signature limits, signature and filing follow the final draft.
+A draft contract, drafted by the third-party expert service and approved by the Contract counsel, has been handed to the team that asked. The draft is not signed. Drafting and negotiation alternate (decided 7 December 2026, Legal 5): a first draft comes before negotiation, and the final draft, on the agreed terms, after it; the check in Signature routing (against the delegated signature limit for a purchase only; K-17, C-01, C-02), signature and filing follow the final draft.
 
 Once per team per period, it also passes Service usage & demand reporting the count of the team's deal requests, a count only (bss4-058 A; fifth open register, bss5-043, 11 December 2026; contract, guarantee 14).
 

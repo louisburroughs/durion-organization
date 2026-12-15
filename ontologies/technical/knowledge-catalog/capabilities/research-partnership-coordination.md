@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/research-partnership-coordination
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/research-partnership-coordination]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; the rule "Practices and tooling, not execution"; scope decision "Production operations")
   - ontologies/technical/domain-models/context-map.md (External parties, "Universities & research community"; design principles; subdomain link "promising results")
   - ontologies/technical/domain-models/journey-map.md (Running a research partnership; Bringing graduate hires into the Technical Team)
   - ontologies/technical/domain-models/role-map.md
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, role and journeys)
   - ontologies/business-support/domain-models/domain-map.md (Contract support; scope decision "Contract signature")
   - ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review, running a strategic partner is out of scope for now)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
@@ -33,14 +34,14 @@ A second external-party row, "Universities & research community | Onboarding & c
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Technology researcher (`tech:role/technology-researcher`).
 - **Contributing:** none recorded in the graph.
 - **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher. Stage 2 (the Management Team's agreement): the Chief technology officer (`mgmt:role/chief-technology-officer`) puts the request to the Management Team and records its answer (The Board, R-11, 11 December 2026). Stage 3 (the research agreement): Contract counsel (`bss:role/contract-counsel`) accountable, with the Technology researcher contributing the research question, the partner and what would be shared (The Board, R-10, 11 December 2026; graph change listed in the run notes).
 - **In `tech:journey/graduate-intake`,** stage 4, "Feedback to the university or research partner": the Technology researcher, in the graph today. The capability leaves that stage unless a recorded research partnership exists (steward survey decision, Experimentation & Innovation 11; graph change proposed in the survey knock-on notes).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, secondary mode AI-assisted; provider **in-house**. Reason given there: "Relationships with universities and researchers rest on trust between people; AI only helps prepare material and follow-ups."
 
@@ -106,7 +107,7 @@ No law is stated here. Which rules bear on what an employer may tell a universit
 1. **Feedback to a university about graduates. Settled** (Experimentation & Innovation 11): a university that graduates are hired from is a separate kind of party, handled in Talent Development, and this capability leaves stage 4 of `tech:journey/graduate-intake` unless a recorded research partnership exists. Whether feedback is given at all, and what may be shared without personal data, is now Talent Development's question. Needs agreement from `tech-talent-development`.
 2. **Strategic partnership. Decided** (Talent Development 11; Q-084, confirmed by The Board on 10 December 2026): a research partnership needs the Management Team's agreement before anything is shared; Strategy agrees it by Management Team consensus (Strategy & Governance 1; not in the reserved set of the board of directors), recorded in `mgmt:capability/strategic-partnership-planning`, whose scope ends at the point a partnership is agreed; this capability runs the partnership after that, so there is no conflict with the Management domain map's "running a strategic partner is out of scope for now". The two-way row is drawn in both maps and its cross-domain contract is written (tech4-019), with the request agreed in mgmt4-052 (events `tech:event/research-partnership-coordination/partnership-agreement-requested` out and `mgmt:event/strategic-partnership-planning/research-partnership-decided` back). *Decided* (R-11): the Chief technology officer puts the request to the Management Team and records its answer.
 3. **The research agreement. Decided** (Q-084): a research agreement with a named partner is a partner contract in Contract support, signed within the delegated limit or, above it, by the Management Team; any IP assignment goes to Product portfolio management on the existing IP row (Legal 16). The two-way row is drawn and its cross-domain contract written (tech4-019). *Decided* (The Board, P-14, 11 December 2026): what the agreement must settle (Exceptions); the stage 3 gap of `tech:journey/research-partnership` can close. *Decided* (R-10): the Technology researcher contributes at stage 3. Still not checked: which US state's or Canadian province's law governs a given agreement (point 8; E-02 parks the list of states).
-4. **Joint experiments in the sandboxes.** Whether a partner's people may work in the Technical Team's sandboxes, and on what terms, is not settled (sandbox policy, "Not settled by this rule"); access for a person and the data rules for a sandbox are open in Sandbox provisioning too.
+4. **Joint experiments in the sandboxes.** Whether a partner's people may work in the Technical Team's sandboxes, and on what terms, is not settled (sandbox policy, "Not settled by this rule"); which data may enter is settled (sandbox policy, point 4); access for an outside person is open in Sandbox provisioning too.
 5. **Publication of shared results** and their review: each research agreement now settles publication and Durion's review time (P-14, point 5). Who on Durion's side decides to publish, within those terms, is not covered (gap, `tech:journey/research-partnership`, stage 5).
 6. **Closing, renewing and a partner's withdrawal.** The journey's outcome says "closed or renewed"; nothing says who decides, or what happens to work in hand when a partner withdraws.
 7. **What "the research community" includes,** and where a body that is both a vendor and a research body connects.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/dispute-case-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/dispute-case-support]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/outside-counsel-engagement, bss:catalog/capability/contract-obligation-advice, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"]
 ---
@@ -26,13 +27,13 @@ The graph relates it to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`).
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Contract and negotiation history for the case"; Legal hold requester (`bss:role/legal-hold-requester`), "Preservation of the records the case needs".
 - Other team, from the journeys: the Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`) runs the dispute and receives the support.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **third-party**. "Legal analysis for a live dispute comes from the outside service; a role holder works closely with it and supplies confidential history." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

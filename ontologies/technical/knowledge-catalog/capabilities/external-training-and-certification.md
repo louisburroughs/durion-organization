@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/external-training-and-certification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/external-training-and-certification]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journey; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journey)
   - ontologies/technical/domain-models/domain-map.md (Talent Development, Mentoring & skill growth)
   - ontologies/technical/domain-models/context-map.md (section 3, Training providers to Mentoring & skill growth, "courses, certifications"; section 4, Business Support, Mentoring & skill growth, "coaching")
   - ontologies/technical/domain-models/journey-map.md
@@ -44,14 +45,14 @@ Mentoring & skill growth subdomain, Talent Development domain, Technical Team: "
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Mentor (`tech:role/mentor`).
 - Contributing: Capability assessor (`tech:role/capability-assessor`), "Identification of skills not covered by mentoring or experiments".
-- Named in the journey's stages, in other capabilities: People-practice trainer (`bss:role/people-practice-trainer`, stage 2), Sourcing advisor (`bss:role/sourcing-advisor`, stage 3), Team budget steward (`tech:role/team-budget-steward`) and Payables specialist (`mgmt:role/payables-specialist`, stage 4).
+- Named in the journey's stages, in other capabilities: People-practice trainer (`bss:role/people-practice-trainer`, stage 2), Sourcing advisor (`bss:role/sourcing-advisor`) and Vendor relationship advisor (`bss:role/vendor-relationship-advisor`, stage 3), Team budget steward (`tech:role/team-budget-steward`) and Payables specialist (`mgmt:role/payables-specialist`, stage 4).
 - The member being trained takes part, but no role for a person in development is in any graph (Open questions, 8).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can find and arrange suitable courses; a role approves each one because it spends budget and the member's time."
 

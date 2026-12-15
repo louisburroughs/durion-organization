@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/story-to-capability-decomposition-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/story-to-capability-decomposition-method]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Specification & contract methods "User stories into capabilities, ..."; purpose "Practices and tooling, not execution" and "Demonstrate, don't police")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Catalog stewardship & change control | specification & contract templates | Into the Product Team")
   - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 12)
   - ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 2; Equipping a new product ontology, stage 6; Coaching a Product Team on its ontology, stage 3)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode and roles)
   - guidelines/product-ontology/02-lifecycle.md (phase 3, Structured specifications)
   - guidelines/product-ontology/08-how-to-build.md (step 15)
   - guidelines/product-ontology/README.md (rules 5 and 20)
@@ -24,7 +25,7 @@ Providing the method and templates for turning user stories into capabilities.
 
 ## Where it sits
 
-Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice" (Technical domain map). The subdomain says where the responsibility sits; it does not act. Gherkin acceptance criteria, contracts and decision records are other candidate capabilities of the same subdomain. Applying the method to a product sits in the Product Team: the graph relates this capability to **Contracts & MCP tool catalog** ("application of the templates to the product"), where Capability and specification writing sits.
+Subdomain **Specification & contract methods**, in the Technical Team's **Knowledge Engineering** domain: "User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, DDR practice (ADR practice sits in Architecture decision practice (ADRs))" (Technical domain map). The subdomain says where the responsibility sits; it does not act. Gherkin acceptance criteria, contracts and decision records are other candidate capabilities of the same subdomain. Applying the method to a product sits in the Product Team: the graph relates this capability to **Contracts & MCP tool catalog** ("application of the templates to the product"), where Capability and specification writing sits.
 
 What reaches the Product Teams is recorded in both teams' context maps:
 
@@ -35,13 +36,13 @@ The maps end the row in Catalog stewardship & change control, while the graph na
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Specification practice coach (`tech:role/specification-practice-coach`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Consistency of capabilities with the domain decomposition".
 - On the applying side, stage 12 of `pt:journey/existing-product-ontology-build` names the Contract and tool curator (`pt:role/contract-and-tool-curator`), the Domain modeler (`pt:role/domain-modeler`) and the Product engineer (`pt:role/product-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can draft and refine the decomposition method and templates from worked examples; a role holder approves each revision." The approving role is taken to be the accountable role, the Specification practice coach (candidate).
 
@@ -102,7 +103,7 @@ None intended. Worked examples are drawn from ontologies, not from people; a sto
 
 ## Open questions
 
-1. **Existing products' stories.** In an existing product, stories may describe screens or endpoints, or disagree with the code and decision records (guide 8, step 15, "Reference: durion": story files, few with Gherkin). How the method handles them is not recorded.
+1. **Existing products' stories.** In an existing product, stories may describe screens or endpoints, or disagree with the code and decision records (guide 8, step 15, "Reference: durion": story files, few with Gherkin). When the Technical Team drafts from them at the team's request, screen and endpoint stories become evidence and conflicts between stories and code are listed as gaps for the steward (Product Ontology 17). How the method itself handles them is not recorded.
 2. **Guideline or method.** Whether the decomposition method is put forward through Technical standards as a product-ontology guideline for Standards' approval, or stays an offered method, is not recorded.
 3. **Reverse engineering.** Stage 12 also uses Reverse engineer existing product, which turns stories into ontology drafts. Whether its drafts must follow this method is not recorded. Needs agreement within Knowledge Engineering (Ontology engineering methods).
 4. **Where the row ends.** Both context maps end "specification & contract templates" in Catalog stewardship & change control; the graph relates this capability to Contracts & MCP tool catalog, where Capability and specification writing sits. Needs agreement from `pt-product-ontology`.

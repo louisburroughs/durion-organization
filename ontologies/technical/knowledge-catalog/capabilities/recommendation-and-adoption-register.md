@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/recommendation-and-adoption-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/recommendation-and-adoption-register]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?", "Who records the third-party and open-source components products ship?" and "How far do legal holds and the retention schedule reach?"; purpose rule "Demonstrate, don't police")
   - ontologies/technical/domain-models/context-map.md (subdomain links into Reusable frameworks & components; Product Teams, "frameworks, standard billing integration")
   - ontologies/technical/domain-models/journey-map.md (Sourcing and integrating the standard billing service; Keeping the recommendation and adoption register true; Advisory for a faulty shared component; Reviewing a recommendation after an outside change)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who records which third-party and open-source components each product ships?")
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
@@ -46,14 +47,14 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Component maintainer (`tech:role/component-maintainer`).
-- **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Sourcing recommendations for entry in the register".
-- **Named with it in journeys:** Innovation disseminator (`tech:role/innovation-disseminator`), for packaged innovations and their adoptions; Product engineer (`pt:role/product-engineer`) and Delivery engineer (`pt:role/delivery-engineer`), on the adopting side.
+- **Contributing:** Sourcing analyst (`tech:role/sourcing-analyst`): "Sourcing recommendations for entry in the register"; Product engineer (`pt:role/product-engineer`): "Records an adoption in a Product Team (R-28)"; Workplace technology administrator (`mgmt:role/workplace-technology-administrator`): "Records a corporate adoption (R-28)".
+- **Named with it in journeys:** Innovation disseminator (`tech:role/innovation-disseminator`), for packaged innovations and their adoptions; Delivery engineer (`pt:role/delivery-engineer`), on the adopting side.
 - **Who records an adoption** (The Board, R-28, third open register, 10 December 2026): the adopting team. In a Product Team the Product engineer (`pt:role/product-engineer`) records it; for a corporate adoption the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) records it. Read with Architecture & Standards 9 (settled, fourth open register, tech4-048 (a), 11 December 2026): the Product engineer records the adoption from the team's own shipped-component record, and nothing else is asked of the team. A corporate adoption has no such record, so the Workplace technology administrator enters it directly.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "A register of recommendations and adopters is record keeping that a system can update from recommendation and adoption events."
 
@@ -61,7 +62,7 @@ Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason
 
 - The Technical Team recommends a component, a framework or a packaged innovation, or changes or withdraws a recommendation (`tech:journey/recommendation-register-upkeep`, stage 1; `tech:journey/recommended-component-watch`, stage 4; `tech:journey/build-or-buy-decision`, stage 6).
 - A product's shipped-component record shows that it embeds something recommended: here, a product embedding the standard billing integration (`tech:journey/billing-service-sourcing-and-integration`, stage 7; `tech:journey/shared-component-lifecycle`, stage 4). Adoption counts from that record (steward survey, Architecture & Standards 9).
-- The teams that adopted something must be identified, for example to warn them of a fault (`tech:journey/component-fault-advisory`, stage 2), or to tell adopters that a reference architecture is retired (`tech:journey/reference-architecture-lifecycle`, stage 6; steward survey, Architecture & Standards 12).
+- The teams that adopted something must be identified, for example to warn them of a fault (`tech:journey/component-fault-advisory`, stage 2), or to tell adopters that a reference architecture is retired (`tech:journey/reference-architecture-lifecycle`, stage 5; steward survey, Architecture & Standards 12). Whether the stage 6 retirement should also use the register is open.
 - The retention and legal-hold rules are applied to the register (`tech:journey/recommendation-register-upkeep`, stage 3).
 
 ## Ends when
@@ -118,11 +119,11 @@ None. The register names what was recommended and which *teams* adopted it (grap
 ## Open questions
 
 1. **What counts as a recommendation.** The decision says "components and packaged innovations"; the graph adds "frameworks". It was decided that the standard billing integration is entered, marked "required by policy" (steward survey, Architecture & Standards 9), and that every released version of an item AI & Agent Engineering releases is entered (Architecture & Standards 10, citing AI & Agent Engineering 1). Whether other releases (reference architectures, a design system, pipeline tooling) are entered per version or only per item is not recorded.
-2. **How an adoption comes to be recorded.** Decided (steward survey, Architecture & Standards 9): adoption counts from each product's shipped-component record; no team is asked to report. The graph's contributing description ("confirmation of what it adopted") and the mode reason's "adoption events" are to follow; no context-map row carries the shipped-component records in (Open questions 5). Needs agreement from `tech-ai-agent-engineering` for model dependencies, which Model provider watch reads from the same records.
+2. **How an adoption comes to be recorded.** Decided (steward survey, Architecture & Standards 9): adoption counts from each product's shipped-component record; no team is asked to report. The graph's contributing description ("confirmation of what it adopted") and the mode reason's "adoption events" are to follow. Needs agreement from `tech-ai-agent-engineering` for model dependencies, which Model provider watch reads from the same records.
 3. **Reconciliation.** "When reconciliation happens is not decided" (gap, `tech:journey/recommendation-register-upkeep`, stage 2).
 4. **Reading from outside the team.** Journeys in Business Support (vulnerability remediation, open-source licence clearance) and Management (retiring a standard) use the register; no context-map row gives either team access.
-5. **Links the graph has and the context maps do not:** (adoptions from Product engineering now come in on the widened row "Shipped-component records, read for adoption; component adoptions recorded ... by the adopting team's Product engineer (R-28)", open register 2, pt2-018, and fourth open register, pt4-061; corporate adoptions on the row from Workplace technology & support, mgmt4-055); packaged innovations' adoptions from Packaging & dissemination; the retention and legal-hold rules from Records management & retention; the register out to Business Support and the Management Team.
+5. **Links the graph has and the context maps do not:** packaged innovations' adoptions from Packaging & dissemination; the retention and legal-hold rules from Records management & retention; the register out to Business Support and the Management Team.
 6. **Retention.** No period is set for the register's entries (the retention policy's own open question 1), and how the team learns of a legal hold is not recorded.
 7. **A stale gap in the journey map.** `tech:journey/pipeline-tooling-adoption`, stage 4, says "Two adoption registers exist as candidates"; the graph node `tech:capability/innovation-adoption-register` is now labelled "Innovation adoption reporting" and passes to this register. The gap text has not followed.
 8. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.
-9. **Who records an adoption.** Settled (fourth open register, tech4-048 (a) and mgmt4-055 (a), 11 December 2026; closes C37 and C46). The Board's answer R-28 and Architecture & Standards 9 are read together: the adopting team's role records the adoption from its own shipped-component record (the Product engineer in a Product Team), and nothing else is asked of the team. A corporate adoption has no shipped-component record, so the Workplace technology administrator enters it directly, on the row Workplace technology & support to Reusable frameworks & components. Still open: no cross-domain contract is written for that row or for the widened Product engineering row.
+9. **Who records an adoption.** Settled (fourth open register, tech4-048 (a) and mgmt4-055 (a), 11 December 2026; closes C37 and C46). The Board's answer R-28 and Architecture & Standards 9 are read together: the adopting team's role records the adoption from its own shipped-component record (the Product engineer in a Product Team), and nothing else is asked of the team. A corporate adoption has no shipped-component record, so the Workplace technology administrator enters it directly, on the row Workplace technology & support to Reusable frameworks & components. Both cross-domain contracts are written by the sending side (tech5-033 A). Closed.

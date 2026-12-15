@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/offering-filings
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/offering-filings]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, New investor relations; Compliance; Decisions from review, "Does the Management Team get its legal advice in-house or from an outside expert service?", "How is a capability's degree of automation recorded?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Raising capital from new investors, stages 6 to 8)
   - ontologies/management/knowledge-catalog/glossary.md (Investor record, Prospective investor)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
@@ -30,14 +31,14 @@ New investor relations subdomain, Finance & Investor Relations domain, Managemen
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Financial controller (financial information required in the filings).
 - In `mgmt:journey/capital-raise`, stage 6 also names the Compliance officer.
-- The outside legal expertise is a third-party expert service, not a Durion role; no role for it is in a graph.
+- The outside legal expertise is held by Outside financing counsel (`mgmt:role/outside-financing-counsel`), a role held outside Durion; it relates to Financing counsel instruction in the graph, not to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: securities filings need outside legal expertise Durion does not hold; a role holder reviews and approves each filing. For a third-party capability the mode describes Durion's part in it (domain map, Decisions from review).
 
@@ -63,7 +64,6 @@ Not settled; each is an open question:
 - The regulator questions, rejects or does not accept the filing.
 - No filing is needed for the offering, or it is not known whether one is.
 - An investor withdraws after committing.
-- When an investor counts as committed.
 
 ## Rules it depends on
 
@@ -98,9 +98,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. **Settled (Finance & Investor Relations 14, 7 December 2026):** New investor relations submits offering filings after outside counsel prepares them and the compliance gate clears them; every outward raise document passes the gate; Compliance takes over any regulator inquiry. Stage 6 drops Regulatory filings and inspections unless another notice falls due (a graph change, listed in the knock-on notes). *Settled since* (fourth open register, mgmt4-051, option A, consent, 11 December 2026): stage 6 of `mgmt:journey/capital-raise` also uses `mgmt:capability/outbound-disclosure-compliance-check`, with the note "at stage 6 the check covers what is filed and anything changed since the stage 3 check"; Governance's `disclosure-policy` is not added at stage 6. The edge is a graph change for the steward.
 2. Which filings an offering needs, with which regulators, and by when. No source in the RAG; the states where investors are located are not listed.
-3. **Route settled (conflict 26, confirmed 9 December 2026):** counsel for financing documents and offering filings is engaged through Corporate purchasing (Procurement), instructed by Finance & Investor Relations, with the checks in proportion and urgent engagements not gated; Business Support's Legal supports the terms. Risk & Compliance's route for disputes and inquiries is unchanged; Compliance leads regulator inquiries; a financing that becomes a dispute passes to Disputes & claims. No role id is added. **Instructing subdomain settled (point 5, confirmed 9 December 2026):** by the matter, one instructing subdomain is named and recorded for each engagement, and Finance & Investor Relations decides which applies. For an offering to new investors it is New investor relations; a matter spanning two subdomains still has one named. Legal advises and does not instruct. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from New investor relations, Capital planning and Existing investor relations to External legal counsel (instruction from the one named instructing subdomain; advice, drafts and filings back), replacing the one-way row from counsel to New investor relations; the engagement stays on Procurement's Suppliers row. **Decided (open register items mgmt-056 and mgmt-057, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; the instructing is done in the new capability `mgmt:capability/financing-counsel-instruction` in Capital planning (candidate), and Governance's transaction row excludes financings, which the one named Finance & Investor Relations subdomain instructs. **Which role instructs: answered** (The Board, R-14, third open register, 10 December 2026): for an offering to new investors, the Investor relations officer. The firm holds the new candidate role Outside financing counsel (R-19), not yet in the graph.
+3. **Route settled (conflict 26, confirmed 9 December 2026):** counsel for financing documents and offering filings is engaged through Corporate purchasing (Procurement), instructed by Finance & Investor Relations, with the checks in proportion and urgent engagements not gated; Business Support's Legal supports the terms. Risk & Compliance's route for disputes and inquiries is unchanged; Compliance leads regulator inquiries; a financing that becomes a dispute passes to Disputes & claims. No role id is added. **Instructing subdomain settled (point 5, confirmed 9 December 2026):** by the matter, one instructing subdomain is named and recorded for each engagement, and Finance & Investor Relations decides which applies. For an offering to new investors it is New investor relations; a matter spanning two subdomains still has one named. Legal advises and does not instruct. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from New investor relations, Capital planning and Existing investor relations to External legal counsel (instruction from the one named instructing subdomain; advice, drafts and filings back), replacing the one-way row from counsel to New investor relations; the engagement stays on Procurement's Suppliers row. **Decided (open register items mgmt-056 and mgmt-057, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; the instructing is done in the new capability `mgmt:capability/financing-counsel-instruction` in Capital planning (candidate), and Governance's transaction row excludes financings, which the one named Finance & Investor Relations subdomain instructs. **Which role instructs: answered** (The Board, R-14, third open register, 10 December 2026): for an offering to new investors, the Investor relations officer. The firm holds the role Outside financing counsel (`mgmt:role/outside-financing-counsel`, R-19).
 4. **Settled (Finance & Investor Relations 15):** an investor is committed once the financing documents are signed; the handover follows the receipt of the capital (stage 8 after 7); filing timing follows the law, not the receipt; if capital falls short the investor stays with New investor relations.
 5. What is handed over, and what the investor record holds.
 6. Whether a filing names persons, and which safeguards then apply.
 7. Whether anyone beyond the accountable role holder approves a filing (the board, the CEO, a person on the signing list), and who signs it for the company.
-8. Where the shareholder register is kept (journey gap, stage 8): the handover does not say where committed investors are recorded as shareholders.
+8. **Settled** (Strategy & Governance 8): the shareholder register sits with the corporate records in Governance. Still open: the row by which committed investors reach it.

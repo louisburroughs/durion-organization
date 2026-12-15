@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/placed-person-admission
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/placed-person-admission]
 sources:
   - ontologies/technical/domain-models/domain-map.md
@@ -29,12 +30,12 @@ Subdomain **Membership & hiring** (Technical Team, Team Management domain). The 
 
 ## Roles
 
-All candidates; none is agreed.
-
 - **Accountable:** Membership coordinator (`tech:role/membership-coordinator`).
 - **Contributing:** Consensus facilitator (`tech:role/consensus-facilitator`), who supports the team's consensus on the admission; Talent pathway steward (`tech:role/talent-pathway-steward`), for the check of mentor capacity and staffing fit before it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate: mode **human-only**, secondary mode **AI-assisted**; provider **in-house**. Admission is a consensus decision the members must reach themselves; AI may help keep the record and prepare the hand-over, and never consents or records an outcome with no person present.
 
@@ -70,7 +71,7 @@ None in the catalog. Recorded decisions: leftovers L1 and L2 (Technical decision
 
 ## Used by
 
-`tech:journey/graduate-and-developing-employee-placement`, stage 3, Admission to the team (the `uses` edge is for the steward to add, with `tech:capability/consensus-decision-making`).
+`tech:journey/graduate-and-developing-employee-placement`, stage 3, Admission to the team. Also in the graphs: `tech:journey/graduate-intake` (stage 2), `tech:journey/developing-employee-placement` (stage 1), `tech:journey/new-hire-onboarding-and-assessment` (stage 1) and `mgmt:journey/technical-team-placement` (stage 2).
 
 ## Specification
 

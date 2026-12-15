@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/records-production
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/records-production]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Records management & retention; Decisions from review, how far legal holds and the retention schedule reach)
@@ -37,13 +38,13 @@ The graph also names, for this capability: Regulatory & compliance advisory (Leg
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Records manager (`bss:role/records-manager`).
 - Contributing: Access administrator (`bss:role/access-administrator`), "Time-limited access grants for the handover".
 - This journey's stage 3 names the Compliance officer (`mgmt:role/compliance-officer`), the Financial controller, the Employment and separation officer and the Payroll and benefits administrator (Management Team), and the Privacy officer (`bss:role/privacy-officer`) and the Records manager (Business Support Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can search and assemble the records; a role approves each hand-over because of confidentiality and legal exposure.
 
@@ -78,11 +79,11 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [The retention schedule and legal holds reach everything Durion holds](../policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): whoever holds a record carries out the rule, so the records called for may be held outside this subdomain.
-- [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft). The access policy has no content yet.
+- [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft). Apart from access at run time, the access policy's content is not written.
 - [Who may request a legal hold](../policies/who-may-request-a-legal-hold.md) (Business Support Team, draft): the hold at stage 2 is requested by Compliance; this capability requests none.
 - [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): records produced can hold personal data; no requirement for producing them is published.
 - [What leaves the company passes the disclosure gate](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft): the gate is applied by Compliance at stage 5, not here, because nothing leaves the company from this capability.
-- Management domain map, Decisions from review, "Who leads when a government agency opens an inquiry or audit?". No catalog policy for this decision existed when this entry was written.
+- [Compliance leads every government inquiry or audit as the single point of contact](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md) (Management Team).
 
 ## Used by
 

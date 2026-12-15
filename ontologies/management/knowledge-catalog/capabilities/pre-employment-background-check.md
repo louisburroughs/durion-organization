@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/pre-employment-background-check
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/pre-employment-background-check]
 sources:
   - ontologies/management/domain-models/domain-map.md (Decisions from review, hire approval)
@@ -20,8 +21,6 @@ sources:
 
 # Pre-employment background check
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 Has a background check carried out on a person a team has selected, where a published condition of employment calls for one, and reports whether the condition is met. It does not approve or decline the hire: that sits in [new-hire intake](new-hire-intake.md).
 
 ## Where it sits
@@ -32,18 +31,18 @@ It is not part of Business Support's preliminary candidate screening, which is a
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable (proposed): Employment and separation officer (`mgmt:role/employment-and-separation-officer`).
 - Contributing (proposed): People and pay framework steward (receives the result for the approval at intake); Corporate buyer (buys the screening provider for the corporation); Privacy officer, Business Support (privacy requirements for the provider and the result).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Proposed. Mode: AI-led and human-approved. Provider: third-party. Reason: an outside screening provider carries out the check; Durion's part is to order it, read the result against the published condition and have a role holder confirm whether the condition is met.
 
 ## Starts when
 
-A team has handed over the person it has selected, and a published condition of employment calls for a background check.
+The selected person has accepted the conditional offer of employment, and a published condition of employment calls for a background check.
 
 ## Ends when
 
@@ -70,8 +69,6 @@ Not settled; each is an open question:
 - The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (Management and Business Support domain maps, Decisions from review).
 
 ## Used by
-
-Proposed:
 
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
 - `mgmt:journey/new-hire-employment`, stage 3.
@@ -100,7 +97,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 4. *Decided (4 December 2026):* a background check sits only here, after selection; Business Support's preliminary screening never includes it (Business Support and Management domain maps, Decisions from review). Whether screening includes a reference check is still open.
 5. **Closed** (open register mgmt-092): Employment & separation.
 6. Order. **Decided** (open register mgmt-094): conditional offer first; the check starts after the offer is accepted, runs together with eligibility verification, and the hire approval on the published conditions only follows it, then the employment agreement and the hand-over on the first day. The check runs only where a published condition calls for it, and for a person new to Durion as an employee in any journey that reaches intake (mgmt-093). Evidence that bears on the order: `mgmt:rag/research-note-background-checks`, findings 2, 4, 6, 12 and 15 (US federal only, no state surveyed).
-7. **Closed** (open register mgmt-091): the screening provider is an external party on the Management context map through an anti-corruption layer from Employment & separation, bought by Procurement, subject to the vendor security and privacy checks and the sanctions check as conditions of signature. The row is for the cartographer to draw (mgmt-096).
+7. **Closed** (open register mgmt-091): the screening provider is an external party on the Management context map through an anti-corruption layer from Employment & separation, bought by Procurement, subject to the vendor security and privacy checks and the sanctions check as conditions of signature.
 8. "Personal data stays inside this domain" as written does not allow for a provider holding the result outside Human Resources; how far the statement reaches is already open (new-hire intake, open question 5).
 9. What the team is told when a hire is declined on this condition, given that the result is personal data.
 10. Where the result is kept, for how long and who may see it: needs agreement from `bss-data-management-security`.

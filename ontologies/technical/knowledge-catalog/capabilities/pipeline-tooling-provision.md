@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/pipeline-tooling-provision
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/pipeline-tooling-provision]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis "map"; mode, secondary mode, mode reason, owner role, contributing roles and relation to pt:subdomain/devops; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, basis "map"; mode, secondary mode, mode reason, owner role, contributing roles and relation to pt:subdomain/devops)
   - "ontologies/technical/domain-models/domain-map.md (purpose, \"Practices and tooling, not execution\" and \"Demonstrate, don't police\"; Delivery Practices & Tooling, CI/CD practices & pipeline tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\"; Decisions from review, \"Lab environments\")"
   - "ontologies/technical/domain-models/context-map.md (section 1, rows into CI/CD practices & pipeline tooling and \"Tools-development sandboxes | Technology research & experiments\"; section 2, Delivery Practices & Tooling partnership and open host service to Product Teams; section 4, \"CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team\")"
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "DevOps | pipeline tooling, CI checks | Into the Product Team")
@@ -41,13 +42,13 @@ What sits elsewhere:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - **Contributing:** API contract steward (`tech:role/api-contract-steward`), "Wiring of contract and documentation steps into the pipeline templates"; Observability tooling engineer (`tech:role/observability-tooling-engineer`), "Deployment-monitoring hooks in the pipeline templates".
 - Named beside it in the journeys: the Product Team's Delivery engineer (`pt:role/delivery-engineer`), who takes the tooling into the team's pipeline; the Innovation disseminator (`tech:role/innovation-disseminator`) in *Adopting pipeline tooling in a Product Team*, stage 2.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI builds and maintains templates and tooling; a role approves each release because every Product Team's pipeline inherits it." Each release is approved by a Pipeline tooling engineer other than the one who built it, and is versioned with Semantic Versioning (decision, Delivery Practices & Tooling 4). What the deterministic secondary mode covers is not recorded.
 
@@ -88,12 +89,13 @@ Not settled; each is an open question:
 - [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft): points 1 and 2.
 - [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): a release records no recommendation by itself.
 - "Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates" (context-map design rules). Recorded; no catalog entry.
-- No law is stated. No rule sets a release practice, an approver or whether use binds a team; none can be linked.
+- [Engineering principles: delivery](../policies/engineering-principles-delivery.md) (Technical Team, accepted), EP-OPS-04, EP-OPS-07, EP-OPS-08 and EP-OPS-13: the checks and tooling this capability provides.
+- No law is stated.
 
 ## Used by
 
 - `tech:journey/pipeline-tooling-development` (*Developing and releasing pipeline tooling*), stage 3, "Building of the tooling and its practice"; the release sits in this stage (decision, Delivery Practices & Tooling 4). The specification and contract are written for this journey.
-- Also, in the graphs: `tech:journey/pipeline-tooling-adoption` (stage 2, "Demonstration of the tooling on the team's case"), `tech:journey/pipeline-automation-request` (stage 3, "Hosting in pipeline tooling"), `tech:journey/contract-compatibility-check-lifecycle` (stage 3, "Integration of the check into pipeline tooling"), `tech:journey/delivery-tooling-fault-response` (stage 4, "Release of the corrected tooling"), `pt:journey/delivery-pipeline-lifecycle` (stage 1, "Adoption of pipeline tooling") and `mgmt:journey/technical-standard-approval` (stage 6, "Help to meet the standard and automated checks").
+- Also, in the graphs: `tech:journey/pipeline-tooling-adoption` (stage 2, "Demonstration of the tooling on the team's case"), `tech:journey/pipeline-automation-request` (stage 3, "Hosting in pipeline tooling"), `tech:journey/contract-compatibility-check-lifecycle` (stage 3, "Integration of the check into pipeline tooling"), `tech:journey/delivery-tooling-fault-response` (stage 3, "Warning of adopters"; stage 4, "Release of the corrected tooling"), `pt:journey/delivery-pipeline-lifecycle` (stage 1, "Adoption of pipeline tooling") and `mgmt:journey/technical-standard-approval` (stage 6, "Help to meet the standard and automated checks").
 
 ## Specification
 

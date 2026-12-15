@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/incident-intake-and-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/incident-intake-and-reporting]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -28,17 +29,17 @@ Recognizing when customer reports point to a product incident, passing it to SRE
 
 ## Where it sits
 
-Customer support subdomain, Customer Experience domain, Product Team ("Answering customers and guiding resolution", domain map). (A subdomain says where the responsibility lives; it does not act.) The incident itself is classified and handled in SRE (Product Development), which the graph names as the "destination of reported incidents and their handling"; the hand-over is the context-map row "Customer support | SRE | reported incidents" ("Support is often first to hear of a problem"). Where security is involved SRE handles the incident with Business Support's Security operations & incident response (domain map, SRE row; [incident handling contract](../../../business-support/knowledge-catalog/contracts/security-operations-incident-response-to-sre-incident-handling.md)). In a declared emergency the outside message is approved in Brand & corporate communications (Management Team) and delivered by the team (graph edge; [outside communications rule](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4).
+Customer support subdomain, Customer Experience domain, Product Team ("Answering customers and guiding resolution", domain map). (A subdomain says where the responsibility lives; it does not act.) The incident itself is classified and handled in SRE (Product Development), which the graph names as the "destination of reported incidents and their handling"; the hand-over is the context-map row "Customer support | SRE | reported incidents" ("Support is often first to hear of a problem"). Where security is involved the incident is handled in SRE together with Business Support's Security operations & incident response (domain map, SRE row; [incident handling contract](../../../business-support/knowledge-catalog/contracts/security-operations-incident-response-to-sre-incident-handling.md)). In a declared emergency the outside message is approved in Brand & corporate communications (Management Team) and delivered by the team (graph edge; [outside communications rule](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Incident coordinator (`pt:role/incident-coordinator`): "Status updates to support during a live incident"; Customer success partner (`pt:role/customer-success-partner`): "Direct contact with affected accounts during and after an incident".
 - In the journeys, the Site reliability engineer (`pt:role/site-reliability-engineer`) and the Team governance liaison (`pt:role/team-governance-liaison`) act in the capabilities this one hands to or works beside.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can spot incident patterns and draft customer notices, but a person should confirm the incident and approve what affected customers are told.
 

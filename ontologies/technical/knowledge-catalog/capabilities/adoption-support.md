@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/adoption-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/adoption-support]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Packaging & dissemination; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
   - ontologies/technical/domain-models/context-map.md (Product Teams, "Packaging & dissemination | packaged reusable assets | Out to the team"; domain coupling "Experimentation & Innovation → Product Teams, Open host service"; shared kernel "Experiment, innovation, reusable asset, adoption")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product engineering | packaged reusable assets | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool, stage 6; Adopting a packaged innovation; Packaging and releasing a validated innovation, stage 6)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability and roles)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/adoption-documentation
@@ -36,14 +37,14 @@ The coupling is an **open host service**: "Packaged assets are published once. T
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Innovation disseminator (`tech:role/innovation-disseminator`).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Demonstrations drawn from the original experiments"; Mentor (`tech:role/mentor`): "Learning support for members of adopting teams through shared work".
-- **Confirms that a demonstration honestly shows the value:** Innovation generalizer (`tech:role/innovation-generalizer`), against the validation evidence (The Board, R-51, tech3-074, 10 December 2026). Not yet a relation in the graph (Open questions 8).
+- **Confirms that a demonstration honestly shows the value:** Innovation generalizer (`tech:role/innovation-generalizer`), against the validation evidence (The Board, R-51, tech3-074, 10 December 2026).
 - In `tech:journey/agent-framework-recommendation`, stage 6, the journey map also names the Agent tooling engineer (`tech:role/agent-tooling-engineer`); on the adopting side, `tech:journey/innovation-adoption-by-a-team` names the Product engineer (`pt:role/product-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with **AI-autonomous** as a secondary mode; provider **in-house**. Reason given there: "Helping a team adopt by demonstrated value needs a person working with it; AI can answer routine questions unattended." Which questions are routine is not recorded (Open questions 3).
 
@@ -87,7 +88,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/agent-framework-recommendation`, "Recommending an agent framework or automation tool", stage 6, Demonstration and adoption help. The specification and contract are written for this journey.
-- Its home journey is `tech:journey/innovation-adoption-by-a-team` (stages 1 and 3). Also, in the graphs: `tech:journey/innovation-packaging-and-release` (6), `tech:journey/shared-component-lifecycle` (3), `tech:journey/mandatory-change-method-supply` (7), `tech:journey/mandatory-change-tooling-supply` (6), `tech:journey/ontology-method-development`, `tech:journey/domain-agent-method-release`, `tech:journey/agent-interview-method-adaptation`, `tech:journey/domain-agent-tooling-release` (stage 6 to use Component adoption support instead, AI & Agent Engineering 11), `tech:journey/agent-tooling-fault-correction`, `tech:journey/agent-tooling-retirement`, `tech:journey/pipeline-tooling-adoption`, `tech:journey/incident-practice-learning` and `mgmt:journey/standard-non-conformance`.
+- Its home journey is `tech:journey/innovation-adoption-by-a-team` (stages 1 and 3). Also, in the graphs: `tech:journey/innovation-packaging-and-release` (6), `tech:journey/shared-component-lifecycle` (3), `tech:journey/mandatory-change-method-supply` (7), `tech:journey/mandatory-change-tooling-supply` (6), `tech:journey/ontology-method-development`, `tech:journey/domain-agent-method-release`, `tech:journey/agent-interview-method-adaptation`, `tech:journey/agent-tooling-fault-correction`, `tech:journey/agent-tooling-retirement`, `tech:journey/pipeline-tooling-adoption`, `tech:journey/incident-practice-learning` and `mgmt:journey/standard-non-conformance`.
 
 ## Specification
 

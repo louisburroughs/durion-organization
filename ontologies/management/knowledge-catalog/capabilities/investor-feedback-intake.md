@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/investor-feedback-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/investor-feedback-intake]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy and Governance; Finance & Investor Relations, Existing investor relations)
   - ontologies/management/domain-models/context-map.md (section 1, Existing investor relations to Strategy and Governance to Existing investor relations; section 2, Finance & Investor Relations to investors and regulators; section 3, Existing investors & shareholders)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/capability/disclosure-policy
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
@@ -25,19 +26,19 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Governance rules steward (check of the intake against the disclosure policy).
 - In the journeys, the Investor relations officer hands the feedback over.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: investors speak to people, and weighing their feedback against the disclosure policy is judgement; AI records and summarizes.
 
 ## Starts when
 
-Existing investor relations hands investor feedback over to Strategy (context map, "Investor feedback"; `mgmt:journey/investor-reporting-cycle`, stage 6; `mgmt:journey/corporate-strategy-cycle`, stage 2).
+Investor feedback is handed over from Existing investor relations to Strategy (context map, "Investor feedback"; `mgmt:journey/investor-reporting-cycle`, stage 6; `mgmt:journey/corporate-strategy-cycle`, stage 2).
 
 ## Ends when
 
@@ -85,5 +86,5 @@ Not settled; each is an open question:
 3. *Partly settled* (Strategy & Governance 2): feedback given directly is passed to Existing investor relations. Whether a board member's view counts as investor feedback or board oversight is still open.
 4. Whether the feedback can name an investor or a person, and where that record is held ("one investor record" sits in Finance & Investor Relations).
 5. No context-map row carries anything from Strategy back to Existing investor relations (that the feedback was taken in, or a reply). Reported as a hand-over with no row.
-6. Where this capability ends and Investor feedback handling (Existing investor relations) begins; that capability is being written by `mgmt-finance-investor-relations`.
+6. Where this capability ends and Investor feedback handling (Existing investor relations) begins; see [Investor feedback handling](investor-feedback-handling.md).
 7. Which law binds what may be said to some investors and not others (selective disclosure) is not in the RAG; no law is stated here.

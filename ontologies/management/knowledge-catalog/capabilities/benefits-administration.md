@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/benefits-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/benefits-administration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources; Organizational well-being; Payroll & benefits)
@@ -25,12 +26,12 @@ Payroll & benefits subdomain, Human Resources domain, Management Team. (A subdom
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payroll and benefits administrator (`mgmt:role/payroll-and-benefits-administrator`).
 - Contributing: Well-being and safety coordinator (design of the programmes being administered).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: enrolment and plan changes follow rules; a person handles claim problems and exceptions with the providers.
 
@@ -86,6 +87,6 @@ No catalog policy or invariant covers benefits yet. Recorded statements this cap
 2. Who is eligible for which plan, from when, how long a new employee has to choose, and what happens when no choice is made are not recorded. They depend on the plans' terms and on law that is not in the RAG (US federal and the states where people work, which are not listed; then Canada, federal and provincial). Nothing here states it.
 3. Outside evidence is missing: which benefits or contributions an employer must provide or offer, and what an employer must tell a new employee about them, in the US and then in Canada. The points are listed as evidence needed in the run notes.
 4. How "personal data stays inside this domain" fits enrolment data passing to an outside benefits provider, and which privacy and vendor security requirements cover the provider (Privacy & data protection and vendor security sit in Business Support). Needs agreement from `bss-data-management-security`. Runs into the parked point in the Management domain map, open question 8.
-5. Whether the enrolment must be complete before the new employee is handed to the team (journey outcome: "on payroll and benefits"), given that an employee may have time to choose.
+5. **Closed** (steward survey Human Resources 6): enrolment need not be complete before the new employee is handed to the team on the first day; it may finish later.
 6. The same benefits providers connect to three subdomains (Organizational well-being, Talent retention, Payroll & benefits); which of them holds the provider relationship for enrolment problems is a role question. Organizational well-being chooses the provider and Procurement holds the contract (steward survey Human Resources 18).
 7. No state model is written: the states of an enrolment are not recorded.

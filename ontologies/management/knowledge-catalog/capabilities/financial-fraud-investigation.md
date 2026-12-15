@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/financial-fraud-investigation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/financial-fraud-investigation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Decisions from review, "Who owns employee expenses, company cards and financial fraud?" and "Can a Management Team member's complaint be investigated from inside?")
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting; no row carries fraud findings out of Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim; mgmt:journey/suspected-financial-fraud; mgmt:journey/insurance-claim; mgmt:journey/fraud-prevention-strategy-cycle)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, its edges, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, its edges, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
@@ -42,12 +43,12 @@ Rows to all four are decided: Compliance, Disputes & claims and Employment & sep
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Payables specialist (payment, expense and card records relevant to the case); Billing operations specialist (billing, refund and credit records relevant to the case).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: establishing facts about people is confidential and consequential, so a person leads; AI analyses the transactions.
 

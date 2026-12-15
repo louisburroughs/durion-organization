@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-p-l-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-p-l-review]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -31,7 +32,7 @@ sources:
 
 Reading and interpreting the product's profit and loss from the books the Management Team keeps, so the team can act on it.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it. It is written for `pt:journey/product-results-and-portfolio-exchange`, stage 1 ("Preparation of the product P&L"); the capability's other journeys were read for triggers and outcomes only.
+It is written for `pt:journey/product-results-and-portfolio-exchange`, stage 1 ("Preparation of the product P&L"); the capability's other journeys were read for triggers and outcomes only.
 
 ## Where it sits
 
@@ -39,8 +40,8 @@ Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:s
 
 The graph relates the capability to two subdomains of other teams:
 
-- **Accounting & financial reporting** (Management Team, Finance & Investor Relations): "the books the P&L is drawn from". No context-map row carries the books from there to a Product Team; the Management Team's bookkeeping entry records the same gap (`mgmt:catalog/capability/team-and-consolidated-bookkeeping`, open question 5).
-- **Product economics & profit participation** (Business Support Team, Financial Advisory): "explanation of the team P&L and product economics". It was decided (Business Support survey decisions, Financial Advisory 3) that Financial Advisory's explanations reach a Product Team as one message, "team P&L explained", landing in **Team budget & P&L**; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context map still ends the row "team P&L explained, profit participation" in Profit participation allocation until it is moved.
+- **Accounting & financial reporting** (Management Team, Finance & Investor Relations): "the books the P&L is drawn from". Actuals from the books reach Team budget & P&L on the row "Actuals from the books, including issued credits and refunds as costs" (Finance 8); no row gives a Product Team the books themselves; the Management Team's bookkeeping entry records the same gap (`mgmt:catalog/capability/team-and-consolidated-bookkeeping`, open question 5).
+- **Product economics & profit participation** (Business Support Team, Financial Advisory): "explanation of the team P&L and product economics". It was decided (Business Support survey decisions, Financial Advisory 3) that Financial Advisory's explanations reach a Product Team as one message, "team P&L explained", landing in **Team budget & P&L**; Profit participation allocation and Pricing & subscriptions read it there.
 
 ## Roles
 
@@ -51,6 +52,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named at stage 1 of this journey:** the Team finance steward, with the Product economics analyst (Business Support Team, `bss:role/product-economics-analyst`) through Product P&L reporting and Product results explanation.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -75,7 +78,7 @@ From the journeys that use the capability (candidates):
 ## Exceptions
 
 - **The period is not closed, or Business Support has not yet reported and explained the product P&L for it.** No reading is made for that period.
-- **The team wants to read its books directly.** No context-map row carries the books from Accounting & financial reporting to a Product Team, and the Management Team's contract gives nothing on an unrecorded link (`mgmt.undecided.team-books-readers`). The reading rests on what Business Support reports and explains.
+- **The team wants to read its books directly.** Actuals from the books reach Team budget & P&L on the row "Actuals from the books, including issued credits and refunds as costs" (Finance 8); no row gives a Product Team the books themselves from Accounting & financial reporting, and the Management Team's contract gives nothing on an unrecorded link (`mgmt.undecided.team-books-readers`). The reading rests on what Business Support reports and explains.
 - **The team disagrees with a figure.** Not an error of this capability (open register 2, Q-095, second confirmation cycle, 10 December 2026). The figure stays as reported; the team raises the dispute with Product economics & profit participation, which takes up a dispute of any figure of an explained P&L first (Financial Advisory 9, wide reading); a dispute about the rules goes on to Accounting & financial reporting, where a wrong figure in the books is corrected.
 - **The team asks how a shared cost reached its product.** Until a cost allocation method is agreed, the P&L view is built on an interim method it states and is labelled provisional (Financial Advisory 2); the reading carries the method and the label and never presents a provisional figure as final. The method chosen is direct costs only, with corporate costs not allocated to products (P-29 option A; open question 7).
 - **The review after the reading finds it wrong.** Not recorded what follows (open question 5).
@@ -120,8 +123,8 @@ Other teams' journeys (from their graphs):
 
 ## Open questions
 
-1. *Settled* (Financial Advisory 3): the explained P&L arrives in Team budget & P&L as one message, "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there. The context-map row is still to be moved.
-2. **Whether the team reads its own books**, or only the P&L Business Support reports and explains. The graph says the P&L is read "from the books the Management Team keeps"; no row carries the books to a Product Team. Needs agreement from `mgmt-finance-investor-relations`.
+1. *Settled* (Financial Advisory 3): the explained P&L arrives in Team budget & P&L as one message, "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there. The context-map row now ends in Team budget & P&L (bss2-021; Q-089).
+2. **Whether the team reads its own books**, or only the P&L Business Support reports and explains. The graph says the P&L is read "from the books the Management Team keeps"; actuals from the books reach Team budget & P&L (row "Actuals from the books, including issued credits and refunds as costs", Finance 8), and it is open whether the team reads more than the actuals. Needs agreement from `mgmt-finance-investor-relations`.
 3. Settled (Product Evolution 19; confirmed in open register 2, confirmation 16): the reading reaches Product results reporting as the agreed message "The team's P&L", on the row Team budget & P&L to Product roadmap & improvement.
 4. **What a reading must contain, and for which period.** No report definitions or reporting standards are recorded (Business Support's open questions on the P&L view), and the budget period is not recorded.
 5. **What follows when the review after the reading finds it wrong.** The mode lets AI make the reading unprompted, reviewed afterwards; nothing says what happens to a wrong reading the team may already have used.

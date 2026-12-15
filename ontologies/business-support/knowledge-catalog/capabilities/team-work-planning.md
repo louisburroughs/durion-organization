@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/team-work-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/team-work-planning]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Project management"; Service Management)
@@ -26,17 +27,17 @@ Planning and coordinating the Business Support Team's own work. In the journey *
 
 Subdomain **Project management**, in the Business Support Team's **Team Management** domain ("Planning and coordinating the team's own work, matching it to members' commitments and tracking progress", domain map). A subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to no other subdomain. The context map says four of the five Team Management subdomains, this one among them, have no recorded links yet, although the journeys bring work items and demand in from Service Management (open question 1).
+The graph relates the capability to no other subdomain. No context-map row brings work items or demand into Project management, although the journeys bring work items and demand in from Service Management (open question 1).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** none recorded in the graph.
 - **In `bss:journey/new-member-onboarding`, stage 6:** Business Support work coordinator.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and maintain the plan from service demand and commitments; the team approves it."
 

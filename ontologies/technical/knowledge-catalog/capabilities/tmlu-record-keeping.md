@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/tmlu-record-keeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/tmlu-record-keeping]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -50,16 +51,16 @@ Neither has a context-map row to the Technical Team (Open questions 1). The Tech
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`tech:role/tmlu-steward`): "keeping the Technical Team's TMLU records and the cycle of negotiating, recording and reviewing each member's TMLU" (graph).
 - **Contributing:** none in the graph.
-- **In `tech:journey/transfer-to-product-team`, stage 5:** Membership coordinator (`tech:role/membership-coordinator`) and TMLU steward.
+- **In `tech:journey/transfer-to-product-team`, stage 4:** Membership coordinator (`tech:role/membership-coordinator`) and TMLU steward.
 - **On the other sides:** Records manager (`bss:role/records-manager`), who sets the retention rule or the hold (`tech:journey/team-records-retention-and-hold`, stage 1); Governance rules steward (`mgmt:role/governance-rules-steward`), for the original in a termination case (`mgmt:journey/termination-tmlu-custody`, stage 2).
 
 The member whose TMLU is kept is a Technical Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
 
@@ -71,7 +72,7 @@ One of, from the journeys that use it:
 
 - The team has agreed a member's first TMLU (`tech:journey/first-tmlu-agreement`, stage 4, "Recording of the TMLU").
 - The team has agreed a revised TMLU (`tech:journey/tmlu-review-cycle`, stage 4; `tech:journey/tmlu-commitment-shortfall`, stage 4; `tech:journey/long-absence-cover`, stage 4).
-- A member leaves the team's membership. In `tech:journey/transfer-to-product-team` (stage 5, "Adjustment of Technical Team membership and responsibilities") that is after a Product Team has selected the member and the hand-over has been made; `tech:journey/membership-adjustment-after-transfer` names the stage "Closure of the member's Technical Team TMLU record" (stage 4), and `tech:journey/member-resignation` "Closure of the member's TMLU record" (stage 5).
+- A member leaves the team's membership. In `tech:journey/transfer-to-product-team` (stage 4, "Adjustment of Technical Team membership and responsibilities") that is after a Product Team has selected the member and the hand-over has been made; `tech:journey/membership-adjustment-after-transfer` names the stage "Closure of the member's Technical Team TMLU record" (stage 4), and `tech:journey/member-resignation` "Closure of the member's TMLU record" (stage 5).
 - A TMLU record reaches the end of its retention period, or a legal hold is issued (`tech:journey/team-records-retention-and-hold`, trigger).
 
 ## Ends when
@@ -98,7 +99,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- How long a TMLU record is kept, and from when the period runs.
+- Whether each revision restarts the retention period for the earlier version (P-24 sets 3 years).
 - How the team confirms to Records management that it has carried out a hold or a disposal (`tech:journey/team-records-retention-and-hold`, stage 4, gap).
 
 ## Rules it depends on
@@ -114,8 +115,8 @@ The operating model ("Maintain the agreement in a controlled record"; "confident
 
 ## Used by
 
-- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 5, Adjustment of Technical Team membership and responsibilities.
-- Other journeys in the graphs, not taken through phase 5 yet: `tech:journey/first-tmlu-agreement` (stage 4), `tech:journey/tmlu-review-cycle` (4), `tech:journey/tmlu-commitment-shortfall` (4), `tech:journey/member-resignation` (5), `tech:journey/membership-adjustment-after-transfer` (4), `tech:journey/long-absence-cover` (4), `tech:journey/team-records-retention-and-hold` (2 and 3); Business Support's `bss:journey/tmlu-establishment-for-new-member` (4) and `bss:journey/legal-hold` (4); the Management Team's `mgmt:journey/termination-tmlu-custody` (2). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 4, Adjustment of Technical Team membership and responsibilities.
+- Other journeys in the graphs, not taken through phase 5 yet: `tech:journey/transfer-to-business-support` (4), `tech:journey/first-tmlu-agreement` (stage 4), `tech:journey/tmlu-review-cycle` (4), `tech:journey/tmlu-commitment-shortfall` (4), `tech:journey/member-resignation` (5), `tech:journey/membership-adjustment-after-transfer` (4), `tech:journey/long-absence-cover` (4), `tech:journey/team-records-retention-and-hold` (2 and 3); Business Support's `bss:journey/tmlu-establishment-for-new-member` (4) and `bss:journey/legal-hold` (4); the Management Team's `mgmt:journey/termination-tmlu-custody` (2). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification
 
@@ -135,7 +136,7 @@ A member's TMLU and every earlier version of it are personal to the member and c
 2. **How long a TMLU record is kept.** *Settled in part (P-24, fifth open register):* 3 years after the member leaves or a new TMLU replaces it (Rules). Still open: whether each revision restarts the period for the earlier version. The retention schedule has no catalog entry.
 3. *Closed (Talent Development other 12; open register 2, confirmation 16):* only the member, the affected colleagues and whoever holds the record read a TMLU; an AI agent gets no content for gap and dependency analysis. The Board confirmed this reading (second confirmation cycle, 10 December 2026, C-04).
 4. **What the TMLU procedures require of a record** (what it holds, how agreement is shown, whether versions are kept). They sit in Governance and are not in a catalog.
-5. **Closing on a transfer.** Settled (Talent Development 4): the record stays closed in the Technical Team, the receiving team negotiates a new TMLU without it (`tech:journey/transfer-to-product-team`, stage 6), and closing comes before the outcome report. What closing does on a resignation is not stated.
+5. **Closing on a transfer.** Settled (Talent Development 4): the record stays closed in the Technical Team, the receiving team negotiates a new TMLU without it (`tech:journey/transfer-to-product-team`, stage 5), and closing comes before the outcome report. What closing does on a resignation is not stated.
 6. *Closed (Team Management 10; open register 2, confirmations 2 and 16):* only when a termination case opens, the original is sent from the team to Governance, where the person covering the governance role stores it, and the team keeps a copy (tool design operation `hand-over-tmlu-original`, a Proposal kept by The Board's answer C-05). Second confirmation cycle (10 December 2026): the team learns of the case from Employment & separation, in its own message after the member has been told, with no routine request from Governance (C-01, Q-036); the copy is marked as a copy with the fact and date of the hand-over, never sent elsewhere or offered in place of the original (Q-033). The copy is kept exactly as long as the TMLU record it belongs to, under the same schedule and hold check, and disposed of together with it (P-44, 10 December 2026; draft). Left as work, not a decision: what "the original" is where the team's record is the only one, and the form of the hand-over, for a cross-domain contract.
 7. **How the team confirms a hold or a disposal** to Records management, and how the team learns that a hold is lifted.
 8. **What "current" requires** when a member's responsibilities change before the TMLU is revised, and how a temporary revision during a long absence (`tech:journey/long-absence-cover`, stage 4) is kept apart from the standing TMLU.

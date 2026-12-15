@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/corporate-restructuring-and-transactions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/corporate-restructuring-and-transactions]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy; Governance; Decisions from review, who owns restructuring, mergers, acquisitions and exit)
@@ -12,6 +13,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (P5)
 ---
 
 # Corporate restructuring and transactions
@@ -24,13 +26,13 @@ Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
 - Contributing: Corporate secretary (board submission and corporate records of the transaction); Portfolio steward (product-level consequences of the transaction); Chief technology officer (technical due diligence); Board member (board consideration of company-level restructuring, mergers, acquisitions and exit).
 - In the candidate journey `mgmt:journey/company-restructuring-or-transaction`: the Treasurer, the Investor relations officer, Business Support's Contract counsel, the People and pay framework steward, the Employment and separation officer, the Brand communications steward and the Governance rules steward take part in later stages.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: leading a merger, acquisition or exit needs accountable people negotiating in confidence, working with outside advisers; AI supports analysis and documents.
 
@@ -49,7 +51,7 @@ Settled by a recorded decision:
 - The move concerns one product only: it is not handled here but in Product portfolio management ([policy](../policies/product-level-and-company-level-moves.md)).
 - A termination is asked of the restructuring itself: it ends nobody's employment; collective measures sit in Employment & separation ([invariant](../invariants/only-management-ends-employment.md); policy, point 4).
 - Every company-level transaction is in the board's reserved set (Strategy & Governance 1). It is signed only on the board's resolution and any required vote, certified (Strategy & Governance 9).
-- Outside counsel advises Governance on whether a vote is needed and drafts the transaction contracts (Strategy & Governance 9). This is for company-level transactions and product sales, not financings: Governance never instructs financing counsel, which the named Finance & Investor Relations subdomain instructs (`mgmt:capability/financing-counsel-instruction`); the board's resolution and certified vote for a financing stay in Governance (open register mgmt-056, mgmt-057, bss-119).
+- Outside counsel gives the advice on whether a vote is needed, to Governance, and drafts the transaction contracts (Strategy & Governance 9). This is for company-level transactions and product sales, not financings: financing counsel is never instructed from Governance but from the Finance & Investor Relations subdomain named for the engagement (open point 5; `mgmt:capability/financing-counsel-instruction`); the board's resolution and certified vote for a financing stay in Governance (open register mgmt-056, mgmt-057, bss-119).
 - Diligence on the counterparty (a target, a buyer or a merger partner) is led from here, using Due diligence support (Strategy & Governance 9).
 - Notices are prepared during negotiation and sent only after signing; nothing is announced before signature (Strategy & Governance 9).
 - A failed vote or signature ends the move as abandoned, with the reasons in the corporate records; prepared items are withdrawn (Strategy & Governance 9).

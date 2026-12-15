@@ -1,14 +1,15 @@
 ---
 id: tech:catalog/capability/emergency-referral-and-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/emergency-referral-and-response]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Team Management, Consensus decisions & escalation; purpose rule "Practices and tooling, not execution"; scope decision "Production operations")
   - ontologies/technical/domain-models/context-map.md (Management Team, row "Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way")
   - ontologies/technical/domain-models/journey-map.md (Referral and response in an emergency, stages 1 and 3)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions?", "Which Management subdomain declares and coordinates an emergency?")
   - ontologies/management/domain-models/journey-map.md (Declaring and coordinating an emergency, stage 1)
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
@@ -25,7 +26,7 @@ Referring to the Management Team a matter that crosses teams or cannot wait for 
 
 ## Where it sits
 
-Subdomain **Consensus decisions & escalation**, in the Technical Team's **Team Management** domain ("Making the team's own collective decisions by consensus. Unresolved issues go to the Management Team", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+Subdomain **Consensus decisions & escalation**, in the Technical Team's **Team Management** domain ("Making the team's own collective decisions by consensus. A matter the team cannot settle by consensus goes to Business Support's consensus facilitation ..., then to the Management Team for a decision", Technical domain map). The subdomain says where the responsibility sits; it does not act.
 
 The graph relates the capability to Enterprise risk (Risk & Compliance, Management Team): "declaration and coordination of the emergency; the binding decisions". The context maps carry the flow both ways: "Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way" (Technical context map, Management Team), mirrored in the Management context map, section 3. The cross-domain contract for that row is owned by Enterprise risk ([contract](../../../management/knowledge-catalog/contracts/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination.md)); the referral is listed there as what Enterprise risk requires from the Technical Team.
 
@@ -38,14 +39,14 @@ What sits elsewhere:
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Consensus facilitator (`tech:role/consensus-facilitator`).
 - **Contributing:** Work coordinator (`tech:role/work-coordinator`), "Replanning of the team's work to carry out Management's binding emergency decisions" (graph).
-- **On journey stages:** in `tech:journey/emergency-referral-and-response`, stage 1 (referral) and stage 3 (carrying out), the Consensus facilitator and the Work coordinator. In `mgmt:journey/cross-team-emergency`, stage 1 names no Technical Team role: its gap says "The Technical Team role that makes a referral is not named" (Open questions 2).
+- **On journey stages:** in `tech:journey/emergency-referral-and-response`, stage 1 (referral) and stage 3 (carrying out), the Consensus facilitator and the Work coordinator. In `mgmt:journey/cross-team-emergency`, stage 1 names the Consensus facilitator (`tech:role/consensus-facilitator`, round 4b); the stage still carries the gap "The Technical Team role that makes a referral is not named" (Open questions 2).
 - **On the other side:** Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`), stage 2 of both journeys.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Deciding a matter cannot wait and carrying out binding decisions needs accountable people; AI can draft the referral and track actions."
 
@@ -109,7 +110,7 @@ A referred matter may concern people (cross-domain contract, Required: "Open: ma
 ## Open questions
 
 1. **What the Technical Team refers.** It runs nothing in production, and the triggers speak of incidents; which of its matters can cross teams or fail to wait for consensus is not recorded (cross-domain contract, open question 1; `mgmt:journey/cross-team-emergency`, stage 1).
-2. **Which Technical Team role refers** (gap, `mgmt:journey/cross-team-emergency`, stage 1). The graph makes the Consensus facilitator accountable; the Technical journey names the Consensus facilitator and the Work coordinator. Role question, parked for the Management domain map.
+2. **Which Technical Team role refers** (gap, `mgmt:journey/cross-team-emergency`, stage 1). The graph makes the Consensus facilitator accountable, and since round 4b the stage names the Consensus facilitator, but its gap still says no Technical Team role that refers is named; the Technical journey names the Consensus facilitator and the Work coordinator. Role question, parked for the Management domain map.
 3. **The criteria for "crosses teams or cannot wait for consensus"**, and how the team judges a matter meets them without consensus (`mgmt:catalog/contract/emergency-declaration-and-coordination`, open question 2).
 4. **Closed** (open register 2, mgmt2-046): the closure is an input from Enterprise risk (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`); the emergency stays declared for the team until it arrives; no code replaces `mgmt.undecided.emergency-closure`.
 5. **What a binding decision may cover** and how it sits with the team's consensus (`mgmt:catalog/capability/emergency-declaration-and-coordination`, open question 4); in particular whether a binding decision may have the Technical Team operate something in production, against the scope decision "Production operations: None".

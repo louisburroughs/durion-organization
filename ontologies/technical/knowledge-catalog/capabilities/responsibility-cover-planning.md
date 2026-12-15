@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/responsibility-cover-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/responsibility-cover-planning]
 sources:
   - ontologies/technical/domain-models/domain-map.md
@@ -37,15 +38,15 @@ The Technical Team context map says the five Team Management subdomains have no 
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`tech:role/tmlu-steward`).
 - **Contributing:** Work coordinator (`tech:role/work-coordinator`): "Adjustment of planned work during a long absence". Membership coordinator (`tech:role/membership-coordinator`): "Intake of cover gaps that need a new member".
-- **In `tech:journey/member-hiring`, stage 1:** Membership coordinator, Talent pathway steward and Work coordinator are the stage's roles; the TMLU steward is not listed there (Open questions 8).
+- **In `tech:journey/member-hiring`, stage 1:** Membership coordinator, Talent pathway steward, Work coordinator and TMLU steward are the stage's roles.
 
 The member who would cover is a Technical Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "AI can find single-holder responsibilities and access and propose cover; members must agree to take on each cover arrangement."
 
@@ -92,12 +93,12 @@ No rule in a catalog governs this capability, and none was written. It rests on 
 - "Where does a team member's long absence sit?" Split, as above (same tables).
 - The order need, budget check, consensus to open (Management domain map, Decisions from review, 5 December 2026), which is why a cover gap passed on decides nothing. The slot's version is in [Need identification (common)](../../../management/knowledge-catalog/capabilities/common-need-identification.md).
 
-Whether the two decisions should be written as policies, and in which team's catalog, is parked (Open questions 9).
+Whether the two decisions should be written as policies, and in which team's catalog, is parked (Open questions 8).
 
 ## Used by
 
 - `tech:journey/member-hiring`, "Hiring a Technical Team member", stage 1, Identification of the staffing need. A recorded difference from the common shape, decided: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
-- `tech:journey/single-holder-cover-review`, stages 1 and 2; `tech:journey/long-absence-cover`, stage 2; `tech:journey/staffing-plan-review`, stage 1; `tech:journey/member-resignation`, stages 3 and 4; `tech:journey/membership-adjustment-after-transfer`, stage 3; `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 5 (none taken through phase 5 yet).
+- `tech:journey/single-holder-cover-review`, stages 1 and 2; `tech:journey/long-absence-cover`, stage 2; `tech:journey/staffing-plan-review`, stage 1; `tech:journey/member-resignation`, stages 3 and 4; `tech:journey/membership-adjustment-after-transfer`, stage 3; `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 4; `mgmt:journey/long-absence`, stage 3 (none taken through phase 5 yet).
 
 ## Specification
 
@@ -120,7 +121,6 @@ Which member holds which responsibility, and which member agrees to cover, are f
 5. **How notice of a leave reaches the team** without personal or medical detail (journey gap).
 6. **What happens when the member asked does not agree** and nobody else can cover: the disagreement goes to the team (Team Management 4); whether an unsettled refusal is by itself a cover gap that needs a new member is not recorded.
 7. **What makes a cover gap one that "needs a new member"**, rather than one closed by reallocating: no measure. The slot has the same open question for a membership need (common entry, open question 1).
-8. **The journey's stage 1 does not list the TMLU steward** among its roles, though the stage uses this capability, which that role is accountable for.
-9. **Whether the key-person and long-absence decisions become catalog policies**, and in which team's catalog (they are recorded for every team).
-10. **How a cover arrangement shows in a member's TMLU.** `tech:journey/long-absence-cover` has a stage "Temporary revision of affected TMLUs"; whether every cover arrangement revises a TMLU is not recorded.
-11. **Role question, parked:** who holds the TMLU steward role is a role question for the Management domain map's open questions.
+8. **Whether the key-person and long-absence decisions become catalog policies**, and in which team's catalog (they are recorded for every team).
+9. **How a cover arrangement shows in a member's TMLU.** `tech:journey/long-absence-cover` has a stage "Temporary revision of affected TMLUs"; whether every cover arrangement revises a TMLU is not recorded.
+10. **Role question, parked:** who holds the TMLU steward role is a role question for the Management domain map's open questions.

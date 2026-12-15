@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/support-service-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/support-service-design]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support and Customer onboarding & education; Product Development, SRE; Finance, Purchasing & outside services; Decisions from review)
@@ -37,13 +38,13 @@ The graph relates it to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Incident coordinator (`pt:role/incident-coordinator`): "Alignment of support escalation with incident handling". Education content author (`pt:role/education-content-author`): "Help content as the self-service channel".
 - In the journeys, beside it: the Consensus facilitator at stage 5 of *Designing and reviewing the support service*, where the team agrees the changes (Consensus decision-making); the Onboarding specialist and the Customer success partner at stage 5 of *Designing the customer experience*.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Choosing channels, hours, priorities and escalation is a team judgement and commitment; AI can supply analysis and drafts." So AI drafts and analyses for a person; no part of the design is made without one.
 
@@ -80,7 +81,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [Consensus, not voting](../invariants/consensus-not-voting.md) (Product Team, draft): the design takes effect only once the team agrees it.
-- [The team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft): promised service levels are kept in Sales & customer contracts; SRE and Pricing & subscriptions read them, and Customer support reads them on the row Sales & customer contracts to Customer support (open register 2, pt2-023).
+- [The team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft): promised service levels are kept in Sales & customer contracts; they are read in SRE and in Pricing & subscriptions, and in Customer support on the row Sales & customer contracts to Customer support (open register 2, pt2-023).
 - [The team owns and oversees its own AI agent](../policies/team-owns-and-oversees-its-own-ai-agent.md) (Product Team, draft): AI answering in support is within approved AI standards, none written.
 - Buying a tool sits in Purchasing & outside services (domain map, Finance: "Buying for the product and managing the team's own vendors within its limits"); no catalog policy entry states it for this capability.
 

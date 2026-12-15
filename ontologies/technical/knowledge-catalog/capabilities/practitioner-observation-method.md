@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/practitioner-observation-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/practitioner-observation-method]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, owner, contributing roles and relations to pt:subdomain/knowledge-acquisition-practitioner-research and tech:subdomain/ontology-engineering-methods; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, owner, contributing roles and relations to pt:subdomain/knowledge-acquisition-practitioner-research and tech:subdomain/ontology-engineering-methods)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Practitioner research methods)
   - ontologies/technical/domain-models/context-map.md (design principles 1, 2 and 4; section 1, "Practitioner research methods | Ontology engineering methods | practitioner evidence" and "Practitioner research methods | Domain agent methods | interview & observation agents"; section 2, "Knowledge Engineering → Product Teams, Open host service" and "Knowledge Engineering ↔ AI & Agent Engineering, Partnership"; section 3, "Domain practitioners | Practitioner research methods | method pilots"; section 4, Product Teams row "Practitioner research methods | practitioner research methods | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Knowledge acquisition & practitioner research | practitioner research methods | Into the Product Team")
@@ -35,13 +36,13 @@ Subdomain **Practitioner research methods**, in the Technical Team's **Knowledge
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Practitioner research methodologist (`tech:role/practitioner-research-methodologist`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`), "Fit of observation evidence into the domain-model lifecycle"; Agent methods engineer (`tech:role/agent-methods-engineer`), "Observation agents built on the method".
 - Named with it at stage 2 of `pt:journey/practitioner-research-round`: the Practitioner researcher (`pt:role/practitioner-researcher`, Product Team), who chooses the research method for the team's round.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Deciding how to observe people at work and what counts as evidence needs human judgement; AI helps structure and summarise." An AI agent may draft or summarise in a session a person is driving; a version of the method stands only once a person holding the Practitioner research methodologist role has approved it.
 
@@ -54,7 +55,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Ends when
 
-*Proposed* boundary, drawn from the candidate journeys and not from a decision: an approved version of the observation method, carrying the practitioner research safeguards, is available to Product Teams and to Domain agent methods; for this journey, the team's Practitioner researcher has it to choose from. Running the observation sits in the Product Team's Practitioner interviews and observation (stage 5); turning findings into catalog knowledge sits in the team's Evidence handoff and Meaning approval.
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: an approved version of the observation method, carrying the practitioner research safeguards and, if new, piloted (Knowledge Engineering 8), is available to Product Teams and to Domain agent methods; for this journey, the team's Practitioner researcher has it to choose from. Running the observation sits in the Product Team's Practitioner interviews and observation (stage 5); turning findings into catalog knowledge sits in the team's Evidence handoff and Meaning approval.
 
 ## Exceptions
 
@@ -67,12 +68,12 @@ Settled by a domain map, a context map, an *Established* guideline or a catalog 
 - **A draft is not the method.** A version drafted with AI help stands only once the Practitioner research methodologist has approved it (graph mode reason; candidate).
 - **The Product Team runs the research.** "The Technical Team owns the research methods and the interview-agent tooling. The Product Team runs the research" (guide 4). The Technical Team observes no team's practitioners, approves or stops no team's research, and holds no research records ([Product Teams stay accountable for their own ontologies](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3; Technical context map, design principles 1 and 2).
 - **Adopted by choice.** A team uses the method because it helps; it binds a team only once Standards approves it as part of the product-ontology guidelines (design principle 2; policy above, point 3).
+- **Piloted before offered.** A new observation method is piloted before it is offered, against success criteria written before the pilot starts (Knowledge Engineering 8).
 
 Not settled; each is an open question:
 
 - How consent to be observed is obtained and recorded (open question 1).
 - What "attributed" evidence from observation names, given that personal details stay out of the catalog (open question 2).
-- Whether a version must be piloted with practitioners before it is offered (open question 3).
 - How teams learn of a new version (open question 4).
 - Which jurisdictions' law applies to observing and recording practitioners at work (open question 5).
 
@@ -107,7 +108,6 @@ None in the method: it says how practitioners are observed and how observations 
 
 1. **Consent to be observed.** "How a practitioner's consent is obtained and recorded is not defined" (gap, `pt:journey/practitioner-research-round`, stage 3); existing code `tech.undecided.consent-recording-not-defined`. The method asks for consent and says no more.
 2. **What attribution names.** Guide 4 (*Established*) asks for attributed evidence; its proposed safeguard keeps personal details out of the catalog and the graph. The Product Team asks the same (`pt:catalog/capability/practitioner-interviews-and-observation`, open question 5). New code `tech.undecided.observation-evidence-attribution-not-defined`. Needs agreement from `pt-product-ontology`.
-3. **Pilot before offer.** `tech:journey/practitioner-research-method-release` pilots a method (stage 4) before offering it (stage 5), but no decision says a version may not be offered unpiloted.
 4. **Notice of a new version.** No capability tells teams that a method changed, and "there is no record of which teams use which research method" (gap, `tech:journey/practitioner-safeguard-update`, stage 4); new code `tech.undecided.research-method-change-notice-not-defined`.
 5. **Jurisdiction.** Which US states' (and, for practitioners in Canada, which Canadian) rules on observing and recording people at work apply; states are not recorded. Existing code `bss.undecided.privacy-jurisdictions-in-scope`.
 6. **Choosing between observation and interview.** No criterion is recorded for when observation fits a research question better than an interview; the choice at stage 2 is the team's.

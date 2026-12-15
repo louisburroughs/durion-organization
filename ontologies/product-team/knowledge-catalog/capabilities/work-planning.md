@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/work-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/work-planning]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -25,7 +26,7 @@ sources:
 
 Turning roadmap items, and work that lands on the team from other journeys (or, for a declared mandatory change, through Mandatory change planning), into planned work for the team, before it is matched to commitments (steward survey, Management 6 and 17; open register, pt-064). The team does this for itself: "The team manages its own projects; there is no project manager role above it" (domain map, Project management).
 
-In the journey *Retiring a product* (`pt:journey/product-retirement`, stage 2, "Planning of the retirement") it is where the steps of a retirement the Management Team has decided are planned into the team's work. The graph's description names roadmap items only; that a retirement's steps are planned here rests on the journey map alone (Open questions, 1).
+In the journey *Retiring a product* (`pt:journey/product-retirement`, stage 2, "Planning of the retirement") it is where the steps of a retirement the Management Team has decided are planned into the team's work. The graph's description covers work that lands on the team from other journeys (Management 17; pt-064).
 
 ## Where it sits
 
@@ -40,14 +41,14 @@ Both cross a domain boundary inside the team (Product Evolution to Management; M
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`), a role "without any project manager authority" (graph description of the role).
 - **Contributing:** Roadmap steward (`pt:role/roadmap-steward`): "Handoff of agreed roadmap items into planned work".
 - **The members** approve each plan (graph mode reason). No role in the graph stands for a team member as such.
 - **In `pt:journey/product-retirement`, stage 2:** Retirement coordinator (`pt:role/retirement-coordinator`) and Work coordinator. In `pt:journey/work-planning-cycle`, stage 2: Work coordinator and Product engineer (`pt:role/product-engineer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can break roadmap items into planned work; members approve each plan because they commit to delivering it."
 

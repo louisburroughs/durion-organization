@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/automated-testing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/automated-testing]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -26,8 +27,6 @@ sources:
 
 Testing the product against its contracts and catalog rules before release (graph description). In the journey *Carrying out a mandatory change in the product* (`pt:journey/mandatory-change-implementation`) it tests the change the team builds or maintains in its own product before deployment (stage 4, "Carrying out the change").
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product engineering**, in the Product Team's **Product Development** domain (`pt:subdomain/product-engineering`): "Building, coding and testing the product to the approved catalog and contracts, using the team's chosen architectures, frameworks and approved standards" (domain map).
@@ -38,13 +37,13 @@ Other rows that bear on it: "Product engineering | DevOps | releases" (same doma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product engineer (`pt:role/product-engineer`).
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): execution of automated tests in the delivery pipelines.
 - **Named on stage 4 of the mandatory-change journey:** Product engineer and Delivery engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** deterministic, with AI-led and human-approved as the secondary mode; **provider** in-house. Reason given: "Tests run as code in the pipeline with no judgement; AI writes new tests, which a role approves." This entry takes the approving role to be the accountable one, the Product engineer.
 
@@ -107,8 +106,5 @@ Other teams' journeys (from their graphs; not examined for this draft): `tech:jo
 
 ## Open questions
 
-1. **Release over a failed test.** Settled on 7 December 2026 (Product Development 7): never.
-2. **Test data.** Settled on 7 December 2026 (Product Development 15): synthetic or masked; anything else by exception in Security policy & risk. Needs agreement from `bss-data-management-security`.
-3. **The Technical Team's tooling (settled, see above).** Whether the tooling for a mandatory change carries tests the team must run, and whether test results show the change done (Technical contract `mandatory-change-tooling`, open questions 1 and 2).
-4. **Who approves a drafted test.** The graph says "a role"; this entry assumes the Product engineer.
-5. **What is tested.** Whether accessibility checks are part of this capability or run beside it is not recorded. A Technical Team check the team adopts into its pipeline, such as the pipeline ontology checks, becomes one of Delivery pipeline operation's checks (Product Development 8).
+1. **Who approves a drafted test.** The graph says "a role"; this entry assumes the Product engineer.
+2. **What is tested.** Whether accessibility checks are part of this capability or run beside it is not recorded. A Technical Team check the team adopts into its pipeline, such as the pipeline ontology checks, becomes one of Delivery pipeline operation's checks (Product Development 8).

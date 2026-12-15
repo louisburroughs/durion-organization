@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/mcp-catalog-refresh
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/mcp-catalog-refresh]
 sources:
   - "ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling, CI/CD practices & pipeline tooling: \"checks that reject missing or stale documentation and permissions and that refresh the MCP catalog\"; purpose \"Practices and tooling, not execution\" and \"Demonstrate, don't police\"; scope decisions \"DevOps, CI/CD & reliability\" and \"Production operations\")"
@@ -10,7 +11,7 @@ sources:
   - "ontologies/product-team/domain-models/context-map.md (Technical Team: DevOps | pipeline tooling, CI checks | Into the Product Team)"
   - "ontologies/product-team/domain-models/journey-map.md (Responding to a change in a shared model, generator or validation tool, stage 4)"
   - "ontologies/technical/domain-models/journey-map.md (Putting the MCP catalog refresh into a product's pipeline, stage 2; Setting up the MCP catalog refresh in a team's pipeline, stage 2; Correcting a faulty MCP generator, stage 5)"
-  - "ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis map, mode and mode reason, owner and contributing roles, relations; none agreed)"
+  - "ontologies/technical/knowledge-graph/graph.yaml (capability, basis map, mode and mode reason, owner and contributing roles, relations)"
   - "guidelines/product-ontology/README.md (rule 8, Established; rule 14, Proposed)"
   - "guidelines/product-ontology/05-contracts-and-tools.md (Keep the MCP catalog in sync, Established; Enforce authorization at execution time, Established; proposed CI controls, Proposed)"
   - tech:catalog/contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
@@ -29,8 +30,6 @@ sources:
 
 Provide the pipeline step that refreshes the MCP tool catalog on every delivery (graph description, meaning unchanged). CI/CD practices & pipeline tooling offers the step to Product Teams as pipeline tooling; each team runs it in its own pipeline, and the catalog it refreshes is the team's.
 
-This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **CI/CD practices & pipeline tooling**, in the Technical Team's **Delivery Practices & Tooling** domain. The domain map names the work in the subdomain's responsibility ("checks ... that refresh the MCP catalog"). A subdomain says where the responsibility lives; it does not act.
@@ -44,13 +43,13 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
 - **Contributing:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`), "Packaging of the MCP generators as the refresh step"; API contract steward (`tech:role/api-contract-steward`), "Supply of OpenAPI.yaml and permissions.yaml as refresh inputs".
 - **Beside it in this journey** (`pt:journey/shared-asset-change-response`, stage 4, "Regeneration of contracts and MCP catalog"): the Product Team's Contract and tool curator (`pt:role/contract-and-tool-curator`) and Product engineer (`pt:role/product-engineer`). In the Technical journeys the team's Delivery engineer (`pt:role/delivery-engineer`) installs the step (`tech:journey/mcp-catalog-refresh-setup`, stage 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "The refresh is a scripted pipeline step that regenerates the catalog from its sources with no judgement on each run." So, given the same `OpenAPI.yaml`, `permissions.yaml` and generator version, the step gives the same catalog each time.
 
@@ -89,6 +88,8 @@ Not settled; each is an open question:
 - [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
 - Product ontology guidelines, [rule 8](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page) and [guide 5](../../../../guidelines/product-ontology/05-contracts-and-tools.md), "Keep the MCP catalog in sync" and "Enforce authorization at execution time" (*Established*). Rule 14 and guide 5's proposed CI controls (*Proposed*) appear only as open questions.
 - Technical domain map, purpose, Delivery Practices & Tooling and scope decisions. No catalog entry restates them.
+- [Engineering principles: delivery](../policies/engineering-principles-delivery.md) (Technical Team, accepted), EP-OPS-06: the tool catalog is built only from the generated description and the published permissions catalog.
+- [Engineering principles: AI](../policies/engineering-principles-ai.md) (Technical Team, accepted), EP-AI-08.
 - No law bears on this capability as far as the repository records.
 
 ## Used by

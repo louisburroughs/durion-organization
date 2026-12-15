@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/meaning-approval
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/meaning-approval]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -27,8 +28,6 @@ Catalog stewardship & change control subdomain, Product Ontology domain, Product
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Catalog steward (`pt:role/catalog-steward`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`), "agreed model as the source of proposed meaning"; Practitioner researcher (`pt:role/practitioner-researcher`), "evidence behind each proposed entry".
 
@@ -37,6 +36,8 @@ Who gives the approval was decided on 7 December 2026 (steward survey, Product O
 Decided 10 December 2026 (third open register, R-44, pt3-084): the Catalog steward brings a rule's meaning to approval and records it; the approval itself is the team's, by consensus or under the decision rights it set. The Domain modeler and the Practitioner researcher contribute. No new role is added. The approver is recorded in Catalog version history as "the team" with the decision record id, or as a role id, never as a person (R-39).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Approval of authoritative meaning is the accountable human decision; AI supports it with consistency checks and evidence summaries but cannot give it."
 

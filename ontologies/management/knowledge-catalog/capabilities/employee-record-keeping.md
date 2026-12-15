@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/employee-record-keeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/employee-record-keeping]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review, time worked, leave and the record of where people work; legal holds and retention; HR/payroll system)
@@ -17,28 +18,26 @@ sources:
 
 # Employee record keeping
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
-Keeps each employee's employment record, including where the person works, inside the Human Resources domain. This entry covers only what the journey *Employing a person a team has selected* needs: opening the record for a new employee, with the work location, so that the person can be paid, taxed and enrolled.
+Keeps each employee's employment facts, including where the person works, in the employment record held in the HR/payroll system. This entry covers only what the journey *Employing a person a team has selected* needs: opening the record for a new employee, with the work location, so that the person can be paid, taxed and enrolled.
 
 ## Where it sits
 
-Employment & separation subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map places "the record of where each person works" there, by decision; the wider employment record is the graph's proposal. Time worked and leave are recorded in Payroll & benefits, which also owns the configuration and data of the HR/payroll system; see Open questions.
+Employment & separation subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map places "the record of where each person works" there, by decision. Time worked and leave are recorded in Payroll & benefits, which also owns the configuration and data of the HR/payroll system; see Open questions.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Employment and separation officer (`mgmt:role/employment-and-separation-officer`).
 - Contributing: People and pay framework steward (opening of the record at new-hire intake); Payroll and benefits administrator (pay, time and leave data held in the HR/payroll system).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: keeping the employment record, including work location, is a system-of-record function under rules a role owns.
 
 ## Starts when
 
-In this journey: a hire a team selected has been approved at [new-hire intake](new-hire-intake.md) and is passed on to be employed (the graph: "opening of the record at new-hire intake"). The journey puts the record at stage 6, after the [employment agreement](employment-agreements.md) (stage 4) and the [employment eligibility verification](employment-eligibility-verification.md) (stage 5); whether the record needs either is open.
+In this journey: a hire a team selected has been approved at [new-hire intake](new-hire-intake.md) and is passed on to be employed (the graph: "opening of the record at new-hire intake"). The journey puts the record at stage 6, after the [employment eligibility verification](employment-eligibility-verification.md) (stage 3) and the [employment agreement](employment-agreements.md) (stage 5); whether the record needs either is open.
 
 ## Ends when
 
@@ -56,7 +55,6 @@ Not settled; each is an open question:
 
 - Where the person will work is not known when the record is to be opened.
 - The person withdraws before employment starts, after the record is opened.
-- Employment eligibility is not verified after the record is opened (journey stage 5 gap).
 - The person works outside the US.
 
 ## Rules it depends on
@@ -91,5 +89,5 @@ Not settled; each is an open question:
 5. How the selected person's applicant record, held in Business Support during screening, reaches the employee record: no context-map row carries it (new-hire intake, open question 4; `bss:journey/applicant-record-lifecycle`).
 6. Which retention and privacy rules apply to the record, and who may see it: the rules sit in Business Support (Records management & retention; Privacy & data protection); no context-map row carries them to Employment & separation. Needs agreement from `bss-data-management-security`.
 7. How Compliance's rules that depend on where a person works reach the record's keeper: the graph names the link; the context map has rows from Compliance to Talent acquisition and to Payroll & benefits only.
-8. Outside evidence is missing: which personnel and payroll records an employer must keep, for how long and where, in the US (federal, and the states where people work) and then in Canada. Nothing here states it.
+8. US federal and Canada federal sources are in the policy above; the states where people work and the provinces are not covered.
 9. No state model is written: the states of an employee record are not recorded.

@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/emergency-declaration-and-coordination
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/continuity-and-emergency-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/emergency-declaration-and-coordination]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from review, "Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions?", "Which Management subdomain declares and coordinates an emergency?", "Who coordinates and approves what Durion says outside during a declared emergency?", "Who holds emergency (break-glass) access to critical accounts held by one person or one team?")
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, Product Teams, Business Support Team and Technical Team with Enterprise risk)
   - ontologies/management/domain-models/journey-map.md (Making an insurance claim, stage 1; Declaring and coordinating an emergency, stages 2, 3 and 6)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "map"; roles and journeys)
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
@@ -43,14 +44,14 @@ What sits elsewhere, by the capability's graph edges and recorded decisions:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "risk picture and insurer notification during the emergency".
-- Named on journey stages without a graph edge to the capability: Chief executive officer (`mgmt:role/chief-executive-officer`; *Declaring and coordinating an emergency*, stage 2).
+- Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`) and Chief technology officer (`mgmt:role/chief-technology-officer`), "binding decisions in an emergency in their own domain, for its duration only, reviewed afterwards; each acts for the other if one is unavailable".
 - Decided on 7 December 2026 (steward survey Risk & Compliance 1; Management domain map, Decisions from review): Enterprise risk declares, coordinates and closes the emergency; the binding decisions are taken by the CEO (`mgmt:role/chief-executive-officer`) or the CTO (`mgmt:role/chief-technology-officer`), by the emergency's domain, and if one is unavailable the other acts. *Decided 10 December 2026 (third open register, R-15, mgmt3-092):* the Continuity and emergency coordinator declares and closes an emergency; the Enterprise risk officer contributes; binding decisions stay with the CEO and the CTO. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, the CEO and the CTO each decide the part in their own domain and decide the shared part together by consensus, for the emergency's duration only, reviewed afterwards as for any emergency decision; if they cannot agree in the time the emergency allows, the shared part goes to the board, which is the tie-breaker for the founder-level pair (the C-suite may have tie-breakers; teams may not). Governance tells the board at once through `mgmt:capability/board-reporting`. If one executive is unavailable the other acts, as recorded.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: declaring an emergency and making binding decisions over teams needs an accountable person; AI can only support coordination and record-keeping.
 
@@ -118,7 +119,7 @@ Not settled; each is an open question:
 3. *Settled in part (same decision):* the emergency is closed in Enterprise risk, and its binding decisions stop binding then and are reviewed afterwards. *Decided 10 December 2026 (second open register, mgmt2-042):* the review sits in Enterprise risk, in this capability (operation `record-binding-decision-review`, after `record-emergency-closure`, at stage 7), and its result goes to Governance over row 42 for the board. Still open: who reviews (a role question), and what a closure must record.
 4. *Decided in part 10 December 2026 (third open register, P-23, mgmt3-067):* a binding decision lapses at closure; only irreversible outside commitments made under it and the emergency's records outlast it, and other measures are adopted afterwards by the normal route. Still open: what a binding decision may cover during the emergency within what a team decides for itself (the code `mgmt.undecided.emergency-binding-decision-scope` is narrowed to this).
 5. What a notice of a loss from a declared emergency must hold for Insurance programme management. Every possibly insured loss, from any incident or team, is taken in by Insurance programme management (steward survey Risk & Compliance 3).
-6. *Settled in principle (steward survey Risk & Compliance 2):* the owning team refers through its Consensus decisions & escalation subdomain; for a Management domain that is the Management Team's own Consensus decisions & escalation, but no context-map row carries it yet.
+6. *Settled (steward survey Risk & Compliance 2):* the owning team refers through its Consensus decisions & escalation subdomain; for a Management domain that is the Management Team's own Consensus decisions & escalation, on the row Consensus decisions & escalation to Enterprise risk.
 7. What the AI-assisted secondary mode may do (summaries, a log of decisions) and with which limits.
 8. Whether the record of an emergency may hold facts about people (those affected, those involved), and under which privacy rule. Needs a requirement from `bss-data-management-security`.
 9. Whether a law, an insurance policy or a customer contract requires notice within a time when an emergency is declared (US federal, Delaware, the states involved, which are not listed; Canada). No source is in the RAG; no law is stated.

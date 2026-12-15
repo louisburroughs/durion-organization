@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/tmlu-negotiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/tmlu-negotiation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -34,8 +35,6 @@ The graph relates the capability to: TMLU facilitation in the Business Support T
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`pt:role/tmlu-steward`).
 - **Contributing:** Profit participation steward (`pt:role/profit-participation-steward`; bonus structure the negotiation draws on); Consensus facilitator (`pt:role/consensus-facilitator`; facilitation of the team's agreement to each TMLU).
 - **From the Business Support Team, in the journeys:** TMLU facilitator (`bss:role/tmlu-facilitator`), who supports the negotiation "without holding any TMLU record" (role description in the Business Support graph).
@@ -43,6 +42,8 @@ All candidates from the graph; none is agreed.
 The people who negotiate are the member and the team. No graph role stands for "the member whose TMLU it is"; see Open questions, 9.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, with secondary mode **AI-assisted**; provider **in-house**. Reason given there: "A TMLU is a personal commitment negotiated between members; AI may draft wording but the agreement and its content stay human and confidential."
 
@@ -85,7 +86,7 @@ Not settled; each is an open question:
 - `mgmt:journey/product-team-rebuild`, "Rebuilding a Product Team", stage 5, TMLUs for the rebuilt team.
 - `pt:journey/team-rebuild`, "Forming or rebuilding a team's membership", stage 3, Allocation of responsibilities and negotiation of TMLUs.
 - `pt:journey/tmlu-agreement`, "Agreeing a member's TMLU", stage 2, Negotiation of the TMLU with the team.
-- `pt:journey/new-member-integration`, stage 4, Negotiation of first commitments.
+- `pt:journey/new-member-integration`, stage 3, Negotiation of first commitments.
 - Other journeys in the graphs, not taken through phase 5 yet: `pt:journey/member-exchange` (stage 3), `pt:journey/on-call-arrangement` (1), `pt:journey/key-person-dependency-reduction` (2), `pt:journey/product-transfer` (5), `tech:journey/transfer-to-product-team` (6), and Business Support journeys that use it beside TMLU commitment negotiation support.
 
 ## Specification

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/operating-procedure-documentation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/operating-procedure-documentation]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Responsibilities confirmed in review, this organization ontology repository)
@@ -28,13 +29,13 @@ The graph relates the capability to the Technical Team's Ontology engineering me
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Corporate secretary (`mgmt:role/corporate-secretary`; "Procedures for the corporate records and signing authority").
 - "Each named owner approves the text" (graph, mode reason): the owner of a rule is whoever is named for it; no rule has a named owner yet.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can write and publish procedures from recorded decisions; each named owner approves the text before it becomes authoritative."
 
@@ -92,7 +93,7 @@ No new rule is written. The layer flow and the no-personal-data rule are reposit
 
 ## Open questions
 
-1. **Who the named owner of a rule is.** Roles are candidates and none is agreed; whether the owner is a role, and whether the steward named in a catalog entry's front matter is that owner, is not recorded (every entry has `steward: TBD`).
+1. **Who the named owner of a rule is.** Roles are candidates and none is agreed; whether the owner is a role, and whether the steward named in a catalog entry's front matter is that owner is not recorded. A capability entry's steward is its accountable role (The Board, approval round 5b, 15 December 2026).
 2. **What makes a text authoritative**: settled for operating rules (Strategy & Governance 3): the Management Team's agreement, with publication here putting the rule in force. Whether the named owner's approval of the wording (graph, mode reason) is a further step is not recorded.
 3. **Intake of a change need**: settled on 7 December 2026 (Strategy & Governance 3): it belongs to the capability that sets the rule. Stage 1 of `mgmt:journey/operating-rule-revision` still uses this capability (graph change listed in the survey knock-on notes).
 4. **Which rules count as operating rules.** The journey names reserved authority, the disclosure policy, the code of conduct, the conflict-of-interest rule and the TMLU procedures; the capability also serves delegated limits, the business model and board reporting procedures.

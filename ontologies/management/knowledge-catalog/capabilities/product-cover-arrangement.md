@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/product-cover-arrangement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/product-cover-arrangement]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
@@ -12,7 +13,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (section 4, Management Team)
   - ontologies/management/domain-models/journey-map.md (Determining and responding to a failing Product Team; Arranging cover for a product its team cannot run)
   - ontologies/product-team/domain-models/journey-map.md (Handing a product to cover when the team cannot run it)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio
   - mgmt:catalog/invariant/only-management-ends-employment
 ---
@@ -31,8 +32,6 @@ Graph relations (candidates): the Product Team's Product succession & continuity
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
 - Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; "Identification of people able to keep the product running").
 - In this journey's stage 4, "Choice of response", the Portfolio steward and the Chief technology officer are named.
@@ -40,11 +39,13 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "AI can find who is available and able; asking people to step in and agreeing terms needs a person."
 
 ## Starts when
 
-In this journey: cover is the response chosen for a Product Team determined to be failing (`mgmt:journey/failing-team-response`, stage 4, "Choice of response"; the journey's outcome lists cover among the responses). No capability in the journey makes the choice of response, and a team determined to be failing is not, as such, a team that cannot run its product (open questions 1 and 2).
+In this journey: cover is the response chosen for a Product Team determined to be failing (`mgmt:journey/failing-team-response`, stage 4, "Choice of response"; the journey's outcome lists cover among the responses). The response is chosen by the Management Team's consensus in Team failure determination (Strategy & Governance 11); cover is only for a team that cannot run its product (open question 2).
 
 In general: a Product Team cannot run its product, for example because most members are unavailable (trigger of `mgmt:journey/product-cover-arrangement`). What "cannot run" means, and who reports it when no member is available, is not recorded (open question 3).
 
@@ -60,13 +61,13 @@ Settled by a recorded decision:
 - **The Technical Team is not the operator.** The Technical Team still runs nothing in production (policy, point 3).
 - **Cover ends nobody's employment.** Only a termination decision of the Management Team, in Employment & separation, does ([invariant](../invariants/only-management-ends-employment.md)).
 - **Cover decides nothing about the product's future.** Succession, transfer and retirement are decided in Product succession and retirement, and rebuilding the team in Product Team rebuilding ([succession policy](../policies/product-succession-and-retirement-reserved-to-the-management-team.md); [first members and rebuilding](../policies/first-members-and-rebuilding-in-portfolio.md)).
+- A Technical Team member is the person available: they cover only by joining the team (Strategy & Governance 11).
 
 Not settled; each is an open question:
 
 - Nobody suitable is available.
 - A person asked declines, or withdraws while covering.
-- A Technical Team member is the person available (whether Technical Team people may provide cover as individuals is not decided; gap at stage 3 of `mgmt:journey/product-cover-arrangement`).
-- The situation is, or becomes, a declared emergency (Enterprise risk decides that, stage 2 of the same journey; how cover joins the coordination is not recorded).
+- The situation is, or becomes, a declared emergency (that is decided in Enterprise risk, stage 2 of the same journey; how cover joins the coordination is not recorded).
 - The product's critical accounts cannot be reached without emergency access. It is used only with an authorisation by a holder of a role different from the requester's (C-17); by case, the team's responsibilities role or the owning function requests, the team's consensus or the owning function authorises, and the Workplace technology administrator carries it out (The Board, R-32 and K-13, 10 December 2026); without the authorisation, nothing is recovered (`mgmt.not-ready.emergency-access-not-authorised`, open register 3, mgmt3-045).
 
 ## Rules it depends on
@@ -109,4 +110,4 @@ The people arranged as cover are named people, and the terms they agree are abou
 8. How the use of break-glass access to recover the product's critical accounts is asked for: no context-map row links Product portfolio management and Workplace technology & support. Who asks and authorises is settled by case (R-32), but which of those cases applies when Product portfolio management arranges cover for a team that cannot run its product is not stated.
 9. Whether the cover situation is passed to Enterprise risk on the row "Product and delivery risk" (whose contract covers the failure determination only), and how cover joins a declared emergency's coordination.
 10. Whether arranging cover is reserved only in an emergency (Product Team domain map) or also outside one (Management domain map).
-11. Who arranges cover when the holder of the accountable role is unavailable, or has a personal stake in a person considered: a role question (Management domain map, open question 7) and a question for Governance's conflict-of-interest rule, which is not recorded.
+11. Who arranges cover when the holder of the accountable role is unavailable, or stands aside: a role question (Management domain map, open question 7). A personal stake in a person considered is handled under Governance's conflict-of-interest rule ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8: the member with the stake declares it and stands aside; P-40 on what standing aside covers); its text is not yet published.

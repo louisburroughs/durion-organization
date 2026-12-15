@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/marketing-effectiveness-analysis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/marketing-effectiveness-analysis]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
@@ -26,13 +27,13 @@ Business analytics subdomain, Go-to-Market domain, Product Team: "The team's own
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: Product marketer (`pt:role/product-marketer`), "campaign data and use of the insights".
 - In *Launching a product or major release to market*, stage 6, the Roadmap steward (`pt:role/roadmap-steward`) reviews the launch beside it.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: measuring what works against agreed measures is recurring analysis; marketing reviews the insights when it acts on them.
 

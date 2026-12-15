@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/restricted-repository-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/restricted-repository-management]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Records management & retention; Decisions from review, how far legal holds and the retention schedule reach)
@@ -33,12 +34,12 @@ Access to what a restricted repository holds is not controlled here. The context
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Records manager (`bss:role/records-manager`).
 - Contributing: Access administrator (`bss:role/access-administrator`), "Access control for the restricted repositories".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: repository structure and access controls are configured rules; a role owns the rules and handles exceptions.
 
@@ -71,13 +72,12 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-- [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft). The access policy has no content yet.
+- [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft). Apart from access at run time, the access policy's content is not written.
 - [The retention schedule and legal holds reach everything Durion holds](../policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft).
 - [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): an applicant record is personal data; no requirement for it is published.
 
 ## Used by
 
-- The graph still uses it at `bss:journey/applicant-record-lifecycle`, stage 1; that use is to be removed (People Enablement 2; a graph change for the Business Support knowledge steward, listed in `bss-people-enablement`'s notes).
 - Also, per the graph and not covered by this entry: `bss:journey/restricted-record-custody` (stage 1) and `bss:journey/records-production` (stage 3).
 
 ## Specification
@@ -94,7 +94,7 @@ Not settled; each is an open question:
 2. **Which records count as sensitive enough** for a restricted repository is not defined (gap in `bss:journey/restricted-record-custody`, stage 1). "Company record" is defined nowhere, and whether an applicant record is one is not recorded.
 3. **The repository rules are not written**: how a repository is organised, what is recorded about a deposit, and what the Records manager may decide for a case the rules do not cover.
 4. **No context-map row** links Records management & retention with Candidate screening support (People Enablement), or with any other team's subdomain, for placing a record in a restricted repository. Inside the domain, the row from Identity & access management carries access only.
-5. **The access policy has no content**, so who may see a restricted record has no rule to follow (Access follows access policy, open question 1). Who asks for access to a restricted repository, and whether the Records manager has a say in it, is not recorded.
+5. **Apart from access at run time, the access policy's content is not written**, so who may see a restricted record has no rule to follow (Access follows access policy, open question 1). Who asks for access to a restricted repository, and whether the Records manager has a say in it, is not recorded.
 6. **Which system provides a restricted repository** is not decided (the journey's gap names it for applicant records).
 7. **What the law requires.** Evidence, not policy: the research note `bss:rag/research-note-selection-and-applicant-records` (US federal and Canada federal only) records one safekeeping point, finding 5: under the ADA (US federal, covered employers), the results of a medical examination made after an offer must be kept confidential in separate medical files. Whether an applicant record ever holds such results, and whether headcount brings Durion under the statute, are not recorded. The note states no general safekeeping or access-restriction duty for applicant records; US state law and Canadian provincial law were not surveyed. No legal rule is stated in this entry.
 8. **A person's own record.** Whether a candidate may see or correct what a restricted repository holds about them is a privacy request (`bss:journey/privacy-request-handling`), outside this capability; no requirement is published.

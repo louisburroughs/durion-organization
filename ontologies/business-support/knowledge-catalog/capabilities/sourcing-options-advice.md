@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/sourcing-options-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/sourcing-options-advice]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -27,7 +28,7 @@ sources:
 
 Helps a Product Team work out what to buy and which sourcing routes are open to it, including a vendor already held in the Management Team's Procurement for every product. The options are advice handed to the team; the team decides what to buy and by which route, and places its own order.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 2). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+It is written for the journey *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 2). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches.
 
 ## Where it sits
 
@@ -43,13 +44,13 @@ Two more rows touch the subdomain: "team budgets" in from Pricing, budgeting & e
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Sourcing advisor (`bss:role/sourcing-advisor`).
 - **Contributing:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Pointers to vendors already in use and to the Management Team's corporate vendors"; Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Self-service guide to the open sourcing routes".
 - **In this journey** (stage 2, "Search for suitable recruiting partners"): the Recruiting partner liaison (`bss:role/recruiting-partner-liaison`) and the Sourcing advisor. The stage names no Product Team role.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **AI-assisted** as a secondary mode; provider **in-house**. Reason given there: "Advice only and the team decides; AI can set out routes and held vendors, with a person joining for unusual or large purchases." Under the main mode the advice reaches the team without a prior review by a Business Support role and the accountable role reviews it afterwards. What makes a purchase "unusual or large" is not recorded (Open questions, 5). That is a proposal in the graph, not a decision.
 
@@ -116,7 +117,8 @@ No new rule is written with this entry.
 - `mgmt:journey/spend-overview-cycle`, stage 4
 - `pt:journey/product-purchase-to-payment`, stage 3
 - `tech:journey/build-or-buy-decision`, stage 2
-- A Product Team journey on a vendor's exit (stage 2, "Activation of the exit plan and choice of replacement"; Product Team journey map)
+- `bss:journey/capacity-shortfall-response`, stage 4
+- `pt:journey/team-vendor-exit`, stage 2, "Activation of the exit plan and choice of replacement"
 
 Only the first was examined for this draft; `bss:journey/purchase-advice` was read for where the capability starts.
 

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/observability-pattern-adoption
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/observability-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/observability-pattern-adoption]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; Reliability & observability practices; Reference architectures & patterns; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review "Who approves technical standards?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md (Reference architecture from proven pattern to retirement, stage 3; Providing monitoring and observability tooling, stage 1)
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "SRE | observability practices & tooling | Into the Product Team")
   - ontologies/product-team/domain-models/journey-map.md (Establishing the product's production environment, stage 3; Reviewing the product's reliability, stage 3)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/capability/reliability-monitoring
   - pt:catalog/contract/reliability-monitoring
@@ -22,9 +23,7 @@ sources:
 
 # Observability pattern adoption
 
-Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). It offers what it adopts; it installs, operates and monitors nothing in any product, and what it offers binds no team.
-
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+Turns the observability patterns in the reference architectures into practices teams can use, pointing to a released version of the tooling in Monitoring tooling provision (graph description). It offers what it adopts; it installs, operates and monitors nothing in any product, and what it offers binds no team.
 
 ## Where it sits
 
@@ -32,17 +31,17 @@ Subdomain **Reliability & observability practices** (`tech:subdomain/reliability
 
 The graph relates the capability to **Reference architectures & patterns** (Architecture & Standards), "source of the observability patterns". The context-map row is "Reference architectures & patterns | Reliability & observability practices | observability patterns | Architectures include how to observe them". The patterns themselves are described in Observability pattern design (`tech:capability/observability-pattern-design`), which sits in Reference architectures & patterns and has no catalog entry yet.
 
-What it offers reaches Product Teams on the row "Reliability & observability practices | observability practices & tooling | Out to the team" (Technical context map); on the Product Team side "SRE | observability practices & tooling | Into the Product Team" (Product Team context map). The two maps word it identically. The interface is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
+What it offers reaches Product Teams on the two-way row "reliability and observability practices & tooling" (Technical and Product Team context maps). The interface is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Observability tooling engineer (`tech:role/observability-tooling-engineer`), "responsibility for ... turning the reference architectures' observability patterns into usable practice"; checks each result (graph mode reason).
 - **Contributing:** Reliability practice engineer (`tech:role/reliability-practice-engineer`): "Fit of the adopted patterns with reliability practices".
 - **Named on the journeys that use it:** Reference architect (`tech:role/reference-architect`) on the Technical Team's journeys; Site reliability engineer (`pt:role/site-reliability-engineer`, Product Team) on the Product Team's journeys, where monitoring is set up and run.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI turns the reference-architecture patterns into usable practices and tooling; a role checks each result is faithful and practical."
 
@@ -77,6 +76,7 @@ Not settled; each is an open question:
 
 - [The tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1: the Technical Team runs nothing in production.
 - Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule; Technical context map, Business Support, "Technical standards | security policies | Into the Technical Team"). Which of them bear on observability practices is not recorded (open question 5).
+- [Engineering principles: delivery](../policies/engineering-principles-delivery.md) (Technical Team, accepted), EP-OPS-09 (and EP-OPS-05 for the subdomain).
 - No law is stated here. The RAG holds no source on what telemetry from a running product may capture about customers or users (see the notes' evidence needed).
 
 Recorded statements this capability rests on, for which no catalog rule entry exists and which this entry does not turn into rules: "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose).
@@ -106,11 +106,11 @@ None is held here. The capability works from reference architectures and their p
 
 ## Open questions
 
-1. **For the steward: what this capability does in one product's set-up.** The Product Team's journey puts it in stage 3, "Set-up of monitoring", with the Site reliability engineer as the only role. Whether it only offers practices already adopted (the team reads them) or also helps a team fit them to its product is not recorded. The answer would change stage 3 (and whether the Observability tooling engineer is a role there, as in `pt:journey/reliability-review`, stage 3).
-2. *Closed* (fourth open register, tech4-061, 11 December 2026): **practices only.** Monitoring tooling provision supplies all observability and monitoring tooling; this capability points to a released version there (contract guarantee 6; specification, last scenario). The graph description still says "practices and tooling"; rewording it is a graph change listed in the apply notes.
+1. **For the steward: what this capability does in one product's set-up.** The Product Team's journey puts it in stage 3, "Set-up of monitoring", with the Site reliability engineer and the Observability tooling engineer. Whether it only offers practices already adopted (the team reads them) or also helps a team fit them to its product is not recorded. The answer would change stage 3.
+2. *Closed* (fourth open register, tech4-061, 11 December 2026): **practices only.** Monitoring tooling provision supplies all observability and monitoring tooling; this capability points to a released version there (contract guarantee 6; specification, last scenario).
 3. **What is checked before approval.** "Faithful and practical" (graph mode reason) is not defined, and whether the Reliability practice engineer's view on fit is needed before approval is not recorded.
 4. **A team's need with no pattern.** `tech:journey/monitoring-tooling-lifecycle` is also triggered when "teams report a monitoring need"; no context-map row brings such a need to this subdomain, and what follows where no pattern has been described is not recorded.
 5. **Personal data in telemetry.** Which facts a practice may tell a team to capture, and which security and privacy policy applies. Needs agreement from `bss-data-management-security`. No source is in the RAG.
 6. **Retirement.** No capability covers retiring monitoring tooling and moving adopters off it (`tech:journey/monitoring-tooling-lifecycle`, stage 4, gap); how a superseded practice is withdrawn is not written. *Partly settled* (Architecture & Standards 12): this subdomain is told when a pattern is revised or withdrawn; what it does with the practice then is still open.
-7. **Binding observability requirements.** Whether any observability requirement is ever proposed as a standard (as backup and recovery requirements are: Technical domain map, Decisions from review) is not recorded. Until one is approved, nothing here binds a team.
+7. **Binding observability requirements.** *Settled in part* (engineering principles approved as standards, 15 December 2026): EP-OPS-05 and EP-OPS-09 are approved observability requirements. A practice offered here still binds no team by itself.
 8. **Role question, parked:** who holds the Observability tooling engineer role is a role question for the Management domain map's open questions.

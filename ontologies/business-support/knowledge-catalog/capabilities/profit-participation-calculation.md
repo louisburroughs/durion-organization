@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/profit-participation-calculation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/profit-participation-calculator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/profit-participation-calculation]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -35,30 +36,28 @@ sources:
 
 # Profit participation calculation
 
-Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team.
-
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it.
+Calculates each team's profit participation from Financial Advisory's profit definition and the participation percentages and reserve the Management Team's rules set, and issues the result to the team.
 
 ## Where it sits
 
-Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "calculating each team's profit participation under the Management Team's rules".
+Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "calculating each team's profit participation, using Financial Advisory's profit definition and the participation percentages and reserve set elsewhere".
 
-The graph relates the capability to four other places:
+The graph relates the capability to six other places:
 
 - **Finance & Investor Relations** (Management Team), for the exchange of profit rules and allocations. The rules sit in Accounting & financial reporting (Management domain map, Decisions from review, "Who owns the profit participation rules?"); the context maps carry "profit rules ⇄ allocations" (Business Support) and "Profit participation rules out; calculated allocations back" (Management).
 - **Profit participation allocation** (Product Team, Finance), **Team budget & profit-share allocation** (Technical Team) and **Team budget & profit-share allocation** (Business Support Team), each the destination of the amount that is allocated there.
-
-The graph does not relate it to the Management Team's own profit-share allocation, although `bss:journey/profit-participation-calculation` says every team receives its figure. *Decided 11 December 2026 (fourth open register, bss4-047):* the Management Team's own share is calculated here and issued to its Team budget & profit-share allocation (`mgmt:subdomain/team-budget`); the graph edge and the context-map row are still to be added (Open questions, 8).
+- **Team budget & P&L** (Product Team, `pt:subdomain/team-budget-pl`), where the issued figure lands and Profit participation allocation reads it (bss2-021).
+- **Team budget & profit-share allocation** (Management Team, `mgmt:subdomain/team-budget`). *Decided 11 December 2026 (fourth open register, bss4-047):* the Management Team's own share is calculated here and issued to its Team budget & profit-share allocation (`mgmt:subdomain/team-budget`).
 
 ## Roles
-
-All roles are candidates from the graph; none is agreed.
 
 - **Accountable:** Profit participation calculator (`bss:role/profit-participation-calculator`). *Decided 10 December 2026 (third open register, R-01):* issuing a team's profit participation is approved by a holder of this role who is a different person from the one who calculated it.
 - **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the product-level P&L the calculation starts from. *Decided 11 December 2026 (fourth open register, R-05 A):* the Service credit financial advisor (`bss:role/service-credit-financial-advisor`) no longer contributes; its link to this capability is removed from the graph (the steward's change), and it stays accountable for Credit and refund advice only. Since P-20 the effect of a credit or refund comes through the books.
 - **On the other sides:** Financial controller (`mgmt:role/financial-controller`), named by the journey maps for the rules and the returned allocations; Profit participation steward (`pt:role/profit-participation-steward`) in a Product Team.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **deterministic**, provider **in-house**. Reason given there: "The calculation follows Management's rules in code, but each result feeds people's pay, so an accountable role approves it before issue."
 
@@ -101,8 +100,7 @@ The profit participation rules themselves are in no knowledge catalog (the Manag
 
 ## Used by
 
-- `bss:journey/new-product-economics`, "Setting up the economics of a new product", **stage 5**, "Inclusion in profit participation". By the decision of 7 December 2026 (Financial Advisory 10) this stage leaves the journey; the use is to be removed from the graph.
-- Other Business Support journeys: `bss:journey/profit-participation-calculation` (stages 3, 4 and 5), `bss:journey/profit-participation-query` (2 and 4), `bss:journey/credit-refund-financial-effect` (6), `bss:journey/product-end-economics` (5), `bss:journey/profit-rule-or-limit-change-impact` (2), `bss:journey/profit-share-allocation` (1).
+- Business Support journeys: `bss:journey/profit-participation-calculation` (stages 3, 4 and 5), `bss:journey/profit-participation-query` (2 and 4), `bss:journey/credit-refund-financial-effect` (6), `bss:journey/product-end-economics` (5), `bss:journey/profit-rule-or-limit-change-impact` (2), `bss:journey/profit-share-allocation` (1 and 2).
 - Management Team journeys: `mgmt:journey/profit-participation-determination` (2), `mgmt:journey/profit-participation-rule-change` (5), `mgmt:journey/product-financial-wind-down` (5), `mgmt:journey/profit-share-bonus-payout` (1), `mgmt:journey/mgmt-profit-share-allocation` (1).
 - Product Team journey: `pt:journey/profit-share-allocation` (2). Technical Team journey: `tech:journey/profit-share-allocation-cycle` (1).
 
@@ -125,7 +123,7 @@ Only the first was examined for this draft.
 5. **When and how often the calculation is made.** Not recorded. It rests on a view for a closed period only (Financial Advisory 1).
 6. **When the new product enters the calculation**: once it has profit (Financial Advisory 10); what counts as having profit is not recorded.
 7. **Whether a calculated allocation ever names a member.** The maps say "each team's share" (Management cross-domain contract, open question 3). Treated here as per team and not personal data; if it can name a member, it is personal data and feeds a person's pay.
-8. **Teams without a product.** The domain map says "each team's profit participation"; the Technical and Business Support Teams are funded by a share of company profits, and the graph gives no destination in the Management Team. What the calculation starts from for those teams (there is no product-level P&L) is not recorded. No context-map row carries profit participation to Business Support's own Team budget & profit-share allocation or to the Management Team's. *Decided 10 December 2026 (second confirmation cycle, Q-054):* the Technical Team's share is issued on the same event as every team's, one per team per period, under its own cross-domain contract. *Decided 10 December 2026 (third open register, P-42, R-23):* the Management Team's share is a percentage of distributable profit that the Management Team proposes yearly and the board sets; the budget steward prepares and the Financial controller supplies figures. *Decided 11 December 2026 (fourth open register, bss4-047; C5 closed):* this capability calculates that share, under the same rules as every team's, approved by a different person (R-01), confirmed by Accounting & financial reporting and issued on `profit-participation-issued` to `mgmt:subdomain/team-budget` under its own cross-domain contract; R-23's "supplies the figures" means the Financial controller's inputs and confirmation, not the arithmetic. *Decided 11 December 2026 (P-12):* the base is company-wide distributable profit for the financial year (all products' distributable profit minus corporate costs not allocated to a product), measured once before any team's participation is deducted, and paid once a year after the year-end close and the outside audit; the Business Support and Technical shares use the same base; no percentage is proposed until the first audited yearly accounts, so nothing is calculated until then (`mgmt.not-ready.management-profit-share-not-calculated` on the Management side). *Decided 11 December 2026 (fifth open register, bss5-052):* Business Support's own share is issued on the same event to its Team budget & profit-share allocation, under its own cross-domain contract; P-12 and P-08 apply. *Decided 11 December 2026 (bss5-051):* the corporate costs not allocated to a product are worked out here, from the closed books' total costs and the costs allocated to products that Accounting & financial reporting supplies on the row widened to "team and corporate books & actuals". Still open: the context-map rows to the Management Team and to Business Support's own budget. *Decided 11 December 2026 (bss4-044 A):* one event, one `events` entry per contract. *Decided 10 December 2026 (bss3-035):* a non-Product team's question about its own share is a profit participation query; the Management Team's row for it is not drawn (third open register, `FINAL-SET.md` section 8.2, R2-4.5).
+8. **Teams without a product.** The domain map says "each team's profit participation"; the Technical and Business Support Teams are funded by a share of company profits, and the graph gives no destination in the Management Team. What the calculation starts from for those teams (there is no product-level P&L) is not recorded. *Decided 10 December 2026 (second confirmation cycle, Q-054):* the Technical Team's share is issued on the same event as every team's, one per team per period, under its own cross-domain contract. *Decided 10 December 2026 (third open register, P-42, R-23):* the Management Team's share is a percentage of distributable profit that the Management Team proposes yearly and the board sets; the budget steward prepares and the Financial controller supplies figures. *Decided 11 December 2026 (fourth open register, bss4-047; C5 closed):* this capability calculates that share, under the same rules as every team's, approved by a different person (R-01), confirmed by Accounting & financial reporting and issued on `profit-participation-issued` to `mgmt:subdomain/team-budget` under its own cross-domain contract; R-23's "supplies the figures" means the Financial controller's inputs and confirmation, not the arithmetic. *Decided 11 December 2026 (P-12):* the base is company-wide distributable profit for the financial year (all products' distributable profit minus corporate costs not allocated to a product), measured once before any team's participation is deducted, and paid once a year after the year-end close and the outside audit; the Business Support and Technical shares use the same base; no percentage is proposed until the first audited yearly accounts, so nothing is calculated until then (`mgmt.not-ready.management-profit-share-not-calculated` on the Management side). *Decided 11 December 2026 (fifth open register, bss5-052):* Business Support's own share is issued on the same event to its Team budget & profit-share allocation, under its own cross-domain contract; P-12 and P-08 apply. *Decided 11 December 2026 (bss5-051):* the corporate costs not allocated to a product are worked out here, from the closed books' total costs and the costs allocated to products that Accounting & financial reporting supplies on the row widened to "team and corporate books & actuals". *Decided 11 December 2026 (bss4-044 A):* one event, one `events` entry per contract. *Decided 10 December 2026 (bss3-035):* a non-Product team's question about its own share is a profit participation query; the Management Team's row is drawn (Business Support context map, Management Team section).
 9. *Decided 10 December 2026 (third open register, P-20):* **service credits and refunds** enter through the P&L, in the period the books record them; a closed period is never reopened. *Decided 11 December 2026 (fourth open register, R-05 A):* the Service credit financial advisor no longer contributes to this capability.
 10. **Is the result recorded, and for how long?** Not stated. A figure that feeds pay is likely a company record; retention would sit with Records management & retention (`bss-data-management-security`) and no source in the RAG covers it.
 11. **Tax or accounting treatment of profit participation** (US federal and state; Canada) is not this capability's and has no source in the RAG beyond the Management notes on bonus pay. Nothing is stated here.

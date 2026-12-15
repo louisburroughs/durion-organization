@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/tmlu-negotiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/tmlu-negotiation]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -37,8 +38,6 @@ The graph relates the capability to Business Support's TMLU facilitation: "facil
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`tech:role/tmlu-steward`).
 - **Contributing:** Consensus facilitator (`tech:role/consensus-facilitator`): "Facilitation of the team's side of each negotiation".
 - **In `tech:journey/new-hire-onboarding-and-assessment`, stage 7:** TMLU steward and Business Support's TMLU facilitator (`bss:role/tmlu-facilitator`), who supports teams "without holding any TMLU record" (Business Support graph).
@@ -46,6 +45,8 @@ All candidates from the graph; none is agreed.
 The member whose TMLU is negotiated, and the colleagues the commitments affect, are Technical Team members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "A TMLU is a personal commitment negotiated between a member and the team; it needs trust and confidentiality between people."
 
@@ -59,7 +60,7 @@ One of, from the journeys that use it:
 
 ## Ends when
 
-The member and the team have negotiated the commitments of the member's TMLU, and the negotiated commitments are ready for the team's agreement. The team's agreement and the recording of the TMLU are separate capabilities, used after it in `tech:journey/first-tmlu-agreement`: [Consensus decision-making](consensus-decision-making.md) (stage 3, "Team agreement of the TMLU") and TMLU record keeping (`tech:capability/tmlu-record-keeping`, stage 4). Neither is a stage of the onboarding journey, which hands on to "Technical Team Team Management: responsibilities and TMLU journey".
+The member and the team have negotiated the commitments of the member's TMLU, and the negotiated commitments are ready for the team's agreement. The team's agreement and the recording of the TMLU are separate capabilities, used after it in `tech:journey/first-tmlu-agreement`: [Consensus decision-making](consensus-decision-making.md) (stage 3, "Agreement of those affected") and TMLU record keeping (`tech:capability/tmlu-record-keeping`, stage 4). Neither is a stage of the onboarding journey, which hands on to "Technical Team Team Management: responsibilities and TMLU journey".
 
 *Proposed:* "ready for the team's agreement" as the end point; it is the shape the two journeys give, and no source states it in one sentence.
 
@@ -90,7 +91,7 @@ The operating model's section "Accountability through the TMLU" ("Members propos
 ## Used by
 
 - `tech:journey/new-hire-onboarding-and-assessment`, "Onboarding and assessing a new hire placed in the Technical Team", stage 7, First responsibilities and TMLU.
-- Other journeys in the graph, not taken through phase 5 yet: `tech:journey/first-tmlu-agreement` (stage 2), `tech:journey/tmlu-review-cycle` (3), `tech:journey/tmlu-commitment-shortfall` (4); Business Support's `bss:journey/tmlu-establishment-for-new-member` (3). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+- Other journeys in the graph, not taken through phase 5 yet: `tech:journey/first-tmlu-agreement` (stage 2), `tech:journey/tmlu-review-cycle` (3), `tech:journey/tmlu-commitment-shortfall` (4); Business Support's `bss:journey/tmlu-establishment-for-new-member` (3) and `bss:journey/quarterly-tmlu-review` (3). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification
 
@@ -106,10 +107,10 @@ A member's TMLU, the commitments proposed and negotiated, and what is said in th
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* a placed new hire is a member only once the Technical Team admits the person by consensus. Which Membership & hiring capability records the admission is still to be named in the graph.
+1. *Closed (Talent Development 7):* a placed new hire is a member only once the Technical Team admits the person by consensus.
 2. *Closed (Talent Development 9):* the development plan is an input to the first TMLU; its goals limit the first commitments and the mentor may advise. Whether a person in development has a full TMLU from the start is not stated.
 3. **No context-map row carries Business Support's facilitation to the Technical Team yet.** Decided (Team Management 9): a row in both teams' maps; it waits for pass 2. No cross-domain contract was written.
-4. *Closed (Team Management 1, 7 December 2026):* the member and affected colleagues agree a TMLU; whole-team consensus only for a dispute. `tech:journey/first-tmlu-agreement` still has a separate "Team agreement of the TMLU" stage, which this changes (see the survey knock-on notes).
+4. *Closed (Team Management 1, 7 December 2026):* the member and affected colleagues agree a TMLU; whole-team consensus only for a dispute.
 5. *Closed (open register 2, tech2-017):* when the member and the team do not reach negotiated commitments, a dispute goes to the team's consensus and, if the team cannot settle it, follows the Technical route (Business Support's consensus facilitation, then the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03); E-0 to E-3, 10 December 2026); see Exceptions.
 6. **Where the journey's stage 7 ends.** The onboarding journey uses allocation and negotiation only; agreement and recording are in `tech:journey/first-tmlu-agreement`. The two journeys overlap at this stage.
 7. **Which law applies to a TMLU as an employment record**, and whether negotiated commitments bear on the employment agreement: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

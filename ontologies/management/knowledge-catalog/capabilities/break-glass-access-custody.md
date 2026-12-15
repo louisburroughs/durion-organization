@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/break-glass-access-custody
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/break-glass-access-custody]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who holds emergency (break-glass) access; who holds the company-wide view of key-person dependency)
@@ -34,13 +35,13 @@ Graph relations (candidates): Identity & access management, "the access policy t
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - Contributing: none recorded in the graph.
 - In this journey's stage 4 the Technical Team's TMLU steward (`tech:role/tmlu-steward`) is named beside the Workplace technology administrator. In the Management journey *Holding and using emergency access to critical accounts*, Business Support's Access administrator (registration only, no longer the use, K-13) and Security incident responder and the Product Team's Delivery engineer are named in single stages.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: emergency access to critical accounts must rest with accountable, trusted people; only its storage and logging can be automated.
 
@@ -90,12 +91,12 @@ Settled by a recorded decision:
 ## Open questions
 
 1. **Who may ask for emergency access and who authorises its use.** Decided in principle (The Board, C-17, 10 December 2026): the two-person rule (scenarios "A use of emergency access needs two people" and "Nobody authorises their own request"). Decided since (The Board, R-32, third open register, 10 December 2026): which roles ask, authorise and carry out (see Exceptions). The stage 3 gap of *Holding and using emergency access to critical accounts* can close (graph change listed in the apply-3 notes). Settled (The Board, K-13, 10 December 2026): a Workplace technology & support role, the Workplace technology administrator, carries out and records the use, not Business Support's Access administrator; this matches the graph's accountable role.
-2. **What break-glass custody does in a resignation.** The capability is used "when the holder is unavailable", and a member who resigns is available until the departure. The Technical journey lists the capability in the hand-over stage; the Management journey *Recovering technology from a leaver* has a stage "Transfer of critical accounts the leaver held alone". Whether the custody recovers the account, only checks that it is registered, or receives the access from the departing member is not recorded.
+2. **What break-glass custody does in a resignation.** The capability is used "when the holder is unavailable", and a member who resigns is available until the departure. The Technical journey lists the capability in the hand-over stage; the Management journey *Recovering technology from a leaver* has a stage "Transfer of critical accounts the leaver held alone". Whether the custody recovers the account, only checks that it is registered, or receives the access from the departing member is not recorded. On the departure the account goes into custody here first (Shared Operations 14); what custody does before the departure, while the member is available, is what stays open.
 3. **What makes an account critical** is not defined (Product Team glossary, "Critical account"). The Technical Team runs nothing in production, so its critical accounts would be tool or sandbox accounts; no source says which of those count.
 4. **Who registers a Technical Team critical account, and with what.** The Management graph relates the capability to the Product Team's DevOps only; the Technical graph relates Responsibilities & TMLUs to Workplace technology & support, and its stage "Lodging of break-glass access for critical accounts" sits in another journey. No context-map row carries the registration from any team.
 5. **Who the authorised holder is, and who names them.** In this journey the member's responsibilities are reallocated at stage 3 (Responsibility allocation, Responsibility cover planning); no source says the member taking a responsibility is thereby the authorised holder of its accounts.
-6. **The order with closing the leaver's accounts.** The Technical journey puts Joiner and leaver setup (closing accounts) and this capability in one stage; the Management leaver journey revokes access at stage 2 and transfers solely-held critical accounts at stage 3. No source says an account held alone is kept open until it is handed over.
-7. **How Access provisioning and the Privileged access register take part.** The Management journey names Business Support's Access provisioning at the hand-over to the authorised holder and its Privileged access register at registration; no context-map row links Workplace technology & support and Identity & access management for emergency access (the one row between them carries the joiner signal and the accounts created).
+6. **The order with closing the leaver's accounts.** The Technical journey puts Joiner and leaver setup (closing accounts) and this capability in one stage; the Management leaver journey revokes access at stage 2 and transfers solely-held critical accounts at stage 3. Decided (Shared Operations 14): a sole-held account goes into break-glass custody first, and no account is closed until the legal hold check clears.
+7. **How Access provisioning and the Privileged access register take part.** The Management journey names Business Support's Access provisioning at the hand-over to the authorised holder and its Privileged access register at registration; no context-map row links Workplace technology & support and Identity & access management for emergency access (the rows from Business Support carry the joiner signal and accounts created, and the privileged access register, read; none carries the hand-over to an authorised holder).
 8. **Whether a single-holder dependency found here is reported as risk.** The graph relates the capability to Enterprise risk as "destination of single-holder dependencies as risk"; no context-map row carries it, and each team manages its own key-person dependency by decision.
 9. **What "reset" means after use, and who is told of the use** (the team, Security monitoring in Business Support, Enterprise risk) is not recorded. The requesting team is told: `mgmt:event/break-glass-access-custody/emergency-access-used` goes back to its Responsibilities & TMLUs with the account id, the date and the hand-over only (fifth open register, mgmt5-008). Who else is told stays open.
 10. **A Management catalog rule for the custody decision.** The decision is recorded in the Management domain map and stated as a policy only in Business Support's catalog. Whether the Management catalog should hold its own entry is for the steward.

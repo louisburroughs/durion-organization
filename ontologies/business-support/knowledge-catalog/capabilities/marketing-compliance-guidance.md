@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/marketing-compliance-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/marketing-compliance-guidance]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -36,13 +37,13 @@ Marketing methods & training subdomain, Marketing & Analytics Enablement domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Marketing methods steward (`bss:role/marketing-methods-steward`).
 - Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): "Coverage of the advertising and consent constraints in marketing training".
-- Beside it at stage 3 of `bss:journey/marketing-method-lifecycle`, "Building in advertising, consent and privacy constraints": the Regulatory advisor (`bss:role/regulatory-advisor`, accountable for Legal constraint explanation) and the Privacy officer (`bss:role/privacy-officer`, accountable for Privacy requirements publication). They supply the constraints, and, when a constraint is new or changed, confirm what was built in: Privacy & data protection the privacy constraints, Regulatory & compliance advisory the advertising and consent constraints (decided, Marketing & Analytics Enablement 2; needs agreement from `bss-data-management-security` and `bss-legal`). They are not roles of this capability.
+- Beside it at stage 3 of `bss:journey/marketing-method-lifecycle`, "Building in advertising, consent and privacy constraints": the Regulatory advisor (`bss:role/regulatory-advisor`, accountable for Legal constraint explanation) and the Privacy officer (`bss:role/privacy-officer`, accountable for Privacy requirements publication). They supply the constraints, and, when a constraint is new or changed, confirm what was built in: the confirmation sits in Privacy & data protection (privacy constraints) and in Regulatory & compliance advisory (advertising and consent constraints) (decided, Marketing & Analytics Enablement 2; needs agreement from `bss-data-management-security` and `bss-legal`). They are not roles of this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI drafts the constraints into templates, but a role holder must approve each because errors create legal exposure; legal input comes from the Legal domain. Legal advice itself comes from a third-party expert service through Legal ([policy](../policies/legal-advice-from-third-party-expert-service.md)); this capability is in-house because it carries advice already given into methods and templates.
 
@@ -58,7 +59,7 @@ One of these, each from a journey map (candidates):
 
 ## Ends when
 
-The method or template carries the advertising, consent and privacy constraints that apply, as Legal explained them and as Privacy & data protection published them; new or changed constraints have been confirmed by Privacy & data protection (privacy) and Regulatory & compliance advisory (advertising and consent); and the Marketing methods steward has approved it, so that the check has passed and the method or template may be published, and teams' own marketing starts from a compliant pattern (graph description; `bss:journey/marketing-method-lifecycle`, outcome "A compliant marketing method or template is published"). After a change in marketing rules: the affected methods and templates stay available, flagged as carrying a superseded constraint, until the update is approved; teams using them are told and each re-checks its own material (`bss:journey/marketing-rule-change-update`, outcome; decided, Marketing & Analytics Enablement 3). They are told by the flag on the published method or template (open question 5).
+The method or template carries the advertising, consent and privacy constraints that apply, as Legal explained them and as Privacy & data protection published them; new or changed constraints have been confirmed, the confirmation sitting in Privacy & data protection (privacy constraints) and in Regulatory & compliance advisory (advertising and consent constraints); and the Marketing methods steward has approved it, so that the check has passed and the method or template may be published, and teams' own marketing starts from a compliant pattern (graph description; `bss:journey/marketing-method-lifecycle`, outcome "A compliant marketing method or template is published"). After a change in marketing rules: the affected methods and templates stay available, flagged as carrying a superseded constraint, until the update is approved; teams using them are told and each re-checks its own material (`bss:journey/marketing-rule-change-update`, outcome; decided, Marketing & Analytics Enablement 3). They are told by the flag on the published method or template (open question 5).
 
 ## Exceptions
 
@@ -71,7 +72,7 @@ Settled by recorded text:
 Settled by decision (Business Support, `decisions-steward-survey.md`):
 
 - **A condition of publication** (Marketing & Analytics Enablement 1): a new or changed method or template is published only after this check passes; an unchecked or failed one is not published.
-- **Who confirms** (Marketing & Analytics Enablement 2): the Marketing methods steward approves; Privacy & data protection confirms privacy constraints and Regulatory & compliance advisory confirms advertising and consent constraints when they are new or changed; reusing constraints already confirmed needs no second confirmation.
+- **Who confirms** (Marketing & Analytics Enablement 2): the Marketing methods steward approves; when constraints are new or changed, the confirmation sits in Privacy & data protection (privacy constraints) and in Regulatory & compliance advisory (advertising and consent constraints); reusing constraints already confirmed needs no second confirmation.
 - **A built-in rule changes** (Marketing & Analytics Enablement 3): the method or template stays available, flagged as carrying a superseded constraint; teams are told and each re-checks its own material.
 - **A team's own material** (Marketing & Analytics Enablement 8): checked by the team, in a new Product Team capability in Go-to-Market, using this guidance; never by Business Support.
 
@@ -109,17 +110,16 @@ Not settled; each is an open question:
 
 ## Evidence
 
-The RAG holds no source on advertising law, marketing-consent law (commercial email, calls or texts) or privacy law as it bears on marketing, for the US (federal or any state) or Canada. This entry therefore states no law, and no scenario names a legal requirement. See the notes' `evidence_needed`.
+The RAG holds one research note on marketing and consent (US federal, Canada federal; `bss:rag/research-note-marketing-and-consent`), evidence and not policy; it holds no source for any US state or Canadian province. This entry therefore states no law, and no scenario names a legal requirement. See the notes' `evidence_needed`.
 
 ## Open questions
 
 1. Settled (third open register, bss3-041, 10 December 2026): **how the constraints reach this subdomain.** The two existing Business Support rows are widened and no new row is added: "Regulatory & compliance advisory → Marketing methods & training" carries "explained constraints (on request)" as well as the confirmation of new or changed constraints, and "Privacy & data protection → Marketing methods & training" carries "published privacy requirements; the Privacy officer's help on request" as well as the confirmation, the same wording as the People-practice training & materials row (People Enablement 18). The privacy half travels on `bss:event/privacy-requirements-publication/privacy-requirements-published`; there is no separate hand-over message. Legal still explains only on request (Legal 6).
 2. Settled (Marketing & Analytics Enablement 1): this stage is a condition of publication.
-3. Settled (Marketing & Analytics Enablement 2): the steward approves; Privacy & data protection and Regulatory & compliance advisory confirm new or changed constraints. The confirmations cross on the rows "confirmation of new or changed constraints", widened by bss3-041 (open question 1); no cross-domain contract is written for them.
+3. Settled (Marketing & Analytics Enablement 2): the steward approves; the confirmation of new or changed constraints sits in Privacy & data protection (privacy constraints) and in Regulatory & compliance advisory (advertising and consent constraints). The confirmations cross on the rows "confirmation of new or changed constraints", widened by bss3-041 (open question 1); no cross-domain contract is written for them.
 4. No register links methods and templates to the obligations they carry, so which ones a change affects cannot be shown (gap in `bss:journey/marketing-rule-change-update`, stage 2).
-5. Settled (Marketing & Analytics Enablement 3 and 5; second open register, points confirmed, point 16): teams using a flagged method or template are told by the flag on it, on the published-once row "marketing methods, templates, training", Out to the team; `bss.undecided.template-update-notice-to-teams` is retired. The reading was confirmed by The Board (second confirmation cycle, C-11 item 6). The gap in `bss:journey/marketing-rule-change-update`, stage 4, is for the steward to close.
-6. Settled (Q-097, second confirmation cycle, 10 December 2026): a changed marketing obligation reaches this subdomain because it reads Compliance's published obligations register directly, on a new row "Compliance to Marketing methods & training" (as People-practice training & materials does, People Enablement 3; Legal 14), and a new register version arrives as the event `mgmt:event/obligations-register-publication/register-version-published` (`bss:journey/marketing-rule-change-update`, stage 1). Regulatory & compliance advisory explains a change only on request (Legal 6); there is no second channel through it. `bss.undecided.obligation-view-handover-message` is no longer raised by this capability; the answer covers only this subdomain's part of the code.
-7. Which US states, and whether Canada, the constraints must cover: the states where Durion's customers and the people its marketing reaches are located are not listed. The Board parked the list (third open register, E-01), so federal-only answers stand and state and provincial law is not checked. Advertising and marketing-consent rules (bss3-088) have no source in the RAG yet: The Board added fightspam.gc.ca and crtc.gc.ca (Canada's anti-spam law, CASL) to the research list (E-04) and accepted a research note "Marketing and consent (US federal, Canada federal)" once its sources' licence is known (E-06); none is added.
+5. Settled (Marketing & Analytics Enablement 3 and 5; second open register, points confirmed, point 16): teams using a flagged method or template are told by the flag on it, on the published-once row "marketing methods, templates, training", Out to the team; `bss.undecided.template-update-notice-to-teams` is retired. The reading was confirmed by The Board (second confirmation cycle, C-11 item 6).6. Settled (Q-097, second confirmation cycle, 10 December 2026): a changed marketing obligation reaches this subdomain because it reads Compliance's published obligations register directly, on a new row "Compliance to Marketing methods & training" (as People-practice training & materials does, People Enablement 3; Legal 14), and a new register version arrives as the event `mgmt:event/obligations-register-publication/register-version-published` (`bss:journey/marketing-rule-change-update`, stage 1). Regulatory & compliance advisory explains a change only on request (Legal 6); there is no second channel through it. `bss.undecided.obligation-view-handover-message` is no longer raised by this capability; the answer covers only this subdomain's part of the code.
+7. Which US states, and whether Canada, the constraints must cover: the states where Durion's customers and the people its marketing reaches are located are not listed. The Board parked the list (third open register, E-01), so federal-only answers stand and state and provincial law is not checked. Advertising and marketing-consent rules (bss3-088) rest on that research note at federal level only: The Board added fightspam.gc.ca and crtc.gc.ca (Canada's anti-spam law, CASL) to the research list (E-04) and accepted a research note "Marketing and consent (US federal, Canada federal)" once its sources' licence is known (E-06); it is in the RAG (`bss:rag/research-note-marketing-and-consent`).
 8. Settled (Marketing & Analytics Enablement 8): a new Product Team capability in Go-to-Market checks a team's own material, using this guidance; the capability does not exist in the Product Team graph yet (needs agreement from `pt-go-to-market`).
 9. What the "Compliance and data-use check" of a team's practice (`bss:journey/team-practice-harvest`, stage 3) does with a practice that cannot be made compliant is not recorded.
 10. Whether a constraint built in that later turns out wrong is corrected through a new release only, and what teams already using it are told, is not recorded.

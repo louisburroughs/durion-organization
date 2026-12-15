@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/rule-proposal-for-stewards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/rule-proposal-for-stewards]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Domain agent methods; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review, "Is there a method for building an ontology from a product that already exists ...?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Knowledge acquisition & practitioner research | domain agent methods | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Releasing a domain agent method)
   - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 13)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles and journeys; basis "map")
   - guidelines/product-ontology/README.md (rules 5 and 6, Established; rule 16, Proposed)
   - guidelines/product-ontology/03-knowledge-authority.md (Evidence is not policy; Four kinds of rule; Human semantic stewardship; all Established)
   - guidelines/product-ontology/07-domain-agents.md (Who may invent; Asking the steward; Proposed)
@@ -29,24 +30,24 @@ Subdomain **Domain agent methods**, in the Technical Team's **AI & Agent Enginee
 
 - **Ontology engineering methods** (Knowledge Engineering, partnership "Domain agents apply the knowledge-engineering methods"): the context map carries "Ontology engineering methods | Domain agent methods | knowledge-engineering method | Domain agents follow the knowledge-engineering lifecycle". The four kinds of rule a proposal is classified into come from that lifecycle (guide 3).
 - **Same domain** (shared kernel "Agent, tool, generator, permission mapping"): Agent-led domain research and Ambiguity detection sit beside it in Domain agent methods; *Agent tooling from methods* in Automation & agent tooling turns a published method into tooling ("agent tooling" row).
-- **Product Teams:** the method goes out on "Domain agent methods | domain agent methods | Out to the team" (Technical context map, section 4), received in **Knowledge acquisition & practitioner research** ("Into the Product Team", Product Team context map). The graph also relates this capability to **Catalog stewardship & change control** ("decision by human stewards on which proposals become accepted meaning"), which says where proposals are used, not where the method crosses: both subdomains sit in the Product Team's Product Ontology domain and may share a model (Open questions 3). Cross-domain contract: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](../contracts/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md).
+- **Product Teams:** the method goes out on "Domain agent methods | domain agent methods | Out to the team" (Technical context map, section 4), received in **Knowledge acquisition & practitioner research** ("Into the Product Team", Product Team context map). The graph also relates this capability to **Catalog stewardship & change control** ("decision by human stewards on which proposals become accepted meaning"), which says where proposals are used, not where the method crosses: both subdomains sit in the Product Team's Product Ontology domain and may share a model (second confirmation cycle, Q-055). Cross-domain contract: [`domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md`](../contracts/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods.md).
 - **External party:** AI model providers ("AI model providers | Domain agent methods | models, APIs | Two-way"), reached only through an anti-corruption layer (Technical context map, section 3). The method names no model or provider.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Agent methods engineer (`tech:role/agent-methods-engineer`): "the methods by which domain agents research, find ambiguities and propose rules for human stewards to decide".
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Fit of agent rule proposals with the ontology lifecycle and steward decisions".
-- **Named in this journey's stage 13** (`pt:journey/existing-product-ontology-build`): Catalog steward, Domain modeler and Product engineer (Product Team). The Agent methods engineer is not named in the stage (Open questions 5).
+- **Named in this journey's stage 13** (`pt:journey/existing-product-ontology-build`): Catalog steward, Domain modeler and Product engineer (Product Team), the Specification practice coach, the Agent methods engineer and the Ontology methodologist.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts how proposals are written and labelled; a role holder approves, because the method fixes where human stewards decide." The graph does not name the role holder; this entry takes the accountable role, the Agent methods engineer (Open questions 4).
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts how proposals are written and labelled; a role holder approves, because the method fixes where human stewards decide." The graph does not name the role holder; this entry takes the accountable role, the Agent methods engineer.
 
 ## Starts when
 
-- In `tech:journey/domain-agent-method-release`: stage 3, "Design of the research, ambiguity-detection and rule-proposal steps", after alignment with the knowledge-engineering lifecycle (stage 2); and stage 5, "Check that stewards, not agents, decide meaning", with Meaning approval (Product Team).
+- In `tech:journey/domain-agent-method-release`: stage 3, "Design of the research, ambiguity-detection and rule-proposal steps", after alignment with the knowledge-engineering lifecycle (stage 2); and stage 6, "Check that stewards, not agents, decide meaning", with Meaning approval (Product Team).
 - In this journey (`pt:journey/existing-product-ontology-build`), stage 13, "Classification of rules, decision records and state models": a Product Team classifying the rules found in its existing product (with Rule classification and state modeling, Model decision record, ADR and DDR practice and Reverse engineer existing product) uses the approved method for how its agents put those rules to its stewards. The Technical Team supplies the method; the team applies it.
 
 ## Ends when
@@ -68,9 +69,8 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 
 Not settled; each is an open question:
 
-- How a method version is tested for keeping proposals labelled and leaving decisions to human stewards (Open questions 1).
-- Whether a rule proposal also carries the decision behind the rule into Model decision record (Open questions 2).
-- What happens to proposals drafted under a method version that is later revised (Open questions 6).
+- Whether a rule proposal also carries the decision behind the rule into Model decision record (Open questions 1).
+- What happens to proposals drafted under a method version that is later revised (Open questions 2).
 
 ## Trial and test
 
@@ -86,7 +86,7 @@ A version of this method is tried in a tools-development sandbox (stage 4 of `te
 ## Used by
 
 - `pt:journey/existing-product-ontology-build`, "Building the ontology of an existing product", stage 13. The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `tech:journey/domain-agent-method-release` (stages 3 and 5), `tech:journey/ontology-method-development` (stage 4), `tech:journey/wrong-rule-lesson-feedback` (stage 4), `pt:journey/meaning-approval` (stage 1) and `pt:journey/initial-ontology-establishment` (stage 12).
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/domain-agent-method-release` (stages 3 and 6), `tech:journey/ontology-method-development` (stage 4), `tech:journey/wrong-rule-lesson-feedback` (stage 4), `pt:journey/meaning-approval` (stage 1) and `pt:journey/initial-ontology-establishment` (stage 12).
 
 ## Specification
 
@@ -102,11 +102,7 @@ None is needed to define the method. A team applying it may draft proposals from
 
 ## Open questions
 
-1. **Testing the method.** Decided: no separate test is defined for keeping proposals labelled and leaving decisions to human stewards; the version's sandbox trial (stage 4 of `tech:journey/domain-agent-method-release`) and the Agent methods engineer's approval are the check (open-register tech-041). `tech.undecided.proposal-labelling-check-not-defined` is no longer raised (open-register-2 CONFIRMATIONS point 16). The graph no longer carries the earlier stage 5 gap (checked 10 December 2026).
-2. **Decision behind a rule.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, this journey, stage 13). Whether a rule proposal must name where its decision is recorded depends on it. Needs agreement from `pt-product-ontology`.
-3. **Receiving subdomain.** Decided (second confirmation cycle, 10 December 2026, Q-055, agreed with `pt-product-ontology`): the method goes to Knowledge acquisition & practitioner research on the "domain agent methods" row, and no row goes to Catalog stewardship & change control; Rule classification and state modeling uses the method inside the Product Ontology domain. The graph edge to Catalog stewardship & change control stays. `tech.undecided.rule-proposal-method-receiver-not-agreed` is retired with no replacement.
-4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
-5. **Stage 13 roles.** The stage names no Technical Team role although it uses two Technical Team method capabilities beside this one.
-6. **Revision.** Whether proposals drafted under an earlier version of the method are re-checked when the method is revised is not recorded.
-7. **Drafting agents and the AI agent standards.** "Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated" (gap, this journey, stage 21). The agents that follow this method are drafting agents.
-8. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.
+1. **Decision behind a rule.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, this journey, stage 13). Whether a rule proposal must name where its decision is recorded depends on it. Needs agreement from `pt-product-ontology`.
+2. **Revision.** Whether proposals drafted under an earlier version of the method are re-checked when the method is revised is not recorded.
+3. **Drafting agents and the AI agent standards.** "Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production, is not stated" (gap, this journey, stage 21). The agents that follow this method are drafting agents.
+4. **Role question, parked:** who holds the Agent methods engineer role is a role question for the Management domain map's open questions.

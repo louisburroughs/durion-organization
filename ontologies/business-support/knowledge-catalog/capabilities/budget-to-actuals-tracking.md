@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/budget-to-actuals-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/budget-to-actuals-tracking]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -29,17 +30,17 @@ This entry is written for the journey *Setting and managing the team's operating
 
 Subdomain **Team budget & profit-share allocation**, in the Business Support Team's **Team Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map: "The team's operating budget, and allocating its agreed percentage of total company profits".
 
-The graph relates the capability to two Management Team subdomains: **Accounting & financial reporting** ("source of the team's actuals") and **Payables** ("reporting of expense and company-card spend back against the team's budget"). The Business Support context map carries one row for it, from the Management Team into Team budget & profit-share allocation: "Expense and company-card spend reported against the team's budget". The Management map shows the same row from Payables. No context-map row joins Accounting & financial reporting to this subdomain (open question 4).
+The graph relates the capability to two Management Team subdomains: **Accounting & financial reporting** ("source of the team's actuals") and **Payables** ("reporting of expense and company-card spend back against the team's budget"). The Business Support context map carries one row for it, from the Management Team into Team budget & profit-share allocation: "Expense and company-card spend reported against the team's budget". The Management map shows the same row from Payables. The context map also carries all the team's actuals from the books, from Accounting & financial reporting.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support budget steward (`bss:role/bss-budget-steward`): "preparing and tracking the Business Support Team's operating budget".
 - **Contributing:** the graph lists no contributing role for this capability.
 - **In the journey:** stage 4 names the Business Support budget steward, the Payables specialist and the Financial controller (both Management Team); stage 5 names the Business Support budget steward and the Business Support work coordinator.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Comparing spending with budget is calculation; adjusting plans on divergence is proposed by AI and approved by the team."
 
@@ -99,8 +100,8 @@ Flagged until decided. The Management Team's spend report may show which person 
 
 1. **What counts as a divergence.** No threshold, tolerance or measure is recorded, so the rule that makes spending "diverge" from the budget cannot be stated.
 2. **The period compared.** The budget period is not recorded (Operating budget management, open question 5), nor are the schedule and period of the spend report (Team spend reporting contract, open question 3).
-3. **How the team's agreed budget reaches the Management Team.** That it goes to the books as a fact the team owns is settled (steward survey, Team Management 11); no agreed message carries it yet (Team spend reporting contract, open question 2; needs agreement from `mgmt-finance-investor-relations`).
-4. **The team's actuals.** That tracking holds all actuals from the books (payroll cost, supplier, expense and card spend) is settled (steward survey, Team Management 11). Still open: the only context-map row into this subdomain is the spend report from Payables; no row carries payroll cost or supplier spend from the books, and whether payroll cost arrives aggregated or per person is not recorded.
+3. **How the team's agreed budget reaches the Management Team.** That it goes to the books as a fact the team owns is settled (steward survey, Team Management 11); the row to Accounting & financial reporting carries it; whether a contract realizes it is open (Team spend reporting contract, open question 2; needs agreement from `mgmt-finance-investor-relations`).
+4. **The team's actuals.** That tracking holds all actuals from the books (payroll cost, supplier, expense and card spend) is settled (steward survey, Team Management 11). Still open: whether payroll cost arrives aggregated or per person is not recorded.
 5. Settled; no longer open: the work plan is adjusted in Project management under the team's usual planning agreement, and the budget itself changes only by the team's consensus (steward survey, Team Management 10, 7 December 2026).
 6. **The team's own spending decisions have no capability** (journey map, gap on stage 3). Where they sit is settled: the team places its own orders and confirms its own claims and card spend against its budget, and Payables pays (steward survey, Team Management 12); the graph still names no capability for it.
 7. **Whether Financial Advisory uses this capability for other teams' spend.** `bss:journey/spend-variance-advice`, stage 1, names it beside Team spend reporting, with the gap that the context map routes spend reports into Business Support's own Team budget subdomain only. Needs agreement from `bss-financial-advisory`.

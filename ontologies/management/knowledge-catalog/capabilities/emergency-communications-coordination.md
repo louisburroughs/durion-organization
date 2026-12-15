@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/emergency-communications-coordination
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/emergency-communications-coordination]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Brand & corporate communications; Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?", "Which Management subdomain declares and coordinates an emergency?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, External parties and Other Durion teams)
   - ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach)
   - ontologies/management/domain-models/journey-map.md (Communicating during a declared emergency; Declaring and coordinating an emergency)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
@@ -33,11 +34,9 @@ Brand & corporate communications subdomain, Strategy & Governance domain, Manage
 
 Graph relations (candidates): Governance ("the disclosure policy messages must pass"); Compliance ("dealings with regulators; check of messages against obligations"); Business Support's Privacy & data protection ("preparation of breach notices"); Business Support's Security operations & incident response ("source of the facts of a security incident"); the Product Team's Customer Experience domain ("delivery of approved messages to the product's own customers"); Enterprise risk ("declaration and coordination of the emergency in which the messages are approved").
 
-The candidate capability [Corporate communications](corporate-communications.md), in the same subdomain, also states the approval of the outside message in a declared emergency (its guarantee 5). Which of the two carries it is not recorded (open question 6).
+The candidate capability [Corporate communications](corporate-communications.md), in the same subdomain, also states the approval of the outside message in a declared emergency (its guarantee 5). It is carried here only; Corporate communications' second emitter is removed (The Board, C-24).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Brand and communications steward (`mgmt:role/brand-communications-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; "Approval of emergency messages and spokesperson duty"); Governance rules steward (`mgmt:role/governance-rules-steward`; "Check of messages against the disclosure policy").
@@ -45,15 +44,17 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "In an emergency, facts are uncertain and stakes high, so a person coordinates and approves; AI drafts and tracks messages."
 
 ## Starts when
 
-Enterprise risk has declared an emergency (trigger of `mgmt:journey/emergency-communications`; context-map row "Declared emergencies"). In this journey: the breach is part of a declared emergency and notices to authorities and individuals are being prepared (stage 4).
+Enterprise risk has declared an emergency (trigger of `mgmt:journey/emergency-communications`; context-map row "Declared emergencies"). In this journey: the breach is part of a declared emergency and public messages about it are to be approved (stage 4); breach notices are approved in Privacy & data protection (Data Management & Security 7).
 
 ## Ends when
 
-Approved messages have reached every outside audience that needed them, and the record of what was said is kept for the review (outcome of `mgmt:journey/emergency-communications`, candidate). In this journey, the notices approved here go on to delivery (stage 5); who delivers a notice to an authority is open (open question 2).
+Approved messages have reached every outside audience that needed them, and the record of what was said is kept for the review (outcome of `mgmt:journey/emergency-communications`, candidate). In this journey, the public messages approved here go on to delivery (stage 5); notices to authorities go on the Data protection authorities row, not through this capability (Data Management & Security 7).
 
 ## Exceptions
 
@@ -66,10 +67,7 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- The breach is not part of a declared emergency: who approves the notice is not decided (gap at stage 4 of this journey).
-- A notice to an authority: whether it is an outside message approved here, or a dealing with regulators that sits in Compliance.
 - The approver withholds a message, or a message released turns out to be wrong.
-- A Product Team needs to adapt the approved message for its customers.
 
 ## Rules it depends on
 
@@ -102,7 +100,7 @@ The messages approved here are wording for an audience. A notice to affected ind
 2. Settled (Data Management & Security 7): notices to authorities go on the Data protection authorities row, not through this capability.
 3. Who approves: the Brand and communications steward or the Chief executive officer (both named at stage 4 of `mgmt:journey/emergency-communications`; graph). A role question; none is agreed.
 4. **No row brings the inputs.** The facts of a security incident and the prepared breach notices reach Brand & corporate communications on no context-map row (the only row in is "Declared emergencies" from Enterprise risk); the messages go to Compliance's check and come back on no row; and no external-party row names the public, the press or authorities for Brand & corporate communications.
-5. How the two halves of the disclosure gate combine, and in which order with the approval (the emergency journey puts the check, stage 3, before the approval, stage 4).
+5. *Settled in part* (Strategy & Governance 10): there is one gate with one decision, Compliance's check an input. Still open: in which order the gate and the approval come (the emergency journey puts the check, stage 3, before the approval, stage 4).
 6. **Overlap with Corporate communications.** *Settled* (The Board, second confirmation cycle, C-24; Q-141): emergency messages are emitted here only; Corporate communications' second emitter is removed, and `pt:capability/incident-intake-and-reporting` delivers the message.
 7. *Settled* (Strategy & Governance 10; Confirmation 16 of the second open register, 10 December 2026): the approved outside message governs; a Product Team delivers it as approved and brings a change back as a new draft. `mgmt.undecided.emergency-message-adaptation` is retired.
 8. How a released emergency message is corrected or withdrawn as facts change; what the record kept for the review holds, who reads it and how long it is kept; no capability names the post-emergency review on the Management side (gap at stage 6 of `mgmt:journey/emergency-communications`).

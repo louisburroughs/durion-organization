@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/quarterly-tmlu-review-facilitation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/quarterly-tmlu-review-facilitation]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/contract/tmlu-review, bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/business-support/domain-models/decisions-steward-survey.md (bss-065), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008)]
 ---
@@ -17,12 +18,12 @@ TMLU facilitation, in the Coaching & Advice domain of the Business Support Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/tmlu-facilitator`.
 - Contributing: none recorded on the capability. The journey lists, beside the facilitator, the team's own role for its TMLUs: `pt:role/tmlu-steward` (stages 1 and 2), `tech:role/tmlu-steward` and `bss:role/bss-tmlu-record-keeper` (stage 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, with **deterministic** as a secondary mode; **in-house**. "Review reminders and agendas are programmable; a person supports the conversation where commitments are examined."
 
@@ -32,11 +33,11 @@ So reminders and an agenda may be prepared by a program or with AI; the review c
 
 A team asks for support with the review of a member's TMLU. It is a service the team requests (context map, section 4: "Every interface is a service they request or a published constraint with help to meet it"; Product Teams, "TMLU facilitation | TMLU negotiation & reviews | Two-way").
 
-In `bss:journey/quarterly-tmlu-review` the trigger is "A quarterly TMLU review is due". The domain map names "the quarterly reviews" in TMLU facilitation; the operating model (a working draft) proposes "quarterly reviews" as an implementation. The review interval stays Governance's procedure content; it is not recorded (open question 2). TMLU facilitation holds a team's review dates only when the team asks, to send it reminders (steward survey, Coaching & Advice 7). How the request reaches TMLU facilitation is open (open question 1).
+In `bss:journey/quarterly-tmlu-review` the trigger is "A quarterly TMLU review is due". The domain map names "the quarterly reviews" in TMLU facilitation; the operating model (a working draft) proposes "quarterly reviews" as an implementation. The review interval stays Governance's procedure content; it is not recorded (open question 2). TMLU facilitation holds a team's review dates only when the team asks, to send it reminders (steward survey, Coaching & Advice 7). The request reaches TMLU facilitation through Service request intake (steward survey, Coaching & Advice 4).
 
 ## Ends when
 
-The review the team asked to have supported has been held, and the member and the team have their own result: the TMLU confirmed, or a revision needed (`pt:catalog/contract/tmlu-review`, guarantee 1). A revision is renegotiated in the team (stage 3, with `bss:capability/tmlu-commitment-negotiation-support` if the team asks) and recorded by the team (stage 5). For a Business Support Team member, that renegotiation needs the consensus of the member and the team, and if they cannot agree goes to facilitation by a Coaching & Advice member who steps outside the debate, then Governance, then back to the team (first open register, bss-118); every other team follows conflict 20 (agreement of those affected; whole-team consensus only for a dispute). Both rules stand (Board answer 8, open register 2, tech2-017). Business Support holds no TMLU record and no record of the review.
+The review the team asked to have supported has been held, and the member and the team have their own result: the TMLU confirmed, or a revision needed (`pt:catalog/contract/tmlu-review`, guarantee 1). A revision is renegotiated in the team (stage 3, with `bss:capability/tmlu-commitment-negotiation-support` if the team asks) and recorded by the team (stage 5). For a Business Support Team member, that renegotiation needs the consensus of the member and the team, and if they cannot agree goes to facilitation by a Coaching & Advice member who steps outside the debate, then the Management Team for a decision, which cannot set the member's TMLU (first open register, bss-118; route after facilitation superseded by The Board, E-0 to E-2 and K-05, 10 December 2026); every other team follows conflict 20 (agreement of those affected; whole-team consensus only for a dispute). Both rules stand (Board answer 8, open register 2, tech2-017). Business Support holds no TMLU record and no record of the review.
 
 ## Exceptions
 
@@ -80,7 +81,7 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. How a request for TMLU facilitation arrives, and what intake may record of it (`bss.undecided.confidential-request-record`). Same question as `bss:catalog/capability/tmlu-commitment-negotiation-support`, open question 1.
+1. Partly closed (steward survey, Coaching & Advice 4): a request arrives through Service request intake. What intake may record of it is open (`bss.undecided.confidential-request-record`). Same question as `bss:catalog/capability/tmlu-commitment-negotiation-support`, open question 1.
 2. What the TMLU procedures require of a review: its interval (the domain map and the operating model say "quarterly"; no procedure states it or from when a quarter runs), who takes part and how a result is reached. The interval stays Governance's procedure content (steward survey, Coaching & Advice 7). Needs agreement from `mgmt-strategy-governance`. A reminder is sent only on dates the team has given.
 3. Closed (steward survey, Coaching & Advice 7): TMLU facilitation holds a team's review dates only when the team asks, to send reminders.
 4. Closed (decisions row bss-065; open register 2, bss2-008): the context-map rows carry TMLU facilitation to the Business Support Team's own Responsibilities & TMLUs (Coaching & Advice 6) and to the Technical and Management Teams' Responsibilities & TMLUs, advice only and no approval; Management Team members have TMLUs agreed by consensus (Coaching & Advice 13). The wording of the Technical and Management rows names needs identification, procedure guidance and commitment-negotiation support, not reviews; that wording is the cartographer's.

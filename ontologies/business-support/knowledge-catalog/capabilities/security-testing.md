@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/security-testing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/security-testing]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/security-risk-assessment, bss:catalog/policy/procurement-advice-is-advisory, mgmt:catalog/policy/corporate-buying-sits-in-procurement, mgmt:catalog/capability/certification-and-external-audits, mgmt:catalog/capability/control-testing]
 ---
@@ -21,14 +22,14 @@ Findings pass to Security operations & incident response inside the Data Managem
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security risk architect (`bss:role/security-risk-architect`).
 - Contributing: Security incident responder (`bss:role/security-incident-responder`), "tracking of the findings alongside known vulnerabilities".
 - Beside it at stage 3 of the certification journey: the Compliance officer (`mgmt:role/compliance-officer`, control testing) and the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - In `bss:journey/security-testing-cycle`: the Team purchasing coordinator (Product Team) at scoping and arrangement (stage 1); the Product engineer (Product Team) and the Workplace technology administrator (Management Team) fix findings (stage 4).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Independent testing needs an outside tester; a Durion role approves scope and the rated findings passed to the owning team." The outside tester does the test; Durion's part is scoping, the hand-over, rating and approval. The tester's terms are translated at the edge, as for every external party (Business Support context map, section 3).
 
@@ -50,12 +51,12 @@ Settled by a recorded source:
 - **Testing fixes nothing.** Fixing a finding sits with the owning team: the Product Team's product engineering, or the Management Team's Workplace technology & support for the corporation's own systems (`bss:journey/security-testing-cycle`, stage 4; graph `relates_to` edges).
 - **Testing buys nothing.** A Product Team places its own orders ([policy](../policies/procurement-advice-is-advisory.md)); buying for the corporation sits in Procurement ([Management policy](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)). Who buys a test is not decided (open question 2).
 - **The tester's terms do not become Business Support's model**: every external interface goes through an anti-corruption layer (Business Support context map, section 3).
+- A finding that is not fixed is accepted only by the owning team, within the risk appetite and where the policy allows, in writing and time-limited, recorded in Security policy & risk; nobody accepts above appetite (Data Management & Security 11).
 
 Not settled; each is an open question:
 
 - Who buys the test (gap in `bss:journey/security-testing-cycle`, stage 1).
 - The rating scale (gap in `bss:journey/security-risk-assessment-cycle`, stage 3).
-- Who accepts a finding that is not fixed. The journey outcome says owners "have fixed or accepted them"; who may accept is not decided.
 
 ## Rules it depends on
 
@@ -86,11 +87,11 @@ Nothing in the Business Support or Management RAG covers security testing or wha
 ## Open questions
 
 1. **No context-map row carries a test request, the rated findings or a readiness result** between Security policy & risk and a Product Team, the Technical Team, or the Management Team's Compliance, Standards or Workplace technology & support. In the certification journey, the result reaches the readiness assessment and the external audit by no agreed message.
-2. **Who buys a test**: the product's team, Business Support's own budget, or the Management Team for corporate systems and for certification readiness (gap in `bss:journey/security-testing-cycle`, stage 1). Who signs the engagement is tied to the delegated signature limits, which are not defined.
+2. **Who buys a test**: the product's team, Business Support's own budget, or the Management Team for corporate systems and for certification readiness (gap in `bss:journey/security-testing-cycle`, stage 1). Who signs the engagement is tied to the delegated limits (P-31: relative to the team's yearly budget; the dollar cap is set by the Management Team, K-18).
 3. **What a certification standard requires of security testing**, and whether the readiness scope is set by Standards, Compliance or Security policy & risk. No certification standard is in the RAG; which certifications Durion seeks is not recorded (`mgmt:catalog/capability/certification-and-external-audits`, open questions 1 and 7).
 4. **No external-party row for outside security testers** (gap in `bss:journey/security-testing-cycle`, stage 2). The only security external party, "Security vendors & incident responders", connects to Security operations & incident response for monitoring and incident response.
 5. **The rating scale is not defined** (shared with Security risk assessment, open question 4), so findings cannot be rated today.
-6. **Who accepts a finding that is not fixed**, and what follows when an owning team does not fix it.
+6. **What follows when an owning team neither fixes nor accepts a finding.**
 7. **How security testing and the Management Team's control testing divide readiness work** at stage 3: no source orders them or says whether one feeds the other.
 8. **Whether findings may contain personal data** (for example data a tester reached during a test). Assumed not; to be reviewed in Privacy & data protection.
 9. **What the outside tester may be given** (access to systems, data, credentials) and under which terms: access follows the access policy, which is not written (`bss:catalog/policy/access-follows-access-policy`, open question 1).

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/member-tmlu-record-keeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/member-tmlu-record-keeping]
 sources:
   - ontologies/management/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs; Decisions from review, "Who owns the TMLU procedures?", "How far do legal holds and the retention schedule reach?"; open question 2)
@@ -28,7 +29,7 @@ sources:
 
 Keeping the Management Team's own Team Member Letter of Understanding (TMLU) records current and held in the team, and carrying out the retention schedule and any legal hold on them. Candidate capability added by The Board's confirmation of open register item bss-035 (9 December 2026), with the other three teams' TMLU record keeping as its model.
 
-Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13), a record-keeping capability sitting in Responsibilities & TMLUs. The earlier condition of ratification is met and `mgmt.undecided.management-tmlu-not-ratified` is no longer raised here (second confirmation cycle, Q-001, 10 December 2026). Nothing here is agreed until its steward approves it.
+Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13), a record-keeping capability sitting in Responsibilities & TMLUs. The earlier condition of ratification is met and `mgmt.undecided.management-tmlu-not-ratified` is no longer raised here (second confirmation cycle, Q-001, 10 December 2026).
 
 ## Where it sits
 
@@ -45,6 +46,8 @@ Accountable role confirmed by The Board on 9 December 2026 (point 26).
 - The member whose TMLU it is and the affected colleagues act in person; the graph has no role for a member as such.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Decided by The Board on 9 December 2026 (bss-035): mode **deterministic**, with secondary mode **ai-led-human-approved**; provider **in-house**. Storing, versioning, access, retention and legal hold are rule-driven. The secondary mode covers the one step where AI leads: preparing, from the retention schedule, the list of records that may be disposed of, which a person approves before anything is disposed of. The record holds the agreements the member and the team reached, in the team's own records; other capabilities learn only a fact about a record.
 

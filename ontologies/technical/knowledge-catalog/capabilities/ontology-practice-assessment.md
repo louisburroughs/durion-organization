@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/ontology-practice-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ontology-practice-assessment]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, secondary mode, mode reason, accountable and contributing roles, and its relations to tech:subdomain/ontology-quality-validation-tooling and pt:subdomain/domain-modeling-context-mapping; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, secondary mode, mode reason, accountable and contributing roles, and its relations to tech:subdomain/ontology-quality-validation-tooling and pt:subdomain/domain-modeling-context-mapping)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, "Each Product Team remains accountable for its own ontology"; Ontology engineering methods; Ontology quality & validation tooling; purpose, "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (section 1, row "quality criteria"; section 2, Knowledge Engineering shared kernel and "Knowledge Engineering → Product Teams, Open host service"; section 4, "Ontology engineering methods | ontology methods, coaching | Out to the team")
   - ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method, stage 1; Assessing the ontology practice across products, stages 1 to 4 and the gap at stage 1; Revising the product-ontology guidelines, stage 1; Coaching a Product Team on its ontology, stage 5; Learning from a rule found wrong, stage 2 and its gap)
@@ -34,13 +35,13 @@ The graph relates the capability to two subdomains:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Ontology methodologist (`tech:role/ontology-methodologist`).
 - **Contributing:** Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`): "Coverage, freshness and consistency measurements as assessment input".
 - Named with it in the journeys: the Innovation disseminator (`tech:role/innovation-disseminator`) and the Innovation liaison (Product Team) at stage 1 of *Developing an ontology engineering method*; the Agent methods engineer (`tech:role/agent-methods-engineer`) at stage 2 of *Learning from a rule found wrong*.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Tooling gathers the measurements and AI drafts the assessment; a role holder judges which gaps justify changing the methods." So the inputs are gathered by plain tooling, an AI agent drafts a **practice assessment** (*Proposed* name), and it stands, and is used as input to revising the methods, only once a person holding the Ontology methodologist role has approved it.
 
@@ -88,7 +89,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/ontology-practice-assessment.md`](../contracts/ontology-practice-assessment.md) (draft). No cross-domain contract: no context-map row carries anything into or out of this capability across a domain boundary (Open questions 1 and 4).
+[`../contracts/ontology-practice-assessment.md`](../contracts/ontology-practice-assessment.md) (draft). No cross-domain contract: shared results reach it on the two-way row "ontology validation tooling", whose contract belongs to Ontology quality & validation tooling (Open questions 1 and 4).
 
 ## Personal data
 
@@ -96,11 +97,10 @@ None intended. The assessment concerns methods and the practice, not members; it
 
 ## Open questions
 
-1. **Results from Product Teams.** Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions). Both context maps still show that row one way; the return message is to be added. The graph's relation to Domain modeling & context mapping ("reports on the working of the methods") now has no row of its own; whether it should point to Catalog stewardship & change control is for the graph (review notes). Needs agreement from `pt-product-ontology` on the Product Team side.
+1. **Results from Product Teams.** Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions). The graph's relation to Domain modeling & context mapping ("reports on the working of the methods") now has no row of its own; whether it should point to Catalog stewardship & change control is for the graph (review notes). Needs agreement from `pt-product-ontology` on the Product Team side.
 2. **What the measurements mean.** Settled for coverage (Experimentation & Innovation 9): a coverage measurement states both domain coverage and guide 6 completeness, so `tech.undecided.coverage-meaning-not-agreed` is no longer raised (open-register-2 `CONFIRMATIONS.md` point 16). Still open: no quality criteria are written (`tech.undecided.consistency-criteria-not-defined`); no finding is read against an assumed criterion.
 3. **Method lessons.** What a lesson from coaching may hold of the team's ontology is not agreed (`tech.undecided.coaching-lessons-content-not-agreed`); whether lessons reach the assessment as an input "no rule says how" (`tech:catalog/contract/ontology-method-coaching`, open question 4).
 4. **Crossing domains inside the Technical Team.** Stated tooling needs come from Packaging & dissemination (Experimentation & Innovation), and findings go to the team's plan (Project management, Team Management) and the research agenda (Technology research & experiments) in `tech:journey/ontology-practice-assessment`, stage 4. No context-map row carries any of them to or from Ontology engineering methods (new code `tech.undecided.practice-assessment-route-not-agreed`).
 5. **When it runs.** The review point "in the Technical Team's work plan" has no set interval or occasion; *Proposed:* it is set in Team work planning. No time limit is stated here.
 6. **Root-cause analysis.** *Learning from a rule found wrong*, stage 2: "No capability names this root-cause step; whether the team shares the case is the Product Team's choice." Whether that analysis is part of this capability is not decided.
-7. **Retiring a method.** An assessment may find a method superseded; no capability covers retiring it (gap, `tech:journey/ontology-method-development`, stage 8).
 8. **Role question, parked:** who holds the Ontology methodologist role belongs in the Management domain map's open questions.

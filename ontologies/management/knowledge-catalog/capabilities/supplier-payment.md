@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/supplier-payment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/supplier-payment]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables; Shared Operations, Procurement; Decisions from review, "Who runs workplace technology and buys for the corporation?"; Responsibilities confirmed in review)
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/contract/procurement-to-payables-purchases-for-payment
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
@@ -26,16 +27,16 @@ Pays suppliers for the corporation's own purchases within the scheduled payment 
 
 ## Where it sits
 
-Payables subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Buying for the corporation sits in Procurement (Shared Operations), which passes each purchase on for payment; the supplier's invoice is received and matched in another capability of Payables (`mgmt:capability/supplier-invoice-processing`, no entry yet); payment runs are scheduled and approved in Capital planning ([Payment run planning](payment-run-planning.md)); every payment is recorded in Accounting & financial reporting ([Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md)). A purchase a Product Team made within its limits is paid through [Team purchase payment](team-purchase-payment.md).
+Payables subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Buying for the corporation sits in Procurement (Shared Operations), which passes each purchase on for payment; the supplier's invoice is received and matched in another capability of Payables ([Supplier invoice processing](supplier-invoice-processing.md)); payment runs are scheduled and approved in Capital planning ([Payment run planning](payment-run-planning.md)); every payment is recorded in Accounting & financial reporting ([Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md)). A purchase a Product Team made within its limits is paid through [Team purchase payment](team-purchase-payment.md).
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Payables specialist (`mgmt:role/payables-specialist`).
-- Contributing: Treasurer (scheduling and release of the payment runs); Corporate buyer (confirmation of the corporation's orders behind the invoices).
+- Contributing: Corporate buyer (confirmation of the corporation's orders behind the invoices).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: matched invoices are paid and recorded by rule inside a payment run that a role holder has already approved.
 
@@ -56,12 +57,12 @@ Settled by a map, a decision or a catalog entry:
 - Nothing is paid outside a payment run a role holder has approved ([Payment run planning](payment-run-planning.md), guarantee 2; context map: "Payments are made within the cash plan").
 - Paying places or changes no order: buying for the corporation sits in Procurement ([Buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md)).
 - A Product Team's own purchase is not paid here; it reaches Payables on its own context-map row and is paid through [Team purchase payment](team-purchase-payment.md).
+- A purchase that has not cleared the security, privacy and sanctions checks is not paid (Finance & Investor Relations other 18).
+- The requester confirms that what was bought was received before payment (Shared Operations 9).
 
 Not settled; each is an open question:
 
 - Whether the bank mandate needs two authorizations for a release. The release itself sits in Treasury controls administration, and whoever pays neither scheduled nor released the run (Finance & Investor Relations 4, 7 December 2026).
-- Settled: a purchase that has not cleared the security, privacy and sanctions checks is not paid (Finance & Investor Relations other 18).
-- Whether anyone confirms that what was bought was received before payment (gap in *Paying a supplier invoice*, stage 3).
 - The payments due do not fit within the cash plan, so a supplier waits; which payments wait is open in payment run planning.
 - The bank does not confirm a payment, or a payment is returned.
 - A payment made in error or twice, and its recovery.
@@ -99,7 +100,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Release: settled.** Treasury controls administration releases the run; the role that pays is separate from scheduling and release (Finance & Investor Relations 4). The graph's contributor "Treasurer (scheduling and release of the payment runs)" now spans two capabilities that need separate roles; whether the Treasurer may also be a caller here is a role question. Whether two authorizations are needed is Governance's to record.
+1. **Release: settled.** Treasury controls administration releases the run; the role that pays is separate from scheduling and release (Finance & Investor Relations 4). Whether two authorizations are needed is Governance's to record.
 2. **Receipt before payment: settled** (Shared Operations 9). The requester confirms receipt before payment, and invoice matching stays in Payables. The graph's Corporate buyer contribution ("confirmation of the corporation's orders behind the invoices") is not the same fact. Payment records go to Procurement's spend overview (Shared Operations 8).
 3. How this capability and supplier invoice processing divide the work: the journey *Managing cash and releasing payment runs* uses this capability, not invoice processing, to assemble the payments due, so the contract takes the matched invoice as an input and supplies the payment due. Whether that is right is not stated in the sources.
 4. Whether the payments due reach a run as totals or payment by payment (payment run planning entry, open question 7).

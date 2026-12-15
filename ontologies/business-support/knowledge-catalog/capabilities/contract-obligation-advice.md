@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/contract-obligation-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/contract-obligation-advice]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/capability/contract-ending-and-transfer-support, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)", "ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-042)"]
 ---
@@ -19,13 +20,13 @@ Contract support, in the Legal domain of the Business Support Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract counsel (`bss:role/contract-counsel`).
 - Contributing: Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Vendor contract questions routed to contract support".
 - Other teams, from the graph: the Product Team's Sales & customer contracts holds "the register of signed customer contracts, which records the service levels promised"; its Customer success & accounts takes the "decision on the service credit or refund within the team pricing limit"; its Purchasing & outside services asks "what a signed vendor contract requires"; the Management Team's Revenue collection & billing operations issues "the credit or refund through central billing"; Pricing, budgeting & expense advisory (Business Support) advises "on the financial effect of the same service credit or refund".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Reading what a contract obliges is legal advice from the outside service; a role holder approves it before a team acts." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
@@ -99,4 +100,4 @@ The RAG holds no source on how a contract is read, on notice, termination, assig
 8. "Advice, never approval" rests on the context map's design principle and no catalog rule; whether a policy for Legal like "Financial advice is advisory" is wanted is not decided.
 9. Whether the written advice is kept, where and for how long, and whether it is protected from disclosure when passed on by a role that is not a lawyer (no source in the RAG; US states first, then Canada).
 10. *Closed by Legal 7:* the matter passes whole to Disputes & claims, and Contract support continues only as dispute case support. The two Management claim journeys that use this capability at stage 2 are listed for the graph. *Answered by The Board (R-07, bss3-075, third open register):* the Regulatory advisor is named at stage 6 of `mgmt:journey/lawsuit-defence`; the Contract counsel contributes only where the claim concerns a contract.
-11. Legal 8 widens this capability to customer renewals; the graph description ("Advises a team on what a signed contract obliges ...") does not yet say so, and no context-map row carries renewal advice to Sales & customer contracts or Renewal management.
+11. Legal 8 widens this capability to customer renewals, and the graph description and domain map say so. No context-map row carries renewal advice to Sales & customer contracts or Renewal management.

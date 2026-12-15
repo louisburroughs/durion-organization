@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-continuity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-continuity-planning]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -37,13 +38,13 @@ The graph gives the capability no edge to another subdomain. Two context-map row
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Continuity steward (`pt:role/continuity-steward`).
 - **Contributing:** Site reliability engineer (`pt:role/site-reliability-engineer`; operational continuity input to the plan); Team purchasing coordinator (`pt:role/team-purchasing-coordinator`; continuity of the team's vendor arrangements).
 - **In the journeys, from other roles:** Work coordinator (`pt:role/work-coordinator`; planning of the handover and of a decided action); Consensus facilitator (team agreement and record, `pt:journey/product-health-and-continuity-review`, stage 5); Team governance liaison (`pt:role/team-governance-liaison`; the report to the Management Team that the team cannot run the product).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Plans rest on members' own intentions and circumstances, which they must discuss and agree; AI helps draft and check coverage."
 
@@ -105,10 +106,10 @@ Settled (open register, pt-111, Board choice, option B): Reliability monitoring 
 
 ## Open questions
 
-1. *Settled (Product Evolution 14):* the plan of a transfer is part of this capability. Stage 1 of `pt:journey/product-transfer` still uses Product handover too (graph change listed in the survey knock-on notes).
+1. *Settled (Product Evolution 14):* the plan of a transfer is part of this capability.
 2. **What a continuity plan holds.** No source lists its parts, says how often it is brought up to date or defines "successful". The inputs named by the roles and journeys are product health, the agreed key dependency findings, operational continuity, vendor arrangements and, in a long absence, the cover plan.
 3. **Members' intentions and circumstances.** The graph says plans rest on them. What may be written down, who in the team may see it and how long it is kept are not recorded, and they are personal data. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian law requires for employee personal information of this kind.
 4. **How the plan is agreed.** *Settled (Product Evolution 1; the consensus-failure route):* the Continuity steward updates the plan alone; the periodic review needs the team's consensus. When the members cannot agree at a review, the earlier plan stays and the matter follows the route every team decision follows when consensus fails: Business Support's consensus facilitation, then the Management Team's decision, which binds the team once the team and facilitation have both failed (K-03); the team never sends the matter to the board of directors itself (third open register, escalation path E-0 to E-3, `open-register-3/REVISIT.md`, 10 December 2026, superseding the earlier route in Strategy & Governance 6 and 7 and open register 2, confirmation 16).
-5. **No agreed message carries the plan's inputs or outputs** except "product health": the agreed key dependency findings stay inside the subdomain, but operational input (SRE), vendor arrangements (Purchasing & outside services), the cover plan (Responsibilities & TMLUs), the planned work (Project management) and the report to the Management Team that the team cannot run its product have no context-map row.
+5. **No agreed message carries the plan's inputs or outputs** except "product health": the agreed key dependency findings stay inside the subdomain, but vendor arrangements (Purchasing & outside services), the cover plan (Responsibilities & TMLUs), the planned work (Project management) and the report to the Management Team that the team cannot run its product have no context-map row.
 6. **Who plans when most members have left** (journey gap; the same question as Product handover's open question 3).
 7. **Role question, parked:** who holds the Continuity steward role is a role question for the Management domain map's open questions.

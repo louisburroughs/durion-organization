@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/workplace-health-and-safety
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/workplace-health-and-safety]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Organizational well-being; Risk & Compliance, Compliance; Decisions from review, "Who owns workplace health and safety?", "Where does a team member's long absence sit?", "Who leads when a government agency opens an inquiry or audit?")
@@ -33,13 +34,13 @@ From the graph's `relates_to` edges: Compliance tracks the health and safety obl
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
 - Contributing: none recorded in the graph.
 - In the journeys: the Payroll and benefits administrator and the Workplace technology administrator at the return to work (`mgmt:journey/long-absence`, stage 6); the Enterprise risk officer at support for the person after a report (`mgmt:journey/health-and-safety-report`, stage 2); the Compliance officer at preparation for an inspection (`mgmt:journey/regulatory-inspection`, stage 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: report intake and tracking are programmable; following up hazards, injuries and illness needs a person's judgement and care.
 

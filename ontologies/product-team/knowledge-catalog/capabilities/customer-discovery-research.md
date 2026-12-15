@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-discovery-research
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-discovery-research]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -27,14 +28,14 @@ Customer feedback & discovery subdomain, Customer Experience domain, Product Tea
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Customer insight steward (`pt:role/customer-insight-steward`).
 - Contributing: Product designer (`pt:role/product-designer`: use of discovery findings as design input); Practitioner researcher (`pt:role/practitioner-researcher`: turning of discovery findings into ontology evidence).
 - In `pt:journey/new-product-proposal`, stage 2, the Customer insight steward works beside the Venture proposer and the Product marketer; the graph gives neither of those two roles an edge to this capability.
 - In `pt:journey/customer-discovery-research`, stage 2, Business Support's Privacy officer (`bss:role/privacy-officer`) is named; the graph gives that role no edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: interviews and observation depend on rapport and on probing what customers leave unsaid; AI helps plan, run surveys and analyse.
 

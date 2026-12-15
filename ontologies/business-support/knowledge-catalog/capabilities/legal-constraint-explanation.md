@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/legal-constraint-explanation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/legal-constraint-explanation]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)"]
 ---
@@ -17,12 +18,12 @@ Regulatory & compliance advisory, in the Legal domain of the Business Support Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Regulatory advisor (`bss:role/regulatory-advisor`), whose description is "explaining the legal constraints that apply to a team's work and designing compliant alternatives with the team, without holding a veto".
 - Contributing: none recorded on the capability. In `bss:journey/framework-or-law-change-realignment`, stage 2, the People-practice trainer (`bss:role/people-practice-trainer`) and the Candidate screener (`bss:role/candidate-screener`) appear beside it as the roles whose materials and screening steps are assessed.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Saying which legal constraints apply is legal advice from the outside service; a role holder reviews and passes it to the team." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 
@@ -42,19 +43,19 @@ The team that asked has been told which legal constraints apply and why, in an e
 
 Settled by a recorded source:
 
-- **The explanation is not a veto and not an approval.** The accountable role holds no veto (graph), and the Business Support Team enables rather than gates. A legal obligation is one of the constraints a team must accept as it is, and it comes "with an explanation and help to meet them" (context map, design principle 2). Where the team's preferred path is blocked, the help is compliant-path design (`bss:capability/compliant-path-design`, no catalog entry yet).
+- **The explanation is not a veto and not an approval.** The accountable role holds no veto (graph), and the Business Support Team enables rather than gates. A legal obligation is one of the constraints a team must accept as it is, and it comes "with an explanation and help to meet them" (context map, design principle 2). Where the team's preferred path is blocked, the help is compliant-path design ([Compliant-path design](compliant-path-design.md)).
 - **A jurisdiction that is not known is left open, not chosen.** The US states where Durion's people and customers are located are not listed, so an explanation that depends on the state names that as an open point (gap in `bss:journey/compliant-path-design`, stage 2; repository jurisdiction convention in `CLAUDE.md`).
 - **This capability changes nothing but the team's knowledge.** Training, materials and screening guides are changed in People-practice training & materials and Candidate screening support (journey stage 3), contracts in Contract support, privacy requirements in Privacy & data protection.
 - **Disputes and litigation** are owned by the Management Team's Disputes & claims; Legal advises and supports the case (domain map, Decisions from review).
 - **On request only; nothing waits for it** (People Enablement 3; Team Management 2). A revision of the people-practice materials does not wait for an explanation, and screening does not wait unless the screening role is unsure.
 - **Confirming a method's constraints is not approving the method** (Marketing & Analytics Enablement 2). Regulatory & compliance advisory confirms new or changed advertising and consent constraints; Privacy & data protection confirms privacy constraints; the method steward approves; reused confirmed constraints need no second confirmation.
 - **Not widened to financing documents, and no capability added** (open register, bss-120, confirmed 9 December 2026). This capability stays framed for a team's own work. Legal's contribution to a financing is limited to explaining Durion-side constraints (what a contract obliges, a compliant path), on request, through the existing row to Finance & Investor Relations, whose wording becomes "legal constraint explanation for a financing, on request" instead of "legal advice on financing documents". Legal does not draft financing documents (bss-119). Securities-offering law and which state's rules apply are evidence still needed (bss-111), not stated here.
+- **A reserved matter is referred by the team, not escalated** (Q-046; bss3-039; bss4-049): the team refers it to `mgmt:capability/obligations-register-publication`; Legal makes no referral and keeps no gate.
 
 Not settled; each is an open question:
 
 - The outside service cannot deliver, or delivers late.
 - The Regulatory advisor does not accept what the service returns.
-- The constraint turns out to be a matter reserved to the Management Team (`bss:journey/compliant-path-design`, stage 6, refers it; no rule says when).
 - The team disagrees with the explanation.
 
 ## Rules it depends on

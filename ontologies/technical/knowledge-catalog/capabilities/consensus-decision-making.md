@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/consensus-decision-making
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/consensus-decision-making]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -35,13 +36,13 @@ The graph relates the capability to Business Support's Consensus facilitation & 
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Consensus facilitator (`tech:role/consensus-facilitator`), "without authority over members" (graph).
 - **Contributing:** none in the graph.
 - **Deciding:** the Technical Team's members.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Members must reach consensus themselves; AI can prepare options, evidence and summaries but cannot consent on a member's behalf."
 

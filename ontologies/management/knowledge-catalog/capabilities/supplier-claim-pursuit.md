@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/supplier-claim-pursuit
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/supplier-claim-pursuit]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation, which subdomain holds them, every claim whoever the other party is, legal advice from a third-party expert service)
   - ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes & claims; Business Support Team and Disputes & claims)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim, stages 3 and 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journeys)
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - mgmt:catalog/contract/lawsuit-and-claim-intake
   - mgmt:catalog/contract/outside-counsel-instruction
@@ -30,13 +31,13 @@ The graph's slug says "supplier", but the label and description cover any other 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
 - Contributing: none in the graph.
-- The journey names only the Disputes and claims coordinator at stages 3 and 4. Who decides whether a claim is worth pursuing is a recorded gap (stage 3).
+- The journey names only the Disputes and claims coordinator at stages 3 and 4. The Disputes and claims lead decides within the delegated limit, the CEO above it, the board for a material matter (Risk & Compliance 13; P-24).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party. Reason given in the graph: assessing a claim and pursuing it is legal work by outside counsel; a role holder decides whether and how hard to pursue. For a third-party capability the mode describes Durion's part: AI helps assemble and assess what the claim rests on; a person decides.
 
@@ -56,10 +57,10 @@ Settled by the sources:
 - Legal judgement on the claim comes from outside counsel; a Management role instructs them and works with the result (policy, point 6; graph provider).
 - A claim is pursued only on a person's decision, never on an AI assessment alone (graph mode reason, candidate).
 - Nothing is agreed with the other party here; the end of the claim is recorded in dispute settlement and resolution (that contract, guarantees 1 and 2).
+- Who decides whether a claim is worth pursuing, and how hard. *Decided 10 December 2026 (third open register, P-24 and R-18):* the Disputes and claims lead (the relabelled coordinator) inside a delegated limit; the board if the matter is above the board's material figure, admits wrongdoing publicly, is a criminal or regulator action, restricts a product or involves a founder or a board member; the CEO in between. *Set 11 December 2026 (fourth open register, P-01, mgmt4-061; draft; figures not checked against a Durion number):* the lead's limit is 1% of the annual operating budget per matter and the material line 5%. Still open: the dollar values, fixed at the first operating budget; until then they have no value.
 
 Not settled; each is an open question:
 
-- Who decides whether a claim is worth pursuing, and how hard (journey gap, stage 3). *Decided 10 December 2026 (third open register, P-24 and R-18):* the Disputes and claims lead (the relabelled coordinator) inside a delegated limit; the board if the matter is above the board's material figure, admits wrongdoing publicly, is a criminal or regulator action, restricts a product or involves a founder or a board member; the CEO in between. *Set 11 December 2026 (fourth open register, P-01, mgmt4-061; draft; figures not checked against a Durion number):* the lead's limit is 1% of the annual operating budget per matter and the material line 5%; the dollar figures are fixed when the first operating budget is approved, and until then they have no value.
 - When outside counsel is needed: the journey says "with counsel where needed" (stage 4) and records no test.
 - How a team's report of a supplier failure reaches Disputes & claims (no context-map row). *Decided 10 December 2026 (The Board, second confirmation cycle, C-19):* when a vendor issue with a corporate or shared vendor becomes a claim, the Corporate buyer hands the contract facts to Disputes & claims on the row Procurement to Disputes & claims ("Contract facts for a vendor claim"), and lawsuit and claim intake confirms whether it is a claim. *Third open register (mgmt3-044):* `mgmt.undecided.vendor-issue-to-claim-handover` is raised here again, narrowed to when a vendor issue, or a finding that a supplier owes the corporation, becomes a claim; it retires when that point is set. A fraud finding arrives on the row Accounting & financial reporting to Disputes & claims (steward survey Risk & Compliance 15).
 - Whether a claim on a supplier a Product Team bought from is pursued by the team or here (Business Support journey gap; see Open questions).
@@ -86,7 +87,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue; above a limit the CEO, once Governance lists it; the board for material matters. Still open: the limits and what makes a matter material (journey gap, stage 3). A fraud finding that caused a loss comes straight from Accounting & financial reporting (Risk & Compliance 15); the context-map row is not yet added.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue; above a limit the CEO, once Governance lists it; the board for material matters. Still open: the dollar values of the limits (P-24 and P-01 set what is material and the shares) (journey gap, stage 3). A fraud finding that caused a loss comes straight from Accounting & financial reporting (Risk & Compliance 15).
 2. When outside counsel is needed for a pursuit ("where needed", stage 4). For the steward: it decides whether every pursuit goes through Outside counsel instruction.
 3. No context-map row carries a team's report from a Product Team's Purchasing & outside services. Needs agreement from `pt-finance`. *Decided:* the contract facts for a vendor claim come from Procurement on the row "Procurement to Disputes & claims" (The Board, second confirmation cycle, C-19, 10 December 2026; the vendor relationship and performance record goes with them as the record of the issue), and a fraud finding from Accounting & financial reporting on its row (steward survey Risk & Compliance 15).
 4. The Management context-map row from the Business Support Team carries legal advice and case support into Disputes & claims only; nothing carries what the claim needs to Business Support (`bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`, open question 1). The graph names Contract support as the source of the supplier contract; the row names no subdomain. Needs agreement from `bss-legal`.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/contract-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/contract-definition]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -26,12 +27,12 @@ Contracts & MCP tool catalog subdomain, Product Ontology domain, Product Team ("
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract and tool curator (`pt:role/contract-and-tool-curator`).
 - Contributing: Catalog steward (`pt:role/catalog-steward`), "approved rules the contracts enforce"; Product engineer (`pt:role/product-engineer`), "implementation of the contracts in the product".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can write contracts from catalog rules; a role holder approves each because contracts bind other domains and enforce meaning."
 
@@ -63,6 +64,7 @@ Not settled (open questions):
 
 - [The catalog is updated before the product's behaviour changes](../policies/catalog-updated-before-behavior-changes.md) (Product Team, draft).
 - Guide 5, "Backend contracts" (*Established*): one capability contract normally per capability; cross-domain contracts define what is exposed and required, the owning domain, permitted interactions and shared semantics; link each contract to its capability, scenarios, rules and ADRs or DDRs. Guidelines rule 7 (*Established*): APIs and events implement domain relationships; they don't define their semantics. No catalog entry restates them.
+- Approved engineering principles EP-OPS-01, EP-OPS-02 and EP-OPS-03 ([engineering-principles-delivery.md](../../../technical/knowledge-catalog/policies/engineering-principles-delivery.md), Technical Team): failures classed by what the caller does next, in one shared shape, with "not here yet" kept apart from "not there".
 
 ## Used by
 

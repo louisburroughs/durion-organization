@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/service-usage-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-request-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/service-usage-recording]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -28,13 +29,13 @@ The graph relates the capability to Service catalog & service levels ("source of
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service request coordinator (`bss:role/service-request-coordinator`).
 - **Contributing:** Service demand analyst (`bss:role/service-demand-analyst`): "Shape of the usage record needed for reporting and planning".
 - **In this journey, stage 1:** the stage names the Service request coordinator and the Membership coordinator of the Product Team (`pt:role/membership-coordinator`). The Membership coordinator makes the request at intake and has no part in recording it as usage; the graph has no edge from that role to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Usage is captured automatically from request records under fixed rules, with no judgement on any single case."
 

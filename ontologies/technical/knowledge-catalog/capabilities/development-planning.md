@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/development-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/development-planning]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development)
@@ -36,19 +37,19 @@ Onboarding & capability assessment subdomain, Talent Development domain, Technic
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Capability assessor (`tech:role/capability-assessor`). Decided that the accountable role does not also approve the plan (Talent Development 8).
 - Contributing: Mentor (`tech:role/mentor`; "review of the plan's fit with available experiments and mentoring"); the matched Mentor agrees the plan (Talent Development 8).
 - The person the plan is for takes part and must agree the plan (Talent Development 8). No role for the person in development is in any graph: see Open questions, 7.
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft a plan from the assessment and skills framework; the mentor role and the member must agree each plan.
 
 ## Starts when
 
-- A person's assessment is recorded and passes on from Capability assessment (`tech:catalog/contract/capability-assessment`, guarantee 4), and a mentor has been matched ([Mentor matching](mentor-matching.md); Talent Development 8). The graph still has the plan at stage 5 and the match at stage 6 of `tech:journey/new-hire-onboarding-and-assessment`; the stages are to change places.
+- A person's assessment is recorded and passes on from Capability assessment (`tech:catalog/contract/capability-assessment`, guarantee 4), and a mentor has been matched ([Mentor matching](mentor-matching.md); Talent Development 8). In `tech:journey/new-hire-onboarding-and-assessment` the match is stage 5 and the plan stage 6.
 - In other candidate journeys, a plan is drafted anew or revised: after a reassessment, after a check of progress, for the next level after an advancement, for a member close to ready (see Used by). Only the first plan after an initial assessment is specified here.
 
 ## Ends when
@@ -83,7 +84,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `tech:journey/new-hire-onboarding-and-assessment`, stage 5, "Drafting of the development plan with the new hire".
+- `tech:journey/new-hire-onboarding-and-assessment`, stage 6, "Drafting of the development plan with the new hire".
 - `tech:journey/developing-employee-placement`, stage 4, "Development plan and mentor".
 - `tech:journey/mentoring-and-skill-growth`, stage 5, "Revision of the development plan".
 - `tech:journey/external-training-and-certification`, stage 1, "Identification of the uncovered skill".
@@ -109,7 +110,7 @@ A development plan, drafted or agreed, is a fact about an identifiable employee.
 
 ## Open questions
 
-1. *Closed (Talent Development 8):* the mentor is matched first; the person and the matched mentor agree each plan and revision. The journey's stages 5 and 6 are to change places in the graph.
+1. *Closed (Talent Development 8):* the mentor is matched first; the person and the matched mentor agree each plan and revision.
 2. *Closed (Talent Development 8):* the Capability assessor does not also approve; the tool design now names the Mentor as approving role.
 3. *Closed (Talent Development 9):* the plan is an input to the first TMLU, weighed by the member and affected colleagues in Responsibilities & TMLUs. Still open: the context-map row and cross-domain contract that carry it. Needs agreement from `tech-team-management`.
 4. What a plan holds (goals, skills and levels aimed at, experiments, a period), and when it is closed. Revisions are agreed the same way (Talent Development 8); a member's joining of an experiment is such a revision, agreed by the member and the matched Mentor, and the researcher agrees to host separately (tech-061).

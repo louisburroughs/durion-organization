@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/trade-compliance-programme
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/trade-compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/trade-compliance-programme]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, who owns trade compliance)
@@ -10,7 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md (Management Team, Product engineering)
   - ontologies/business-support/domain-models/journey-map.md (Advice on sanctions and export-control constraints)
   - ontologies/product-team/domain-models/journey-map.md (Classifying the product under the trade-compliance programme)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
   - mgmt:catalog/capability/sanctions-and-export-screening
   - bss:catalog/capability/trade-compliance-advice
@@ -29,13 +30,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Trade compliance officer (`mgmt:role/trade-compliance-officer`).
 - Contributing: Compliance officer (`mgmt:role/compliance-officer`), for the alignment of the programme with the obligations register.
 - In the journeys that use it: the Product engineer (Product Team) classifies the team's product and hands the classification over; the Regulatory advisor (Business Support Team) advises.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party. Reason given in the graph: how sanctions and export rules apply to Durion is legal judgement from outside counsel; a role holder works with it to run the programme. The provider link is the Management context map row "External legal counsel | Compliance | Regulatory advice | Two-way".
 

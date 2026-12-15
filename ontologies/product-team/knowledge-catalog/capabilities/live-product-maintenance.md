@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/live-product-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/live-product-maintenance]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -23,9 +24,7 @@ sources:
 
 # Live product maintenance
 
-Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. It passes the model change notice on inside the team (confirmed, open register, pt-054). It does not dispose of records: the disposal of product records held in production sits in Backup and restore operation (decided, open register, bss-039); the graph still has this capability at stage 5 of `bss:journey/retention-and-disposal-cycle` ("Disposal by each holder") until the graph change in the notes is applied.
-
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. It passes the model change notice on inside the team (confirmed, open register, pt-054). It does not dispose of records: the disposal of product records held in production sits in Backup and restore operation (decided, open register, bss-039).
 
 ## Where it sits
 
@@ -34,19 +33,18 @@ Subdomain **Product engineering**, in the Product Team's **Product Development**
 The graph relates the capability to:
 
 - **DevOps** (same domain): "deployment of the fixes and upgrades". Context-map row "Product engineering | DevOps | releases".
-- **Security operations & incident response** (Business Support Team): "notice to the team of which vulnerabilities to fix". No context-map row carries this notice into Product engineering; the only Business Support row on incidents lands in SRE ("SRE | incident handling | Two-way").
+- **Security operations & incident response** (Business Support Team): "notice to the team of which vulnerabilities to fix". Carried by the row "Product engineering | Single vulnerability notice | Into the Product Team".
 - **Reusable frameworks & components** (Technical Team): "source of new releases of shared components". Rows "Product engineering | packaged reusable assets" and "frameworks, standard billing integration", into the Product Team.
 - **Automation & agent tooling** (Technical Team): "notice to the team when an AI model the product depends on changes or is ending". Row "Product engineering | Notice when an AI model provider changes a model or ends support", carried by `tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`. Product engineering passes the notice on to Purchasing & outside services and to SRE inside the team (Finance other 18).
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product engineer (`pt:role/product-engineer`).
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): deployment of fixes, patches and dependency upgrades. Site reliability engineer (`pt:role/site-reliability-engineer`): defect and vulnerability signals from the running product.
-- **Named on stage 5 of the retention journey:** Site reliability engineer (Product Team), among the holders' roles.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-led and human-approved, with deterministic as the secondary mode; **provider** in-house. Reason given: "Dependency updates are raised automatically and AI drafts defect fixes; a role approves each change to the live product."
 
@@ -80,7 +78,6 @@ Not settled; each is an open question:
 
 | Journey | Stage |
 | --- | --- |
-| `bss:journey/retention-and-disposal-cycle` | 5, Disposal by each holder |
 | `pt:journey/defect-resolution` | 2 and 4 |
 | `pt:journey/product-incident` | 8 |
 | `pt:journey/security-incident-product-side` | 5 |
@@ -103,11 +100,4 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Which Product Team capability disposes of records a product holds.** *Decided* (open register, bss-039; confirmed 9 December 2026): Backup and restore operation. Nothing is disposed of here. Stage 5 of `bss:journey/retention-and-disposal-cycle` still names this capability and Production AI agent oversight in the graph; the graph change is in the notes. Whether Production AI agent oversight's own disposal stays is not decided.
-2. (Moved to Backup and restore operation: how the schedule and holds reach the team.)
-3. (Moved to Backup and restore operation: evidence of disposal.)
-4. (Moved to Backup and restore operation: no retention period is published.)
-5. **Vulnerability notice.** The graph has Security operations & incident response give notice of which vulnerabilities to fix; no context-map row carries it into Product engineering. Needs agreement from `bss-data-management-security`.
-6. **Defect triage.** No capability covers triage and prioritization against planned work (journey gap, `pt:journey/defect-resolution`, stage 2).
-7. (Moved to Backup and restore operation: outside law on how customer data must be deleted.)
-8. **Model change notice.** *Confirmed* (open register, pt-054): this capability passes it; "provisional" is dropped.
+1. **Defect triage.** No capability covers triage and prioritization against planned work (journey gap, `pt:journey/defect-resolution`, stage 2).

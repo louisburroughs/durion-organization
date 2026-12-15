@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/service-standards-alignment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/service-standards-alignment]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards and Shared services management rows)
   - ontologies/management/domain-models/context-map.md (section 1, Standards to Shared services management, "Service standards"; section 2, open host service with an ACL at the team boundary)
   - ontologies/business-support/domain-models/journey-map.md (Introducing a new Business Support service, stages 2 to 6)
   - ontologies/management/domain-models/journey-map.md (Agreeing and renewing a shared-service agreement, stages 3 and 4; Approving a technical standard, stage 7; Retiring an approved standard, stage 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/capability/service-agreement-management
   - mgmt:catalog/contract/service-agreement-management
   - mgmt:catalog/capability/standards-publication-and-versioning
@@ -21,7 +22,7 @@ sources:
 
 Keeps the service agreements in step with the approved service standards that shared services must meet.
 
-This entry is written for what `bss:journey/new-service-introduction` uses of it (stage 5, "Agreement of the service in the service agreements"): checking the agreement for a new Business Support service against the published service standards, and drafting and approving any amendment that brings it in step. Re-aligning agreements when a service standard changes or is retired (`mgmt:journey/technical-standard-approval`, stage 7; `mgmt:journey/standard-retirement`, stage 4) and the check before a renewal (`mgmt:journey/service-agreement-lifecycle`, stage 3) are not specified here (open question 6).
+This entry is written for what `bss:journey/new-service-introduction` uses of it (stage 5, "Check of the service against the service standards"): checking the agreement for a new Business Support service against the published service standards, and drafting and approving any amendment that brings it in step. Re-aligning agreements when a service standard changes or is retired (`mgmt:journey/technical-standard-approval`, stage 7; `mgmt:journey/standard-retirement`, stage 4) and the check before a renewal (`mgmt:journey/service-agreement-lifecycle`, stage 3) are not specified here (open question 6).
 
 ## Where it sits
 
@@ -33,13 +34,13 @@ It checks and aligns agreements only. It approves, changes or retires no standar
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`).
 - Contributing: Standards steward (`mgmt:role/standards-steward`), "supply of the current approved service standards and their versions".
 - The journey names Business Support's Service catalog owner (`bss:role/service-catalog-owner`) at stage 5, as the other side of the agreement; it takes part in agreeing the agreement (Service agreement management), not in this check.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can compare agreements with approved standards and draft the amendments; a role holder approves each change to an agreement.
 
@@ -81,7 +82,7 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 
 ## Used by
 
-- `bss:journey/new-service-introduction`, stage 5, "Agreement of the service in the service agreements", with Service agreement management.
+- `bss:journey/new-service-introduction`, stage 5, "Check of the service against the service standards" (Service agreement management follows at stage 6).
 - Also, per the journey maps and the graph: `mgmt:journey/service-agreement-lifecycle`, stage 3; `mgmt:journey/technical-standard-approval`, stage 7; `mgmt:journey/standard-retirement`, stage 4; `tech:journey/knowledge-engineering-service-description`, stage 4.
 
 ## Specification
@@ -94,9 +95,9 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 
 ## Open questions
 
-1. **Order within stage 5.** Decided (Service Management 5): the check precedes the agreement for a new service. The Business Support journey still has both in one stage (a graph change for the steward). Whether an agreement may be made with a gap still open belongs to open question 2.
+1. **Order within stage 5.** Decided (Service Management 5): the check precedes the agreement for a new service. Whether an agreement may be made with a gap still open belongs to open question 2.
 2. **A standard the service cannot meet.** What follows when a new service cannot meet an applicable service standard by amending its agreement: Business Support changes the service, asks Standards for an exception (the domain map says Standards decides "a team's request for an exception"), or the service is not offered. Not recorded.
 3. **Which standards apply.** Standards publication and versioning passes on "whether the standard is one shared services must meet", but nothing says which service standard applies to which service or team, and no service standard is recorded yet.
 4. **Business Support's view of the result.** The check's result is not among what the "Service agreements" cross-domain contract exposes; whether Business Support sees it before agreeing, and over that row, is not recorded.
-5. **Technical Team services.** The Technical Team row ("Service agreements for research, tools and methods") has no cross-domain contract; this entry covers Business Support's services only.
+5. **Technical Team services.** The Technical Team row has its cross-domain contract (`shared-services-management-to-packaging-dissemination-service-agreements`); this entry covers Business Support's services only.
 6. **Other uses.** When a service standard changes, an agreement in force changes at once (The Board, C-22, 10 December 2026); the change is recorded in service agreement management (`record-agreement-realignment`). Decided (open register 3, mgmt3-036): this capability checks the realigned agreement afterwards, as a follow-up the realignment never waits on, and raises `mgmt.not-permitted.unapproved-method-made-binding-by-service-standard` (contract guarantee 9). What follows a standard's retirement, and the check before a renewal (renewal is on a fixed term, C-21) are not specified.

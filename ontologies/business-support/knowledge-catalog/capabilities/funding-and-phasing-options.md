@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/funding-and-phasing-options
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/pricing-and-budget-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/funding-and-phasing-options]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -28,7 +29,7 @@ sources:
 
 Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. The alternatives are advice; the choice among them stays with the team.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it. It was written for `pt:journey/new-product-initial-budget`, stage 2; the capability's other journeys were not examined.
+ It was written for `pt:journey/new-product-initial-budget`, stage 2; the capability's other journeys were not examined.
 
 ## Where it sits
 
@@ -38,14 +39,14 @@ The graph relates the capability to one other place: **Team budget & P&L** (Prod
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`).
 - **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the modelling of each option's effect on product results; Sourcing advisor (`bss:role/sourcing-advisor`), for lower-cost sourcing alternatives for the plan.
 - **On the team's side:** Team finance steward (`pt:role/team-finance-steward`), who keeps the team's operating budget current so the team can decide by consensus.
 - **In this journey's stage 2** ("Clarification of the funding envelope") the journey also names the Portfolio steward (`mgmt:role/portfolio-steward`) and the Financial controller (`mgmt:role/financial-controller`). They act in the Management Team's capabilities of the same stage (Capital allocation, Funding envelope accounting), not in this one.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted** (secondary: AI-led and human-approved), provider **in-house**. Reason given there: "Finding a viable path when a plan does not fit needs judgement and discussion with the team and Management; AI models the alternatives."
 
@@ -87,7 +88,7 @@ Not a rule entry, but recorded in the domain map: Business Support is funded by 
 ## Used by
 
 - `pt:journey/new-product-initial-budget`, "Funding and first budget for a newly authorized product", **stage 2**, "Clarification of the funding envelope", with Capital allocation and Funding envelope accounting (Management Team). The stage carries a gap: "Funding for products that are not yet profitable is an open question in the Product Team domain map (open question 4, profit definitions)."
-- Also, in the graphs, not examined for this draft: `bss:journey/plan-does-not-fit` (stage 4, its home journey), `bss:journey/budget-planning-advice` (stage 4), `bss:journey/spend-variance-advice` (stage 4), `bss:journey/over-limit-purchase-advice` (stage 2), `pt:journey/operating-budget-setting` (stage 3), `pt:journey/budget-revision` (stage 2), `pt:journey/new-product-proposal` (stage 4) and `mgmt:journey/portfolio-capital-allocation` (stage 3).
+- Also, in the graphs, not examined for this draft: `bss:journey/plan-does-not-fit` (stage 4, its home journey), `bss:journey/budget-planning-advice` (stage 4), `bss:journey/spend-variance-advice` (stage 4), `bss:journey/over-limit-purchase-advice` (stage 2), `pt:journey/operating-budget-setting` (stage 4), `pt:journey/budget-revision` (stage 2), `pt:journey/new-product-proposal` (stage 4) and `mgmt:journey/portfolio-capital-allocation` (stage 3).
 
 ## Specification
 

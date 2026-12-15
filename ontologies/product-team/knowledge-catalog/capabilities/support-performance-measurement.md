@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/support-performance-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/support-performance-measurement]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support and Customer feedback & discovery)
@@ -37,13 +38,13 @@ The graph relates it to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Support specialist (`pt:role/support-specialist`).
 - Contributing: Customer insight steward (`pt:role/customer-insight-steward`): "Use of satisfaction results as customer signals".
 - In the journeys, beside it: the Business analyst (*Designing and reviewing the support service*, stage 1, with Analytics data preparation). The Business analyst has no edge to this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with AI-assisted as the secondary mode. Provider: in-house. Reason given in the graph: "Measures and satisfaction scores are computed by rules from support records; deciding what to improve takes a person with AI help." The measures are set by P-39 and the rule for each by P-27 (see Exceptions).
 
@@ -65,7 +66,7 @@ Settled by the sources:
 
 - The results are asked for as a decision on how support changes, or on the roadmap. They decide nothing: changes to channels, priorities and escalation are agreed by the team (*Designing and reviewing the support service*, stage 5, Consensus decision-making; [consensus, not voting](../invariants/consensus-not-voting.md)), and needs are stated in Customer need synthesis (Customer insight steward's graph role description).
 - Business Support is asked to measure the team's support. It does not: Business Support supplies analytics methods and training only, and the team measures its own support ([Marketing and analytics: methods and training only](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)).
-- **Complaints are reported separately.** A complaint is a support request marked as a complaint in Customer support; this capability reports complaints apart from ordinary requests, including the remedy chosen or the dispute referral, and Customer feedback & discovery turns them into needs (Decisions from review, steward survey, Customer Experience 5).
+- **Complaints are reported separately.** A complaint is a support request marked as a complaint in Customer support; this capability reports complaints apart from ordinary requests, including the remedy chosen or the dispute referral, and they are turned into needs in Customer feedback & discovery (Decisions from review, steward survey, Customer Experience 5).
 - **The measures** (draft, The Board, 11 December 2026; open register 4, P-39). Five handling measures and one satisfaction measure, computed monthly from the recorded resolutions: time to first response, time to resolution, the share resolved without escalation, the share reopened within 30 days, and the number of complaints (reported apart); and the share of customers satisfied, from one optional question asked after a request is resolved. Results are totals, never name a customer contact, and decide nothing. The team may change the list by consensus.
 - **How the measures are computed** (draft, open register 5, P-27, option A). Monthly, over the cases recorded resolved in the month, over the whole team: the two times as medians (from opened to the first reply from a person or an agent; from opened to recorded resolved); the share never escalated out of Customer support; the share reopened within P-39's reopen window (30 days, figure not sourced), against the cases resolved in the month that ends one window earlier; the count of complaints, reported apart; and the share of responses that say satisfied. Not yet set: the satisfaction answer scale, and whether times count business or calendar hours.
 - **How satisfaction is gathered** (draft, open register 5, pt5-056; needs evidence, pt5-089). One question per resolved case, asked once when the case is recorded as resolved, in the channel the case was handled in (the support conversation, or the e-mail address on the case); no reminder, no phone call or text message; responses are held only as monthly totals.

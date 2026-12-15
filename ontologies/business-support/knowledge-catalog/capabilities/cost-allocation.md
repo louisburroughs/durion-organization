@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/cost-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/cost-allocation]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -23,11 +24,11 @@ sources:
 
 Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. It applies the cost allocation method; it does not write or revise it, and it decides nothing.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it. It was written for `mgmt:journey/yearly-pay-rate-adjustment`, stage 2; the capability's other journeys were not examined.
+ It was written for `mgmt:journey/yearly-pay-rate-adjustment`, stage 2; the capability's other journeys were not examined.
 
 ## Where it sits
 
-Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules".
+Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation, using Financial Advisory's profit definition and the participation percentages and reserve set elsewhere (C-04; open register 4 P-12 for the share base and P-37 for the reserve; percentages not yet set)".
 
 The graph relates the capability to one other place:
 
@@ -37,17 +38,14 @@ The method itself is set elsewhere: it was decided on 7 December 2026 (Managemen
 
 Inside the Financial Advisory domain the two subdomains share a model (context map, "Inside each domain": Product P&L, cost allocation, budget, pricing option).
 
-In the yearly pay adjustment the capability is used from a Management Team journey (stage 2, beside Cash flow and treasury management, which sits in Capital planning). No context-map row carries anything between Product economics & profit participation and Talent retention, Talent acquisition or Capital planning for this; see Open questions, 2.
-
 ## Roles
-
-All roles are candidates from the graph; none is agreed.
 
 - **Accountable:** Product economics analyst (`bss:role/product-economics-analyst`).
 - **Contributing:** Profit participation calculator (`bss:role/profit-participation-calculator`), for the "check of allocated costs feeding the profit participation calculation".
-- Named with the stage in the yearly pay adjustment, with no edge to this capability: Treasurer (`mgmt:role/treasurer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with a secondary mode **AI-assisted**; provider **in-house**. Reason given there: "Applying one agreed allocation method is programmable; a person with AI help is needed only when the method itself is revised."
 
@@ -57,7 +55,7 @@ The revision of the method is the journey `bss:journey/cost-allocation-method-up
 
 When costs in the books for a closed period are to be assigned to products (for example `bss:journey/product-pl-explanation`, stage 2, after receipt of the team books and actuals), so that the product-level P&L view can be built once for that period (steward survey, Financial Advisory 1).
 
-It was decided on 7 December 2026 (Financial Advisory 1) that planned costs, a planned pay adjustment included, go through Pricing, budgeting & expense advisory and not through cost allocation. So this capability does not cost the adjustment in `mgmt:journey/yearly-pay-rate-adjustment` (stage 2, "Costing of the adjustment against budgets and envelopes"), the journey this entry was first written for; the graph still places it there (listed for change in the survey knock-on notes).
+It was decided on 7 December 2026 (Financial Advisory 1) that planned costs, a planned pay adjustment included, go through Pricing, budgeting & expense advisory and not through cost allocation. So this capability does not cost the adjustment in `mgmt:journey/yearly-pay-rate-adjustment` (stage 2, "Costing of the adjustment against budgets and envelopes"), the journey this entry was first written for; the stage uses Budget planning advice instead (open register 2, mgmt2-007).
 
 ## Ends when
 
@@ -84,8 +82,7 @@ No policy or invariant entry is written here. Whether "one consistent cost alloc
 
 ## Used by
 
-- `mgmt:journey/yearly-pay-rate-adjustment`, "Adjusting published pay for inflation", **stage 2**, "Costing of the adjustment against budgets and envelopes", with Cash flow and treasury management (Management Team). The journey this entry was written for; by the decision of 7 December 2026 (Financial Advisory 1) the adjustment, a planned cost, is not costed here, and this use is to be removed from the graph.
-- Also, per the graphs (not covered by this entry): `bss:journey/product-pl-explanation` (stage 2), `bss:journey/profit-participation-query` (2), `bss:journey/cost-allocation-method-upkeep` (2 and 5), `bss:journey/expense-advice` (3), `bss:journey/new-product-economics` (4), `bss:journey/product-end-economics` (6), `bss:journey/reporting-standard-lifecycle` (3); `mgmt:journey/period-close` (4), `mgmt:journey/payroll-run` (6).
+- Per the graphs: `bss:journey/product-pl-explanation` (stage 2), `bss:journey/profit-participation-query` (2), `bss:journey/cost-allocation-method-upkeep` (2 and 5), `bss:journey/expense-advice` (3), `bss:journey/new-product-economics` (4), `bss:journey/product-end-economics` (6), `bss:journey/reporting-standard-lifecycle` (3); `mgmt:journey/period-close` (4), `mgmt:journey/payroll-run` (6).
 
 ## Specification
 
@@ -105,12 +102,12 @@ No outside evidence is in the RAG for this capability, and nothing in this entry
 
 ## Open questions
 
-1. *Decided 7 December 2026 (steward survey, Financial Advisory 1):* the method does not apply to a planned cost; a planned pay adjustment is costed in Pricing, budgeting & expense advisory. Stage 2 of `mgmt:journey/yearly-pay-rate-adjustment` should use a capability of that subdomain instead; which one is not named by the decision.
+1. *Decided 7 December 2026 (steward survey, Financial Advisory 1):* the method does not apply to a planned cost; a planned pay adjustment is costed in Pricing, budgeting & expense advisory. Stage 2 of `mgmt:journey/yearly-pay-rate-adjustment` uses Budget planning advice (open register 2, mgmt2-007).
 2. **How the adjustment reaches each team's budget and P&L is not decided** (journey gap, stage 2; Pay and reward decisions entry, open question 4). It no longer passes through this capability (open question 1). Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `pt-finance`.
 3. **The cost allocation method is not defined.** Where it is set is decided (7 December 2026, Management, Finance & Investor Relations 10): an accounting policy in Accounting & financial reporting, which Business Support advises on and applies, with the Management Team's consensus for a material policy. The stage 4 gap of `bss:journey/cost-allocation-method-upkeep` is still in the graph. Until the method is set, an interim method is used, stated in the output and labelled provisional (Financial Advisory 2); what the interim method is has not been written down. *Decided 11 December 2026 (fifth open register, P-29 A):* the method is **direct costs only**: a product is charged its direct costs (what the team buys, its members' full cost, services it orders and is charged for by usage), and corporate costs are not allocated to products, matching P-12's base. Accounting & financial reporting sets it out as an accounting policy and applies it the same way to every team (X6); until it is in force there, the interim method and its "provisional" label stay. Lost card chargebacks and their fees are a direct cost of the product that made the sale (P-09 A).
 4. **Which costs are shared and which are direct** is settled in part by P-29 A (fifth open register: direct costs listed above; every other cost stays corporate); what is not recorded is nor which employment costs beyond base pay (benefits, employer taxes) follow a pay rate into a team's books (Budget planning advice entry, open question 4).
 5. **Whether the costs handed over show one person's pay.** Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `bss-data-management-security`.
-6. **Who may read an allocation** outside Financial Advisory (the Treasurer in this journey; a team, for its own product) is not recorded.
+6. **Who may read an allocation** outside Financial Advisory (a team, for its own product) is not recorded.
 7. **Whether allocations are kept, and for how long.** Retention would sit with Records management & retention (`bss-data-management-security`).
 8. **The reporting standards have no content** (Product P&L reporting entry, open question 3). How they bear on applying the method, as opposed to drafting it, is not recorded.
 9. **The mode and the role names are candidates.**

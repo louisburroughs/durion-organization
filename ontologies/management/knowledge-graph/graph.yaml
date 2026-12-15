@@ -1569,7 +1569,7 @@ nodes:
   - id: mgmt:capability/payment-run-planning
     type: Capability
     label: "Payment run planning"
-    description: "Schedules and releases payment runs so that payments are made within the cash plan."
+    description: "Schedules payment runs and passes each for release under the bank mandate, so that payments are made within the cash plan."
     props:
       status: accepted
       decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 3 (capabilities)"

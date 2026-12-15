@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/innovation-adoption-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/innovation-adoption-register]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Packaging & dissemination; Reusable frameworks & components; purpose "Demonstrate, don't police"; Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?" and "Who records the third-party and open-source components products ship?")
   - ontologies/technical/domain-models/context-map.md (Packaging & dissemination to Reusable frameworks & components, "reusable components"; domain coupling, Experimentation & Innovation shared kernel "Experiment, innovation, reusable asset, adoption"; Product Teams, "Packaging & dissemination | packaged reusable assets | Out to the team")
   - ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling, stage 6 and its gap; Keeping the recommendation and adoption register true, "Comes from" and stage 1)
   - ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation, stage 7)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, owner and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, owner and journeys)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/recommendation-and-adoption-register
   - tech:catalog/contract/recommendation-and-adoption-register
@@ -35,16 +36,17 @@ The graph relates the capability to:
 
 - **Reusable frameworks & components** (Architecture & Standards): "the one register of what the Technical Team recommended and who adopted it". The register itself, and every entry in it, sit there ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 1; [Recommendation and adoption register](recommendation-and-adoption-register.md)). The only context-map row between the two subdomains carries "reusable components"; whether a recommendation or an adoption report crosses on it is open (Open questions, 3).
 - the Product Team's **Product engineering**: "adoption of packaged innovations; confirmation of what was adopted". The only row from Packaging & dissemination to the Product Teams runs out to the team ("packaged reusable assets"); nothing is recorded as coming back (Open questions, 4).
+- the Product Team's **Local innovation**: "destination of the adoption report to the origin team" (steward survey decision, Experimentation & Innovation 2).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Innovation disseminator (`tech:role/innovation-disseminator`).
 - **Contributing:** none recorded in the graph.
 - **Named with it in this journey** (`tech:journey/ontology-quality-tool-release`, stage 6): the Component maintainer (`tech:role/component-maintainer`), for the register.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Passing recommended innovations and their adopters to the register is a rule-based data transfer needing no judgement." Which rule decides that an item is recommended, and what shows an adoption, are not recorded (Open questions, 1 and 2), so the transfer cannot yet run by rule alone.
 
@@ -83,7 +85,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/ontology-quality-tool-release`, "Releasing ontology quality and validation tooling", stage 6, "Recording of the recommendation and adopters". The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `tech:journey/recommendation-register-upkeep` (stage 1), `tech:journey/pipeline-tooling-adoption` (stage 4), `tech:journey/innovation-packaging-and-release` (stage 5), `tech:journey/innovation-adoption-by-a-team` (stage 5) and `pt:journey/local-innovation-sharing` (stage 7, "Report of adoption back to the originating team").
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/recommendation-register-upkeep` (stage 1), `tech:journey/pipeline-tooling-adoption` (stage 4), `tech:journey/innovation-packaging-and-release` (stage 5), and `tech:journey/innovation-adoption-by-a-team` (stage 5).
 
 ## Specification
 
@@ -104,5 +106,5 @@ None. What is passed names the recommended item and the *teams* that adopted it 
 3. **The hand-over to the register.** The row "reusable components" says "Packaged assets become maintained components"; no row names recommendations or adoption reports (cross-domain contract, open question 2).
 4. **What shows an adoption. Settled** (Architecture & Standards 9; Knowledge Engineering 4): adoption counts from the team's own record, with no report asked of the team: each product's shipped-component record, and for ontology quality tooling the team's own dependency record (in this journey, Shared asset dependency tracking). Still open: no context-map row carries either record to this subdomain, and which record governs when a team has both is not said.
 5. **Changes and withdrawals.** The graph description covers recommended items and adopters only. Whether a withdrawn or changed recommendation of a packaged innovation is passed here or straight to the register is not recorded.
-6. **Settled** (steward survey decision, Experimentation & Innovation 2): the report of adoption back to the originating team (`pt:journey/local-innovation-sharing`, stage 7) is part of this capability, sent as an agreed message on the existing "innovations discovered locally" link. Open: the link's rows in both teams' context maps still run one way and name only the innovations; adding the adoption report to them is a context-map change. What the report holds beyond the item and the adopting teams, and when it is sent, are not recorded.
+6. **Settled** (steward survey decision, Experimentation & Innovation 2): the report of adoption back to the originating team is part of this capability, sent as an agreed message on the existing "innovations discovered locally" link. What the report holds beyond the item and the adopting teams, and when it is sent, are not recorded.
 7. **Role question, parked:** who holds the Innovation disseminator role belongs in the Management domain map's open questions.

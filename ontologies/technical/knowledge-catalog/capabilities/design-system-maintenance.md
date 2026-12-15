@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/design-system-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/design-system-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/design-system-maintenance]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Design systems & UX practices; purpose, "Demonstrate, don't police"; Decisions from review, "Who covers design and user experience?" and "Who approves technical standards?")
@@ -13,7 +14,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Changing the corporate brand, stage 5)
   - ontologies/technical/domain-models/journey-map.md (Design system release and adoption; Updating design and accessibility practice, stage 2)
   - ontologies/product-team/domain-models/journey-map.md (Keeping the product's design system and accessibility current, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, owner and contributing roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, owner and contributing roles)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
   - mgmt:catalog/capability/corporate-brand-stewardship
@@ -36,13 +37,13 @@ The same subdomain holds Design method guidance and Accessibility practice guida
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
-- **Accountable:** Design system steward (`tech:role/design-system-steward`), who approves each release "for design quality and consistency" (graph mode reason).
+- **Accountable:** Design system steward (`tech:role/design-system-steward`), who checks each release "for design quality and consistency" before the one release approval given in Component maintenance and release (graph mode reason; tech-048).
 - **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Versioning and release of the design system's shared components".
 - **Named in a journey stage, not on the capability:** Brand and communications steward (`mgmt:role/brand-communications-steward`), in `mgmt:journey/corporate-brand-change`, stage 5; Product designer (`pt:role/product-designer`), in `tech:journey/design-system-release-and-adoption`, stage 1, and `pt:journey/design-system-upkeep`, stage 1.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "Agents can build and update design-system components; a role approves each release for design quality and consistency."
 
@@ -75,6 +76,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md): whether a design system is a recommendation the register holds is "Not settled by this rule".
+- [Engineering principles: user experience](../policies/engineering-principles-user-experience.md) (accepted), EP-UX-02, -10 and -13; EP-UX-03 (shared design tokens) is still open (CLAUDE.md, Known gaps).
 - Recorded, not yet as catalog entries: "Only approved standards are binding" (Technical domain map, Decisions from review); the corporate brand, including its design system, sits in Brand & corporate communications (Management domain map); interfaces to Product Teams are services or published constraints with help to meet them, never routine approval gates (`CLAUDE.md`, context-map design rules).
 - No external constraint is linked. Accessibility requirements that a design system's components may help teams meet have no source in the RAG (US federal and the states involved; Canada differs); no law is stated here.
 

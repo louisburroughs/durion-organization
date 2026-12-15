@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/agent-framework-evaluation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/agent-framework-evaluation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Automation & agent tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Security, identity & compliance"; Decisions from review, "Lab environments", "How many registers does the Technical Team keep of what it has recommended and who adopted it?" and "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?")
   - ontologies/technical/domain-models/context-map.md (subdomain links; External parties; design rules)
   - ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool)
   - ontologies/technical/domain-models/role-map.md
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys; basis "proposal")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
@@ -30,19 +31,19 @@ The graph marks this capability `basis: proposal`: it was proposed by the domain
 
 Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent Engineering** domain. The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to **Technology research & experiments**, in Experimentation & Innovation ("the practical experiments behind an evaluation"). No context-map row runs between Technology research & experiments and Automation & agent tooling (Open questions 5). The trials run in the Technical Team's **Tools-development sandboxes** (journey stage 3 names the Sandbox steward; Technical context map, "Tools-development sandboxes | Technology research & experiments | sandboxes for experiments"); no row runs from the sandboxes to Automation & agent tooling either.
+The graph relates the capability to **Technology research & experiments**, in Experimentation & Innovation ("the practical experiments behind an evaluation"). The trials run in the Technical Team's **Tools-development sandboxes** (journey stage 3 names the Sandbox steward; Technical context map, "Tools-development sandboxes | Technology research & experiments | sandboxes for experiments").
 
 External parties: a candidate may come from a vendor (journey trigger). The context map carries "tools to evaluate" from Technology vendors & open-source communities to **Technology research & experiments**, not to Automation & agent tooling; AI model providers reach Automation & agent tooling ("models, APIs", two-way). Every external interface goes through an anti-corruption layer (Technical context map, section 3).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Agent tooling engineer (`tech:role/agent-tooling-engineer`); role map: "Trials of candidate agent frameworks and automation tools in sandboxes before recommendation".
 - **Contributing:** Agent methods engineer (`tech:role/agent-methods-engineer`): "Fit of candidate frameworks with the domain agent methods".
 - **Named in the same stage, not on the capability:** Sandbox steward (`tech:role/sandbox-steward`), for the sandbox the trial runs in (`tech:journey/agent-framework-recommendation`, stage 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person."
 
@@ -70,7 +71,7 @@ Settled by a recorded decision, a domain map, the graph (candidate) or a catalog
 Not settled; each is an open question:
 
 - What a candidate is evaluated against (Open questions 1).
-- Where the reasons for not recommending are published (Open questions 4).
+- Where the reasons for not recommending are published (Open questions 3).
 
 ## Rules it depends on
 
@@ -91,19 +92,16 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/agent-framework-evaluation.md`](../contracts/agent-framework-evaluation.md) (draft). No cross-domain contract: no context-map row carries a candidate into Automation & agent tooling, or an evaluation out of it, across a domain boundary.
+[`../contracts/agent-framework-evaluation.md`](../contracts/agent-framework-evaluation.md) (draft). No cross-domain contract is written yet for the rows to Component sourcing and from Technology research & experiments.
 
 ## Personal data
 
-None is needed. A candidate framework or tool and its trial results are not personal data. A vendor that is a sole trader, or a named maintainer of an open-source tool, would be personal data held where the work sits, in Automation & agent tooling; never in this repository. Trial data includes no personal data (P-78; Open questions 3).
+None is needed. A candidate framework or tool and its trial results are not personal data. A vendor that is a sole trader, or a named maintainer of an open-source tool, would be personal data held where the work sits, in Automation & agent tooling; never in this repository. Trial data includes no personal data (P-78).
 
 ## Open questions
 
 1. **What a candidate is evaluated against.** No criteria for "fit for teams" are recorded; the Agent methods engineer's view of fit with the domain agent methods is the only named input. Whether that view is needed for every candidate (an automation tool that is not an agent framework, for example) is not recorded.
-2. **Order against the stage 2 checks.** Decided: an early trial only where the framework's own licence allows evaluation use without anyone signing for Durion, and without customer data; otherwise the trial waits for licence clearance; the recommendation always requires the checks (decisions-steward-survey, AI & Agent Engineering 9). Stage 2 is a precondition of the recommendation, and of the trial only where the licence does not allow evaluation use. Decided (R-52, The Board's choice, third open register, tech3-075; draft): the trial owner judges that the licence allows it, here the Agent tooling engineer; where the terms are unclear they go to Contract counsel (`bss:role/contract-counsel`) and the trial waits. Decided (fourth open register, tech4-046, tech4-047; draft): Contract counsel only, in `bss:subdomain/contract-support`, on a two-way row from Automation & agent tooling ("unclear licence terms for an evaluation trial; Contract counsel's answer back"); no cross-domain contract is written for it yet. Parked (C45, Technical domain map open questions): whether `bss-legal` holds that the terms belong instead to Open-source licence advice; only the row's receiving subdomain would change.
-3. **Data in a trial.** Decided: no customer data in a trial before the checks (AI & Agent Engineering 9). Decided (P-78, third open register, tech3-061; draft): only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts go into a tools-development sandbox; no customer or personal data.
-4. **Reasons for not recommending.** The journey's outcome is that "the reasons for not recommending it are published"; where, by which capability and to whom is not recorded. Needs agreement from `tech-experimentation-innovation` (stage 6) and `tech-architecture-standards` (the register).
-5. **Links the graph and the journey have and the context maps do not:** Technology research & experiments to Automation & agent tooling (practical experiments, and candidates from scouting or from a Product Team, stage 1); Automation & agent tooling to Component sourcing (build or buy) (the evaluation, for stage 4). Both cross a domain boundary inside the Technical Team.
-6. **Demonstrating.** Decided: Adoption support demonstrates and helps (decisions-steward-survey, AI & Agent Engineering 9). The graph description of this capability still says it "demonstrates".
-7. **Division with Practical experimentation.** Both sit in stage 3; the graph says the experiments are "behind an evaluation". Whether an evaluation always rests on a practical experiment, or the two are separate pieces of work, is not recorded.
-8. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.
+2. **Receiving subdomain for unclear licence terms.** Parked (C45, Technical domain map open questions): whether `bss-legal` holds that the terms belong instead to Open-source licence advice; only the row's receiving subdomain would change.
+3. **Reasons for not recommending.** The journey's outcome is that "the reasons for not recommending it are published"; where, by which capability and to whom is not recorded. Needs agreement from `tech-experimentation-innovation` (stage 6) and `tech-architecture-standards` (the register).
+4. **Division with Practical experimentation.** Both sit in stage 3; the graph says the experiments are "behind an evaluation". Whether an evaluation always rests on a practical experiment, or the two are separate pieces of work, is not recorded.
+5. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

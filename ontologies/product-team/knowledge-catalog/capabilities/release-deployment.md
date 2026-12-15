@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/release-deployment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/release-deployment]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,8 +26,6 @@ sources:
 
 Deploying the product's releases to production. In the journey *Reselecting the vendor for a shared component* (`tech:journey/shared-vendor-reselection`) it is the switch-over in each product (stage 6): each Product Team deploys, in its own product, the release that moves it to the replacement vendor's integration.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`): "Deploying and running the product in production, including its pipelines and embedded billing integration" (domain map). "The team builds, deploys and runs its product; the Technical Team supplies practices and tooling but runs nothing."
@@ -41,13 +40,13 @@ Same-domain rows also used: "DevOps | SRE | operational signals". Into DevOps fr
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Delivery engineer (`pt:role/delivery-engineer`).
 - **Contributing:** Product engineer (`pt:role/product-engineer`): releases ready for deployment. Site reliability engineer (`pt:role/site-reliability-engineer`): watch on production health during and after deployment.
 - **Named on stage 6 of the reselection journey:** Product engineer and Delivery engineer.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** deterministic; **provider** in-house. Reason given: "An approved release is deployed by the pipeline as code; no judgement is needed at the deployment step itself."
 
@@ -70,10 +69,11 @@ Settled by a recorded decision or a catalog rule:
 - **A switch-over release needs two acts (conflict 14, decided 9 December 2026).** The team's recorded consensus to switch (its own decision whether and when, Architecture & Standards 15) is an input; the Product engineer's approval to deploy (Product Development 9) is a separate act. The Product engineer's approval cannot override a consensus not to switch, and the team's consensus does not replace the Product engineer's approval of the change bound for production. No Technical, Procurement or Standards approval of a product's release.
 - **A failed release is rolled back in Release planning and rollback**, with Incident response (`pt:journey/production-release`, stage 6), not here.
 - **Delivery risk is not reported here.** The periodic delivery-risk input comes from Release planning and rollback and is an input to the team's risk report (open register 2, confirmation 10).
+- **Who approves a release.** Settled on 7 December 2026 (Product Development 9): the Product engineer approves every change bound for production, customer integrations and mandatory changes included, and it counts as done only once deployed here; DevOps then runs it and SRE supports it.
 
 Not settled; each is an open question:
 
-- How the team agrees a release carrying higher risk (journey gap, `pt:journey/production-release`, stage 1). Settled on 7 December 2026 (Product Development 9): the Product engineer approves every change bound for production, customer integrations and mandatory changes included, and it counts as done only once deployed here; DevOps then runs it and SRE supports it.
+- How the team agrees a release carrying higher risk (journey gap, `pt:journey/production-release`, stage 1).
 - What happens when the team will miss the mandatory change's date (mandatory change policy, open question 2).
 
 ## Rules it depends on
@@ -114,8 +114,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 ## Open questions
 
 1. **How the team agrees a release carrying higher risk** (who approves a release was settled on 7 December 2026: the Product engineer, Product Development 9) (gap, `pt:journey/production-release`, stage 1). Release planning and rollback has no entry yet.
-2. **Delivery risk.** Settled for this capability (open register 2, confirmation 10): it reports none. Stage 7 of `pt:journey/production-release` is renamed "Periodic delivery-risk input to the team's risk report" and uses Release planning and rollback instead of this capability, with the Delivery engineer and the Work coordinator; Enterprise risk and its officer leave the stage (The Board, 10 December 2026, C-25; Q-135).
-3. **Progress of a mandatory change.** The switch-over is deployed here, but progress goes back to the Management Team through Project management, and no context-map row links DevOps with Project management.
-4. **A missed date.** What happens when the team cannot switch over by the fixed date is not set (mandatory change policy, open question 2). Needs agreement from `mgmt-shared-operations`.
-5. **Whether a mandatory change binds the team.** The context-map design rule lists the constraints a team must accept as they are; a change forced by a shared vendor's exit is none of them by name (mandatory change policy, open question 4).
-6. **What state production is in after a failed deployment**, before Release planning and rollback acts.
+2. **Progress of a mandatory change.** The switch-over is deployed here, but progress goes back to the Management Team through Project management, and no context-map row carries progress from DevOps to Project management.
+3. **A missed date.** What happens when the team cannot switch over by the fixed date is not set (mandatory change policy, open question 2). Needs agreement from `mgmt-shared-operations`.
+4. **Whether a mandatory change binds the team.** The context-map design rule lists the constraints a team must accept as they are; a change forced by a shared vendor's exit is none of them by name (mandatory change policy, open question 4).
+5. **What state production is in after a failed deployment**, before Release planning and rollback acts.

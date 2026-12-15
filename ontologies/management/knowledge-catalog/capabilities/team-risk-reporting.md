@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-risk-reporting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Team Management, Project management; Risk & Compliance, Enterprise risk)
@@ -42,13 +43,15 @@ Enterprise risk, where the report is received, sits in a different domain of the
 
 ## Roles
 
-The Board answered the role question (role answer R-30, mgmt3-107, 10 December 2026); the graph does not yet carry it.
+The Board answered the role question (role answer R-30, mgmt3-107, 10 December 2026).
 
 - **Accountable:** Management Team work coordinator (`mgmt:role/management-work-coordinator`), who plans and tracks the team's work in Project management.
 - **Contributing:** Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`, the residual key-person dependency) and Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`, the team's agreement) (R-30). The Management Team budget steward (`mgmt:role/management-budget-steward`, budget risks) stays a *Proposed* contributor; R-30 does not name it.
 - **On the receiving side:** Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Proposed for the graph: mode **AI-led and human-approved**; provider **in-house**, as the other three teams' capabilities. AI gathers the inputs and drafts the report; the team agrees it by consensus before anything is sent. Nobody outside the team approves it.
 
@@ -98,7 +101,7 @@ None is reported. The residual key-person dependency can point to one member in 
 
 1. *Settled (The Board, third open register P-32, mgmt3-076, 10 December 2026):* quarterly, within 15 working days of the quarter's end; the report holds top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (contract guarantee 9). Enterprise risk's policy content; no catalog policy states it yet.
 2. *Settled (The Board, fourth open register P-22, 11 December 2026):* what a team risk is and how it is rated (contract guarantee 11). The enterprise risk taxonomy is still not defined.
-3. *Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026):* see Roles. The graph's `owned_by` edge is still to be added.
+3. *Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026):* see Roles.
 4. **A team too small to hide a person**: the size is set: no group under 5 is reported, and a smaller group is merged or withheld with the reason sent to Enterprise risk (The Board, P-15, mgmt3-084 with bss3-062, 10 December 2026). The Management Team may itself be smaller than that. *Settled (fourth open register mgmt4-048):* there is no exception from P-15 for it; its people-risk figures are merged into a larger group (one corporate group, or a company-wide total), and withheld if still under 5, with the reason to Enterprise risk. Role facts ("role X has one holder", "no cover for role Y") and key-person dependency on the CEO and the CTO may still be reported as role-level risk, never saying why a holder is absent or may leave.
 5. **Same people on both sides**: whether the Management Team reporting to its own Enterprise risk needs any safeguard is not recorded; none is proposed here.
 6. **Use in the enterprise risk cycle**: whether `mgmt:journey/enterprise-risk-reporting-cycle` stage 1 also uses this capability, as it uses the other teams'.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/new-product-idea-referral
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/innovation-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/new-product-idea-referral]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,12 +26,12 @@ Local innovation subdomain, Product Evolution domain, Product Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Innovation liaison (`pt:role/innovation-liaison`).
 - Contributing: Venture proposer (`pt:role/venture-proposer`: intake of referred ideas as candidate new product proposals).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can spot ideas beyond the product's scope and draft the referral; a role holder decides whether to pass each one on.
 

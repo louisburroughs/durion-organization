@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/conflict-of-interest-rule-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/conflict-of-interest-rule-setting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, code of conduct and conflict-of-interest rule)
@@ -36,12 +37,12 @@ The graph relates the capability to Consensus decisions & escalation in all four
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`; "Feedback from applying the rule in the Management Team's own decisions").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "The rule affects every consensus decision, so people set it; AI drafts wording and tests it against example cases."
 

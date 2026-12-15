@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/treasury-controls-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/treasury-controls-administration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Governance; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it", "Who owns employee expenses, company cards and financial fraud?")
@@ -12,7 +13,7 @@ sources:
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
   - mgmt:catalog/contract/payment-run-planning
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
@@ -28,14 +29,14 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`), who also owns releasing a payment run (The Board, R-02, fifth open register, 11 December 2026, draft; mgmt5-059). Before that answer the graph named the Treasurer.
 - Contributing: Treasurer (`mgmt:role/treasurer`), who schedules the runs (R-02); Payables specialist (operation of supplier payment release under the controls). The Financial controller's earlier contribution (alignment of payment-release controls with the fraud controls) is now part of its accountability.
 - Release of an approved payment run: Financial controller, provided the holder has no payables or scheduling duty (The Board, R-13, confirmed as K-10 on 10 December 2026, replacing Finance & Investor Relations 4 and 9 on the release; open question 2).
 - In `mgmt:journey/capital-raise`, stage 7 names the Treasurer and the Financial controller.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: bank accounts and release controls must be changed by authorised people so that control stays separate; AI helps with procedures and checks.
 

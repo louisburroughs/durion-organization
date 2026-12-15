@@ -1,0 +1,51 @@
+# Round 5b review list: mgmt-strategy-governance
+
+| Entry file | Capability | Kind | Steward (accountable role) |
+|---|---|---|---|
+| ontologies/management/knowledge-catalog/capabilities/above-limit-contract-signature.md | mgmt:capability/above-limit-contract-signature | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/above-limit-price-decision.md | mgmt:capability/above-limit-price-decision | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/above-limit-purchase-decision.md | mgmt:capability/above-limit-purchase-decision | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/board-membership-changes.md | mgmt:capability/board-membership-changes | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/board-reporting.md | mgmt:capability/board-reporting | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/brand-usage-rules.md | mgmt:capability/brand-usage-rules | entry | mgmt:role/brand-communications-steward |
+| ontologies/management/knowledge-catalog/capabilities/business-model-development.md | mgmt:capability/business-model-development | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/code-of-conduct-stewardship.md | mgmt:capability/code-of-conduct-stewardship | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/company-benchmarking.md | mgmt:capability/company-benchmarking | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/conflict-of-interest-rule-setting.md | mgmt:capability/conflict-of-interest-rule-setting | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/corporate-bonus-rule-setting.md | mgmt:capability/corporate-bonus-rule-setting | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/corporate-brand-stewardship.md | mgmt:capability/corporate-brand-stewardship | entry | mgmt:role/brand-communications-steward |
+| ontologies/management/knowledge-catalog/capabilities/corporate-communications.md | mgmt:capability/corporate-communications | entry | mgmt:role/brand-communications-steward |
+| ontologies/management/knowledge-catalog/capabilities/corporate-performance-measurement.md | mgmt:capability/corporate-performance-measurement | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/corporate-records-keeping.md | mgmt:capability/corporate-records-keeping | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/corporate-restructuring-and-transactions.md | mgmt:capability/corporate-restructuring-and-transactions | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/delegated-limit-setting.md | mgmt:capability/delegated-limit-setting | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/disclosure-policy.md | mgmt:capability/disclosure-policy | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/emergency-communications-coordination.md | mgmt:capability/emergency-communications-coordination | entry | mgmt:role/brand-communications-steward |
+| ontologies/management/knowledge-catalog/capabilities/escalated-deadlock-resolution.md | mgmt:capability/escalated-deadlock-resolution | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/executive-decision-list.md | mgmt:capability/executive-decision-list | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/industry-and-analyst-relations.md | mgmt:capability/industry-and-analyst-relations | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/internal-capability-assessment.md | mgmt:capability/internal-capability-assessment | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/internal-corporate-announcements.md | mgmt:capability/internal-corporate-announcements | entry | mgmt:role/brand-communications-steward |
+| ontologies/management/knowledge-catalog/capabilities/investment-case-management.md | mgmt:capability/investment-case-management | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/investor-feedback-intake.md | mgmt:capability/investor-feedback-intake | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/ip-ownership-and-assignment-approval.md | mgmt:capability/ip-ownership-and-assignment-approval | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/management-member-complaint-intake.md | mgmt:capability/management-member-complaint-intake | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/market-intelligence-gathering.md | mgmt:capability/market-intelligence-gathering | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/media-relations.md | mgmt:capability/media-relations | entry | mgmt:role/brand-communications-steward |
+| ontologies/management/knowledge-catalog/capabilities/new-venture-authorization.md | mgmt:capability/new-venture-authorization | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/operating-procedure-documentation.md | mgmt:capability/operating-procedure-documentation | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/organization-ontology-stewardship.md | mgmt:capability/organization-ontology-stewardship | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/outside-auditor-arrangement.md | mgmt:capability/outside-auditor-arrangement | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/product-cover-arrangement.md | mgmt:capability/product-cover-arrangement | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/product-sale-and-spin-off.md | mgmt:capability/product-sale-and-spin-off | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/product-succession-and-retirement.md | mgmt:capability/product-succession-and-retirement | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/product-team-rebuilding.md | mgmt:capability/product-team-rebuilding | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/reserved-authority-definition.md | mgmt:capability/reserved-authority-definition | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/risk-appetite-setting.md | mgmt:capability/risk-appetite-setting | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/signing-authority-register.md | mgmt:capability/signing-authority-register | entry | mgmt:role/corporate-secretary |
+| ontologies/management/knowledge-catalog/capabilities/strategic-partnership-planning.md | mgmt:capability/strategic-partnership-planning | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/strategic-theme-setting.md | mgmt:capability/strategic-theme-setting | entry | mgmt:role/chief-executive-officer |
+| ontologies/management/knowledge-catalog/capabilities/team-failure-determination.md | mgmt:capability/team-failure-determination | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/tmlu-procedure-stewardship.md | mgmt:capability/tmlu-procedure-stewardship | entry | mgmt:role/governance-rules-steward |
+| ontologies/management/knowledge-catalog/capabilities/venture-establishment.md | mgmt:capability/venture-establishment | entry | mgmt:role/portfolio-steward |
+| ontologies/management/knowledge-catalog/capabilities/vision-and-mission-stewardship.md | mgmt:capability/vision-and-mission-stewardship | entry | mgmt:role/chief-executive-officer |

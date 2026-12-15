@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/brand-usage-rules
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/brand-usage-rules]
 sources:
   - ontologies/management/domain-models/domain-map.md (Brand & corporate communications row; Decisions from review, "Who owns the corporate brand and corporate communications?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (Marketing method from identified need to retirement, stage 4)
   - ontologies/management/domain-models/journey-map.md (Changing the corporate brand, stage 3)
   - ontologies/product-team/domain-models/journey-map.md (Positioning the product, stage 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
@@ -35,12 +36,12 @@ Business Support supplies marketing methods and training only and holds none of 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Brand and communications steward (`mgmt:role/brand-communications-steward`).
 - No contributing role is named in the graph. In this journey, stage 4, the Marketing methods steward (`bss:role/marketing-methods-steward`, Business Support Team) takes part; in `pt:journey/product-positioning`, stage 4, the Product marketer (`pt:role/product-marketer`, Product Team) shapes the product brand beside the corporate brand.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a secondary mode of AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can check brand use against the rules without case-by-case review; changes to the rules themselves need approval."
 
@@ -52,7 +53,7 @@ Candidate. Mode: AI-autonomous, with a secondary mode of AI-led and human-approv
 
 ## Ends when
 
-- A check: the use of the corporate brand has been checked against the current usage rules and the finding recorded. What follows a finding that the use does not conform is not decided (open question 2).
+- A check: the use of the corporate brand has been checked against the current usage rules and the finding recorded. A finding that the use does not conform is advice unless the rule has been approved as a standard (Marketing & Analytics Enablement 9).
 - A change to the rules: the change is approved and the updated rules are current, or it is not approved and the rules stay as they were. ("The updated corporate brand and its usage rules are published and in use" is the outcome of `mgmt:journey/corporate-brand-change`, candidate.)
 
 ## Exceptions

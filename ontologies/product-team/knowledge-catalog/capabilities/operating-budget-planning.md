@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/operating-budget-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/operating-budget-planning]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -35,8 +36,6 @@ sources:
 
 Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. The budget is drafted from the revenue and cost forecast, Business Support then advises and gives limit guidance on the draft, and the team agrees it by consensus last; the agreed budget is sent to the Management Team's books (steward survey, Finance 5, 6 and 8). In the journey "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
 
-This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:subdomain/team-budget-pl`). The domain map gives the subdomain "the team's operating budget and its product P&L, with Business Support's advice. The Management Team keeps the books."
@@ -60,6 +59,8 @@ All roles are candidates from the graph. None is agreed.
 - **In the hiring journey, stage 2:** Team finance steward, with the Pricing and budget advisor (Business Support Team, `bss:role/pricing-and-budget-advisor`) through the capability Budget planning advice.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

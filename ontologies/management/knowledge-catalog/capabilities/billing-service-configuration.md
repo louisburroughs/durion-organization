@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/billing-service-configuration
-status: draft
-steward: TBD
-version: 0.2.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/billing-service-configuration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Is the standard billing service part of the finance system?", "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?" and "Where does the payment platform account for a product's own customer payments sit?")
@@ -13,7 +14,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stage 6 and its gap)
   - ontologies/technical/domain-models/context-map.md (Component sourcing, "billing requirements ⇄ standard billing service")
   - ontologies/management/knowledge-catalog/glossary.md (Finance system, Configuration change (finance system), Shared vendor, Delegated limits)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
@@ -33,13 +34,13 @@ Revenue collection & billing operations subdomain, Finance & Investor Relations 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: Financial controller (consistency of billing data with the separate finance system).
 - In `pt:journey/price-and-plan-change`, stage 6 names the Pricing steward and the Delivery engineer (Product Team) beside the Billing operations specialist.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can prepare and test configuration changes; a role holder approves each because errors charge every customer wrongly.
 
@@ -67,8 +68,7 @@ Settled by a map, a decision or a catalog entry:
 
 Not settled; each is an open question:
 
-- Which part of putting prices and plans live is the team's own plan setup and which is the Management Team's configuration (gap in the journey, stage 6).
-- A price or plan to be configured falls outside the team pricing limit, or the limit has no value (gap in the journey, stage 4).
+- What the Product Team's capability of the same name still does once the team hands over its published prices and plans (Go-to-Market 5; Open questions 1).
 - A change that would charge existing subscribers differently: notice and migration have no capability (gap in the journey, stage 7).
 - A change is found to be wrong after it took effect.
 - The billing provider does not confirm a change.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/analytics-data-use-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/analytics-data-use-guidance]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -29,13 +30,13 @@ The graph relates the capability to Data governance & stewardship ("source of da
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Analytics methods steward (`bss:role/analytics-methods-steward`).
 - Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): coverage of data-use guidance in analytics training.
 - Named with it in the journey maps (candidates): Data steward and Privacy officer (`bss:role/data-steward`, `bss:role/privacy-officer`) at the check against data-governance and privacy rules; Business analyst and Customer insight steward (Product Team, `pt:role/business-analyst`, `pt:role/customer-insight-steward`) who ask.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved (secondary: AI-autonomous). Provider: in-house. Reason given in the graph: AI can answer routine questions from published policies, but new or privacy-sensitive guidance needs a role holder's approval before it is issued.
 
@@ -83,7 +84,7 @@ Not settled; each is an open question:
 
 - Business Support steward-survey decision Marketing & Analytics Enablement 11: de-identified data by default; identifiable customer data only where the customer contract and the applicable state or provincial law allow, under Business Support's privacy policy. No catalog policy entry states it yet (Data Management & Security owns the privacy policy).
 
-This entry states no privacy or data-protection law. Which laws bind a team's use of customer data, in which US states and whether in Canada, is not recorded in the repository.
+This entry states no privacy or data-protection law. Which laws bind a team's use of customer data, in which US states and whether in Canada, is recorded only in those two research notes, as evidence; no other state is checked (E-01).
 
 ## Used by
 
@@ -105,7 +106,7 @@ This entry states no privacy or data-protection law. Which laws bind a team's us
 
 ## Open questions
 
-1. **Jurisdiction of customer data.** The default is decided (Marketing & Analytics Enablement 11: de-identified by default; identifiable only where contract and state or provincial law allow). Which states and provinces apply is not recorded, and the RAG holds no source on using customer data in analysis (US federal, US state, Canada federal or provincial). The Board parked the list of states and provinces (third open register, E-01, bss3-084): federal-only answers stand and state and provincial law is not checked. It accepted research notes on de-identification and on using customer data in analysis (California and Canada federal) once their sources' licence is known (E-06); none is added yet.
+1. **Jurisdiction of customer data.** The default is decided (Marketing & Analytics Enablement 11: de-identified by default; identifiable only where contract and state or provincial law allow). Which states and provinces apply is not recorded. The Board parked the list of states and provinces (third open register, E-01, bss3-084): federal-only answers stand and state and provincial law is not checked. It accepted research notes on de-identification and on using customer data in analysis once their sources' licence is known (E-06); both are now in the RAG as evidence, not policy (`bss:rag/research-note-de-identification-standards`: California, Canada federal; `bss:rag/research-note-using-customer-data-in-analysis`: US federal, California, Canada federal). Other states and provinces stay parked (E-01).
 2. **Guidance and explanation.** Privacy requirements publication promises a team that asks an explanation of a requirement and help to meet it (`bss:catalog/contract/privacy-requirements-publication`, guarantee 4). Where that explanation ends and this guidance begins for a team's analysis is not recorded. Needs agreement from `bss-data-management-security`.
 3. **Check before publication.** Settled (Marketing & Analytics Enablement 1): a drafted analytics method must pass the data-use check before it is published.
 4. **Route to teams.** The context-map row to Product Teams and to the Management Team carries "analytics methods, training"; whether data-use guidance crosses on it is not stated, and the row has no cross-domain contract for Product Teams.

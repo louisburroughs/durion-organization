@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/lawsuit-and-claim-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/lawsuit-and-claim-intake]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation; chargebacks; who may request a legal hold)
   - ontologies/management/domain-models/context-map.md (section 1, Revenue collection & billing operations to Disputes & claims; section 3, Business Support Team and Disputes & claims; Registered agent and Governance)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 2 and 3)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - bss:catalog/policy/who-may-request-a-legal-hold
   - mgmt:catalog/contract/corporate-records-keeping
@@ -28,13 +29,13 @@ Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdo
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "notification of insurers and recording of the exposure".
 - The journey also names, at stage 2, Business Support's Regulatory advisor (a first legal reading, `bss:capability/dispute-case-support`) and, at stage 3, its Records manager.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can record a claim and prepare the legal hold request; a role holder confirms each because missing one has serious consequences.
 
@@ -62,7 +63,7 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - When a vendor issue, or a finding that a supplier owes the corporation, becomes a claim (policy point; `mgmt.undecided.vendor-issue-to-claim-handover`, narrowed by the third open register, mgmt3-044).
-- A claim by an employee or former employee, which the journey says "leads to" Employment & separation.
+- What passes back to Employment & separation on a claim by an employee or former employee (open question 2).
 - What must be done by when after service: no law is in the RAG.
 - When a hold Disputes & claims requested is released.
 

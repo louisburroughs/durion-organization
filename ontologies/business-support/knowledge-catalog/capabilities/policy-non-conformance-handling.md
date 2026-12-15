@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/policy-non-conformance-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/policy-non-conformance-handling]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/capability/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)"]
 ---
@@ -23,14 +24,14 @@ Of those, only one has a context-map row in the direction it needs: Security pol
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security risk architect (`bss:role/security-risk-architect`).
 - Contributing: Privacy officer (`bss:role/privacy-officer`), "assessment of shortfalls against privacy requirements".
 - Receiving the open risk: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`, Management Team), per `bss:journey/policy-non-conformance`, stage 4, and `bss:journey/security-risk-assessment-cycle`, stage 5.
 - The team that carries out the agreed path: its Product engineer (`pt:role/product-engineer`) is the role the graph's Product Development link points to; the journeys name no team role (open question 6).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "Agreeing a path with a team and judging the risk left open needs a person; AI records, assesses and drafts."
 
@@ -60,7 +61,7 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- What the risk appetite is, and which policies allow an exception.
+- What the risk appetite is.
 - What follows when a vendor does not conform (gap, `bss:journey/vendor-security-check`, stage 4; open question 3).
 - The rating scale (gap, `bss:journey/security-risk-assessment-cycle`, stage 3).
 
@@ -68,7 +69,7 @@ Not settled; each is an open question:
 
 - [Security policies are published once, for every team, with help to meet them](../policies/security-policies-published-once-for-every-team.md) (Business Support Team, draft): the policy still applies; help, not a gate.
 - [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the same for privacy requirements.
-- No rule in any catalog says how a non-conformance is handled, whether an exception exists, or what follows a path not followed. None was written: no domain map, decision or operating-model text states one.
+- [Every security and privacy policy has one exception route](../policies/one-exception-route-for-security-and-privacy-policies.md) (Business Support Team). No rule in any catalog says how a non-conformance is handled or what follows a path not followed.
 
 ## Used by
 
@@ -90,7 +91,7 @@ Nothing in the Business Support or Management RAG covers how a shortfall against
 ## Open questions
 
 1. **No context-map row carries a team's report of a shortfall into Security policy & risk**, or the agreed path back to the team. The rows to Product Teams and the Technical Team carry "security policies" out only; the cross-domain contract for Product engineering lists "report a shortfall (Policy non-conformance handling)" among what the team may do, but the row runs one way. The Management Team, which also works within security policies, has no row at all.
-2. **Whether an interim exception can be granted, and by whom.** Decided (Data Management & Security 11): the owning team accepts, within the risk appetite and where the policy allows, in writing and time-limited, recorded in Security policy & risk. Still open: the appetite and which policies allow it; the privacy side (open question 1 of the privacy policy rule) is not covered by the decision, which speaks of security risk.
+2. **Whether an interim exception can be granted, and by whom.** Decided (Data Management & Security 11): the owning team accepts, within the risk appetite and where the policy allows, in writing and time-limited, recorded in Security policy & risk. Every security and privacy policy has one exception route in Security policy & risk (The Board, 15 December 2026). Still open: the risk appetite.
 3. **What follows a vendor's non-conformance** (exception, compensating control or not buying), gap in `bss:journey/vendor-security-check`, stage 4. The vendor and the buying decision belong to the team (`bss:catalog/policy/procurement-advice-is-advisory`).
 4. **Which rated risks are non-conformances.** In the risk-assessment cycle, stage 4 uses both Security risk assessment (recommended treatment) and this capability; no source says when a rated risk becomes a recorded shortfall.
 5. **What happens if the agreed path is not followed.** Decided (Data Management & Security 11, with E-0 to E-3 of 10 December 2026): consensus facilitation, then the Management Team for a binding decision, and the policy keeps binding. Still open: the context-map row from Security policy & risk to Consensus facilitation & escalation support for this hand-over.

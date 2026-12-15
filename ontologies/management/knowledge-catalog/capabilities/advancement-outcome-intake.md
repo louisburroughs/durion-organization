@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/advancement-outcome-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/reward-and-retention-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/advancement-outcome-intake]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent retention; open question 8)
@@ -22,7 +23,7 @@ sources:
 
 # Advancement outcome intake
 
-Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. It receives an outcome that has already been agreed elsewhere and passes it on; it decides nothing about the advancement, the transfer or the pay.
+Receives every agreed move between teams (exchanges, rebuilds and moves to the Management Team included) and the Technical Team's advancement and transfer outcomes, records the role after the move and takes it into pay and reward decisions; pay changes only if the role does. It receives an outcome that has already been agreed elsewhere and passes it on; it decides nothing about the advancement, the transfer or the pay.
 
 No law is stated here: none that bears on this hand-over is in the RAG. See Open questions.
 
@@ -34,13 +35,13 @@ The outcomes come from the Technical Team's Advancement & transfer pathways subd
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`).
 - Contributing: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`; use of advancement and transfer outcomes in placement and workforce planning).
 - In the journeys that use it, the Technical Team's Talent pathway steward (`tech:role/talent-pathway-steward`) reports the outcome.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: receiving agreed advancement and transfer outcomes and passing them into pay decisions is a rule-based hand-over.
 
@@ -62,11 +63,7 @@ Settled by recorded statements:
 - Intake records the published role the employee holds after the move; pay changes only if the role does (steward survey Human Resources 10).
 - The member must agree to the move, and a move may be withdrawn before it takes effect (steward survey Human Resources 10).
 - Only outcomes that change a person's role cross from the Technical Team by name; its assessments, plans and findings stay with that team (steward survey Human Resources 9).
-
-Not settled; each is an open question:
-
 - Stage 1 of `mgmt:journey/pay-change-after-advancement` keeps this capability and the Technical report; `tech:capability/readiness-review` leaves that stage. The Technical report also tells the Management Team of agreed advancement criteria (no member names) and is also sent to Talent acquisition's role and pay frameworks (open register tech-063, condition of Human Resources).
-- The outcome arrives only as an aggregate report (`tech:journey/advancement-and-transfer-reporting`, stage 2), which names no employee and changes no one's role.
 
 ## Rules it depends on
 
@@ -95,7 +92,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. **Closed** (steward survey Human Resources 10): this capability receives every agreed move between teams. The graph description still says only "the Technical Team's advancement and transfer outcomes", and no context-map row carries a move from a team's Membership & hiring to Talent retention.
+1. **Closed** (steward survey Human Resources 10): this capability receives every agreed move between teams. No context-map row carries a move from a team's Membership & hiring to Talent retention.
 2. Partly closed (steward survey Human Resources 10): intake records the role after the move, and pay changes only if the role does. How a level in the Technical Team's skills framework relates to a published role is still not recorded.
 3. **Closed** (steward survey Human Resources 9): role-changing outcomes cross by name; aggregate reports serve other uses.
 4. How the change of team is recorded, and where (the journey has Employee record keeping in stage 4; the Technical Team's map says how the Management Team records the change of team is not stated). Whether intake passes the outcome to Employment & separation as well as to pay decisions is open.

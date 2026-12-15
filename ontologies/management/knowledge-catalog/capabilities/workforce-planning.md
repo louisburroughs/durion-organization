@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/workforce-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/workforce-planning]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Talent acquisition; Decisions from review, "Who owns people strategy, workforce planning, collective redundancy and outplacement?")
@@ -29,19 +30,19 @@ The graph relates the capability to Product portfolio management ("source of the
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing: Management Team membership steward (the Management Team's own hiring needs); Employment and separation officer (the separation side of the plan, including collective measures).
-- In the journey, the Portfolio steward and the Treasurer supply the portfolio plans and the funding envelopes at stage 1, and the Management Team consensus facilitator takes the plan to the team's agreement at stage 5.
+- In the journey, the Portfolio steward and the Chief executive officer take part at stage 1, which takes in the corporate themes and the portfolio's team capacity needs, and the Management Team consensus facilitator takes the plan to the team's agreement at stage 5.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can model the numbers and kinds of roles needed; a role holder approves the plan and any framework changes.
 
 ## Starts when
 
-The corporate strategy, the product portfolio plan or the funding envelopes change, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`), and the people strategy has been drafted (stage 3 comes before stage 4). The length of the planning cycle is not recorded.
+The corporate strategy or the product portfolio plan changes, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`), and the people strategy has been drafted (stage 3 comes before stage 4). The length of the planning cycle is not recorded.
 
 ## Ends when
 
@@ -52,7 +53,7 @@ A draft workforce plan has been put to the Management Team and the team has agre
 Settled by the sources:
 
 - The plan does not decide a team's hiring. Hiring decisions stay with the teams ([hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md), point 1), so the plan opens no vacancy, selects nobody and approves or declines no team's intention.
-- The Management Team's consensus is the only approval of the plan; no role holder approves it first (steward survey Human Resources 15). The graph's mode reason ("a role holder approves the plan") states the old position.
+- The Management Team's consensus is the only approval of the plan; no role holder approves it first (steward survey Human Resources 15).
 - A plan the Management Team has not agreed is not carried into the frameworks, the procedures or collective measures (journey stages 5 and 6).
 - The plan takes the portfolio's team capacity needs, not funding envelopes. A plan that does not fit is cut, and the gap goes to Capital planning (steward survey Human Resources 15).
 - The plan informs the teams and binds none: a team's own need or hiring intention may differ from it (steward survey Human Resources 15).
@@ -94,7 +95,7 @@ No new rule was written: no domain map, decision or operating-model passage stat
 1. **How the teams' own staffing intentions are gathered without becoming an approval gate** is not decided (journey stage 2, gap). Until it is, the plan can state what teams intend only as an input whose form is open.
 2. **Closed** (steward survey Human Resources 15): the plan informs and binds none. The need-identification slot and Business Support's and the Technical Team's entries still state it as open.
 3. **Closed** (steward survey Human Resources 15): the plan is cut and the gap goes to Capital planning. What it must fit, once envelopes are not its input, is not stated.
-4. **Closed** (steward survey Human Resources 15): the Management Team's consensus is the only approval. The graph's mode reason and the journey still show a role holder's approval.
+4. **Closed** (steward survey Human Resources 15): the Management Team's consensus is the only approval.
 5. **Whether carrying the plan into the frameworks and procedures belongs to this capability** (its description says it "adjusts" them) or to Role and pay frameworks and Hiring procedures, which stage 6 of the journey uses. This entry has workforce planning pass on the changes called for and the other two capabilities make them.
 6. **What the plan holds and for how long**: its horizon, its planning cycle, whether it is stated per team, per product or per country or region, and whether it counts positions, roles or both. Nothing is recorded.
 7. **Personal data.** The plan is of roles and numbers. Identifying who is affected by a collective measure sits in Collective separation measures; this capability sizes the measure in aggregate (steward survey Human Resources 3), so it touches no personal data. Whether small numbers in a plan can identify a person is not addressed.

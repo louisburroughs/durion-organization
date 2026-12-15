@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/vendor-data-recovery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/vendor-data-recovery]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -22,8 +23,6 @@ sources:
 
 Recovering the product's data from a vendor the team is leaving, and moving it to where the team keeps it.
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`). Decided (open register, bss-037; confirmed 9 December 2026): it stays in DevOps. It does not sit in Business Support's Contract support, whose capability Contract ending and transfer support only helps.
@@ -35,6 +34,8 @@ The Legal 11 context-map row runs from **Contract ending and transfer support** 
 All roles are candidates. None is agreed. The accountable role is the Delivery engineer (`pt:role/delivery-engineer`) (The Board, 9 December 2026: open register confirmations, point 3). *Proposal:* the Delivery engineer (`pt:role/delivery-engineer`) approves the result, as for Backup and restore operation; this is not decided.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Decided (open register, pt-046; confirmed 9 December 2026):
 
@@ -56,7 +57,7 @@ Settled by a recorded decision:
 
 - **The vendor's contract sets what the vendor must return.** Contract ending and transfer support passes this to DevOps on the Legal 11 row; this capability does not read the contract itself.
 - **The role approves before the team leaves the vendor.** Nothing is taken as recovered until the approval.
-- **Customer environment migration is another capability.** [Customer environment and data migration](customer-environment-and-data-migration.md) sets up a new customer's environment and does nothing at a vendor exit (its open question 1, settled by Product Development 11 and pt2-051).
+- **Customer environment migration is another capability.** [Customer environment and data migration](customer-environment-and-data-migration.md) sets up a new customer's environment and does nothing at a vendor exit (settled by Product Development 11 and pt2-051).
 - **Disposal of the vendor's copies is not here.** Records disposal sits in Records management & retention and the holder's disposal capability.
 
 Not settled; each is an open question:
@@ -86,7 +87,5 @@ It is the receiving end of the Legal 11 row at that stage.
 
 ## Open questions
 
-1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, alongside `bss:capability/contract-ending-and-transfer-support`, which passes it what the vendor contract obliges on data return, in place of `pt:capability/customer-environment-and-data-migration` (which sets up a new customer's environment).
-2. **Accountable role** (open register, pt-047): answered on 9 December 2026, the Delivery engineer.
-3. **Personal data in the recovered data.** The flags are not reviewed by Data Management & Security.
-4. **Realization** is for Component sourcing to propose.
+1. **Personal data in the recovered data.** The flags are not reviewed by Data Management & Security.
+2. **Realization** is for Component sourcing to propose.

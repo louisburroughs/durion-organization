@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/marketing-material-compliance-check
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/marketing-material-compliance-check]
 sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
@@ -29,6 +30,8 @@ Marketing subdomain, Go-to-Market domain, Product Team, by decision: "Checking a
 Accountable: the Product marketer (`pt:role/product-marketer`) (The Board, 9 December 2026: open register confirmations, point 3). The decision names the Product marketer (`pt:role/product-marketer`) as the role that approves campaigns and, by the open register (pt-048), approves the release of a checked piece; "Product marketer" is a role name and is not agreed.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Mode: AI-led and human-approved, with `deterministic` as a secondary mode. Provider: in-house (open register pt-048, 9 December 2026). The checks run against Business Support's guidance and fixed disclosure and consent checklists; the Product marketer approves release. Mode reason (proposed wording for the graph): "AI checks material against Business Support's advertising and consent guidance and fixed checklists; the Product marketer approves release because published claims bind the team." The realization is not yet proposed by Component sourcing.
 

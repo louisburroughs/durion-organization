@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-design-system-upkeep
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-design-system-upkeep]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, mode, mode reason, owner and contributing role; pt:journey/design-system-upkeep)
@@ -21,8 +22,6 @@ sources:
 
 Keeping the product's own design system of components, patterns and styles current and consistent (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Product design & UX**, in the Product Team's **Product Development** domain (`pt:subdomain/product-design-ux`): "Designing the product's user experience and interface, and keeping the product's own design system, using the Technical Team's design methods where they help" (Product Team domain map). A subdomain says where the responsibility lives; it does not act.
@@ -31,13 +30,13 @@ The graph relates the capability to the Technical Team's **Design systems & UX p
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Product designer (`pt:role/product-designer`), who approves each change "because it alters the whole product's look" (graph mode reason).
 - **Contributing:** Product engineer (`pt:role/product-engineer`): "Implementation of design-system components in the product".
 - **Named in a journey stage, not on the capability:** Design system steward (`tech:role/design-system-steward`), beside the Product designer in stage 1 of `pt:journey/design-system-upkeep` (intake of shared changes); the Product engineer beside the Product designer in stage 2.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** AI-led and human-approved, with a deterministic secondary mode; **provider** in-house. Reason given: "AI can update components and find inconsistencies; a role approves each change because it alters the whole product's look."
 
@@ -60,8 +59,8 @@ Settled by a recorded decision or the graph's candidate mode:
 
 Not settled; each is an open question:
 
-- Which accessibility requirements a change must meet (Open questions 3).
-- Handing proven patterns back to the Technical Team and aligning with Customer success & accounts (Open questions 4 and 5).
+- Which accessibility requirements a change must meet (Open questions 2).
+- Handing proven patterns back to the Technical Team (open question 3).
 
 ## Rules it depends on
 
@@ -93,9 +92,7 @@ None is needed. A design system holds components, patterns and styles, not recor
 ## Open questions
 
 1. **Shared release row.** The Technical Team's cross-domain contract for "design methods & systems" lists "A design system" as open; this capability takes in a released version on the strength of the context-map row and the Technical capability contract only.
-2. **Who approves.** The graph makes the Product designer accountable and says "a role approves each change"; stage 2 also names the Product engineer. Settled on 7 December 2026 (Product Development 13): the Product designer approves with the Product engineer.
-3. **Accessibility.** Which accessibility requirements bind the product depends on where its customers are (US states, not listed; Canadian provinces if it sells there); the RAG holds no source. No conformance is claimed here (journey gap, stage 3).
-4. **Proven patterns back to the Technical Team.** `tech:journey/design-system-release-and-adoption`, stage 1, collects proven patterns with this capability; no context-map row carries patterns from Product design & UX to Design systems & UX practices (the row runs one way, into the team).
-5. **Alignment with the customer experience.** Stage 4 aligns the design system with the customer experience (Customer success & accounts, Customer Experience domain); no context-map row joins Product design & UX to that subdomain. The decision of 7 December 2026 (Product Development 13) makes alignment a condition before engineering, so the row is now needed.
-6. **Undoing a change.** Withdrawing a change that is already current, and what Product engineering is told, is not recorded.
-7. **Role question, parked:** who holds the Product designer role is a role question for the Management domain map's open questions.
+2. **Accessibility.** Which accessibility requirements bind the product depends on where its customers are (US states, not listed; Canadian provinces if it sells there); the RAG holds no source. No conformance is claimed here (journey gap, stage 3).
+3. **Proven patterns back to the Technical Team.** `tech:journey/design-system-release-and-adoption`, stage 1, collects proven patterns with this capability; no context-map row carries patterns from Product design & UX to Design systems & UX practices (the row runs one way, into the team).
+4. **Undoing a change.** Withdrawing a change that is already current, and what Product engineering is told, is not recorded.
+5. **Role question, parked:** who holds the Product designer role is a role question for the Management domain map's open questions.

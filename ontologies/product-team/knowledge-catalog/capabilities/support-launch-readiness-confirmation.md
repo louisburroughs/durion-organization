@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/support-launch-readiness-confirmation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/support-launch-readiness-confirmation]
 sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
@@ -34,11 +35,13 @@ Accountable role confirmed by The Board on 9 December 2026 (point 17).
 
 ## How it is done
 
+This section stays a proposal until the tool designs are approved (approval round 5b).
+
 Mode: AI-led and human-approved, with deterministic as secondary mode. Provider: in-house. Confirmed by The Board on 9 December 2026 (point 17); realization left to Component sourcing. Reason: the checks (the design is agreed, help content is published, the limits are set) run from records; a person confirms readiness, because the launch depends on it.
 
 ## Starts when
 
-Launch coordination asks Customer Experience to prepare for a launch or major release, and the support stage ("Readiness of support") of `pt:journey/release-education-readiness` is reached (open register, pt-109; Customer Experience 10: the launch reaches support and training readiness only through that journey).
+Product launch coordination asks for support to be prepared for a launch or major release, and the support stage ("Readiness of support") of `pt:journey/release-education-readiness` is reached (open register, pt-109; Customer Experience 10: the launch reaches support and training readiness only through that journey).
 
 ## Ends when
 

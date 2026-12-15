@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/member-transfer-handover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/member-transfer-handover]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review, "Who decides a transfer?")
@@ -42,15 +43,15 @@ The two-way Product Team row "Advancement & transfer pathways" is widened to car
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Mentor (`tech:role/mentor`).
-- **Contributing:** Capability assessor (`tech:role/capability-assessor`): "Summary of assessed skills and remaining development needs". Talent pathway steward (`tech:role/talent-pathway-steward`): "Coordination with the selecting team".
+- **Contributing:** Capability assessor (`tech:role/capability-assessor`): "Summary of assessed skills and remaining development needs". Talent pathway steward (`tech:role/talent-pathway-steward`): "Coordination with the selecting team". Management membership steward (`mgmt:role/management-membership-steward`): receives the hand-over for a move into the Management Team (R-03).
 - **The member concerned** takes part: the hand-over is done "with the member" (graph description and mode reason). No role in the graph stands for a member.
 - **On the receiving side:** Membership coordinator (`pt:role/membership-coordinator`) for a Product Team (Product Team journey map, *Technical Team member selection*, stage 3); Business Support membership coordinator (`bss:role/bss-membership-coordinator`) for the Business Support Team (Technical journey map, *Transferring a member to the Business Support Team*, stage 6); Management membership steward (`mgmt:role/management-membership-steward`, accountable, with the Management consensus facilitator contributing) for a move into the Management Team (R-03, The Board, 11 December 2026).
-- **In `mgmt:journey/employee-transfer-between-teams`, stage 1:** the stage's roles are the Talent pathway steward, the Membership coordinator of the Product Team and the Membership coordinator of the Technical Team (`tech:role/membership-coordinator`). The Mentor, accountable in the graph, is not among them (Open questions 4).
+- **In `mgmt:journey/employee-transfer-between-teams`, stage 1:** the stage's roles are the Talent pathway steward, the Membership coordinator of the Product Team, the Membership coordinator of the Technical Team (`tech:role/membership-coordinator`), the Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`) and the Mentor.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Handover is done with the member and the receiving team and involves confidential development needs; AI can draft the summary."
 
@@ -120,7 +121,7 @@ No law is stated here. Which rules apply to passing an employee's assessment and
 1. *Closed (Talent Development 5):* the hand-over does not tell the Management Team of the agreed move; Advancement and transfer reporting reports the named transfer outcome, and is added before Advancement outcome intake in stage 1 of `mgmt:journey/employee-transfer-between-teams`. Whether this capability should then leave that stage is for the Management graph.
 2. **Rows for the hand-over.** *Partly closed (fourth open register, tech4-069 and tech4-070):* the Product Team row is widened and a cross-domain contract and event are written. *Closed for the Management row (tech5-045, fifth open register, 11 December 2026):* the K-26 row is widened to two-way, with the cross-domain contract `tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over` and the same event ids. A decline is announced by the event `tech:event/member-transfer-handover/member-declined-move` on both contracts (tech5-043). Still open: the Business Support row (C50, to the cartographer, then a contract by Business Support, bss5-022); and any link between Advancement & transfer pathways and the Technical Team's own Membership & hiring.
 3. *Closed (fourth open register, tech4-071, 11 December 2026):* **the member's say.** See Exceptions: a decline (`tech.withdrawn.member-declined-move`) and an objection to part of the content (`tech.not-ready.hand-over-content-not-agreed-by-member`); `tech.undecided.member-does-not-agree-to-hand-over` is retired here. The register notes the kind may be policy content; if The Board treats it so, the same text stands as its option A.
-4. **The accountable role.** The graph makes the Mentor accountable and gives the Talent pathway steward "Coordination with the selecting team"; the journeys' stage roles name the Talent pathway steward first, and stage 1 of `mgmt:journey/employee-transfer-between-teams` does not name the Mentor at all. Who holds either role is a role question, parked in the Management domain map's open questions.
+4. **The accountable role.** The graph makes the Mentor accountable and gives the Talent pathway steward "Coordination with the selecting team"; the journeys' stage roles name the Talent pathway steward first. Who holds either role is a role question, parked in the Management domain map's open questions.
 5. **Moves that are not a selection by a Product Team or the Business Support Team.** *Decided (C-29, 10 December 2026):* a hand-over is made for every agreed move the member consents to (a member exchange; people chosen when Product portfolio management rebuilds a team, `mgmt:journey/product-team-rebuild`, stage 3; a move to the Management Team), and its receiver is the team the member joins; `tech.undecided.hand-over-outside-receiving-teams` is retired. *Settled in the third open register (10 December 2026):* in an exchange the fact comes from `pt:capability/member-exchange`, which `precedes` this capability (tech3-029), and the receiver is the Membership & hiring of the team the member joins; for a move to the Management Team, where such a move is agreed, the receiver is `mgmt:subdomain/membership-hiring` (tech3-037). The Board allowed such a move on 10 December 2026 (K-26, A9): it goes through the Management Team's own hiring, like any other candidate. *Closed (R-03, 11 December 2026):* the receiving role is the Management membership steward. The fact of the move comes back as the approval on the K-26 row.
 6. **What is handed over.** What the receiving team "needs to know", whether anything from the member's development record is held back, who in the receiving team may see it and for how long.
 7. **A selection withdrawn, or a member who leaves, before the hand-over.** The handling is not recorded.

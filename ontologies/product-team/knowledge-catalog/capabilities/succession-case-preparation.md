@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/succession-case-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/succession-case-preparation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -41,13 +42,13 @@ See Open questions, 1.
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Continuity steward (`pt:role/continuity-steward`).
 - **Contributing:** Roadmap steward (`pt:role/roadmap-steward`; product results and roadmap outlook for the case).
 - **In the journeys, from other roles:** Team finance steward (`pt:role/team-finance-steward`) at the preparation stage of `pt:journey/succession-decision`; Team governance liaison (`pt:role/team-governance-liaison`) at its submission stage and at the notice stage of `pt:journey/product-cover-handover`; Consensus facilitator (`pt:role/consensus-facilitator`) where the team agrees to submit. On the Management Team's side, the Portfolio steward (`mgmt:role/portfolio-steward`) takes part in the decision that follows.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "The case concerns members' futures and may admit the team cannot continue; members must write it honestly themselves, with AI help."
 
@@ -106,12 +107,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **How the case reaches the Management Team.** The graph names Product portfolio management as the destination, and the Management Team's contract takes a succession case as a ground "from Product succession & continuity". No context-map row leaves Product succession & continuity. Whether the case travels on the row "proposals ⇄ venture, succession & failure decisions" (which starts in New product & ontology proposals), on a new row, or, when the team cannot run its product, with the emergency referral from Consensus decisions & escalation is not recorded. The same question is open on the Management Team's side (`mgmt:catalog/contract/product-succession-and-retirement`, open question 3).
+1. **How the case reaches the Management Team.** The graph names Product portfolio management as the destination, and the Management Team's contract takes a succession case as a ground "from Product succession & continuity". No context-map row carries the case out of Product succession & continuity. Whether the case travels on the row "proposals ⇄ venture, succession & failure decisions" (which starts in New product & ontology proposals), on a new row, or, when the team cannot run its product, with the emergency referral from Consensus decisions & escalation is not recorded. The same question is open on the Management Team's side (`mgmt:catalog/contract/product-succession-and-retirement`, open question 3).
 2. **What the case must hold.** The graph says "the team's situation and options"; the Management glossary says what it must hold is not recorded. Whether the health judgement, the key dependencies, the continuity plan and a forecast are required parts is not stated anywhere. The graph names three options (split, successors, transfer); the Management Team's journey also decides retirement, and "abandon a product" is reserved (domain map). Whether a team may put retirement in its case is not recorded.
 3. **Whether the team agrees the case.** Settled (third open register pt3-040, 10 December 2026): recorded by the Continuity steward, submitted on the team's consensus (stage 3 of `pt:journey/succession-decision`); failure takes facilitation, then the Management Team's decision; few members, Product Evolution 11. Whether the two other journeys need a consensus stage of their own is not recorded.
 4. **A case about people.** The graph's reason says the case "concerns members' futures". What it may say about named members and their plans, who inside the team and in the Management Team may see it, and how long it is kept are not recorded. The Management Team's contract marks the ground for a decision as holding no personal data. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian law requires for employee personal information of this kind.
 5. **Change and withdrawal.** Whether a recorded case can be revised or withdrawn, and until when, is not recorded.
 6. **A case the Management Team asks for.** The Management Team's journey starts on a case, a portfolio review or a failure determination. Whether the team prepares a case in the last two, and on whose request, is not recorded. A request would be a fact the team receives, not a gate.
 7. **The forecast.** `pt:journey/succession-decision` prepares the case with Revenue and cost forecasting, which sits in Team budget & P&L (Finance domain). No context-map row carries a forecast to Product succession & continuity.
-8. **Whether the capability is agreed at all.** Its basis in the graph is a proposal; the domain map row for the subdomain names the Management Team's decisions, not a case.
-9. **Role question, parked:** who holds the Continuity steward role, and who holds it when most members have left, is a role question for the Management domain map's open questions.
+8. **Role question, parked:** who holds the Continuity steward role, and who holds it when most members have left, is a role question for the Management domain map's open questions.

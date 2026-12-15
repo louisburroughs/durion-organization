@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/membership-change-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/membership-change-handling]
 sources:
   - ontologies/technical/domain-models/domain-map.md
@@ -39,8 +40,6 @@ The context maps carry one of the two: "Membership & hiring | A team member's re
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`tech:role/membership-coordinator`).
 - **Contributing:** TMLU steward (`tech:role/tmlu-steward`): "Reallocation of a departing member's responsibilities". Talent pathway steward (`tech:role/talent-pathway-steward`): "Transfer outcomes from the advancement and transfer pathways".
 - **In `mgmt:journey/employee-transfer-between-teams`, stage 1:** Talent pathway steward, the Product Team's Membership coordinator (`pt:role/membership-coordinator`) and the Technical Team's Membership coordinator.
@@ -49,6 +48,8 @@ All candidates from the graph; none is agreed.
 The member who resigns or moves is a Technical Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with a **deterministic** secondary mode; provider **in-house**. Reason given there: "Receiving a resignation is a conversation between people; the hand-off to Employment & separation and membership updates can follow rules."
 
@@ -97,7 +98,7 @@ Recorded decision with no catalog entry, cited directly: "Where is a team member
 ## Used by
 
 - `mgmt:journey/employee-transfer-between-teams`, "Moving an employee between teams", stage 1, Receipt of the agreed move. The stage carries a gap: "No HR capability receives a transfer explicitly; it falls between New-hire intake and Advancement outcome intake."
-- `mgmt:journey/voluntary-separation`, stage 1; `tech:journey/member-resignation`, stages 1 and 2; `tech:journey/membership-adjustment-after-transfer`, stage 2; `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 5; `tech:journey/departure-during-development`, stage 1 (none of these taken through phase 5 yet; this entry was written for the first journey and covers the resignation side as far as the recorded decisions settle it).
+- `mgmt:journey/voluntary-separation`, stage 1; `tech:journey/member-resignation`, stages 1 and 2; `tech:journey/membership-adjustment-after-transfer`, stage 2; `tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, stage 4; `tech:journey/departure-during-development`, stage 1 (none of these taken through phase 5 yet; this entry was written for the first journey and covers the resignation side as far as the recorded decisions settle it).
 
 ## Specification
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/legal-hold-requests
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/legal-hold-requester
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/legal-hold-requests]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Legal; Records management & retention; Decisions from review, "Who may request a legal hold?", "How far do legal holds and the retention schedule reach?" and "Is legal advice given in-house or by an outside expert service?")
@@ -38,13 +39,13 @@ So this capability makes the Legal domain's requests only. Placing, upkeep and l
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Legal hold requester (`bss:role/legal-hold-requester`), "deciding when a legal matter needs records preserved and for requesting and releasing legal holds through Records management & retention".
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Scope of records from contract matters"; Regulatory advisor (`bss:role/regulatory-advisor`), "Scope of records from regulatory matters".
 - At the journey's stages: the Records manager (`bss:role/records-manager`) receives the request (stage 1) and approves the lifting (stage 6); `bss:journey/legal-hold-lifecycle` stage 1 also names the Data steward (`bss:role/data-steward`) for scoping.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **third-party**. Reason given: "What a hold must cover is legal judgement from the outside service; a role holder approves, and requests to Records follow rules." The provider follows the decision that the Legal domain's legal advice comes from a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 

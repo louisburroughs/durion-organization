@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/risk-appetite-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/risk-appetite-setting]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Governance; Risk & Compliance, Enterprise risk)
@@ -26,9 +27,9 @@ Drafts the corporation's risk appetite from Enterprise risk's input, and drafts 
 
 ## Where it sits
 
-Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The risk appetite is in the board's reserved set (Strategy & Governance 1): Governance drafts it and the board approves it. [Risk appetite reporting](risk-appetite-reporting.md) stays in Enterprise risk and only reports the risk position against it.
+Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The risk appetite is in the board's reserved set (Strategy & Governance 1): it is drafted in Governance and the board approves it. [Risk appetite reporting](risk-appetite-reporting.md) stays in Enterprise risk and only reports the risk position against it.
 
-The capability relates to Enterprise risk (`mgmt:subdomain/enterprise-risk`), which gives the input the appetite is drafted from and applies the approved appetite, and does not originate it (open register 2, mgmt2-009). Two context-map rows join the subdomains: Enterprise risk to Governance, "Risk appetite reporting" (row 42), which carries the input and a risk that cannot be brought within the appetite; and Governance to Enterprise risk, which carries the risk appetite Governance set and the board approved, and each revision; Enterprise risk applies it and does not originate it (mgmt2-037).
+The capability relates to Enterprise risk (`mgmt:subdomain/enterprise-risk`), which gives the input the appetite is drafted from and applies the approved appetite, and does not originate it (open register 2, mgmt2-009). Two context-map rows join the subdomains: Enterprise risk to Governance, "Risk appetite reporting" (row 42), which carries the input and a risk that cannot be brought within the appetite; and Governance to Enterprise risk, which carries the risk appetite set in Governance and approved by the board, and each revision; it is applied in Enterprise risk and not originated there (mgmt2-037).
 
 ## Roles
 
@@ -38,6 +39,8 @@ Accountable role confirmed by The Board on 9 December 2026 (point 23).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), as the source of the input on the risk position and on a risk that cannot be brought within the appetite; Board member (`mgmt:role/board-member`), who approves.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason (*Proposal*): the board approves the appetite; people decide, and AI models the effect of candidate values.
 
@@ -54,7 +57,7 @@ The board has approved a risk appetite and it is recorded as the one in force (t
 Settled by a recorded decision:
 
 - The risk appetite is in the board's reserved set; the board approves it (Strategy & Governance 1).
-- Governance never takes the appetite from Enterprise risk as authored there: Enterprise risk gives input and applies the approved appetite in its assessment, and does not originate it (open register item mgmt-071, condition).
+- The appetite is never taken as authored in Enterprise risk: Enterprise risk gives input and applies the approved appetite in its assessment, and does not originate it (open register item mgmt-071, condition).
 - Delegated limit setting waits for the board-approved appetite (Strategy & Governance 5).
 
 Not settled; each is an open question:

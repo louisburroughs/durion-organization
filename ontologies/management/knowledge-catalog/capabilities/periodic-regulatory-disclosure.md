@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/periodic-regulatory-disclosure
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/periodic-regulatory-disclosure]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Existing investor relations; Strategy & Governance, Governance; Decisions from review, "Does the Management Team get its legal advice in-house or from an outside expert service?", "How is a capability's degree of automation recorded?")
@@ -13,7 +14,7 @@ sources:
   - mgmt:catalog/contract/governance-to-existing-investor-relations-disclosure-policy
   - mgmt:catalog/contract/offering-filings
   - mgmt:catalog/contract/investor-reporting
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; candidate roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "proposal"; roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
 ---
 
@@ -29,12 +30,12 @@ The graph marks this capability `basis: proposal`: no domain-map line names it; 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Financial controller (financial content of the periodic disclosures).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: third-party. Reason given in the graph: regulatory disclosures need outside securities expertise; a role holder reviews and approves each and may have to sign by law (jurisdiction to check). For a third-party capability the mode describes Durion's part (Decisions from review): an outside securities service prepares, and a Management role instructs it and approves the result. *Proposed:* "outside securities service" names the third-party expert service; no source names it, or says whether it is the same service that prepares offering filings.
 
@@ -55,12 +56,12 @@ Settled by a decision or a map:
 - Internal plans and the portfolio model are never exposed directly (same policy, point 4).
 - An offering filing is not made here (it sits in New investor relations), and neither is a tax return, a statutory financial filing or a routine compliance filing.
 - The judgement of what securities law requires is the outside service's; nothing here states the law.
+- Existing investor relations submits periodic disclosures, after outside counsel prepares them and the compliance gate clears them (Finance & Investor Relations 14).
+- Outside counsel is engaged through Corporate purchasing and instructed by Existing investor relations (conflict 26; open point 5).
 
 Not settled; each is an open question:
 
-- Whether this capability, Compliance's regulatory filings and inspections, or the outside service submits and answers the regulator.
 - Who signs a disclosure for the company.
-- How the outside service is engaged.
 
 ## Rules it depends on
 
@@ -93,7 +94,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. Whether any periodic disclosure to a securities regulator is due from Durion Software Solutions, which, to which regulator (US federal, the states involved, later a Canadian province) and when. No obligation is published and no source is in the RAG. Until it is answered, every operation that needs it stops.
 2. **Settled (Finance & Investor Relations 14, 7 December 2026):** Existing investor relations submits periodic disclosures, after outside counsel prepares them and the compliance gate clears them; the outside service does not submit.
-3. How the outside securities service is engaged: no context-map row links External legal counsel, or any other outside expert, to Existing investor relations.
+3. **Settled** (conflict 26; leftover L5): outside counsel is engaged through Corporate purchasing and instructed by Existing investor relations on the two-way row External legal counsel, Existing investor relations.
 4. Who signs a disclosure for the company, and whether anyone beyond the accountable role holder approves (the graph: "may have to sign by law (jurisdiction to check)").
 5. What a disclosure holds about investors, directors and officers, and so what personal data it carries.
 6. Whether the financial content is the approved financial statements or other financial information, and whether figures for a period that is not closed may be disclosed.

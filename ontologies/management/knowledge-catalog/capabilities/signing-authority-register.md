@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/signing-authority-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/signing-authority-register]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, who keeps the corporation's own records and the list of who may bind it)
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning)
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability and roles)
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
@@ -29,13 +30,13 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Corporate secretary (`mgmt:role/corporate-secretary`).
-- Contributing: Chief executive officer (approval of changes to the signatory list and bank mandate).
+- Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; preparing a change to the signatory list and bank mandate for the board, Strategy & Governance 1); Board member (`mgmt:role/board-member`; approval of changes to the list of who may bind the corporation, by the board as a group).
 - In the candidate journeys that use it: the Treasurer (bank controls, credit facilities, payment release), Business Support's Contract counsel and Delegated contract signatory (the check of who may sign when a contract is prepared), the Employment and separation officer (the signal when a person with authority leaves).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: the register updates by rule from role and membership changes; changes to the bank mandate need an authorized person's approval.
 
@@ -54,7 +55,7 @@ The question of who may sign is answered from the list; or the list and the bank
 
 Settled by a recorded decision:
 
-- A bank control is to be operated (a bank account opened or closed, a payment released): that is not done here. Capital planning operates the bank controls under the authority Governance records ([policy](../policies/signing-authority-kept-in-governance.md)).
+- A bank control is to be operated (a bank account opened or closed, a payment released): that is not done here. The bank controls are operated in Capital planning under the authority recorded in Governance ([policy](../policies/signing-authority-kept-in-governance.md)).
 
 - A change to the signatories or to the bank mandate is in the board's reserved set: the board approves it (Strategy & Governance 1).
 - A person with authority leaves: the authority is removed at once, on the signal, without waiting for an approval (Strategy & Governance 8).
@@ -93,7 +94,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who is on the list, for which kinds of matter and up to what amount. Nothing is recorded and the delegated signature limits are not yet defined. Settled on 9 December 2026 (conflict 10): the within-limit signer is a Contract support role on Governance's list of delegated signatories, so Business Support's delegated contract signatories are on Governance's list, not one of their own. Which role is not named and the list holds no content yet. Settled on 9 December 2026 (open register bss-013): the signing step itself is Business Support's candidate capability `bss:capability/delegated-contract-signing` in Contract support (human-only), which requires the result of `bss:capability/signature-routing`; Governance's part is this list, which names the Contract support role that signs, and Governance adds no capability.
+1. Who is on the list, for which kinds of matter and up to what amount. Nothing is recorded. The delegated signature limit has draft values (P-31); its dollar cap waits for the first operating budget (P-02, P-03). Settled on 9 December 2026 (conflict 10): the within-limit signer is a Contract support role on Governance's list of delegated signatories, so Business Support's delegated contract signatories are on Governance's list, not one of their own. Which role is not named and the list holds no content yet. Settled on 9 December 2026 (open register bss-013): the signing step itself is Business Support's candidate capability `bss:capability/delegated-contract-signing` in Contract support (human-only), which requires the result of `bss:capability/signature-routing`; Governance's part is this list, which names the Contract support role that signs, and Governance adds no capability.
 2. The rule by which "the register updates by rule from role and membership changes" (graph): which roles carry authority, and from which facts the register follows them, is not recorded.
 3. Settled on 7 December 2026 (Strategy & Governance 1): the board approves a change to the signatories or the bank mandate. The graph's candidate role edge still gives the CEO the approval; the CEO's part is at most preparing the change for the board.
 4. Settled on 7 December 2026 (Strategy & Governance 8): removed at once on the signal. The signal still has no context-map row (open question 5).

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/pricing-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/pricing-and-budget-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/pricing-advice]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -24,8 +25,6 @@ sources:
 
 Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it.
-
 ## Where it sits
 
 Subdomain **Pricing, budgeting & expense advisory**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/pricing-budgeting-expense-advisory`). The domain map gives the subdomain "Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit."
@@ -39,13 +38,13 @@ It was decided on 10 December 2026 (second confirmation cycle, Q-089) that prici
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`).
 - **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the product margin and cost figures behind the pricing options.
 - **On the asking side** (in `bss:journey/new-product-economics`, stage 1): Venture proposer (`pt:role/venture-proposer`). In `bss:journey/pricing-advice` the journey map names the Pricing steward (`pt:role/pricing-steward`) instead.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI can model options within the published limits; pricing advice carries commercial judgement, so a role reviews it before the team relies on it." When the secondary mode applies is not recorded.
 

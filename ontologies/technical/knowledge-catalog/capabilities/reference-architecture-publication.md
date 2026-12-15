@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/reference-architecture-publication
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/reference-architecture-publication]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Reference architectures & patterns, "Proven architectures and patterns teams can adopt, including how to observe them"; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Architecture & platform services"; Decisions from review "Who approves technical standards?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Reference architectures & patterns | Reliability & observability practices | observability patterns | Architectures include how to observe them"; section 4, Product Teams, "Reference architectures & patterns | reference architectures | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product engineering | reference architectures | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Reference architecture from proven pattern to retirement, outcome and stage 4)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, description, mode, mode reason, owner, contributing roles and relates_to; basis "map"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, description, mode, mode reason, owner, contributing roles and relates_to; basis "map")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/observability-pattern-design
@@ -26,8 +27,6 @@ sources:
 
 Publishes proven reference architectures that Product Teams can adopt for their own products (graph description). A published reference architecture is advice: each Product Team chooses its own architecture, and only standards approved in Standards bind.
 
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Reference architectures & patterns** (`tech:subdomain/reference-architectures-patterns`), in the Technical Team's **Architecture & Standards** domain: "Proven architectures and patterns teams can adopt, including how to observe them" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
@@ -36,13 +35,13 @@ The graph relates the capability to **Product engineering** (Product Team, Produ
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Reference architect (`tech:role/reference-architect`), who "must vouch that it is proven before teams rely on it" (graph mode reason).
 - **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Shared frameworks and components named in each reference architecture". Design system steward (`tech:role/design-system-steward`): "Design system and accessibility elements of the front-end layers" (graph).
 - **On the journey stage:** the Reference architect and the Design system steward (`tech:journey/reference-architecture-lifecycle`, stage 4, "Publication of the reference architecture").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and assemble the architecture from proven work; a role must vouch that it is proven before teams rely on it." A drafted reference architecture is not published until a person holding the Reference architect role has vouched that it is proven.
 
@@ -81,13 +80,14 @@ Not settled; each is an open question:
 - [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft), point 1.
 - "Only standards approved by the Management Team's Standards subdomain are binding" and "Demonstrate, don't police" (Technical domain map). Recorded; no catalog rule entry.
 - "Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates" (repository context-map rules; `CLAUDE.md`). No catalog entry.
+- Engineering principles (accepted): EP-ARC-01, -05 and -15 ([architecture](../policies/engineering-principles-architecture.md)); EP-SEC-01, -02, -07 and -09 ([security](../policies/engineering-principles-security.md)); EP-UX-08 and -14 ([user experience](../policies/engineering-principles-user-experience.md)).
 - No law is stated here.
 
 ## Used by
 
 | Journey | Stage |
 | --- | --- |
-| `tech:journey/reference-architecture-lifecycle`, Reference architecture from proven pattern to retirement | 4, Publication of the reference architecture; 6, Retirement of a superseded architecture (steward survey, Architecture & Standards 12; not yet in the graph) |
+| `tech:journey/reference-architecture-lifecycle`, Reference architecture from proven pattern to retirement | 4, Publication of the reference architecture; 6, Retirement of a superseded architecture (steward survey, Architecture & Standards 12) |
 | `tech:journey/technical-risk-reporting` | 4 (not taken through phase 5 here) |
 | `pt:journey/architecture-decision` | 2 (not taken through phase 5 here) |
 

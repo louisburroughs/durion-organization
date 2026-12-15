@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/cost-driver-analysis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/cost-driver-analysis]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -21,11 +22,11 @@ sources:
 
 Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. It informs; it decides nothing about the team's spending, budget or prices.
 
-This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: proposal` in the graph: proposed by the domain agent, not taken from a domain map). Nothing here is agreed until the steward approves it. It was written for `bss:journey/pricing-advice`, stage 3; the capability's other journeys were not examined.
+ It was written for `bss:journey/pricing-advice`, stage 3; the capability's other journeys were not examined.
 
 ## Where it sits
 
-Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules". The domain map does not name cost drivers; the capability is a proposal that rests on "explaining each team's numbers".
+Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation, using Financial Advisory's profit definition and the participation percentages and reserve set elsewhere (C-04; open register 4 P-12 for the share base and P-37 for the reserve; percentages not yet set)". The domain map does not name cost drivers; the capability is a proposal that rests on "explaining each team's numbers".
 
 The graph relates the capability to three other places:
 
@@ -35,13 +36,13 @@ The graph relates the capability to three other places:
 
 ## Roles
 
-All roles are candidates from the graph; none is agreed.
-
 - **Accountable:** Product economics analyst (`bss:role/product-economics-analyst`).
 - **Contributing:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`), for the "use of the cost drivers in expense and budget advice".
 - **On the asking side** in `bss:journey/pricing-advice`: the journey map names the Pricing steward (`pt:role/pricing-steward`) at stage 1; no role of the team is named at stage 3.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI can find and measure drivers from the data, but causal claims that steer a team's decisions need a role's review."
 
@@ -90,7 +91,7 @@ No rule defines what a cost driver is or how one is measured (Open questions, 4)
 
 1. *Decided 7 December 2026 (Financial Advisory 1):* the analysis rests on the view for a closed period, never on an open period. Whether a new analysis is made for every closed period or only when advice asks for one is not stated by the decision.
 2. *Decided 7 December 2026 (Financial Advisory 1):* the analysis is built from the product-level P&L view (it requires the view); stage 3 of `bss:journey/pricing-advice` has an order inside it.
-3. *Decided 7 December 2026 (Financial Advisory 3):* the analysis reaches the team in the message "team P&L explained", landing in Team budget & P&L. The Product Team context map's row still ends in Profit participation allocation (needs agreement from `pt-finance` and `mgmt-finance-investor-relations`).
+3. *Decided 7 December 2026 (Financial Advisory 3):* the analysis reaches the team in the message "team P&L explained", landing in Team budget & P&L.
 4. **What a "cost driver" is and how one is measured.** In no glossary and in no domain map; "activities and resources" is the graph's wording only. Until it is defined, the analysis states the interim method it used and is labelled provisional (Financial Advisory 2).
 5. **Which teams it is made for.** The domain map scopes financial advice to Product Teams; a team without a product has no product costs to analyse.
 6. **Personal data.** Whether the team books and actuals, and so a driver, can show one person's pay. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/application-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/application-intake]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)]
 ---
@@ -19,13 +20,13 @@ Candidate screening support, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/candidate-screener`.
 - Contributing: `bss:role/recruiting-partner-liaison` ("Shortlists received from engaged recruiting partners").
 - On the requesting team's side, in `bss:journey/member-hiring`: `bss:role/bss-membership-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **deterministic**, **in-house**. "Receiving, acknowledging and filing applications and partner shortlists against an open role follows fixed rules with no judgement." The fixed rules themselves are not written (see Open questions).
 
@@ -54,7 +55,10 @@ The privacy requirements for candidate data (graph edge to Privacy & data protec
 
 ## Used by
 
-- `bss:journey/member-hiring`, stage 4, "Sourcing of candidates"
+- `bss:journey/member-hiring`, stage 4, "Sourcing of candidates and application intake"
+- `pt:journey/member-hiring`, stage 4, "Sourcing of candidates and application intake"
+- `tech:journey/member-hiring`, stage 4
+- `mgmt:journey/mgmt-member-hiring`, stage 4
 - `bss:journey/candidate-screening-request`, stage 3
 - `bss:journey/recruiting-partner-engagement`, stage 7
 

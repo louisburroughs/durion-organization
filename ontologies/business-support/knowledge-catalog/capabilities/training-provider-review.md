@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/training-provider-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/training-provider-review]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8 and 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-032, bss-033)]
 ---
@@ -17,12 +18,12 @@ People-practice training & materials, in the People Enablement domain of the Bus
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/people-practice-trainer`.
 - Contributing: none recorded on the capability. `bss:role/vendor-relationship-advisor` helps on request through Vendor management advice.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 **AI-autonomous**, secondary **deterministic**, **in-house** (copied from Recruiting partner performance review and confirmed, open register bss-033, with `bss-procurement-advisory`). Results per provider are collected by rule and summarised by AI within set measures; the people-practice trainer reviews the summaries periodically, not each case. Neither the rule nor the measures is written anywhere (open question 1).
 

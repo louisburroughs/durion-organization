@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-analysis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-analysis]
 sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
@@ -25,13 +26,13 @@ Business analytics subdomain, Go-to-Market domain, Product Team: "The team's own
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: Customer insight steward (`pt:role/customer-insight-steward`): "Use of customer findings to support feedback findings".
 - In *Introducing or changing prices and plans*, stage 1, the Pricing steward (`pt:role/pricing-steward`) uses the findings.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: segment, acquisition and retention analysis is recurring pattern-finding on prepared data; a role reviews the findings afterwards.
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/customer-dispute-referral
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/customer-dispute-referral]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -30,13 +31,13 @@ Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subd
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: Customer success partner (`pt:role/customer-success-partner`), "account history and continuation of the relationship".
 - In the journeys: Contract counsel (`bss:role/contract-counsel`, Business Support Team) at recognition; the Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`, Management Team) receives the referral; the Billing operations specialist (`mgmt:role/billing-operations-specialist`, Management Team) keeps card chargebacks.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: recognizing that a disagreement has become a dispute is a judgement with legal consequences; AI flags signals and assembles the contract and facts. A person makes the referral.
 
@@ -89,7 +90,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. The criteria for when a customer disagreement counts as a dispute or claim to refer (gap in `pt:journey/customer-dispute-referral`, stage 1, and `mgmt:journey/customer-dispute-claim`, stage 1). No scenario states it.
-2. No context-map row carries the referral from Sales & customer contracts to Disputes & claims, or anything back. The Management context map has rows into Disputes & claims only from Revenue collection & billing operations, Business Support and external legal counsel. `mgmt:catalog/contract/lawsuit-and-claim-intake` records the same gap.
+2. The Management context map has the row "Product Teams | Disputes & claims | A customer dispute that has become a claim" (into the Management Team) and a two-way row for a service-credit decision in a settlement; the Product Team context map has no matching row from Sales & customer contracts, and no row carries the progress or outcome back. `mgmt:catalog/contract/lawsuit-and-claim-intake` records the same gap.
 3. What the team is told of the dispute's progress and outcome, and through which link (`mgmt:journey/customer-dispute-claim` outcome: "the team knows the outcome for its relationship with the customer").
 4. A dispute over something not in the register: a self-service customer's accepted standard terms (`pt:catalog/contract/customer-contract-register`, open question 5), or a legal demand that names no contract.
 5. How a need for a legal hold that arises in the team reaches Disputes & claims, Legal or Compliance (`bss:catalog/policy/who-may-request-a-legal-hold`, open question 4).

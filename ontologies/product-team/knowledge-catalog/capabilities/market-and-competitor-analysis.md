@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/market-and-competitor-analysis
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/market-and-competitor-analysis]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -28,13 +29,13 @@ Marketing subdomain, Go-to-Market domain, Product Team. (A subdomain says where 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Business analyst (`pt:role/business-analyst`).
 - Contributing: Product marketer (`pt:role/product-marketer`: market questions and use of the findings in positioning); Pricing steward (`pt:role/pricing-steward`: use of the findings when setting prices and plans).
 - The journey `pt:journey/new-product-proposal` names the Venture proposer, the Product marketer and the Customer insight steward at the stage that uses this capability (stage 2) and does not name the Business analyst; the graph gives the Venture proposer no edge to this capability (open question 2).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can gather and synthesize market evidence; a role checks each study before it informs positioning and pricing.
 

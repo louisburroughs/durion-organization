@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/overdue-payment-follow-up
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/overdue-payment-follow-up]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Who decides customer credit and what happens on non-payment?", "Who stops and resumes service on non-payment, and who tells the customer?")
@@ -14,7 +15,7 @@ sources:
   - mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service
   - mgmt:catalog/policy/non-payment-stops-service-in-central-billing
   - pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journey; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, role and journey)
 ---
 
 # Failed payment follow-up
@@ -27,12 +28,12 @@ Revenue collection & billing operations subdomain, Finance & Investor Relations 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: none named in the graph.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with AI-autonomous as a secondary mode. Provider: in-house. Reason given in the graph: retries and reminders follow a set schedule; AI answers customers' payment questions within limits, reviewed afterwards. The schedule and the limits are not defined (Open questions 1 and 3). The charge itself is made through the billing service provider, an external party (context map: "Invoicing, card payments, sales tax").
 

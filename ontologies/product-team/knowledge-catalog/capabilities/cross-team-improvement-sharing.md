@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/cross-team-improvement-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/cross-team-improvement-sharing]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -37,13 +38,13 @@ The graph also relates the capability to **Local innovation** (Product Evolution
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`).
 - **Contributing:** none recorded in the graph.
 - In `bss:journey/kaizen-gemba-walk`, stage 3, the Improvement walk host (`bss:role/improvement-walk-host`) and the other teams' work coordinators take part; they act in their own capabilities.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, provider **in-house**. Reason given there: "Kaizen and gemba walks are people showing and observing real work; AI can prepare material and capture what was learned." *Proposed:* an AI agent may prepare what the team shows and capture what it brings back, only in a session a person drives.
 

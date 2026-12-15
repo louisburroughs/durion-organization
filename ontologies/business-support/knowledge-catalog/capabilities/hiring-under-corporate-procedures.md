@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/hiring-under-corporate-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/hiring-under-corporate-procedures]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -28,19 +29,19 @@ Carrying a selected candidate through hiring within corporate personnel and budg
 
 Subdomain **Membership & hiring**, in the Business Support Team's **Team Management** domain. (A subdomain says where the responsibility sits; it does not act.) Team Management is the team's own self-management and mirrors the Management and Finance domains of a Product Team (domain map).
 
-The graph relates the capability to Talent acquisition in the Management Team ("the corporate hiring procedures") and to the team's own Team budget & profit-share allocation ("confirmation of budget for the hire"). That last edge is from before the decision of 5 December 2026 (Management domain map, Decisions from review): there is no budget confirmation, and the hand-over has no budget condition. The edge is to be brought into line in the graph.
+The graph relates the capability to Talent acquisition in the Management Team ("the corporate hiring procedures").
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
-- **Contributing:** the graph lists the Business Support budget steward (`bss:role/bss-budget-steward`): "Confirmation of the team budget for the hire". By the decision of 5 December 2026 no role confirms or approves the budget for a hire, so that contribution no longer holds; the graph edge is to be brought into line.
+- **Contributing:** the graph lists no contributing role for this capability.
 - **From the Management Team, in the journeys:** People and pay framework steward (receipt of the selected hire, hire approval, hand-back) and Employment and separation officer (employment agreement).
 
 The coordinator is accountable for the hire being carried through. The choice of person is the team's, made in Member selection (`bss:capability/member-selection`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Procedure steps and budget checks can be rule-driven, but a member deals with the candidate and with Management's hiring side."
 

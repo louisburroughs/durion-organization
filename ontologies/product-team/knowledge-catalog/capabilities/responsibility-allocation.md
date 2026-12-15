@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/responsibility-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/responsibility-allocation]
 sources:
   - mgmt:rag/organizational-operating-model
@@ -25,13 +26,13 @@ The graph relates the capability to three other Product Team subdomains: Consens
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** TMLU steward (`pt:role/tmlu-steward`).
-- **Contributing:** Continuity steward (spreading of responsibilities held by one member only); Work coordinator (use of who does what in planned work).
-- **In the hiring journey, stage 1:** Consensus facilitator and Membership coordinator also take part in the stage, through Consensus decision-making.
+- **Contributing:** Continuity steward (spreading of responsibilities held by one member only); Work coordinator (use of who does what in planned work); Consensus facilitator (runs the consensus on an allocation).
+- **In the hiring journey, stage 1:** the Membership coordinator also takes part.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with secondary mode **AI-autonomous**; provider **in-house**. Reason given there: "AI can find gaps, overlaps and single-holder responsibilities unprompted, but members must agree who takes each responsibility."
 
@@ -47,7 +48,7 @@ Each responsibility considered is held by a member who has agreed to take it, an
 - a responsibility held by one member only goes to key dependency tracking (Product succession & continuity);
 - who does what goes to Project management.
 
-In the hiring journey it ends when a gap that present members cannot cover has been brought to the team for a consensus decision on whether a new member is needed.
+In the hiring journey it ends when a gap that present members cannot cover has been stated as a membership need, which is approved by the membership role and not by a consensus decision of its own (5 December 2026; pt-124). In the Product Team that role is the Membership coordinator, a recorded deviation from the hiring shape (The Board, round 5b, 15 December 2026).
 
 ## Exceptions
 
@@ -65,7 +66,7 @@ In the hiring journey it ends when a gap that present members cannot cover has b
 ## Used by
 
 - `pt:journey/member-hiring`, "Hiring a team member", stage 1, Identification of the membership need.
-- Other journeys in the graph, not taken through phase 5 yet, including: `pt:journey/new-member-integration` (stage 4), `pt:journey/tmlu-agreement` (1), `pt:journey/responsibility-reallocation` (1, 2), `pt:journey/long-absence-cover` (2), `pt:journey/member-resignation` (3), `pt:journey/member-exchange` (2), `pt:journey/member-removal` (4), `pt:journey/team-rebuild` (3), `pt:journey/work-planning-cycle` (3), `pt:journey/key-person-dependency-reduction` (2), `pt:journey/on-call-arrangement` (1). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+- Other journeys in the graph, not taken through phase 5 yet, including: `pt:journey/new-member-integration` (stage 3), `pt:journey/tmlu-agreement` (1), `pt:journey/responsibility-reallocation` (1, 2), `pt:journey/long-absence-cover` (2), `pt:journey/member-resignation` (3), `pt:journey/member-exchange` (2), `pt:journey/member-removal` (5), `pt:journey/team-rebuild` (3), `pt:journey/work-planning-cycle` (3), `pt:journey/key-person-dependency-reduction` (2), `pt:journey/on-call-arrangement` (1). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
 
 ## Specification
 

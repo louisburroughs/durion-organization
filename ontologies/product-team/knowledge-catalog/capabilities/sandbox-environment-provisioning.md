@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/sandbox-environment-provisioning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/sandbox-environment-provisioning]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -20,8 +21,6 @@ sources:
 
 Providing the team's non-production sandboxes for development and testing (graph description).
 
-This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`): "SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing" (domain map). (A subdomain says where the responsibility lives; it does not act.)
@@ -30,13 +29,13 @@ The graph relates it to **Product engineering** (same domain): "use of the sandb
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Site reliability engineer (`pt:role/site-reliability-engineer`).
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): "Pipelines and infrastructure templates shared with production".
 - Named on journey stages as users of a sandbox: Product engineer (`pt:role/product-engineer`), in `pt:journey/sandbox-lifecycle`, stage 1; Innovation liaison (`pt:role/innovation-liaison`), in `pt:journey/local-innovation-sharing`, stage 3, and on stage 5 of `pt:journey/feature-delivery`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **mode** deterministic; **provider** in-house. Reason given: "Sandboxes are created and removed on request from templates as code; a role owns the templates and limits." *Proposed:* this entry calls them "the sandbox template" and "the sandbox limits"; what they hold is not recorded.
 
@@ -91,7 +90,7 @@ The specification and contract are written for `pt:journey/feature-delivery`, dr
 
 ## Open questions
 
-1. **Data in a sandbox.** Settled on 7 December 2026 (Product Development 15): synthetic or masked data only, otherwise an exception in Security policy & risk. What counts as masked, and the row carrying an exception to SRE, are not recorded.
+1. **Data in a sandbox.** Settled on 7 December 2026 (Product Development 15): synthetic or masked data only, otherwise an exception in Security policy & risk. What counts as masked is not recorded; an exception reaches SRE on the row "SRE | Exception for data other than synthetic or masked data in a sandbox".
 2. **Retirement and cost.** No capability covers retiring sandboxes nobody asks to remove, or their cost (journey-map gap, stage 4); whether it sits here or with Team budget & P&L is open.
 3. **The template and limits.** What they hold, and how a change to them is agreed. The Delivery engineer's templates are "shared with production".
 4. **Use from outside the team.** Settled for a Technical Team validation run: it may use a willing team's sandbox at the team's own choice (third open register, pt3-034 option B, 10 December 2026). Still open for anyone else; `pt.undecided.sandbox-use-outside-the-team` is narrowed to that.

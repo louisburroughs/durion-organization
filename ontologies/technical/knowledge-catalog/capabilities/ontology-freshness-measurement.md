@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/ontology-freshness-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ontology-freshness-measurement]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -31,12 +32,12 @@ Ontology quality & validation tooling subdomain, Knowledge Engineering domain, T
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`). The graph names no contributing role.
 - In the journeys: the Sandbox steward (`tech:role/sandbox-steward`) beside it while the tooling is developed (`tech:journey/ontology-quality-tool-release`, stage 2); the Catalog steward (`pt:role/catalog-steward`) and the Practitioner researcher (`pt:role/practitioner-researcher`) when a Product Team runs it on its own ontology (`pt:journey/pre-release-ontology-check`, stage 3; `pt:journey/rag-source-lifecycle`, stage 5; `pt:journey/rule-correctness-review`, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: "Comparing ontology entries with their sources' dates and versions is a programmable check needing no judgement." The same ontology and sources give the same result; no AI estimate and no approval is part of a measurement.
 
@@ -60,13 +61,13 @@ Settled by guidelines or recorded decisions:
 - **A stale entry at release is a finding.** The Product Team weighs it and sets whether it blocks its own pipeline; it is a non-conformance only where an approved standard requires the check (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 2).
 - **Results come back only by the team's choice.** A team's results feed the Technical Team's practice assessment only when the team chooses to share them, on the row "ontology validation tooling" (Knowledge Engineering 9).
 - **In the one register.** Freshness tooling is a component in the one register in Reusable frameworks & components; a team's adoption is shown by its own dependency record, and no team is asked to report (Knowledge Engineering 4).
+- **Masked before a sandbox.** Personal data is masked before any product material goes to a Technical Team sandbox, as a rule of Business Support's privacy policy (C-05, The Board, draft); the masking method is not named.
 
 Not settled; each is an open question:
 
 - What counts as stale beyond a passed review date or a changed source, and what freshness criteria Ontology engineering methods sets (Open questions, 1).
 - How often a source is reviewed, and whether this tooling sets the period (`pt:catalog/capability/rag-source-curation`, open question 3) (Open questions, 3).
 - A source's date or version cannot be read (Open questions, 4).
-- A product's ontology or data is to enter a Technical Team sandbox: which data may enter a sandbox is not stated.
 
 ## Rules it depends on
 
@@ -96,11 +97,8 @@ The other journeys were read for the capability's general behaviour only.
 ## Open questions
 
 1. What the freshness criteria are. The row "quality criteria" carries them from Ontology engineering methods, and none are written (`tech:catalog/contract/knowledge-graph-and-catalog-method`, precondition 4). Guide 6 and guide 8 (both Proposed) give a source's last review, the tool catalog against the deployed API version, and `stale_after`; which of these the tooling measures is not decided.
-2. What follows when an accepted entry is past its review date at release. Decided 7 December 2026 (Knowledge Engineering 2): a finding the team weighs; the team sets whether it blocks its own pipeline (Exceptions).
 3. How often a source or entry is reviewed, and whether the freshness tooling sets the period or only reads dates a team has set (`pt:catalog/capability/rag-source-curation`, open question 3). Guide 8 says not to invent a review date.
 4. What the report says when a source's date or version cannot be read (a source outside the ontology, or one without a recorded date). *Proposed:* "not determined", never "fresh".
-5. Whether a Product Team's results reach the Technical Team. Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions).
 6. Whether checking the tool catalog against the deployed API version (guide 6, Freshness) sits here or with Documentation and permissions checks and the MCP catalog refresh in CI/CD practices & pipeline tooling (Delivery Practices & Tooling). Needs agreement from `tech-delivery-practices-tooling`.
 7. How the tooling reaches Cross-context validation (stage 3): no context-map row runs from Ontology quality & validation tooling to Generalization & validation (also `tech:catalog/contract/cross-context-validation`, open question 7).
 8. In which fields a product ontology records review dates and source versions. `stale_after` is a Proposed field (guide 8); this repository's catalogs carry none yet.
-9. Whether freshness tooling is listed in the one register. Decided 7 December 2026 (Knowledge Engineering 4): yes, as a component in Reusable frameworks & components; adoption is shown by the team's own dependency record (Exceptions).

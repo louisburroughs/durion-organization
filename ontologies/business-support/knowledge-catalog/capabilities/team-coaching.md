@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/team-coaching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/team-coaching]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)]
 ---
@@ -17,12 +18,12 @@ Team & individual coaching, in the Coaching & Advice domain of the Business Supp
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/self-management-coach`.
 - Contributing: `bss:role/consensus-facilitator` ("Coaching on the team's consensus practice alongside facilitated decisions"); `bss:role/tmlu-facilitator` ("Coaching on how commitments and responsibilities work without managers").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **in-house**. "A person must read the team's dynamics and hold its trust; AI helps prepare sessions and materials."
 
@@ -71,11 +72,11 @@ This entry, its specification and its contract were written for the first of the
 
 ## Contract
 
-[`../contracts/team-coaching.md`](../contracts/team-coaching.md) (draft). No cross-domain contract was written: in this journey the coaching goes to the Business Support Team's own Team Management, and no context-map row carries it there (open question 1).
+[`../contracts/team-coaching.md`](../contracts/team-coaching.md) (draft). No cross-domain contract was written: in this journey the coaching goes to the Business Support Team's own Team Management, and the context-map row to Membership & hiring has no cross-domain contract yet (open question 1).
 
 ## Open questions
 
-1. No context-map row links Team & individual coaching with the Business Support Team's own Team Management; "Four of the five Team Management subdomains have no recorded links yet" (context map, section 1). The graph's `relates_to` edge is the only source for the Business Support Team as recipient. That the coach is a member of the team coached is settled: a Coaching & Advice member who is not party to the matter coaches, or the team buys an outside coach within its limits (steward survey, Coaching & Advice 6).
+1. The context map now has the row "Team & individual coaching | Membership & hiring | coaching for a new member, on request" (section 1); no cross-domain contract is written for it. That the coach is a member of the team coached is settled: a Coaching & Advice member who is not party to the matter coaches, or the team buys an outside coach within its limits (steward survey, Coaching & Advice 6).
 2. Closed (Business Support steward survey, Team Management 16): coaching is offered on request, not built into every new member's introduction. The journey's stage 2 still lists it; the scenarios follow the decision.
 3. What is kept of a coaching engagement. Business Support reports when its help ends (steward survey, Coaching & Advice 4). The context map keeps engagement and case notes inside the subdomain; it does not say what they hold or for how long (the retention schedule reaches them; no period is recorded).
 4. How a request for a confidential service is recorded at intake (`bss.undecided.confidential-request-record`), in service usage and in usage reports (existing undecided codes of Service Management).

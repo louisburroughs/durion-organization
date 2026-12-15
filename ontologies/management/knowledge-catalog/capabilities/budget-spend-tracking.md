@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/budget-spend-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/budget-spend-tracking]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -21,8 +22,6 @@ sources:
 
 Following the Management Team's spending against its operating budget and adjusting plans when it drifts.
 
-**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 It tracks the Management Team's **own** spending only. A Product Team follows its own spend in its own capability (Budget tracking and variance, `pt:capability/budget-tracking-and-variance`), and the report every team receives is made in Payables ([spend reporting policy](../policies/spend-reported-back-to-each-team.md)).
 
 ## Where it sits
@@ -38,13 +37,13 @@ No context-map row carries either to this subdomain (Open questions, 2).
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team budget steward (`mgmt:role/management-budget-steward`).
 - **Contributing:** the graph names none for this capability.
 - **In the journeys' stages:** Payables specialist (`mgmt:role/payables-specialist`), who issues the report the tracking starts from, in Payables' own capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**, with an AI-autonomous secondary mode; provider **in-house**. Reason given there: "Comparing actual spending with budget is calculation; AI can explain drift, and adjusting plans falls to work planning."
 
@@ -79,7 +78,6 @@ No new rule is written.
 
 ## Used by
 
-- `pt:journey/product-purchase-to-payment`, stage 7, and `pt:journey/budget-tracking-and-variance`, stage 1, in the graph as it stands. Decided that they stop using this capability and use Team spend reporting (`mgmt:capability/team-spend-reporting`) in Payables instead (steward survey decision, Team Management 17); the graph is still to be changed.
 - `mgmt:journey/mgmt-operating-budget-cycle`, stage 5, Tracking of spend and adjustment of plans.
 - `mgmt:journey/mgmt-team-spending`, stage 4, Reporting of the spend against the budget.
 - `mgmt:journey/mgmt-corporate-capital-spending`, stage 7, Tracking of spend against the plan.
@@ -101,7 +99,7 @@ Open, flagged until decided: whether the reported spend shows which person claim
 
 ## Open questions
 
-1. *Settled (steward survey decision, Team Management 17):* the Product Team journeys stop using this capability; `pt:journey/product-purchase-to-payment` (stage 7) and `pt:journey/budget-tracking-and-variance` (stage 1) use Team spend reporting (`mgmt:capability/team-spend-reporting`) in Payables. The graph change needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
+1. *Settled (steward survey decision, Team Management 17):* the Product Team journeys stop using this capability; `pt:journey/product-purchase-to-payment` (stage 7) and `pt:journey/budget-tracking-and-variance` (stage 1) use Team spend reporting (`mgmt:capability/team-spend-reporting`) in Payables. The graph is changed.
 2. **No context-map row** carries the Management Team's own spend report from Payables, or its actuals from Accounting & financial reporting, to this subdomain (spend reporting policy, open questions; Team spend reporting contract, open question 6). Both cross a domain boundary inside the team. No cross-domain contract was written.
 3. **Drift.** No source says how far spending must depart from the budget to count as drift, who is told, or when.
 4. **Adjusting plans.** The description gives the capability "adjusting plans"; the mode reason says "adjusting plans falls to work planning" (Team work planning, in Project management, same domain). Which holds is not settled; this entry takes the mode reason's reading, that the drift is made known and plans are adjusted in work planning.

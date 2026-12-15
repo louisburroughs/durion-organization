@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/operating-budget-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/operating-budget-management]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -35,15 +36,13 @@ The graph gives the capability no `relates_to` edge to another subdomain. It is 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support budget steward (`bss:role/bss-budget-steward`): "preparing and tracking the Business Support Team's operating budget". The steward keeps the budget and sets the cost against it; the steward approves and confirms nothing for a hire.
 - **Contributing:** the graph lists no contributing role for this capability.
 - **In the hiring journey, stage 2:** Business Support budget steward and Business Support membership coordinator (the cost of the planned vacancy).
 
-The graph still makes the budget steward a contributor to Vacancy definition ("Confirmation of the budget for the vacancy") and to Hiring under corporate procedures ("Confirmation of the team budget for the hire"). Those two edges describe a budget confirmation, which the decision of 5 December 2026 removed; they are to be brought into line in the graph.
-
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can prepare figures and scenarios; setting the budget is a judgement the team makes and answers for."
 
@@ -107,7 +106,7 @@ None in this journey. The cost set against the budget is the cost of a planned v
 2. Settled; no longer open: with no budget confirmation there is neither one confirmation nor two (same decision). The operation that recorded one in the tool design of Hiring under corporate procedures, and the one in this capability's own tool design, were removed. The number is kept so that references to the questions below still hold.
 3. Settled; no longer open: a vacancy that does not fit the budget cannot be opened until the hire fits the existing budget (decision of 5 December 2026; Exceptions). Still open: what the team does after a result of "does not fit" (whether the need is dropped, kept or restated, and whether and when the check may be made again); what "the existing budget" covers when the budget later changes for another reason or a new period begins; and where the result is recorded, for how long a result of "fits" stands and where it is noticed that a vacancy was opened without one. Nobody approves or confirms the check, so the last may not be answered with an approval (Operating budget planning (common), open questions 9 to 11).
 4. **How a planned vacancy is costed** (published base pay only, or with benefits, employer payroll taxes and equipment) and where the figures come from. Needs agreement from `mgmt-human-resources` and `mgmt-finance-investor-relations`. The answer depends on US federal law and on the state the hire works in (not known), and differs in Canada; no source is in the RAG. The cost is supplied before the vacancy is defined (stage 2 comes before stage 3), so which published role it rests on at that point is also not recorded.
-5. **How the team's funding becomes its operating budget** and what the budget period is. This is the journey map's gap on the operating budget cycle and concerns the budget itself, not a hire's fit with it. Partly settled: the budget is agreed by the team's consensus and goes to the books as a fact the team owns (steward survey, Team Management 10 and 11); how it reaches the books (no context-map row) is open.
+5. **How the team's funding becomes its operating budget** and what the budget period is. This is the journey map's gap on the operating budget cycle and concerns the budget itself, not a hire's fit with it. Partly settled: the budget is agreed by the team's consensus and goes to the books as a fact the team owns (steward survey, Team Management 10 and 11); it reaches the books on its own context-map row (Team budget & profit-share allocation to Accounting & financial reporting). The budget period stays open.
 6. **Whether a budget change in this journey needs its own consensus decision.** Since the decision of 5 December 2026 the hire must fit the existing budget, and changing the budget by consensus first so that the hire fits was not chosen; whether anything of this question remains is for the steward.
 7. **Corporate personnel and budget procedures are not defined.**
 8. **No Business Support capability names the team's own spending decisions** (journey map, gap on the operating budget cycle, stage 3). Where they sit is settled: the team places its own orders, this capability confirms its own orders, claims and card spend against this budget, and Payables pays (steward survey, Team Management 12); the capability for it is still to be added to the graph.

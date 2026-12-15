@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/technology-transfer-experiments
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/technology-transfer-experiments]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason and roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason and roles)
   - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods and Tools-development sandboxes; purpose "Practices and tooling, not execution"; scope decision "Production operations"; Decisions from review "Lab environments", "Does the Technical Team run a mandatory cross-team change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Technology research & experiments | Technology portability & migration methods | transfer experiments" and "Tools-development sandboxes | Technology research & experiments | sandboxes for experiments"; section 2, shared kernel of Experimentation & Innovation)
   - ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory cross-team change, stage 3; Developing a technology migration method, stages 2 to 4)
@@ -37,13 +38,13 @@ The same subdomain holds the capabilities whose methods are tried here: **Migrat
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
 - **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Design and running of the transfer experiments"; Sandbox steward (`tech:role/sandbox-steward`): "Sandbox environments for the trial transfers".
 - Named with it in `tech:journey/mandatory-change-method-supply`, stage 3: the Model provider watcher (`tech:role/model-provider-watcher`).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, with **AI-assisted** as a secondary mode; provider **in-house**. Reason given there: "AI can carry out trial transfers in a sandbox; a role holder judges whether each one preserved the ontology." A trial an AI agent ran is a *trial result*, not a judgement, until a person holding the Portability method steward role has judged it.
 
@@ -73,7 +74,6 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 Not settled; each is an open question:
 
 - What is transferred in a trial (Open questions 3).
-- How the replacement vendor reaches this subdomain (Open questions 4). The declared change comes on the two-way row with Shared services management (tech3-043).
 
 ## Rules it depends on
 
@@ -86,7 +86,8 @@ Not settled; each is an open question:
 
 - `tech:journey/mandatory-change-method-supply`, "Supplying the method for a mandatory cross-team change", stage 3, Development and trial of the method. The specification and contract are written for this journey.
 - Also, in the graphs: `tech:journey/migration-method-development` (stage 3).
-- `tech:journey/shared-vendor-reselection`, at its stage "Integration to the new vendor's service" (stage 5 once Management adds the exit-decision stage as stage 3), so the method is tried before the stage that supplies it (open register, tech-073; graph change listed in the run notes).
+- `tech:journey/shared-vendor-reselection`, at its stage "Integration to the new vendor's service" (stage 5), before Cross-team migration method at stage 6 (open register, tech-073).
+- `mgmt:journey/mandatory-cross-team-change` (stage 3, Trial of the migration method).
 
 ## Specification
 
@@ -98,12 +99,12 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None intended. A trial transfer concerns a method and a technology, not a person. No customer or personal data enters the sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts (The Board, P-78, tech3-061, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4). Public data and Durion's own non-personal artifacts are also allowed, never customer or personal data (K-21); whether a copy of a product's own application counts as a non-personal artifact is not stated.
+None intended. A trial transfer concerns a method and a technology, not a person. No customer or personal data enters the sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts (The Board, P-78, tech3-061, 10 December 2026; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 4). Public data and Durion's own non-personal artifacts are also allowed, never customer or personal data (K-21); a copy of a product's own application counts as a non-personal artifact only on P-21's conditions (Open questions 3).
 
 ## Open questions
 
 1. **What a trial is judged against: settled in principle.** The steward survey decision (Experimentation & Innovation 9) sets the measure: the product's catalog and graph before the transfer, with the same concepts, rules and contracts and their specifications still passing. Settled (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (code `tech.not-ready.ontology-check-missing`, proposed). **Who runs the check in a Technical Team trial: settled** (open register 2, FINAL-SET tech2-041): where a catalog exists, Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering) run it, as at stage 4 of `tech:journey/migration-method-development`; this capability only reads the result and runs no check of its own. The decision notes that it needs agreement from `tech-knowledge-engineering`. Which role runs the check is a role question (parked).
-2. **Tried before supplied: settled** (steward survey decision, Experimentation & Innovation 8). A method for a mandatory change is supplied only after a trial here; a declined trial means it is revised, not supplied. `mgmt:journey/mandatory-cross-team-change` still has no trial stage (a graph change listed in the survey knock-on notes).
+2. **Tried before supplied: settled** (steward survey decision, Experimentation & Innovation 8). A method for a mandatory change is supplied only after a trial here; a declined trial means it is revised, not supplied. `mgmt:journey/mandatory-cross-team-change` has the trial at stage 3, before supply at stage 4.
 3. **What is transferred.** Whether a trial moves a sample application built for the trial or a copy of a product's own application is not recorded. Its data is decided (The Board, P-78, K-21): synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts only. *Settled* (The Board, P-21 and C-05, 11 December 2026): a copy of a product's own application counts as a non-personal artifact only when it is code, configuration and schema only, every secret, key and production address is removed, it holds no customer or personal data, and the owning Product Team agreed; personal data in product material is masked before hand-over. Still open: whether a trial uses a sample or such a copy.
 4. **Inputs from outside the domain.** *Settled for the declared change* (tech3-043, third open register): the two-way row of the Technical context map with Shared services management carries the declared change and the method. *Settled for the replacement vendor* (fourth open register, tech4-073 link 2): a new two-way row between Technology portability & migration methods and Component sourcing (build or buy) carries the request and the build-or-buy result back; vendor checks and the contract stay with Procurement. The former undecided code for these routes is retired (fifth open register, tech5-014).
 5. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

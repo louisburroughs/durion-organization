@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/company-software-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/company-software-administration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs workplace technology and buys for the corporation; who runs the HR/payroll and finance systems; is the standard billing service part of the finance system; where granting a new employee's access sits, 4 December 2026)
@@ -36,12 +37,12 @@ Graph relations (candidates): Procurement, "purchase of the software and subscri
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`).
 - Contributing: Corporate buyer (`mgmt:role/corporate-buyer`; purchase of the software and subscriptions); Workplace support agent (`mgmt:role/workplace-support-agent`; first-line help with accounts and access problems).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with AI-led and human-approved as the secondary mode (confirmed 9 December 2026, mgmt-081). Provider: in-house. Reason given in the graph: routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval. A new employee's standard software bundle needs no per-joiner approval (decisions-steward-survey.md, Shared Operations 13); the approval blocks stay only on changes to payroll, finance or billing access, which the owning function's role approves, with Business Support's Identity & access management checking and granting them as a separate step (The Board, K-08, 10 December 2026, replacing mgmt-081 on who approves).
 
@@ -96,6 +97,6 @@ Settled by a recorded decision:
 4. **Whether set-up waits for a licence**: decided, it waits (Shared Operations 13). What happens when none is available by the first day is not recorded.
 5. **Whether a new employee is set up on the HR/payroll, finance or billing platforms as part of this journey**, and who asks. The context map carries platform administration to the three owning subdomains; no source says a joiner's set-up uses those rows. No cross-domain contract exists for any of the three rows.
 6. No catalog rule states the split of platform administration from configuration and data; it is recorded in the domain map and the context map only.
-7. The content of Business Support's security and access policies is not in the repository, and no context-map row carries them to the Management Team.
+7. The content of Business Support's security and access policies is not in the repository; they reach Workplace technology & support on their own context-map row.
 8. Who is told that the software is set up (the joiner setup, the asset register, the new employee) is not stated; the asset register's contract covers the leaver side only.
 9. What happens to software set up for a hire that does not go ahead.

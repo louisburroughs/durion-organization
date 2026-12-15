@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/investment-case-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/investment-case-management]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Finance & Investor Relations, Capital planning; Decisions from review, "Where does product portfolio management sit?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/strategic-theme-setting
 ---
 
@@ -25,12 +26,12 @@ Product portfolio management subdomain, Strategy & Governance domain, Management
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Portfolio steward (`mgmt:role/portfolio-steward`).
 - Contributing: Chief executive officer (alignment of the cases with the corporate strategy).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can build and refresh each case from product results; a role holder approves it before it goes to capital planning.
 
@@ -52,10 +53,10 @@ Settled by the maps or by the candidate mode:
 
 - A drafted case that is not approved is not sent to Capital planning (graph, mode reason).
 - Nothing else from the portfolio model is sent to Capital planning in place of the case: the case is the single message (graph description; context map, section 2).
+- A case does not fit the funding envelope set in Capital planning. *Settled* (The Board, C-08, 11 December 2026): the envelope for the whole portfolio is set in Capital planning; each venture's envelope is set within it in Product portfolio management at the investment decision; a venture envelope that would go beyond the portfolio envelope or its conditions goes back to Capital planning first.
 
 Not settled; each is an open question:
 
-- A case does not fit the funding envelope Capital planning sets. *Settled* (The Board, C-08, 11 December 2026): Capital planning sets the envelope for the whole portfolio; Product portfolio management sets each venture's envelope within it at the investment decision; a venture envelope that would go beyond the portfolio envelope or its conditions goes back to Capital planning first.
 - A case does not follow the corporate themes and goals.
 - A Product Team disagrees with the case written about its product.
 - Product results are late or missing when a case is due.
@@ -90,4 +91,4 @@ No catalog policy or invariant covers this capability yet. It rests on statement
 5. Whether the Business Support and Technical Teams have investment cases. Nothing records one; their funding is not described through the product portfolio.
 6. What "outcome", "capacity", "cost" and "timing" mean in a case, and which period a case covers. "Investment case" is in no glossary.
 7. Investor reporting uses the cases for "portfolio progress" (`mgmt:journey/investor-reporting-cycle`); what of a case may leave the company is governed by the disclosure policy and is not covered here.
-8. Who approves a case when the holder of the approving role is unavailable or has a personal stake: a role question (Management domain map, open question 7) and a conflict-of-interest question for Governance's rule, which is not recorded.
+8. Who approves a case when the holder of the approving role is unavailable or stands aside: a role question (Management domain map, open question 7). A personal stake is handled under Governance's conflict-of-interest rule ([policy](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md), points 4 to 8: the member with the stake declares it and stands aside; P-40 on what standing aside covers); its text is not yet published.

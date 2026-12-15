@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/tax-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/tax-planning]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Tax & statutory filings, Capital planning, Revenue collection & billing operations; Risk & Compliance, Compliance; Decisions from review, "Who leads when a government agency opens an inquiry or audit?", "How is a capability's degree of automation recorded?")
@@ -15,7 +16,7 @@ sources:
   - mgmt:catalog/capability/obligations-register-publication
   - mgmt:catalog/capability/tax-return-preparation
   - mgmt:catalog/capability/sales-tax-oversight
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; candidate roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "proposal"; roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
@@ -36,14 +37,14 @@ The graph marks this capability `basis: proposal`: no domain-map line names tax 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Treasurer (`mgmt:role/treasurer`; expected tax payments in the cash plan); Billing operations specialist (`mgmt:role/billing-operations-specialist`; where customers are billed, from the billing service).
 - In the journeys: the Compliance officer (`mgmt:role/compliance-officer`) at stage 1 of the filing cycle and stage 2 of the new-jurisdiction journey; the Employment and separation officer (`mgmt:role/employment-and-separation-officer`) at stage 1 of the new-jurisdiction journey.
 - The outside expertise (the graph's "adviser") is a third-party expert service, not a Durion role. It is the same one outside tax firm as in [Tax return preparation](tax-return-preparation.md) (Finance & Investor Relations 11).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: third-party. Reason given in the graph: multi-state and cross-border tax positions need outside expertise; a role holder works closely with the adviser and decides. For a third-party capability the mode describes Durion's part (domain map, Decisions from review, "How is a capability's degree of automation recorded?"): asking the outside adviser, recording what it hands back, and the Financial controller's decision. AI helps; no command runs without a person.
 
@@ -72,7 +73,6 @@ Not settled; each is an open question:
 - The US states (and Canadian provinces) where people and customers are located are not listed, so state and provincial obligations cannot be identified (gap in the filing cycle, stage 1).
 - The outside adviser does not deliver, or cannot say, what a position requires.
 - A new location is detected and no rule is published for it in the register.
-- Registration with a tax authority has no capability (gap in the new-jurisdiction journey, stage 3).
 
 ## Rules it depends on
 
@@ -110,6 +110,6 @@ No outside evidence is in the RAG for this capability. Nothing here states which
 3. How where employees work and are paid reaches Tax & statutory filings from Payroll & benefits (or Employment & separation, which the new-jurisdiction journey names at stage 1). The graph has the link; no context-map row carries it.
 4. What is passed to Capital planning for the cash plan (expected tax payments: amounts, dates, by jurisdiction?) and when. Same domain; nothing records it.
 5. The US states and Canadian provinces where people and customers are located are not listed (CLAUDE.md, known gaps), so no plan can be complete for state or provincial tax.
-6. What follows the plan in the new-jurisdiction journey: registration with a tax authority has no capability (stage 3 gap), and whether the plan hands a new obligation to Statutory financial filing, to Payroll & benefits (payroll withholding) and to Revenue collection & billing operations (sales tax set-up) is not recorded.
+6. What follows the plan in the new-jurisdiction journey: registration is Statutory financial filing (Finance & Investor Relations 12); whether the plan hands a new obligation to Statutory financial filing, to Payroll & benefits (payroll withholding) and to Revenue collection & billing operations (sales tax set-up) is not recorded.
 7. Whether the outside adviser needs facts about individual employees (for example a person's work state) and which safeguards then apply.
 8. Whether the Financial controller alone decides the plan, or whether a plan that changes the cash plan or the corporation's tax exposure goes further (to the CEO or the board). Nothing records it.

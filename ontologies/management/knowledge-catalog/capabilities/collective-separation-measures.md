@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/collective-separation-measures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/collective-separation-measures]
 sources:
   - ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation; Compliance; Decisions from review, people strategy, workforce planning, collective redundancy and outplacement; time worked, leave and the record of where people work)
@@ -20,7 +21,7 @@ sources:
 
 Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply.
 
-No law is stated here. Which notices and consultation apply is a legal question that depends on where each affected person works, and the RAG holds no source on it. See Open questions.
+No law is stated here. Which notices and consultation apply is a legal question that depends on where each affected person works, and the RAG holds sources at US federal and Canada federal level only (policy below). See Open questions.
 
 ## Where it sits
 
@@ -32,13 +33,13 @@ Since steward survey Human Resources 3, the signal of a measure (from Product po
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Employment and separation officer (`mgmt:role/employment-and-separation-officer`).
 - Contributing: Payroll and benefits administrator (final pay and benefits for the people affected); People and pay framework steward (workforce-planning link to the measures); Well-being and safety coordinator (support for the people affected).
 - In `mgmt:journey/collective-separation`, the Compliance officer is a role at the determination of notice and consultation obligations, and the Brand and communications steward at the communication to the people affected and the company.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: rare, high-stakes work with notices and consultation that may be required by law (jurisdiction to check); people lead, AI helps plan.
 
@@ -98,7 +99,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. Outside evidence is missing. The RAG holds no source on the notice, consultation or reporting duties of an employer when many people are separated at once: US federal law, the law of each US state where an affected person works (the states are not listed), and where Canada differs (federal and provincial). Nothing here states any of it; the points are listed as evidence needed in the run notes. Headcount is kept in employee record keeping (steward survey Human Resources 3); how employees are counted across teams is not recorded.
+1. Outside evidence is missing. The RAG holds US federal and Canada federal sources only (advance notice of a collective separation); missing are the law of each US state where an affected person works (the states are not listed), and where Canada differs (federal and provincial). Nothing here states any of it; the points are listed as evidence needed in the run notes. Headcount is kept in employee record keeping (steward survey Human Resources 3); how employees are counted across teams is not recorded.
 2. What counts as "many people at once": no number, share or period is recorded. Whether it is set by law, by Durion or by both is part of question 1.
 3. Partly closed (steward survey Human Resources 3): workforce planning sizes the measure in aggregate and this capability names the people. The criteria for naming them are not recorded.
 4. **Closed** (steward survey Human Resources 3): teams may offer other places before the people are named; the offer is the team's own decision. How long they have and by what message is open.

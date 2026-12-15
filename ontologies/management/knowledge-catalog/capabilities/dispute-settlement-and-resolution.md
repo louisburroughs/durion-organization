@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/dispute-settlement-and-resolution
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/dispute-settlement-and-resolution]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation; legal advice from a third-party expert service)
-  - ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes & claims; no row from Disputes & claims to Governance, Accounting & financial reporting or Payables)
+  - ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes & claims; rows from Disputes & claims to Governance and Payables; no row to Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 6 to 8; mgmt:journey/insurance-claim, stage 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - mgmt:catalog/contract/defence-direction
   - mgmt:catalog/contract/above-limit-contract-signature
@@ -25,17 +26,17 @@ Brings a dispute to its end, by settlement, judgment or withdrawal, and passes w
 
 ## Where it sits
 
-Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The graph relates it to Governance ("signature of a settlement above delegated limits; destination of outcomes for board reporting"), to Accounting & financial reporting ("recording of the settlement or award in the books") and to Enterprise risk ("recovery of what the insurance covers; update of the risk register"). Enterprise risk is in the same domain; no context-map row carries anything from Disputes & claims to Governance, Accounting & financial reporting or Payables.
+Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The graph relates it to Governance ("signature of a settlement above delegated limits; destination of outcomes for board reporting"), to Accounting & financial reporting ("recording of the settlement or award in the books") and to Enterprise risk ("recovery of what the insurance covers; update of the risk register"). Enterprise risk is in the same domain; rows carry an above-limit or material matter to Governance and a settlement, judgment or penalty owed to Payables; no row carries anything to Accounting & financial reporting.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`). *Decided 10 December 2026 (third open register, R-18, mgmt3-095):* the role is relabelled "Disputes and claims lead" (id kept) and decides within delegated limits; the graph label is changed by the steward.
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "insurance recovery and update of the risk register".
-- The journey names the Chief executive officer (`mgmt:role/chief-executive-officer`) at stage 7, beside Above-limit contract signature; what the CEO decides there is not recorded (open question 1).
+- The journey names the Chief executive officer (`mgmt:role/chief-executive-officer`) at stage 7, beside Above-limit contract signature; the CEO decides a matter above the lead's limit and below the material line (open question 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: agreeing to settle or withdraw binds the corporation and needs an accountable person; AI only helps weigh options and hand off. The capability's basis in the graph is `proposal`, not the domain map.
 
@@ -61,9 +62,9 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - The dollar values of the 1% limit and the 5% material line: worked out at each yearly budget approval from that budget and recorded in the policy (fifth open register, P-01, mgmt5-041); the first values are set at the first operating budget, and until then they have no value.
-- Whether a settlement is a contract that is tested against a delegated signature limit and signed in Governance, and which limit applies to a matter of the corporation's own (policy, open questions; the limits have no values).
-- Who pays a settlement or a judgment: no capability names it (journey gap, stage 8).
-- Whether the insurer must agree to a settlement (gap in `mgmt:journey/insurance-claim`, stage 3).
+- How a settlement within limits is signed (open question 2).
+- Which Payables capability takes the payment due (open question 3).
+- What the insurance policy's consent terms say (open question 5).
 - Whether the corporation appeals a judgment, and who decides.
 - When the legal hold is released once the dispute has ended.
 
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 
 1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO decides, once Governance lists it; the board decides material matters. *Decided 10 December 2026 (third open register):* the Disputes and claims lead is the relabelled Disputes and claims coordinator (R-18); what goes to the board and what the CEO decides follow the structure in Exceptions (P-24). *Decided 11 December 2026 (fourth open register, P-01, mgmt4-061):* the limit is 1% and the material line 5% of the annual operating budget. Still open: their dollar values, set at the first operating budget.
 2. *Decided above a limit (steward survey Risk & Compliance 13):* the settlement is signed in Governance (Above-limit contract signature). Still open: how a settlement within limits is signed, and whether the policy on contracts above delegated limits is reworded to cover settlements (`mgmt-strategy-governance`).
-3. *Decided 7 December 2026 (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4; carried through 10 December 2026, The Board's confirmations, point 16):* a settlement or judgment the corporation owes is paid through Payables as a payment due; recoveries and write-offs are recorded in Accounting & financial reporting. Still open: which Payables capability takes the payment due at stage 8, and the widening of the row Disputes & claims to Payables to carry it. Needs agreement from `mgmt-finance-investor-relations`.
+3. *Decided 7 December 2026 (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4; carried through 10 December 2026, The Board's confirmations, point 16):* a settlement or judgment the corporation owes is paid through Payables as a payment due; recoveries and write-offs are recorded in Accounting & financial reporting. Still open: which Payables capability takes the payment due at stage 8. Needs agreement from `mgmt-finance-investor-relations`.
 4. No context-map row carries the settlement or award to Accounting & financial reporting, or the outcome to Governance for board reporting.
 5. *Decided in principle (steward survey Risk & Compliance 14):* where a claim is insured, the settlement follows the policy's consent terms, checked through Insurance programme management. Still open: the terms themselves (no policy is recorded) and how what the insurance covers is recovered.
 6. Appeal of a judgment: whether it is part of this capability or of Defence direction, and who decides.

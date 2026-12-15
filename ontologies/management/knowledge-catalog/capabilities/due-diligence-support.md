@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/due-diligence-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/due-diligence-support]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, New investor relations; Governance, the disclosure policy; Decisions from review, who owns restructuring, mergers, acquisitions and exit)
@@ -10,7 +11,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Company-level restructuring, merger, acquisition or exit; Raising capital from new investors)
   - ontologies/management/knowledge-catalog/glossary.md (Disclosure gate)
   - mgmt:catalog/capability/corporate-restructuring-and-transactions
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-055)
 ---
 
@@ -24,13 +25,13 @@ New investor relations subdomain, Finance & Investor Relations domain, Managemen
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Financial controller (financial statements and accounting records for the data room); Treasurer (cash, funding and credit facility information).
 - In `mgmt:journey/company-restructuring-or-transaction`, stage 3 also names the Corporate secretary and Business Support's Contract counsel; the lead of the transaction is the Chief executive officer ([Corporate restructuring and transactions](corporate-restructuring-and-transactions.md)).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can find and draft the answers; a role holder must approve each release because disclosure is confidential and binding.
 
@@ -90,7 +91,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **The other party's diligence in a company-level transaction: settled** (third open register, mgmt3-055, 10 December 2026): both directions, one capability, the counterparty behind Strategy's anti-corruption layer. `mgmt.undecided.due-diligence-for-transaction-counterparty` is no longer raised. Still open: the graph description still says "prospective investors" only (a label change for the steward), and row 167 must be widened to carry a counterparty's request on Durion and the cleared answer back.
+1. **The other party's diligence in a company-level transaction: settled** (third open register, mgmt3-055, 10 December 2026): both directions, one capability, the counterparty behind Strategy's anti-corruption layer. `mgmt.undecided.due-diligence-for-transaction-counterparty` is no longer raised. Still open: row 167 must be widened to carry a counterparty's request on Durion and the cleared answer back.
 2. What the disclosure policy allows a prospective investor or a counterparty to see. The policy is not in the catalog; no row carries it from Governance to New investor relations (the row is to Existing investor relations).
 3. Whether an undertaking of confidence must be in place before anything is released, and who signs it. The graph says disclosure is "confidential and binding"; no source says how.
 4. Whether personal data may be released in an answer, and under which safeguard. For Human Resources (employee data) and Business Support's Data Management & Security to say.

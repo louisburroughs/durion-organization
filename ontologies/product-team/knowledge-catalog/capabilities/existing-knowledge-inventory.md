@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/existing-knowledge-inventory
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/existing-knowledge-inventory]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -29,13 +30,13 @@ Knowledge acquisition & practitioner research subdomain, Product Ontology domain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`), "judgement of each artifact's target concept kind"; Product engineer (`pt:role/product-engineer`), "identification of generated artifacts and their generators"; Catalog steward (`pt:role/catalog-steward`), "judgement of each artifact's authority and currency".
 - In `pt:journey/existing-product-ontology-build`, stage 5, the Ontology methodologist (Technical Team) is also named; at stage 6, the Catalog steward and the Practitioner researcher.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can list and classify every artifact; a role holder must confirm each artifact's authority and currency, which the files alone do not show."
 

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/profit-share-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/team-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/profit-share-allocation]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml
@@ -31,7 +32,7 @@ sources:
 
 Allocating the Technical Team's agreed percentage of total company profits among its members.
 
-Draft. Nothing here is agreed until the steward approves it. The entry holds no figure and no member's share: an allocation names people and amounts, and it stays in the team's own records.
+Draft. The entry holds no figure and no member's share: an allocation names people and amounts, and it stays in the team's own records.
 
 ## Where it sits
 
@@ -44,13 +45,13 @@ The graph relates the capability to two subdomains of other teams:
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Team budget steward (`tech:role/team-budget-steward`), whose responsibility the graph gives as "preparing the team's consensus allocation of its agreed share of company profits". The role prepares; it does not decide.
 - **Contributing:** Consensus facilitator (`tech:role/consensus-facilitator`), "Facilitation of the team's consensus on the allocation".
 - **Deciding:** the Technical Team's members, by consensus (outcome of `tech:journey/profit-share-allocation-cycle`: "The team's share is allocated among its members by consensus").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, with a deterministic secondary mode; provider **in-house**. Reason given there: "How members share profit among themselves is a matter of fairness and trust they must settle; only the arithmetic is rule-based."
 

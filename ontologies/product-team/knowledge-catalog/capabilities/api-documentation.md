@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/api-documentation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/api-documentation]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -28,12 +29,12 @@ Contracts & MCP tool catalog subdomain, Product Ontology domain, Product Team ("
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract and tool curator (`pt:role/contract-and-tool-curator`).
 - Contributing: Product engineer (`pt:role/product-engineer`), "implementation of the documented API".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic, with an AI-autonomous secondary mode. Provider: in-house. Reason given in the graph: "Reference documentation is generated from the contracts; AI writes the explanatory text within set limits, reviewed afterwards."
 
@@ -70,6 +71,7 @@ Not settled (open questions):
 - Guidelines rule 8 (*Established*): every API operation carries complete OpenAPI documentation and a `permissions.yaml` entry, and the MCP catalog is regenerated from them automatically.
 - Guidelines rule 14 (*Proposed*): CI rejects missing or stale documentation and permission entries.
 - No catalog entry restates these; whether one should is parked (method question).
+- EP-ARC-03 Boundaries are written down and crossed only through a published contract ([engineering-principles-architecture.md](../../../technical/knowledge-catalog/policies/engineering-principles-architecture.md), Technical Team, approved standard).
 
 ## Used by
 

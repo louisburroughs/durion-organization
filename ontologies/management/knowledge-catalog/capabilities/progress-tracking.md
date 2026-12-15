@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/progress-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/progress-tracking]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -17,8 +18,6 @@ sources:
 
 Tracking progress of the Management Team's own work against its plan. In resolving a deadlock in the Management Team it is how the team sees whether the work that carries the recorded outcome out has been done.
 
-Nothing here is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Project management**, in the Management Team's **Team Management** domain: "Planning and coordinating the team's own work, matching it to members' commitments and tracking progress" (domain map). The subdomain says where the responsibility sits; it does not act.
@@ -27,13 +26,13 @@ The graph relates the capability to no other subdomain, and the Management conte
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Management Team work coordinator (`mgmt:role/management-work-coordinator`): "tracking its progress".
 - **Contributing:** none recorded in the graph.
 - **In `mgmt:journey/mgmt-own-deadlock`, stage 6:** Management Team work coordinator.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "Status can be gathered and reported against the plan without anyone acting on each item; members review the result."
 
@@ -80,7 +79,7 @@ No rule in a catalog governs this capability, and none was written. It rests on 
 
 ## Personal data
 
-Progress may show which member did or carries which work: a fact about members, held in Project management. It holds nothing of a member's TMLU (not ratified for Management Team members) and no member's position on a deadlocked matter. Nothing is stored in this repository. Whether any law on monitoring employees' work bears on gathering status is not in the RAG (open question 6).
+Progress may show which member did or carries which work: a fact about members, held in Project management. It holds nothing of a member's TMLU and no member's position on a deadlocked matter. Nothing is stored in this repository. Whether any law on monitoring employees' work bears on gathering status is not in the RAG (open question 6).
 
 ## Open questions
 

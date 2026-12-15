@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/reserved-authority-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/reserved-authority-definition]
 sources:
   - ontologies/management/domain-models/domain-map.md (Scope; Governance; open question 6)
@@ -24,7 +25,7 @@ sources:
 
 Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model, beside the named authority of the CEO and the CTO that the executive decision list records.
 
-It states where a decision sits; it takes none of those decisions. The numeric limits for outside buying, delegated contract signature and team pricing are set by another candidate capability in the same subdomain (`mgmt:journey/delegated-limit-setting`), and the list of decisions that belong to the CEO or the CTO is kept beside it, not in it.
+It states where a decision sits; it takes none of those decisions. The limits for outside buying, delegated contract signature and team pricing are set by another candidate capability in the same subdomain ([Delegated limit setting](delegated-limit-setting.md), `mgmt:capability/delegated-limit-setting`), and the list of decisions that belong to the CEO or the CTO is kept beside it, not in it.
 
 ## Where it sits
 
@@ -34,12 +35,12 @@ The graph relates the capability to Strategy ("destination of decision rights ov
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`) and Chief technology officer (`mgmt:role/chief-technology-officer`), both "Agreement of the reserved and delegated decision rights".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Dividing authority between Management and teams is a constitutional choice for people; AI checks consistency and drafts wording."
 
@@ -104,5 +105,5 @@ Each reserved decision already written as a rule; the definition is where they a
 3. *Settled* (Strategy & Governance 1 and 2): the business model is changed in Strategy by Management Team consensus.
 4. *Settled* (Strategy & Governance other 19): inside a team other than a Product Team a role holder's approval suffices for routine internal work; what the team reports or commits outward needs the team's consensus, recorded in its decision record.
 5. **How the definition reaches the teams.** No context-map row carries it to a team's Consensus decisions & escalation; the Governance rows to the teams carry limits, the code of conduct and the conflict-of-interest rule.
-6. **The executive decision list** (Management domain map, open question 6, tabled) stands beside the definition; how a change to one is kept consistent with the other is not recorded.
+6. **The executive decision list** (settled in content by open register mgmt-088) stands beside the definition; how a change to one is kept consistent with the other is not recorded.
 7. **Law** (Delaware, US, for the entity; then Canada): what is reserved to the board or shareholders by law or the corporate documents is not in the RAG.

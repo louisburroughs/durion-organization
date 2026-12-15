@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/media-relations
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/media-relations]
 sources:
   - ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review, "Who owns the corporate brand and corporate communications?" and "Who coordinates and approves what Durion says outside during a declared emergency?")
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, External parties and Other Durion teams)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/management/domain-models/journey-map.md (Communicating during a declared emergency, stage 5; Answering a media enquiry; Releasing a corporate communication, stage 4)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/capability/emergency-communications-coordination
@@ -32,13 +33,13 @@ Neither context map names journalists or the press as an external party, and no 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Brand and communications steward (`mgmt:role/brand-communications-steward`).
 - Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`; "Spokesperson duty for the corporation"); Chief technology officer (`mgmt:role/chief-technology-officer`; "Spokesperson duty on technology topics").
 - In `mgmt:journey/media-enquiry`, stage 2, from the Product Team: the Product marketer (`pt:role/product-marketer`), for an enquiry about a product brand.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with a secondary mode of human-only. Provider: in-house. Reason given in the graph: "Journalists deal with named spokespeople; AI drafts answers and briefings, but the relationship and interviews are held by people."
 

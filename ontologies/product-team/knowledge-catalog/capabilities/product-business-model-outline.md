@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-business-model-outline
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-business-model-outline]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,13 +26,13 @@ New product & ontology proposals subdomain, Product Evolution domain, Product Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Venture proposer (`pt:role/venture-proposer`).
 - Contributing: Business analyst (`pt:role/business-analyst`: commercial analysis drawn from the existing product).
 - The journey `pt:journey/new-product-proposal` names Business Support's Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`) at this stage; the graph links the capability to Business Support's Product economics & profit participation ("explanation of product economics for the outline").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can model earnings and funding needs from stated assumptions; a role holder must own the assumptions and approve the outline.
 
@@ -45,7 +46,7 @@ The outline is approved by the accountable role, with the assumptions it rests o
 
 ## Exceptions
 
-None is settled by a recorded decision; each is an open question.
+Not settled; each is an open question, except where a decision is cited.
 
 - The proposed product would not pay for itself, or not within any period the outline can state. A product not yet profitable is funded from its own envelope (P-01, P-37; open question 2); what follows when the product would not pay for itself within the venture's time box is the review P-36 sets, held by Product portfolio management, not here.
 - The assumptions rest on prices, plans or subscriptions of the existing product that do not carry over to the new one.
@@ -56,7 +57,7 @@ None is settled by a recorded decision; each is an open question.
 - No catalog policy or invariant governs this capability yet.
 - Product Team domain map, Product Evolution: "The Management Team decides whether to authorize a new venture." The outline informs that decision and never stands in for it.
 - Management context map, section 2: the investment case is the one published message from Product portfolio management to Capital planning. The outline is not an investment case and is not sent to Capital planning.
-- Product Team domain map, open question 4 (profit definitions, funding for products that aren't yet profitable) and open question 1 (pricing limits): neither is defined, so the outline states assumptions, not commitments.
+- Product Team domain map, open question 1 (pricing limits) is not defined, and of open question 4 only the funding of a product not yet profitable is settled (P-01, P-37), so the outline states assumptions, not commitments.
 
 ## Used by
 

@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/model-reuse-compatibility-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/model-reuse-compatibility-assessment]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, accountable and contributing roles, and its relation to pt:subdomain/domain-modeling-context-mapping; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, accountable and contributing roles, and its relation to pt:subdomain/domain-modeling-context-mapping)
   - ontologies/technical/domain-models/domain-map.md (Shared semantic model registry, "reused where products' domains and meanings are compatible, with the methods for reusing them"; Decisions from review "Who governs shared semantic models?")
   - ontologies/technical/domain-models/context-map.md (section 2, open host service; section 4, "Shared semantic model registry | shared model registry; originating team governs | Two-way")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | shared model registry; originating team governs | Two-way")
@@ -31,13 +32,13 @@ The graph relates the capability to the Product Team's **Domain modeling & conte
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Semantic registry curator (`tech:role/semantic-registry-curator`).
 - **Contributing:** Ontology methodologist (`tech:role/ontology-methodologist`): "Domain-modeling criteria for judging compatibility of meaning".
 - Named with it at stage 9 of `pt:journey/existing-product-ontology-build`: the Domain modeler (`pt:role/domain-modeler`), Product Team, for the product that would reuse the model.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Judging whether meanings are compatible between products needs a person's domain judgement; AI can compare definitions and flag differences." So an AI agent compares the registered model's definitions with the product's own terms and flags **meaning differences** (*Proposed* name); a person makes the **compatibility judgement** (the term the adoption support contract uses).
 
@@ -93,5 +94,5 @@ None. A registered model and a product's terms are knowledge, not people's data.
 1. **Compatibility criteria.** The graph names "Domain-modeling criteria for judging compatibility of meaning" from the Ontology methodologist; none are written (`tech.undecided.compatibility-criteria-not-defined`).
 2. **Reuse authorization.** Rule 15 requires authorization; who gives it for one product's model in another, and whether Business Support's IP recording takes part, is not recorded (`tech.undecided.model-reuse-authorization-not-defined`). The registry policy lists the same gap.
 3. **Where the judgement is kept.** The adoption support contract takes the judgement from this capability; the judgement is the adopting team's. Whether the registry keeps it, the team keeps it, or both, is not recorded.
-4. **Versions.** Re-assessment on a new version depends on a versioning convention that is not defined (gap, `tech:journey/shared-model-version-update`, stage 2).
+4. **Versions.** Re-assessment on a new version depends on a versioning convention not yet approved by Standards (P-33, draft, sets only the line between a minor version and a patch) (gap, `tech:journey/shared-model-version-update`, stage 2).
 5. **Role question, parked:** who holds the Semantic registry curator role belongs in the Management domain map's open questions.

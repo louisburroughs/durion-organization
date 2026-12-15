@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/technical-service-offering
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/technical-service-offering]
 sources:
   - ontologies/technical/domain-models/domain-map.md (purpose, "Practices and tooling, not execution" and "Demonstrate, don't police"; Experimentation & Innovation, Packaging & dissemination; scope decision "Production operations")
@@ -11,7 +12,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md (Technical Team, "Service catalog & service levels | service catalog | Two-way")
   - ontologies/management/domain-models/journey-map.md (Agreeing and renewing a shared-service agreement, stage 2)
   - ontologies/technical/domain-models/journey-map.md (Keeping the Technical Team's service offering current, stage 2)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - bss:catalog/capability/service-catalog-publication
   - mgmt:catalog/capability/service-agreement-management
@@ -38,13 +39,13 @@ Publishing a catalog listing sits in Service catalog & service levels (`bss:capa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Innovation disseminator (`tech:role/innovation-disseminator`), who approves each description because agreements commit the team (graph mode reason).
 - Contributing (graph): Technology researcher (`tech:role/technology-researcher`), "Description of the research services on offer"; Portability method steward (`tech:role/portability-method-steward`), "Description of the portability and migration methods on offer"; Sandbox steward (`tech:role/sandbox-steward`), "Description of the tools-development sandbox scope, without production service".
 - Named beside it at stage 2 of the journey: Business Support's Service catalog owner (`bss:role/service-catalog-owner`), for Business Support's own services.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can draft the service descriptions from what exists; a role holder approves each because agreements commit the team."
 
@@ -71,8 +72,6 @@ Settled by a recorded source:
 Not settled; each is an open question:
 
 - What a description holds (Open questions, 1).
-- Where the proposed service levels for a Technical Team service are drafted (Open questions, 2).
-- Whether the service catalog lists Technical Team services at all (Open questions, 3).
 - What happens after a decline (Open questions, 4).
 
 ## Rules it depends on
@@ -93,7 +92,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/technical-service-offering.md`](../contracts/technical-service-offering.md) (draft). No cross-domain contract is written here: the two rows carry the service catalog, whose meaning Business Support owns, and the service agreements, whose meaning the Management Team owns (Open questions, 5). **Decided** (open register, tech-081 and mgmt-076): the Technical party to the service-agreements row is `tech:subdomain/packaging-dissemination`, through this capability as a single contact point; one cross-domain contract names this capability as the Technical side, and the agreement names the subdomain that provides each service. Business Support's side stays `bss:subdomain/service-catalog-service-levels`. The contract is written by `mgmt-shared-operations`, which owns what the row exposes.
+[`../contracts/technical-service-offering.md`](../contracts/technical-service-offering.md) (draft). No cross-domain contract is written here: the two rows carry the service catalog, whose meaning Business Support owns, and the service agreements, whose meaning the Management Team owns (Open questions, 5). **Decided** (open register, tech-081 and mgmt-076): the Technical party to the service-agreements row is `tech:subdomain/packaging-dissemination`, through this capability as a single contact point; one cross-domain contract names this capability as the Technical side, and the agreement names the subdomain that provides each service. Business Support's side stays `bss:subdomain/service-catalog-service-levels`. That contract is the Management Team's: [`shared-services-management-to-packaging-dissemination-service-agreements`](../../../management/knowledge-catalog/contracts/shared-services-management-to-packaging-dissemination-service-agreements.md).
 
 ## Personal data
 
@@ -102,9 +101,9 @@ None. A description names services, methods and tools, never a person.
 ## Open questions
 
 1. **What a description holds.** No source says what a description of a Technical Team service contains (scope, how to ask for it, limits), so approval cannot be judged against a stated criterion.
-2. **Service levels for Technical Team services.** Stage 2 is "Description of the service on offer and its proposed service levels". Service level definition (`bss:capability/service-level-definition`) defines levels for Business Support services; the Technical graph gives this capability no service levels. Where the proposed levels of a Technical Team service are drafted is not recorded. For the steward: it may change a capability's owner.
-3. **Whether the catalog lists Technical Team services.** The context maps carry "service catalog" two-way between this subdomain and Service catalog & service levels, and the Technical journey publishes the offering there (stage 3), yet Business Support's glossary says "Whether it also points to Technical Team and Management Team services is not decided" (also a gap in `bss:journey/unlisted-request-handling`, stage 2).
+2. **Service levels. Settled** (Shared Operations 10): the Technical Team drafts the service levels of its own services and is a party to their agreements. Where in the Technical Team they are drafted is not recorded.
+3. **The catalog lists Technical Team services. Settled** (Shared Operations 10). The Business Support glossary's "not decided" is out of date (for `bss-service-management`).
 4. **After a decline.** What follows when the Innovation disseminator declines a drafted description, for a renewal that is falling due, is not recorded.
-5. **Cross-domain contracts.** Neither row has a cross-domain contract. The Management entry notes the Technical row "has no cross-domain contract" (`mgmt:catalog/capability/service-agreement-management`, open question 8); Business Support notes the same for "service catalog" (`bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog`, open question 4). Each is for the owning team to write.
+5. **Cross-domain contracts.** The service-agreements row has the Management Team's cross-domain contract (`shared-services-management-to-packaging-dissemination-service-agreements`); the service-catalog row has none. Business Support notes the same for "service catalog" (`bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog`, open question 4). Each is for the owning team to write.
 6. **Stage 1 for a Technical Team service.** The journey's first stage (review of service levels against performance and demand) uses Business Support capabilities; whether it covers Technical Team services is not recorded.
 7. **Role question, parked:** who holds the Innovation disseminator role belongs in the Management domain map's open questions.

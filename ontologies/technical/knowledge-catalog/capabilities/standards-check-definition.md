@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/standards-check-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/standards-check-definition]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Technical standards; Delivery Practices & Tooling, CI/CD practices & pipeline tooling; purpose, "Demonstrate, don't police"; scope decisions "Architecture & platform services" and "DevOps, CI/CD & reliability"; Decisions from review, "Who approves technical standards?", "Who owns AI governance for product AI agents?", "Who sets the backup and recovery requirements every product must meet?")
   - ontologies/technical/domain-models/context-map.md (section 1, "Technical standards | CI/CD practices & pipeline tooling | standards checks | Pipelines reject missing or stale documentation and permissions"; section 2, Architecture & Standards to Delivery Practices & Tooling, customer-supplier; Management Team, "Technical standards | proposed ⇄ approved standards (Standards) | Two-way")
   - ontologies/management/domain-models/journey-map.md (Handling a shortfall against an approved standard, stages 1 and 2)
   - ontologies/technical/domain-models/journey-map.md (Turning an approved standard into a documentation and permissions check; Proposing a technical standard, stage 7; Revising an approved technical standard, stage 4)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, roles)
   - mgmt:catalog/contract/standards-exception-and-non-conformance-handling
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-058)
 ---
@@ -28,13 +29,13 @@ The check definitions of the approved backup and recovery requirements go to **R
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Standards proposer (`tech:role/standards-proposer`).
 - **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`), "Testable form of the AI agent requirements".
 - **Named in journeys:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`) and API contract steward (`tech:role/api-contract-steward`) in the stages that use this capability; Standards steward (`mgmt:role/standards-steward`) in `tech:journey/documentation-and-permissions-check-rollout`, stage 1 (Open questions 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary **deterministic**; provider **in-house**. Reason given there: "AI can turn a standard into testable rules; a role confirms the rules mean what was approved, then code applies them." Here: AI drafts the testable rules, the Standards proposer confirms them, and the code that applies them sits in CI/CD practices & pipeline tooling.
 
@@ -64,7 +65,7 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-No catalog policy or invariant governs this capability, and none was written. Recorded, not yet as catalog entries:
+Engineering principles (accepted 15 December 2026) govern it: EP-ARC-04 and -14 ([architecture](../policies/engineering-principles-architecture.md)); EP-SEC-02, -05 and -11 ([security](../policies/engineering-principles-security.md)); EP-OPS-01 and -04 ([delivery](../policies/engineering-principles-delivery.md)); EP-UX-04 ([user experience](../policies/engineering-principles-user-experience.md)). Recorded, not yet as catalog entries:
 
 - "Only approved standards are binding" (Technical domain map, Decisions from review, "Who approves technical standards?"; Management domain map, Standards row).
 - The Technical Team proposes the AI agent and the backup and recovery requirements, Standards approves them, and each Product Team meets them (Technical domain map, Decisions from review).

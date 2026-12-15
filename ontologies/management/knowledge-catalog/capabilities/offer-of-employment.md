@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/offer-of-employment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/offer-of-employment]
 sources:
   - "ontologies/management/domain-models/domain-map.md (Decisions from review, \"Who makes the offer to the person a team has selected: the team or the Management Team?\")"
@@ -19,19 +20,13 @@ sources:
 
 # Offer of employment
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. The decision itself is recorded: the Management Team, in Talent acquisition, makes the offer on the team's selection. That the offer is a capability of its own, and where it falls in the order of checks, approval and agreement, are proposals.
-
 Makes the corporation's offer of employment to the person a team has selected, carrying the published role, its base pay and the published conditions of employment, and records whether the person accepts. It does not choose, weigh or replace the person (that is the team's selection), does not approve or decline the hire (that sits in [new-hire intake](new-hire-intake.md)) and is not the employment agreement (that sits in [employment agreements](employment-agreements.md)).
 
 ## Where it sits
 
 Talent acquisition subdomain, Human Resources domain, Management Team, by decision (Management domain map, Decisions from review, 4 December 2026). (A subdomain says where the responsibility lives; it does not act.) The selected person is reached through the external-party link "Recruiters & candidates | Talent acquisition | Sourcing, interviews, offers" (Management context map).
 
-*Proposed:* a capability of its own beside intake, instead of a part of intake or of employment agreements. Reasons: the acceptance of the offer is the moment a recorded decision times employment eligibility verification from, so it needs an output a contract can name; intake's contract is with the team, while the offer is made to the selected person; and the agreement sits in another subdomain (Employment & separation) and, by decision, exists only for an approved hire.
-
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable (proposed): People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`), the role accountable for intake.
 - Contributing (proposed): Employment and separation officer (the offer's terms are the ones the employment agreement will carry).
@@ -39,6 +34,8 @@ Candidates from the graph; none is agreed.
 - Who may make an offer that binds the corporation is a role question and is open (see Open questions).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Proposed. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason: the offer is assembled from what is already published (the role, its rate, the conditions), which is programmable; a role holder approves it before it is made, because it commits the corporation as employer.
 
@@ -52,26 +49,7 @@ The selected person has accepted the offer, and intake has been told so; or the 
 
 ## Order
 
-**Decided (open register mgmt-094, confirmed 9 December 2026): the offer is conditional and comes first.** The order is: new-hire intake receives the selected person; the offer of employment, conditional on the published conditions of employment, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The list below was the earlier proposal (checks and approval, agreement, then eligibility); where it differs from this order, this order holds. The stage numbers of `mgmt:journey/new-hire-employment` are for the Management steward to set (see the notes of this apply).
-
-**Earlier proposal (superseded in the details above, kept for its evidence).** Proposed order for `mgmt:journey/new-hire-employment` (nine stages; today the journey has eight and no offer stage):
-
-1. Receipt of the selected hire from the team.
-2. **Offer of employment on the team's selection, conditional on the published conditions of employment, and its acceptance** (new).
-3. Checks and approval against the published conditions of employment (the background check where a condition calls for one; the hire is approved on condition that eligibility is verified).
-4. Preparation and signature of the employment agreement, for an approved hire only.
-5. Verification of employment eligibility, after the offer is accepted and before or at the start of work.
-6. Opening of the employee record, including work location.
-7. Set-up on payroll, tax withholding and benefits.
-8. Provision of devices and accounts.
-9. Handover to the team for onboarding.
-
-How it fits the recorded decisions (Management domain map, Decisions from review, 4 December 2026):
-
-- The background check and the approval still come before the employment agreement (stages 3 and 4).
-- Employment eligibility is still verified after the offer is accepted and before or at the start of work (stage 5 after stage 2), and the hire is still approved on condition that it is verified (stage 3).
-- The approval still tests published conditions only; the offer states those same conditions and adds none.
-- The offer is made on the team's selection and does not reopen it.
+**Decided (open register mgmt-094, confirmed 9 December 2026): the offer is conditional and comes first.** The order is: new-hire intake receives the selected person; the offer of employment, conditional on the published conditions of employment, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day.
 
 What the evidence says about the order (evidence, not policy and not legal advice; US federal level only unless stated):
 
@@ -110,11 +88,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-Proposed:
-
-- `mgmt:journey/new-hire-employment`, stage 2 (candidate; the order is proposed above and not decided).
+- `mgmt:journey/new-hire-employment`, stage 2.
 - `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment".
-- `pt:journey/member-hiring`, stage 6, "Hand-over of the selected hire for employment" (the Product Team's agent owns that journey; a suggestion).
 - The Technical Team's journey map has a stage "Offer and employment within corporate procedures" whose gap asks who makes the offer; the other teams' hiring journeys use intake in the same way. Whether they use this capability is for their agents.
 
 ## Specification
@@ -138,7 +113,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 1. **Closed** (open register mgmt-094): the offer is conditional and comes first; see Order.
 2. The decision on order says the employment agreement is signed only for an approved hire "so no agreement exists that might have to be undone". In the decided order an accepted conditional offer exists before the approval. Whether such an offer counts, in law, as an agreement that would have to be undone when a condition is not met is not in the RAG and depends on the US state (and, in Canada, the province). A point for the steward, not resolved here.
-3. Whether the offer is a capability of its own (proposed) or part of intake or of employment agreements.
+3. **Closed** (approval round 3, 15 December 2026): the offer is a capability of its own.
 4. Which role may make an offer that binds the corporation. The list of who may sign for or bind the company sits with Governance; a role question (Management domain map, open question 7). Needs agreement from `mgmt-strategy-governance`.
 5. What the offer states beyond the published role, base pay and conditions (a start date, the team, the work location, benefits), and how long it stays open.
 6. What the team is told and when: that the offer was made, accepted or declined. The acceptance is personal data held in Talent acquisition.

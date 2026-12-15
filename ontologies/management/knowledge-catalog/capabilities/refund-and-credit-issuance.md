@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/refund-and-credit-issuance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/refund-and-credit-issuance]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Who owns what Durion owes a customer after a contract is signed", "Which Product Team subdomain decides a service credit or refund for a customer?", "Is there a separate delegated limit for service credits and refunds?", "Where does Business Support's advice on service credits and refunds sit?")
@@ -14,7 +15,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-03, P-17, pt4-056, C30)
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/contract/central-revenue-collection
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
 ---
 
@@ -28,13 +29,13 @@ Revenue collection & billing operations subdomain, Finance & Investor Relations 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
 - Contributing: Financial controller (recording of credits and refunds against the team's revenue).
 - The Product Team's Customer success partner decides the credit or refund (Product Team graph); that role does not act in this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the decision is made in the Product Team; issuing it and posting it to the books is execution by rule.
 

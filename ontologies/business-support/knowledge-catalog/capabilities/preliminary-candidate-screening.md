@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/preliminary-candidate-screening
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/preliminary-candidate-screening]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1 and 2), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3 and 4)]
 ---
@@ -19,14 +20,14 @@ Candidate screening support, in the People Enablement domain of the Business Sup
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/candidate-screener`.
 - Contributing: `bss:role/recruiting-partner-liaison` ("Hand-off of partner-sourced candidates into screening").
-- On the team's side, in `pt:journey/member-hiring` stage 4: `pt:role/membership-coordinator`.
+- On the team's side, in `pt:journey/member-hiring` stage 5: `pt:role/membership-coordinator`.
 - On the requesting team's side, in `bss:journey/member-hiring` stage 5: `bss:role/bss-membership-coordinator`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI filters against agreed criteria; a role reviews each result for fairness, and human review may be required by law (jurisdiction to check)." The last clause is a question, not a recorded rule (see Open questions).
 
@@ -60,12 +61,12 @@ The result of the filtering has been handed back to the requesting team: the tea
 
 ## Used by
 
-- `pt:journey/member-hiring`, stage 4, "Sourcing and preliminary screening of candidates"
+- `pt:journey/member-hiring`, stage 5, "Preliminary screening of candidates (on request)"
 - `bss:journey/candidate-screening-request`, stages 4 and 5 (stage 5 is the hand-over)
 - `bss:journey/framework-or-law-change-realignment`, stage 4
 - `bss:journey/new-team-hiring-readiness`, stage 3
 - `bss:journey/member-hiring`, stage 5, "Preliminary screening of candidates (on request)"
-- `mgmt:journey/mgmt-member-hiring`, stage 4
+- `mgmt:journey/mgmt-member-hiring`, stage 5
 - `tech:journey/graduate-intake`, stage 1
 - `tech:journey/member-hiring`, stage 5
 
@@ -92,7 +93,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 2. The criteria sit in the candidate capability `bss:capability/screening-criteria-definition`. *Decided 7 December 2026 (Team Management 2):* they are checked against the published hiring practices and US federal equal-employment rules before screening starts, by the screening role in Candidate screening support, which asks Regulatory & compliance advisory only when unsure. State rules are not covered (states not listed); Canada after.
 3. *Decided (4 December 2026):* a background check is never part of preliminary screening; it sits in the Management Team's Human Resources domain, after the team has selected ([pre-employment background check](../../../management/knowledge-catalog/capabilities/pre-employment-background-check.md)). *Decided 7 December 2026 (Product Team steward survey Management 4):* a reference check is not part of screening either; any reference check is part of the team's selection.
 4. Privacy & data protection supplies "privacy requirements for candidate data" (graph). Those requirements are not written; they belong to the Data Management & Security domain (`bss-data-management-security`). *Decided 7 December 2026 (People Enablement 2):* Candidate screening support, not a restricted repository held by Records management & retention, holds the applicant record during screening.
-5. `pt:journey/member-hiring` stage 4 uses this capability but not the candidate capabilities it relies on (`screening-criteria-definition`, `application-intake`, `applicant-record-keeping`). Either the stage should use them or this capability's description should be read as covering them.
+5. `pt:journey/member-hiring` stage 5 uses this capability but not `screening-criteria-definition`, which the Business Support, Technical and Management hiring journeys use at the same stage. Either the stage should use it or this capability's description should be read as covering it.
 6. Where job adverts are published, and where that sits, is not placed in any domain map.
 7. May the team consider a candidate the filter did not pass, and what is it told about such candidates? See the policy's open questions.
 8. What the "reasons" must contain, and whether they are kept in the applicant record. They are personal data about each candidate.

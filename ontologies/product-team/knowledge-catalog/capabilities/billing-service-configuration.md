@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/billing-service-configuration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/billing-service-configuration]
 sources:
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Product Development, DevOps)
@@ -36,13 +37,13 @@ Pricing & subscriptions subdomain, Go-to-Market domain, Product Team: "Billing r
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Pricing steward (`pt:role/pricing-steward`).
 - Contributing: Delivery engineer (`pt:role/delivery-engineer`): "Configuration of plans and prices in the embedded billing integration". By decision the configuration is Revenue collection & billing operations'; what the Delivery engineer still contributes to the hand-over is not recorded.
 - The Billing operations specialist (`mgmt:role/billing-operations-specialist`, Management Team) receives the hand-over and configures.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Mode reason (**Proposal**, open register pt-071, replacing the graph's older wording): "AI assembles the agreed prices and plans into the handover; a role approves each handover because a wrong handover misbills customers, and the receiving side does not re-check the price." Read with the decision: an AI agent assembles the hand-over of the agreed prices and plans, and the Pricing steward approves that it states what the team agreed before it goes to Revenue collection & billing operations.
 
@@ -60,11 +61,11 @@ Settled by a recorded rule, a decision, or resting on the candidate mode:
 
 - Only plans and prices the team has agreed by consensus are handed over. The hand-over sets no price and designs no plan ([policy](../policies/prices-and-plans-within-the-team-pricing-limit.md), point 1; steward survey, Go-to-Market 6).
 - A proposed hand-over goes nowhere until the Pricing steward approves it; a declined proposal is not sent (mode; candidate).
-- The team does not configure the billing service itself; Revenue collection & billing operations configures what is handed over and does not re-check the price (steward survey, Go-to-Market 5). A re-check of the price would be an approval gate, which the context-map rules exclude.
+- The team does not configure the billing service itself; what is handed over is configured in Revenue collection & billing operations, without a re-check of the price (steward survey, Go-to-Market 5). A re-check of the price would be an approval gate, which the context-map rules exclude.
 - A changed price or plan does not reach existing customers at once: they keep their terms until renewal, and Customer success & accounts moves them then (steward survey, Go-to-Market 14).
 - The approved offering is what is handed over and configured: the price, the plan and the self-service first fee. A first fee the paying customer starts, within that offering, runs unattended; a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. This is the rule of Management decision SO 15 (conflict 15). No separate cap is required: the approved offering bounds a first fee, and a start outside the approved offering goes to a person. If the owner of billing sets a cap, it is one optional value in `mgmt:capability/billing-service-configuration` (Revenue collection & billing operations), and a person confirms any charge above it; it is an exception threshold, not a second pricing limit, and the team's own price and plan decisions stay within the one team pricing limit. No figure is recorded (open points, point 3).
 
-- Revenue collection & billing operations sends back its acceptance of each hand-over (configured, or returned with reasons) on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way; this capability receives and holds it, and [Sales readiness confirmation](sales-readiness-confirmation.md) reads it inside Go-to-Market. The acceptance is that the prices and plans are configured, not a re-check of the price (open register 2 pt2-030).
+- The acceptance of each hand-over comes back from Revenue collection & billing operations (configured, or returned with reasons) on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way; this capability receives and holds it, and [Sales readiness confirmation](sales-readiness-confirmation.md) reads it inside Go-to-Market. The acceptance is that the prices and plans are configured, not a re-check of the price (open register 2 pt2-030).
 
 Not settled; each is an open question:
 
@@ -93,7 +94,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (steward survey, Go-to-Market 5): the team hands over its agreed prices and plans; Revenue collection & billing operations configures them as a service without re-checking the price. Open register pt-071 fixes the label "Agreed price and plan handover" (id unchanged), keeps the description and gives the mode reason above; the graph carries them (open register 2 pt2-035).
+1. Settled (steward survey, Go-to-Market 5): the team hands over its agreed prices and plans; they are configured as a service in Revenue collection & billing operations without a re-check of the price. Open register pt-071 fixes the label "Agreed price and plan handover" (id unchanged), keeps the description and gives the mode reason above; the graph carries them (open register 2 pt2-035).
 2. Settled (steward survey, Go-to-Market 5): central billing configures what is handed over and does not re-check the price. How the Management Team approves and confirms its own configuration change, sales tax included, stays with `mgmt-finance-investor-relations`.
 3. Settled (steward survey, Go-to-Market 14): existing subscribers keep their terms until renewal.
 4. What is done when a configuration is found wrong after customers were billed: credits and refunds are decided in Customer success & accounts and issued by central billing; nothing links a configuration error to them.

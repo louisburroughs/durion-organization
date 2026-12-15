@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/go-live-readiness-check
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/go-live-readiness-check]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -20,8 +21,6 @@ sources:
 
 Checking, before a product serves its first customers, that a recovery rehearsal has passed and that monitoring works, against the approved backup and recovery requirements or, until they are approved, the team's own recorded targets. In the journey "Establishing the product's production environment" it is stage 6 (`pt:journey/production-environment-establishment`).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`). The graph relates it to two capabilities in the same subdomain: it `requires` [Recovery exercising](recovery-exercising.md) (a passed rehearsal) and [Reliability monitoring](reliability-monitoring.md) (working monitoring).
@@ -34,6 +33,8 @@ All roles are candidates. None is agreed.
 - **Accountable:** the Site reliability engineer (`pt:role/site-reliability-engineer`) (The Board, 9 December 2026: open register confirmations, point 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Decided (open register, pt-043; The Board's confirmation of 9 December 2026):
 
@@ -82,6 +83,5 @@ No catalog rule entry applies. It rests on the Product Development 6 decision an
 
 ## Open questions
 
-1. **Approver role:** answered (third open register, R-35, 10 December 2026): the Delivery engineer, not the role that ran the check. The accountable role (pt-044) was answered on 9 December 2026: the Site reliability engineer.
-2. **The approved requirements are not written**, so until they are the check runs against the team's own recorded targets (Product Development 6). Where the targets are recorded is open (see Reliability monitoring, open question 2).
-3. **Realization** is for the Technical Team's Component sourcing to propose.
+1. **The approved requirements are not written**, so until they are the check runs against the team's own recorded targets (Product Development 6). Where the targets are recorded is open (see Reliability monitoring, open question 1).
+2. **Realization** is for the Technical Team's Component sourcing to propose.

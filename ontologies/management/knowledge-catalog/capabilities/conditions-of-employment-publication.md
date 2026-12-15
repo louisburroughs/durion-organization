@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/conditions-of-employment-publication
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/conditions-of-employment-publication]
 sources:
   - ontologies/management/domain-models/domain-map.md (Decisions from review, hire approval)
@@ -17,23 +18,21 @@ sources:
 
 # Conditions of employment publication
 
-**Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed.
-
 Keeps the specific conditions of employment a hire must meet, each with its source, and publishes them to the teams with the hiring procedures. It does not decide a hire: the approval against the conditions sits in [new-hire intake](new-hire-intake.md).
 
 ## Where it sits
 
-Proposed: Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) It sits beside [hiring procedures](hiring-procedures.md), which carry the conditions out to the teams (Management context map, Product Teams and Talent acquisition).
+Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) It sits beside [hiring procedures](hiring-procedures.md), which carry the conditions out to the teams (Management context map, Product Teams and Talent acquisition).
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable (proposed): People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`).
 - Contributing (proposed): Compliance officer (conditions a law requires, with jurisdiction and source); Enterprise risk officer (conditions an insurer or the risk position requires); Privacy officer, Business Support (privacy requirements for what a condition asks of a person).
 - The team's Membership coordinator (Product Team) receives the published conditions with the hiring procedures.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Proposed. Mode: AI-led and human-approved. Provider: in-house. Reason: AI can draft each condition from its source and keep the published list current; a role holder approves every condition because a hire can be declined on it.
 
@@ -65,8 +64,6 @@ Not settled; each is an open question:
 
 ## Used by
 
-Proposed:
-
 - `pt:journey/member-hiring`, stage 3, "Opening of the vacancy within corporate hiring procedures".
 - `mgmt:journey/new-hire-employment`, stages 2 and 3.
 
@@ -89,7 +86,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 ## Open questions
 
-1. The list of conditions is not defined, and this entry does not define it. Each condition needs its source and, where the source is a law, the jurisdiction (US federal and the states involved first, then Canada). No outside evidence is in the RAG.
+1. The list of conditions is not defined, and this entry does not define it. Each condition needs its source and, where the source is a law, the jurisdiction (US federal and the states involved first, then Canada). Outside evidence is in the RAG at US federal and Canadian federal level only (see Evidence); no state or provincial rule.
 2. Whether the conditions are one published list or a part of the hiring procedures, and where they are published (the company intranet is recorded for roles and pay only).
 3. **Closed** (open register mgmt-089): Compliance's obligations register is the single source for any condition required by law; this capability publishes the condition citing its register entry, without restating the legal text, with the graph edge `relates_to` `mgmt:capability/obligations-register-publication`, role "source of a legally required condition". A condition Durion sets itself is published here alone.
 4. *Decided (4 December 2026):* an insurer's requirement reaches this capability through Enterprise risk, on the link "Conditions insurers and the risk position require" from Enterprise risk to Talent acquisition (Management context map and domain map, Decisions from review).

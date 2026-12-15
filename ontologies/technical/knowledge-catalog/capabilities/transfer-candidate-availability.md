@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/transfer-candidate-availability
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/transfer-candidate-availability]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review, "Who decides a transfer?" and "Who forms the first members of a new Product Team")
@@ -37,15 +38,15 @@ In the Management graph, Venture establishment (`mgmt:capability/venture-establi
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`).
-- **Contributing:** Capability assessor (`tech:role/capability-assessor`): "Readiness evidence for the selecting team".
+- **Contributing:** Capability assessor (`tech:role/capability-assessor`): "Readiness evidence for the selecting team"; Chief technology officer (`mgmt:role/chief-technology-officer`): asks for and reads the view when forming or rebuilding a team, accountable on the Product portfolio management side; Portfolio steward (`mgmt:role/portfolio-steward`): contributes to asking for and reading the view (R-54).
 - **The member concerned** confirms the profile before it is listed (graph mode reason). No role in the graph stands for a member.
-- **In `mgmt:journey/new-venture-to-running-team`, stage 5:** the stage's roles are the Portfolio steward (`mgmt:role/portfolio-steward`), the Talent pathway steward and the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`). The Management graph also gives the Chief technology officer a contributing role in Venture establishment: "Selection of first members with technical skills".
+- **In `mgmt:journey/new-venture-to-running-team`, stage 5:** the stage's roles are the Portfolio steward (`mgmt:role/portfolio-steward`), the Talent pathway steward, the People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`) and the Employment and separation officer (`mgmt:role/employment-and-separation-officer`). The Management graph also gives the Chief technology officer a contributing role in Venture establishment: "Selection of first members with technical skills".
 - **On the receiving side:** Membership coordinator (`pt:role/membership-coordinator`) and Business Support membership coordinator (`bss:role/bss-membership-coordinator`) (Technical journey map, *Adjusting membership after a member is selected by another team*, stage 1; Product Team journey map, *Technical Team member selection*, stage 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**, secondary mode deterministic; provider **in-house**. Reason given there: "AI can prepare the profile of a ready member; the member and a role confirm it before it is listed for selection."
 
@@ -53,7 +54,7 @@ Which steps the secondary deterministic mode covers is not recorded (Open questi
 
 ## Starts when
 
-- A readiness review finds a member ready to transfer (`tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, trigger and stage 2, "Making the member available for selection").
+- A readiness review finds a member ready to transfer (`tech:journey/transfer-to-product-team` and `tech:journey/transfer-to-business-support`, trigger and stage 1, "Making the member available for selection").
 - A Product Team or the Business Support Team asks which Technical Team members are available for a need it has (`tech:journey/candidate-request-from-receiving-team`, stages 2 and 4).
 - In `mgmt:journey/new-venture-to-running-team`, stage 5, "Forming of the first members", or when Product portfolio management rebuilds a team that has lost most of its people: Product portfolio management asks which members are available and is given the same view as a selecting team (C-29).
 
@@ -94,7 +95,7 @@ No rule in any catalog says what a profile holds, who may see it or for how long
 ## Used by
 
 - `mgmt:journey/new-venture-to-running-team`, "Authorizing and establishing a new venture", stage 5, Forming of the first members. The specification and contract are written for this use and for the transfer journeys it rests on.
-- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-product-team` (stage 2), `tech:journey/transfer-to-business-support` (stage 2), `tech:journey/candidate-request-from-receiving-team` (stages 2 and 4), `tech:journey/unselected-ready-member` (stage 1), `tech:journey/membership-adjustment-after-transfer` (stage 1), `pt:journey/technical-team-member-selection` (stage 1), `mgmt:journey/collective-separation` (stage 2), `mgmt:journey/product-cover-arrangement` (stage 3), `mgmt:journey/product-team-rebuild` (stage 2) and `mgmt:journey/product-succession-or-retirement` (stage 5).
+- Also, in the graphs, not taken through phase 5: `tech:journey/transfer-to-product-team` (stage 1), `tech:journey/transfer-to-business-support` (stage 1), `tech:journey/candidate-request-from-receiving-team` (stages 2 and 4), `tech:journey/unselected-ready-member` (stage 1), `tech:journey/membership-adjustment-after-transfer` (stage 1), `pt:journey/technical-team-member-selection` (stage 1), `mgmt:journey/collective-separation` (stage 2), `mgmt:journey/product-cover-arrangement` (stage 3), `mgmt:journey/product-team-rebuild` (stage 2) and `mgmt:journey/product-succession-or-retirement` (stage 5).
 
 ## Specification
 

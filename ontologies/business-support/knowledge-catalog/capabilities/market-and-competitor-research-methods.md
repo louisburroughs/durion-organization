@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/market-and-competitor-research-methods
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/market-and-competitor-research-methods]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -24,13 +25,13 @@ Marketing methods & training subdomain, Marketing & Analytics Enablement domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Marketing methods steward (`bss:role/marketing-methods-steward`).
 - Contributing: Analytics methods steward (`bss:role/analytics-methods-steward`): analysis methods for the market and customer data the research produces.
 - In `mgmt:journey/corporate-strategy-cycle`, stage 1, the Management Team's Portfolio steward and Chief executive officer gather their own market intelligence. In the Product Team journey "Positioning the product" the Business analyst, Product marketer and Pricing steward study their own market.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: the capability supplies methods, not research; AI drafts them from published practice and a role holder approves each.
 
@@ -88,10 +89,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (Marketing & Analytics Enablement 12): the capability serves the Management Team's corporate market intelligence. The graph description ("for their own product") and its `relates_to` edges (Product Team subdomains only) do not yet say so.
+1. Settled (Marketing & Analytics Enablement 12): the capability serves the Management Team's corporate market intelligence.
 2. The context-map row from Marketing methods & training to Strategy (Marketing & Analytics Enablement 12) is now in both teams' context maps; no cross-domain contract is written for it yet. `bss.undecided.research-methods-for-corporate-market-intelligence` is retired (second open register, points confirmed, point 16).
 3. Whether the approved methods are published through the Marketing method library or by this capability: `bss:journey/marketing-method-lifecycle` names both at drafting (stage 2) and only the library at publication (stage 5).
-4. Revision and retirement: settled by Marketing & Analytics Enablement 4 (a method is revised through a new approved release and retired by an approved mark at the scheduled method library review, staying readable, marked retired, for a notice period); `bss.undecided.method-revision-or-retirement` is retired (second open register, points confirmed, point 16). The third open register (10 December 2026) set the notice period at 90 days after the retirement is approved, then the archive (P-02, draft), the review point at once a year from publication, earlier if usage reports show no use for six months (P-03, draft), and the Marketing methods steward as the role that proposes and approves the mark (R-04). Which capability marks these methods at the review follows open question 3; the gap in `bss:journey/marketing-method-lifecycle`, stage 7, is for the steward to close.
+4. Revision and retirement: settled by Marketing & Analytics Enablement 4 (a method is revised through a new approved release and retired by an approved mark at the scheduled method library review, staying readable, marked retired, for a notice period); `bss.undecided.method-revision-or-retirement` is retired (second open register, points confirmed, point 16). The third open register (10 December 2026) set the notice period at 90 days after the retirement is approved, then the archive (P-02, draft), the review point at once a year from publication, earlier if usage reports show no use for six months (P-03, draft), and the Marketing methods steward as the role that proposes and approves the mark (R-04). Which capability marks these methods at the review follows open question 3.
 5. Legal limits on researching competitors and on using market and customer data in research (United States federal and state law first, the states not listed; Canada after): the RAG holds no source, so none is stated and no scenario covers it. Stage 3 of `bss:journey/marketing-method-lifecycle` builds advertising, consent and privacy constraints into methods; whether that stage applies to research methods is not recorded.
 6. Where help with applying a method stops and making the team's study begins (gap in `bss:journey/method-application-help`, stage 2).
 7. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for it.

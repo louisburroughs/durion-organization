@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/progress-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/progress-tracking]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -34,8 +35,6 @@ The status of planned work is gathered "from work systems" (graph mode reason). 
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Work coordinator (`pt:role/work-coordinator`).
 - **Contributing:** none is recorded on the capability.
 - **In `pt:journey/work-planning-cycle`, stage 4 (Tracking of progress):** the Work coordinator is the stage's only role.
@@ -43,6 +42,8 @@ Candidates from the graph; none is agreed.
 The members who see the progress, and who "review the picture afterwards" (graph mode reason), are the Product Team's members; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-autonomous**, secondary **deterministic**; provider **in-house**. Reason given there: "Status can be gathered from work systems and summarized without anyone acting on each item; members review the picture afterwards." *Proposed:* the Work coordinator, as the accountable role, is the approver after the effect in the tool design; whether any member may review in that role's place is open (open question 5). Which part of tracking is plain code (the secondary mode) is not recorded.
 

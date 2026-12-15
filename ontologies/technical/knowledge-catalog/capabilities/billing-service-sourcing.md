@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/billing-service-sourcing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/billing-service-sourcing]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Component sourcing (build or buy); scope decision "Billing"; Decisions from review, "Billing component")
@@ -12,7 +13,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (Technical Team, Revenue collection & billing operations, "Billing requirements out; the standard billing service back")
   - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on)
   - ontologies/business-support/domain-models/domain-map.md (Decisions from review, "Who provides the billing automation?")
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - tech:catalog/contract/shared-vendor-selection
@@ -30,13 +31,11 @@ Subdomain **Component sourcing (build or buy)**, in the Technical Team's **Archi
 The graph relates the capability to:
 
 - the Management Team's **Revenue collection & billing operations** ("setting of the billing requirements; destination of the service"). The context maps carry it: Technical context map, Management Team, "Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way"; Management context map, "Technical Team | Revenue collection & billing operations | Billing requirements out; the standard billing service back | Two-way".
-- the Management Team's **Procurement** ("the contract and the relationship with the billing provider"). The row that reaches Procurement is "Selection of vendors every product depends on", which [Shared vendor selection](shared-vendor-selection.md) carries, not this capability.
+- the Management Team's **Procurement** ("the contract and the relationship with the billing provider"). The row that reaches Procurement is "Recommendation of vendors every product depends on" (open point 4, 9 December 2026), which [Shared vendor selection](shared-vendor-selection.md) carries, not this capability.
 - the Product Team's **Pricing & subscriptions** ("use of the provider for subscriptions and invoices"). Subscriptions are put in place in Pricing & subscriptions, and a non-payment stop is carried out in the billing service by Revenue collection & billing operations (Coaching & Advice 15); neither is this capability's work. No context-map row runs between Component sourcing and Pricing & subscriptions (Open questions 6).
 - **Billing service providers**, an external party (Technical context map, External parties: "Billing service providers | Component sourcing (build or buy) | standard billing service | Two-way"), always through an anti-corruption layer: a provider's own product model is translated into Durion's terms at the edge.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Sourcing analyst (`tech:role/sourcing-analyst`). A person leads; AI helps compare (graph mode reason).
 - **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Integration feasibility of candidate billing services".
@@ -44,6 +43,8 @@ Candidates from the graph; none is agreed.
 - **Named in a journey stage, not on the capability:** Reference architect (`tech:role/reference-architect`), in `mgmt:journey/shared-vendor-contracting`, stage 1; Vendor security liaison (`bss:role/vendor-security-liaison`), in `tech:journey/billing-service-sourcing-and-integration`, stage 2.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "A rare, high-stakes choice involving provider dealings and several teams' agreement; AI helps compare, a person leads."
 
@@ -77,6 +78,7 @@ Not settled; each is an open question:
 
 - [There is one standard billing service for every product; the Technical Team sources it and provides the integration](../policies/one-standard-billing-service-for-every-product.md) (Technical Team, draft; written with this entry).
 - [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) (Technical Team, draft).
+- [Engineering principles: architecture](../policies/engineering-principles-architecture.md) (accepted), EP-ARC-10.
 - Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule). Vendor security requirements have a Business Support entry (`bss:capability/vendor-security-requirements`); no context-map row brings them to Component sourcing (Open questions 6).
 - No law is stated here. The decision names card data (PCI compliance) and sales tax as the reason for a third party; the RAG holds no source for what either requires (see the notes' evidence needed).
 

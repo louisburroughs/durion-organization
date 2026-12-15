@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/purchase-submission-for-payment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/purchase-submission-for-payment]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -21,8 +22,6 @@ sources:
 # Purchase submission for payment
 
 Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid. In the journey "Finding and engaging a recruiting partner for a team" it is the team's side of stage 6, "Purchase and payment set-up": what the team passes on is what Team purchase payment (Management Team) pays.
-
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -44,6 +43,8 @@ All roles are candidates from the graph. None is agreed.
 - **In "Finding and engaging a recruiting partner for a team", stage 6:** Team purchasing coordinator, beside the Payables specialist (Management Team).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -104,6 +105,6 @@ No legal point is stated here. Tax reporting on payments to suppliers (US federa
 2. **Where the supplier's invoice is matched**: in the team (graph mode reason), in Payables (Management context map; Management journey "Supplier invoice processing"), or both. Needs agreement from `mgmt-finance-investor-relations`.
 3. **What is passed on when a delivery is partial or disputed.**
 4. **Who may confirm receipt**, and when a person's confirmation is needed (graph: "receipt of services may need a person's confirmation"). A role question.
-5. **Nothing comes back.** Both context maps show the link one-way; Payables' contract proposes "what became of the purchase" with no row behind it. The spend report (row "Expense and company-card spend reported against the team's budget") names expense and company-card spend, not supplier payments.
+5. **Nothing comes back.** Both context maps show the link one-way; Payables' contract proposes "what became of the purchase" with no row behind it. The spend report (row "Expense, company-card and supplier spend reported against the team's budget") now carries supplier spend back to Team budget & P&L; nothing comes back to this subdomain on what became of a single purchase.
 6. **Personal data.** Where the supplier is an individual, the purchase identifies that person. Privacy requirements for the hand-over are not written.
 7. **What "matching to the budget lines" requires** (graph, contributing role): no source defines budget lines.

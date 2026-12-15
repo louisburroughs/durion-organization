@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/work-to-commitment-matching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/work-to-commitment-matching]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Team Management, "Project management", "Responsibilities & TMLUs"; Decisions from review, "Who keeps TMLU records?")
@@ -30,8 +31,6 @@ The graph relates the capability to Responsibilities & TMLUs, in the same domain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`): "Current members' commitments from the team's TMLU records".
 - **In `bss:journey/new-member-onboarding`, stage 6:** Business Support work coordinator.
@@ -39,6 +38,8 @@ Candidates from the graph; none is agreed.
 The member who confirms the work assigned is a Business Support Team member; no role in the graph stands for "a member", so none is named.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "Matching work to recorded commitments is analysable by AI; each member confirms the work assigned against their TMLU."
 

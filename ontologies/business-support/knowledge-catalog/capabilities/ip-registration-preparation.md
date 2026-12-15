@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/ip-registration-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/ip-registration-preparation]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/capability/ip-recording, bss:catalog/capability/ip-assignment-preparation, mgmt:catalog/contract/ip-ownership-and-assignment-approval, "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"]
 ---
@@ -17,12 +18,12 @@ Intellectual property support, in the Legal domain of the Business Support Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: IP recorder (`bss:role/ip-recorder`).
 - The graph names no contributing role. The journeys that use it name others at neighbouring stages: in `bss:journey/ip-registration`, the Brand and communications steward (`mgmt:role/brand-communications-steward`) at the proposal (stage 1), the Portfolio steward (`mgmt:role/portfolio-steward`) at the approval (stage 3) and the Payables specialist (`mgmt:role/payables-specialist`) at the payment of office fees (stage 5). They are the journey's roles, not roles of this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Patent and trademark filings need specialist practitioners, who may be required by law (jurisdiction to check); Durion reviews and approves." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)). Whether the law requires a registered practitioner is not evidenced in the RAG (see Evidence).
 
@@ -51,7 +52,6 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- By which message a registration goes to Product portfolio management for approval, and the decision comes back (open question 1).
 - What follows a decline, beyond its record.
 - The offices object to or ask for changes to an application (prosecution).
 - The outside service cannot deliver, or delivers late.
@@ -61,7 +61,7 @@ Not settled; each is an open question:
 ## Rules it depends on
 
 - [Legal advice comes from a third-party expert service](../policies/legal-advice-from-third-party-expert-service.md) (Business Support Team, draft).
-- [Assigning intellectual property is reserved to the Management Team](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md) (Management Team, draft); point 3 names registrations, and its open questions leave whether registrations need the same approval.
+- [Assigning intellectual property is reserved to the Management Team](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md) (Management Team, draft); point 3 names registrations; Product portfolio management approves them (Strategy & Governance 13; Conflict 11).
 
 No external constraint is linked: the RAG holds no source on patent or trademark registration in any jurisdiction.
 

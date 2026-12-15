@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/catalog-change-control
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/catalog-change-control]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -31,12 +32,12 @@ Catalog stewardship & change control subdomain, Product Ontology domain, Product
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Catalog steward (`pt:role/catalog-steward`).
 - Contributing: Product engineer (`pt:role/product-engineer`), "behaviour changes held until the catalog update"; Contract and tool curator (`pt:role/contract-and-tool-curator`), "contract updates that follow the catalog change".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "AI prepares the catalog update and validation tooling checks it by rule; a role holder approves each change before behavior changes."
 

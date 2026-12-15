@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/ai-assisted-interview-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ai-assisted-interview-method]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason, owner and contributing role, and relations to pt:subdomain/knowledge-acquisition-practitioner-research and tech:subdomain/domain-agent-methods; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, mode reason, owner and contributing role, and relations to pt:subdomain/knowledge-acquisition-practitioner-research and tech:subdomain/domain-agent-methods)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, Practitioner research methods)
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 1, rows "practitioner evidence" and "interview & observation agents"; section 2, "Knowledge Engineering → Product Teams, Open host service" and "Knowledge Engineering ↔ AI & Agent Engineering, Partnership"; section 3, "Domain practitioners | Practitioner research methods | method pilots"; section 4, Product Teams row "Practitioner research methods | practitioner research methods | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team row "Knowledge acquisition & practitioner research | practitioner research methods | Into the Product Team")
@@ -36,13 +37,13 @@ Not this capability: the method for observing practitioners at work sits in *Pra
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Practitioner research methodologist (`tech:role/practitioner-research-methodologist`).
 - **Contributing:** Agent methods engineer (`tech:role/agent-methods-engineer`): "Interview agents built on the method".
 - Named with it at stage 5 of `tech:journey/new-product-ontology-start`: the Practitioner researcher (Product Team), who uses the method in the team's own research. At stage 1 of `tech:journey/practitioner-research-method-release`: the Ontology methodologist.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Designing how practitioners are interviewed needs a person's judgement about people and trust; AI helps draft guides and analyse results." An AI agent may draft interview guides and compare or analyse in a session a person drives; a person holding the Practitioner research methodologist role sets the method.
 
@@ -55,7 +56,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Ends when
 
-*Proposed* boundary, drawn from the candidate journeys and not from a decision: a person holding the Practitioner research methodologist role has set the method, new or revised, carrying the practitioner research safeguards that have been set, and it is available to Product Teams on the open host service and to Domain agent methods. In `tech:journey/new-product-ontology-start`, the Product Team has the method it needs to set up its practitioner research. What follows is not this capability: running the interviews sits in the Product Team's *Practitioner interviews and observation*; telling teams that the method changed has no capability (open question 4).
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: a person holding the Practitioner research methodologist role has set the method, new or revised, carrying the practitioner research safeguards that have been set; a new method has been piloted against success criteria written beforehand (Knowledge Engineering 8); and it is available to Product Teams on the open host service and to Domain agent methods. In `tech:journey/new-product-ontology-start`, the Product Team has the method it needs to set up its practitioner research. What follows is not this capability: running the interviews sits in the Product Team's *Practitioner interviews and observation*; telling teams that the method changed has no capability (open question 4).
 
 ## Exceptions
 

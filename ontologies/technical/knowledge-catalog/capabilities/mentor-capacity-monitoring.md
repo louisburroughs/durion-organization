@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/mentor-capacity-monitoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/mentor-capacity-monitoring]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review, 5 December 2026)
@@ -36,13 +37,13 @@ The graph relates the capability to **Membership & hiring** in the team's Team M
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Talent pathway steward (`tech:role/talent-pathway-steward`).
-- **Contributing:** Mentor (`tech:role/mentor`): "notice of mentor load and availability".
+- **Contributing:** Mentor (`tech:role/mentor`): "notice of mentor load and availability"; Capability assessor (`tech:role/capability-assessor`): evidence that a member proposed for the Mentor role is not in development (R-08).
 - **In `tech:journey/member-hiring`, stage 1:** the Membership coordinator (`tech:role/membership-coordinator`), accountable for Staffing needs planning, receives a raised shortfall; the Talent pathway steward contributes to Staffing needs planning (role map: "input on mentor and capability needs to the team's membership and hiring decisions").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Comparing mentor numbers with people in development is a count against a set threshold, with shortfalls raised automatically."
 
@@ -72,7 +73,6 @@ Settled by a recorded decision:
 
 Not settled; each is an open question:
 
-- Who holds the Mentor role (the team's consensus, on a proposal by the Talent pathway steward: R-08, fifth open register; the definitions are set: P-30 to P-32).
 - Mentor load and availability are not noted, or are out of date.
 - The shortfall could be closed without a hire (`tech:journey/mentor-capacity`, stage 3, "Team decision on how to close the shortfall"; `tech:journey/mentor-development`). The choice is the team's, not this capability's.
 
@@ -92,7 +92,7 @@ No rule in any catalog governs this capability directly, and none was written.
 - `tech:journey/graduate-and-developing-employee-placement`, stage 2, Check of mentor capacity and staffing fit.
 - `tech:journey/mentor-development`, stage 3, Entry into mentor matching.
 - `tech:journey/advancement-and-transfer-reporting`, stage 1, Gathering of outcomes.
-- `tech:journey/membership-adjustment-after-transfer`, stage 5 (decided 7 December 2026, Technical steward survey, Team Management 6; the graph change is for pass 2).
+- `tech:journey/membership-adjustment-after-transfer`, stage 5 (decided 7 December 2026, Technical steward survey, Team Management 6).
 
 Only the first has been taken through phases 5 to 8; the specification and contract are written for it, and for the persistent shortfall of `tech:journey/mentor-capacity` (stages 1 and 5) decided on 7 December 2026.
 
@@ -112,12 +112,12 @@ The retention schedule and legal holds reach the records each team keeps itself 
 
 ## Open questions
 
-1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; decided that the team sets the measure, including when a shortfall persists (Talent Development 6), and its value is set by P-81 (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row; third open register, draft). *Closed (P-30, P-31, P-32, The Board, fourth open register, 11 December 2026; draft):* the 4 weeks run from the day the person starts needing a mentor (the start of onboarding after admission, the day a mentoring pairing ends with no replacement, or the day a request for a mentor for a directly hired member of another team is received); an experienced mentor is a Technical Team member who holds the Mentor role (`tech:role/mentor`) by the team's consensus and is not themselves a person in development; a person in development is anyone with an agreed development plan in Talent Development that is not closed (placed persons and graduates after admission, members working toward advancement or transfer, and directly hired members of other teams for whom a mentor was asked). `tech.undecided.mentor-sufficiency-not-defined` is retired here. Who holds the Mentor role stays a role question.
+1. **What counts as enough experienced mentors.** The graph's mode reason rests on "a set threshold"; decided that the team sets the measure, including when a shortfall persists (Talent Development 6), and its value is set by P-81 (a mentor within 4 weeks for every developing member; no mentor guides more than 3; persists if missed at two quarterly checks in a row; third open register, draft). *Closed (P-30, P-31, P-32, The Board, fourth open register, 11 December 2026; draft):* the 4 weeks run from the day the person starts needing a mentor (the start of onboarding after admission, the day a mentoring pairing ends with no replacement, or the day a request for a mentor for a directly hired member of another team is received); an experienced mentor is a Technical Team member who holds the Mentor role (`tech:role/mentor`) by the team's consensus and is not themselves a person in development; a person in development is anyone with an agreed development plan in Talent Development that is not closed (placed persons and graduates after admission, members working toward advancement or transfer, and directly hired members of other teams for whom a mentor was asked). `tech.undecided.mentor-sufficiency-not-defined` is retired here. Who holds the Mentor role is settled by R-08 (Open questions 9).
 2. **Whether the safeguard becomes a catalog rule.** The operating model calls it proposed; the domain map repeats it as the purpose of Talent Development. No policy was written.
 3. **When the comparison is made:** persistence is judged at quarterly checks (P-81); whether the comparison is also made on each change in mentors or people in development, or only when asked, is not recorded.
 4. **No context-map row carries a raised shortfall** from Mentoring & skill growth (Talent Development) to Membership & hiring (Team Management). The graph and the journey maps show it; the link is not on the map, so no cross-domain contract was written.
 5. *Closed (Management steward survey, Team Management 7):* a mentor shortfall is raised in one act, without a separate approval, before it reaches Membership & hiring; nobody confirms it first.
 6. **What happens to a raised shortfall that is closed** by a hire, a member prepared to mentor, or fewer people in development: whether it is withdrawn, and by which role, is not recorded.
 7. **Whether a hire may be made to close a shortfall when the comparison shows enough**, or the other way round. Not this capability's: the staffing need is the team's to state.
-8. **Mentor capacity and a placement by the Management Team.** `tech:journey/graduate-and-developing-employee-placement`, stage 2, records as a gap whether the team selects the people placed with it or accepts every placement; what a shortfall means for a placement is therefore open and not specified here.
+8. **Mentor capacity and a placement by the Management Team.** `tech:journey/graduate-and-developing-employee-placement`, stage 2, precedes stage 3, Admission to the team, where the team admits a placed person by consensus (Talent Development 7; leftover L1). What a shortfall means for that admission is open and not specified here.
 9. **Who holds the Talent pathway steward and Mentor roles.** *Closed (R-08, The Board, fifth open register, 11 December 2026):* the Talent pathway steward (`tech:role/talent-pathway-steward`) proposes a member to hold the Mentor role when mentor capacity needs one, and checks that the member is not a person in development; the team then reaches consensus on the holding. Contributing: the Capability assessor (evidence that the member is not in development) and the Consensus facilitator (convenes the consensus). *Closed (R-09, The Board, fifth open register, 11 December 2026):* holding the Talent pathway steward role is a responsibility given to a member in their TMLU after the team's consensus; the TMLU steward (`tech:role/tmlu-steward`) is accountable and the Consensus facilitator (`tech:role/consensus-facilitator`) convenes that consensus. Who may hold it (for example, whether the holder must be an experienced mentor) is policy content no source sets.

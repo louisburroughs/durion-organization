@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/control-remediation-follow-up
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/control-remediation-follow-up]
 sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
@@ -13,7 +14,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance)
   - ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations; control status"; Risk & Compliance shared kernel; Compliance to Standards, "Regulatory requirements"; External auditors rows)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and mode)
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/contract/control-testing
   - mgmt:catalog/contract/regulatory-filings-and-inspections
@@ -29,13 +30,13 @@ Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain sa
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Compliance officer (`mgmt:role/compliance-officer`).
 - Contributing: Standards steward (update of a working standard when a fix requires it); Enterprise risk officer (recording of open shortfalls as control status).
 - The role that agrees a fix for the domain operating the control is not named: who operates a required control is not decided (Management glossary, "Required control").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can record shortfalls, propose fixes and chase them by rule; a role holder agrees each fix with the operating domain.
 
@@ -92,7 +93,7 @@ No catalog rule says how a shortfall is fixed or by when.
 3. Whether a fix has a time limit, and what follows when it is late or not made.
 4. *Decided 7 December 2026 (steward survey Risk & Compliance 8):* the same shortfall stays open under a revised fix.
 5. How a fix that requires a change to a working standard reaches Standards. The context map's only row from Compliance to Standards carries "Regulatory requirements". Needs agreement from `mgmt-shared-operations`.
-6. How shortfalls reach this capability from a government inquiry: no context-map row carries them to Compliance as shortfalls. *Decided for the outside auditor's findings (steward survey Strategy & Governance 8):* Governance receives them and passes them to Compliance; the row from Governance to Compliance is not yet in the context map. Inspection findings arrive inside Compliance (regulatory filings and inspections contract). *Decided for certification (steward survey Risk & Compliance 9):* Standards passes findings, a refusal or a loss to Compliance as shortfalls; the row from Standards to Compliance is not yet in the context map.
+6. How shortfalls reach this capability from a government inquiry: no context-map row carries them to Compliance as shortfalls. *Decided for the outside auditor's findings (steward survey Strategy & Governance 8):* Governance receives them and passes them to Compliance, on the row Governance to Compliance. Inspection findings arrive inside Compliance (regulatory filings and inspections contract). *Decided for certification (steward survey Risk & Compliance 9):* Standards passes findings, a refusal or a loss to Compliance as shortfalls, on the row Standards to Compliance.
 7. What the Compliance officer's approval of a fix tests, and whether recording a shortfall and closing it each need an approval of their own.
 8. *Decided (steward survey Risk & Compliance 7):* a shortfall names no person; named control-test evidence that law requires is kept and inspected inside Human Resources.
 9. Jurisdiction: whether any law (US federal, a US state, or Canada) sets a time limit or a reporting duty for remediating a finding of a regulator or an auditor is not in the RAG; listed as evidence needed, no law is stated here.

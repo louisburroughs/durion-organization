@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/build-or-buy-evaluation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/build-or-buy-evaluation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Component sourcing (build or buy); purpose rule "Demonstrate, don't police"; scope decision "Billing")
   - ontologies/technical/domain-models/context-map.md (subdomain link Component sourcing to Reusable frameworks & components, "sourced or built components"; External parties, "Technology vendors & open-source communities")
   - ontologies/technical/domain-models/journey-map.md (Deciding to build or buy a technical component)
   - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on; Exiting or replacing a critical vendor)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - tech:catalog/policy/one-standard-billing-service-for-every-product
@@ -42,12 +43,12 @@ The graph relates the capability to:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Sourcing analyst (`tech:role/sourcing-analyst`). The decision "needs an accountable role; AI gathers options and compares them" (graph mode reason). The role's own description speaks of "build-or-buy recommendations" (Open questions 1).
 - **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Estimate of the build and upkeep effort for the build option". Reference architect (`tech:role/reference-architect`): "Fit of each option with the reference architectures".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "The decision weighs cost, risk and strategy and needs an accountable role; AI gathers options and compares them."
 
@@ -93,7 +94,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/shared-vendor-contracting`, "Contracting a vendor every product depends on", stage 1, Selection of the vendor. The specification and contract are written for this journey.
-- Also, in the graphs: `tech:journey/build-or-buy-decision` (stage 3), `tech:journey/agent-framework-recommendation` (stage 4), `tech:journey/recommended-component-watch` (stage 3), `tech:journey/mandatory-change-method-supply` (stage 2), `mgmt:journey/supplier-exit` (stage 3), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2) and `pt:journey/team-vendor-exit` (stage 2).
+- Also, in the graphs: `tech:journey/build-or-buy-decision` (stage 3), `tech:journey/agent-framework-recommendation` (stage 4), `tech:journey/recommended-component-watch` (stage 3), `tech:journey/mandatory-change-method-supply` (stage 2), `mgmt:journey/supplier-exit` (stage 3), `bss:journey/open-source-licence-clearance` (stage 1), `bss:journey/purchase-advice` (stage 3), `pt:journey/product-purchase-to-payment` (stage 2), `pt:journey/team-vendor-exit` (stage 2) and `tech:journey/shared-vendor-reselection` (stage 1).
 
 ## Specification
 
@@ -112,7 +113,7 @@ None is needed. Options, vendors and components are facts about organizations an
 1. **Decision or recommendation.** The graph description says "Deciding"; the Sourcing analyst's role description says "build-or-buy recommendations"; `tech:journey/build-or-buy-decision`, stage 3, records the gap: "Whether the recommendation is a decision or needs agreement elsewhere when money is spent is not stated; the outside-buying limits are not yet defined." This entry follows the graph description. If the outcome is only a recommendation, the specification's first scenario changes.
 2. **Who buys a component sourced for shared use.** Settled: the Management Team's Procurement buys and holds the contract for anything used across teams (Procurement Advisory 4). The gap in `tech:journey/build-or-buy-decision`, stage 4, can be dropped (graph, not edited here).
 3. **Billing.** Settled: the billing service is a bought product; building it is not weighed (Coaching & Advice 15).
-4. **What other teams ask of it.** Settled in part: teams reach this capability by service request (Procurement Advisory 4). No context-map row yet runs from Component sourcing to a Product Team or to Business Support for that request.
+4. **What other teams ask of it.** Settled in part: teams reach this capability by service request (Procurement Advisory 4). The request from a Product Team travels on the two-way row with the Product Teams (Technical context map); no row carries a request from Business Support.
 5. **Links the graph has and the context maps do not:** Component sourcing to Business Support's Sourcing & purchasing ("sourcing and purchasing advice").
 6. **What the options are weighed against.** The graph mode reason names cost, risk and strategy; no criteria, weights or thresholds are recorded, and none is invented here.
 7. **Order within stage 1 of this journey.** Build-or-buy evaluation, Vendor and licence assessment, Billing service sourcing and Shared vendor selection share one stage; `tech:journey/build-or-buy-decision` puts assessment (stage 2) before evaluation (stage 3). Whether a shared vendor can be selected before an outcome of "source" is recorded is not stated.

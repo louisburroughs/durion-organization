@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/architecture-and-framework-selection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/architecture-and-framework-selection]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -21,8 +22,6 @@ sources:
 # Architecture and framework selection
 
 Choosing and recording the product's architectures and frameworks within the approved standards, and asking for an exception to a standard where the team needs one. In the journey "Establishing the product's production environment" it is used in stage 1, "Choice of hosting and providers", beside the team's own purchasing.
-
-This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -44,9 +43,11 @@ All roles are candidates from the graph. None is agreed.
 - **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): deployment and operability considerations for the choice. Site reliability engineer (`pt:role/site-reliability-engineer`): reliability and observability considerations.
 - **Named on journey stages, without a graph edge to the capability:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`, this journey's stage 1); Consensus facilitator (`pt:role/consensus-facilitator`, "Choosing and recording the product's architecture", stages 3 and 4, and "Obtaining an exception to a standard", stages 3 and 5); Reference architect (`tech:role/reference-architect`) and Standards proposer (`tech:role/standards-proposer`), Technical Team; Standards steward (`mgmt:role/standards-steward`, Management Team).
 
-The Product engineer, the accountable role, is not named on stage 1 of this journey (open question 2).
+The Product engineer, the accountable role, is not named on stage 1 of this journey (open question 1).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -65,7 +66,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 
 ## Ends when
 
-- The choice is recorded and the team builds to it (outcome of `pt:journey/architecture-decision`). The operating model asks that technical architecture decisions be kept "in ADRs, with links to the business decisions they implement" (`mgmt:rag/organizational-operating-model`, section on the knowledge catalog); it is evidence, not policy. Architecture decision records stay in Product engineering's own ADR set and link both ways to Domain Decision Records (Product Ontology 3); sharing them with the Technical Team is voluntary and feeds Decision input to standards (Architecture & Standards 2). Where the team's consensus records are kept is open (open question 4).
+- The choice is recorded and the team builds to it (outcome of `pt:journey/architecture-decision`). The operating model asks that technical architecture decisions be kept "in ADRs, with links to the business decisions they implement" (`mgmt:rag/organizational-operating-model`, section on the knowledge catalog); it is evidence, not policy. Architecture decision records stay in Product engineering's own ADR set and link both ways to Domain Decision Records (Product Ontology 3); sharing them with the Technical Team is voluntary and feeds Decision input to standards (Architecture & Standards 2). Where the team's consensus records are kept is open (open question 3).
 - Or a request for an exception has gone to Standards, and Standards' decision has been applied: "The exception is granted and recorded, or refused and the product built to the standard" (outcome of `pt:journey/standards-exception`, candidate).
 
 ## Exceptions
@@ -92,7 +93,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 - The decision on exceptions quoted above (Product Team domain map, Decisions from review).
 - "The Technical Team runs nothing for the team" (Product Team context map, section 4).
 
-No approved standard is in any catalog, so what a choice must stay within is not recorded (open question 3).
+No approved standard is in any catalog, so what a choice must stay within is not recorded (open question 2).
 
 ## Used by
 
@@ -124,10 +125,8 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 ## Open questions
 
-1. **Is the choice of hosting and providers an architecture choice?** Stage 1 of this journey, "Choice of hosting and providers", uses this capability with the team's purchasing capabilities. Whether the hosting choice is made and recorded here, or is only a purchase, is not recorded. Settled on 7 December 2026 (Product Development 16): it is an architecture choice made here, then bought through Purchasing & outside services, so the capability belongs in stage 1.
-2. **The accountable role is not on stage 1.** The stage names the Delivery engineer and the Team purchasing coordinator; the Product engineer owns the capability.
-3. **No approved standard is written.** Without one, what a choice must stay within cannot be checked (Management Team, Standards; needs agreement from `mgmt-shared-operations`).
-4. **Where the architecture decision is recorded**: in the team's decision record (`pt:capability/team-decision-record`), in a separate architecture decision record kept with the Technical Team's ADR practice, or both. The Technical glossary defines "Architecture decision record" as "kept with the method of Architecture decision practice (ADRs)".
-5. **Which choices need consensus.** Settled on 7 December 2026 (Product Development 16): engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus, whose record is the linked business decision. Where that record is kept stays with open question 4.
-6. **Building while an exception is pending**, and what a refused exception means for work already built.
-7. **No cross-domain contract** for the row carrying exception requests and decisions; the meaning of an exception is Standards', so it is the Management Team's to write.
+1. **The accountable role is not on stage 1.** The stage names the Delivery engineer and the Team purchasing coordinator; the Product engineer owns the capability.
+2. **No approved standard is written.** Without one, what a choice must stay within cannot be checked (Management Team, Standards; needs agreement from `mgmt-shared-operations`).
+3. **Where the consensus record is kept.** ADRs stay in Product engineering's own ADR set and link both ways to Domain Decision Records (Product Ontology 3); a choice that needs consensus links to the team's consensus record (Product Development 16). Where that consensus record is kept is not recorded.
+4. **Building while an exception is pending**, and what a refused exception means for work already built.
+5. **No cross-domain contract** for the row carrying exception requests and decisions; the meaning of an exception is Standards', so it is the Management Team's to write.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/actor-role-and-journey-modeling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/actor-role-and-journey-modeling]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -19,8 +20,6 @@ sources:
 # Actor, role and journey modeling
 
 Describing the product's actors and personas, the roles in its domain and the journeys through it, keeping personas, roles and access roles apart, and using the journeys to find missing capabilities.
-
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
 ## Where it sits
 
@@ -43,6 +42,8 @@ Candidates from the graph. None is agreed.
 - **In `pt:journey/existing-product-ontology-build`, stage 11:** the Domain modeler, the Practitioner researcher and the Product designer (`pt:role/product-designer`). The graph gives the Product designer no edge to this capability (open question 3).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 

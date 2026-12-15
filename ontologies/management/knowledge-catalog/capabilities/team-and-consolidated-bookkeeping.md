@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-and-consolidated-bookkeeping
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-and-consolidated-bookkeeping]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Responsibilities confirmed in review; Decisions from review, the finance system and the billing service)
@@ -12,7 +13,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget)
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-catalog/glossary.md (The books; Actuals; Closed period)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
@@ -31,14 +32,14 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Billing operations specialist (revenue by team from central billing); Payables specialist (payment, expense and card records by team).
 - The graph ties the capability to Payroll & benefits as the "source of payroll costs", but names no contributing role there (see Open questions 8).
 - In `pt:journey/operating-budget-setting`, stage 6 names only the Financial controller.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: most entries post by rule from billing, payables and payroll; AI codes the rest, reviewed at the close.
 

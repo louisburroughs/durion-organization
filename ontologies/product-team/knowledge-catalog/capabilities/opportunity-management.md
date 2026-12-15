@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/opportunity-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/opportunity-management]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -28,12 +29,12 @@ Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subd
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: none recorded in the graph. In the journey *Winning a customer*, stage 1, the Product marketer (`pt:role/product-marketer`) hands the leads over through Lead generation.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted, with AI-autonomous as a secondary mode. Provider: in-house. Reason given in the graph: negotiated sales rest on trust between people; AI qualifies leads and handles self-service opportunities within set rules. The "set rules" are not recorded anywhere (open question 2).
 

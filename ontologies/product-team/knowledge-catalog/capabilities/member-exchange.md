@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/member-exchange
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/member-exchange]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -29,8 +30,6 @@ The graph relates the capability to no other subdomain. Inside the domain, the c
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Membership coordinator (`pt:role/membership-coordinator`).
 - **Contributing:** TMLU steward (`pt:role/tmlu-steward`; reallocation of responsibilities affected by the exchange).
 - **In the journey's first stage:** Consensus facilitator (`pt:role/consensus-facilitator`), for the team's agreement to the exchange (`pt:journey/member-exchange`, stage 1).
@@ -38,6 +37,8 @@ All candidates from the graph; none is agreed.
 The coordinator is accountable for the exchange being carried through; the agreement is the team's.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **human-only**, provider **in-house**. Reason given there: "Exchanges are infrequent agreements between teams and the members concerned, resting on personal consent and trust." No AI agent takes part.
 
@@ -55,7 +56,7 @@ The journey's outcome, "the exchanged members work in their new teams with agree
 
 Settled by a recorded rule or decision:
 
-- **No consensus in the team.** No exchange is agreed and nobody moves; the matter stays undecided inside the team, Business Support can coach and advise, and an unresolved issue goes to the Management Team ([consensus, never voting](../invariants/consensus-not-voting.md), point 3). Whether the order set on 5 December 2026 for a failed *hiring* consensus also holds for an exchange is not recorded (Open questions, 4).
+- **No consensus in the team.** No exchange is agreed and nobody moves; the route is set for every matter: facilitation, then the Management Team decides (E-0 to E-3, K-01, K-03; [consensus, never voting](../invariants/consensus-not-voting.md), point 3). Still open: whether an exchange is a hiring decision, on which the Management Team's decision is input (K-03), as it is for a Technical Team selection (pt4-037) (Open questions, 4).
 - **The other team does not agree.** No exchange: the capability arranges exchanges "with other teams", and the journey has the exchange agreed "in each team". One team cannot arrange an exchange alone.
 - **Employment.** An exchange ends nobody's employment; ending employment is reserved to the Management Team ([only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
 - **A member leaves the team with nobody coming in return, by the team's decision.** Not this capability: the candidate capability Member removal from team.
@@ -98,7 +99,7 @@ Only `mgmt:journey/employee-transfer-between-teams` has been taken through the s
 1. **The procedure for exchanges between teams is not defined**, nor how the other team's agreement is recorded (gap on stage 1 of `pt:journey/member-exchange`; Product Team domain map, open question 3, "Hiring and transfer procedures"). In particular: whether a stated membership need, a published role or the team's own budget check is a condition. The decisions of 5 December 2026 on the budget check and the vacancy speak of a hire.
 2. Settled: **the members' own agreement.** Each member who moves must agree and may withdraw before the move takes effect; every agreed move, with the agreement and any withdrawal, is reported to Advancement outcome intake in Talent retention, which records the role after the move; pay changes only if the role does (Management steward survey, Human Resources 10, 7 December 2026).
 3. **Which teams.** The domain map says "other teams" without naming them. The other teams' domain maps record no exchange. For the Technical Team, its domain map says a member moves to another team only when that team selects the member; whether a Product Team member may move into the Technical Team, the Business Support Team or the Management Team by exchange is not recorded.
-4. **Where a failed consensus goes.** The invariant gives the general route. The decisions of 5 December 2026 (Business Support's consensus facilitation first, then escalation; the outcome only returns the matter to the team) name hiring decisions; whether an exchange is one is not recorded, so no scenario states the order.
+4. **Where a failed consensus goes.** The route is set for every matter: facilitation, then the Management Team decides (E-0 to E-3, K-01, K-03). Still open: whether an exchange is a hiring decision, on which the Management Team's decision is input (K-03), as it is for a Technical Team selection (pt4-037).
 5. **Who is told of an agreed exchange, and how.** The Management Team's Advancement outcome intake receives it (Human Resources 10), but no context-map row carries it yet. No context-map row carries an agreed exchange to the other team, to the Management Team (Human Resources) or to Business Support (Identity & access management). The Management journey records that "no HR capability receives a transfer explicitly; it falls between New-hire intake and Advancement outcome intake"; the Business Support journey records that "no signal from a team to Identity & access management when responsibilities move is described".
 6. **Role, pay and profit-share eligibility.** Whether an exchange changes a member's role or pay is not recorded; "how profit share is apportioned in the year of a move is not decided in the profit participation rules" (gap on stage 3 of `mgmt:journey/employee-transfer-between-teams`). Whether the published conditions of employment apply to a member exchange is parked in the Management domain map (open question 8).
 7. **Shape of an exchange.** Whether an exchange is always one member for one member, whether it may be for a fixed time, and whether a member returns: not recorded.

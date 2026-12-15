@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/contract-negotiation-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/contract-negotiation-support]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)"]
 ---
@@ -17,14 +18,14 @@ Contract support, in the Legal domain of the Business Support Team. (A subdomain
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Contract counsel (`bss:role/contract-counsel`).
 - Contributing: Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Vendor relationship context during negotiation".
 - The team leads: the graph gives the Product Team's Sales & customer contracts "leadership of the customer relationship during negotiation" and its Purchasing & outside services "leadership of the vendor relationship during negotiation".
 - In `mgmt:journey/product-sale-or-spin-off`, stage 3, the Chief executive officer (`mgmt:role/chief-executive-officer`) appears beside the Contract counsel; the Management entry for the sale gives the CEO "leadership of negotiations".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: **AI-assisted**, **third-party**. "Positions on terms are legal judgement from the outside service; a role holder works closely with it and the team throughout." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)); here the Business Support role "works with the result" and does not approve it as a separate step.
 
@@ -36,7 +37,7 @@ In `mgmt:journey/product-sale-or-spin-off`, stage 3, "Negotiation and transactio
 
 ## Ends when
 
-Not recorded as such. Drafting and negotiation alternate (decided 7 December 2026, Legal 5): negotiation starts from a first draft, and once terms are agreed the team brings them back to contract drafting for the final draft, which then goes to the check against the delegated signature limits. What ends the support when no agreement is reached is open (open question 4).
+Not recorded as such. Drafting and negotiation alternate (decided 7 December 2026, Legal 5): negotiation starts from a first draft, and once terms are agreed the team brings them back to contract drafting for the final draft, which then goes to the check in Signature routing (against the delegated signature limit for a purchase only; K-17, C-01, C-02). What ends the support when no agreement is reached is open (open question 4).
 
 ## Exceptions
 

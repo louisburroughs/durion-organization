@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/accessibility-practice-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/design-system-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/accessibility-practice-guidance]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Design systems & UX practices; purpose, "Demonstrate, don't police"; Decisions from review, "Who covers design and user experience?" and "Who approves technical standards?")
@@ -11,7 +12,7 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md (Product design & UX; Customer onboarding & education)
   - ontologies/product-team/domain-models/journey-map.md (Keeping help content in step with the product, stage 4; Keeping the product's design system and accessibility current, stage 1)
   - ontologies/technical/domain-models/journey-map.md (Updating design and accessibility practice, stages 1 to 3)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, owner and contributing roles; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, owner and contributing roles)
   - ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/help-content-update stage 4; pt:journey/design-system-upkeep stage 1)
   - pt:catalog/policy/team-designs-its-own-product
   - pt:catalog/capability/accessibility-design
@@ -37,13 +38,13 @@ The same subdomain holds Design method guidance and Design system maintenance; t
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Design system steward (`tech:role/design-system-steward`): "the reusable design system, design methods and accessibility practice that Product Teams can adopt".
 - **Contributing:** Standards proposer (`tech:role/standards-proposer`): "Accessibility requirements proposed for the standards path".
 - **On the receiving side, in this journey:** Education content author (`pt:role/education-content-author`) and Product designer (`pt:role/product-designer`), named at stage 4 of `pt:journey/help-content-update`.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft guidance from published accessibility standards; a role approves it because teams may rely on it for legal duties." So an AI may draft practice, and nothing drafted is offered until the Design system steward has approved it.
 
@@ -76,13 +77,13 @@ Not settled; each is an open question:
 
 - [`pt:catalog/policy/team-designs-its-own-product`](../../../product-team/knowledge-catalog/policies/team-designs-its-own-product.md) (Product Team, draft): the Technical Team supplies accessibility practice; the team adopts it where it helps.
 - [`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md): whether accessibility practice counts as a recommendation in the one register is not settled by that policy (open question 5).
+- [Engineering principles: user experience](../policies/engineering-principles-user-experience.md) (Technical Team, accepted), EP-UX-01, EP-UX-02 and EP-UX-04, approved as standards (The Board, 15 December 2026).
 - Recorded, not yet as catalog entries: "Only approved standards are binding" (Technical domain map, Decisions from review); interfaces to Product Teams are services or published constraints with help to meet them, never routine approval gates (`CLAUDE.md`, context-map design rules). Legal obligations on accessibility are constraints a team accepts as they are (`CLAUDE.md`), but none is in a catalog or the RAG.
 
 ## Used by
 
 - `pt:journey/help-content-update`, stage 4, "Accessibility check of the content", with Accessibility design (Product Team). The journey map records a gap there (no capability covered the accessibility of help content and training); this capability now covers it (Customer Experience 11). The specification and contract are written for this journey.
-- Also, in the graphs, not taken through phase 5 here: `pt:journey/design-system-upkeep` (stage 1) and `tech:journey/design-and-accessibility-practice-update` (stages 1 and 2).
-- Decided, not yet in the graph: `pt:journey/feature-delivery`, stage 3, "Design of the user experience", beside Accessibility design and Design method guidance (steward survey, Architecture & Standards 6; needs agreement from `pt-product-development`).
+- Also, in the graphs, not taken through phase 5 here: `pt:journey/design-system-upkeep` (stage 1), `tech:journey/design-and-accessibility-practice-update` (stages 1 and 2) and `pt:journey/feature-delivery` (stage 3), "Design of the user experience", beside Accessibility design and Design method guidance (steward survey, Architecture & Standards 6).
 
 ## Specification
 
@@ -102,7 +103,7 @@ None is needed to draft or offer practice. A practice that involves testing with
 
 ## Open questions
 
-1. **Help content and training.** Settled (steward survey, Customer Experience 11): the practice covers help content and training and reaches Customer onboarding & education by a new context-map row in both teams' maps. What remains is the graph description, which still says "when they design their own products", and the row itself, which the cartographers add.
+1. **Help content and training.** Settled (steward survey, Customer Experience 11): the practice covers help content and training and reaches Customer onboarding & education by a new context-map row in both teams' maps. What remains is the graph description, which still says "when they design their own products"; the row is drawn (Technical context map, Product Teams).
 2. **Which rules the practice draws on.** Which accessibility laws and standards apply, in which US states and Canadian provinces, is not recorded and not in the RAG; the Technical journey map names Legal advice as needed and records that no capability watches accessibility law.
 3. **The row.** The row "design methods & systems" does not name accessibility practice, and its cross-domain contract holds only design methods. Whether accessibility practice is added to that contract or needs its own row is open.
 4. **Demonstration and help.** The Design system steward's graph role note names "demonstration of design methods and accessibility practice". Whether the Technical Team demonstrates the practice on a team's own design or content when asked, and by which link (the row runs one way), is not recorded.

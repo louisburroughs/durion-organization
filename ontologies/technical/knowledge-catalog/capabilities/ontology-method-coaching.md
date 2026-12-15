@@ -1,11 +1,12 @@
 ---
 id: tech:catalog/capability/ontology-method-coaching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/ontology-method-coaching]
 sources:
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, secondary mode, mode reason, accountable and contributing roles, and its relation to pt:domain/product-ontology; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, its mode, secondary mode, mode reason, accountable and contributing roles, and its relation to pt:domain/product-ontology)
   - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering, "Each Product Team remains accountable for its own ontology"; purpose, "Demonstrate, don't police")
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; section 2, "Knowledge Engineering → Product Teams, Open host service"; section 4, "Ontology engineering methods | ontology methods, coaching | Out to the team")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team")
@@ -30,13 +31,13 @@ What leaves the team is the row "Ontology engineering methods | ontology methods
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Ontology methodologist (`tech:role/ontology-methodologist`).
 - **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`): "Coaching on the specification and contract part of the method"; Semantic registry curator (`tech:role/semantic-registry-curator`): "Pointers to reusable registered models during coaching".
 - Named with it at stage 3 of `pt:journey/existing-product-ontology-build`: the Domain modeler (`pt:role/domain-modeler`) and the Catalog steward (`pt:role/catalog-steward`), Product Team, who are coached.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**, with **AI-autonomous** as a secondary mode; provider **in-house**. Reason given there: "Coaching rests on trust between people and reading a team's situation; an agent can answer routine method questions unaided." So a person holding the Ontology methodologist role (or a contributing role) coaches, with AI help; an AI agent may answer a routine question about what an approved method says. The limits of unattended answers are not set (open question 3).
 

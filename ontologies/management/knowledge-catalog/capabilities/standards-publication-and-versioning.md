@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/standards-publication-and-versioning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/standards-publication-and-versioning]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards; Decisions from review, "Does Standards belong with governance or shared services?" and "Who proposes retiring an approved standard, and who decides an exception to one?")
@@ -30,12 +31,12 @@ The graph relates it to the Product Team's Product Development domain ("work wit
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Standards steward (`mgmt:role/standards-steward`).
 - Contributing: Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`), hand-on of the published service standards to the service agreements.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: once a standard is approved, publishing and versioning it follows fixed rules that code can carry out.
 
@@ -72,7 +73,7 @@ No catalog rule yet. Recorded in the domain and context maps, not yet as catalog
 ## Used by
 
 - `bss:journey/reporting-standard-lifecycle`, stage 4, "Approval of the standard where required".
-- Management journey map: translation into working standards (stage 4); publication of an approved standard (stage 5); publication of an approved guideline (stage 4); approval and publication (stage 4); recording and review of an exception (stage 6); publication of a retirement and any successor (stage 6).
+- Management journey map: translation into working standards (stage 5); publication of an approved standard (stage 5); publication of an approved guideline (stage 4); approval and publication (stage 4); recording and review of an exception (stage 6); publication of a retirement and any successor (stage 6).
 - Product Team, Technical Team journey maps: reviewing approved standards, a guideline change notice, receipt of a mandatory change, publication of guidelines and requirements, release of a new version with updated checks, testable standards.
 
 ## Specification
@@ -89,6 +90,6 @@ No catalog rule yet. Recorded in the domain and context maps, not yet as catalog
 2. No context-map row carries a published standard from Standards to Business Support (the Management map has Standards rows to Product Teams and the Technical Team only). Whether Business Support receives approved standards, and by which link, is open.
 3. **Boundary with the Technical Team's *Standards publication and guidance*.** Decided (Architecture & Standards 5): Standards publishes the approved text and returns a proposal with its reason; the Technical Team publishes the guidance.
 4. What counts as a new version, and how teams are given time to move to a revised standard.
-5. Whether a granted exception is published with the standard (Management journey, recording and review of an exception, stage 6 gap: no register of granted exceptions).
+5. Whether a granted exception is published with the standard (the register of exceptions is the record kept in Standards exception and non-conformance handling, mgmt-068).
 6. Where the published standards are kept (the knowledge catalog is named for versioned obligations, not for standards).
 7. The Management and Product Team context maps word the link to Product Teams differently ("Standards" and "approved standards"; the Product Team side names Product engineering).

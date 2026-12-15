@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/on-call-and-operating-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/on-call-and-operating-procedures]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -20,8 +21,6 @@ sources:
 
 Arranging who answers for the product outside working hours and keeping the runbooks they work from. In the journey "Transferring a product to successors or another team" it supplies the approved runbooks that pass to the receiving team as the product's running procedures, and it is where the receiving team's members take on on-call duty for the product (stage 3).
 
-This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph: no domain map names on-call or runbooks). Nothing in this entry is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`). The domain map gives the subdomain "Site reliability engineering: keeping the product reliable, and handling incidents with Business Support's security operations where security is involved."
@@ -29,7 +28,7 @@ Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:sub
 The graph relates the capability to three other subdomains:
 
 - **Responsibilities & TMLUs** (Product Team, Management domain): the record of who has taken on on-call duty. No context-map row carries it from SRE (open question 5).
-- **Reliability & observability practices** (Technical Team): source of incident and reliability practices. The context-map row into SRE carries "observability practices & tooling", to become "reliability and observability practices & tooling" (Delivery Practices & Tooling 1). The runbook practice sits in Reliability practice guidance, and on-call stage 2 uses it (Delivery Practices & Tooling 2; the journey stage is the graph's).
+- **Reliability & observability practices** (Technical Team): source of incident and reliability practices. The context-map row "SRE | reliability and observability practices & tooling" (two-way) carries them (Delivery Practices & Tooling 1). The runbook practice sits in Reliability practice guidance, and on-call stage 2 uses it (Delivery Practices & Tooling 2; the journey stage is the graph's).
 - **Security operations & incident response** (Business Support Team): point reached through the on-call route for security incidents. The context-map row is "SRE | incident handling | Two-way".
 
 ## Roles
@@ -41,6 +40,8 @@ All roles are candidates from the graph. None is agreed.
 - **Named on journey stages that use it, without a graph edge to the capability:** TMLU steward (`pt:role/tmlu-steward`; "Arranging on-call cover and runbooks", stage 1); Access administrator (Business Support Team; "Transferring a product", stage 3); Continuity steward (`pt:role/continuity-steward`; `mgmt:journey/product-cover-arrangement`, stage 5).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -117,7 +118,7 @@ Other teams' journeys (from their graphs; not examined for this draft):
 2. **What happens when no member agrees to take on on-call duty**, and whether the arrangement is a collective decision of the team (consensus) or an agreement among the members concerned. For the steward.
 3. **How on-call is compensated or balanced** (gap on stage 1 of `pt:journey/on-call-arrangement`: "a people and pay question outside this domain; not decided"). No legal point is stated here: how time on call is treated for pay under US federal and state law (states not listed) and in Canada has no source in the RAG. Needs agreement from the Management Team's Human Resources domain agent.
 4. **The hours on-call covers, how quickly a member must answer and how duty rotates.** None is recorded; whether a customer's promised service levels (the contract register, read by SRE) set them is not recorded either.
-5. **No context-map row carries** the record of who has taken on on-call duty from SRE to Responsibilities & TMLUs, or the runbooks from SRE to Product succession & continuity for a handover. Both cross a domain boundary inside the team. No link is invented here.
+5. **No context-map row carries** the record of who has taken on on-call duty from SRE to Responsibilities & TMLUs. It crosses a domain boundary inside the team. No link is invented here. (Runbooks reach Product succession & continuity on the row "Approved runbooks, on-call", Product Evolution 14.)
 6. **The route to security operations.** `pt:journey/on-call-arrangement`, stage 3, uses Business Support's Out-of-hours security response; what the on-call members are given to reach it is not recorded. Needs agreement from `bss-data-management-security`.
 7. **Whether on-call duty is a commitment in a member's TMLU.** Stage 1 of `pt:journey/on-call-arrangement` uses TMLU negotiation; no source says the duty must be in the TMLU.
 8. **What a runbook must contain and when it is reviewed.** Stage 4 of `pt:journey/on-call-arrangement` reviews after incidents and member changes; no rule sets it.

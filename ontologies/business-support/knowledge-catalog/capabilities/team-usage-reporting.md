@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/team-usage-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/team-usage-reporting]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -29,14 +30,14 @@ The graph relates the capability to Team budget & P&L in the Product Team ("dest
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Service demand analyst (`bss:role/service-demand-analyst`).
-- **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Supply of the recorded requests behind each report".
+- **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Supply of the recorded requests behind each report". Business Support membership coordinator (`bss:role/bss-membership-coordinator`): "Gives the member count at the end of the reporting period (a number only, no names; R-01)".
 - **On the receiving side** (journey *Reporting service usage to teams*, stage 4): Team finance steward (`pt:role/team-finance-steward`, Product Team). Each team's budget steward reads its own team's report (R-09, bss3-077, The Board, 10 December 2026): also `bss:role/bss-budget-steward`, `tech:role/team-budget-steward` and `mgmt:role/management-budget-steward`.
-- **In the journey *Reviewing team capacity against demand*, stage 1:** the stage names the Business Support work coordinator and the Service demand analyst for its three capabilities together. Which of them reads the usage reports is not stated (open question 1).
+- **In the journey *Reviewing team capacity against demand*, stage 1:** the stage names the Business Support work coordinator and the Service demand analyst for its three capabilities together. Which of them reads the usage reports is not stated.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **deterministic** (also AI-autonomous); provider **in-house**. Reason given there: "Reports are generated from usage records by rule; AI may add a plain-language summary that needs no approval per report."
 

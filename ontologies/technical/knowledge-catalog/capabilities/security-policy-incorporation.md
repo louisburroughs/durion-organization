@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/security-policy-incorporation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/security-policy-incorporation]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Technical standards row; scope decision "Security, identity & compliance"; Decisions from review, "Who approves technical standards?")
@@ -10,7 +11,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator, stage 3; Proposing a technical standard, stage 3; Revising an approved technical standard, stage 2; Revising the product-ontology guidelines, stage 3; the two AI agent requirements journeys, stage 2)
   - ontologies/business-support/domain-models/journey-map.md (security policy lifecycle, stage 4)
   - ontologies/management/domain-models/journey-map.md (technical standard approval, stage 1)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, owner; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability, mode, owner)
   - bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies
   - bss:catalog/contract/security-policy-and-standards
   - bss:catalog/policy/security-policies-published-once-for-every-team
@@ -29,17 +30,17 @@ Builds Business Support's security and privacy policies into the standards the T
 
 Subdomain **Technical standards**, in the Technical Team's **Architecture & Standards** domain. The subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to Business Support's **Security policy & risk** ("setting of the security policies the standards apply"). The published policies reach Technical standards on the context-map row "Technical standards | security policies | Into the Technical Team" ("Business Support sets the security and privacy policies the Technical Team builds into its standards and tooling"); Business Support owns that row's cross-domain contract, [`security-policy-risk-to-technical-standards-security-policies`](../../../business-support/knowledge-catalog/contracts/security-policy-risk-to-technical-standards-security-policies.md). The proposed standard that carries the incorporated policy goes to the Management Team's **Standards** on the row "proposed ⇄ approved standards (Standards)".
+The graph relates the capability to Business Support's **Security policy & risk** ("setting of the security policies the standards apply"). The published policies reach Technical standards on the context-map row "Technical standards | security policies; a request for a standard, a revision or a retirement, into the one intake | Two-way" (tech3-032) ("Business Support sets the security and privacy policies the Technical Team builds into its standards and tooling"); Business Support owns that row's cross-domain contract, [`security-policy-risk-to-technical-standards-security-policies`](../../../business-support/knowledge-catalog/contracts/security-policy-risk-to-technical-standards-security-policies.md). The proposed standard that carries the incorporated policy goes to the Management Team's **Standards** on the row "proposed ⇄ approved standards (Standards)".
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Standards proposer (`tech:role/standards-proposer`).
 - **Contributing:** none in the graph.
 - **Named in journeys:** Security risk architect (`bss:role/security-risk-architect`) and Privacy officer (`bss:role/privacy-officer`), Business Support, in the stages that use this capability; Standards steward (`mgmt:role/standards-steward`) in `bss:journey/security-policy-lifecycle`, stage 4.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can map policy clauses into draft standards; a role confirms nothing in Business Support's policy was lost or altered." Here: AI maps the clauses of a published policy into a draft standard, and the Standards proposer confirms or declines the mapping before the draft goes further.
 
@@ -75,6 +76,7 @@ Not settled; each is an open question:
 - [Security policies are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md) (Business Support Team, draft).
 - [Privacy requirements are published once, for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft).
 - Recorded, not as a catalog entry: "Only approved standards are binding" (Technical domain map, Decisions from review; Management domain map, Standards row).
+- Engineering principles (accepted): EP-SEC-11 ([security](../policies/engineering-principles-security.md)); EP-UX-12 ([user experience](../policies/engineering-principles-user-experience.md)).
 
 ## Used by
 

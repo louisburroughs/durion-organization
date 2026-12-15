@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/profit-share-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/profit-share-allocation]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -30,17 +31,15 @@ sources:
 
 # Profit share allocation
 
-Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D. In the journey "Paying the bonuses a team allocates" it is where a Product Team agrees the bonus portion of its profit share, from which its bonus allocations are then made.
-
-This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
+Deciding how the team's share of distributable profit, as Business Support Financial Advisory defines it, is split between marketing, bonuses and R&D. In the journey "Paying the bonuses a team allocates" it is where a Product Team agrees the bonus portion of its profit share, from which its bonus allocations are then made.
 
 ## Where it sits
 
-Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map: "Allocating the team's share of net subscription profits to marketing, bonuses or R&D, and setting its bonus structure within corporate rules."
+Subdomain **Profit participation allocation**, in the Product Team's **Finance** domain (`pt:subdomain/profit-participation-allocation`). The domain map: "Allocating the team's share of distributable profit, as Business Support Financial Advisory defines it (C-04), to marketing, bonuses or R&D, and setting its bonus structure within corporate rules."
 
 The graph relates the capability to two other subdomains:
 
-- **Product economics & profit participation** (Business Support Team): calculation of the profit participation under Management's rules. It arrives as the message "team P&L explained", which lands in Team budget & P&L and is read there by this subdomain (Financial Advisory 3). Decided 10 December 2026 (bss2-021): the issued profit participation itself, not only the explanation, lands in Team budget & P&L, where this capability reads it (Pricing & subscriptions too); the Product Team context-map row "team P&L explained" is to be reworded to include it.
+- **Product economics & profit participation** (Business Support Team): calculation of the profit participation under Management's rules. It arrives as the message "team P&L explained", which lands in Team budget & P&L and is read there by this subdomain (Financial Advisory 3). Decided 10 December 2026 (bss2-021): the issued profit participation itself, not only the explanation, lands in Team budget & P&L, where this capability reads it (Pricing & subscriptions too); the Product Team context-map row now reads "team P&L explained and the issued profit participation".
 - **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement of the allocation by consensus. No context-map row carries the proposed split there or the agreed split back (open question 5).
 
 ## Roles
@@ -54,6 +53,8 @@ Candidates from the graph. None is agreed.
 - **In "Paying the bonuses a team allocates", stage 2:** Profit participation steward. The Product Team's own journey "Allocating the team's profit share" also names the Roadmap steward at the proposal of the split.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph:
 
@@ -79,7 +80,7 @@ Agreeing the split pays nobody and commits no fund to a use.
 - **A vote is proposed.** It settles nothing ([`consensus-not-voting`](../invariants/consensus-not-voting.md)).
 - **Someone outside the team would allocate the share.** The allocation is the team's own ([`team-allocates-its-own-profit-participation`](../policies/team-allocates-its-own-profit-participation.md)).
 - **A member has a personal stake.** Every member has one: the split affects members' own pay (graph mode reason). A stake every member shares is declared but does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2), and that member declares it and stands aside (Management other 18).
-- **The calculated share is nil or a loss.** Not recorded (domain map, open question 4). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4; Bonus structure design).
+- **The calculated share is nil or a loss.** There is nothing to split; losses are carried forward (C-04, P-37; draft), and a held portion is carried into the next allocation (P-28; draft). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4; Bonus structure design).
 - **A correction to sent bonus allocations would change the split.** It comes back here for the team's consensus before it is sent (Finance 4).
 
 ## Rules it depends on

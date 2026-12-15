@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/people-practice-materials-feedback
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/people-practice-materials-feedback]
 sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)]
 ---
@@ -17,12 +18,12 @@ People-practice training & materials, in the People Enablement domain of the Bus
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: `bss:role/people-practice-trainer`.
 - Contributing: `bss:role/candidate-screener` ("Feedback on the people-practice materials from screeners").
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 **AI-assisted**, **in-house**, no secondary mode (confirmed, open register bss-030). Collecting feedback is routine, but judging what the gap is and what to change in the materials needs the people-practice trainer: AI helps gather and group the feedback and draft the gap, and the role decides.
 
@@ -51,7 +52,8 @@ The review cycle and the keeping period above (third open register, P-04; draft,
 
 - `bss:journey/people-practice-materials-upkeep`, stage 1
 - `bss:journey/external-training-programme-adoption`, stage 1
-- `mgmt:journey/hiring-procedure-maintenance`, stage 1 (replaces recruiting partner performance review; graph change listed, open register bss-038)
+- `bss:journey/hiring-practice-training`, stage 6
+- `mgmt:journey/hiring-procedure-maintenance`, stage 1 (replaces recruiting partner performance review, open register bss-038)
 
 ## Specification
 

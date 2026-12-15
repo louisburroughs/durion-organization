@@ -1,15 +1,16 @@
 ---
 id: tech:catalog/capability/architecture-demonstration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/architecture-demonstration]
 sources:
   - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Reference architectures & patterns; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations"; Decisions from review "Lab environments")
   - ontologies/technical/domain-models/context-map.md (design principles 1 and 2; Product Teams, "Reference architectures & patterns | reference architectures | Out to the team"; shared kernel of Architecture & Standards "Pattern, decision, standard, component")
   - ontologies/product-team/domain-models/context-map.md (Technical Team, "Product engineering | reference architectures | Into the Product Team")
   - ontologies/technical/domain-models/journey-map.md (Adopting a packaged innovation, trigger and stage 1; Reference architecture from proven pattern to retirement, stage 2)
-  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles, basis "proposal"; none agreed)
+  - ontologies/technical/knowledge-graph/graph.yaml (capability and roles, basis "proposal")
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/capability/adoption-support
@@ -36,13 +37,13 @@ What reaches the Product Teams from this subdomain is recorded as "Reference arc
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - **Accountable:** Reference architect (`tech:role/reference-architect`).
 - **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Working builds of the shared components used in the demonstration".
 - In stage 1 of this journey the journey map names the Innovation disseminator (`tech:role/innovation-disseminator`) and the Technology researcher (`tech:role/technology-researcher`), through Adoption support.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led, human-approved**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "Coding agents can build the demonstration; a role sets what it must show and confirms it honestly demonstrates the value." So the Reference architect sets the **demonstration aim** first, and no demonstration is shown to a team before the Reference architect confirms it. What "honestly demonstrates the value" is checked against is not recorded (Open questions 4).
 
@@ -77,6 +78,7 @@ Not settled; each is an open question:
 - [There is one register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft), point 1.
 - "Demonstrate, don't police" (Technical domain map, purpose). Recorded; no catalog entry.
 - "Product Teams are customers ... never routine approval gates" (repository context-map design rules). Recorded; no catalog entry.
+- [Engineering principles: architecture](../policies/engineering-principles-architecture.md) (accepted), EP-ARC-05.
 - No law is stated. The RAG holds no source on licence terms for third-party or open-source software run in a demonstration (see the run notes, evidence needed).
 
 ## Used by

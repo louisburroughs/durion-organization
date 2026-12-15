@@ -1,14 +1,15 @@
 ---
 id: mgmt:catalog/capability/finance-system-configuration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/finance-system-configuration]
 sources:
   - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Shared Operations, Workplace technology & support; Decisions from review, "Who runs the corporation's HR/payroll and finance systems?" and "Is the standard billing service part of the finance system?")
   - ontologies/management/domain-models/context-map.md (section 1, Workplace technology & support to Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, roles and journeys)
   - mgmt:catalog/capability/funding-envelope-accounting
   - mgmt:catalog/capability/capital-allocation
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
@@ -28,13 +29,13 @@ Funding envelopes are decided in Capital planning ([Capital allocation](capital-
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
-- Contributing: none in the graph. The Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) does the platform work in `mgmt:journey/finance-system-change` (stage 3); the graph ties the capability to the Workplace technology & support subdomain ("administration of the platform: accounts, integrations and vendor contact"), not to that role.
+- Contributing: Compliance officer (`mgmt:role/compliance-officer`): judges in the hold request whether Accounting may be implicated (R-01, fourth open register). The graph also ties the Financial controller to this capability for record preservation (R-27), which is part of its accountability. The Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) does the platform work in `mgmt:journey/finance-system-change` (stage 3); the graph ties the capability to the Workplace technology & support subdomain ("administration of the platform: accounts, integrations and vendor contact"), not to that role.
 - In this journey the journey map names the Financial controller and the Treasurer at stage 6; the Treasurer is accountable for the envelopes, not for this capability.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can prepare and test changes; a role holder approves each because configuration determines what the books record.
 
@@ -76,7 +77,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/portfolio-capital-allocation`, stage 6, "Recording of envelopes in the books and notice to teams" (the journey this entry was written for).
-- Also, in the Management graph, not covered by this entry: `mgmt:journey/finance-system-change` (stages 2 and 4), its home journey; `mgmt:journey/venture-financial-setup` (stage 3); `mgmt:journey/product-billing-setup` (stage 4); `mgmt:journey/profit-participation-rule-change` (stage 4); `mgmt:journey/internal-system-lifecycle` (stages 1 and 4).
+- Also, in the Management graph, not covered by this entry: `mgmt:journey/finance-system-change` (stages 2 and 4), its home journey; `mgmt:journey/venture-financial-setup` (stage 3); `mgmt:journey/product-billing-setup` (stage 5); `mgmt:journey/profit-participation-rule-change` (stage 4); `mgmt:journey/internal-system-lifecycle` (stages 1 and 4).
 
 ## Specification
 

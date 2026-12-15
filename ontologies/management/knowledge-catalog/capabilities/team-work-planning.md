@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/capability/team-work-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/team-work-planning]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -24,23 +25,21 @@ sources:
 
 Planning and coordinating the Management Team's own work. In resolving a deadlock in the Management Team it is where the outcome of the deadlock, once recorded, becomes planned work so that it is carried out.
 
-Nothing here is agreed until its steward approves it.
-
 ## Where it sits
 
 Subdomain **Project management**, in the Management Team's **Team Management** domain: "Planning and coordinating the team's own work, matching it to members' commitments and tracking progress" (domain map). The subdomain says where the responsibility sits; it does not act.
 
-Allocating responsibilities among members sits next door, in **Responsibilities & TMLUs** (same domain). A TMLU for Management Team members is proposed by the operating model and not ratified (domain map). The plan says which work the team does and when; it allocates no responsibility.
+Allocating responsibilities among members sits next door, in **Responsibilities & TMLUs** (same domain). Management Team members have TMLUs (Coaching & Advice 13; Q-001). The plan says which work the team does and when; it allocates no responsibility.
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - **Accountable:** Management Team work coordinator (`mgmt:role/management-work-coordinator`): "planning and coordinating the Management Team's own work".
 - **Contributing:** none recorded in the graph for this capability.
 - **In `mgmt:journey/mgmt-own-deadlock`, stage 6:** Management Team work coordinator.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and sequence the plan from decisions and deadlines; members approve priorities before it binds them."
 
@@ -65,7 +64,7 @@ The plan, as drafted or revised, has been approved by the members' consensus and
 Settled by a source:
 
 - **A draft binds no one.** Nothing in a draft or revision binds a member until the members have approved it by consensus (graph mode reason, candidate; steward survey decision, Team Management 3).
-- **What a CEO's or CTO's answer after a deadlock does depends on the subject.** On strategy and product direction the CEO's answer settles the matter, and on technical matters the CTO's; such an outcome is carried out as it stands. On people and hiring, finance and sales the answer is direction only: no work that carries it out is planned until the team itself reaches consensus. Reserved matters need both the CEO and the CTO (Management domain map, Decisions from review, 7 December 2026, steward survey Team Management 2; `mgmt:catalog/contract/own-deadlock-handling`). For a hiring decision this means no work to open the vacancy or to hand over a selected candidate is planned on the direction alone (Decisions from review, 5 December 2026).
+- **What a CEO's or CTO's answer after a deadlock does depends on the subject.** On strategy and product direction the CEO's answer settles the matter, and on technical matters the CTO's; such an outcome is carried out as it stands. On people and hiring, finance and sales the answer is direction only: no work that carries it out is planned until the team itself reaches consensus. Reserved matters need both the CEO and the CTO (Management domain map, Decisions from review, 7 December 2026, steward survey Team Management 2; `mgmt:catalog/contract/own-deadlock-handling`). For a hiring decision (the choice of a candidate) no work to hand over a selected candidate is planned on the direction alone; on opening a vacancy the answer binds (L-29, L-29a).
 - **During an open complaint the team plans from a cover notice only.** Before planning work around a member about whom a complaint is being investigated, the team is told only that the member's responsibilities need cover for a time, with no complaint content (steward survey decision, Team Management 11).
 - **The plan allocates no responsibility.** Allocation and reallocation sit in Responsibilities & TMLUs (domain map).
 - **Planning decides nothing.** The plan carries out what the team decided; it does not make, change or reopen a decision (team decision recording, guarantee 5, which holds the same of recording).
@@ -103,10 +102,9 @@ Which member is planned to do which work is a fact about members, held in Projec
 
 ## Open questions
 
-1. *Partly settled (Management domain map, Decisions from review, 7 December 2026; steward survey Team Management 2):* a CEO's answer on strategy and product direction and a CTO's answer on technical matters settle the matter and are carried out as they stand; on people and hiring, finance and sales the answer is direction and the team must reach consensus before work is planned; reserved matters need both. Still open: which matters fall under which subject, and how a settling outcome is recorded (team decision recording, open question 1).
+1. *Partly settled (Management domain map, Decisions from review, 7 December 2026; steward survey Team Management 2):* a CEO's answer on strategy and product direction and a CTO's answer on technical matters settle the matter and are carried out as they stand; on people and hiring, finance and sales the answer is direction and the team must reach consensus before work is planned; reserved matters need both. Settled (mgmt-085). Still open: how a settling outcome is recorded (team decision recording, open question 1).
 2. *Settled (steward survey decision, Team Management 3):* the members approve their plan by consensus.
 3. **Work in another domain.** A deadlocked matter may belong to another domain of the Management Team (the journey comes, among others, from Strategy & Governance's corporate strategy cycle). Whether its carrying out is planned here as the team's own work, or handed to that domain, is not recorded, and no context-map row carries it. The survey's question on it (Team Management 2) was answered by The Board on what the answer does, not on where its work is planned.
 4. **The planning period**: no source gives a length or a cadence.
-5. **Planning and matching.** The planning cycle plans (stage 1), then matches work to commitments (stage 2, Commitment matching); stage 6 here names no matching. Whether the outcome's work is matched to members before it is in the current plan is not recorded. Commitment matching has no catalog entry yet.
-6. **What reaches the plan from a recorded decision**: the whole record or only the work it implies (team decision recording, open question 10).
+5. **Planning and matching.** The planning cycle plans (stage 1), then matches work to commitments (stage 2, Commitment matching); stage 6 here names no matching. Whether the outcome's work is matched to members before it is in the current plan is not recorded.6. **What reaches the plan from a recorded decision**: the whole record or only the work it implies (team decision recording, open question 10).
 7. **Role question, parked:** who holds the Management Team work coordinator role, and whether it rotates (Management domain map, open questions).

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/capability/technical-skills-framework
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [tech:capability/technical-skills-framework]
 sources:
   - ontologies/technical/knowledge-graph/graph.yaml (tech:capability/technical-skills-framework; tech:journey/technical-skills-framework-upkeep)
@@ -31,13 +32,13 @@ Onboarding & capability assessment subdomain, Talent Development domain, Technic
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Capability assessor (`tech:role/capability-assessor`).
 - Contributing: Talent pathway steward (`tech:role/talent-pathway-steward`; alignment of skill levels with the advancement and transfer criteria); Mentor (`tech:role/mentor`; practitioner input on skills and levels).
-- In the journey *Defining and publishing roles and base pay* (`mgmt:journey/role-and-pay-framework-publication`, stage 2), the role named for the Technical Team is the Talent pathway steward, beside the Management Team's People and pay framework steward and Reward and retention specialist. The accountable role of this capability is not named in that stage: see Open questions, 8.
+- In the journey *Defining and publishing roles and base pay* (`mgmt:journey/role-and-pay-framework-publication`, stage 2), the roles named for the Technical Team are the Talent pathway steward and the Capability assessor, beside the Management Team's People and pay framework steward and Reward and retention specialist.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft and maintain skill and level descriptions; a role must approve them because assessments and advancement depend on them.
 
@@ -55,7 +56,7 @@ Whether the framework stands on the Capability assessor's approval alone, or onl
 
 ## Exceptions
 
-Settled by the graph's candidate mode (nothing else is settled):
+Settled by the graph's candidate mode:
 
 - Drafted or revised skill and level descriptions are not approved: they do not stand as the framework, and what was approved before stays as it was.
 
@@ -63,13 +64,13 @@ Settled by the Management domain map:
 
 - The framework determines no role a person is hired into and no base pay: the Management Team determines both (Decisions from review, "How are roles and base pay set?").
 
-Settled by the Technical steward survey, 7 December 2026:
+Settled by a recorded decision:
 
-- The technical skills framework and the Management Team's role and pay framework are drafted in parallel, and neither waits for the other; it is the publication of the advancement criteria, not the framework, that reads the published role and pay framework as a precondition (Talent Development 2). Needs agreement from `mgmt-human-resources`.
+- The technical skills framework and the Management Team's role and pay framework are drafted in parallel, and neither waits for the other; it is the publication of the advancement criteria, not the framework, that reads the published role and pay framework as a precondition (Technical steward survey, 7 December 2026, Talent Development 2). Needs agreement from `mgmt-human-resources`.
+- **Where the framework and the role competencies differ, the competencies stand.** Competencies are published with each role in Talent acquisition and the framework must fit them, so a revision that does not fit is not approved (Management steward survey, Human Resources 12).
 
 Not settled by any recorded decision; each is an open question:
 
-- The framework and the Management Team's role competencies say different things. *Decided (Management steward survey, Human Resources 12):* competencies are published with each role in Talent acquisition, and the skills framework is read against them and must fit them, so a revision that does not fit is not approved and the competencies stand (`mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here and is retired, with no replacement, by Q-043 of the second confirmation cycle, 10 December 2026; the gap in `tech:journey/technical-skills-framework-upkeep`, stage 5, is settled).
 - No framework has been approved yet when a person is to be assessed. (When role competencies for a technical role are to be defined, neither framework waits for the other: Talent Development 2.)
 - The framework is revised while a person's assessment, development plan or advancement review rests on the earlier version.
 - The team does not reach consensus on a revision (upkeep journey, stage 4).
@@ -107,6 +108,6 @@ Not settled by any recorded decision; each is an open question:
 5. Whether the framework covers only people placed in the Technical Team (graph description), or also technical roles in Product Teams and Business Support, whose competencies the Management Team defines. The transfer journeys use it to match members to another team's need.
 6. No context-map row carries the framework to Talent acquisition (Management Team), the role frameworks and competencies from Talent acquisition into Onboarding & capability assessment, or new practices from Packaging & dissemination and Technical standards into it. The only Management row at this subdomain is "new hires placed". No cross-domain contract was written.
 7. What happens to assessments, development plans and advancement criteria that rest on an earlier version when the framework is revised, and whether earlier versions are kept.
-8. The Management journey names the Talent pathway steward for the Technical Team in stage 2, and the graph makes the Capability assessor accountable for the framework. Which role takes part in the definition of role competencies is a role question; roles are candidates.
+8. *Closed (approval round 4b, 15 December 2026):* stage 2 names both the Talent pathway steward and the Capability assessor.
 9. Where the framework is published and who may read it (members, Product Teams, Business Support) is not recorded. The advancement criteria drafted from it have the same gap (`tech:journey/advancement-criteria-setting`, stage 5).
 10. No outside evidence has been gathered. Whether any US federal or state rule, or a Canadian federal or provincial one, bears on skill and level descriptions used to assess and advance employees (for example equal-employment rules on selection and promotion criteria) is not in the RAG, and the US states involved are not listed. No legal point is stated in this entry (see the run notes, `evidence_needed`).

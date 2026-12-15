@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/privileged-access-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/privileged-access-register]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions from review, emergency access, and key-person dependency)
@@ -35,12 +36,12 @@ The register is a record. It holds no emergency (break-glass) access: that is he
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Access administrator (`bss:role/access-administrator`).
 - Contributing: Security risk architect (`bss:role/security-risk-architect`), for "access policy for privileged accounts and risk rating of single-holder dependencies".
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the register is generated from access systems, and single-holder flags follow a simple rule.
 
@@ -73,7 +74,7 @@ Not settled; each is an open question:
 
 - [Access follows access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft). The access policy for privileged accounts is not written.
 - [Emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md) (Business Support Team, draft).
-- Business Support domain map, Decisions from review: "Who holds the company-wide view of key-person dependency?" "Nobody centrally. Each team manages its own." Not a catalog entry. How it fits a register that flags single-holder access across Durion is Open question 4.
+- Business Support domain map, Decisions from review: "Who holds the company-wide view of key-person dependency?" "Nobody centrally. Each team manages its own." Not a catalog entry. Flags go only to the holding team, so the register is no company-wide view (Data Management & Security 9).
 
 No rule in a catalog says that privileged access must be recorded, or that a single holder is not allowed; the graph description is the only source, and it is a candidate.
 
@@ -94,11 +95,10 @@ No rule in a catalog says that privileged access must be recorded, or that a sin
 
 1. **What the register covers.** "Administrative access", "critical systems" and "shared secrets" are not defined; the glossary says of Privileged access that "what counts as privileged is not defined". The access policy for privileged accounts is not written.
 2. **How the register learns of access it cannot see.** The graph has a Product Team's DevOps declare "the production and vendor admin accounts its team holds"; the context maps carry only "access requests" between Identity & access management and Product Teams and the Technical Team. No row carries a declaration, and nothing is recorded for accounts held in the Management Team or in Business Support itself.
-3. **Where a flag goes.** Decided (Data Management & Security 9): to the holding team, not to Enterprise risk. The graph's relation to Enterprise risk as "destination of single-holder dependencies, as a risk" now states an old position. Still open: the context-map rows that carry a flag to the holding team (Product Teams, Technical Team, Management Team) and the read access of Workplace technology & support (needs agreement from `mgmt-shared-operations`, `pt-product-development` and `bss-team-management`).
-4. **The register and the decision on key-person dependency.** Settled by Data Management & Security 9: flags go only to the team that holds the access, so the register is not a company-wide view held by anyone.
-5. **Shared secrets on departure.** Decided (Data Management & Security 9): the team names them in its handover, and Identity & access management changes them at revocation. The register only records holders.
-6. **Access left with no holder.** Decided (Data Management & Security 9): the team finds a second holder before the access is removed. What the register shows if that fails is not recorded.
-7. **Whether the register holds the secrets themselves.** The graph says it records who holds them. Where shared secrets are kept is not recorded.
-8. **Who may read the register.** Decided (Data Management & Security 9): the holding team and Workplace technology & support (for break-glass). Which roles in the holding team is a role question, not recorded. **Where the flag goes** (open register bss-058, decided 9 December 2026): the single-holder flag from this capability goes to Membership & hiring in the Product Team, the Technical Team and the Management Team (the team's side of a departure and its handover); the Management Team's break-glass reader is Workplace technology & support.
-9. **Order at stage 6.** No source orders the register's update against the retirement of the identity or the team's handover.
+3. **Where a flag goes.** Decided (Data Management & Security 9): to the holding team, not to Enterprise risk. The rows that carry a flag to Membership & hiring in each team are drawn (open register bss-058). The read access of Workplace technology & support has its row too (Business Support context map, Identity & access management, "The privileged access register, read by Workplace technology & support"). Settled.
+4. **Shared secrets on departure.** Decided (Data Management & Security 9): the team names them in its handover, and Identity & access management changes them at revocation. The register only records holders.
+5. **Access left with no holder.** Decided (Data Management & Security 9): the team finds a second holder before the access is removed. What the register shows if that fails is not recorded.
+6. **Whether the register holds the secrets themselves.** The graph says it records who holds them. Where shared secrets are kept is not recorded.
+7. **Who may read the register.** Decided (Data Management & Security 9): the holding team and Workplace technology & support (for break-glass). Which roles in the holding team is a role question, not recorded. **Where the flag goes** (open register bss-058, decided 9 December 2026): the single-holder flag from this capability goes to Membership & hiring in the Product Team, the Technical Team and the Management Team (the team's side of a departure and its handover); the Management Team's break-glass reader is Workplace technology & support.
+8. **Order at stage 6.** No source orders the register's update against the retirement of the identity or the team's handover.
 10. No outside evidence has been gathered on recording privileged access (US first, then Canada), and no security standard's requirement is cited; see the run notes, `evidence_needed`.

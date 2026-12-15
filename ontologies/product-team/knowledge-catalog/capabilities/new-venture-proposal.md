@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/new-venture-proposal
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/new-venture-proposal]
 sources:
   - ontologies/product-team/domain-models/domain-map.md
@@ -25,13 +26,13 @@ New product & ontology proposals subdomain, Product Evolution domain, Product Te
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Venture proposer (`pt:role/venture-proposer`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`: modelling input to the proposed ontology in the proposal).
 - The journeys also name, at the stages that use this capability: Innovation liaison (`pt:role/innovation-liaison`, preparation), Consensus facilitator (`pt:role/consensus-facilitator`, the team's agreement to submit) and Team governance liaison (`pt:role/team-governance-liaison`, submission).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: the team puts its own judgement and credibility behind a proposal to the Management Team; AI helps assemble and write it.
 

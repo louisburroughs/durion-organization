@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/security-incident-escalation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/security-incident-escalation]
 sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
@@ -28,7 +29,7 @@ This entry is written for one journey: *Declaring and coordinating an emergency*
 
 ## Where it sits
 
-Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring and handling security incidents" (Business Support domain map). A subdomain says where the responsibility lives; it does not act.
+Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring products, corporate systems and AI agent activity, and handling security incidents ... Incidents below a declared emergency are coordinated here" (Business Support domain map). A subdomain says where the responsibility lives; it does not act.
 
 Business Support does not lead emergencies that cross teams: the Management Team declares and coordinates them and makes the binding decisions, in Enterprise risk; Business Support keeps coordinating security incidents below that level ([policy](../policies/security-incidents-coordinated-below-declared-emergency.md)). This capability is the referral across that line, and the security response that goes on under the Management Team's coordination once an emergency is declared (policy, point 3).
 
@@ -36,13 +37,13 @@ The graph relates it to Enterprise risk ("declaration and coordination of the em
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Security incident responder (`bss:role/security-incident-responder`).
 - Contributing: Privacy officer (`bss:role/privacy-officer`), "Notification assessment that informs the escalation".
 - On the other side of the referral: the Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`), at stage 2 of the journey.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "AI can flag incidents meeting escalation criteria, but handing over to Enterprise risk is an accountable judgement by a person."
 

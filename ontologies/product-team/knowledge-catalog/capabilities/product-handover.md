@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/capability/product-handover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [pt:capability/product-handover]
 sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -38,8 +39,6 @@ One context-map row touches it: Management Team to Product succession & continui
 
 ## Roles
 
-All candidates from the graph; none is agreed.
-
 - **Accountable:** Continuity steward (`pt:role/continuity-steward`).
 - **Contributing:** Site reliability engineer (`pt:role/site-reliability-engineer`; operational knowledge and running procedures for the receiving team); Team purchasing coordinator (`pt:role/team-purchasing-coordinator`; transfer of the team's vendor arrangements); Domain modeler (`pt:role/domain-modeler`; handover of the domain model and context map).
 - **In the journeys, from other roles:** Portfolio steward (`mgmt:role/portfolio-steward`; the decision, the cover, the rebuild and the confirmation of the handover); Membership coordinator (`pt:role/membership-coordinator`; onboarding of the new members in a rebuild); Catalog steward (`pt:role/catalog-steward`) and Work coordinator (`pt:role/work-coordinator`) in a transfer.
@@ -47,6 +46,8 @@ All candidates from the graph; none is agreed.
 When the team has lost most of its people, the remaining members do the handover; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team, with the people arranged as cover (decisions from the steward survey, Product Evolution 11).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can prepare knowledge and access transfers; people must pass on tacit knowledge and customer relationships and confirm the receivers are ready."
 
@@ -72,7 +73,7 @@ Settled by a recorded decision or by the sources:
 - **The capability is asked to choose who receives the product.** It does not: the receiving team or successors follow from the Management Team's decision, cover is arranged in Product portfolio management, and the members of a rebuilt team are chosen there ([policy](../../../management/knowledge-catalog/policies/first-members-and-rebuilding-in-portfolio.md); Management domain map, Decisions from review).
 - **A member is to move, a commitment to be set, or employment to change with the handover.** None is done here: members move by Member exchange or selection in Membership & hiring, commitments are negotiated in Responsibilities & TMLUs, and only the Management Team ends employment.
 - **Intellectual property is to be assigned or a contract signed above delegated limits.** Reserved outside the team (Product Team domain map, "What the team decides, and what is reserved").
-- **Readiness of the receivers is to be confirmed.** A person confirms it in this capability, never an AI agent (the graph's reason for the mode; open register, pt-059). The Portfolio steward (`mgmt:role/portfolio-steward`) gives the confirmation (third open register R-36, pt3-076, The Board's choice; it collides with pt-059's "Product portfolio management only records the completed transfer", a point to confirm).
+- **Readiness of the receivers is to be confirmed.** A person confirms it in this capability, never an AI agent (the graph's reason for the mode; open register, pt-059). The Portfolio steward (`mgmt:role/portfolio-steward`) gives the confirmation (third open register R-36, pt3-076, The Board's choice; it prevails over pt-059's "Product portfolio management only records the completed transfer", The Board, round 5b, 15 December 2026, G6).
 - **The on-call and access overlap after a transfer.** It ends when the receiving team has carried one full on-call rotation alone without calling the handing-over team, and at the latest 30 days after the handover is confirmed; then the handing-over team's access is removed (third open register P-54, pt3-059; draft).
 - **A transfer's handover is to be confirmed and one of its four conditions is not met.** It is not confirmed (Product Evolution 14).
 - **The handover is asked to grant or revoke production access.** It does not: Identity & access management does, under Business Support's policy (Product Evolution 15).
@@ -97,7 +98,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `mgmt:journey/product-team-rebuild`, "Rebuilding a Product Team", stage 4, Transfer of product knowledge.
-- Other journeys in the graphs, not taken through phase 5 yet: `pt:journey/product-transfer` (stages 1, 2 and 7), `pt:journey/product-cover-handover` (3 and 6), `pt:journey/ontology-handover-readiness` (4), `mgmt:journey/product-cover-arrangement` (5), `mgmt:journey/product-succession-or-retirement` (4), `mgmt:journey/product-sale-or-spin-off` (5), `bss:journey/contract-ending-on-product-retirement-or-sale` (6), `tech:journey/shared-model-governance-handover` (1).
+- Other journeys in the graphs, not taken through phase 5 yet: `pt:journey/product-transfer` (stages 2 and 7), `pt:journey/product-cover-handover` (3 and 6), `pt:journey/ontology-handover-readiness` (4), `mgmt:journey/product-cover-arrangement` (5), `mgmt:journey/product-succession-or-retirement` (4), `mgmt:journey/product-sale-or-spin-off` (5), `bss:journey/contract-ending-on-product-retirement-or-sale` (6), `tech:journey/shared-model-governance-handover` (1).
 
 ## Specification
 
@@ -112,7 +113,7 @@ Not settled; each is an open question:
 1. **Whether a rebuild is a case of this capability.** The graph's description names two cases: a transfer the Management Team has decided, and cover. `mgmt:journey/product-team-rebuild` uses the capability at stage 4 for the members chosen for the rebuilt team, and the glossary's "Successor member" (candidate) covers a member who joins "to keep a product supported". Whether the remaining members hand over to the new ones here, or all of it is New member onboarding, is not recorded; the two capabilities share the stage.
 2. **No agreed message carries the handover.** The only context-map row is "Cover for a product whose team cannot run it", into the Product Team. Nothing carries the succession decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the handed-over product to a receiving team or to cover, the confirmation back to Product portfolio management, or the arrival of formed members from Membership & hiring.
 3. *Settled (Product Evolution 11):* the remaining members hand over; if none remain, the role in Product portfolio management that holds the rebuild speaks for the team, with the people arranged as cover. Knowledge that was never written down may still have no holder.
-4. *Settled (open register, pt-059):* the capability that confirms that the receivers are ready is Product handover: its operation records a person's confirmation on the four conditions of Product Evolution 14 (agreed plan, complete version history, approved runbooks, receiving members on call with production access). The Management Team's Product portfolio management only records that the transfer is complete (Legal 12), through `pt:journey/product-transfer`, stage 7. *Settled (third open register R-36, pt3-076, The Board's choice):* the Portfolio steward holds the confirmation. *Settled (fourth open register pt4-044, 11 December 2026):* when the receivers are an existing Product Team, that team agrees by its consensus to take the product before the Portfolio steward confirms readiness; if it cannot agree, Business Support's facilitation, then the Management Team decides (binding; not a hiring decision). A member who moves with the product joins only by the receiving team's consensus on membership, which is a hiring decision (K-03, K-04). Not for cover or the formed members of a rebuild.
+4. *Settled (open register, pt-059):* the capability that confirms that the receivers are ready is Product handover: its operation records a person's confirmation on the four conditions of Product Evolution 14 (agreed plan, complete version history, approved runbooks, receiving members on call with production access). pt-059 also said that the Management Team's Product portfolio management only records that the transfer is complete (Legal 12), through `pt:journey/product-transfer`, stage 7. *Settled (third open register R-36, pt3-076, The Board's choice):* the Portfolio steward holds the confirmation; R-36 prevails over pt-059 on this point (The Board, round 5b, 15 December 2026, G6). *Settled (fourth open register pt4-044, 11 December 2026):* when the receivers are an existing Product Team, that team agrees by its consensus to take the product before the Portfolio steward confirms readiness; if it cannot agree, Business Support's facilitation, then the Management Team decides (binding; not a hiring decision). A member who moves with the product joins only by the receiving team's consensus on membership, which is a hiring decision (K-03, K-04). Not for cover or the formed members of a rebuild.
 5. **What passes with the product.** The ontology with its whole catalog history and holds, product knowledge and running procedures pass; on-call and production access overlap and are granted and revoked by Identity & access management (Product Evolution 15). Whether customer contracts, vendor arrangements, budget and profit participation pass by this capability or by the others the transfer journey uses is not recorded; two of them are journey gaps.
 6. **Handing back and selling.** *Settled in part (third open register pt3-039, 10 December 2026):* the hand-back from cover is a recorded step here, and a sale to a buyer outside Durion uses this capability, limited to the signed transaction contracts and the approved IP assignment. *Settled (fourth open register, The Board, 11 December 2026):* while in cover, the people arranged as cover hold the Continuity steward role for the product and are accountable for the hand-back; the receiving team's own Continuity steward acknowledges receipt (R-13). The hand-back lists releases made, incidents and their reviews, changed runbooks, catalog changes with version history and holds, commitments made to customers, vendor arrangements started, changed or ended, access granted during cover and its revocation, and open matters; it holds no assessment of any individual (P-38). In a sale, no customer personal data passes before a privacy check is on record, and records under a legal hold do not leave until the hold is dealt with (pt3-039, written in by bss4-032). The signed terms and the approved IP assignment arrive on the row from Product portfolio management drawn by pt4-066.
 7. **Personal data.** Product knowledge may hold practitioner research material, and customer relationships concern named people at customers. What may pass, and to cover from outside the team, is not recorded. No legal point is stated here; no source in the RAG covers what US federal or state law (states not listed) or Canadian law would require, or what customer contracts allow.

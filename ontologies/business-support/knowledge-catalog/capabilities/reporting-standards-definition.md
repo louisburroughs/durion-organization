@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/capability/reporting-standards-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [bss:capability/reporting-standards-definition]
 sources:
   - ontologies/business-support/domain-models/domain-map.md
@@ -20,23 +21,23 @@ sources:
 
 # Reporting standards definition
 
-Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like. Business Support defines the standards; each team produces its own reports and figures with them.
+Defines shared reporting standards and common metric definitions that teams adopt by choice, so results compare like with like; a definition binds only once Standards approves it for company-wide reporting. Each team produces its own reports and figures with them.
 
 ## Where it sits
 
-Business analytics methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. The domain map gives the subdomain "Shared analytics methods, reporting standards and training that teams use to produce their own analysis". (A subdomain says where the responsibility lives; it does not act.)
+Business analytics methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. The domain map gives the subdomain "Shared analytics methods, shared reporting definitions and training that teams use to produce their own analysis. Teams adopt the definitions by choice. A definition binds only once Standards approves it for company-wide reporting". (A subdomain says where the responsibility lives; it does not act.)
 
 The graph relates the capability to Product economics & profit participation (Business Support, Financial Advisory: "reliance on the standards to compare products") and to Business analytics (Product Team: "reporting to the standards"). The Business Support context map carries one row for it: "Business analytics methods & training → Product economics & profit participation: reporting standards. Teams report the same way, so product economics compares like with like."
 
 ## Roles
-
-Candidates from the graph; none is agreed.
 
 - Accountable: Analytics methods steward (`bss:role/analytics-methods-steward`).
 - Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): teaching of the reporting standards and common metric definitions.
 - Named with it in the journey map (candidates): Product economics analyst (`bss:role/product-economics-analyst`) in building the product-level P&L and in consultation on a standard; Business analyst and Team finance steward (Product Team, `pt:role/business-analyst`, `pt:role/team-finance-steward`) in consultation and in reporting to the standard.
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted (secondary: deterministic). Provider: in-house. Reason given in the graph: common metric definitions need judgement and agreement among teams, so a person leads; agreed definitions can then be applied as rules.
 
@@ -69,7 +70,7 @@ Settled by decision (Business Support, `decisions-steward-survey.md`, Marketing 
 Settled by the third open register (10 December 2026; policy content and role answers, draft):
 
 - **Review and retirement**: the library's review may mark a standard to retire (Marketing & Analytics Enablement 4); a retired standard stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (P-02, bss3-050); each standard is reviewed once a year from its publication, earlier if usage reports show no use for six months (P-03, bss3-051); the Analytics methods steward proposes and approves the mark (R-04, bss3-072).
-- **The archive** (fifth open register, bss5-037, Proposal; draft): when the notice period ends and the Analytics methods steward confirms the move (bss5-038), the retired standard is moved to the archive; a move asked for earlier is refused (bss5-039). An archived standard can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the standard that replaced it. Records management & retention's retention schedule covers the archive and this subdomain keeps it (bss5-036, A); the archive keeps a standard for one retention period for retired reference material, counted from the date it is withdrawn (The Board, P-15, A). The figure is not yet set.
+- **The archive** (fifth open register, bss5-037, Proposal; draft): when the notice period ends and the Analytics methods steward confirms the move (bss5-038), the retired standard is moved to the archive; a move asked for earlier is refused (bss5-039). An archived standard can still be read for reference, with no request and no approval, marked "archived: for reference, not for new work", with its retirement date and, where one exists, the standard that replaced it. Records management & retention's retention schedule covers the archive, and the archive sits in this subdomain (bss5-036, A); the archive keeps a standard for one retention period for retired reference material, counted from the date it is withdrawn (The Board, P-15, A). The figure is not yet set.
 
 Resting on the graph's mode (candidate):
 
@@ -112,6 +113,6 @@ Not settled; each is an open question:
 3. **The cause of an inconsistency.** Telling an unclear standard from a team's data problem may need Data governance & stewardship; no agreed hand-off exists and no context-map row links the two subdomains.
 4. **Order in the P&L cycle.** In `bss:journey/product-pl-explanation` this capability is at stage 3, after Cost allocation at stage 2, while the Cost allocation contract names the reporting standards as one of its inputs. In a closed-period cycle the stage uses a standard already published; defining one belongs to `bss:journey/reporting-standard-lifecycle`.
 5. **Publication route.** Whether a standard is published by this capability or through the Analytics method library (Analytics method library entry, open question 8).
-6. **Other readers.** The Management graph names this subdomain as "source of analytics methods and common metric definitions" for corporate performance measurement, but no context-map row carries the reporting standards to the Management Team or to a Product Team; the Product Team row is "analytics methods, training". Whether usage reports (`bss:journey/team-usage-reporting`, stage 3) follow the standards is not stated either.
+6. **Other readers.** The Management graph names this subdomain as "source of analytics methods and common metric definitions" for corporate performance measurement, and the only context-map row that carries reporting standards to the Management Team takes those needed for company-wide reporting to Standards for approval (BSS context map, section on the Management Team); no row carries them to a Product Team or to Strategy; the Product Team row is "analytics methods, training". Whether usage reports (`bss:journey/team-usage-reporting`, stage 3) follow the standards is not stated either.
 7. How a standard need reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/reporting-standard-lifecycle`, stage 1).
 8. Whether a standard must agree with the accounting policies the Management Team keeps the books by is not recorded.

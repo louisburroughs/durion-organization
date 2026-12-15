@@ -1,15 +1,16 @@
 ---
 id: mgmt:catalog/capability/continuity-plan-exercising
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/continuity-and-emergency-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
 graph_nodes: [mgmt:capability/continuity-plan-exercising]
 sources:
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from review, "Who owns business continuity?", "Which Management subdomain declares and coordinates an emergency?", "Who holds emergency (break-glass) access to critical accounts held by one person or one team?")
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Governance, "Risk appetite reporting")
   - ontologies/management/domain-models/journey-map.md (Keeping the corporate continuity plan ready, stages 4 and 5; Declaring and coordinating an emergency, stages 6 and 7)
   - ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stage 8)
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; roles and journeys; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capability, basis "proposal"; roles and journeys)
   - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
   - mgmt:catalog/capability/corporate-continuity-planning
@@ -24,7 +25,7 @@ sources:
 
 Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan.
 
-**Scope of this draft.** Written for *Declaring and coordinating an emergency* (`mgmt:journey/cross-team-emergency`), stage 7, "Review and feedback into the continuity plan and risk register", where the journey places this capability to carry what a declared emergency showed back to the plan. The exercise itself is covered too, because that stage rests on the same feedback. Whether the corporate review of a declared emergency belongs here at all is a recorded gap (open question 1).
+**Scope of this draft.** Written for *Declaring and coordinating an emergency* (`mgmt:journey/cross-team-emergency`), stage 7, "Review and feedback into the continuity plan and risk register", where the journey places this capability to carry what a declared emergency showed back to the plan. The exercise itself is covered too, because that stage rests on the same feedback. The review of the emergency's binding decisions sits in Emergency declaration and coordination (second open register, mgmt2-042); this capability takes only what the emergency showed for the plan.
 
 ## Where it sits
 
@@ -40,13 +41,13 @@ What sits elsewhere, by the capability's graph edges and recorded decisions:
 
 ## Roles
 
-Candidates from the graph; none is agreed.
-
 - Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`; "feeding of exercise results into risk reporting").
 - Named on journey stages without a graph edge to this capability: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`) and Brand and communications steward (`mgmt:role/brand-communications-steward`) (*Keeping the corporate continuity plan ready*, stage 4); Incident coordinator (Product Team, `pt:role/incident-coordinator`) and Security incident responder (Business Support Team, `bss:role/security-incident-responder`) (*Declaring and coordinating an emergency*, stage 7, each with their own team's post-incident review); Site reliability engineer (Product Team; *Assuring backup and recovery*, stage 8).
 
 ## How it is done
+
+This section stays a proposal until the tool designs are approved (approval round 5b).
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: the people who would act in a disruption must rehearse it themselves; AI can prepare scenarios and write up findings.
 
@@ -78,8 +79,6 @@ Following from a recorded gap (not a decision):
 
 Not settled; each is an open question:
 
-- Whether the corporate review of a declared emergency sits here (open question 1).
-- Whether stage 7 waits for the emergency to be closed (open question 2).
 - How often the plan is exercised, and on which scenarios (open question 3).
 
 ## Rules it depends on
@@ -105,7 +104,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Corporate review of a declared emergency.** The journey places this capability at stage 7 but records the gap that no capability names a corporate review of a declared emergency. Whether that review sits here (a declared emergency treated as an unplanned exercise) or needs a capability of its own is not decided.
+1. *Decided 10 December 2026 (second open register, mgmt2-042):* the review of a declared emergency's binding decisions sits in `mgmt:capability/emergency-declaration-and-coordination`, at stage 7; this capability carries the lessons for the plan.
 2. *Decided 7 December 2026 (steward survey Risk & Compliance 1):* Enterprise risk closes the emergency and its binding decisions are reviewed afterwards, so the review follows closure. The Board did not say where the review sits (open question 1); the survey's recommendation to hold it here as an unplanned exercise was not adopted in the decision.
 3. How often the plan is exercised, which scenarios are rehearsed, and who takes part. Nothing is recorded.
 4. No context-map row carries to Enterprise risk the teams' post-incident review findings (Product Team SRE; Business Support Security operations & incident response), or Workplace technology & support's and Brand & corporate communications' part in an exercise.
