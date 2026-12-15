@@ -10,7 +10,7 @@ These principles say how a product proves who is calling, decides what the calle
 Three words are used in a narrow sense here. A **permission** is the right to call one operation. An **access bundle** is a named set of permissions that together let a person do one whole task (the tool designs in this repository call it an access capability). An **access role** is a named set of access bundles that is granted to people; it is not a role in this repository's role maps.
 
 ## EP-SEC-01 One authority for identities and grants
-**Principle.** Keep one authoritative record, owned by one place, for identities, access roles, permissions and who holds them; no other part of a product keeps a second copy that it writes itself, and any copy elsewhere is a read-only projection of the authority.
+**Principle.** Keep one authoritative record, owned by one place, for identities, access roles, permissions and who holds them; no other part of a product keeps a second copy that it writes itself, and any copy elsewhere is a read-only projection of the authority. This is the identity case of EP-ARC-01.
 **Why.** Two stores answering "who may do this" drift apart: a grant made in one cannot be revoked in the other, and audits and incident work cannot say which one is true.
 **Technical Team.** Publish a reference pattern with one identity and access authority, one component that resolves "what may this caller do now", and an agreement test that every decision point returns the same answer.
 **Product Teams.** Name the one place in the product that owns identities and grants (a customer's own user accounts stay with the Product Team, under Business Support's security policy); remove or derive every other copy.
@@ -24,17 +24,17 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Applies to.** `tech:capability/reference-architecture-publication`, `tech:capability/standards-check-definition`, `pt:subdomain/devops`, `pt:capability/secure-coding`.
 
 ## EP-SEC-03 Identity crosses every hop as short-lived, signed proof
-**Principle.** A service trusts a caller's identity or tenant only from a proof it has verified: signed by the issuer's own key, valid for seconds, tied to one request, and with identity values sent any other way removed and ignored.
+**Principle.** A service trusts a caller's identity or customer only from a proof it has verified: signed by the issuer's own key, valid for seconds, tied to one request, and with identity values sent any other way removed and ignored.
 **Why.** A position on an internal network proves nothing; any compromised or untrusted component on it could otherwise claim to be any user in any customer's data.
 **Technical Team.** Provide a shared library that alone builds and verifies the proof, a reference for key generation and rotation, and a build check that fails on identity values written by hand.
 **Product Teams.** Strip identity values arriving from outside at the edge, verify the proof in every service before anything else reads the request, give each issuer only its own signing key and verifiers only public keys, and mint a fresh proof for background work instead of reusing a user's.
 **Applies to.** `tech:subdomain/reusable-frameworks-components`, `tech:capability/component-maintenance-and-release`, `pt:capability/secure-coding`; it applies `bss:capability/security-policy-and-standards`.
 
 ## EP-SEC-04 Who, which customer and on whose behalf come from authentication, never from the request
-**Principle.** Take the acting identity, the tenant (the customer whose data is in play) and any "acting for" person only from the verified identity; never accept them from a request body, a header the client sets or a parameter, and check that a person acting on "their own" record really is that person.
-**Why.** A client that can name the actor or tenant can forge audit records, read another customer's data, or act as someone else by changing one field.
-**Technical Team.** Include this rule and its negative tests (a forged actor, a forged tenant, someone else's record) in the reference patterns and the proposed coding standard.
-**Product Teams.** Ignore or reject client-supplied actor and tenant fields; refuse any request without a tenant rather than run it unscoped.
+**Principle.** Take the acting identity, the customer whose data is in play (the tenant) and any "acting for" person only from the verified identity; never accept them from a request body, a header the client sets or a parameter, and check that a person acting on "their own" record really is that person. This principle owns where the customer comes from; EP-ARC-15 and EP-SEC-09 refer to it.
+**Why.** A client that can name the actor or customer can forge audit records, read another customer's data, or act as someone else by changing one field.
+**Technical Team.** Include this rule and its negative tests (a forged actor, a forged customer, someone else's record) in the reference patterns and the proposed coding standard.
+**Product Teams.** Ignore or reject client-supplied actor and customer fields; refuse any request without a customer rather than run it unscoped.
 **Applies to.** `pt:capability/secure-coding`, `pt:capability/automated-testing`, `tech:capability/standards-proposal-drafting`; it applies rule 5 (tenant scope) of the policy *Access to a published ontology at run time*.
 
 ## EP-SEC-05 Authorize on permissions, granted in whole-task bundles, never on names
@@ -42,7 +42,7 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Why.** Checks on role names break when customers name roles their own way, and a job title that grants access changes access as a side effect of a personnel edit, with no reviewer; loose permissions produce screens that open half-working.
 **Technical Team.** Propose the vocabulary (permission, access bundle, access role, grant, job title) as a standard and provide the closure checks: no permission outside a bundle unless marked internal, no bundle that opens nothing, no screen no single bundle can open, no role name in a decision.
 **Product Teams.** Replace every role-name check with a permission check; let a job title only *suggest* an access role, which a person confirms; add a narrower permission rather than grant a broad one from another area.
-**Applies to.** `tech:subdomain/technical-standards`, `tech:capability/standards-check-definition`, `pt:capability/permissions-catalog-maintenance`, `pt:capability/agent-tool-exposure`; it applies `bss:capability/access-provisioning`.
+**Applies to.** `tech:subdomain/technical-standards`, `tech:capability/standards-check-definition`, `pt:capability/permissions-catalog-maintenance`, `pt:capability/agent-tool-exposure`; for Durion people's access it applies `bss:capability/access-provisioning`; a customer's own user accounts follow the security policy, point 7.
 
 ## EP-SEC-06 Declare permissions once, beside the code, and check for drift
 **Principle.** Each part of a product declares its permissions in one machine-readable file next to its code, and the pipeline fails when that file, the checks the code enforces and the published API description disagree.
@@ -56,7 +56,7 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Why.** Undated grants cannot be revoked, scope shared across all of a person's roles over-grants, and a revocation that waits for the next login is not a revocation.
 **Technical Team.** Publish a reference grant model with scope, dates and revocation, and test fixtures for undated, future, expired, revoked-today and bounded grants.
 **Product Teams.** Enforce place-level scope in the service that owns the data; end access automatically when the work it came from ends, but never grant it automatically; treat changes to the place hierarchy as security changes with tight permission and an audit trail.
-**Applies to.** `tech:capability/reference-architecture-publication`, `pt:capability/secure-coding`; it applies `bss:capability/access-revocation`, `bss:capability/access-review` and `bss:capability/access-provisioning`.
+**Applies to.** `tech:capability/reference-architecture-publication`, `pt:capability/secure-coding`; for Durion people's access it applies `bss:capability/access-revocation`, `bss:capability/access-review` and `bss:capability/access-provisioning`; a customer's own user accounts follow the security policy, point 7.
 
 ## EP-SEC-08 The screen follows the server; the server decides
 **Principle.** A user interface shows a screen, section or action only when the server would allow it, using the very permission the server enforces; a read permission never enables a write, every action re-checks at the moment it runs, and the server's refusal stays the final answer.
@@ -76,22 +76,22 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Principle.** Every audit record names the actor from the verified identity by a stable identifier that never changes or is reused, keeps any display name separately, names the subject (the person acted upon) where it differs, and is written as an audit record, not inferred from monitoring data.
 **Why.** User names change and monitoring events are not kept as evidence, so history keyed on either becomes ambiguous or lost.
 **Technical Team.** Define the audit record shape and a reconciliation check that reports any account with no link to a person, and propose it as a standard.
-**Product Teams.** Link each staff account to exactly one person through one authoritative link, never pass an account id where a person id is expected, and refuse to issue a staff credential with no person behind it. For work no person starts at the time, record the named accountable person or the listed automated process the security policy requires, not an anonymous default.
+**Product Teams.** Link each staff account to exactly one person through one authoritative link, never pass an account id where a person id is expected, and refuse to issue a staff credential with no person behind it. For work no person starts at the time, record the named accountable person whose grants it uses (rule 8 of the runtime access policy), or the automated process listed as an exception under rule 9, never an anonymous default.
 **Applies to.** `tech:capability/standards-proposal-drafting`, `tech:capability/observability-pattern-design`, `pt:capability/secure-coding`; it applies `bss:capability/identity-lifecycle-management` and rule 8 of the policy *Access to a published ontology at run time*.
 
 ## EP-SEC-11 Classify every field by what it can hold
-**Principle.** The part of a product that owns a piece of data classifies each field when it adds it, using Business Support's data classification; a field takes the highest class of anything it *can* hold, whatever its label says, and when in doubt the higher class applies.
+**Principle.** The part of a product that owns a piece of data classifies each field when it adds it, using Business Support's data classification; a field takes the highest class of anything it *can* hold, whatever its label says, and when in doubt the higher class applies. Until the classes are published, treat any field that can hold personal data as personal data, and any field that can hold a secret or a government, bank or health identifier as the most sensitive class.
 **Why.** A personal identifier entered under a business label cannot be detected, so protection that branches on a label fails open.
 **Technical Team.** Build the published classification into the reference patterns and add a backstop check that fails on field names that suggest sensitive values in messages between services.
 **Product Teams.** Record each new field's class in the change that adds it, and narrow a field's accepted shape where a lower class depends on it.
-**Applies to.** `tech:capability/security-policy-incorporation`, `tech:capability/standards-check-definition`, `pt:capability/secure-coding`; it applies `bss:capability/data-classification` and `bss:capability/personal-data-inventory`.
+**Applies to.** `tech:capability/security-policy-incorporation`, `tech:capability/standards-check-definition`, `pt:capability/secure-coding`; it applies `bss:capability/data-classification` and `bss:capability/personal-data-inventory`; the Data steward approves a classification, and an AI proposal is not one.
 
 ## EP-SEC-12 Sensitive values stay with their owner
 **Principle.** A value in the most sensitive class stays only in its owner's store, encrypted field by field under a key used for that one purpose and bound to its record; everywhere else (messages, copies in other services, responses, screens) only a masked form or "on file" appears, computed once by the owner.
 **Why.** Every copy multiplies exposure (queues, retries, backups, logs), disk-level encryption does not stop someone reading the database, and encrypting copies would hand the key to every reader.
 **Technical Team.** Provide a shared field-encryption component with key rotation and a startup that fails when a key is missing outside test, and a reference for withdrawing a sensitive field from a live message.
-**Product Teams.** Hold values the product must keep (for example, for tax filing) rather than push them into spreadsheets, but never send them out; never keep values the security policy says Durion never holds, such as payment card data.
-**Applies to.** `tech:subdomain/reusable-frameworks-components`, `tech:capability/component-maintenance-and-release`, `pt:capability/secure-coding`; it applies `bss:capability/data-classification` point 6 (no card data) of the security policy, and points 13 to 15 (card data, masking) of the privacy requirements.
+**Product Teams.** Hold values the product must keep (for example, for tax filing) rather than push them into spreadsheets, but never send them out; never keep values the security policy says Durion never holds, such as payment card data, of which only a provider's reference token, the last four digits and the card type may be kept, and only where a report needs them (security policy point 6).
+**Applies to.** `tech:subdomain/reusable-frameworks-components`, `tech:capability/component-maintenance-and-release`, `pt:capability/secure-coding`; it applies `bss:capability/data-classification`; point 6 of the security policy and points 13 to 15 of the privacy requirements (no card data; masking).
 
 ## EP-SEC-13 Seeing a full sensitive value is a deliberate, audited act that no AI agent performs
 **Principle.** A person sees a full sensitive value only through a dedicated "reveal" operation with its own narrow permission and a stated reason, whose audit record (without the value) is committed before the value is released; such an operation is never offered to an AI agent.
@@ -104,20 +104,19 @@ Three words are used in a narrow sense here. A **permission** is the right to ca
 **Principle.** No sensitive value appears in a log line, metric label, error message, failed-message queue, replay or audit row; operators inspect stored messages by metadata, one record at a time, and never paste contents elsewhere; tests use obviously fake values; and any sign that a real person's or business's value leaked is handled as a security incident.
 **Why.** Logs, retry queues and troubleshooting sessions keep data far longer and wider than the original store, and realistic test values hide real ones.
 **Technical Team.** Provide log-capture tests, a safe inspection procedure for operators, a set of fake test values, and a counts-only check (never values) to run before any clean-up.
-**Product Teams.** Apply these rules in code and runbooks, and on a possible real leak stop and report through Business Support's incident process before deleting anything.
+**Product Teams.** Apply these rules in code and runbooks, and on a possible real leak stop and report to Business Support's Security operations & incident response (`bss:capability/security-incident-response`) before deleting anything; keep what was found under the retention for security-incident logs (AI agent log retention, rule 6: at least 2 years).
 **Applies to.** `tech:capability/observability-pattern-design`, `tech:capability/incident-practice-guidance`, `pt:capability/reliability-monitoring`, `pt:capability/incident-response`, `pt:capability/automated-testing`; it applies `bss:capability/security-incident-response` and `bss:capability/breach-notification`.
 
 ## EP-SEC-15 Write down what a control does not cover, and weaken one only by a recorded decision
-**Principle.** Each security control states what it protects and what it does not (for example, what a signed proof does not bind), and any choice weaker than the security recommendation is recorded with its trade-off and its compensating controls by whoever may grant that exception.
+**Principle.** Each security control states what it protects and what it does not (for example, what a signed proof does not bind), and any choice weaker than the security recommendation is an exception record (EP-ARC-04) that also states its trade-off and its compensating controls.
 **Why.** Unstated gaps are mistaken for protection, and quiet relaxations of a control (a shorter code, a wider origin list) remove the reason the other controls were sized as they are.
 **Technical Team.** Require a "not covered" section and a "risk accepted" section in architecture decision records on security, and advise on exceptions to proposed standards.
-**Product Teams.** Record accepted gaps in the product's decision records, and ask for an exception through Business Support's Security policy & risk before relaxing a control a security policy sets.
+**Product Teams.** Record accepted gaps in the product's decision records, and ask Security policy & risk before relaxing a control a security policy sets; an exception it grants is time-limited and rests on a recorded security risk assessment (runtime access policy, rule 9). For other security policies, whether any exception route exists is still open.
 **Applies to.** `tech:subdomain/architecture-decision-practice-adrs`, `tech:capability/standards-exception-advice`; it applies `bss:capability/security-risk-assessment` and rule 9 (exceptions) of the policy *Access to a published ontology at run time*.
 
-## Cross-team points
+## Points left open
 
-These are for `bss-data-management-security` and are not decided here.
+Agreed by `bss-data-management-security` in its check and no longer open: EP-SEC-10 follows rule 8 of the runtime access policy, and EP-SEC-13 applies rule 7 more strictly without conflicting with it.
 
-1. **Unattended work.** The source decisions let work with no person behind it record a fixed default actor. Business Support's runtime access policy (rule 8) requires a named accountable person or a listed automated process. EP-SEC-10 follows the policy.
-2. **AI agents and reveal.** EP-SEC-13 is stricter than rule 7 of the runtime access policy: an agent may not reveal a value even for a person who holds the permission. Needs agreement from `bss-data-management-security`.
-3. **Classification scale.** EP-SEC-11 and EP-SEC-12 rely on Business Support's data classification, which `bss:capability/data-classification` names but whose classes are not yet written. The source decisions used a four-class scale; whether Business Support adopts it is open.
+1. **Classification scale.** EP-SEC-11 and EP-SEC-12 rely on Business Support's data classification, whose classes are not yet written. Data Management & Security proposed a four-class scale (public, internal, confidential, restricted); the Business Support Team must agree it and The Board record it.
+2. **Exception route.** Whether security policies other than the runtime access policy have any exception route (Business Support security policy, open question 1). This affects EP-SEC-15.

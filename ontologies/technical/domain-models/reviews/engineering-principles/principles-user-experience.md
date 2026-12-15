@@ -7,7 +7,7 @@ owner: tech:domain/architecture-standards
 
 These principles say how a product's screens, apps and messages should behave for the people who use them, whatever technology builds them. They are proposed standards from the Design systems & UX practices subdomain: guidance until Management's Standards subdomain approves them, binding after (The Board, 15 December 2026).
 
-A few terms used below. A **screen** is any view a person uses, on a computer or a phone. A **read** is a request that fetches data to show; a **command** is a request that changes data. **Assistive technology** means tools such as screen readers and switch controls. A **design token** is a named value (a colour, a size, a spacing) kept once in a design system and used everywhere instead of a raw value. A **customer organisation** is one customer whose data a product keeps apart from every other customer's.
+A few terms used below. A **screen** is any view a person uses, on a computer or a phone. A **read** is a request that fetches data to show; a **command** is a request that changes data. **Assistive technology** means tools such as screen readers and switch controls. A **design token** is a named value (a colour, a size, a spacing) kept once in a design system and used everywhere instead of a raw value. A **customer** is one organization a product serves, whose data is kept apart from every other customer's.
 
 ## EP-UX-01 Meet one published accessibility level, everywhere
 
@@ -25,12 +25,12 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 **Product Teams.** Use native controls before custom ones; give every control a name that starts with its visible label and names its target; decide where focus goes after each action that removes, replaces or disables a control.
 **Applies to.** `tech:capability/accessibility-practice-guidance`, `tech:capability/design-system-maintenance`, `pt:capability/accessibility-design`, `pt:capability/user-experience-design`.
 
-## EP-UX-03 Meaningful text is readable in every theme and state, through shared design tokens
+## EP-UX-03 Meaningful text is readable in every theme and state, through checked design tokens
 
-**Principle.** Any text that carries meaning meets the approved contrast minimum in every theme and every state (normal, hover, focus, disabled, error), and its colours come from approved design-token pairs, never from values invented locally.
+**Principle.** Any text that carries meaning meets the approved contrast minimum in every theme and every state (normal, hover, focus, disabled, error), and its colours come from the product's design-token pairs, each checked for contrast, never from values invented on one screen.
 **Why.** Low contrast makes status, errors and labels unreadable for people with low vision or in bright light, and colours picked one screen at a time drift away from what was checked.
-**Technical Team.** Keep the design system's tokens in one machine-readable source with foreground and background pairs already checked, and offer a check that fails when a product's copy of the tokens drifts from the source.
-**Product Teams.** Include the token pairs in design hand-over, use the tokens in code, and show contrast evidence for new or changed text before a story is done. A colour a product needs is added to the shared source first.
+**Technical Team.** Keep a shared design system's tokens in one machine-readable source with foreground and background pairs already checked, offer it for products to adopt, and offer a check that fails when a token pair falls below the contrast minimum or a product's adopted copy drifts from its source.
+**Product Teams.** Take colours from the product's design-system tokens, with each foreground and background pair checked for contrast. Include the token pairs in design hand-over, use the tokens in code, and show contrast evidence for new or changed text before a story is done. Offer useful new pairs back to the Technical Team's shared source.
 **Applies to.** `tech:capability/design-system-maintenance`, `pt:capability/product-design-system-upkeep`, `pt:capability/accessibility-design`.
 
 ## EP-UX-04 Accessibility is proven before a change is done
@@ -67,10 +67,10 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 ## EP-UX-08 A screen applies only the answer to the question it still asks
 
-**Principle.** Each answer is tied to the request that asked for it; a screen discards an answer that a newer request has replaced, never lets controls act on data for a different selection than the one on screen, settles every promise a change made (a pending lock, an undo offer, where focus goes) whichever read finishes, and clears everything when the signed-in person or customer organisation changes.
+**Principle.** Each answer is tied to the request that asked for it; a screen discards an answer that a newer request has replaced, never lets controls act on data for a different selection than the one on screen, settles every promise a change made (a pending lock, an undo offer, where focus goes) whichever read finishes, and clears everything when the signed-in person or customer changes.
 **Why.** Slow answers arriving out of order paint wrong data, let a person act on the wrong record, or leave a control locked for good.
 **Technical Team.** Publish a reference pattern for request ordering and for settling obligations, and a test technique that resolves requests out of order to prove each guard.
-**Product Teams.** Apply the pattern wherever a screen loads more than once or has more than one source, and prove each guard with a test that fails without it.
+**Product Teams.** Apply the pattern wherever a screen loads more than once or has more than one source, and prove each guard with a test that fails without it (EP-OPS-08).
 **Applies to.** `tech:capability/pattern-catalog-curation`, `tech:capability/reference-architecture-publication`, `pt:subdomain/product-engineering`, `pt:capability/automated-testing`.
 
 ## EP-UX-09 A screen says only what it knows
@@ -78,7 +78,7 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 **Principle.** A read that can fail reports its outcome with its data, so a screen can tell "not loaded yet", "failed", "answered empty" and "withheld from you" apart; a failed re-read keeps the last good data but never uses it to allow a change; each message names only a cause that is true; an unknown value is shown as unknown, never as zero; and internal identifiers never appear as labels.
 **Why.** When an outage looks like an empty answer, screens tell people false things ("nobody is available", "nothing to do") and they act on them.
 **Technical Team.** Include outcome-carrying reads and truthful placeholder copy in the page patterns, and a test approach that checks what each message claims in the real language files.
-**Product Teams.** Give every placeholder one true cause, re-read its wording whenever a new cause can reach it, and test one case per outcome.
+**Product Teams.** Give every placeholder one true cause, re-read its wording whenever a new cause can reach it, and test one case per outcome. This is the screen's layer; the server's is EP-ARC-12 and the answer code for "not here yet" is EP-OPS-03.
 **Applies to.** `tech:capability/pattern-catalog-curation`, `pt:capability/user-experience-design`, `pt:capability/user-guide-and-help-content-authoring`.
 
 ## EP-UX-10 Navigation is predictable and keeps people's work
@@ -91,7 +91,7 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 ## EP-UX-11 When the product suspects a mistake, it explains and lets the person decide
 
-**Principle.** When a product finds a likely mistake, such as a record that may already exist, it shows the candidates and why they match, lets the person choose (combine, go ahead anyway, or go back with their input kept), asks for confirmation before anything permanent, records the choice and its reason, and never combines or discards records on its own.
+**Principle.** When a product finds a likely mistake, such as a record that may already exist, it shows the candidates and why they match, lets the person choose (combine, go ahead anyway, or go back with their input kept), asks for confirmation before anything permanent, records the choice and its reason, and never combines or discards records on its own. Linking a record to a match under a published tiered rule (EP-DOM-11) is not combining; merging or discarding records always needs a person.
 **Why.** Silent automatic action removes people's control and leaves no trail; a check people can ignore lets the mistakes through.
 **Technical Team.** Offer the decision pattern (candidates, reasons, choices, confirmation) and its behaviour when the check is slow or unavailable: the person may go on, with a warning.
 **Product Teams.** Run the check before the change is final, keep a queue of suspected mistakes found later for a person to decide, and keep a record of every decision.
@@ -99,18 +99,18 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 ## EP-UX-12 Treat what a product shows, and what it keeps on a device, as untrusted
 
-**Principle.** Content from an AI model, another system or another user is never turned into page markup; every web address in it passes one shared check (cleaned first, then allowed only if safe) or is shown as plain text; files built from it are made safe for spreadsheets; and data kept on a person's device is filed under both the customer organisation and the person, checked field by field when read, and kept within a size limit.
+**Principle.** Content from an AI model, another system or another user is never turned into page markup; every web address in it passes one shared check (cleaned first, then allowed only if safe) or is shown as plain text; files built from it are made safe for spreadsheets; and data kept on a person's device is filed under both the customer and the person, checked field by field when read, and kept within a size limit. Data kept on a device never includes a revealed value or a value in the most sensitive class (EP-SEC-13), and is unreachable after sign-out.
 **Why.** Untrusted content can carry attacks into the page or into a downloaded file, and device storage keyed to the person alone leaks one customer's data to another.
-**Technical Team.** Provide one rendering approach and one address check that every product reuses, and tests for each rejected kind of address. This needs agreement from `bss-data-management-security`, whose security and privacy policies bind as they are.
-**Product Teams.** Use the shared checks rather than writing their own, and test that switching organisation or person makes earlier data unreachable.
+**Technical Team.** Provide one rendering approach and one address check that every product reuses, and tests for each rejected kind of address. Business Support's security and privacy policies bind as they are.
+**Product Teams.** Use the shared checks, or the team's own checks if they pass the same tests, and test that switching customer or person makes earlier data unreachable.
 **Applies to.** `tech:capability/security-policy-incorporation`, `tech:capability/pattern-catalog-curation`, `bss:subdomain/security-policy-risk`, `bss:subdomain/privacy-data-protection`, `pt:subdomain/product-engineering`.
 
 ## EP-UX-13 Design for where and how people work, from one design system
 
-**Principle.** When people use a product in a different setting (on a phone, one-handed, outdoors), give them an experience built for that setting rather than a squeezed desktop, built on the same design system with a documented addition for the new setting and the same conventions; and when a device reads something for the person (text, a code, speech), show the result for them to confirm or correct before it is used, and keep no more than the result.
+**Principle.** When people use a product in a different setting (on a phone, one-handed, outdoors), give them an experience built for that setting rather than a squeezed desktop, built on the product's own one design system with a documented addition for the new setting and the same conventions; and when a device reads something for the person (text, a code, speech), show the result for them to confirm or correct before it is used, and keep no more than the result.
 **Why.** A desktop layout shrunk onto a phone is hard to use where the work happens, a second design language splits the product, and unchecked machine readings put wrong data into records.
-**Technical Team.** Keep the design system one source with addenda for settings such as mobile, and publish patterns for device input with confirmation.
-**Product Teams.** Start from the person's real setting in design and research, ship only the screens that setting needs, and prefer processing on the device when it keeps personal data off the network.
+**Technical Team.** Keep the shared design system one source with addenda for settings such as mobile, for products to adopt, and publish patterns for device input with confirmation.
+**Product Teams.** Start from the person's real setting in design and research, ship only the screens that setting needs, and prefer processing on the device when it keeps personal data off the network. Build every setting on the product's one design system, with a documented addition for the new setting. An unconfirmed machine reading is not yet a fact (EP-DOM-10).
 **Applies to.** `tech:capability/design-system-maintenance`, `tech:capability/design-method-guidance`, `pt:capability/user-experience-design`, `pt:capability/product-design-system-upkeep`, `pt:capability/usability-testing`.
 
 ## EP-UX-14 Core work carries on without a connection and is never silently lost
@@ -125,6 +125,11 @@ A few terms used below. A **screen** is any view a person uses, on a computer or
 
 **Principle.** A notification sent to a device carries only its kind and the references needed to open the right screen; its visible words come from the app in the person's language and say nothing personal; it goes only to the person signed in on that device, stays quiet outside their working time unless it is essential, and is best effort, because the app refreshes when opened.
 **Why.** Notification text shows on locked screens and passes through outside delivery services, so personal details in it leak; and a design that depends on every notification arriving fails when one does not.
-**Technical Team.** Publish a notification pattern: what a notification may contain, how a device address is registered and removed at sign-out, and how a missed notification is recovered. This needs agreement from `bss-data-management-security`.
-**Product Teams.** Treat a device's notification address as confidential personal data, remove it on sign-out or when the delivery service says it is no longer valid, and never let one device address reach two people.
+**Technical Team.** Publish a notification pattern: what a notification may contain, how a device address is registered and removed at sign-out, and how a missed notification is recovered.
+**Product Teams.** Treat a device's notification address as personal data, in the class Business Support's data classification gives it (until then, as personal data), remove it on sign-out or when the delivery service says it is no longer valid, and never let one device address reach two people.
 **Applies to.** `tech:capability/design-method-guidance`, `pt:capability/user-experience-design`, `bss:subdomain/privacy-data-protection`.
+
+## Points left open
+
+1. **Data classification.** EP-UX-12 and EP-UX-15 refer to Business Support's data classification, whose classes are not yet published. Until then, the fallback each principle states applies.
+2. **Shared design tokens as a standard.** EP-UX-03 now asks each product for checked token pairs from its own design system. If Standards later approves shared tokens as a standard, the Product Teams line can require taking colours from the shared source (Product Development's condition in its check). Park this in the Technical domain map's open questions.
