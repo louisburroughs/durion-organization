@@ -1,0 +1,10 @@
+# pt-product-development: 5 roles, 2 flagged
+
+| Id | Kind (1-5) | Source | Proposal |
+| --- | --- | --- | --- |
+| `pt:role/delivery-engineer` | 5 | `ontologies/product-team/domain-models/domain-map.md`, DevOps row (customer environment setup, data migration, off-boarding closure, vendor data recovery); the role is accountable for Customer environment and data migration, Customer environment closure, Vendor data recovery, Backup and restore operation and Capacity and cost planning, which the description does not mention | Old: "Responsibility for the product's deployment pipelines, production releases and embedded billing integration." New: "Responsibility for the product's deployment pipelines, production releases, production infrastructure and embedded billing integration, and for setting up, migrating and closing customers' environments and recovering data from a vendor the team leaves." |
+| `pt:role/product-designer` | 5 | `ontologies/product-team/domain-models/domain-map.md`, Product design & UX row (usability testing and accessibility design before a design reaches engineering); the role is accountable for Usability testing and Accessibility design, which the description does not mention | Old: "Responsibility for the product's user experience, interface and the product's own design system." New: "Responsibility for the product's user experience, interface and own design system, and for usability testing and accessibility design before a design reaches engineering." |
+
+Checked and not flagged: Product engineer's accountability for Imposed change assessment matches `ontologies/product-team/domain-models/decisions-steward-survey.md` (Product Evolution 3: Product engineering assesses an imposed change); its Product trade classification matches `ontologies/business-support/domain-models/decisions-steward-survey.md` (Legal 15: Compliance records a Product Team's classification as given); Site reliability engineer's Go-live readiness check matches Product Development 6 (the check sits in SRE).
+
+No other findings: I consent to the rest.

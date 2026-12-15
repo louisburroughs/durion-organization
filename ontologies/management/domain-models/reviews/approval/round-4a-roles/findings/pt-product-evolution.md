@@ -1,0 +1,8 @@
+# pt-product-evolution: 5 roles, 2 flagged
+
+| Id | Kind (1-5) | Source | Proposal |
+| --- | --- | --- | --- |
+| `pt:role/roadmap-steward` | 5 | `ontologies/product-team/domain-models/capability-map.md` (Product results reporting, Scope change initiation: accountable role Roadmap steward) | The description leaves out two of its five capabilities: reporting results to the Management Team and starting scope changes. Old: "Responsibility for keeping the product roadmap, preparing its prioritization for the team's consensus decision, and reviewing whether improvements achieved what was intended, without authority over members or the final decision." New: "Responsibility for keeping the product roadmap, preparing its prioritization for the team's consensus decision, starting a scope change with the domain model when an improvement calls for one, reviewing whether improvements achieved what was intended, and reporting product results to the Management Team, without authority over members or the final decision." |
+| `pt:role/innovation-liaison` | 5 | `ontologies/product-team/domain-models/capability-map.md` (New product idea referral: accountable role Innovation liaison) | The description leaves out the referral of new product ideas. Old: "Responsibility for capturing innovations discovered in the team, running small local trials of them, and handing them to the Technical Team to generalize and reuse." New: "Responsibility for capturing innovations discovered in the team, running small local trials of them, handing them to the Technical Team to generalize and reuse, and passing ideas beyond the product's scope on as new product ideas." |
+
+No other findings: I consent to the rest.

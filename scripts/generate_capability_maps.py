@@ -17,6 +17,16 @@ TEAMS = ["management", "business-support", "technical", "product-team"]
 ALL = {}
 
 
+
+def agreed(items, noun):
+    """How many of the items The Board has accepted (props.status), in words."""
+    n = sum(1 for i in items if (i.get("props") or {}).get("status") == "accepted")
+    if n == 0:
+        return "**None is agreed.**"
+    if n == len(items):
+        return f"**All {n} {noun} are accepted** (approval from the top down; Management domain map, Decisions from review)."
+    return f"**{n} of {len(items)} {noun} are accepted** (approval from the top down; Management domain map, Decisions from review)."
+
 def load():
     graphs = {f: yaml.safe_load((ROOT / "ontologies" / f / "knowledge-graph/graph.yaml").read_text()) for f in TEAMS}
     ALL.update(graphs)
@@ -93,11 +103,11 @@ def render(g, nodes, team):
         f"A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): "
         f"{len(caps)} capabilities, of which {n_prop} are proposals, with {n_span} links to other subdomains and domains "
         f"({n_cross} of them in other teams).", "",
-        "The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** "
+        f"The domain agents proposed these in December 2026 for breadth, not depth. {agreed(caps, 'capabilities')} "
         "A capability belongs to one subdomain and may span others, in this team or another.", "",
         "- **Basis:** *map* restates the responsibility in the [domain map](domain-map.md); *proposal* was inferred by the domain agent.",
         "- **Mode:** how the work would be done (bold), any secondary modes, whether an outside expert service provides it, and the agent's reason. "
-        "For a third-party capability the mode describes Durion's part in it. Proposed by the domain agents; none is agreed.",
+        "For a third-party capability the mode describes Durion's part in it. The mode and the provider are proposals until the tool designs are approved.",
         "- **Spans:** the other subdomains and domains the capability touches, and what each contributes or receives.",
         "- **Roles:** the candidate role accountable for the capability (bold) and the roles that contribute to it, from the [role map](role-map.md).",
         "- To change a capability, edit the graph and run `python3 scripts/generate_capability_maps.py`.", "",
@@ -154,7 +164,7 @@ def render_roles(g, nodes, team):
         f"({sum(map(len, acc.values()))} accountabilities, {sum(map(len, con.values()))} contributions).", "",
         "**A role is not a person and not a position.** It is a named set of responsibilities that someone holds: "
         "one person may hold several roles, and one role may be held by several people or rotate. "
-        "The domain agents proposed these in December 2026. **None is agreed.**", "",
+        f"The domain agents proposed these in December 2026. {agreed(roles, 'roles')}", "",
         "- **Home:** the domain the role belongs to; it may also work in other domains of the team.",
         "- **Capabilities:** each capability has one accountable role; other roles may contribute.",
         "- **Basis:** *map* means the [domain map](domain-map.md) names the role; *proposal* was inferred by the domain agent.",

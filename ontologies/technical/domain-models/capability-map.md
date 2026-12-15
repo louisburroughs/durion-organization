@@ -11,10 +11,10 @@ sources: [tech:model/domain-map]
 
 A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 160 capabilities, of which 66 are proposals, with 267 links to other subdomains and domains (159 of them in other teams).
 
-The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
+The domain agents proposed these in December 2026 for breadth, not depth. **All 160 capabilities are accepted** (approval from the top down; Management domain map, Decisions from review). A capability belongs to one subdomain and may span others, in this team or another.
 
 - **Basis:** *map* restates the responsibility in the [domain map](domain-map.md); *proposal* was inferred by the domain agent.
-- **Mode:** how the work would be done (bold), any secondary modes, whether an outside expert service provides it, and the agent's reason. For a third-party capability the mode describes Durion's part in it. Proposed by the domain agents; none is agreed.
+- **Mode:** how the work would be done (bold), any secondary modes, whether an outside expert service provides it, and the agent's reason. For a third-party capability the mode describes Durion's part in it. The mode and the provider are proposals until the tool designs are approved.
 - **Spans:** the other subdomains and domains the capability touches, and what each contributes or receives.
 - **Roles:** the candidate role accountable for the capability (bold) and the roles that contribute to it, from the [role map](role-map.md).
 - To change a capability, edit the graph and run `python3 scripts/generate_capability_maps.py`.

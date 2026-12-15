@@ -817,7 +817,7 @@ Supports a whole team, in any of the four teams, until it has its own sustainabl
 | --- | --- | --- | --- |
 | 1 | Intake of the team's request | Service request intake, Facilitation, coaching and advice requests (Product Team) | Service request coordinator, Consensus facilitator (Product Team) |
 | 2 | Exploration of how the team works today | Team coaching | Self-management coach |
-| 3 | Coaching of the team | Team coaching | Self-management coach, Consensus facilitator, TMLU facilitator |
+| 3 | Coaching of the team | Team coaching | Self-management coach, Business Support consensus facilitator, TMLU facilitator |
 | 4 | Team's own adoption of practices<br>*Gap:* The team decides what it adopts; Coaching & Advice does not approve it. | Team process improvement (Product Team), Consensus decision-making (Product Team) | Work coordinator (Product Team), Consensus facilitator (Product Team) |
 | 5 | Closure of the engagement | Team coaching, Service usage recording | Self-management coach |
 
@@ -837,7 +837,7 @@ Helps a newly formed team set up how it decides, commits and coaches itself befo
 | 2 | Explanation of the TMLU procedures | TMLU procedure guidance, TMLU procedure stewardship (Management Team) | TMLU facilitator, Governance rules steward (Management Team) |
 | 3 | Identification of the team's needs | TMLU needs identification | TMLU facilitator, TMLU steward (Product Team) |
 | 4 | Negotiation of the first TMLUs | TMLU commitment negotiation support, TMLU negotiation (Product Team), TMLU record keeping (Product Team) | TMLU facilitator, TMLU steward (Product Team) |
-| 5 | Facilitation of the first consensus decisions | Consensus facilitation, Consensus decision-making (Product Team) | Consensus facilitator, Consensus facilitator (Product Team) |
+| 5 | Facilitation of the first consensus decisions | Consensus facilitation, Consensus decision-making (Product Team) | Business Support consensus facilitator, Consensus facilitator (Product Team) |
 | 6 | Hand-over to the team's own running<br>*Gap:* No criterion for when start-up coaching ends; the team decides. | Team coaching | Self-management coach |
 
 ### Engaging an outside coach
@@ -893,7 +893,7 @@ Coaches colleagues or teams in a disagreement and advises them on ways through i
 | 3 | Agreement of the coaching focus<br>*Gap:* Business Support does not arrange an outside mediator; a team that wants one buys it itself within its limits. | Conflict coaching | Conflict coach |
 | 4 | Conflict coaching sessions | Conflict coaching | Conflict coach |
 | 5 | Recording that conflict coaching took place<br>*Gap:* Where the process history (not the content) is kept, and for how long, is not decided. | Escalation process history | Conflict coach |
-| 6 | Hand-over of unresolved collective issues<br>*Gap:* Proposal. | Unresolved issue handover | Conflict coach, Consensus facilitator |
+| 6 | Hand-over of unresolved collective issues<br>*Gap:* Proposal. | Unresolved issue handover | Conflict coach, Business Support consensus facilitator |
 
 ### Resolving an unfulfilled TMLU commitment
 
@@ -913,7 +913,7 @@ Takes a TMLU commitment a member has not fulfilled through direct discussion, re
 | 4 | Suitability check<br>*Gap:* Proposal. | Conflict coaching suitability check | Conflict coach |
 | 5 | Conflict coaching on the commitment | Conflict coaching | Conflict coach |
 | 6 | Recording of the outcome in the team's TMLU record<br>*Gap:* The team keeps the record; Business Support holds none. | TMLU record keeping (Product Team) | TMLU steward (Product Team) |
-| 7 | Escalation when the commitment stays unresolved<br>*Gap:* Gives escalation readiness guidance and the process history (steps taken, never their content); does not send the matter and carries no messages between sides (E-3, K-01). The sender is the escalating team's own Consensus facilitator, by team; for a Management Team member, that team's own route (E-1). Fourth open register, bss4-062 (C-07). | Escalation readiness guidance, Deadlock escalation (Product Team), Escalation process history | Consensus facilitator, Consensus facilitator (Product Team), Business Support consensus steward, Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team) |
+| 7 | Escalation when the commitment stays unresolved<br>*Gap:* Gives escalation readiness guidance and the process history (steps taken, never their content); does not send the matter and carries no messages between sides (E-3, K-01). The sender is the escalating team's own Consensus facilitator, by team; for a Management Team member, that team's own route (E-1). Fourth open register, bss4-062 (C-07). | Escalation readiness guidance, Deadlock escalation (Product Team), Escalation process history | Business Support consensus facilitator, Consensus facilitator (Product Team), Business Support consensus steward, Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team) |
 
 ### Facilitating a team's consensus decision
 
@@ -928,11 +928,11 @@ Facilitates a team's discussion so it can reach its own consensus decision.
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Request for facilitation | Facilitation, coaching and advice requests (Product Team), Service request intake | Consensus facilitator (Product Team), Service request coordinator |
-| 2 | Preparation of the discussion | Consensus facilitation | Consensus facilitator |
-| 3 | Facilitated discussion | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
+| 2 | Preparation of the discussion | Consensus facilitation | Business Support consensus facilitator |
+| 3 | Facilitated discussion | Consensus facilitation, Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Business Support consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
 | 4 | Handling of conflicts of interest raised | Conflict of interest handling (Product Team), Conflict-of-interest rule setting (Management Team) | Consensus facilitator (Product Team), Governance rules steward (Management Team) |
 | 5 | Recording of the decision by the team<br>*Gap:* Only Business Support has a decision-log capability; where other teams record decisions is not modelled. | Team decision log | Business Support consensus steward |
-| 6 | Check of remaining steps when deadlocked<br>*Gap:* Proposal. | Escalation readiness guidance | Consensus facilitator |
+| 6 | Check of remaining steps when deadlocked<br>*Gap:* Proposal. | Escalation readiness guidance | Business Support consensus facilitator |
 
 ### Supporting an escalation to the Management Team
 
@@ -947,8 +947,8 @@ Gives the Management Team the history of which steps were taken on an escalated 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Escalation by the team | Deadlock escalation (Product Team), Escalation to Management (Technical Team), Escalation to Management Team | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward |
-| 2 | Management Team's enquiry to Business Support<br>*Gap:* How the enquiry reaches Business Support is not defined. | Escalated deadlock resolution (Management Team), Escalation process history | Chief executive officer (CEO) (Management Team), Consensus facilitator |
-| 3 | Report of the process history<br>*Gap:* Format of the process history and the consent needed to share it are not decided. | Escalation process history | Consensus facilitator, Conflict coach |
+| 2 | Management Team's enquiry to Business Support<br>*Gap:* How the enquiry reaches Business Support is not defined. | Escalated deadlock resolution (Management Team), Escalation process history | Chief executive officer (CEO) (Management Team), Business Support consensus facilitator |
+| 3 | Report of the process history<br>*Gap:* Format of the process history and the consent needed to share it are not decided. | Escalation process history | Business Support consensus facilitator, Conflict coach |
 | 4 | Offer of conflict coaching if not yet tried<br>*Gap:* Whether the Management Team may send an issue back for conflict coaching is not recorded. | Conflict coaching | Conflict coach |
 | 5 | Decision by the Management Team<br>*Gap:* Management Team's step; outside this domain. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
 
@@ -2167,7 +2167,7 @@ Takes a member's unmet TMLU commitment through direct discussion, renegotiation,
 | 1 | Direct discussion within the team | TMLU review | Business Support TMLU record keeper |
 | 2 | Renegotiation of the commitment | TMLU negotiation, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
 | 3 | Conflict coaching over the unfulfilled commitment | Conflict coaching suitability check, Conflict coaching | Conflict coach |
-| 4 | Escalation to the Management Team | Escalation to Management Team, Unresolved issue handover, Escalation process history, Escalated deadlock resolution (Management Team) | Business Support consensus steward, Consensus facilitator, Chief executive officer (CEO) (Management Team) |
+| 4 | Escalation to the Management Team | Escalation to Management Team, Unresolved issue handover, Escalation process history, Escalated deadlock resolution (Management Team) | Business Support consensus steward, Business Support consensus facilitator, Chief executive officer (CEO) (Management Team) |
 | 5 | Recording of the outcome in the TMLU record | TMLU record keeping | Business Support TMLU record keeper |
 
 ### Making a team decision by consensus
@@ -2183,7 +2183,7 @@ Takes a matter the Business Support Team must decide collectively from proposal 
 | --- | --- | --- | --- |
 | 1 | Framing of the proposal | Consensus decision-making | Business Support consensus steward |
 | 2 | Declaration of conflicts of interest and check against the code of conduct<br>*Gap:* No Business Support capability names applying the code of conduct and conflict-of-interest rule inside the team (the Management Team has code-of-conduct-application for itself). | Code of conduct stewardship (Management Team), Conflict-of-interest rule setting (Management Team) | Business Support consensus steward, Governance rules steward (Management Team) |
-| 3 | Consensus discussion, facilitated on request | Consensus decision-making, Consensus facilitation | Business Support consensus steward, Consensus facilitator |
+| 3 | Consensus discussion, facilitated on request | Consensus decision-making, Consensus facilitation | Business Support consensus steward, Business Support consensus facilitator |
 | 4 | Recording of the decision | Team decision log | Business Support consensus steward |
 
 ### Escalating an unresolved team issue
@@ -2198,8 +2198,8 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Recognition that consensus has failed | Consensus decision-making, Escalation readiness guidance | Business Support consensus steward, Consensus facilitator |
-| 2 | Hand-over of the issue with the steps already taken | Escalation to Management Team, Unresolved issue handover, Escalation process history | Business Support consensus steward, Consensus facilitator |
+| 1 | Recognition that consensus has failed | Consensus decision-making, Escalation readiness guidance | Business Support consensus steward, Business Support consensus facilitator |
+| 2 | Hand-over of the issue with the steps already taken | Escalation to Management Team, Unresolved issue handover, Escalation process history | Business Support consensus steward, Business Support consensus facilitator |
 | 3 | Resolution by the Management Team | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
 | 4 | Recording and application of the resolution | Team decision log | Business Support consensus steward |
 

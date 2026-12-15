@@ -1,0 +1,8 @@
+# tech-talent-development: 4 roles, 2 flagged
+
+| Id | Kind (1-5) | Source | Proposal |
+| --- | --- | --- | --- |
+| `tech:role/mentor` | 5 | The role's accountable capabilities (External training and certification, Member transfer handover) in `ontologies/technical/domain-models/capability-map.md`; the description names neither | Old: "Responsibility for guiding a developing member's skill growth against their development plan, largely through real experiments worked on together." New: "Responsibility for guiding a developing member's skill growth against their development plan, largely through real experiments worked on together, arranging outside training where mentoring does not cover a skill, and handing over the member's skills and development needs when they move to another team." |
+| `tech:role/capability-assessor` | 5 | The role's accountable capabilities (Technical skills framework, Learning effectiveness review, Readiness review) in `capability-map.md`; readiness findings sit with this role (Technical `decisions-steward-survey.md`, Talent Development 3); the description names none of them | Old: "Responsibility for assessing the capabilities of new hires and developing members against the team's skills framework and turning each assessment into a development plan." New: "Responsibility for keeping the team's skills framework, assessing the capabilities of new hires and developing members against it, turning each assessment into a development plan, judging readiness to advance or transfer, and reviewing whether learning works." |
+
+No other findings: I consent to the rest.

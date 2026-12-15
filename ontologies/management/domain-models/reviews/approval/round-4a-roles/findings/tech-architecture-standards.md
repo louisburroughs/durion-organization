@@ -1,0 +1,8 @@
+# tech-architecture-standards: 5 roles, 2 flagged
+
+| Id | Kind (1-5) | Source | Proposal |
+| --- | --- | --- | --- |
+| `tech:role/sourcing-analyst` | 5 | `ontologies/technical/domain-models/capability-map.md`, Standard billing integration: accountable role is Component maintainer, Sourcing analyst only contributes. Shared vendor selection and Licence clearance record keeping (same file) are accountable here but not described. | Old: "Responsibility for build-or-buy recommendations on technical components, including the sourcing and integration of the one standard billing service." New: "Responsibility for build-or-buy recommendations on technical components, the vendor and licence assessments behind them, the recommended vendor for components every product depends on, and the sourcing of the one standard billing service." |
+| `tech:role/reference-architect` | 5 | `ontologies/technical/domain-models/capability-map.md`, Technical risk reporting (accountable: Reference architect) and Decision input to standards: neither is covered by the description. | Old: "Responsibility for the reference architectures and patterns the Technical Team offers for adoption, and for the ADR method that records and links architecture decisions to the business decisions they implement." New: "Responsibility for the reference architectures and patterns the Technical Team offers for adoption, for the ADR method that records and links architecture decisions to the business decisions they implement, and for reporting the technical risk those decisions show to the Management Team." |
+
+No other findings: I consent to the rest.

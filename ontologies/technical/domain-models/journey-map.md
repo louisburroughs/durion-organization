@@ -1901,10 +1901,10 @@ Settles a disagreement or shortfall over a member's TMLU commitments within the 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Raising of the shortfall in the team | TMLU review, Progress tracking | TMLU steward, Work coordinator |
-| 2 | Team attempt to resolve by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 2 | Team attempt to resolve by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 | 3 | Conflict coaching on request<br>*Gap:* Conflict coaching content is never recorded in the repository or the team's records. | Conflict coaching suitability check (Business Support Team), Conflict coaching (Business Support Team) | Conflict coach (Business Support Team) |
 | 4 | Revision and recording of the TMLU | TMLU negotiation, TMLU record keeping | TMLU steward |
-| 5 | Escalation if unresolved | Escalation to Management, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 5 | Escalation if unresolved | Escalation to Management, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 
 ### Making a team decision by consensus
 
@@ -1919,7 +1919,7 @@ Takes a question the Technical Team must decide collectively from being raised t
 | --- | --- | --- | --- |
 | 1 | Framing of the question | Consensus decision-making | Consensus facilitator |
 | 2 | Declaration of interests | Conduct and conflict-of-interest application, Conflict-of-interest rule setting (Management Team) | Consensus facilitator |
-| 3 | Deliberation and consent<br>*Gap:* The consensus method itself (for example consent-based) is not decided for the Technical Team. | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 3 | Deliberation and consent<br>*Gap:* The consensus method itself (for example consent-based) is not decided for the Technical Team. | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 | 4 | Recording of the decision | Team decision record keeping | Consensus facilitator, TMLU steward |
 | 5 | Carrying out of the decision in team plans | Team work planning, Work coordination | Work coordinator |
 
@@ -1934,7 +1934,7 @@ Takes an issue the Technical Team cannot resolve by consensus to the Management 
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 1 | Confirmation that consensus has failed | Consensus decision-making, Escalation readiness guidance (Business Support Team) | Consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 | 2 | Preparation of the escalation | Escalation to Management, Escalation process history (Business Support Team) | Consensus facilitator |
 | 3 | Decision by the Management Team<br>*Gap:* The CEO is accountable for the escalated deadlock resolution process and the outcome stays the Management Team's (R-20). The Management consensus facilitator receives and records the escalated matter and the Governance rules steward contributes the reserved-matter check (R-12, fourth open register, 11 December 2026). Management consults Coaching & Advice on steps already taken before it decides. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team), Governance rules steward (Management Team), Management Team consensus facilitator (Management Team) |
 | 4 | Recording and carrying out of the Management Team's decision | Team decision record keeping, Team work planning, Escalation to Management | Consensus facilitator, Work coordinator |

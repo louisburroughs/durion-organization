@@ -1747,7 +1747,7 @@ Takes a matter the team must decide from being raised to a recorded consensus de
 | --- | --- | --- | --- |
 | 1 | Framing of the matter, including whether it is within the team's authority<br>*Gap:* No team constitution yet formalizes the team's authority (domain map open question 6). | Consensus decision-making, Reserved authority definition (Management Team) | Consensus facilitator, Team governance liaison |
 | 2 | Check for conflicts of interest | Conflict of interest handling | Consensus facilitator |
-| 3 | Deliberation and decision by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Consensus facilitator (Business Support Team) |
+| 3 | Deliberation and decision by consensus | Consensus decision-making, Consensus facilitation (Business Support Team) | Consensus facilitator, Business Support consensus facilitator (Business Support Team) |
 | 4 | Recording of the decision | Team decision record | Consensus facilitator |
 
 ### Resolving a disagreement between members
