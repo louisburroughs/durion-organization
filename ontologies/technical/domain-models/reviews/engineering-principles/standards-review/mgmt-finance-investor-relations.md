@@ -141,3 +141,37 @@ The two changes fit together, and I can live with both or with a merged wording.
   *Proposal:* add "and Durion's own accounting policies govern its books and financial statements" to the clause. If that is adopted, I would drop my EP-DOM-08 change, because the clause would protect the same interest.
   - Builds on: `accounting-policy-maintenance.md`.
   - Needs agreement from: `mgmt-risk-compliance` and `mgmt-shared-operations`.
+
+## Round 3
+
+**In short.** I consent to Shared Operations' merged set, or stand aside where a point is outside my domain. I have no objection open. My position hasn't changed.
+
+### Shared Operations' merged set (`mgmt-shared-operations.md`, Round 2)
+
+| Section | My answer | Note |
+|---|---|---|
+| 1. EP-AI-08 | Stand aside | I can live with both versions: approve later, or approve now with the Product Teams line binding only once `pt-product-ontology` agrees. |
+| 2. EP-OPS-10 | Stand aside | I can live with both versions of the interim wording: Shared Operations' "a recorded decision of the product's team", or Strategy & Governance's "the sign-off binds once its role is agreed". The legal hold is covered either by Risk & Compliance's change or by the general clause. A hold on finance records follows R-27, and both versions fit it. |
+| 3. EP-ARC-04 (merged wording) | Stand aside, and I can live with it | Nothing in it touches money, billing or the books. |
+| 4. Changes proposed by one member | Consent | Every member answered "can live with" on my changes to EP-ARC-10 and EP-DOM-08, so both stand as worded in round 1. On EP-DOM-06, the records owner's agreement is still needed; I don't block on it. |
+| 5. Conditions on the approval (general clause, start date and transition rule with P1, P2) | Consent | I can also live with Risk & Compliance's wider clause, which adds the risk appetite and the report to Enterprise risk. I support its condition that a transition plan never excuses a gap in a legal obligation, a legal hold or a Business Support policy. |
+
+### My proposal: add accounting policy to the general clause
+
+No member answered it in round 2. It is an alternative to my EP-DOM-08 change, not a condition. I am satisfied with either of these outcomes:
+
+- **(a)** The general clause adds "and Durion's own accounting policies govern its books and financial statements", and my EP-DOM-08 change is dropped.
+- **(b)** The clause stays as it is, and my EP-DOM-08 change is kept.
+
+What I would object to is neither: EP-DOM-08 approved as written, with no clause. That breaks hard constraint 1 above (`accounting-policy-maintenance.md`, open questions 1 and 4). No member has proposed it.
+
+### Position
+
+| | |
+|---|---|
+| previous | consent with change on EP-ARC-10 and EP-DOM-08; stand aside on points outside my domain |
+| updated | unchanged; the accounting-policy clause is accepted as an alternative to the EP-DOM-08 change |
+| new_evidence | none |
+| constraint_check | Hard constraints 1 to 3 still hold under both (a) and (b). |
+
+**Still to send to the steward, not an objection:** where the payment platform account sits for customers' own payments. Its answer would change a capability's owner, and Shared Operations supports sending it.
