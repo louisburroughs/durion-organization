@@ -1,0 +1,190 @@
+---
+id: tech:review/engineering-principles/delivery
+status: draft
+owner: tech:domain/delivery-practices-tooling
+---
+# Delivery, quality and operations: proposed engineering principles
+
+These principles say how a product answers its callers when something fails, how its contracts and tests are kept honest, and how it is run, logged and patched once it is live. They are **Proposals** of the Delivery Practices & Tooling domain: guidance until Management's Standards subdomain approves them, binding after (The Board, 15 December 2026).
+
+Three terms used throughout. A **caller** is any person, screen, service or AI agent that sends a request to a product. A **contract** is the published description of what a product accepts and answers. A **pipeline** is the automated set of checks a change must pass before it is merged or released.
+
+## EP-OPS-01 Classify a failure by what the caller must do next
+
+**Principle.** Sort every refusal by the caller's next step: a problem with who the caller is or what they may do; a collision with the record being changed (its identity, version or stage in its life); or, by default, a request a documented rule refuses. One condition gets one answer, whichever way the caller reached it, and that answer is decided where the condition is defined, not at each place it is raised.
+
+**Why.** When each part of a product picks its own answer for the same kind of failure, callers cannot tell "try again after re-reading" from "change your request", and contract tests disagree. Deciding at each place the failure is raised lets two routes give two answers.
+
+**Technical Team.** Publish the classification as a short decision test with worked examples. Provide a pipeline check that each documented refusal has exactly one answer. Review new refusal kinds against the test.
+
+**Product Teams.** Apply the test to every refusal the product can give, attach the answer to the condition itself, and record any deliberate exception in the product's contract with its reason.
+
+**Applies to.** `tech:subdomain/api-documentation-contract-tooling`, `tech:capability/api-documentation-standards`, `tech:capability/standards-check-definition`, `tech:capability/contract-compatibility-checking`, `pt:capability/contract-definition`.
+
+## EP-OPS-02 Every failure answer has one shared shape
+
+**Principle.** Every failure answer carries the same fields: a stable machine-readable code, a human message, the status, the time and a correlation id. Itemised detail (field errors, named conflicts, the reasons a rule refused) goes in named, shared fields of that one shape, never in a body of a service's own. Callers act on codes and on identifiers they may already see, never on the message text.
+
+**Why.** A per-service failure body breaks every client and validator that expects the common shape. Clients that read message text break when wording changes, and free text can carry data the caller should not see.
+
+**Technical Team.** Keep the shared shape as a reference contract and change it only by amending that one contract. Provide a check that every failure answer in a generated contract uses it.
+
+**Product Teams.** Use the shared shape for every failure. Add a new itemised field by proposing an amendment, not by inventing a body. Document each item code where the product's contract lives.
+
+**Applies to.** `tech:capability/api-documentation-standards`, `tech:capability/contract-compatibility-checking`, `tech:capability/documentation-and-permissions-checks`, `pt:capability/contract-definition`.
+
+## EP-OPS-03 "Not here yet" is not "not there"
+
+**Principle.** When a product cannot tell whether a record is missing or simply has not reached it yet, or when an outside source it depends on gives no usable answer, it says "unavailable, retry after this long" with a code naming what is pending. It never reports absence it cannot prove. An answer the source did give, however thin, is reported as that answer.
+
+**Why.** A copy of data that arrives later is never known to be complete. Answering "does not exist" from it tells callers to give up on records that will appear in seconds.
+
+**Technical Team.** Include the rule and its one narrow exception pattern (a permanent "nothing linked to you" state on a read about the caller themself) in the reference patterns. Show it in contract examples.
+
+**Product Teams.** Where the product reads data it receives later from another product or an outside source, give the "retry after" answer and a code, and keep "not found" for what the product can prove.
+
+**Applies to.** `tech:capability/api-documentation-standards`, `tech:capability/reliability-practice-guidance`, `pt:capability/contract-definition`.
+
+## EP-OPS-04 No failure leaves a product unhandled
+
+**Principle.** Every service has a shared last-resort handler that turns any unexpected failure into the common failure shape, with a generic message and a correlation id, and logs the full detail under that id. Server faults are never reported as the caller's fault, and values the caller sent are never echoed back. A build check, not memory, makes sure the handler is present.
+
+**Why.** Unhandled failures come back as bare, identical errors that take hours to trace. A copy of the handler in each service drifts. Echoing input can leak data.
+
+**Technical Team.** Provide the last-resort handler as a reusable component and a pipeline check that fails a service without it. Publish the mapping from storage-rule failures (duplicate, missing value, broken reference) to the classification of EP-OPS-01.
+
+**Product Teams.** Use the shared handler; keep the product's own specific mappings in front of it. Do not switch the check off outside tests.
+
+**Applies to.** `tech:subdomain/ci-cd-practices-pipeline-tooling`, `tech:capability/pipeline-tooling-provision`, `tech:capability/standards-check-definition`, `pt:capability/delivery-pipeline-operation`.
+
+## EP-OPS-05 One correlation id follows a request everywhere
+
+**Principle.** Every request carries a correlation id: the caller's own if it sent one, otherwise one the product makes. The id comes back in the answer and the failure body and appears on every log line and trace the request causes.
+
+**Why.** Without one shared id, tying a user's complaint to the logs of several services is guesswork. With it, an incident that took hours takes minutes.
+
+**Technical Team.** Make correlation part of the observability reference pattern and of the monitoring tooling it provides. Check for the id in the failure shape and the log format.
+
+**Product Teams.** Pass the id on to every service and outside call the product makes, and quote it in incident records.
+
+**Applies to.** `tech:subdomain/reliability-observability-practices`, `tech:capability/observability-pattern-design`, `tech:capability/monitoring-tooling-provision`, `pt:capability/reliability-monitoring`, `pt:capability/incident-response`.
+
+## EP-OPS-06 An API description is a complete contract, generated from the code
+
+**Principle.** Every operation a product publishes has a short title, a stable unique name, the permission it needs, every input described with its format and limits and an example, and every answer it can give. Its description is enough on its own for a person or an AI agent to call it correctly: what it does, when to use it and when not, what must already be true, what inputs it needs, what else it changes, and how to recover from each refusal. The description is generated from the code, never written by hand, and the pipeline rejects one that is incomplete.
+
+**Why.** A thin description makes agents pick the wrong operation and leaves people reading code. A hand-written description describes a contract the code does not have and is lost at the next generation. An operation with no stated permission cannot be safely offered as an agent tool.
+
+**Technical Team.** Maintain the documentation standard with a template and examples, the generator, and the pipeline check. Refuse to put an operation with no stated permission into a tool catalog. Score description quality where the catalog is published. *Needs agreement from `tech-ai-agent-engineering` on what the tool catalog requires.*
+
+**Product Teams.** Document each operation in the code to the standard, publish the generated description with the change that alters the contract, and fix check failures before merging. Describe asynchronous messages in a versioned contract of their own.
+
+**Applies to.** `tech:subdomain/api-documentation-contract-tooling`, `tech:capability/api-documentation-standards`, `tech:capability/openapi-specification-generation`, `tech:capability/documentation-and-permissions-checks`, `tech:capability/mcp-tool-catalog-generation`, `tech:capability/mcp-catalog-refresh`, `pt:capability/mcp-catalog-generation`, `pt:capability/permissions-catalog-maintenance`.
+
+## EP-OPS-07 Tests are bound to the real contract
+
+**Principle.** Test data is declared as the real type it stands for, so a field that does not exist, or a missing required field, fails before the test runs. Every public method that calls another service has at least one test that checks the full call: which operation, which address, every argument in order, and that values the user typed are safely encoded.
+
+**Why.** Test data with made-up fields passes against things that do not exist, so the test gives false confidence and misses real changes to the contract. An unchecked argument list lets a reordered argument slip through unnoticed.
+
+**Technical Team.** Provide test helpers and generated test-data builders from the published contracts, and a pipeline rule that flags untyped test data. Add the rule to the review checklist it publishes.
+
+**Product Teams.** Type all test data against the generated contract types, re-check test data when the contract changes, and treat a missing call test for a new public method as a blocking review finding.
+
+**Applies to.** `tech:subdomain/ci-cd-practices-pipeline-tooling`, `tech:capability/pipeline-tooling-provision`, `tech:capability/contract-compatibility-checking`, `pt:capability/automated-testing`.
+
+## EP-OPS-08 A test counts only if it is shown to fail
+
+**Principle.** Every guard, branch, refusal or fix a change adds has a test that has been seen to fail when that change is reverted, and the change records that this was checked. Both sides of every split are tested, including the refused side. Tests of ordering or "still waiting" behaviour use answers that arrive later, not at once. Tests of what users read use the real, shipped text.
+
+**Why.** An audit found half of deliberate breakages passed the whole test suite, and one test asserted a bug as intended. Tests that answer instantly can never reach a "waiting" guard, and tests against a pasted copy of the text check nothing users see.
+
+**Technical Team.** Provide a reusable revert-and-rerun ("mutation check") tool for each kind of stack it supports, and demonstrate it. Put load-bearing tests on its review checklist.
+
+**Product Teams.** Run the revert check for every guard and every review fix, say so in the change description, and treat a missing load-bearing test as blocking.
+
+**Applies to.** `tech:subdomain/ci-cd-practices-pipeline-tooling`, `tech:capability/pipeline-tooling-provision`, `pt:capability/automated-testing`.
+
+## EP-OPS-09 Log meaningful events; control cost downstream, not at the source
+
+**Principle.** Live environments log operationally meaningful events (state changes, outside calls, business events, each with its correlation id) at the normal level, in a structured, machine-readable format. Detailed debug logging is never a standing setting there, and noisy third-party components are capped at warnings. Log cost is managed in the log pipeline (shorter keeping for routine lines, sampling, a volume budget per service), never by sampling security or audit logs, and a service over budget gets its logging fixed rather than silenced. The last test environment before live logs the same way as live.
+
+**Why.** Turning logging down at the source loses the lead-up to a failure for good. Standing debug logs cost a lot, bury the signal and can leak data. Without structure, sampling and tiered keeping cannot be done.
+
+**Technical Team.** Publish the level baseline per kind of environment, the structured format, and log-pipeline patterns for tiers, sampling and budgets. Provide a pipeline check that fails standing debug settings or unstructured output in live configuration.
+
+**Product Teams.** Set the baseline in every live environment, keep security, audit, start-up and designed health warnings at their levels, and review high-volume lines against the budget. How long logs are kept, and what may never be logged, follow Business Support's privacy and security policies and the records rules as they are.
+
+**Applies to.** `tech:subdomain/reliability-observability-practices`, `tech:capability/observability-pattern-design`, `tech:capability/monitoring-tooling-provision`, `tech:capability/observability-pattern-adoption`, `pt:capability/reliability-monitoring`.
+
+## EP-OPS-10 In an incident, act first and review after
+
+**Principle.** During a live incident, the person on call may temporarily raise the detail of one named component's logging, in any environment, without asking first. The change cannot outlive a restart, is noted on the incident record, is undone when the investigation ends and is reviewed afterwards. A standing change finer than the baseline needs a recorded sign-off. Logging whose extra detail could only be data barred from logs cannot be raised at all.
+
+**Why.** Approval gates slow incident response. Temporary settings that become permanent are how debug logging leaks into live. Some detail is never safe to write, so the safeguard must be in the code, not in people's memory.
+
+**Technical Team.** Include temporary elevation, its record and its review in the incident practice guidance. Provide a way to fix chosen components at a level no setting can raise.
+
+**Product Teams.** Use elevation only for an incident or investigation, record and revert it, review it in the post-incident review, and list the components whose logging is held down.
+
+**Applies to.** `tech:capability/incident-practice-guidance`, `tech:capability/monitoring-tooling-provision`, `pt:capability/incident-response`, `pt:capability/post-incident-review`.
+
+## EP-OPS-11 Automated operations act inside a safety contract
+
+**Principle.** Automated operational changes (clean-up, resizing, restarts, pre-loading caches) may run without human approval only if each one is checked first, held to a health test, watched for a settling period, reverted automatically to the last known-good setting if the test fails, then barred from repeating on that target for a while; a failed revert freezes the environment. Every action leaves a machine-readable after-action record, people are told only of anomalies, and changes that are hard to undo stay recommendations for a person to carry out. Recovery data is deleted only after a restore from what remains has been shown to work.
+
+**Why.** Running each environment by hand does not grow with the number of customers, and approval queues bring that toil back. Safety comes from automatic checks and reverts, and evidence comes from the records.
+
+**Technical Team.** Publish the action contract and the after-action record format as reference patterns, demonstrate them in its sandboxes, and provide tooling that writes and summarises the records. It runs nothing in production.
+
+**Product Teams.** Run their own automated operations inside this contract, rehearse each action in a test environment first, and keep the records with their operations evidence.
+
+**Applies to.** `tech:capability/reliability-practice-guidance`, `tech:capability/release-and-roll-back-practice`, `tech:capability/backup-and-recovery-practice`, `tech:capability/agent-action-trail-tooling`, `tech:capability/agent-action-observability`, `pt:capability/delivery-pipeline-operation`, `pt:capability/release-deployment`.
+
+## EP-OPS-12 Save money only inside a stated readiness target
+
+**Principle.** A product may scale down when quiet only against a stated, measured readiness target (for example, how fast it must be back to full capacity when demand returns). When the target is missed, cost gives way to readiness automatically, never the reverse. Operating decisions read versioned, named measures rather than raw data, are written without reference to a particular hosting platform, and read operational data only, never customers' business records. Measures broken down per customer are kept to a bounded number.
+
+**Why.** Running at peak size all day wastes money, and saving money without a limit puts the first busy minutes at risk. Decisions tied to raw data or one platform break when either changes. Operations tooling that reads business data widens who can see it.
+
+**Technical Team.** Include readiness targets, versioned measures and platform-neutral policies in the reliability and capacity guidance, with a worked example.
+
+**Product Teams.** State the readiness target, check it before enabling any scale-down, and report savings and target misses together.
+
+**Applies to.** `tech:capability/capacity-planning-practice`, `tech:capability/reliability-practice-guidance`, `tech:capability/monitoring-tooling-provision`, `pt:capability/reliability-monitoring`.
+
+## EP-OPS-13 Fix a vulnerable component once, where its version is managed
+
+**Principle.** A known vulnerability in a third-party component is a finding about the whole product, not the part the scanner named. Fix it at the highest place that sets the version: first upgrade whatever brings the component in, then one central override, and a local change only for a component one part alone uses. All parts share one version. Every override states why it exists and when it goes, and is removed once the upstream version catches up; a pipeline check enforces both.
+
+**Why.** Fixing each part separately creates many copies of one fix and parts on different versions. An override that outlives its reason becomes a downgrade. Often the upstream fix already exists and nobody was told.
+
+**Technical Team.** Provide the dependency-watch tooling: automatic update requests, grouped; findings filed per component, not per part; and a check for stale overrides and local shadows of a shared version.
+
+**Product Teams.** Turn on the tooling, take the upstream upgrade first, keep overrides central and annotated, and remove stale ones when they upgrade.
+
+**Applies to.** `tech:capability/dependency-watch-tooling`, `tech:capability/pipeline-tooling-provision`, `pt:capability/delivery-pipeline-operation`; it works with `bss:capability/vulnerability-tracking`.
+
+## EP-OPS-14 A breaking upgrade is planned work, and exceptions expire
+
+**Principle.** When the only fix is a breaking upgrade, take the nearest safe release now, open dedicated upgrade work aimed at the current major line, and record a temporary exception for what remains. Each exception states a reason someone else can check, the work that removes it, and an expiry that is shorter the more severe the finding; it is tied to the affected version, and renewing it is a new decision. The most severe findings, and serious ones reachable from outside without logging in, get no exception: they get the upgrade first.
+
+**Why.** Breaking upgrades done inside a quick fix get poor review. Exceptions with no date are forgotten. Landing on an already outdated line means paying for the move twice.
+
+**Technical Team.** Provide an exceptions file format and a pipeline check that fails on an expired exception or one with a missing field. *Needs agreement from `bss-data-management-security`: the severity limits, the expiry periods and who may accept a remaining risk are security policy.*
+
+**Product Teams.** Follow the order above, keep exceptions in the shared file, and plan the upgrade work in their own backlog.
+
+**Applies to.** `tech:capability/dependency-watch-tooling`, `tech:capability/release-and-roll-back-practice`, `pt:capability/delivery-pipeline-operation`; it works with `bss:capability/vulnerability-tracking`.
+
+## EP-OPS-15 Agents act unasked only on routine, rule-given steps
+
+**Principle.** An AI agent working the delivery queue applies, without asking, the fixes a written rule gives it, and lets the pipeline prove them. It stops and asks before a breaking upgrade, before a change whose scope it cannot show, and before accepting any risk.
+
+**Why.** Agents stall, or each make their own choice, when no written rule answers a recurring question. Risk acceptance and breaking changes need a person's judgement.
+
+**Technical Team.** Write each delivery rule so that it says which steps an agent may take alone and where it must stop, and record agent actions in the action trail. *Needs agreement from `tech-ai-agent-engineering`.*
+
+**Product Teams.** Give agents that work on their product only the delivery rules that state these limits, and answer agent stops promptly.
+
+**Applies to.** `tech:subdomain/automation-agent-tooling`, `tech:capability/dependency-watch-tooling`, `tech:capability/agent-action-trail-tooling`.
