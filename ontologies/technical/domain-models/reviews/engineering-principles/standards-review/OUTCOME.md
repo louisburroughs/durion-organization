@@ -33,11 +33,12 @@ This is a **proposal**. Approval also needs the CTO's agreement (Management doma
    - **EP-ARC-10:** customers' collected money never passes through Durion's accounts. The billing service's setup and data stay in Revenue collection & billing operations (Finance).
    - **EP-DOM-08:** Finance's change is replaced by the general clause below, which now names Durion's accounting policies.
 3. **Conditions on the approval:**
-   - **General clause in each theme policy:** legal obligations, legal holds, Business Support's security and privacy policies, and Durion's own accounting policies for its books and financial statements prevail over these rules.
+   - **General clause in each theme policy:** legal obligations, legal holds, Business Support's security and privacy policies, and Durion's own accounting policies for its books and financial statements prevail over these rules; no rule allows a risk above the risk appetite the board of directors has approved, and each exception that leaves a risk is reported to Enterprise risk (the CTO's change).
    - **Start date and transition rule:**
      - The outcome a principle states binds from the start date, and a team meets it its own way.
      - The use of a Technical Team deliverable not yet published binds from its publication (Shared Operations P1).
      - The transition never excuses a gap in a legal or Business Support policy duty.
+     - Parts already built when a principle is approved are brought into line by a dated plan in the team's own backlog. A gap the plan lists is not a breach before the plan's date. Standards is told of the plan and does not approve it (round 3; restored at the CTO's request).
    - **Publication:** the approved set is published as version 1 through standards publication and versioning. A change to one principle makes a new version (P2).
 4. **How they enter the catalog and graph (form C):**
    - six policy entries in the Technical catalog, one per theme, each principle a numbered rule;
@@ -45,7 +46,7 @@ This is a **proposal**. Approval also needs the CTO's agreement (Management doma
 
 ## For The Board
 
-- **The CTO agent's agreement.** It is asked next.
+- **The CTO agent agrees** with the two changes above (`durion-cto.md`), and asks that Knowledge Engineering agree how the graph links each principle to its theme policy and capabilities before the apply.
 - **EP-OPS-10's interim wording:**
   - Shared Operations: until the sign-off role is agreed, the product's team signs off as a recorded team decision.
   - Strategy & Governance: the sign-off duty binds once its role is agreed.
