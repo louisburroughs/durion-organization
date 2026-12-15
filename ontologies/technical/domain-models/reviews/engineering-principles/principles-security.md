@@ -5,7 +5,7 @@ owner: tech:domain/architecture-standards
 ---
 # Security, identity, access and data protection: proposed engineering principles
 
-These principles say how a product proves who is calling, decides what the caller may do, and keeps sensitive data where it belongs. They are proposed standards of the Technical Team, guidance until the Management Team's Standards subdomain approves them. They **apply** Business Support's security and privacy policies, which bind as they are; where a principle and one of those policies differ, the policy wins and the difference is listed under "Cross-team points" at the end.
+These principles say how a product proves who is calling, decides what the caller may do, and keeps sensitive data where it belongs. They are proposed standards of the Technical Team, guidance until the Management Team's Standards subdomain approves them. They **apply** Business Support's security and privacy policies, which bind as they are; where a principle and one of those policies differ, the policy wins and the difference is listed under "Points left open" at the end. A **customer** is one organization a product serves, whose data is kept apart from every other customer's (some systems call it a tenant).
 
 Three words are used in a narrow sense here. A **permission** is the right to call one operation. An **access bundle** is a named set of permissions that together let a person do one whole task (the tool designs in this repository call it an access capability). An **access role** is a named set of access bundles that is granted to people; it is not a role in this repository's role maps.
 
