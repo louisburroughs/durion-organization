@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/product-team-innovation-intake"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source form and workflow platform takes in Product Teams' innovations; it is an offer, never a gate, and Durion adds its own intake rules."
 
 operations:
   - id: "tech:operation/product-team-innovation-intake/record-innovation-received"

@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): writing capabilities and specifications is distinctive core behaviour, built in Durion's ontology repository with AI assistance and human approval."
 
 operations:
   - id: "pt:operation/capability-and-specification-writing/propose-capability-record"

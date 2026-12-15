@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/ai-agent-standards-proposal"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform holds the drafts and proposals; Durion adds its own proposal template and hand-over to Standards. No new subscription."
 
 operations:
   - id: "tech:operation/ai-agent-standards-proposal/propose-agent-requirements-draft"

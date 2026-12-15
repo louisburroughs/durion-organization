@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/decision-input-to-standards"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform carries the input; Durion adds the link from decisions to standards proposals in its own systems. No new subscription."
 
 operations:
   - id: "tech:operation/decision-input-to-standards/issue-decision-input"

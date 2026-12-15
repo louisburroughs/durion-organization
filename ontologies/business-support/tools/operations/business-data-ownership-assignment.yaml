@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/business-data-ownership-assignment"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source data catalog platform, run by Durion, and record owners in it; a full-featured hosted catalog would hold Durion's core data-governance records and add a subscription."
 
 operations:
   - id: "bss:operation/business-data-ownership-assignment/propose-ownership"

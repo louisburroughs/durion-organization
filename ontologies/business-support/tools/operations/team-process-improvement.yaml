@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/team-process-improvement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): improvement items are ordinary work items; the open-source work-planning platform used for team work planning covers them with no extra subscription."
 
 operations:
   - id: "bss:operation/team-process-improvement/read-process-measures"

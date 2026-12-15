@@ -19,8 +19,8 @@ mode: "ai-led-human-approved"
 mode_secondary: ["deterministic"]
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Component sourcing has not yet proposed one for this capability (open-register pt-048)."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the team's own check is a small rule check of a piece against Business Support's published guidance, built with AI assistance. Any advertising-law question goes to Legal as a service request for an outside expert; Durion holds the expert's rule and its source, never its own reading."
 
 operations:
   - id: "pt:operation/marketing-material-compliance-check/propose-compliance-check-result"

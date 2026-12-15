@@ -13,8 +13,8 @@ contract: "tech:catalog/contract/development-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the same open-source forms and workflow platform as the rest of the talent development workspace, holding plans and the two acceptances; the plan's content and AI drafting are added in Durion's own systems."
 
 operations:
   - id: "tech:operation/development-planning/propose-development-plan"

@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/complaint-route-signposting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed from manual, because a deterministic lookup of published routes is a page read, not a human task. Use an open-source documentation or publishing platform that Durion runs, holding the routes the Management Team has decided; nothing about any person is stored."
 
 operations:
   - id: "bss:operation/complaint-route-signposting/read-complaint-routes"

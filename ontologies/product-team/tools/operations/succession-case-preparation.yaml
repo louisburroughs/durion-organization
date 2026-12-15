@@ -21,7 +21,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): assembling a succession case is distinctive AI-assisted work and a small piece; Durion builds it, reading the shared open-source platform's records."
 
 operations:
   - id: "pt:operation/succession-case-preparation/propose-succession-case"

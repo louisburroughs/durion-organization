@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/supplier-invoice-processing"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): invoice capture, matching and approval are payables functions of the open-source accounting platform Durion runs, with AI extraction and checks against team budgets added in Durion's own systems."
 
 operations:
   - id: "mgmt:operation/supplier-invoice-processing/record-supplier-invoice"

@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/regulatory-filings-and-inspections"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source calendar, workflow and records platform for the compliance obligations and filings application and add the filing and inspection tracking in Durion's own systems; any legal judgement on a filing comes from Business Support Legal or outside experts."
 
 operations:
   - id: "mgmt:operation/regulatory-filings-and-inspections/propose-filing"

@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/account-expansion"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): core domain, so adopt an open-source customer-relationship platform and add the expansion rules in Durion's own systems, rather than a full-featured SaaS that would hold customer account data."
 
 operations:
   - id: "pt:operation/account-expansion/record-expansion-opportunity"

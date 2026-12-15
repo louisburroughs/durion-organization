@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/data-loss-recovery-support"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security incident record."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): record the help given in the open-source incident and case-management platform Durion runs for security incidents; the Product Team owns the loss and the restore, so no separate tool is needed."
 
 operations:
   - id: "bss:operation/data-loss-recovery-support/record-loss-establishment"

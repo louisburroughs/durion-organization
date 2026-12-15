@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; export, sanctions and trade rules need legal judgement and shift often, so an outside trade-law expert advises, instructed through Business Support Legal."
 
 operations:
   - id: "bss:operation/trade-compliance-advice/hand-over-trade-question"

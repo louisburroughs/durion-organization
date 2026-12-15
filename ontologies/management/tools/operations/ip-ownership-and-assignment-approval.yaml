@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/ip-ownership-and-assignment-approval"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the approval step runs on the shared open-source workflow platform; the one IP record stays in Business Support's Intellectual property support, and ownership and assignment advice comes from an outside expert instructed through Legal."
 
 operations:
   - id: "mgmt:operation/ip-ownership-and-assignment-approval/read-ip-assignment-decision"

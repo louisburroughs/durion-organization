@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/bundle-indexing-and-competency-testing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source graph store and query engine run the competency queries and indexes; Durion adds its own queries and expected answers."
 
 operations:
   - id: "pt:operation/bundle-indexing-and-competency-testing/publish-indexes"

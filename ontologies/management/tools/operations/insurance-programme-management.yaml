@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an insurance broker or advisor, an outside expert, places and reviews the cover; Durion keeps the policies and renewal dates in the risk register application, and the hand-over moves the work, not the duty."
 
 operations:
   - id: "mgmt:operation/insurance-programme-management/hand-over-claim-notification"

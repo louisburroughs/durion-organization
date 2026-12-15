@@ -14,8 +14,8 @@ contract: "mgmt:catalog/contract/corporate-vendor-management"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the vendor records and performance reviews sit on the same open-source procurement platform Durion runs for corporate purchasing, with review rules added in Durion's own systems; no separate subscription."
 
 operations:
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-relationship"

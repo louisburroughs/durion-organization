@@ -14,7 +14,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: identity lifecycle (joiner, mover, leaver) workflow, within the identity and device administration product."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): exception class, identity and access management, where security threats move fast; the joiner and leaver workflow is the identity lifecycle of the identity product Business Support's Identity and access management uses. Needs an exit plan and exportable account records."
 
 operations:
   - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-signal"

@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/analytics-data-use-guidance"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and knowledge-base platform, which Durion runs, serves the approved guidance and answers questions from it; the data-use requirements themselves come from Data Management & Security's published policies, not from the tool."
 
 operations:
   - id: "bss:operation/analytics-data-use-guidance/read-data-use-guidance"

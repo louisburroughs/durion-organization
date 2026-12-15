@@ -20,7 +20,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): human-only; coaching, then the founders, then the board of directors are conversations. Ordinary tools and the team's decision records are enough."
 
 operations:
   - id: "mgmt:operation/own-deadlock-handling/record-deadlock"

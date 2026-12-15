@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/product-handover"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the mode is AI-assisted, not human-only, so a record tool helps; an open-source records and workflow platform holds the hand-over checklist and record, with Durion's rules added in its own systems. Volume is low, so the platform is shared with the other succession tools."
 
 operations:
   - id: "pt:operation/product-handover/propose-product-handover-material"

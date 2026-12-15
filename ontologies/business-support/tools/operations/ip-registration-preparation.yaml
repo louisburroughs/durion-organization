@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an intellectual property record."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; preparing a registration application needs intellectual property legal expertise, supplied by an outside lawyer instructed through Business Support Legal; the result is kept in the IP record."
 
 operations:
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-instruction"

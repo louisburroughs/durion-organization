@@ -18,7 +18,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the stop and resume rules sit in the standard billing service (specialist-service class, recorded decision), which signals each product's billing integration; the in-app customer message is built in the product, not here."
 
 operations:
   - id: "mgmt:operation/non-payment-service-stop/record-service-stop"

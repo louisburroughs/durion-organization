@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/agent-requirements-drafting"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed to build; drafting requirements from Durion's models and catalog is distinctive behaviour in a core domain and cheap to build with AI assistance, and a full-featured SaaS would hold Durion's specification content and add a subscription."
 
 operations:
   - id: "tech:operation/agent-requirements-drafting/record-agent-requirements-draft"

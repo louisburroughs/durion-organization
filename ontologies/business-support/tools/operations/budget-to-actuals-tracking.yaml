@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/budget-to-actuals-tracking"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a deterministic comparison in a supporting domain; an open-source reporting or budgeting platform fed from the accounting export fits, with the data kept in Durion's hands and no new subscription."
 
 operations:
   - id: "bss:operation/budget-to-actuals-tracking/record-budget-comparison"

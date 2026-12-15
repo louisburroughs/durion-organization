@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/sandbox-upkeep"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): upkeep (patching, cleanup, expiry) runs on open-source infrastructure automation tooling with Durion's own schedules and rules added; it shares the platform used for provisioning."
 
 operations:
   - id: "tech:operation/sandbox-upkeep/issue-sandbox-update"

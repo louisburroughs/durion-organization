@@ -11,7 +11,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: not_decided
-realization_note: ""
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). eligibility checking is set by federal law and shifts; outside employment counsel, instructed through Business Support Legal, sets the procedure, people use the government's own service, and Durion keeps the record in its people platform."
 
 operations:
   - id: "mgmt:operation/employment-eligibility-verification/request-eligibility-verification"

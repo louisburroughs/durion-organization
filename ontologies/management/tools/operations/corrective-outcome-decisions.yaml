@@ -11,7 +11,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a human-only decision; people decide, and the outcome is recorded in the complaint case platform, so no component of its own."
 
 operations:
   - id: "mgmt:operation/corrective-outcome-decisions/record-corrective-outcome"

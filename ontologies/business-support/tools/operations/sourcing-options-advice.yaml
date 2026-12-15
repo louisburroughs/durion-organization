@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/sourcing-options-advice"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): generic advice work, so an open-source request-desk platform is adopted and Durion adds the sourcing-options logic in its own systems; no full-featured SaaS subscription."
 
 operations:
   - id: "bss:operation/sourcing-options-advice/issue-sourcing-options"

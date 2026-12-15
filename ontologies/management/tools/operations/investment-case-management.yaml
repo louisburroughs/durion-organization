@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/investment-case-management"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source case and workflow platform for investment cases and build Durion's own case structure and portfolio rules on top; the portfolio data stays in Durion's hands."
 
 operations:
   - id: "mgmt:operation/investment-case-management/read-investment-case"

@@ -21,8 +21,8 @@ contract: "tech:catalog/contract/component-inventory-tooling"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source component and software-bill-of-materials tooling platform; Durion keeps the inventory data and adds its own records. Licence to be checked against the pre-cleared list."
 
 operations:
   - id: "tech:operation/component-inventory-tooling/publish-inventory-tooling"

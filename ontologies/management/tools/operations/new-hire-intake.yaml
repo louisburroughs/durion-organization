@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/new-hire-intake"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking and onboarding, within or beside a human-resources information system."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source onboarding and workflow platform, or the onboarding part of the open-source human-resources platform, with Durion's own steps added."
 
 operations:
   - id: "mgmt:operation/new-hire-intake/record-selected-hire"

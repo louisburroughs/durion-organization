@@ -16,8 +16,8 @@ contract: "tech:catalog/contract/readiness-review"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a review against published criteria with a recorded outcome is workflow and records, so it runs on the open-source workflow platform of the talent development workspace, with the review's checks added in Durion's systems."
 
 operations:
   - id: "tech:operation/readiness-review/record-mentoring-evidence"

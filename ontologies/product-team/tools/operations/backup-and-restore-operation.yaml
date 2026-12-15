@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/backup-and-restore-operation"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source backup and restore tooling run in the product's own environment, so the data stays in the team's hands; the team's schedules and checks are added on top."
 
 operations:
   - id: "pt:operation/backup-and-restore-operation/record-backup"

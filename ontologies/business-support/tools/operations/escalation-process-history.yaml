@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/escalation-process-history"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed from buy. It only answers whether a step took place, never its content, so an open-source ticket or case-tracking platform that Durion runs, with Durion's own thin query on top, is enough; a full-featured hosted product would add a subscription and hold sensitive process records outside Durion's hands."
 
 operations:
   - id: "bss:operation/escalation-process-history/check-conflict-coaching-took-place"

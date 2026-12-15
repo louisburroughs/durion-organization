@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/feature-implementation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's code repository and delivery pipeline."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source code repository and development platform holds the code; any hosted AI coding model needs an approved data-handling entry (criterion 7) or a model run in the team's environment."
 
 operations:
   - id: "pt:operation/feature-implementation/propose-feature-change"

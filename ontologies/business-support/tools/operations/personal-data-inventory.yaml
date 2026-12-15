@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/personal-data-inventory"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the inventory is built on the data catalog, so it uses the same open-source catalog platform Durion runs; it records kinds of personal data and jurisdictions and decides nothing, so no legal judgement is built in, and the data stays in Durion's hands."
 
 operations:
   - id: "bss:operation/personal-data-inventory/record-inventory-entry"

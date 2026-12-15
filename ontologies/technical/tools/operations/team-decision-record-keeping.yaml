@@ -21,8 +21,8 @@ contract: "tech:catalog/contract/team-decision-record-keeping"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source document or records platform that Durion runs keeps dated decision records; plain record-keeping needs no building from nothing."
 
 operations:
   - id: "tech:operation/team-decision-record-keeping/record-team-decision"

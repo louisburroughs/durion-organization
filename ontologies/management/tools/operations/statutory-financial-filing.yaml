@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): statutory filings carry duties set by law that may change, so the outside tax and accounting firm prepares and files them, instructed through Legal where needed; Durion keeps the hand-over and the filed result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/statutory-financial-filing/hand-over-filing-instruction"

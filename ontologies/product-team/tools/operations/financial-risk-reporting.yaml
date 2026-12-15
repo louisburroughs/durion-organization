@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/financial-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the same open-source reporting platform as the team budget application, with Durion's own risk measures added on top; no separate subscription is needed."
 
 operations:
   - id: "pt:operation/financial-risk-reporting/propose-financial-risk-report"

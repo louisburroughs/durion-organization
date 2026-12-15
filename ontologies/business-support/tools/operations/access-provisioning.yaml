@@ -14,7 +14,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: identity and access management (role-based provisioning with an approval workflow for exceptions)."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): identity and access management is in the specialist-service class (fast-moving security threats), so a full-featured hosted identity product is a normal choice; it needs an exit plan, exportable identity data and a check against Business Support's privacy policies."
 
 operations:
   - id: "bss:operation/access-provisioning/check-standard-access"

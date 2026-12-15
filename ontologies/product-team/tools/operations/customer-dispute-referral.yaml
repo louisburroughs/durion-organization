@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/customer-dispute-referral"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the referral is a case hand-over, not legal judgement (the referred-to function judges), so an open-source case and workflow feature of the same customer platform carries it."
 
 operations:
   - id: "pt:operation/customer-dispute-referral/check-dispute-signals"

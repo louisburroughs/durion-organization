@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/component-maintenance-and-release"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source package and component registry platform with open-source build and release tooling, run by Durion, with its own versioning and release rules added; no new subscription."
 
 operations:
   - id: "tech:operation/component-maintenance-and-release/propose-component-release"

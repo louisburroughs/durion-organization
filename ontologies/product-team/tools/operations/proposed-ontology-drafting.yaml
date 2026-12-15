@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a venture proposal workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): drafting a product ontology is Durion's core, distinctive behaviour and no platform does it; Durion builds it, on the same open-source workspace as the venture proposal."
 
 operations:
   - id: "pt:operation/proposed-ontology-drafting/propose-ontology-outline"

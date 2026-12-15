@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/signing-authority-register"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep the register in the open-source records platform Durion runs and add the signer-and-limit lookup in its own systems; a hosted product would own core governance data."
 
 operations:
   - id: "mgmt:operation/signing-authority-register/check-signing-authority"

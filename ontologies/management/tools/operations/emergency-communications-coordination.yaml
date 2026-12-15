@@ -16,8 +16,8 @@ contract: "mgmt:catalog/contract/emergency-communications-coordination"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): buy a thin messaging and notification platform that reaches people out of band when Durion's own systems may be down, and build the contact lists and message templates on top; a self-run platform would fail with the systems it must reach around."
 
 operations:
   - id: "mgmt:operation/emergency-communications-coordination/propose-emergency-messages"

@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/leave-administration"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the leave module of the open-source human-resources platform, with Durion's rules added; leave law varies by state and any rule from the law comes from outside experts."
 
 operations:
   - id: "mgmt:operation/leave-administration/record-leave"

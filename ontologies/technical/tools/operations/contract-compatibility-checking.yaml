@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/contract-compatibility-checking"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source specification comparison tools run in the pipeline; Durion adds its own compatibility rules and reporting."
 
 operations:
   - id: "tech:operation/contract-compatibility-checking/publish-compatibility-check"

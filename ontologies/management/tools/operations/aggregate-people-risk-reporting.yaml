@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/aggregate-people-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): aggregate signals for enterprise risk are Durion's own distinctive view and must never expose individual data; built in Durion's systems on the people record, with no added subscription."
 
 operations:
   - id: "mgmt:operation/aggregate-people-risk-reporting/propose-people-risk-report"

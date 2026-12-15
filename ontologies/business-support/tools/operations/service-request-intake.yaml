@@ -21,8 +21,8 @@ contract: "bss:catalog/contract/service-request-intake"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source request desk platform that Durion runs, the usual outcome for a supporting domain; it would otherwise hold Business Support's request records inside a vendor and add a subscription."
 
 operations:
   - id: "bss:operation/service-request-intake/record-service-request"

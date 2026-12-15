@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small allocation record inside the team register, distinctive to Durion's profit-participation rules; AI-assisted building costs less than adapting a platform, and no legal judgement is involved."
 
 operations:
   - id: "pt:operation/r-d-fund-allocation/propose-r-d-commitment"

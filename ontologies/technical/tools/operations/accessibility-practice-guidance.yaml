@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/accessibility-practice-guidance"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform (versioned, searchable) with Durion's own guidance templates and approval flow added in Durion's systems; no new subscription and no core data held by a vendor."
 
 operations:
   - id: "tech:operation/accessibility-practice-guidance/propose-accessibility-practice"

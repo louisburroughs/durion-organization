@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the permissions catalog follows the product's own contracts and is the source for the MCP catalog; it is not an identity service, so identity and access management SaaS does not apply."
 
 operations:
   - id: "pt:operation/permissions-catalog-maintenance/propose-permissions-change"

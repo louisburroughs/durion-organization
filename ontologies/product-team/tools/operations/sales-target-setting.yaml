@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/sales-target-setting"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small draft-and-agree record of targets and measures with AI-modelled scenarios; cheaper to build with AI assistance than to adapt a platform."
 
 operations:
   - id: "pt:operation/sales-target-setting/propose-sales-targets"

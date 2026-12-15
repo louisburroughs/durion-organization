@@ -21,7 +21,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a TMLU review is a periodic conversation that turns on human judgement; people do it with ordinary tools and update the TMLU record store afterwards."
 
 operations:
   - id: "pt:operation/tmlu-review/read-review-status"

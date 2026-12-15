@@ -16,7 +16,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual; declaring an emergency is human-only, rare and urgent, and people use ordinary channels, with the declaration recorded afterwards in the risk register application."
 
 operations:
   - id: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"

@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/semantic-model-registration"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source RDF graph store holds the registered models and Durion adds the registration rules in its own systems; the building team keeps governing its model; no subscription."
 
 operations:
   - id: "tech:operation/semantic-model-registration/record-model-registration"

@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/customer-terms-negotiation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source customer platform holds the negotiation record; Durion adds the check of terms against plans and prices. Any term outside the standard terms goes to Legal and the Management Team, never to Durion's own reading of the law."
 
 operations:
   - id: "pt:operation/customer-terms-negotiation/check-terms-against-plans-and-prices"

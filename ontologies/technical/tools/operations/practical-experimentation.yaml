@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/practical-experimentation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): experiments run in Durion's sandboxes and are recorded on an open-source work-tracking platform adapted with Durion's own fields, rather than a register built from nothing."
 
 operations:
   - id: "tech:operation/practical-experimentation/propose-experiment"

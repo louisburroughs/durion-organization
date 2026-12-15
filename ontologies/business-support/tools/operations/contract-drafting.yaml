@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; drafting a contract is legal judgement, done by an outside legal expert instructed through Business Support Legal, who keeps the hand-over and the result."
 
 operations:
   - id: "bss:operation/contract-drafting/hand-over-drafting-instruction"

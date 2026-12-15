@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/observability-pattern-design"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation and publishing platform holds the patterns; the observability designs themselves are Durion's content, added in its own systems. No new subscription."
 
 operations:
   - id: "tech:operation/observability-pattern-design/propose-observability-pattern"

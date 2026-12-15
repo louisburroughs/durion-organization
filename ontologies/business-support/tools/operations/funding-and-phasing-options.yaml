@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/funding-and-phasing-options"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open_source. An AI-assisted option-drafting step on the open-source data and reporting platform that Durion runs for the team budget application; Durion adds the option logic. Nothing here needs a full-featured SaaS or another subscription."
 
 operations:
   - id: "bss:operation/funding-and-phasing-options/propose-alternatives"

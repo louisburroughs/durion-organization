@@ -10,8 +10,8 @@ contract: "tech:catalog/contract/new-hire-onboarding"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): onboarding is a checklist workflow, so it runs on the open-source workflow platform of the talent development workspace; employment paperwork and access are other teams' work and are reached through their interfaces."
 
 operations:
   - id: "tech:operation/new-hire-onboarding/record-handover-received"

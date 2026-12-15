@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/purchase-requirements-definition"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): drafting requirements and a request is intake and templating, so an open-source form engine and request-desk platform is adopted and Durion adds the drafting behaviour; building the whole thing is not needed."
 
 operations:
   - id: "bss:operation/purchase-requirements-definition/issue-purchase-requirements-drafts"

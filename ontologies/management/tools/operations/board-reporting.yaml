@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/board-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a board reporting application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source reporting and document platform and add the board pack's content and sources in Durion's own systems; a hosted board-portal product would hold core governance data and add a subscription."
 
 operations:
   - id: "mgmt:operation/board-reporting/read-board-decision"

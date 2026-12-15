@@ -49,7 +49,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small record of the stuck matter, the facilitation tried and the Management Team's answer, kept on the team register Durion builds; adapting a platform would cost more than this piece."
 
 operations:
   - id: "pt:operation/deadlock-escalation/propose-escalation"

@@ -21,8 +21,8 @@ contract: "bss:catalog/contract/hiring-under-corporate-procedures"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (the hiring team's readiness check, hand-over to intake and hire outcome)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source applicant-tracking or workflow platform that Durion runs and extends for the readiness check, hand-over and hire outcome keeps applicant data in Durion's hands and avoids a full SaaS subscription; employment-law judgement stays with the Management Team's Employment and Legal."
 
 operations:
   - id: "bss:operation/hiring-under-corporate-procedures/check-hire-readiness"

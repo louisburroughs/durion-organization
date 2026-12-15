@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/retention-risk-review"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): reading engagement and advancement signals into a review is Durion-specific and handles sensitive data; built in Durion's systems at today's AI-assisted cost, with no added subscription."
 
 operations:
   - id: "mgmt:operation/retention-risk-review/propose-retention-risk-review"

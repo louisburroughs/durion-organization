@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): identifying and updating legal obligations needs legal judgement, so outside legal expertise does it, instructed through Business Support Legal; Durion publishes the result through its publishing application and keeps each rule's source, jurisdiction and review trigger."
 
 operations:
   - id: "mgmt:operation/obligations-register-publication/hand-over-identification-request"

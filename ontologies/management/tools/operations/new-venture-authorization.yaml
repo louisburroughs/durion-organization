@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/new-venture-authorization"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): run the authorization on the shared open-source case and workflow platform used for investment cases, adding Durion's own authorization rules."
 
 operations:
   - id: "mgmt:operation/new-venture-authorization/read-venture-decision"

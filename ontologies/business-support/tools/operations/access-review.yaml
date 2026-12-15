@@ -14,7 +14,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): identity and access management is in the specialist-service class, so the access-review function of the same hosted identity product is a normal choice; it needs an exit plan and exportable review records."
 
 operations:
   - id: "bss:operation/access-review/list-access-held"

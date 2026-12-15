@@ -21,8 +21,8 @@ contract: "tech:catalog/contract/shared-model-fault-notification"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the notice is a plain rule over the registry's open-source store and an open-source messaging or notification component, with Durion adding the rule; no subscription."
 
 operations:
   - id: "tech:operation/shared-model-fault-notification/issue-fault-warning"

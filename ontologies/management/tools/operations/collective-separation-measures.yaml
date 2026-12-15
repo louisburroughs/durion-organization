@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/collective-separation-measures"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: hiring and employment application."
+realization: provider_handover
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): collective separations carry notice and other duties set by employment law, which may differ by state; outside employment counsel advises, instructed through Business Support Legal, and people run the measures. The graph's provider is in-house, so see the notes file."
 
 operations:
   - id: "mgmt:operation/collective-separation-measures/record-measure-plan"

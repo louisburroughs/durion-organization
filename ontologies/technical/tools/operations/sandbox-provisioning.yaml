@@ -11,8 +11,8 @@ contract: "tech:catalog/contract/sandbox-provisioning"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source infrastructure-as-code and container platforms create environments on demand; Durion adds its own templates and limits."
 
 operations:
   - id: "tech:operation/sandbox-provisioning/issue-sandbox"

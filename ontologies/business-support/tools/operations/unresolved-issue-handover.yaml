@@ -17,7 +17,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual. The capability is human-only: the coach sends a fixed message that an unsettled collective issue exists, with nothing that was said, so no component is needed."
 
 operations:
   - id: "bss:operation/unresolved-issue-handover/hand-over-unresolved-issue"

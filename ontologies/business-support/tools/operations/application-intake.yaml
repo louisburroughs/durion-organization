@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/application-intake"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (application intake, including submissions from a recruiting partner)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the intake side of the same open-source applicant tracking platform, including submissions from a recruiting partner; applicants' personal data stays in a platform Durion runs."
 
 operations:
   - id: "bss:operation/application-intake/record-application"

@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/feedback-collection-and-consolidation"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source form and feedback platform collects the input; Durion adds the autonomous consolidation in its own systems."
 
 operations:
   - id: "pt:operation/feedback-collection-and-consolidation/record-feedback"

@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/term-sheet-negotiation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): negotiation is human judgement and rare; people do it with ordinary tools and financing counsel (instructed separately) advises on terms. The agreed terms are filed in the shared document store."
 
 operations:
   - id: "mgmt:operation/term-sheet-negotiation/propose-term-comparison"

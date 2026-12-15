@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/team-hiring-within-procedures"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (the hiring team's readiness check and hand-over to intake)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a readiness check and hand-over to intake over applicant data; an open-source applicant-tracking or workflow platform that Durion runs keeps personal data in Durion's hands, with the procedure checks added in its own systems. Legal judgement on employment law stays with Employment & separation and outside experts."
 
 operations:
   - id: "mgmt:operation/team-hiring-within-procedures/request-partner-search"

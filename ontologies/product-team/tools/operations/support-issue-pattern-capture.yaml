@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/support-issue-pattern-capture"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): spotting patterns in tickets and linking them to ontology concepts feeds the roadmap and is distinctive; Durion builds it over the open-source desk's data."
 
 operations:
   - id: "pt:operation/support-issue-pattern-capture/record-pattern"

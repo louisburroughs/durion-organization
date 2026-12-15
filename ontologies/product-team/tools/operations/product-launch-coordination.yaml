@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/product-launch-coordination"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source work planning and checklist platform tracks readiness; Durion adds the launch review draft and the rule that only people confirm readiness."
 
 operations:
   - id: "pt:operation/product-launch-coordination/record-launch"

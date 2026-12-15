@@ -29,8 +29,8 @@ contract: "pt:catalog/contract/team-risk-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "A proposal, not a decision to buy (open register, pt-038, FINAL-SET.md): buy, as use of the one enterprise risk register application proposed for Enterprise risk, not a separate Product Team purchase; if that application is not bought, build in the team register Durion builds. Conditions: the key-person input stays aggregates only; Data Management & Security reviews the personal-data flags before any product is chosen; nothing reaches Enterprise risk until the team has agreed the report by consensus and nobody outside the team approves it; no member is named; no AI agent records the team's consensus; the product records the report and does not assess, rank or treat risks for the team; it must hold a draft the team owns apart from Enterprise risk's register. The product, price and vendor are for build-or-buy-evaluation."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): build the team's draft report on the team register Durion builds, so the team owns its draft apart from Enterprise risk's register, and send the agreed report to Enterprise risk through whatever that subdomain runs; a separate bought product would add a subscription for a small piece. Conditions kept from open register pt-038: the key-person input stays aggregates only; Data Management and Security reviews the personal-data flags; nothing reaches Enterprise risk until the team has agreed the report by consensus and nobody outside the team approves it; no member is named; no AI agent records the team's consensus; the tool records the report and does not assess, rank or treat risks for the team."
 
 operations:
   - id: "pt:operation/team-risk-reporting/list-team-risk-inputs"

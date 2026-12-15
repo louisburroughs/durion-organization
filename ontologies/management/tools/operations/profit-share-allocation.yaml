@@ -20,7 +20,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): human-only decision by consensus, rare (a few times a year); the result is recorded in the team's decision records and paid out through payroll."
 
 operations:
   - id: "mgmt:operation/profit-share-allocation/read-allocation-status"

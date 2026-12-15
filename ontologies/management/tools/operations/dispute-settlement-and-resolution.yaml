@@ -12,7 +12,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a disputes and claims matter register."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual; the decision to settle is human-only judgement within delegated limits, and the outcome is recorded in the disputes and claims matter register, which needs no separate tool here."
 
 operations:
   - id: "mgmt:operation/dispute-settlement-and-resolution/record-settlement-decision"

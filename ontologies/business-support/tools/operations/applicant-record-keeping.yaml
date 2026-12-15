@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/applicant-record-keeping"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (candidate record and audit trail)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source applicant tracking platform that Durion runs, so the applicant record and its audit trail stay in Durion's hands (no full-featured SaaS holding candidate data); Durion adds the retention and screening-record behaviour in its own systems."
 
 operations:
   - id: "bss:operation/applicant-record-keeping/record-screening-step"

@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/tax-assessment-handling"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization: not_decided
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). answering a tax assessment needs tax-law judgement, so the outside tax firm advises and responds, instructed through Legal where needed; Durion records the notice, the deadline and the result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/tax-assessment-handling/propose-assessment-supply"

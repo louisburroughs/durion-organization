@@ -14,8 +14,8 @@ contract: "mgmt:catalog/contract/corporate-purchasing"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the corporation's purchase orders and approvals are core data of its own operations, so an open-source procurement and workflow platform Durion runs, with the buying limits and hand-off for payment added in Durion's own systems; avoids a procurement SaaS subscription."
 
 operations:
   - id: "mgmt:operation/corporate-purchasing/propose-purchase-order"

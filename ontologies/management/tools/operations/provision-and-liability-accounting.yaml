@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/provision-and-liability-accounting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): provisions and liabilities are ledger entries with supporting estimates, handled in the open-source accounting platform Durion runs; legal estimates come from counsel and are recorded, not judged here."
 
 operations:
   - id: "mgmt:operation/provision-and-liability-accounting/propose-provision"

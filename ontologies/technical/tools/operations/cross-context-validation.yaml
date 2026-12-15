@@ -16,7 +16,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): testing an innovation in contexts other than its origin is distinctive Durion behaviour, built in Durion's own sandboxes (running on open-source test and environment tooling) at today's AI-assisted cost."
 
 operations:
   - id: "tech:operation/cross-context-validation/propose-validation-result"

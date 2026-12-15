@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/governance-report-handling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the same open-source case-management platform as complaint intake, with Durion's own separation of reports about Governance added; data stays in Durion's hands."
 
 operations:
   - id: "mgmt:operation/governance-report-handling/record-report-received"

@@ -12,7 +12,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept build; it is a small deterministic calculation over Durion's own revenue data, cheap to build with AI assistance and not worth adapting a platform or adding a subscription."
 
 operations:
   - id: "mgmt:operation/revenue-concentration-monitoring/record-concentration-thresholds"

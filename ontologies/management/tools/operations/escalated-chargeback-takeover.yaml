@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/escalated-chargeback-takeover"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a disputes and claims matter register."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source case and records platform for the disputes and claims matter register and add the takeover rules in Durion's own systems; the card processing itself stays with the billing provider, a separate specialist service."
 
 operations:
   - id: "mgmt:operation/escalated-chargeback-takeover/propose-takeover"

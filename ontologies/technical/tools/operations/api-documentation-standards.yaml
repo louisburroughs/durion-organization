@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/api-documentation-standards"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation publishing platform holds the standard; a hosted publishing SaaS in a core domain adds a subscription with no compliance reason."
 
 operations:
   - id: "tech:operation/api-documentation-standards/propose-api-documentation-standards-revision"

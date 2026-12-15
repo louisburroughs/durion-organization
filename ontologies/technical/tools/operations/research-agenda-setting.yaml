@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/research-agenda-setting"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the agenda is a ranked list of topics, which an open-source work-tracking platform holds; a custom register is not worth building."
 
 operations:
   - id: "tech:operation/research-agenda-setting/list-candidate-topics"

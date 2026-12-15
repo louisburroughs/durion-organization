@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/budget-tracking"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a supporting domain, so the default is an open-source budgeting or ledger platform that Durion runs, with the team's budget limits and profit-share links added in Durion's own systems; a full-featured budgeting SaaS would be one more subscription holding the team's own financial data."
 
 operations:
   - id: "tech:operation/budget-tracking/record-spend-against-budget"

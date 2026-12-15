@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/ambiguity-detection"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed to build; finding ambiguities in Durion's own documents is the domain-agent method that sets Durion apart, and a SaaS would see catalog content and add a subscription."
 
 operations:
   - id: "tech:operation/ambiguity-detection/propose-ambiguity-detection-method"

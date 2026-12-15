@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/pay-and-reward-decisions"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: hiring and employment application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): checking decisions against Durion's published pay rates is distinctive, small and deterministic; built in Durion's systems on the people record, with no added subscription."
 
 operations:
   - id: "mgmt:operation/pay-and-reward-decisions/check-pay-within-published-rates"

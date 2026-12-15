@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/team-spend-reporting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): spend against each team's budget is a deterministic report over ledger data; building it on the accounting platform's data costs little with AI-assisted building and avoids another platform."
 
 operations:
   - id: "mgmt:operation/team-spend-reporting/issue-spend-report"

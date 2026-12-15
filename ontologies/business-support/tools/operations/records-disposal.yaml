@@ -14,7 +14,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a legal hold register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep build; a small deterministic check of the retention schedule and legal holds, run on top of Durion's own hold register, and cheap to build with AI assistance. It must reach records wherever held."
 
 operations:
   - id: "bss:operation/records-disposal/check-disposal-allowed"

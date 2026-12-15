@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/service-standards-alignment"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): checking a service against the approved standards uses the open-source request-desk platform Durion runs, with the alignment checks added in Durion's own systems; no new subscription."
 
 operations:
   - id: "mgmt:operation/service-standards-alignment/check-agreement-against-standards"

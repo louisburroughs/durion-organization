@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/revenue-and-cost-forecasting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source analytics and forecasting library or platform inside the team budget application, with Durion's own assumptions and review steps added; a forecasting SaaS would add a subscription and hold core financial data."
 
 operations:
   - id: "pt:operation/revenue-and-cost-forecasting/propose-forecast"

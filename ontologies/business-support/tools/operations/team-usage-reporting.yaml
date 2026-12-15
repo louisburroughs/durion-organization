@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/team-usage-reporting"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small deterministic report over Durion's own usage records, shown transparently to each team; cheap to build with AI assistance, so no subscription is needed."
 
 operations:
   - id: "bss:operation/team-usage-reporting/issue-usage-report"

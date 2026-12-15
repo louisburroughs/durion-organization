@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/budget-tracking-and-variance"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source budgeting, reporting or analytics platform, run by Durion and fed from the accounting system, with the variance rules added in Durion's own systems; a full-featured finance SaaS would add a subscription and hold the team's budget data."
 
 operations:
   - id: "pt:operation/budget-tracking-and-variance/record-budget-comparison"

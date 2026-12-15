@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/account-health-monitoring"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the health signals come from the product's own usage and ontology data and are distinctive behaviour; building a small autonomous monitor is cheap with AI-assisted building and avoids a subscription."
 
 operations:
   - id: "pt:operation/account-health-monitoring/record-account-health"

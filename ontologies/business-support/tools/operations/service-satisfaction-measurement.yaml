@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/service-satisfaction-measurement"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): use an open-source form and survey engine, or the request desk's own rating step, with Durion's analysis added on top; no separate subscription."
 
 operations:
   - id: "bss:operation/service-satisfaction-measurement/request-satisfaction-answer"

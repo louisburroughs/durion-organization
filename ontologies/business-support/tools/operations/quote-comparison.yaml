@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/quote-comparison"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the like-for-like comparison is a small, distinctive piece of logic that AI-assisted building covers cheaply; intake of the quotes comes from the shared open-source request desk, so no extra subscription is added."
 
 operations:
   - id: "bss:operation/quote-comparison/issue-quote-comparison"

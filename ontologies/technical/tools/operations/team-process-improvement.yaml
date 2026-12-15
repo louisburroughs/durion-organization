@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/team-process-improvement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): improvement items live on the same open-source work-tracking or wiki platform that Durion runs for team planning; no separate subscription is justified."
 
 operations:
   - id: "tech:operation/team-process-improvement/list-process-measurements"

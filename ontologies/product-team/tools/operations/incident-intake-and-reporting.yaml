@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/incident-intake-and-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): intake and reporting are ticketing work that an open-source support desk does; a full-featured SaaS desk would hold core customer data and add a subscription."
 
 operations:
   - id: "pt:operation/incident-intake-and-reporting/propose-incident-report"

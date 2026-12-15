@@ -27,8 +27,8 @@ contract: "pt:catalog/contract/member-selection-and-hiring"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (vacancy, candidates, interviews, hand-over)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source applicant-tracking platform for vacancy, candidates and interviews and add Durion's hiring steps on top; applicant records are personal data, so the data stays in Durion's hands and Business Support's privacy policies apply, and a full-featured hosted product would add a subscription for a supporting capability."
 
 operations:
   - id: "pt:operation/member-selection-and-hiring/check-selection-readiness"

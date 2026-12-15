@@ -14,8 +14,8 @@ contract: "bss:catalog/contract/security-policy-and-standards"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish policies and standards through the shared open-source publishing platform Durion runs, with version history and Durion's own approval record."
 
 operations:
   - id: "bss:operation/security-policy-and-standards/propose-security-policy"

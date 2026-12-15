@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/monitoring-tooling-provision"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source monitoring and telemetry stack that teams run themselves; Durion supplies the configuration and provisioning on top."
 
 operations:
   - id: "tech:operation/monitoring-tooling-provision/propose-monitoring-tooling-version"

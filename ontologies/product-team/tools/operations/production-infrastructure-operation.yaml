@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/production-infrastructure-operation"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source infrastructure-as-code and orchestration tooling, so the team keeps its configuration; the hosting itself is bought as ordinary infrastructure, not as a workflow SaaS."
 
 operations:
   - id: "pt:operation/production-infrastructure-operation/propose-production-change"

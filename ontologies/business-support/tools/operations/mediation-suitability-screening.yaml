@@ -19,7 +19,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual. The check is the Conflict coach's own judgement in a confidential conversation and the capability is human-only; whether any record is kept is open, and until then no tool is needed."
 
 operations:
   - id: "bss:operation/mediation-suitability-screening/record-kind-of-matter"

@@ -24,7 +24,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): build. Explaining results in plain words for a team is distinctive Durion behaviour and a small AI-assisted piece on top of the P&L view; a hosted model, if used, needs an approved data-handling entry (criterion 7). Approved by the analyst before it reaches the team."
 
 operations:
   - id: "bss:operation/product-results-explanation/propose-results-explanation"

@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/corporate-performance-measurement"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a board reporting application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source reporting and dashboard platform and add Durion's measures and calculations in its own systems; deterministic work that a hosted product would only duplicate."
 
 operations:
   - id: "mgmt:operation/corporate-performance-measurement/propose-measure"

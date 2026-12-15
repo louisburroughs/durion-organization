@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, product-specific sequence of closing and deleting a customer's environment, cheap to build with AI-assisted tools and calling the team's existing infrastructure tooling; adapting a platform would cost more."
 
 operations:
   - id: "pt:operation/customer-environment-closure/propose-environment-closure"

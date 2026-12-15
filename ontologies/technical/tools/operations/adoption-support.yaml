@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/adoption-support"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source request-tracking platform handles adopter questions; building a register from nothing costs more than adapting one, and Durion adds its own adoption records on top."
 
 operations:
   - id: "tech:operation/adoption-support/record-demonstration"

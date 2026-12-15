@@ -10,8 +10,8 @@ contract: "tech:catalog/contract/external-training-and-certification"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): requests, approvals and certification records are ordinary workflow, so they run on the open-source workflow platform of the talent development workspace; buying the training itself is Business Support's service, not a tool here."
 
 operations:
   - id: "tech:operation/external-training-and-certification/propose-training-arrangement"

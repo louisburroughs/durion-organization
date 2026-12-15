@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/executive-decision-list"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep the list in the shared open-source documentation platform with a change history; a short list of decisions needs no hosted product."
 
 operations:
   - id: "mgmt:operation/executive-decision-list/check-matter"

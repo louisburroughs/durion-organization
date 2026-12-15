@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/disclosure-policy"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish the policy from the shared open-source documentation platform; securities and disclosure-law advice comes from an outside expert through Legal and is not built into Durion's systems."
 
 operations:
   - id: "mgmt:operation/disclosure-policy/propose-policy-change"

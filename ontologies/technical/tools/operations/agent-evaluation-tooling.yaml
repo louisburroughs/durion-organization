@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/agent-evaluation-tooling"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source evaluation harness that Durion runs, and add Durion's own test sets, scoring rules and human-approval step on top; no need for a hosted evaluation subscription."
 
 operations:
   - id: "tech:operation/agent-evaluation-tooling/propose-agent-evaluation-tooling"

@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a legal hold register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep build; the hold register is a small record that must reach every holder of records (product data, mail, chat, agent logs), is Durion's distinctive rule set and is cheap to build with AI assistance. The decision to place a hold stays with Legal, Disputes and claims, or Compliance."
 
 operations:
   - id: "bss:operation/legal-hold-handling/check-legal-hold"

@@ -21,7 +21,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small generator tied to Durion's own MCP catalog format, which no platform covers; cheap to build with AI assistance and it runs in the open-source pipeline."
 
 operations:
   - id: "tech:operation/mcp-catalog-refresh/publish-refresh-step"

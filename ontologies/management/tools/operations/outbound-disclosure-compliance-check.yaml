@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept build as a small distinctive check on Durion's own outbound disclosures that applies rules from the published obligations register; the rules and their changes come from outside legal expertise through Business Support Legal, never from Durion's own reading of the law."
 
 operations:
   - id: "mgmt:operation/outbound-disclosure-compliance-check/propose-check-result"

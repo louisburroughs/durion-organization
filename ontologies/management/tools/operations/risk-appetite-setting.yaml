@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/risk-appetite-setting"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Use of the publishing application proposed for the delegated limits. Realization buy unconfirmed: not yet reviewed by Component sourcing (CONFIRMATIONS.md point 23)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish the appetite statement from the shared open-source documentation platform and link it to the risk register Risk & Compliance keeps; no separate subscription."
 
 operations:
   - id: "mgmt:operation/risk-appetite-setting/propose-risk-appetite"

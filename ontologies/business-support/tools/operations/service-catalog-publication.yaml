@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/service-catalog-publication"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source service catalog and request desk platform that Durion runs, holding the catalog data itself; supporting domain, so no full-featured SaaS and no extra subscription."
 
 operations:
   - id: "bss:operation/service-catalog-publication/propose-catalog-change"

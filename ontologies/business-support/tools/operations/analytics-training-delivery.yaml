@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/analytics-training-delivery"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source learning-management or course-publishing platform that Durion runs, with the review cycle added in Durion's own systems; a hosted training product would add a subscription for little gain."
 
 operations:
   - id: "bss:operation/analytics-training-delivery/propose-review-outcome"

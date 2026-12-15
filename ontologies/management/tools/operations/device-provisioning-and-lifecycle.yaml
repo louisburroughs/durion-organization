@@ -14,8 +14,8 @@ contract: "mgmt:catalog/contract/device-provisioning-and-lifecycle"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: device management with a hardware asset inventory."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a cheap, thin device-management platform for a remote workforce, with Durion's issue and lifecycle rules and the asset inventory built on its published interfaces; device security is fast-moving, but the work is not in the specialist class, so a full-featured product needs a reason that is not given here."
 
 operations:
   - id: "mgmt:operation/device-provisioning-and-lifecycle/issue-device"

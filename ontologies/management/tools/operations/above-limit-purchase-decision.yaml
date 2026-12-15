@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/above-limit-purchase-decision"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by analogy with above-limit-price-decision: the corporate records and signing application. Not reviewed by Component sourcing."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt the same open-source workflow and approval platform as the above-limit price decision and add the purchase-limit rule in Durion's own systems; a hosted product would add a subscription for low-volume generic work."
 
 operations:
   - id: "mgmt:operation/above-limit-purchase-decision/propose-purchase-review"

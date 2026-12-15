@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/membership-change-handling"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source records and workflow platform that Durion runs holds the team register; the team's own change rules are added in Durion's systems. Employment steps after a resignation stay with Employment & separation."
 
 operations:
   - id: "tech:operation/membership-change-handling/record-resignation"

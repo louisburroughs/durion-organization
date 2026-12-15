@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/tmlu-record-keeping"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team TMLU record store."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): TMLUs are personal records the team keeps itself, so an open-source document or records store that Durion runs keeps the data in Durion's hands, with access limited in Durion's own systems; a hosted product would add a subscription holding personnel-related records."
 
 operations:
   - id: "tech:operation/tmlu-record-keeping/record-agreed-tmlu"

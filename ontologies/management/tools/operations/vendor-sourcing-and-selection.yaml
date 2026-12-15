@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/vendor-sourcing-and-selection"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): comparing and choosing suppliers is a workflow with records, so it runs on the open-source procurement platform Durion runs, with the comparison and selection rules added in Durion's own systems; no sourcing SaaS."
 
 operations:
   - id: "mgmt:operation/vendor-sourcing-and-selection/request-supplier-offers"

@@ -21,8 +21,8 @@ contract: "pt:catalog/contract/practitioner-interviews-and-observation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source interview recording, transcription and note platform that the team runs, in place of a full SaaS that would hold practitioner data and add a subscription; the privacy checks of research privacy safeguards apply."
 
 operations:
   - id: "pt:operation/practitioner-interviews-and-observation/check-research-readiness"

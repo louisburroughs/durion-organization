@@ -20,7 +20,7 @@ mode: "ai-autonomous"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): card chargebacks follow the card network's and processor's own process inside the standard billing service (specialist-service class, recorded decision); a dispute that becomes a legal claim goes to Disputes and claims."
 
 operations:
   - id: "mgmt:operation/payment-dispute-handling/read-payment-dispute"

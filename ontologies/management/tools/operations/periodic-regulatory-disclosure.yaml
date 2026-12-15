@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): periodic disclosures under securities law need legal judgement that may shift, so securities counsel or a filing agent does the work, instructed through Legal; Durion keeps the hand-over and the filed result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/periodic-regulatory-disclosure/hand-over-disclosure-instruction"

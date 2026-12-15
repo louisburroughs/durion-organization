@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/screening-criteria-definition"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (screening criteria per role)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): screening criteria per role are kept in the open-source applicant tracking platform, with Durion's drafting help added in its own systems; the team decides the criteria."
 
 operations:
   - id: "bss:operation/screening-criteria-definition/propose-screening-criteria"

@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/data-classification"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): classification labels live in the same open-source data catalog platform Durion runs; Durion adds its own classification rules and the steward's approval step."
 
 operations:
   - id: "bss:operation/data-classification/propose-classification"

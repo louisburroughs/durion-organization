@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/local-innovation-trials"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source records platform holds the trial register; Durion adds the trial behaviour in its own systems. Building a register from nothing is not needed when a sound platform exists."
 
 operations:
   - id: "pt:operation/local-innovation-trials/record-local-innovation-trial"

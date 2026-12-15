@@ -16,8 +16,8 @@ contract: "mgmt:catalog/contract/product-cover-arrangement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): track cover arrangements on the shared open-source planning and workflow platform and add Durion's own cover rules in its own systems."
 
 operations:
   - id: "mgmt:operation/product-cover-arrangement/list-available-people"

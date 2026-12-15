@@ -19,8 +19,8 @@ contract: "bss:catalog/contract/progress-tracking"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): progress tracking is plain work-item status; an open-source work-tracking platform shared with team work planning gives it without another subscription."
 
 operations:
   - id: "bss:operation/progress-tracking/record-work-status"

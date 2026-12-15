@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/cost-allocation"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open_source. Generic class, deterministic rule-applying work; an open-source data and reporting platform that Durion runs holds the allocated costs, and Durion adds the agreed allocation method in its own systems. A full-featured SaaS would add a subscription and hold finance data for no gain."
 
 operations:
   - id: "bss:operation/cost-allocation/record-cost-allocation"

@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/escalation-readiness-guidance"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): changed from buy. The guidance compares a team's account with a fixed list of recorded steps, so an open-source publishing or form platform that Durion runs plus Durion's own checking logic fits; if a hosted model is used, it needs an approved data-handling entry, and no coaching content may be sent to it."
 
 operations:
   - id: "bss:operation/escalation-readiness-guidance/issue-remaining-steps"

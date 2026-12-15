@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): build. It applies the Management Team's profit participation rules to the P&L view, Durion's own distinctive rules and a small piece; no platform does it. The rules come from Management, so no legal reading is built in. Part of the team budget application."
 
 operations:
   - id: "bss:operation/profit-participation-calculation/propose-profit-participation"

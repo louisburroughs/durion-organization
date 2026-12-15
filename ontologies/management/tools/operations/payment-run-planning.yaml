@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/payment-run-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): planning a payment run is a payables function of an open-source accounting platform Durion runs, with cash-aware scheduling added in Durion's own systems; the bank executes the payments."
 
 operations:
   - id: "mgmt:operation/payment-run-planning/read-payment-run"

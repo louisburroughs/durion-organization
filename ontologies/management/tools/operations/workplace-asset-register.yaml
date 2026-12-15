@@ -12,8 +12,8 @@ contract: "mgmt:catalog/contract/workplace-asset-register"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a register of devices and who holds them is plain records, so an open-source asset-inventory platform Durion runs, with the recovery rules added in Durion's own systems; it holds the data Durion needs to leave a device product."
 
 operations:
   - id: "mgmt:operation/workplace-asset-register/read-leaver-holdings"

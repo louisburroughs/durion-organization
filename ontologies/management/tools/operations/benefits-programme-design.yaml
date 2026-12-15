@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: hiring and employment application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): benefits design needs benefits and employment-law expertise and the graph's provider is third-party; an outside benefits adviser does the design, instructed through Business Support Legal, and Durion keeps the result."
 
 operations:
   - id: "mgmt:operation/benefits-programme-design/hand-over-design-brief"

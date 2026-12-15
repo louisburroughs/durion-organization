@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): offering filings need securities-law judgement, so securities counsel prepares and files them, instructed through Legal; Durion keeps the hand-over and the filed result, and the duty stays with Durion as issuer."
 
 operations:
   - id: "mgmt:operation/offering-filings/hand-over-filing-instruction"

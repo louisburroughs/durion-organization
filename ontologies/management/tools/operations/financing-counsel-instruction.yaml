@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/financing-counsel-instruction"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing; this design follows its neighbour outside-counsel-instruction (a matter register). The Treasurer stays the graph owner; the instructing role is answered by kind of financing (third open register R-14: Investor relations officer or Treasurer)."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the legal expertise already comes from outside financing counsel; what Durion holds is a small record of each instruction and result, built as a part of the shared outside-counsel matter register rather than bought as another subscription. The instructing role stays as decided (R-14)."
 
 operations:
   - id: "mgmt:operation/financing-counsel-instruction/propose-financing-counsel-instruction"

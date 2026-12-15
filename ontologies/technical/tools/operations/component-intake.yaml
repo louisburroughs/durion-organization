@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/component-intake"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source package and component registry platform that Durion runs, with Durion's own intake checks and approval step added in its systems; no new subscription."
 
 operations:
   - id: "tech:operation/component-intake/propose-component-intake"

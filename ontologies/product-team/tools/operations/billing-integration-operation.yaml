@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/billing-integration-operation"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): billing itself is the one bought standard service (a recorded decision; PCI and sales tax put it in the specialist-service class); only the thin integration is built, through the provider's published interfaces, with an exit plan."
 
 operations:
   - id: "pt:operation/billing-integration-operation/record-service-stop-or-resumption"

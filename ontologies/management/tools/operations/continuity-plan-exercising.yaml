@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/continuity-plan-exercising"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source workflow and records platform for the enterprise risk register application and add the exercise scheduling and findings behaviour in Durion's own systems; a full-featured hosted product would hold core risk data and add a subscription."
 
 operations:
   - id: "mgmt:operation/continuity-plan-exercising/propose-exercise"

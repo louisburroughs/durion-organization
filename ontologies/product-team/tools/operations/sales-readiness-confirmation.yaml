@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/sales-readiness-confirmation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Not yet reviewed by Component sourcing: realization left to Component sourcing (confirmed by The Board on 9 December 2026, point 18)."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small checklist-and-confirmation record that waits for the billing hand-over to be accepted; building it costs less than adapting a platform, and the Account executive alone confirms."
 
 operations:
   - id: "pt:operation/sales-readiness-confirmation/record-sales-readiness"

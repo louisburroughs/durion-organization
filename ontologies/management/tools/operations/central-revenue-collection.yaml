@@ -18,7 +18,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): collecting card and prepaid fees runs on the standard billing service, in the specialist-service class (PCI, sales tax) by recorded decision; exit plan and exportable data are required."
 
 operations:
   - id: "mgmt:operation/central-revenue-collection/record-collected-revenue"

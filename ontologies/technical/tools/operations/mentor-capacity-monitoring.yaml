@@ -12,7 +12,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a deterministic count of mentors against their agreed capacity, a small rule on the team register Durion builds; adapting a platform would cost more than writing it at today's AI-assisted cost."
 
 operations:
   - id: "tech:operation/mentor-capacity-monitoring/record-mentor-availability"

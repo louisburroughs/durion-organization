@@ -18,7 +18,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): failed-payment retries and notices run in the standard billing service, in the specialist-service class by recorded decision; exit plan and exportable data are required."
 
 operations:
   - id: "mgmt:operation/overdue-payment-follow-up/record-payment-retry"

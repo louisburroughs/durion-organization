@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/standards-exception-advice"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source issue-tracking or register platform that Durion runs records the advice, with Durion's own exception fields added. A full-featured enterprise risk SaaS would add a subscription and hold Durion's data."
 
 operations:
   - id: "tech:operation/standards-exception-advice/check-exception-effect"

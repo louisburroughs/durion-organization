@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/payroll-tax-withholding"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: payroll tax withholding, as a function of the payroll product."
+realization: not_decided
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). withholding rules are tax law that changes by year and state; the outside payroll provider applies them, and Durion keeps the result and remains the employer responsible for the duty."
 
 operations:
   - id: "mgmt:operation/payroll-tax-withholding/record-withholding-set-up"

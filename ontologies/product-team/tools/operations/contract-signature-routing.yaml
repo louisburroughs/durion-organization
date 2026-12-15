@@ -21,8 +21,8 @@ contract: "pt:catalog/contract/contract-signature-routing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small deterministic check (the team's approval is on record and every term is within the published standard terms) that Governance's list of delegated signatories drives; adapting a platform costs more than building it with AI assistance. The signature itself is a person's act."
 
 operations:
   - id: "pt:operation/contract-signature-routing/check-contract-against-signature-limit"

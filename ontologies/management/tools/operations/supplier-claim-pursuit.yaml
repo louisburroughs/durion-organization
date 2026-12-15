@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a disputes and claims matter register."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): outside counsel pursues the claim against a supplier, instructed through Business Support Legal or as the recorded decisions say; Durion keeps the decision to pursue and the record in its matter register."
 
 operations:
   - id: "mgmt:operation/supplier-claim-pursuit/record-pursuit-decision"

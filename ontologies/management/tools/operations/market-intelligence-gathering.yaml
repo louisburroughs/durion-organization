@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/market-intelligence-gathering"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt open-source collection, search and analysis platforms and add Durion's own sources and summaries on top; any hosted model used must follow the hosted-AI data rules."
 
 operations:
   - id: "mgmt:operation/market-intelligence-gathering/record-market-intelligence"

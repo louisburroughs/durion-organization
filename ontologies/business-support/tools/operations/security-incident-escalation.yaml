@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/security-incident-escalation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security incident record."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): escalation is a step in the same open-source incident-management platform Durion runs; Durion adds its own flagging and referral rules."
 
 operations:
   - id: "bss:operation/security-incident-escalation/check-escalation-criteria"

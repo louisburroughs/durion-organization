@@ -20,7 +20,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only and partnerships are few, so people do it with ordinary tools; any agreement with an outside party needs Legal's advice, not a tool."
 
 operations:
   - id: "tech:operation/research-partnership-coordination/record-research-partnership"

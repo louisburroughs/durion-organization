@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/practitioner-research-safeguards"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation publishing platform (a static-site or wiki engine) carries the published safeguards and Durion writes the content, so no full-featured SaaS and no new subscription. Consent records stay under Business Support's policies."
 
 operations:
   - id: "tech:operation/practitioner-research-safeguards/check-safeguards-against-requirements"

@@ -21,8 +21,8 @@ contract: "pt:catalog/contract/catalog-version-history"
 mode: "deterministic"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source version-control system already keeps every version and its history; Durion builds nothing beyond a view of it."
 
 operations:
   - id: "pt:operation/catalog-version-history/record-approved-version"

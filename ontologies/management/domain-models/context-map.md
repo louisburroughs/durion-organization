@@ -19,11 +19,11 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 <!-- generated-diagrams:subdomain-links -->
 **Human Resources**
 
-<a href="diagrams/subdomain-links-human-resources.svg"><img src="diagrams/subdomain-links-human-resources.svg" alt="Management Team subdomain links of Human Resources: 3 links among its 5 subdomains and 41 links with 16 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-human-resources.svg"><img src="diagrams/subdomain-links-human-resources.svg" alt="Management Team subdomain links of Human Resources: 3 links among its 5 subdomains and 43 links with 16 subdomains of other domains" width="100%"></a>
 
 **Strategy & Governance**
 
-<a href="diagrams/subdomain-links-strategy-governance.svg"><img src="diagrams/subdomain-links-strategy-governance.svg" alt="Management Team subdomain links of Strategy & Governance: 2 links among its 4 subdomains and 39 links with 17 subdomains of other domains" width="100%"></a>
+<a href="diagrams/subdomain-links-strategy-governance.svg"><img src="diagrams/subdomain-links-strategy-governance.svg" alt="Management Team subdomain links of Strategy & Governance: 2 links among its 4 subdomains and 41 links with 18 subdomains of other domains" width="100%"></a>
 
 **Risk & Compliance**
 
@@ -102,6 +102,8 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Talent acquisition | Workplace technology & support | Joiner signal, on signing | Decided 7 December 2026 (Human Resources 6) |
 | Membership & hiring | Governance | Resignation of the CEO or CTO founder role, taken to the board | Decided 7 December 2026 (Human Resources 2) |
 | Product portfolio management | Talent acquisition | Signal of a collective measure | Decided 7 December 2026 (Human Resources 3) |
+| Organizational well-being | Product portfolio management | A Product Team's well-being flag, team-level only, never personal data | Decided 14 December 2026 (signs of a failing team) |
+| Employment & separation | Product portfolio management | Whether a Product Team had an upheld complaint about conduct or working relations in the period (yes/no; never type or parties) | Decided 14 December 2026 (signs of a failing team) |
 | Membership & hiring | Employment & separation | Places offered to people affected by a collective measure | Decided 7 December 2026 (Human Resources 3) |
 | Talent acquisition | Capital planning | Funding gap of a cut workforce plan | Decided 7 December 2026 (Human Resources 15) |
 | Talent acquisition | Consensus decisions & escalation | Draft people strategy and workforce plan, for consensus | Decided 7 December 2026 (Human Resources 15) |

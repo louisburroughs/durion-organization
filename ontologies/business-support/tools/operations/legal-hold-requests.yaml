@@ -17,7 +17,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a legal hold register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; deciding what a hold must cover is legal judgement, given by an outside legal expert instructed through Business Support Legal; the hold record itself is Records management and retention's."
 
 operations:
   - id: "bss:operation/legal-hold-requests/hand-over-hold-scope-question"

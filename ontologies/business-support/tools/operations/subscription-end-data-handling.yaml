@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/subscription-end-data-handling"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the data rules are published guidance, so use the shared open-source publishing platform Durion runs; what the rules must say about customer data at subscription end depends on contract and state law, so their content comes from outside counsel through Legal."
 
 operations:
   - id: "bss:operation/subscription-end-data-handling/read-data-rules"

@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/imposed-change-assessment"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Component sourcing gives the proposal; none made yet."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small impact-assessment record over the team's own components; the reading of any law behind an imposed change is not built here and comes from Legal's outside expert."
 
 operations:
   - id: "pt:operation/imposed-change-assessment/propose-imposed-change-assessment"

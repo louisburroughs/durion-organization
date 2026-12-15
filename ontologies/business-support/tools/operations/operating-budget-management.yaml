@@ -22,8 +22,8 @@ contract: "bss:catalog/contract/operating-budget-management"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: budgeting and financial planning, connected to the accounting system."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small team budget in a supporting domain does not justify a full-featured planning SaaS and its subscription; an open-source budgeting or spreadsheet-style platform, with Durion's own checks and a link to the accounting export, fits."
 
 operations:
   - id: "bss:operation/operating-budget-management/check-vacancy-budget-fit"

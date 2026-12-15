@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/service-credit-and-refund-decisions"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the decision and its limit check run as a workflow on an open-source platform; the money itself moves only through the standard billing service, which is bought in the specialist-service class."
 
 operations:
   - id: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"

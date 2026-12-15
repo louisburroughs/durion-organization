@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/external-training-programme-sourcing"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source service request desk that Business Support shares across its services; no new subscription is needed for a low-volume, ai-assisted request flow, and no personal data is held."
 
 operations:
   # record-training-gap was removed: gap identification moved to the materials feedback and

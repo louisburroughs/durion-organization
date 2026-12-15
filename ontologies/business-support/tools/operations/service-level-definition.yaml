@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/service-level-definition"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): service levels are settings in the same open-source service desk platform Durion runs; no legal judgement and no separate subscription."
 
 operations:
   - id: "bss:operation/service-level-definition/propose-service-level"

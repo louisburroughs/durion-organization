@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a talent development workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, distinctive piece that links a learner to the Technical Team's own experiments and records what was learned; no platform does this, and at today's AI-assisted cost building it on the talent development workspace is cheaper than adapting one."
 
 operations:
   - id: "tech:operation/experiment-based-learning/list-fitting-experiments"

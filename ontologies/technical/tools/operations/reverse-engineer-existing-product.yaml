@@ -21,7 +21,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): drawing an ontology out of an existing product is distinctive Durion behaviour with no platform that fits, so Durion builds it, AI-led with human approval, on its open-source repository and graph tools; personal data is masked first as decided."
 
 operations:
   - id: "tech:operation/reverse-engineer-existing-product/propose-method-revision"

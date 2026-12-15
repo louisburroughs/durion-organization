@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/corporate-brand-stewardship"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep the logos, design system and style guide in an open-source documentation and asset platform; generic work, so a hosted brand-management product would only add a subscription."
 
 operations:
   - id: "mgmt:operation/corporate-brand-stewardship/propose-brand-change"

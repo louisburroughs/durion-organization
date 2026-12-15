@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/exit-feedback-collection"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the same open-source survey platform as engagement measurement, with Durion's own exit questions and handling added."
 
 operations:
   - id: "mgmt:operation/exit-feedback-collection/request-exit-feedback"

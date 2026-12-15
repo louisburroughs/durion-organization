@@ -21,7 +21,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as build; it is a small deterministic step that runs Durion's own generator inside whatever pipeline platform the delivery practices use."
 
 operations:
   - id: "tech:operation/tool-catalog-refresh-in-pipelines/record-refresh-step"

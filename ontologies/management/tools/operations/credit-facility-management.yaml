@@ -19,7 +19,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): credit facilities are few and negotiated with a lender, so people do the work with ordinary tools and record balances and covenants in the ledger; a dedicated tool costs more than it saves."
 
 operations:
   - id: "mgmt:operation/credit-facility-management/read-facilities"

@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/stopped-service-customer-handling"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): autonomous handling of customers whose service stopped is a ticket and notice flow on an open-source support desk, extended with Durion's rules."
 
 operations:
   - id: "pt:operation/stopped-service-customer-handling/read-stopped-service-status"

@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/delegated-contract-signing"
 mode: "human-only"
 provider: "in-house"
 
-realization: buy
-realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing for this capability (a corporate records and signing application is proposed for Signature routing). The Delegated contract signatory signs (The Board, R-02, bss3-070, third open register; bss-014 answered)."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only (the Delegated contract signatory signs), so it is done by a person with ordinary tools; any signing record comes from the platform chosen for Signature routing, not from a separate purchase."
 
 operations:
   - id: "bss:operation/delegated-contract-signing/record-within-limit-signature"

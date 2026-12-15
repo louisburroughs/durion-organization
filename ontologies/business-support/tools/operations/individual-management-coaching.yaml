@@ -15,7 +15,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept manual. One-to-one coaching is a person's judgement and nothing said is stored; the request is recorded through the existing service request intake, so no component or subscription is added."
 
 operations:
   - id: "bss:operation/individual-management-coaching/record-coaching-request"

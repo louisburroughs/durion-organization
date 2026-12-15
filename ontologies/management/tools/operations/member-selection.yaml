@@ -25,8 +25,8 @@ contract: "mgmt:catalog/contract/common-member-selection"
 mode: "human-only"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Not reviewed by the Technical Team's Component sourcing."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a human-only judgement by the team's members; the record of the choice sits in the hiring and decision records of the slot it fills, so no component is needed here."
 
 operations:
   - id: "mgmt:operation/member-selection/request-screening"

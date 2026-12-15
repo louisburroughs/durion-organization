@@ -21,7 +21,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Durion's own work on a bought billing service (steward survey, Go-to-Market 4): the standard billing service."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): orders and activation run in the standard billing service, in the specialist-service class (billing and card processing) and fixed by recorded decision; an exit plan and the privacy check still apply."
 
 operations:
   - id: "pt:operation/subscription-order-handling/record-subscription-order"

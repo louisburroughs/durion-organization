@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small analysis over the team register's responsibility records, distinctive to Durion's model; no platform fits, so Durion builds it at today's AI-assisted cost."
 
 operations:
   - id: "mgmt:operation/key-person-dependency-management/check-key-person-dependency"

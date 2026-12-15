@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/team-process-improvement"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): improvement ideas and actions fit the same open-source work-planning platform as the team's other work, with no extra subscription."
 
 operations:
   - id: "mgmt:operation/team-process-improvement/read-process-measures"

@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/financial-fraud-controls"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): preventive and detecting controls are rules and anomaly checks over ledger and payables data; an open-source rules or monitoring engine Durion runs, with its own rules added, keeps the data in-house."
 
 operations:
   - id: "mgmt:operation/financial-fraud-controls/record-transaction-check"

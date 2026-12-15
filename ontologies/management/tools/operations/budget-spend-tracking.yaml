@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/budget-spend-tracking"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a supporting, deterministic job; an open-source budgeting or ledger platform that Durion runs, with the team's own spend rules added in Durion's systems, avoids a full SaaS and another subscription."
 
 operations:
   - id: "mgmt:operation/budget-spend-tracking/record-spend-against-budget"

@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/customer-experience-design"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): designing the customer's experience is human judgement done with ordinary documents and design tools; a dedicated application would add a subscription for little gain."
 
 operations:
   - id: "pt:operation/customer-experience-design/propose-design"

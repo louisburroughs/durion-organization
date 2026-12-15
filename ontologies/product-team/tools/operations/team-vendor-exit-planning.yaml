@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/team-vendor-exit-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team vendor and contract record."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the team's own exit plans sit as a field set in the same open-source vendor and contract record, with Durion's reminders added; the team keeps these itself and nobody reviews them."
 
 operations:
   - id: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"

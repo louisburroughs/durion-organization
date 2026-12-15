@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/security-risk-assessment"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): use the thin request-and-workflow platform of the shared Business Support request desk and build the risk rating and treatment steps on top through its published interfaces."
 
 operations:
   - id: "bss:operation/security-risk-assessment/propose-security-risk-assessment"

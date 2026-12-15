@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/bonus-structure-design"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small, team-specific record of the bonus structure and its approval, which AI-assisted building covers at less cost than adapting a platform; the rules it must follow (employment and payroll law) stay with Management's Human Resources and Business Support Legal, not in this tool."
 
 operations:
   - id: "pt:operation/bonus-structure-design/check-corporate-rule-fit"

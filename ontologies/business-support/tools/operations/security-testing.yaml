@@ -16,7 +16,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): keep; penetration and other security testing needs specialist outside expertise Durion does not hold (the graph's provider is third-party). The hand-over is logged on the shared request desk, and the result and any accepted risk stay with Durion."
 
 operations:
   - id: "bss:operation/security-testing/propose-test-scope"

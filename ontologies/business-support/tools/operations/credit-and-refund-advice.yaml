@@ -22,8 +22,8 @@ contract: "bss:catalog/contract/credit-and-refund-advice"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open_source. The request intake is plumbing that an open-source service-request or workflow platform does; Durion adds the financial-effect advice in its own systems. Note the Business Support service request desk is shared with other Business Support domains. The advice is financial, not legal judgement, so no provider hand-over."
 
 operations:
   - id: "bss:operation/credit-and-refund-advice/issue-financial-effect-advice"

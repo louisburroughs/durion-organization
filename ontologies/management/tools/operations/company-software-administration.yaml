@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/company-software-administration"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: buy_and_extend
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the work is set-up steps in the administration consoles of the company software, so a thin administration layer that Durion builds on those products' published interfaces, keeping the account records in Durion's hands; a full-featured product is not needed."
 
 operations:
   - id: "mgmt:operation/company-software-administration/propose-software-setup"

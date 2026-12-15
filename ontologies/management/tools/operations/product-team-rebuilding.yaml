@@ -17,7 +17,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): human-only work on people and teams; it is done by people, with the shared portfolio workspace used only as a record."
 
 operations:
   - id: "mgmt:operation/product-team-rebuilding/read-rebuilding-status"

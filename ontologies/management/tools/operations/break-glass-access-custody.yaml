@@ -16,8 +16,8 @@ contract: "mgmt:catalog/contract/break-glass-access-custody"
 mode: "human-only"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only, custody of a critical account is a rare act of human judgement, so people do it with the corporation's existing credential store and access records; no new tool or subscription."
 
 operations:
   - id: "mgmt:operation/break-glass-access-custody/record-critical-account-registration"

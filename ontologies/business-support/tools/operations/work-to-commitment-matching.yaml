@@ -23,7 +23,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): matching work to members' TMLU commitments is distinctive to Durion's self-managing teams, so it is built with AI assistance on top of the work-planning platform and the team register."
 
 operations:
   - id: "bss:operation/work-to-commitment-matching/list-unmatched-work"

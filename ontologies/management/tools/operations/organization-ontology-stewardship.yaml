@@ -12,7 +12,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an organization knowledge catalog Durion keeps."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): Durion builds this on open-source parts (its own graph store and validators); the ontology is Durion's own product, SilverGraph, so the distinctive behaviour is Durion's to build."
 
 operations:
   - id: "mgmt:operation/organization-ontology-stewardship/check-ontology-consistency"

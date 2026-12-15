@@ -19,7 +19,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a generator that turns the product's own contracts and permissions into the MCP catalog is distinctive and small; open-source protocol libraries may be used inside it."
 
 operations:
   - id: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"

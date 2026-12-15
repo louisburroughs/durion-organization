@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/corporate-capital-spending-planning"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): planning the corporation's capital spending is supporting work that holds core financial plans; use the same open-source budgeting platform as the team budget, with the planning logic added in Durion's systems, rather than a full SaaS subscription."
 
 operations:
   - id: "mgmt:operation/corporate-capital-spending-planning/read-capital-spending-plan"

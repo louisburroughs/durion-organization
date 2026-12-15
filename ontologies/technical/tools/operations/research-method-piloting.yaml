@@ -22,7 +22,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a pilot is a small, rare exercise run by people with ordinary tools and human judgement, so no component is worth adding; the method is published on the common documentation platform."
 
 operations:
   - id: "tech:operation/research-method-piloting/check-pilot-readiness"

@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/plan-and-subscription-design"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small record of draft and agreed plans reading service levels from the contract register; distinctive to the product, and cheap to build with AI assistance. The billing service receives only the agreed plan."
 
 operations:
   - id: "pt:operation/plan-and-subscription-design/record-plan-definition"

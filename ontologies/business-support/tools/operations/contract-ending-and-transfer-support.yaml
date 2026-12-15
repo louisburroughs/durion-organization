@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; analysing contract endings, notices and assignments needs legal judgement, so an outside legal expert does it, instructed through Business Support Legal."
 
 operations:
   - id: "bss:operation/contract-ending-and-transfer-support/hand-over-contract-ending-instruction"

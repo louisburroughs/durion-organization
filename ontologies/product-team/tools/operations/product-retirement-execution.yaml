@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/product-retirement-execution"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow platform runs the retirement checklist; Durion adds the steps in its own systems. Any legal duty in a wind-down (customer notice, contracts) goes to Legal as a service request, not into this tool."
 
 operations:
   - id: "pt:operation/product-retirement-execution/propose-retirement-plan"

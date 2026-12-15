@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/offboarding"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source workflow platform running the offboarding checklist across HR, payroll and access, with Durion's steps added; rules from employment law come from outside experts."
 
 operations:
   - id: "mgmt:operation/offboarding/record-departure"

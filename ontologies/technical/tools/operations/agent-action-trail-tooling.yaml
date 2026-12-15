@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/agent-action-trail-tooling"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): adopt an open-source logging and tracing platform that Durion runs, keeping the trail data in Durion's hands, and add Durion's own record format and approval rules on top."
 
 operations:
   - id: "tech:operation/agent-action-trail-tooling/propose-agent-action-trail-tooling"

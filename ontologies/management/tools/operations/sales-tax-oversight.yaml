@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/sales-tax-oversight"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the billing provider calculates and collects sales tax; Durion only needs a small check that reconciles the provider's tax reports with the ledger, cheap to build on today's AI tools. Tax rules come from the outside tax firm and are not held in Durion's systems."
 
 operations:
   - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-check"

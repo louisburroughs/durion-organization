@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/workplace-user-support"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source help-desk platform Durion runs, with Durion's own AI agent answering first-day questions through it; any model use follows Business Support's hosted-AI data rules."
 
 operations:
   - id: "mgmt:operation/workplace-user-support/record-support-request"

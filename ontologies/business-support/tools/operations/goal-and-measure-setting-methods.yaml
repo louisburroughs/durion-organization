@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/goal-and-measure-setting-methods"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): supporting domain; the same open-source publishing and versioning platform as the other method libraries, with the approval step added in Durion's own systems."
 
 operations:
   - id: "bss:operation/goal-and-measure-setting-methods/propose-method"

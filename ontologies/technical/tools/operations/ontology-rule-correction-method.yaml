@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/ontology-rule-correction-method"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): an open-source documentation publishing platform (a static-site or wiki engine) carries the published method and Durion writes the content, so no full-featured SaaS and no new subscription."
 
 operations:
   - id: "tech:operation/ontology-rule-correction-method/propose-method-revision"

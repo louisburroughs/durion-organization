@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as build; turning Durion's methods into agent tooling is the distinctive core work, and no platform does it."
 
 operations:
   - id: "tech:operation/agent-tooling-from-methods/record-method-selection"

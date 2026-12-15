@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/vision-and-mission-stewardship"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publish the vision and mission from the shared open-source documentation platform with version history; no hosted product is needed."
 
 operations:
   - id: "mgmt:operation/vision-and-mission-stewardship/propose-vision-and-mission"

@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/delegated-limits-publication"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): publishing the limits is a page in the same open-source service catalog and request desk platform, with Durion's own limits data on top; supporting domain, no legal judgement (the limits are set elsewhere), no new subscription."
 
 operations:
   - id: "bss:operation/delegated-limits-publication/publish-limits"

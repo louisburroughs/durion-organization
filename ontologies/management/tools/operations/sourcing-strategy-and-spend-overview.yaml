@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/sourcing-strategy-and-spend-overview"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+realization: build
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a spend view and strategy record over data already held on the procurement platform is a small report that Durion builds at AI-assisted cost; adapting a spend-analytics product would cost more and add a subscription."
 
 operations:
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/read-spend-overview"

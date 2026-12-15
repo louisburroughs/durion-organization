@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/people-strategy"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the strategy is a document that people write with AI help; published on the open-source document-publishing platform shared with other published HR documents."
 
 operations:
   - id: "mgmt:operation/people-strategy/record-strategy-draft"

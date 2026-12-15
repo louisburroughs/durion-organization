@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/preliminary-candidate-screening"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking (candidate pipeline and screening)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the candidate pipeline of the open-source applicant tracking platform, with Durion's own filtering and reason-giving added; a person reviews every result, and any hosted AI model needs an approved data-handling entry."
 
 operations:
   - id: "bss:operation/preliminary-candidate-screening/propose-screening-result"

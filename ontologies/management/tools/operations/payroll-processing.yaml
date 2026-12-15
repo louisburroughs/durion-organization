@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/payroll-processing"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: payroll, as a module of or integrated with the human-resources information system."
+realization: not_decided
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). payroll carries wage, tax and filing duties set by federal and state law that shift; an outside payroll provider runs it, instructed through Business Support Legal where law is involved. Durion stays the employer, so the contract must set who carries which duty, and the payroll data must be exportable."
 
 operations:
   - id: "mgmt:operation/payroll-processing/record-employee-on-payroll"

@@ -21,7 +21,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as build; the checks compare other languages' generators with Durion's own portable generator, which is distinctive, and standard test runners can be used inside it."
 
 operations:
   - id: "tech:operation/generator-validation-for-other-languages/check-catalog-equivalence"

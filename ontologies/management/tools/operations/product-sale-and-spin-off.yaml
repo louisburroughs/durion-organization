@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/product-sale-and-spin-off"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: build
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+realization: manual
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): rare, one-off work led by people; the legal and tax side goes to outside counsel through Legal, and the steps are recorded in the shared portfolio workspace, so no tool of its own is warranted."
 
 operations:
   - id: "mgmt:operation/product-sale-and-spin-off/read-product-sale"

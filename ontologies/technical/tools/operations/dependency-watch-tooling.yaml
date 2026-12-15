@@ -22,8 +22,8 @@ contract: "tech:catalog/contract/dependency-watch-tooling"
 mode: "deterministic"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): open-source dependency and vulnerability scanning tools fed from public advisory data; Durion adds its watch rules and notices."
 
 operations:
   - id: "tech:operation/dependency-watch-tooling/publish-watch-tooling"

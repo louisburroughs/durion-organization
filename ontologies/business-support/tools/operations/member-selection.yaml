@@ -20,7 +20,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: manual
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): the capability is human-only; the team chooses a candidate by consensus, and the applicant record is kept by the hiring capabilities."
 
 operations:
   - id: "bss:operation/member-selection/check-selection-readiness"

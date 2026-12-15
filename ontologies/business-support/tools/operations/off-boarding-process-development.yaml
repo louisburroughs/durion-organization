@@ -12,8 +12,8 @@ contract: "bss:catalog/contract/off-boarding-process-development"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): developing a process document is process work, not legal judgement; use an open-source document and publishing platform with Durion's own review step, rather than a new subscription; the legal terms still go to the Contract counsel."
 
 operations:
   - id: "bss:operation/off-boarding-process-development/propose-off-boarding-process"

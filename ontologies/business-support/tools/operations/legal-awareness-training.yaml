@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; the legal content of a training must come from or be checked by an outside legal expert instructed through Business Support Legal; the publishing itself uses the shared publishing platform."
 
 operations:
   - id: "bss:operation/legal-awareness-training/hand-over-training-content"

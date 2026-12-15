@@ -18,8 +18,8 @@ contract: "mgmt:catalog/contract/progress-tracking"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): progress tracking is what open-source work-planning platforms already do; Durion runs one and adds its own reports, avoiding a full SaaS subscription."
 
 operations:
   - id: "mgmt:operation/progress-tracking/record-work-status"

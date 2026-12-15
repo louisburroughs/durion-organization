@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/investor-pitching"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): pitches need a pipeline of investor contacts and shared documents; an open-source contact-management and document platform Durion runs, with AI-assisted drafting added in Durion's own systems, is enough."
 
 operations:
   - id: "mgmt:operation/investor-pitching/propose-pitch-material"

@@ -16,7 +16,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): kept as provider_handover; designing a compliant alternative needs legal judgement, so an outside legal expert does it, instructed through Business Support Legal, and Durion keeps only the hand-over and the record of the result."
 
 operations:
   - id: "bss:operation/compliant-path-design/hand-over-path-question"

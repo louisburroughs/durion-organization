@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/offer-of-employment"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: applicant tracking and onboarding (offer generation with electronic acceptance)."
+realization: open_source
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): offer generation and acceptance on the same open-source platform as new-hire intake; the offer's legal terms come from the templates outside employment counsel supplies for employment agreements."
 
 operations:
   - id: "mgmt:operation/offer-of-employment/propose-offer"
