@@ -16,7 +16,7 @@ Methods and tooling for building product ontologies. Each Product Team remains a
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Ontology engineering methods | The domain-first lifecycle: strategic domain modeling, decomposition and context mapping, the knowledge graph and the authoritative catalog |
+| Ontology engineering methods | The domain-first lifecycle: strategic domain modeling, decomposition and context mapping, the knowledge graph and the authoritative catalog. Also the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts, which the Product Team reviews and agrees. |
 | Shared semantic model registry | A registry of semantic models and domain knowledge that can be reused where products' domains and meanings are compatible, with the methods for reusing them. **The team that built a model governs it**; the Technical Team keeps the registry and helps others adopt it. |
 | Practitioner research methods | Methods and safeguards for AI-assisted interviews and observation of domain practitioners |
 | Specification & contract methods | User stories into capabilities, Gherkin acceptance criteria, capability and cross-domain contracts, DDR practice (ADR practice sits in Architecture decision practice (ADRs)) |

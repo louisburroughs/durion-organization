@@ -16,7 +16,7 @@ The operating model's safeguard: enough experienced mentors, and clear advanceme
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Onboarding & capability assessment | Welcoming new hires and developing employees, and assessing their capabilities |
+| Onboarding & capability assessment | Welcoming new hires and employees still developing their capabilities once the Technical Team has admitted them, and assessing their capabilities. Placing them sits in the Management Team's Talent acquisition, and admitting them in Membership & hiring (leftovers L1). |
 | Mentoring & skill growth | Mentoring and learning, much of it through real experiments |
 | Advancement & transfer pathways | Clear criteria and paths to advance. Moving to another team needs that team to select the member: a Product Team, or the Business Support Team. |
 

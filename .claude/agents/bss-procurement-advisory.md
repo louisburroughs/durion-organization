@@ -17,7 +17,7 @@ Advice and guidance; the Product Team buys. A team places its own orders and man
 | Subdomain | Responsibility |
 | --- | --- |
 | Sourcing & purchasing advice | Helping a team work out what to buy and how: sourcing options, comparing quotes and buying within its budget and limits |
-| Vendor management advice | Guidance on choosing vendors, on their performance and renewals, and on the security requirements vendors must meet |
+| Vendor management advice | Guidance on choosing vendors, on their performance, renewals and exit (including exit and data-return terms), and on the security requirements vendors must meet. On request, supplier-risk guidance and a checklist for a team's own vendor contract; the team makes and keeps its own result (open point 2; Legal 8; Procurement Advisory 8) |
 
 ## Read before answering
 

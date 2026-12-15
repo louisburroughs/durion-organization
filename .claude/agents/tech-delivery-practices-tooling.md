@@ -18,7 +18,7 @@ Product Teams run their own pipelines and operations. The Technical Team provide
 | --- | --- |
 | CI/CD practices & pipeline tooling | Pipeline tooling and practices, including checks that reject missing or stale documentation and permissions and that refresh the MCP catalog. Also the tooling for a mandatory change that every team must make by a fixed date. |
 | Reliability & observability practices | Reliability practices and monitoring tooling that teams operate themselves |
-| API documentation & contract tooling | Swagger/OpenAPI documentation standards, generation of `OpenAPI.yaml`, and contract compatibility checks |
+| API documentation & contract tooling | Upkeep of the approved API documentation standard (EP-OPS-06), with its template and examples. Also generating each product's API description from its code, and checks that reject an incomplete description or an incompatible contract change. |
 
 ## Read before answering
 
