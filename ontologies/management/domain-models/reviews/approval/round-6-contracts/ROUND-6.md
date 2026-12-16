@@ -17,3 +17,25 @@ The 29 domain agents' lists were split into 56 parts of at most 25 contracts of 
 | **All** | **9,695** |
 
 Stewards were named for 241 of the 250 contracts between domains. For the other nine, the Owner section names the side that is not the context-map "from" side: the four team risk report contracts (Enterprise risk), the three emergency access contracts (Workplace technology & support), the data catalog stewardship contract (the Technical side; tech-056) and the learning-through-experiments contract (Mentoring & skill growth).
+
+## Step 1b: team consent
+
+All 29 domain agents answered round 1 ([`CONSENT.md`](CONSENT.md)). Ten objections were raised, each a narrow fix resting on a recorded decision; in round 2 the agents whose rows they touched accepted nine of them. Among them:
+
+- a research agreement with no purchase is signed by the Management Team (C-02 A), not by a Contract support role;
+- a customer contract goes to Governance when any term is outside the published standard terms, whatever its value (C-01 A, K-17);
+- the reserve in profit participation is set by the board of directors (the accepted profit-participation policy, point 8);
+- the long-absence notice into commitment matching is decided (Human Resources 16, mgmt-079);
+- Member departure handover sits in Responsibilities & TMLUs (round 3), and its hand-over row exists;
+- an edge whose journey basis is gone (outside-service contracting before purchase requirements definition) is left open for the steward.
+
+The tenth, dropping "sent by the team" from the row carrying the applicant record to Talent acquisition, fell in round 3: Human Resources held on bss-067 (confirmed by The Board), and both Business Support agents consented that the rows stand.
+
+Named points, all settled without objection:
+
+- **(a) Stewards of the nine contracts whose Owner section names the other side.** The side the Owner section names is the providing side. The four team risk reports: `mgmt:role/enterprise-risk-officer` (P-32, L3; each report's content and its approval stay with the team). The three emergency access contracts: `mgmt:role/workplace-technology-administrator` (C-17). Data catalog stewardship: `tech:role/semantic-registry-curator` (tech-056). Learning through experiments: `tech:role/mentor`.
+- **(b) Bonus contracts.** K-15 settles it: P-58 governs and a leaver is paid pro rata; Payroll's check becomes "a member of the team during the allocation period, on the payroll record", in bonus payout, its specification, bonus structure design and the three teams' allocation contracts.
+- **(c) The privacy legal-requirements contract** is corrected and narrowed, not retired: an explanation of a legal requirement, given on request (Legal 14, Legal 6). The read of Compliance's register by Privacy & data protection gets a context-map row in both maps, as work under Legal 14.
+- **(d) The dollar cap on pricing advice** is set by rule (open register 4 P-03; K-18), its figure set by the Management Team at the first operating budget and reviewed with each yearly budget. Neither The Board nor the board of directors sets it.
+
+Two agents changed their own findings on new evidence (Business Support Team Management on the accepted conflict-of-interest policy; Legal on Data Management & Security's wording for (c)), and two withdrew a row (Shared Operations on pt-085; Management Team Management its alternative steward).
